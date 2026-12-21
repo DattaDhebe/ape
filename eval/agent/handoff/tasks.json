@@ -1,0 +1,211 @@
+[
+  {
+    "id": "extraction-01",
+    "workload": "extraction",
+    "request": "Release notes for Beacon 3.8.2 say the macOS build is 412 and the Windows build is 417. Return only a raw JSON object with the version string in \"version\" and the Windows build number as an integer in \"windowsBuild\".",
+    "expected": {
+      "version": "3.8.2",
+      "windowsBuild": 417
+    }
+  },
+  {
+    "id": "extraction-02",
+    "workload": "extraction",
+    "request": "The worker settings read `queue=thumbnail_jobs; parallelism=6; paused=false`. Give me just one raw JSON object using the setting names \"queue\" (string), \"parallelism\" (integer) and \"paused\" (boolean).",
+    "expected": {
+      "queue": "thumbnail_jobs",
+      "parallelism": 6,
+      "paused": false
+    }
+  },
+  {
+    "id": "extraction-03",
+    "workload": "extraction",
+    "request": "From the log line `14:03:08 INFO sync finished run=R-088 source=atlas target=lake`, capture the run identifier. The entire reply should be one raw JSON object with a single string field called \"runId\".",
+    "expected": {
+      "runId": "R-088"
+    }
+  },
+  {
+    "id": "extraction-04",
+    "workload": "extraction",
+    "request": "Here is a CSV excerpt from the test dashboard.\nsuite,passed,failed,skipped\nunit,83,1,0\nsmoke,12,0,2\nReport the smoke row as a raw JSON object only. Use the exact column names \"suite\" for the string and \"passed\", \"failed\", \"skipped\" for the three integers.",
+    "expected": {
+      "suite": "smoke",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  {
+    "id": "extraction-05",
+    "workload": "extraction",
+    "request": "An operations handoff says that Search owns ticket OPS-306 and Storage is assisting. I need only one raw JSON object with two string fields, \"ticket\" for the ticket ID and \"owner\" for the owning team.",
+    "expected": {
+      "ticket": "OPS-306",
+      "owner": "Search"
+    }
+  },
+  {
+    "id": "extraction-06",
+    "workload": "extraction",
+    "request": "Read the staging section of this config.\n[dev]\nport=8080\ntls=false\n[staging]\nport=8443\ntls=true\nRespond with just the raw JSON object containing \"port\" as an integer and \"tls\" as a boolean.",
+    "expected": {
+      "port": 8443,
+      "tls": true
+    }
+  },
+  {
+    "id": "extraction-07",
+    "workload": "extraction",
+    "request": "A deployment record contains `<artifact name=\"map-ui\" revision=\"007\" channel=\"preview\" />`. Supply only a raw JSON object with \"name\", \"revision\" and \"channel\" as strings copied exactly from the attributes.",
+    "expected": {
+      "name": "map-ui",
+      "revision": "007",
+      "channel": "preview"
+    }
+  },
+  {
+    "id": "extraction-08",
+    "workload": "extraction",
+    "request": "The maintenance notice lists a start of 22:15 UTC and an end of 22:45 UTC on 9 May. Output a single raw JSON object and nothing else. Put the start and end times in the string fields \"start\" and \"end\" respectively, each in HH:MM UTC format.",
+    "expected": {
+      "start": "22:15 UTC",
+      "end": "22:45 UTC"
+    }
+  },
+  {
+    "id": "extraction-09",
+    "workload": "extraction",
+    "request": "The release checklist says inline hints are enabled for editors and disabled for viewers. Is the feature enabled for viewers? Answer only with a raw JSON object whose sole key is \"enabledForViewers\" and whose value is a boolean.",
+    "expected": {
+      "enabledForViewers": false
+    }
+  },
+  {
+    "id": "extraction-10",
+    "workload": "extraction",
+    "request": "A build report records the invocation `bundle --entry src/main.ts --format esm --out dist/widget.js --workers 4`. Extract the option values into one raw JSON object as the whole response. Use \"entry\", \"format\" and \"out\" as string fields and \"workers\" as an integer field.",
+    "expected": {
+      "entry": "src/main.ts",
+      "format": "esm",
+      "out": "dist/widget.js",
+      "workers": 4
+    }
+  },
+  {
+    "id": "extraction-11",
+    "workload": "extraction",
+    "request": "The backup policy changed from keeping 7 daily snapshots to keeping 14 daily snapshots. Weekly retention remains at 8 snapshots. Return just a raw JSON object with integer fields \"daily\" and \"weekly\" for the current snapshot counts.",
+    "expected": {
+      "daily": 14,
+      "weekly": 8
+    }
+  },
+  {
+    "id": "extraction-12",
+    "workload": "extraction",
+    "request": "In this routing excerpt, which route serves the export history?\nGET /exports/history -> exportHistory\nPOST /exports -> createExport\nGive only one raw JSON object with three strings, \"method\" for the HTTP verb, \"path\" for the URL path and \"handler\" for the name after the arrow.",
+    "expected": {
+      "method": "GET",
+      "path": "/exports/history",
+      "handler": "exportHistory"
+    }
+  },
+  {
+    "id": "classification-01",
+    "workload": "classification",
+    "request": "Route this ticket using the case-sensitive labels \"UI\" for layout problems, \"API\" for incorrect response data and \"Docs\" for guide corrections. The ticket says the Save button overlaps the title on narrow screens. Reply only with one raw JSON object containing the single string field \"team\".",
+    "expected": {
+      "team": "UI"
+    }
+  },
+  {
+    "id": "classification-02",
+    "workload": "classification",
+    "request": "A team can still publish by choosing Publish from the menu, but the keyboard shortcut stopped working. Assign \"Blocked\" if there is no working way to publish or \"Workaround\" if another way works. Use the exact label as the string value of \"impact\" in a raw JSON object with no other fields. Send only that object.",
+    "expected": {
+      "impact": "Workaround"
+    }
+  },
+  {
+    "id": "classification-03",
+    "workload": "classification",
+    "request": "The issue asks for a calendar view that the product has never offered. Classify requests for a new capability as \"feature\", broken existing behavior as \"bug\" and questions about usage as \"help\". Return just a raw JSON object with the single string key \"kind\" holding the exact lowercase label.",
+    "expected": {
+      "kind": "feature"
+    }
+  },
+  {
+    "id": "classification-04",
+    "workload": "classification",
+    "request": "A patch is waiting for its first reviewer. Our board uses \"Draft\" while the author is still writing, \"In Review\" when awaiting a review, \"Approved\" after signoff and \"Merged\" once integrated. Respond only with a single raw JSON object whose one field \"stage\" is the case-sensitive board label as a string.",
+    "expected": {
+      "stage": "In Review"
+    }
+  },
+  {
+    "id": "classification-05",
+    "workload": "classification",
+    "request": "A test passed on one run and failed on the next with identical code and inputs. We use \"FLAKY\" for mixed results, \"RED\" for failures on every run and \"GREEN\" for passes on every run. Give me only a raw JSON object with one field named \"result\" containing the matching uppercase string.",
+    "expected": {
+      "result": "FLAKY"
+    }
+  },
+  {
+    "id": "classification-06",
+    "workload": "classification",
+    "request": "Triage the report that the invoice preview fails for everyone in one workspace while all other workspaces are unaffected. Use \"user\" for a single person, \"workspace\" for one whole workspace and \"global\" for all workspaces. The entire answer must be a raw JSON object with the sole field \"scope\" set to the exact lowercase string.",
+    "expected": {
+      "scope": "workspace"
+    }
+  },
+  {
+    "id": "classification-07",
+    "workload": "classification",
+    "request": "A proposed configuration change removes a required option and existing projects must update their files. Label changes that require edits to existing projects \"Breaking\" and those that work unchanged \"Compatible\". Output only a single raw JSON object with one string field \"compatibility\" matching the label exactly.",
+    "expected": {
+      "compatibility": "Breaking"
+    }
+  },
+  {
+    "id": "classification-08",
+    "workload": "classification",
+    "request": "Which queue gets this request to fix a typo in the French translation of the welcome message? Use the case-sensitive strings \"l10n\" for translation errors, \"copy\" for original English wording and \"design\" for visual styling. Provide only a raw JSON object with the single field \"queue\" containing that string.",
+    "expected": {
+      "queue": "l10n"
+    }
+  },
+  {
+    "id": "classification-09",
+    "workload": "classification",
+    "request": "An upload issue was fixed and closed last week. A tester has now confirmed the same issue has returned. Mark a confirmed recurrence \"Reopen\", a verified fix with no recurrence \"Close\" and a report awaiting verification \"Test\". Supply only one raw JSON object with the exact action label as the string value of its sole key \"action\".",
+    "expected": {
+      "action": "Reopen"
+    }
+  },
+  {
+    "id": "classification-10",
+    "workload": "classification",
+    "request": "The build stopped while downloading dependencies, before compiling any code. Tag failures during dependency downloads as \"install\", compilation as \"compile\", test execution as \"test\" and package publication as \"publish\". Send just a raw JSON object with a single string field called \"phase\" using the exact lowercase tag.",
+    "expected": {
+      "phase": "install"
+    }
+  },
+  {
+    "id": "classification-11",
+    "workload": "classification",
+    "request": "A bug report gives steps to reproduce and the observed result but omits the expected result. Reports with all three items get \"Ready\" and reports missing any item get \"Needs Info\". Return a raw JSON object only, with the single field \"status\" holding the exact case-sensitive string.",
+    "expected": {
+      "status": "Needs Info"
+    }
+  },
+  {
+    "id": "classification-12",
+    "workload": "classification",
+    "request": "The export service still produces correct files, but it now takes much longer to finish. Pick \"Availability\" for an unreachable service, \"Accuracy\" for incorrect file contents or \"Performance\" for slower completion with correct output. Give the exact label as a string in the sole field \"category\". The whole reply must be one raw JSON object.",
+    "expected": {
+      "category": "Performance"
+    }
+  }
+]

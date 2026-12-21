@@ -1,0 +1,65 @@
+{
+  "question": "Does checking a fenced object locally before a schema retry reduce cost per exact answer in a tool-enabled agent?",
+  "scope": "24 new synthetic, self-contained English requests, 12 extraction and 12 classification as JSON. A separate author prepared them without seeing the filter and a separate reviewer checked all answers. Only trusted flat object workflows qualify. This component does not measure general editing, plain label output, writing, the installed project rule or a hosted model.",
+  "arms": "Independently run the unchanged native clients with the same standard project rules, trusted local five-tool host, sample README.md, native roles, model and tool definitions. Only the host consuming the final assistant text differs. Baseline accepts exactly one flat JSON object with the specified keys and primitive types. Optimized first runs the same check, then on rejection may strip one plain or JSON Markdown fence and rerun the same check. No field repair, no prompt tuning or access to expected values.",
+  "retry": "If and only if a completed first reply fails the shape check, start a fresh second attempt on the same project with the original request and the fixed reminder below. Never retry a valid but incorrect value, CLI failure or incomplete attempt. Use no model output in a retry. Both attempts can use the same consumer. Compare nonblank duplicate replies within a task exactly. This is a harness policy. The filter cannot request inference.",
+  "retrySuffix": "\n\nReturn only the requested JSON object without a Markdown fence or any explanation.",
+  "scoring": "After the retry decision, grade every accepted object against the exact typed values in tasks.json. Ignore object key order. Incorrect values fail even if accepted. Count success on attempt one and by the end separately. Measure wrong acceptances, exact duplicates, losses and gains. A client failure or missing usage fails the task.",
+  "design": "Three repeats on each client and setup give 288 tasks, each with one or two attempts. Alternate workloads starting with extraction, reverse in the second repeat, rotate left nine in the third. Reverse client and setup order in the middle repeat. Start each block with an empty single-slot server and no warmup. Within a block keep the cache warm for all tasks and retries. Different retries can affect subsequent hits. Use an isolated fresh project and client home for each attempt at a stable path. Check model digest, roles, tool and reasoning fingerprint, exact prompt delivery and the initial model input match in every pair, excluding session metadata and message IDs.",
+  "interruption": "Use the previously pinned precheck transport without installing any hook. Meter each call separately at the provider, reconcile with client totals when available. Limit to eight calls per attempt. Stop on setup, initial input or runtime mismatch. On unknown provider usage record a failed task with its known spend, withhold affected costs and savings, restart the cache for remaining tasks only and flag the affected comparison as inconclusive. Never replace a started attempt. Stop on other infrastructure errors. Export only IDs, grades, flags, counts and usage, never generated text or hashes of it.",
+  "accounting": "USD estimates per million tokens. Discounted and full prices, the latter at the fresh input rate for all input tokens. Cost per correct task divides spend for all attempts including failures and retries by eventual successes. Zero successes give undefined cost and savings. No paid tools, warmup or optimizer inference. Project setup and local validation have zero provider cost, amortized over 200 uses. No invoice, local hardware and review time excluded.",
+  "decision": "For each client and workload separately, require savings of at least 30 percent (stretch 50 percent) in cost per successful task, no drop in first or eventual passes, no undefined comparison and at least one actual filter change per repeat. Require pooled and each repeat at both prices. Report inconclusive cases. Do not enable any automatic change to setup based on this study.",
+  "repeats": 3,
+  "workloads": [
+    "extraction",
+    "classification"
+  ],
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "context": 16384,
+  "limit": 8,
+  "uses": 200,
+  "output": 2048,
+  "temperature": 0,
+  "sources": {
+    "probe.mjs": "fa0e9f6a938548f6067ee5860a089b3baa6244da6753ef56bbfff906822939a3",
+    "run.mjs": "82411c9bccc270c5cc2786f3846ecd9430f4b6a1e97d20202ce169cac227db4a",
+    "report.mjs": "a52a93d3fcbde54062004ae8ee248f0c4295deb8a3cd1a77371f12634979f5cf",
+    "tasks.json": "95977f0afc3239afad78d53eb43de92c9ddcdbad4956885f712f2a1706fcb1c5",
+    "shapes.json": "1e8d45f7cbccadd6e51c8ab6daf930096d376a2a47fa3f90214bc31a5b690523",
+    "../../../profiles/accept.mjs": "3e0c0ebb8b86de44c32bc1c3c819ef41c5268365a1d20e3fd719ae6e50e87c75",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../precheck/plan.json": "14819eb73ba75f4f6fe40850aca095ea76c852f4fdc910518e8b83d016e51409",
+    "../precheck/run.mjs": "ae725cc682e12c1503cd8a548c7b648d71fcfb579f19478a602277143c6e3d28",
+    "../precheck/fixture.mjs": "bc48f776d8b4f5598c934a870e36d935dc616ece827cc129cac0b490eb887d1f",
+    "../precheck/transport.mjs": "f69f07dcef738a63a37c8cff84b517f43752953f41550b3d66e3b74f2379d3ed",
+    "../checked/tools.mjs": "1728186058d446d121482b75cc33491bd12850d7fb2dccc6e8396b4d747fbf55",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../steady/transport.mjs": "24bbd03eaec9d6a493757c186189964b95a7feb5ef2f3d4c58935e4439042d17",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}
