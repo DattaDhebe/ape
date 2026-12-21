@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Providing project paths before the first tool call
+
+Across [384 local sessions](map/README.md), adding a file list increased listings in both clients. Adding a shorter role as well improved Codex writing from 4/16 to 12/16 while repairs fell from 5/16 to 1/16. The combined setup cut estimated cost per pass in Codex by 62.8% at discounted rates. Claude Code lost all four classification passes and five repairs. One interrupted session per client limits the comparisons. [Explore all three setups, including matched repeats 1–3](https://dattadhebe.github.io/ape/agents/#map). Neither change ships in setup.
+
 ## Measuring automatic reminders in both clients
 
 In [256 local sessions](native/README.md), the project hook left Codex at 13 first passes out of 64 and raised Claude Code from 20 to 23. With discounted cache reads, estimated cost per pass rose 24.5% in Codex and fell 13.1% in Claude Code. Each client lost a pass on the matched requests where the hook added a reminder. The separate audit missed eight of 12 repair requests and triggered once on sample input. The hook stays off. [Compare the four repeats and the cost of failures](https://dattadhebe.github.io/ape/agents/#native).

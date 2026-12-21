@@ -36,6 +36,7 @@ const lookupCopy = document.getElementById('lookup-copy');
 const lookupMode = document.getElementById('lookup-mode');
 const comparison = document.getElementById('checked-pair');
 const linkedComparison = document.getElementById('linked-pair');
+const mapComparison = document.getElementById('map-pair');
 const readPrice = document.getElementById('read-price');
 const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
@@ -50,6 +51,12 @@ const workspaceStudies = {
     typeof workspaceView === 'undefined' || !workspaceView.repeats ? null : steadyReport, 'Steady'],
   native: [typeof nativeReport === 'undefined' || !nativeReport?.selection || typeof nativeReport.sources !== 'boolean' ||
     typeof workspaceView === 'undefined' || !workspaceView.nativeSourceStatus ? null : nativeReport, 'Hook'],
+  get map() {
+    if (!mapComparison || typeof mapReport === 'undefined' || typeof workspaceView === 'undefined' ||
+        !workspaceView.mapPair || !['map', 'combined', 'role'].every(key =>
+          mapReport?.[key]?.results?.observed && mapReport[key].results.cold && mapReport[key].qualifies)) return [null];
+    return workspaceView.mapPair(mapReport, mapComparison.value);
+  },
   get linked() {
     if (!linkedComparison || typeof linkedReport === 'undefined' || !linkedReport?.combined?.selection ||
         typeof workspaceView === 'undefined' || !workspaceView.linkedPair) return [null];
@@ -468,7 +475,8 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
     variant.value === 'brief' && agent === 'codex' && id === 'code' &&
       !Object.values(soloReport.results).every(view => view.codex.code.meetsTarget));
   badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
-    eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') : 'Keep original';
+    eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') :
+    variant.value === 'map' ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
   badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
   if (retry) {
@@ -735,7 +743,7 @@ function render() {
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = (agent === 'codex' ? 'Codex' : 'Claude Code') +
-    (['checked', 'linked'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
+    (['checked', 'linked', 'map'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
   const pipeline = ['json', 'contract'].includes(variant.value);
   const raw = variant.value === 'raw';
   const automatic = variant.value === 'automatic' || raw;
@@ -783,7 +791,14 @@ function render() {
     decision.textContent = name + ' · ' + workspaceView.guidedDecision(workspace.selection, reports, count, workspace.sources);
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
-    decision.textContent = name + ' · Inconclusive. Missing charges prevent a complete cost comparison. Keep the standard setup.';
+    decision.textContent = name + ' · Inconclusive. Incomplete usage records prevent a full cost comparison. Keep the standard setup.';
+  } else if (variant.value === 'map' && Object.values(reports).some(g => g.splitPath)) {
+    decision.textContent = name + ' · Inconclusive. In repeat four the temporary project path changed between these setups. ' +
+      'Keep the standard setup.';
+  } else if (variant.value === 'map') {
+    decision.textContent = name + ' · ' + (workspace.qualifies[agent] ? 'All four workloads met the local target.' :
+      count + ' of ' + cards.length + ' workloads met the target. All four must qualify.') +
+      ' Each needs at least 30% lower cost per pass with no loss of first passes, overall and in every repeat at both prices.';
   } else if (workspace) {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads cleared 30% savings without losing accuracy across all repeats and both prices. ' +
@@ -841,6 +856,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    map: 'Each client attempted 16 synthetic projects four times per setup. The three comparisons share 384 sessions across both clients. ' +
+      'Each session allowed eight calls to local Qwen3 4B Instruct with up to 2,048 output tokens per call. ' +
+      'Estimates count instructions, tool turns and failures. Local setup and tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     native: 'Each client attempted 16 synthetic projects four times per setup, for 256 sessions overall. ' +
       'Both requested temperature zero on local Qwen3 4B Instruct. Each session allowed eight calls with up to 2,048 output tokens each. ' +
       'Estimates include reminder tokens, tool turns and failures. The hook and local tools have no separate fee. ' +
@@ -969,6 +988,11 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   if (typeof workspaceView !== 'undefined') {
     document.getElementById('workspace-info').addEventListener('change', render);
   }
+  function syncViewHash() {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', '#' + variant.value);
+    }
+  }
   function openView() {
     const id = location.hash.slice(1);
     if ([...variant.options].some(option => option.value === id)) variant.value = id;
@@ -979,6 +1003,11 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     }
     if (id === 'try-json' || !id) variant.value = 'contract';
     render();
+    if (id === 'map' && variant.value !== id) {
+      decision.textContent = 'Project path map data is unavailable. Showing ' + variant.selectedOptions[0].textContent +
+        '. ' + decision.textContent;
+      syncViewHash();
+    }
   }
   openView();
   routeView.listen(render);
@@ -1006,11 +1035,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     customPrices();
   });
   window.addEventListener('hashchange', openView);
-  variant.addEventListener('change', () => {
-    if (location.protocol === 'https:' || location.protocol === 'http:') {
-      history.replaceState(null, '', '#' + variant.value);
-    }
-  });
+  variant.addEventListener('change', syncViewHash);
   preview();
   lookupRequest.addEventListener('input', previewLookup);
   lookupMode.addEventListener('change', previewLookup);

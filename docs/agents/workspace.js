@@ -9,6 +9,10 @@ const workspaceView = (() => {
     return [report[pair], pair === 'role' ? 'Short' : 'Short + file', pair === 'attachment' ? 'Short' : 'Standard'];
   }
 
+  function mapPair(report, pair) {
+    return [report[pair], pair === 'map' ? 'Map' : 'Map + role', pair === 'role' ? 'Map' : 'Standard'];
+  }
+
   function linkedAuditRows({ tally }) {
     const { requested, correct, missed, wrong, controls, unwanted } = tally;
     return [
@@ -62,9 +66,11 @@ const workspaceView = (() => {
   function breakdown(reports, scope, round, study = 'workspace') {
     const native = study === 'native';
     const guides = native || study === 'guided' || study === 'steady';
-    const mixed = guides || ['desk', 'checked', 'linked'].includes(study);
+    const mixed = guides || ['desk', 'checked', 'linked', 'map'].includes(study);
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
-    const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
+    const runs = round === 'all' ? groups : study === 'map' && round === 'matched' ?
+      groups.flatMap(g => g.byRepeat.filter(r => r.repeat <= 3)) :
+      groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
     const sum = field => sides.map(arm => runs.reduce((n, run) => n + field(run[arm]), 0));
     function matched(key, label) {
@@ -125,15 +131,22 @@ const workspaceView = (() => {
         ...(mixed ? [
           ['Avg. first input', firstInput(), n => n === null ? '—' : number(n)],
           ['Metered calls', sum(r => r.calls)],
-          ['Unverified calls', sum(r => r.unknownCalls)],
+          [study === 'map' ? 'Sessions with unknown usage' : 'Unverified calls', sum(r => r.unknownCalls)],
         ] : [['Model calls', sum(r => r.calls)]]),
         ['Fresh input tokens', sum(r => r.input)],
         ['Cache reads', sum(r => r.cacheRead)],
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
         [mixed ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
-        ...(['linked', 'steady', 'native'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
+        ...(['linked', 'steady', 'native', 'map'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
       ],
+      sources: study === 'map' ? [
+        ['Document required', sum(r => r.required)],
+        ['Document verified', sum(r => r.required - r.missedSource)],
+        ['Passed with document', sum(r => r.required ? r.filePassed : 0)],
+        ['Document unconfirmed', sum(r => r.missedSource)],
+        ['Original code read', sum(r => r.required ? 0 : r.consulted)],
+      ] : [],
       subsets: mixed ? [
         ['Self-contained', passes('inlinePassed', 'inline'), String],
         ['Needs a file', passes('filePassed', 'fileTasks'), String],
@@ -182,11 +195,17 @@ const workspaceView = (() => {
   function repeats(study) {
     const round = document.getElementById('workspace-round');
     const fourth = round.querySelector('[value="4"]');
-    const four = study === 'steady' || study === 'native';
+    const four = ['steady', 'native', 'map'].includes(study);
     if (four && !fourth) round.add(new Option('4', '4'));
     if (!four && fourth) {
       if (round.value === '4') round.value = 'all';
       fourth.remove();
+    }
+    const matched = round.querySelector('[value="matched"]');
+    if (study === 'map' && !matched) round.add(new Option('1–3 together', 'matched'));
+    if (study !== 'map' && matched) {
+      if (round.value === 'matched') round.value = 'all';
+      matched.remove();
     }
     round.options[0].textContent = four ? 'All four' : 'All three';
   }
@@ -198,13 +217,26 @@ const workspaceView = (() => {
     for (const header of info.querySelectorAll('.route-grid thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, subsets, actions, feedback, outcomes, guided, pairs, delivery, spend } =
+    const { usage, files, sources, subsets, actions, feedback, outcomes, guided, pairs, delivery, spend } =
       breakdown(reports, scope.value, round.value, study);
     const note = document.getElementById('save-outcomes');
     note.textContent = outcomes;
     note.hidden = !outcomes;
     fill('workspace-usage', usage);
     if (files.length) fill('workspace-files', files);
+    if (sources.length) {
+      fill('map-sources', sources);
+      const [a, b] = usage.at(-1)[1];
+      const note = document.getElementById('map-cost-note');
+      const matched = round.value === 'matched';
+      const estimate = !a || b === null ? 'Cost change is undefined for this selection.' :
+        'Estimated cost per pass ' + (Math.abs(b / a - 1) < 0.0005 ? 'changed by less than 0.1%.' :
+          (b > a ? 'rose ' : 'fell ') + (Math.abs(b / a - 1) * 100).toFixed(1) + '%.');
+      const split = ['all', '4'].includes(round.value) && Object.values(reports).some(g => g.splitPath);
+      note.textContent = estimate + (matched ?
+        ' Repeats 1–3 exclude the interrupted round. Their cold starts and setup order are unbalanced.' :
+        split ? ' This comparison is inconclusive because project paths changed in repeat four.' : '');
+    }
     if (subsets.length) fill('workspace-subsets', subsets);
     if (feedback.length) fill('workspace-feedback', feedback);
     if (delivery.length) fill('steady-delivery', delivery);
@@ -228,7 +260,7 @@ const workspaceView = (() => {
     }
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
-      (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
+      (round.value === 'all' ? 'All repeats' : round.value === 'matched' ? 'Repeats 1–3' : 'Repeat ' + round.value) +
       '. Activity and repeat filters affect only these tables. The cards below compare ' +
       round.options[0].textContent.toLowerCase() + ' repeats.';
   }
@@ -252,5 +284,5 @@ const workspaceView = (() => {
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { checkedPair, linkedPair, linkedAuditRows, auditRows, guidedDecision, nativeSourceStatus, breakdown, repeats, show, annotate };
+  return { checkedPair, linkedPair, mapPair, linkedAuditRows, auditRows, guidedDecision, nativeSourceStatus, breakdown, repeats, show, annotate };
 })();

@@ -5,7 +5,7 @@ import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
 import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
-  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady, verifiedNative } from '../scripts/export-agent-results.mjs';
+  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady, verifiedNative, verifiedMap } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all thirty-two comparison views', async () => {
+test('the demo includes all thirty-three comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady', 'native']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady', 'native', 'map']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
@@ -307,6 +307,49 @@ test('native hook dashboard shows matched outcomes without mixing in JSON delive
             const actual = view.usage.at(-1)[1][i];
             if (result.costPerSuccess === null) assert.equal(actual, null);
             else assert.ok(actual !== null && Math.abs(actual - result.costPerSuccess) < 1e-12);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('map dashboard preserves all three comparisons, source checks and price changes', async () => {
+  const { mapPair, breakdown } = runInNewContext(await read('docs/agents/workspace.js') + '\nworkspaceView', {
+    number: String, dollars: String,
+  });
+  const html = await read('docs/agents/index.html');
+  assert.match(html, /id="map-pair"/);
+  assert.match(html, /id="map-sources"/);
+  const saved = JSON.parse(runInNewContext(await read('docs/agents/results.js') + '\nJSON.stringify(mapReport)'));
+  assert.deepEqual(saved, await verifiedMap());
+  for (const pair of ['map', 'combined', 'role']) {
+    const [report, right, left] = mapPair(saved, pair);
+    assert.equal(report, saved[pair]);
+    assert.equal(left, pair === 'role' ? 'Map' : 'Standard');
+    assert.equal(right, pair === 'map' ? 'Map' : 'Map + role');
+    for (const band of Object.values(report.results)) {
+      for (const tasks of Object.values(band)) {
+        for (const key of ['all', ...Object.keys(tasks)]) {
+          for (const round of ['all', '1', '2', '3', '4', 'matched']) {
+            const view = breakdown(tasks, key, round, 'map');
+            const rows = (key === 'all' ? Object.values(tasks) : [tasks[key]])
+              .flatMap(g => round === 'matched' ? g.byRepeat.slice(0, 3) :
+                [round === 'all' ? g : g.byRepeat[Number(round) - 1]]);
+            for (const [i, arm] of ['baseline', 'optimized'].entries()) {
+              const sum = fn => rows.reduce((n, row) => n + fn(row[arm]), 0);
+              const docs = rows.filter(g => g[arm].inline > 0);
+              const verified = docs.reduce((n, g) => n + g[arm].consulted, 0);
+              const passed = docs.reduce((n, g) => n + g[arm].filePassed, 0);
+              assert.deepEqual(Array.from(view.sources, ([, values]) => values[i]), [
+                sum(r => r.required), verified, passed, sum(r => r.missedSource), sum(r => r.consulted) - verified,
+              ]);
+              assert.equal(view.actions[0][1][i], sum(r => r.toolCounts.list_files));
+              const cost = view.usage.at(-1)[1][i];
+              const passes = sum(r => r.first);
+              if (!passes || sum(r => r.unknownCalls)) assert.equal(cost, null);
+              else assert.ok(cost !== null && Math.abs(cost - sum(r => r.variableCost) / passes) < 1e-12);
+            }
           }
         }
       }
