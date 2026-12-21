@@ -4,6 +4,18 @@
 
 ## Use it in your project
 
+**For a project where `npm test` runs exactly `node --test`**, preview the change from the project's root.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape reporter
+```
+
+Check the preview. Add `--yes` to apply it, then run the same command with `--check` in place of `--yes`. This installs a licensed standalone `ape-reporter.mjs` and adds its reporter flag to `scripts.test`. Setup runs no project scripts. It affects everyone who runs `npm test` in this checkout, including coding agents. No prompt or model configuration changes. Existing options, command chains, duplicate JSON keys and occupied paths block this automatic setup.
+
+Keep the receipt `.ape-reporter.json` for undo. It stores the version and three checksums. Preview with `reporter --undo` and restore with `reporter --undo --yes` using the same APE version. Later changes to the manifest, reporter or receipt stop automatic undo. Review those changes before removing the reporter flag and files manually. For a trusted checkout of APE, substitute `node /path/to/ape/ape.mjs` for the npx command.
+
+### Manual setup with other test options
+
 For a project that already uses `node --test`, save [reporter.mjs](https://github.com/DattaDhebe/ape/blob/main/reporter.mjs) at the project root and review it. It uses only built-in Node.js modules. Keep your usual test selection and other options. Node accepts a reporter module as a flag. [Node.js 22](https://nodejs.org/download/release/latest-v22.x/docs/api/test.html#custom-reporters) · [Node.js 24](https://nodejs.org/docs/latest-v24.x/api/test.html#custom-reporters)
 
 ```sh

@@ -12,6 +12,7 @@
   "files": [
     "ape.mjs",
     "reporter.mjs",
+    "reporter-setup.mjs",
     "install.mjs",
     "setup.mjs",
     "profiles/coding.md",

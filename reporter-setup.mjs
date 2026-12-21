@@ -1,0 +1,211 @@
+import { isUtf8 } from 'node:buffer';
+import { createHash, randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const manifest = 'package.json';
+const reporter = 'ape-reporter.mjs';
+const receipt = '.ape-reporter.json';
+const command = 'node --test';
+const flag = ' --test-reporter=./' + reporter;
+const sizeLimit = 1024 * 1024;
+const help = [
+  'Usage: ape reporter [--target DIR] [--dry-run | --check | --yes]',
+  '       ape reporter --undo [--target DIR] [--dry-run | --yes]',
+  '',
+  'Choose a trusted project where scripts.test is exactly "node --test".',
+  'Preview by default. Pass --yes to write or --check to verify the installed files.',
+  'This changes npm test for everyone using this checkout. Setup runs no project scripts.',
+  'The compact reporter hides ordinary pass lines. Keep full output if you need them.',
+  'Use the same APE version for undo. Avoid concurrent edits to the project.',
+].join('\n');
+
+// Validate the whole document, then scan only strings and container boundaries.
+// JSON.parse alone collapses duplicate keys. Re-serializing the object would
+// also change unrelated whitespace, escapes, numeric literals and key ordering.
+function scriptEnd(text, installed) {
+  try { JSON.parse(text.replace(/^\uFEFF/, '')); }
+  catch { throw new Error('Invalid JSON in package.json.'); }
+  const stack = [];
+  let end;
+  for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[\[\]{}]/g)) {
+    const [token, colon] = match;
+    if (token === '{' || token === '[') {
+      stack.push({ seen: new Set() });
+    } else if (token === '}' || token === ']') {
+      stack.pop();
+    } else {
+      const value = JSON.parse(colon ? token.slice(0, -colon.length) : token);
+      if (colon) {
+        const frame = stack.at(-1);
+        if (frame.seen.has(value)) throw new Error('Duplicate key in package.json.');
+        frame.seen.add(value);
+        frame.key = value;
+      } else if (stack.length === 2 && stack[0].key === 'scripts' && stack[1].key === 'test') {
+        if (value !== command + (installed ? flag : '')) break;
+        end = match.index + token.length - 1;
+        if (installed && text.slice(end - flag.length, end) !== flag) throw new Error('Reporter flag changed.');
+        continue;
+      }
+      if ([reporter, receipt].some(file => value.toLowerCase().includes(file))) {
+        throw new Error('Another reference to a managed reporter file exists in package.json.');
+      }
+    }
+  }
+  if (end === undefined) throw new Error(installed ? 'The installed test script changed.' :
+    'Expected scripts.test to be exactly "node --test" in package.json.');
+  return end;
+}
+
+function directory(root) {
+  for (let dir = root; ; dir = dirname(dir)) {
+    if (!fs.lstatSync(dir, { throwIfNoEntry: false })?.isDirectory()) {
+      throw new Error('Choose an existing project directory without links.');
+    }
+    if (dir === dirname(dir)) return;
+  }
+}
+
+const same = (a, b) => a.dev === b.dev && a.ino === b.ino;
+function regular(stat, name) {
+  if (!stat.isFile() || stat.nlink !== 1n || stat.size > sizeLimit) {
+    throw new Error('Expected a regular file without links up to 1 MiB at ' + name);
+  }
+}
+
+function read(root, name) {
+  directory(root);
+  const path = join(root, name);
+  const before = fs.lstatSync(path, { bigint: true, throwIfNoEntry: false });
+  if (!before) return null;
+  regular(before, name);
+  const fd = fs.openSync(path, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+  try {
+    const stat = fs.fstatSync(fd, { bigint: true });
+    regular(stat, name);
+    if (!same(before, stat)) throw new Error('File changed at ' + name);
+    return { stat, data: fs.readFileSync(fd) };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function verify(root, name, expected) {
+  const current = read(root, name);
+  if (expected ? !current || !same(current.stat, expected.stat) || current.stat.mode !== expected.stat.mode ||
+      !current.data.equals(expected.data) : current) {
+    throw new Error('File changed during setup at ' + name);
+  }
+}
+
+function create(root, name, data, mode) {
+  directory(root);
+  const path = join(root, name);
+  const fd = fs.openSync(path, 'wx', 0o600);
+  let stat;
+  try {
+    stat = fs.fstatSync(fd, { bigint: true });
+    fs.writeFileSync(fd, data);
+    fs.fchmodSync(fd, mode);
+    fs.fsyncSync(fd);
+    return { stat: fs.fstatSync(fd, { bigint: true }), data };
+  } catch (error) {
+    // Only remove our own partial write. Leave any intervening edits alone.
+    const part = stat && read(root, name);
+    if (part && same(part.stat, stat) && part.data.equals(data.subarray(0, part.data.length))) fs.unlinkSync(path);
+    throw error;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+// Stage package.json beside the original before replacing it. New files and
+// files restored during rollback always require an unoccupied destination.
+function change(root, name, before, after) {
+  verify(root, name, before);
+  if (!after) {
+    fs.unlinkSync(join(root, name));
+    return null;
+  }
+  const mode = Number((after.stat?.mode ?? before?.stat.mode ?? after.mode ?? 0o600n) & 0o777n);
+  if (!before) return create(root, name, after.data, mode);
+  const temp = '.ape-reporter-' + randomUUID() + '.tmp';
+  const staged = create(root, temp, after.data, mode);
+  try {
+    verify(root, temp, staged);
+    verify(root, name, before);
+    fs.renameSync(join(root, temp), join(root, name));
+    return staged;
+  } catch (error) {
+    verify(root, temp, staged);
+    fs.unlinkSync(join(root, temp));
+    throw error;
+  }
+}
+
+const sha = data => createHash('sha256').update(data).digest('hex');
+
+export async function setupReporter(args) {
+  const { values, tokens } = parseArgs({ args, tokens: true, options: {
+    target: { type: 'string' }, 'dry-run': { type: 'boolean' }, check: { type: 'boolean' },
+    yes: { type: 'boolean' }, undo: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+  } });
+  if (values.help) return console.log(help);
+  if (tokens.some(t => t.kind !== 'option') || new Set(tokens.map(t => t.name)).size !== tokens.length ||
+      [values.check, values['dry-run'], values.yes].filter(Boolean).length > 1 ||
+      (values.undo && values.check) || !(values.target ?? '.').trim()) throw new Error(help);
+  const root = resolve(values.target ?? '.');
+  const pkg = read(root, manifest);
+  const prior = read(root, receipt);
+  const copy = read(root, reporter);
+  if (!pkg || !isUtf8(pkg.data)) throw new Error('Expected an existing UTF-8 package.json.');
+  if (!prior && (values.undo || values.check)) throw new Error('No recorded reporter setup.');
+  if (!prior && copy) throw new Error('Refusing to replace an existing ' + reporter);
+  const text = pkg.data.toString('utf8');
+  const end = scriptEnd(text, !!prior);
+  const original = prior ? Buffer.from(text.slice(0, end - flag.length) + text.slice(end)) : pkg.data;
+  const installed = prior ? pkg.data : Buffer.from(text.slice(0, end) + flag + text.slice(end));
+  if (installed.length > sizeLimit) throw new Error('Updated package.json would exceed 1 MiB.');
+  // The installed file may travel with the project. Include the same
+  // license as the standalone download, without a dependency on APE.
+  const content = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8').trimEnd();
+  const source = Buffer.from(content('./reporter.mjs') + '\n\n/*\n' + content('./LICENSE') + '\n*/\n');
+  const record = Buffer.from(JSON.stringify({
+    version: 1, original: sha(original), installed: sha(installed), reporter: sha(source),
+  }, null, 2) + '\n');
+  if (prior) {
+    if (!copy?.data.equals(source) || !prior.data.equals(record)) {
+      throw new Error('Reporter setup changed. Review local edits and verify the APE version.');
+    }
+    if (!values.undo) return console.log('Verified the reporter, receipt and npm test script.');
+  }
+  const plan = values.undo ? [
+    [manifest, pkg, { data: original }], [reporter, copy, null], [receipt, prior, null],
+  ] : [
+    [reporter, null, { data: source, mode: 0o600n | (pkg.stat.mode & 0o044n) }],
+    [receipt, null, { data: record }], [manifest, pkg, { data: installed }],
+  ];
+  for (const [name, before] of plan) {
+    if (before && !(before.stat.mode & 0o222n)) throw new Error('Read-only file at ' + name);
+  }
+  console.log('Project', root);
+  console.log(values.undo ? 'Remove' : 'Create', reporter, 'and', receipt);
+  console.log('Set package.json scripts.test to', values.undo ? command : command + flag);
+  if (!values.undo) console.log('This hides ordinary passing test lines for everyone running npm test here.');
+  if (!values.yes) return console.log('Preview only. Pass --yes to apply.');
+  const done = [];
+  try {
+    for (const [name, before, after] of plan) {
+      done.push([name, change(root, name, before, after), before]);
+    }
+    for (const [name, expected] of done) verify(root, name, expected);
+  } catch (error) {
+    for (const step of done.reverse()) {
+      try { change(root, ...step); }
+      catch { console.error('Review interrupted reporter setup at', step[0]); }
+    }
+    throw error;
+  }
+  console.log(values.undo ? 'Restored the original test script.' : 'Reporter ready for npm test.');
+}

@@ -51,6 +51,21 @@ try {
   }
   run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
+  const packageFile = join(cwd, 'package.json');
+  const plain = '{"scripts":{"test":"node --test"}}\n';
+  await writeFile(packageFile, plain);
+  run('reporter');
+  assert.deepEqual(await readdir(cwd), ['package.json']);
+  assert.equal(await readFile(packageFile, 'utf8'), plain);
+  run('reporter', '--yes');
+  run('reporter', '--check');
+  assert.equal(JSON.parse(await readFile(packageFile, 'utf8')).scripts.test,
+    'node --test --test-reporter=./ape-reporter.mjs');
+  assert.deepEqual(await readFile(join(cwd, 'ape-reporter.mjs')),
+    await readFile(new URL('../docs/reporter/reporter.mjs', import.meta.url)));
+  run('reporter', '--undo', '--yes');
+  assert.deepEqual(await readdir(cwd), ['package.json']);
+  assert.equal(await readFile(packageFile, 'utf8'), plain);
   // Exercise package resolution using the README's project command.
   const project = await mkdtemp(join(dir, 'node tests-'));
   const modules = join(project, 'node_modules');

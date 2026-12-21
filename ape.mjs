@@ -45,7 +45,15 @@ async function accept(args) {
   process.stdout.write(result.text);
 }
 
-if (process.argv[2] === 'accept') {
+if (process.argv[2] === 'reporter') {
+  try {
+    const { setupReporter } = await import('./reporter-setup.mjs');
+    await setupReporter(process.argv.slice(3));
+  } catch (error) {
+    process.exitCode = 2;
+    console.error(error.message);
+  }
+} else if (process.argv[2] === 'accept') {
   try {
     await accept(process.argv.slice(3));
   } catch {
@@ -56,6 +64,7 @@ if (process.argv[2] === 'accept') {
   await import('./install.mjs');
   if (process.argv.length === 3 && ['--help', '-h'].includes(process.argv[2])) {
     console.log('\nCheck a final reply before retrying with ape accept --json name:string,count:integer.\n' +
-      'Use ape accept --help for the required fields and exit codes.');
+      'Use ape accept --help for the required fields and exit codes.\n' +
+      'Preview shorter Node.js test reports with ape reporter. See ape reporter --help for setup and undo.');
   }
 }
