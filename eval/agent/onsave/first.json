@@ -1,0 +1,982 @@
+[
+  {
+    "id": "onsave-code-01",
+    "workload": "code",
+    "request": "Fix and save src/weather/rain.js and run the tests. Our rain gauge starts at zero and sometimes resets. Readings of 7, 2 and 4 mm mean 11 mm of rain, but the report loses the first 2 mm after the reset. Each drop in the counter starts a new total from zero. Keep counting resets, and skip faulty readings and anything other than nonnegative whole millimeters. Leave the input untouched.",
+    "files": {
+      "src/weather/rain.js": "function solve(input) {\n  let previous = 0;\n  let collected = 0;\n  let resets = 0;\n\n  // Samples are already in time order. A faulty sensor may send a stale value.\n  for (const reading of input.readings) {\n    if (reading.faulty) continue;\n    const current = reading.mm;\n    if (!Number.isInteger(current) || current < 0) continue;\n\n    const growth = Math.max(0, current - previous);\n    if (current < previous) {\n      resets += 1;\n    }\n    collected += growth;\n    previous = current;\n  }\n  return { collected, resets };\n}\n",
+      "station.json": "{\"unit\":\"mm\",\"station\":\"West\"}\n",
+      "docs/field.md": "# Station access\n\nReturn the padlock key to the office.\n",
+      "shift.txt": "Read the gauges every morning.\n"
+    },
+    "file": "src/weather/rain.js",
+    "publicTests": [
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 7
+            },
+            {
+              "mm": 2
+            },
+            {
+              "mm": 4
+            }
+          ]
+        },
+        "expected": {
+          "collected": 11,
+          "resets": 1
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 0
+            },
+            {
+              "mm": 2
+            },
+            {
+              "mm": 4
+            },
+            {
+              "mm": 4
+            }
+          ]
+        },
+        "expected": {
+          "collected": 4,
+          "resets": 0
+        },
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 10
+            },
+            {
+              "mm": 0
+            },
+            {
+              "mm": 4
+            }
+          ]
+        },
+        "expected": {
+          "collected": 14,
+          "resets": 1
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 9
+            },
+            {
+              "mm": 8
+            },
+            {
+              "mm": 7
+            },
+            {
+              "mm": 6
+            }
+          ]
+        },
+        "expected": {
+          "collected": 30,
+          "resets": 3
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 15
+            },
+            {
+              "mm": 1
+            },
+            {
+              "mm": 1
+            },
+            {
+              "mm": 6
+            },
+            {
+              "mm": 0
+            },
+            {
+              "mm": 7
+            }
+          ]
+        },
+        "expected": {
+          "collected": 28,
+          "resets": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 5
+            },
+            {
+              "mm": 1,
+              "faulty": true
+            },
+            {
+              "mm": 7
+            }
+          ]
+        },
+        "expected": {
+          "collected": 7,
+          "resets": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 2
+            },
+            {
+              "mm": 3.4
+            },
+            {
+              "mm": -5
+            },
+            {
+              "mm": "10"
+            },
+            {
+              "mm": 0
+            },
+            {
+              "mm": 3
+            }
+          ]
+        },
+        "expected": {
+          "collected": 5,
+          "resets": 1
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": []
+        },
+        "expected": {
+          "collected": 0,
+          "resets": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 43
+            }
+          ]
+        },
+        "expected": {
+          "collected": 43,
+          "resets": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "readings": [
+            {
+              "mm": 17
+            },
+            {
+              "mm": 25,
+              "faulty": true
+            },
+            {
+              "mm": 3
+            },
+            {
+              "mm": 3
+            },
+            {
+              "mm": 1
+            }
+          ]
+        },
+        "expected": {
+          "collected": 21,
+          "resets": 2
+        },
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  let previous = 0;\n  let collected = 0;\n  let resets = 0;\n\n  // Samples are already in time order. A faulty sensor may send a stale value.\n  for (const reading of input.readings) {\n    if (reading.faulty) continue;\n    const current = reading.mm;\n    if (!Number.isInteger(current) || current < 0) continue;\n\n    const growth = current < previous ? current : current - previous;\n    if (current < previous) {\n      resets += 1;\n    }\n    collected += growth;\n    previous = current;\n  }\n  return { collected, resets };\n}\n"
+  },
+  {
+    "id": "onsave-code-02",
+    "workload": "code",
+    "request": "Fix and save src/tickets/boxOffice.js. We charge full price for complimentary tickets. A price of zero cents is valid and still reserves the seats. Only use the standard rate for a missing, negative or noninteger price. Keep ignoring canceled sales and invalid quantities. Leave the ticket records unchanged.",
+    "files": {
+      "src/tickets/boxOffice.js": "function solve(input) {\n  let seats = 0;\n  let totalCents = 0;\n  for (const sale of input.tickets) {\n    if (sale.canceled) continue;\n    const quantity = sale.quantity;\n    if (!Number.isInteger(quantity) || quantity < 1) continue;\n\n    // A booking may specify a different price per seat for a promotion.\n    const valid = Number.isInteger(sale.cents) && sale.cents >= 0;\n    const price = (valid && sale.cents) || input.standard;\n    seats += quantity;\n    totalCents += price * quantity;\n  }\n  return { totalCents, seats };\n}\n",
+      "calendar.json": "{\"shows\":[\"Sat\",\"Sun\"]}\n",
+      "docs/ushers.md": "# Doors\n\nTurn down the lobby lights at curtain time.\n",
+      "hall.txt": "South Wing, second floor\n"
+    },
+    "file": "src/tickets/boxOffice.js",
+    "publicTests": [
+      {
+        "input": {
+          "standard": 750,
+          "tickets": [
+            {
+              "quantity": 2,
+              "cents": 0
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 0,
+          "seats": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 900,
+          "tickets": [
+            {
+              "quantity": 2
+            },
+            {
+              "quantity": 3,
+              "cents": 250
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 2550,
+          "seats": 5
+        },
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "standard": 600,
+          "tickets": [
+            {
+              "quantity": 1,
+              "cents": 600
+            },
+            {
+              "quantity": 1,
+              "cents": 0
+            },
+            {
+              "quantity": 2,
+              "cents": 300
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 1200,
+          "seats": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 925,
+          "tickets": [
+            {
+              "quantity": 1,
+              "cents": 0,
+              "canceled": true
+            },
+            {
+              "quantity": 2,
+              "cents": 0
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 0,
+          "seats": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 720,
+          "tickets": [
+            {
+              "quantity": 1,
+              "cents": "0"
+            },
+            {
+              "quantity": 1,
+              "cents": 4.7
+            },
+            {
+              "quantity": 1,
+              "cents": -5
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 2160,
+          "seats": 3
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 5,
+          "tickets": [
+            {
+              "quantity": 0
+            },
+            {
+              "quantity": -1
+            },
+            {
+              "quantity": 1.5
+            },
+            {
+              "quantity": "2"
+            },
+            {
+              "cents": 0
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 0,
+          "seats": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 0,
+          "tickets": [
+            {
+              "quantity": 2
+            },
+            {
+              "quantity": 1,
+              "cents": 80
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 80,
+          "seats": 3
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 850,
+          "tickets": [
+            {
+              "quantity": 2,
+              "cents": null
+            },
+            {
+              "quantity": 1,
+              "cents": 0
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 1700,
+          "seats": 3
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 600,
+          "tickets": []
+        },
+        "expected": {
+          "totalCents": 0,
+          "seats": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "standard": 450,
+          "tickets": [
+            {
+              "quantity": 1,
+              "cents": 0
+            },
+            {
+              "quantity": 2,
+              "cents": 1
+            },
+            {
+              "quantity": 3,
+              "cents": 10,
+              "canceled": true
+            }
+          ]
+        },
+        "expected": {
+          "totalCents": 2,
+          "seats": 3
+        },
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  let seats = 0;\n  let totalCents = 0;\n  for (const sale of input.tickets) {\n    if (sale.canceled) continue;\n    const quantity = sale.quantity;\n    if (!Number.isInteger(quantity) || quantity < 1) continue;\n\n    // A booking may specify a different price per seat for a promotion.\n    const valid = Number.isInteger(sale.cents) && sale.cents >= 0;\n    const price = valid ? sale.cents : input.standard;\n    seats += quantity;\n    totalCents += price * quantity;\n  }\n  return { totalCents, seats };\n}\n"
+  },
+  {
+    "id": "onsave-code-03",
+    "workload": "code",
+    "request": "Fix and save src/park/closures.js and run the tests. A trail that reopens at the exact minute my hike starts still appears as closed. Include only closures that overlap the hike for a positive length of time. Touching either endpoint is fine. Keep ignoring cleared or invalid intervals. Return each affected trail once, in the order its first overlapping closure appears in the input list. Keep the inputs unchanged.",
+    "files": {
+      "src/park/closures.js": "function solve(input) {\n  const trails = new Set();\n  const valid = span => Number.isInteger(span.start) &&\n    Number.isInteger(span.end) && span.start < span.end;\n\n  // Both hike times and park closures use minutes after midnight.\n  if (!valid(input)) return [];\n  for (const closure of input.closures) {\n    if (closure.cleared || !valid(closure)) continue;\n    const overlaps = closure.start <= input.end && closure.end >= input.start;\n    if (overlaps) trails.add(closure.trail);\n  }\n  return Array.from(trails);\n}\n",
+      "inventory.txt": "Signs are stored in the equipment room.\n",
+      "docs/ranger.md": "# Patrol routes\n\nStart at the visitor center.\n",
+      "map.json": "{\"scale\":5000,\"north\":\"up\"}\n"
+    },
+    "file": "src/park/closures.js",
+    "publicTests": [
+      {
+        "input": {
+          "start": 90,
+          "end": 120,
+          "closures": [
+            {
+              "trail": "Oak",
+              "start": 50,
+              "end": 90
+            },
+            {
+              "trail": "Beach",
+              "start": 98,
+              "end": 100
+            }
+          ]
+        },
+        "expected": [
+          "Beach"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 420,
+          "end": 500,
+          "closures": [
+            {
+              "trail": "Dune",
+              "start": 370,
+              "end": 410
+            },
+            {
+              "trail": "Rock",
+              "start": 490,
+              "end": 520
+            }
+          ]
+        },
+        "expected": [
+          "Rock"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "start": 50,
+          "end": 70,
+          "closures": [
+            {
+              "trail": "Fork",
+              "start": 70,
+              "end": 75
+            },
+            {
+              "trail": "Ford",
+              "start": 30,
+              "end": 50
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 50,
+          "end": 70,
+          "closures": [
+            {
+              "trail": "Fork",
+              "start": 69,
+              "end": 75
+            },
+            {
+              "trail": "Ford",
+              "start": 30,
+              "end": 51
+            }
+          ]
+        },
+        "expected": [
+          "Fork",
+          "Ford"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 90,
+          "end": 120,
+          "closures": [
+            {
+              "trail": "Elm",
+              "start": 80,
+              "end": 90
+            },
+            {
+              "trail": "Ash",
+              "start": 100,
+              "end": 110
+            },
+            {
+              "trail": "Elm",
+              "start": 90,
+              "end": 120
+            },
+            {
+              "trail": "Ash",
+              "start": 95,
+              "end": 115
+            }
+          ]
+        },
+        "expected": [
+          "Ash",
+          "Elm"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 60,
+          "end": 100,
+          "closures": [
+            {
+              "trail": "Hill",
+              "start": 50,
+              "end": 145,
+              "cleared": true
+            },
+            {
+              "trail": "Pass",
+              "start": 59,
+              "end": 101
+            },
+            {
+              "trail": "Spur",
+              "start": 60,
+              "end": 60
+            }
+          ]
+        },
+        "expected": [
+          "Pass"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 30,
+          "end": 60,
+          "closures": [
+            {
+              "trail": "Field",
+              "start": 40,
+              "end": 35
+            },
+            {
+              "trail": "Bend",
+              "start": 31.5,
+              "end": 50
+            },
+            {
+              "trail": "Ditch",
+              "start": "41",
+              "end": 60
+            },
+            {
+              "trail": "Glen",
+              "start": 35,
+              "end": 44
+            }
+          ]
+        },
+        "expected": [
+          "Glen"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 50,
+          "end": 50,
+          "closures": [
+            {
+              "trail": "Bay",
+              "start": 30,
+              "end": 70
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 33,
+          "end": 70,
+          "closures": []
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 0,
+          "end": 80,
+          "closures": [
+            {
+              "trail": "Loop",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "trail": "Cave",
+              "start": 79,
+              "end": 80
+            },
+            {
+              "trail": "Lake",
+              "start": 81,
+              "end": 90
+            }
+          ]
+        },
+        "expected": [
+          "Loop",
+          "Cave"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const trails = new Set();\n  const valid = span => Number.isInteger(span.start) &&\n    Number.isInteger(span.end) && span.start < span.end;\n\n  // Both hike times and park closures use minutes after midnight.\n  if (!valid(input)) return [];\n  for (const closure of input.closures) {\n    if (closure.cleared || !valid(closure)) continue;\n    const overlaps = closure.start < input.end && closure.end > input.start;\n    if (overlaps) trails.add(closure.trail);\n  }\n  return Array.from(trails);\n}\n"
+  },
+  {
+    "id": "onsave-code-04",
+    "workload": "code",
+    "request": "Fix and save src/library/shelf.js. Volume 10 comes before volume 2 on the shelf. Sort by series first as before, then by increasing numeric volume within each series. Keep duplicate copies in arrival order and preserve the original array. Keep skipping lost books and anything without a positive integer volume.",
+    "files": {
+      "src/library/shelf.js": "function solve(input) {\n  const available = input.books.filter(book =>\n    !book.lost && Number.isInteger(book.volume) && book.volume > 0);\n\n  // Group by the printed series name, ignoring case and surrounding whitespace.\n  // Keep the original inventory order for identical copies.\n  available.sort((left, right) => {\n    const a = left.series.trim().toLowerCase();\n    const b = right.series.trim().toLowerCase();\n    if (a < b) return -1;\n    if (a > b) return 1;\n    return String(left.volume).localeCompare(String(right.volume));\n  });\n\n  return available.map(book => book.id);\n}\n",
+      "reading.txt": "New releases arrive on Tuesday.\n",
+      "docs/depot.md": "# Deliveries\n\nUse the ramp on the west side.\n",
+      "printer.json": "{\"copies\":1,\"paper\":\"letter\"}\n"
+    },
+    "file": "src/library/shelf.js",
+    "publicTests": [
+      {
+        "input": {
+          "books": [
+            {
+              "id": "a",
+              "series": "Moon",
+              "volume": 10
+            },
+            {
+              "id": "b",
+              "series": "Moon",
+              "volume": 2
+            }
+          ]
+        },
+        "expected": [
+          "b",
+          "a"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "x",
+              "series": "Wind",
+              "volume": 3
+            },
+            {
+              "id": "y",
+              "series": "Cloud",
+              "volume": 4
+            }
+          ]
+        },
+        "expected": [
+          "y",
+          "x"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "books": [
+            {
+              "id": "z",
+              "series": "Train",
+              "volume": 12
+            },
+            {
+              "id": "a",
+              "series": " Train ",
+              "volume": 3
+            },
+            {
+              "id": "m",
+              "series": "train",
+              "volume": 1
+            }
+          ]
+        },
+        "expected": [
+          "m",
+          "a",
+          "z"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "b",
+              "series": "Ice",
+              "volume": 21
+            },
+            {
+              "id": "a",
+              "series": "Ice",
+              "volume": 21
+            },
+            {
+              "id": "y",
+              "series": "Ice",
+              "volume": 4
+            }
+          ]
+        },
+        "expected": [
+          "y",
+          "b",
+          "a"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "a",
+              "series": "Rose",
+              "volume": 1,
+              "lost": true
+            },
+            {
+              "id": "b",
+              "series": "Rose",
+              "volume": 0
+            },
+            {
+              "id": "c",
+              "series": "Rose",
+              "volume": 2.5
+            },
+            {
+              "id": "d",
+              "series": "Rose",
+              "volume": -3
+            },
+            {
+              "id": "e",
+              "series": "Rose",
+              "volume": "1"
+            },
+            {
+              "id": "f",
+              "series": "Rose",
+              "volume": 5
+            }
+          ]
+        },
+        "expected": [
+          "f"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "a",
+              "series": "Zone",
+              "volume": 1
+            },
+            {
+              "id": "b",
+              "series": "Zen",
+              "volume": 40
+            },
+            {
+              "id": "c",
+              "series": "Zone",
+              "volume": 11
+            },
+            {
+              "id": "d",
+              "series": "Zen",
+              "volume": 8
+            }
+          ]
+        },
+        "expected": [
+          "d",
+          "b",
+          "a",
+          "c"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": []
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "d",
+              "series": "Beam",
+              "volume": 11
+            },
+            {
+              "id": "c",
+              "series": "Beam",
+              "volume": 100
+            },
+            {
+              "id": "b",
+              "series": "Beam",
+              "volume": 9
+            },
+            {
+              "id": "a",
+              "series": "Beam",
+              "volume": 90
+            }
+          ]
+        },
+        "expected": [
+          "b",
+          "d",
+          "a",
+          "c"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "x",
+              "series": "Orchard",
+              "volume": 42
+            }
+          ]
+        },
+        "expected": [
+          "x"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "books": [
+            {
+              "id": "z",
+              "series": "Lake",
+              "volume": 1
+            },
+            {
+              "id": "b",
+              "series": "lake",
+              "volume": 1
+            },
+            {
+              "id": "y",
+              "series": "Apricot",
+              "volume": 7
+            },
+            {
+              "id": "w",
+              "series": "lake",
+              "volume": 100,
+              "lost": true
+            }
+          ]
+        },
+        "expected": [
+          "y",
+          "z",
+          "b"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const available = input.books.filter(book =>\n    !book.lost && Number.isInteger(book.volume) && book.volume > 0);\n\n  // Group by the printed series name, ignoring case and surrounding whitespace.\n  // Keep the original inventory order for identical copies.\n  available.sort((left, right) => {\n    const a = left.series.trim().toLowerCase();\n    const b = right.series.trim().toLowerCase();\n    if (a < b) return -1;\n    if (a > b) return 1;\n    return left.volume - right.volume;\n  });\n\n  return available.map(book => book.id);\n}\n"
+  }
+]

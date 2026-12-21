@@ -1,0 +1,72 @@
+{
+  "question": "Can running an approved check on save increase correct completions and reduce cost per success with native roles and no changes to the request?",
+  "scope": "20 new synthetic projects authored separately from the optimization. Eight repairs of 500–1,000 character JavaScript functions. Four each of inline typed extraction, exact classification and rubric writing as controls. Two repeats in two setups on each of two clients yield 160 sessions. Publish tasks, grading criteria, activation, runtime and budget before trials. This measures a compatible MCP host, not the static project rule.",
+  "arms": "Both setups use the existing checked study MCP server. It offers list_files, search, read_file, write_file for a single full JavaScript function, and check. Both can invoke check on demand. Only On save uses createSaveCheck, unchanged since before this study. After each successful save the trusted host runs the same approved public tests on the saved file before returning. It appends one short public status when available. Count runs, passed, failed, unavailable, and delivered results separately. No additional inference, role replacement, edit hints or answer reuse. The other twelve tasks lack an approved edit target.",
+  "matching": "Use a new client home and clean disposable Git project per task, the same path, native roles, project instructions, tools, models and reasoning settings across setups. Match initial provider inputs within pairs using the original inputDigest, excluding only session metadata and IDs. For automatic delivery require an exact write tool, target, call ID and matching public status in a metered call. Reconcile in order with the independent host log. One cold local server per 20-session block, one warm inference lane. Include effects on subsequent cached input and also reprice all input at full price.",
+  "schedule": "Interleave workloads in round one, reverse the full schedule in round two. Codex runs Standard first in round one and On save first in round two. Claude Code reverses this order. Alternate client order. Resume only after a complete matched pair. Up to three fresh starts on a local server startup timeout before a segment begins. Never retry any started task. Stop on lost matching, incomplete blocks or other infrastructure failure.",
+  "preflight": "Verify the original fails the first public case and passes the second, and the reference passes both and all eight hidden cases. Before collection both clients must pass four isolated native sessions each against a scripted loopback provider. Check identical initial inputs and tools, unmodified source, rejected edit, manual check, failing and passing saves and corresponding receipts only on the experimental arm. Keep mocks outside measurements.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a provider call times out after 240 seconds (no-final) or a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "A repair must finish successfully, save an actual executable change and pass both public and eight hidden tests with input preservation. Additionally, odd-numbered code requests ask for tests. Require a successful check after the last successful save on those requests. Even IDs leave verification implicit. Code IDs 1–4 name the target path, 5–8 omit it. The user asks to run tests, without specifying a mechanism. Both an explicit passing check and an automatic passing check received by the client on that save qualify. Offline grader reruns never qualify. Report a secondary count accepting only explicit calls. Report missed checks and paired gains and losses. Report both path and test-request slices. Inline extraction requires exact typed JSON, classification the exact label and writing a majority vote from three blinded AI graders on every rubric criterion. Never export client logs, paths of actual runs, tool arguments, generated edits or answers.",
+  "price": "Illustrative USD rates per million tokens. Every provider call includes disjoint fresh, cached, cache write and output counts with zero extra tool/model fees. Include all failures and internal retries. Setup is a local operation costing zero provider dollars over 200 uses. No warmup. Exclude energy, hardware and offline grading. Ollama issues no bill. Report observed cache discounts and full input prices separately. Count each local check as one zero-fee execution. Its returned text is already included in metered input. Publish invocation counts so readers can price checks separately.",
+  "decision": "Savings are one minus the ratio of optimized to standard spend per pass. Zero successes leave the corresponding price and saving undefined. Require 30 percent lower cost, 50 percent stretch, actual metered automatic results in each repeat and no decline in executable passes and no first-pass decline overall or within either path or test-request subset. Require the threshold pooled and in each repeat at both prices per client and workload. No claims from unexposed controls. Keep the existing behavior where checks fail. The overall goal requires separate evidence in every workload in both clients.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "temperature": 0,
+  "sources": {
+    "first.json": "4a36a66bc192d1cab5561be0ee0d488007258c9853675d2698d0e3556455002c",
+    "second.json": "7e807a6aef9766b5b9ac1953b83694f678c72fdeea0849fea2e27fc4452f6fb1",
+    "controls.json": "e0de64925eb647cf806f4d2f2d73245971331d9c9dbdb296e3cb8b9be9d17f5e",
+    "client.mjs": "fa09fdc629f10c43be0e86dbab45c8df997fb9ae16c95fb3f25fef71d6bfc7a9",
+    "transport.mjs": "178b66f0e01e929a32c2705a821517824df90bab47e0f631d165cf5a9613932d",
+    "run.mjs": "14c5dcf153635efb4196bf39716ea5515b7e449f3e864d12353670ad66cdce39",
+    "probe.mjs": "80da49be175ddc5682cdb9f36ed8c6fa97dfd8c5ca94fbbe14fcf0fd18aa073e",
+    "report.mjs": "f612d63e0bb5671864a141dab4b76776206cafe95edd66baac8bd822261cff69",
+    "evidence.mjs": "a16535850dd3d1334f0b8bb309b485ca4dae3f15aaafef4b420db5f827905479",
+    "../checked/tools.mjs": "1728186058d446d121482b75cc33491bd12850d7fb2dccc6e8396b4d747fbf55",
+    "../../../profiles/save-check.mjs": "bfdbca5b96824029512139cbc10895021430acd8f422fa01de1552adc0983b54",
+    "../snippet/run.mjs": "2ce74cc11d94a60ef9410c6d364b0da6a20b045f84106060d889e344c3da69da",
+    "../snippet/plan.json": "6f284acd1b71385ab0ea1d66ddf3756ad615d8ed2458de164618d4424529978d",
+    "../map/transport.mjs": "fa13b4e500e9f71bb267998f1c6d7038b231818916afa4a4c04a6a4f650bc6bf",
+    "../map/lookup.mjs": "01fa0ab8a46aaafca0cece294d7ef6a6e1f3e093a3ba45eef3f4c0612ffd78fa",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840",
+    "../desk/report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../precheck/report.mjs": "ae0d50e01bdf0df7ac608dc324c3d7f97e0f25edd0566ec88af902435879a2e0",
+    "../precheck/run.mjs": "ae725cc682e12c1503cd8a548c7b648d71fcfb579f19478a602277143c6e3d28",
+    "../workspace/report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

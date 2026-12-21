@@ -1,0 +1,110 @@
+[
+  {
+    "id": "onsave-code-05",
+    "workload": "code",
+    "request": "When I export a clip from the middle of a video, the captions stay on screen too long. Crop each caption to the clip, then measure both times from the start of the clip. Keep only positive overlaps, in the original order. Save the fix and run the tests.",
+    "files": {
+      "export.json": "{\n  \"size\": \"720p\",\n  \"format\": \"webm\"\n}\n",
+      "docs/captions.md": "# Captions\n\nAll times are in milliseconds. Editors can mute captions before export.\n",
+      "studio/trim.js": "function solve(input) {\n  const { captions, from, to } = input;\n  const visibleCaptions = [];\n  for (const cue of captions) {\n    if (cue.muted) continue;\n    const captionText = cue.text.trim();\n    if (captionText.length === 0) continue;\n\n    const start = Math.max(from, cue.start);\n    const end = Math.min(to, cue.end);\n    if (end <= start) continue;\n\n    visibleCaptions.push({\n      id: cue.id,\n      start: start - from,\n      end: end - cue.start,\n      text: captionText\n    });\n  }\n  return visibleCaptions;\n}\n",
+      "assets/fonts.txt": "Regular\nItalic\nBold\n"
+    },
+    "file": "studio/trim.js",
+    "publicTests": [
+      {"input":{"from":500,"to":3000,"captions":[{"id":"x","start":100,"end":1800,"text":"Hi"}]},"expected":[{"id":"x","start":0,"end":1300,"text":"Hi"}],"preserveInput":true},
+      {"input":{"from":0,"to":3000,"captions":[{"id":"x","start":0,"end":1000,"text":"One"}]},"expected":[{"id":"x","start":0,"end":1000,"text":"One"}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"from":100,"to":500,"captions":[{"id":"a","start":170,"end":250,"text":"  Bell  "}]},"expected":[{"id":"a","start":70,"end":150,"text":"Bell"}],"preserveInput":true},
+      {"input":{"from":400,"to":650,"captions":[{"id":"a","start":100,"end":700,"text":"Intro"},{"id":"b","start":520,"end":675,"text":"End"}]},"expected":[{"id":"a","start":0,"end":250,"text":"Intro"},{"id":"b","start":120,"end":250,"text":"End"}],"preserveInput":true},
+      {"input":{"from":20,"to":40,"captions":[{"id":"a","start":0,"end":20,"text":"Before"},{"id":"b","start":40,"end":60,"text":"After"},{"id":"c","start":30,"end":30,"text":"Empty"}]},"expected":[],"preserveInput":true},
+      {"input":{"from":0,"to":10,"captions":[{"id":"a","start":2,"end":7,"text":"Two"},{"id":"b","start":1,"end":8,"text":"One"}]},"expected":[{"id":"a","start":2,"end":7,"text":"Two"},{"id":"b","start":1,"end":8,"text":"One"}],"preserveInput":true},
+      {"input":{"from":200,"to":300,"captions":[{"id":"a","start":0,"end":275,"text":"Intro","muted":true},{"id":"b","start":260,"end":310,"text":" "},{"id":"c","start":240,"end":250,"text":"Echo"}]},"expected":[{"id":"c","start":40,"end":50,"text":"Echo"}],"preserveInput":true},
+      {"input":{"from":8000,"to":9000,"captions":[]},"expected":[],"preserveInput":true},
+      {"input":{"from":0,"to":500,"captions":[{"id":"a","start":600,"end":700,"text":"Next"},{"id":"b","start":499,"end":900,"text":"Stop"}]},"expected":[{"id":"b","start":499,"end":500,"text":"Stop"}],"preserveInput":true},
+      {"input":{"from":120,"to":360,"captions":[{"id":"a","start":120,"end":360,"text":"All"},{"id":"b","start":0,"end":121,"text":"First"}]},"expected":[{"id":"a","start":0,"end":240,"text":"All"},{"id":"b","start":0,"end":1,"text":"First"}],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { captions, from, to } = input;\n  const visibleCaptions = [];\n  for (const cue of captions) {\n    if (cue.muted) continue;\n    const captionText = cue.text.trim();\n    if (captionText.length === 0) continue;\n\n    const start = Math.max(from, cue.start);\n    const end = Math.min(to, cue.end);\n    if (end <= start) continue;\n\n    visibleCaptions.push({\n      id: cue.id,\n      start: start - from,\n      end: end - from,\n      text: captionText\n    });\n  }\n  return visibleCaptions;\n}\n"
+  },
+  {
+    "id": "onsave-code-06",
+    "workload": "code",
+    "request": "Our library puts the same reader on the waiting list twice if they request different copies of one title. Keep just the earliest active request for each reader on that title. Keep the existing queue order and waitlist limit. Fix this in the project and save it.",
+    "files": {
+      "docs/holds.md": "# Library holds\n\nStaff receive requests in submission order. A reader may accept any available copy of the requested title.\n",
+      "services/holds.js": "function solve(input) {\n  const { title, requests, limit } = input;\n  const waiting = [];\n  const seen = new Set();\n  for (const request of requests) {\n    if (waiting.length >= limit) break;\n    if (request.title !== title || request.cancelled) continue;\n    const readerKey = JSON.stringify([request.reader, request.copy]);\n    if (seen.has(readerKey)) continue;\n\n    seen.add(readerKey);\n    waiting.push({\n      reader: request.reader,\n      ticket: request.ticket,\n      position: waiting.length + 1\n    });\n  }\n  return waiting;\n}\n",
+      "library.json": "{\n  \"branch\": \"Main\",\n  \"locker\": true\n}\n",
+      "text/receipt.txt": "Collect your book at the front desk.\n"
+    },
+    "file": "services/holds.js",
+    "publicTests": [
+      {"input":{"title":"T","requests":[{"reader":"Jo","copy":1,"ticket":31,"title":"T"},{"reader":"Jo","copy":2,"ticket":32,"title":"T"},{"reader":"Lee","copy":1,"ticket":33,"title":"T"}],"limit":4},"expected":[{"reader":"Jo","ticket":31,"position":1},{"reader":"Lee","ticket":33,"position":2}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"Ana","copy":2,"ticket":10,"title":"T"},{"reader":"Mo","copy":3,"ticket":11,"title":"T"}],"limit":1},"expected":[{"reader":"Ana","ticket":10,"position":1}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"title":"T","requests":[{"reader":"Z","copy":1,"ticket":1,"title":"T"},{"reader":"Z","copy":3,"ticket":2,"title":"T"},{"reader":"K","copy":3,"ticket":3,"title":"T"},{"reader":"T","copy":2,"ticket":4,"title":"T"}],"limit":2},"expected":[{"reader":"Z","ticket":1,"position":1},{"reader":"K","ticket":3,"position":2}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"A","copy":3,"ticket":5,"title":"V"},{"reader":"B","copy":3,"ticket":6,"title":"T"},{"reader":"A","copy":2,"ticket":7,"title":"T"}],"limit":2},"expected":[{"reader":"B","ticket":6,"position":1},{"reader":"A","ticket":7,"position":2}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"E","copy":1,"ticket":10,"title":"T","cancelled":true},{"reader":"F","copy":1,"ticket":11,"title":"T"},{"reader":"E","copy":1,"ticket":12,"title":"T"},{"reader":"E","copy":2,"ticket":13,"title":"T"}],"limit":4},"expected":[{"reader":"F","ticket":11,"position":1},{"reader":"E","ticket":12,"position":2}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"A","copy":4,"ticket":20,"title":"T"},{"reader":"B","copy":4,"ticket":21,"title":"T"},{"reader":"C","copy":4,"ticket":22,"title":"T"}],"limit":4},"expected":[{"reader":"A","ticket":20,"position":1},{"reader":"B","ticket":21,"position":2},{"reader":"C","ticket":22,"position":3}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"B","copy":1,"ticket":15,"title":"T"},{"reader":"B","copy":1,"ticket":16,"title":"T"},{"reader":"B","copy":2,"ticket":17,"title":"T"}],"limit":4},"expected":[{"reader":"B","ticket":15,"position":1}],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"K","copy":1,"ticket":15,"title":"T"}],"limit":0},"expected":[],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"A","copy":1,"ticket":15,"title":"W"},{"reader":"B","copy":1,"ticket":16,"title":"T","cancelled":true}],"limit":3},"expected":[],"preserveInput":true},
+      {"input":{"title":"T","requests":[{"reader":"P","copy":5,"ticket":72,"title":"T"},{"reader":"R","copy":6,"ticket":32,"title":"T"},{"reader":"P","copy":7,"ticket":13,"title":"T"},{"reader":"J","copy":6,"ticket":15,"title":"T"}],"limit":3},"expected":[{"reader":"P","ticket":72,"position":1},{"reader":"R","ticket":32,"position":2},{"reader":"J","ticket":15,"position":3}],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { title, requests, limit } = input;\n  const waiting = [];\n  const seen = new Set();\n  for (const request of requests) {\n    if (waiting.length >= limit) break;\n    if (request.title !== title || request.cancelled) continue;\n    const readerKey = request.reader;\n    if (seen.has(readerKey)) continue;\n\n    seen.add(readerKey);\n    waiting.push({\n      reader: request.reader,\n      ticket: request.ticket,\n      position: waiting.length + 1\n    });\n  }\n  return waiting;\n}\n"
+  },
+  {
+    "id": "onsave-code-07",
+    "workload": "code",
+    "request": "Our club election tally ignores votes for the first name on the ballot. Give each ballot one vote for its highest ranked candidate who is still running. Skip unknown candidates and withdrawn ones. Save the fix in the project and run the tests.",
+    "files": {
+      "paper/heading.txt": "Autumn club election\nChoose candidates in order of preference.\n",
+      "ballot.json": "{\n  \"paperSize\": \"A4\",\n  \"columns\": 1\n}\n",
+      "lib/count.js": "function solve(input) {\n  const { candidates, ballots, withdrawn } = input;\n  const active = candidates.filter(name => !withdrawn.includes(name));\n  const totals = active.map(name => ({ name, votes: 0 }));\n  let exhausted = 0;\n  for (const ballot of ballots) {\n    let counted = false;\n    for (const name of ballot) {\n      const index = active.indexOf(name);\n      if (index <= 0) continue;\n      totals[index].votes++;\n      counted = true;\n      break;\n    }\n    if (!counted) exhausted++;\n  }\n  return { totals, exhausted };\n}\n",
+      "docs/counting.md": "# Counting desk\n\nEnter names exactly as printed. Mark a ballot as exhausted if none of its choices are still running.\n"
+    },
+    "file": "lib/count.js",
+    "publicTests": [
+      {"input":{"candidates":["Ali","Jan"],"ballots":[["Ali","Jan"],["Ali"],["Jan"]],"withdrawn":[]},"expected":{"totals":[{"name":"Ali","votes":2},{"name":"Jan","votes":1}],"exhausted":0},"preserveInput":true},
+      {"input":{"candidates":["Ali","Jan"],"ballots":[["Jan"],[]],"withdrawn":[]},"expected":{"totals":[{"name":"Ali","votes":0},{"name":"Jan","votes":1}],"exhausted":1},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"candidates":["A","B","C"],"ballots":[["A","B","C"],["A"],["C"]],"withdrawn":["A"]},"expected":{"totals":[{"name":"B","votes":1},{"name":"C","votes":1}],"exhausted":1},"preserveInput":true},
+      {"input":{"candidates":["C","B"],"ballots":[["X","C","B"],["Y","Z"],["B","C"]],"withdrawn":[]},"expected":{"totals":[{"name":"C","votes":1},{"name":"B","votes":1}],"exhausted":1},"preserveInput":true},
+      {"input":{"candidates":["Q"],"ballots":[["Q"],[],["Q"],["P"]],"withdrawn":[]},"expected":{"totals":[{"name":"Q","votes":2}],"exhausted":2},"preserveInput":true},
+      {"input":{"candidates":["X","Z"],"ballots":[["X","Z"],["Z"],[]],"withdrawn":["X","Z"]},"expected":{"totals":[],"exhausted":3},"preserveInput":true},
+      {"input":{"candidates":["E","F","G"],"ballots":[["G","E"],["G","F"],["F","E"],["E","G"]],"withdrawn":["F"]},"expected":{"totals":[{"name":"E","votes":2},{"name":"G","votes":2}],"exhausted":0},"preserveInput":true},
+      {"input":{"candidates":["D","B","C"],"ballots":[],"withdrawn":[]},"expected":{"totals":[{"name":"D","votes":0},{"name":"B","votes":0},{"name":"C","votes":0}],"exhausted":0},"preserveInput":true},
+      {"input":{"candidates":[],"ballots":[["A"],[]],"withdrawn":[]},"expected":{"totals":[],"exhausted":2},"preserveInput":true},
+      {"input":{"candidates":["U","J","Z"],"ballots":[["Z","J","U"],["X","J","U"],["U","J"],["Y"],[]],"withdrawn":["J"]},"expected":{"totals":[{"name":"U","votes":2},{"name":"Z","votes":1}],"exhausted":2},"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { candidates, ballots, withdrawn } = input;\n  const active = candidates.filter(name => !withdrawn.includes(name));\n  const totals = active.map(name => ({ name, votes: 0 }));\n  let exhausted = 0;\n  for (const ballot of ballots) {\n    let counted = false;\n    for (const name of ballot) {\n      const index = active.indexOf(name);\n      if (index < 0) continue;\n      totals[index].votes++;\n      counted = true;\n      break;\n    }\n    if (!counted) exhausted++;\n  }\n  return { totals, exhausted };\n}\n"
+  },
+  {
+    "id": "onsave-code-08",
+    "workload": "code",
+    "request": "My maze character can walk off the right edge and pop up on the next row, or go left into the previous row. Ignore moves that leave the grid and continue with the next move. Keep walls impassable. Start the path with the starting square, then append only successful moves. Save the fix in the project.",
+    "files": {
+      "game/move.js": "function solve(input) {\n  const { width, cells, start, moves } = input;\n  const deltas = {\n    left: -1,\n    right: 1,\n    up: -width,\n    down: width\n  };\n  let currentCell = start;\n  const path = [start];\n  for (const move of moves) {\n    if (!Object.hasOwn(deltas, move)) continue;\n    const nextCell = currentCell + deltas[move];\n    if (nextCell < 0 || nextCell >= cells.length) continue;\n    if (cells[nextCell] === '#') continue;\n    currentCell = nextCell;\n    path.push(currentCell);\n  }\n  return path;\n}\n",
+      "docs/grid.md": "# Maze grid\n\nNumber squares from zero across each row, starting at the top left. Each # is a wall and each dot is an open square.\n",
+      "sounds.json": "{\n  \"step\": \"click\",\n  \"win\": \"chime\"\n}\n",
+      "ui/menu.txt": "New game\nResume\nQuit\n"
+    },
+    "file": "game/move.js",
+    "publicTests": [
+      {"input":{"width":3,"cells":"......","start":2,"moves":["right","down"]},"expected":[2,5],"preserveInput":true},
+      {"input":{"width":3,"cells":"......","start":1,"moves":["right","down","left"]},"expected":[1,2,5,4],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"width":3,"cells":".........","start":3,"moves":["left","down","right"]},"expected":[3,6,7],"preserveInput":true},
+      {"input":{"width":2,"cells":"......","start":2,"moves":["left","left","right","right","up"]},"expected":[2,3,1],"preserveInput":true},
+      {"input":{"width":1,"cells":"...","start":1,"moves":["left","right","down","up","up","right"]},"expected":[1,2,1,0],"preserveInput":true},
+      {"input":{"width":4,"cells":".#.....#","start":2,"moves":["left","right","down","right","left","down"]},"expected":[2,3,2,6],"preserveInput":true},
+      {"input":{"width":2,"cells":"....","start":0,"moves":["left","up","right","up","down","right","down"]},"expected":[0,1,3],"preserveInput":true},
+      {"input":{"width":4,"cells":"....","start":3,"moves":["right","left","left","right"]},"expected":[3,2,1,2],"preserveInput":true},
+      {"input":{"width":3,"cells":"..#.#....","start":3,"moves":["wait","right","down","right","right","up"]},"expected":[3,6,7,8,5],"preserveInput":true},
+      {"input":{"width":1,"cells":".","start":0,"moves":["left","up","right","down"]},"expected":[0],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { width, cells, start, moves } = input;\n  const deltas = {\n    left: -1,\n    right: 1,\n    up: -width,\n    down: width\n  };\n  let currentCell = start;\n  const path = [start];\n  for (const move of moves) {\n    if (!Object.hasOwn(deltas, move)) continue;\n    const column = currentCell % width;\n    if (move === 'left' && column === 0) continue;\n    if (move === 'right' && column === width - 1) continue;\n    const nextCell = currentCell + deltas[move];\n    if (nextCell < 0 || nextCell >= cells.length) continue;\n    if (cells[nextCell] === '#') continue;\n    currentCell = nextCell;\n    path.push(currentCell);\n  }\n  return path;\n}\n"
+  }
+]

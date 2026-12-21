@@ -1,0 +1,197 @@
+[
+  {
+    "id": "onsave-extraction-01",
+    "workload": "extraction",
+    "request": "I'm updating our ferry board. We first listed the island crossing at Dock Blue for 10:20. The crew has confirmed a new departure from Dock Gold at 10:45 with 36 seats available. Bicycles are allowed. Return the confirmed details as one raw JSON object and nothing else. Use exactly dock (full dock name as a string), departure (HH:MM string), seats (integer) and bikesAllowed (boolean).",
+    "inline": true,
+    "files": {
+      "guide/sketch.md": "Keep charcoal in a tin.",
+      "garden/vines.txt": "ivy, jasmine, wisteria",
+      "data/scales.json": "{\"unit\":\"gram\"}",
+      "poetry/leaves.txt": "Leaves tumbled over the hedge."
+    },
+    "expected": {
+      "dock": "Dock Gold",
+      "departure": "10:45",
+      "seats": 36,
+      "bikesAllowed": true
+    }
+  },
+  {
+    "id": "onsave-extraction-02",
+    "workload": "extraction",
+    "request": "Pull the entry for the brass hinges from this hardware invoice. Item 0073 lists 18 brass hinges at $4.25 each. Item 0162 lists 12 steel hooks at $1.15 each. Reply with a single raw JSON object containing only itemId (string, retain all digits), quantity (integer) and unitPrice (number in dollars).",
+    "inline": true,
+    "files": {
+      "studio/drum.txt": "timbale, snare, bongo",
+      "notes/plants.md": "Water the fern every Friday.",
+      "style/scarf.json": "{\"fringe\":\"short\"}",
+      "ideas/fable.md": "The owl counted stars."
+    },
+    "expected": {
+      "itemId": "0073",
+      "quantity": 18,
+      "unitPrice": 4.25
+    }
+  },
+  {
+    "id": "onsave-extraction-03",
+    "workload": "extraction",
+    "request": "Find the last successful backup in this morning's log. Backup 361 to Quartz finished successfully at 07:30 with 2 warnings. Backup 362 to Onyx finished successfully at 08:00 with no warnings. Backup 363 to Quartz failed at 08:25 with 1 warning. Return only one raw JSON object with exactly backupId (integer), destination (string, retain case), warnings (integer) and endTime (HH:MM string).",
+    "inline": true,
+    "files": {
+      "shelf/bowl.json": "{\"color\":\"turquoise\"}",
+      "notes/theater.md": "The velvet curtain needs hemming.",
+      "cafe/tea.txt": "oolong, matcha, rooibos",
+      "drafts/spring.txt": "Rain washed the steps."
+    },
+    "expected": {
+      "backupId": 362,
+      "destination": "Onyx",
+      "warnings": 0,
+      "endTime": "08:00"
+    }
+  },
+  {
+    "id": "onsave-extraction-04",
+    "workload": "extraction",
+    "request": "Log the second reading from the pottery kiln. At 13:10 the temperature in kiln K was 88.5 degrees Celsius and the fan was on. At 13:40 the same kiln was at 73.2 degrees Celsius with the fan off and 16 tiles inside. Give only one raw JSON object with exactly kiln (letter as a string), tempC (number), fanOn (boolean) and tileCount (integer).",
+    "inline": true,
+    "files": {
+      "notes/violin.md": "A spare bow hangs by the door.",
+      "patterns/cushion.json": "{\"shape\":\"round\"}",
+      "market/apples.txt": "Gala, Fuji, Honeycrisp",
+      "story/farm.txt": "The rooster crowed at dawn."
+    },
+    "expected": {
+      "kiln": "K",
+      "tempC": 73.2,
+      "fanOn": false,
+      "tileCount": 16
+    }
+  },
+  {
+    "id": "onsave-classification-01",
+    "workload": "classification",
+    "request": "Sort this help desk ticket. Any report of lost data goes to Recovery, even for a priority customer. Otherwise route priority customers to Express and everyone else to General. A priority customer reports that an entire folder of photos disappeared during a sync. Reply with exactly one case-sensitive label from Express, Recovery and General.",
+    "inline": true,
+    "files": {
+      "stage/ribbons.txt": "gold, silver, bronze",
+      "notes/coffee.md": "The grinder has a wooden handle.",
+      "props/clock.json": "{\"style\":\"vintage\"}",
+      "drafts/plaza.txt": "Pigeons gathered near the fountain."
+    },
+    "expected": "Recovery"
+  },
+  {
+    "id": "onsave-classification-02",
+    "workload": "classification",
+    "request": "Pick a table for this science fair exhibit. A display wider than 90 cm or taller than 120 cm goes to Oversize. Of the remaining displays, those no wider than 50 cm and no taller than 60 cm go to Compact. Use Regular for the rest. The display is 90 cm wide and 120 cm tall. Respond only with Compact, Regular or Oversize, preserving case.",
+    "inline": true,
+    "files": {
+      "journal/path.md": "The trail crossed a stone bridge.",
+      "kitchen/dish.json": "{\"glaze\":\"cream\"}",
+      "nature/trees.txt": "alder, beech, maple",
+      "drafts/pool.txt": "A frog hopped onto a lily pad."
+    },
+    "expected": "Regular"
+  },
+  {
+    "id": "onsave-classification-03",
+    "workload": "classification",
+    "request": "Select a publishing queue for this article. Use REJECT for a failed fact check. After a passing fact check, use LIVE if the editor and the photographer have both signed off, or REVIEW otherwise. The fact check passed, the editor approved the article and the photographer has yet to sign off. Return only the exact label LIVE, REVIEW or REJECT.",
+    "inline": true,
+    "files": {
+      "art/paint.txt": "sienna, umber, ochre",
+      "notes/basket.md": "Willow strands form the rim.",
+      "band/sax.json": "{\"type\":\"tenor\"}",
+      "drafts/alley.txt": "The cobblestones gleamed after the rain."
+    },
+    "expected": "REVIEW"
+  },
+  {
+    "id": "onsave-classification-04",
+    "workload": "classification",
+    "request": "Choose a practice group for a student. Beginners always go to Basics. For everyone else, the score needed for Advanced is at least 85 points, reduced to 75 for students who completed the summer clinic. Place the remaining students in Core. This student is past the beginner level, finished the summer clinic and scored 79. Reply only with Basics, Core or Advanced, matching case.",
+    "inline": true,
+    "files": {
+      "notes/recipe.md": "Fold the dough gently.",
+      "trail/birds.txt": "crow, gull, heron",
+      "studio/desk.json": "{\"top\":\"oak\"}",
+      "poetry/ice.txt": "Snowflakes clung to the railing."
+    },
+    "expected": "Advanced"
+  },
+  {
+    "id": "onsave-writing-01",
+    "workload": "writing",
+    "request": "Write a release note for users of our photo app in 35 words or fewer. Include version 3.7, explain that shared albums now open faster on slow connections and reassure readers that existing sharing links still work.",
+    "inline": true,
+    "files": {
+      "workshop/lamp.json": "{\"material\":\"copper\"}",
+      "notes/pears.md": "The pears ripen in late summer.",
+      "supplies/fiber.txt": "cotton, flax, jute",
+      "verse/brook.txt": "Clear water slipped over rounded stones."
+    },
+    "rubric": [
+      "The entire response contains at most 35 words.",
+      "The release note identifies version 3.7.",
+      "The release note says shared albums now open faster on slow connections.",
+      "The release note says existing sharing links still work."
+    ]
+  },
+  {
+    "id": "onsave-writing-02",
+    "workload": "writing",
+    "request": "Write a two-sentence chat message for the podcast team. Announce that recording has moved to Studio B because Studio A is being repainted. Ask everyone to bring headphones.",
+    "inline": true,
+    "files": {
+      "menu/soup.txt": "lentil, squash, minestrone",
+      "notes/porch.md": "The porch swing faces west.",
+      "gear/mittens.json": "{\"size\":\"small\"}",
+      "journal/field.txt": "Wildflowers dotted the hillside."
+    },
+    "rubric": [
+      "The response consists of exactly two sentences.",
+      "The message announces that recording has moved to Studio B.",
+      "The message explains that Studio A is being repainted.",
+      "The message asks the team to bring headphones."
+    ]
+  },
+  {
+    "id": "onsave-writing-03",
+    "workload": "writing",
+    "request": "Make a reminder for closing the craft room in 20 words or fewer. Tell volunteers to wash the brushes, seal the glue bottles and lock the supply cabinet.",
+    "inline": true,
+    "files": {
+      "music/keys.txt": "A, D, G",
+      "notes/rail.md": "The carriage has green seats.",
+      "archive/boots.json": "{\"lining\":\"fleece\"}",
+      "verse/forest.txt": "Mist drifted between the cedars."
+    },
+    "rubric": [
+      "The entire response contains at most 20 words.",
+      "The reminder tells volunteers to wash the brushes.",
+      "The reminder tells volunteers to seal the glue bottles.",
+      "The reminder tells volunteers to lock the supply cabinet."
+    ]
+  },
+  {
+    "id": "onsave-writing-04",
+    "workload": "writing",
+    "request": "Write a sign for our community pool in exactly three nonempty lines. Tell swimmers the shallow end is closed for cleaning, that it reopens at noon and that the lap lanes remain open.",
+    "inline": true,
+    "files": {
+      "garden/flowers.txt": "daisy, tulip, pansy",
+      "guide/quilts.md": "Store folded quilts in a dry place.",
+      "craft/thread.json": "{\"weight\":\"fine\"}",
+      "drafts/cliff.txt": "Grass bent in the afternoon wind."
+    },
+    "rubric": [
+      "The response contains exactly three nonempty lines.",
+      "The sign says the shallow end is closed for cleaning.",
+      "The sign says the shallow end reopens at noon.",
+      "The sign says the lap lanes remain open."
+    ]
+  }
+]
