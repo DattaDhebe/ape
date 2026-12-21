@@ -110,6 +110,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**Does a reminder prevent full-file rewrites?** In [160 local project sessions](https://dattadhebe.github.io/ape/agents/#snippet), both clients could replace a unique snippet. All 65 write attempts still used full-file replacement. Codex completed 2 of 16 repairs with standard tools and 1 of 16 with a tip. Claude Code completed none under the full criteria. [Nine standard fixes passed the grader but skipped a requested check](eval/agent/snippet/README.md). The reminder stays disabled.
+
 **Did task-specific instructions meet the 30% goal?** Only for Claude Code repairs in the [384-session local comparison](https://dattadhebe.github.io/ape/agents/#steady). First passes rose from 7 to 12 of 24 and estimated cost per correct repair fell 47.9%. Writing fell from 8 to 4 passes. Codex saved an estimated 31.8% per correct task across the mix, but lost a repair in one round. [See all four repeats, including the wrong guide selection](eval/agent/steady/README.md). Setup keeps the default role.
 
 **Does showing a failing test help?** In [144 local sessions](https://dattadhebe.github.io/ape/agents/#precheck), Claude Code went from 2 to 4 correct repairs out of 12. The estimated cost per correct repair fell 66.3% with discounted cache reads. [Excluding one project erased that saving](eval/agent/precheck/README.md#how-much-did-one-repair-matter). Codex went from 7 to 5 correct repairs and cost 75.9% more per pass. The hook stays off.

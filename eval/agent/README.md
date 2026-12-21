@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Encouraging targeted edits after a full read
+
+In [160 local sessions](snippet/README.md), both setups offered full-file saves and exact replacements. The tip appeared on 24 of 32 Snippet repair attempts. Neither client used a targeted edit. Codex went from 2 to 1 completed repairs out of 16. Claude Code passed none, including six Standard attempts where the agent saved working code but omitted a requested check. [Compare saves, verification and costs](https://dattadhebe.github.io/ape/agents/#snippet). The reminder stays disabled.
+
 ## Checking a JSON reply before a real retry
 
 The [two-model study](handoff/README.md) covered 288 matched pairs with 651 metered calls. With Qwen2.5 Coder 7B, Codex needed 42 fewer retries and cleared the cost and accuracy checks for both structured workloads. Claude Code avoided 24 retries, but neither workload cleared 30%. Qwen3 4B needed few retries to begin with. Three unwrapped replies contained incorrect values. [Try a local check and compare both models](https://dattadhebe.github.io/ape/accept/#evidence).

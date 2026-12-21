@@ -51,6 +51,8 @@ const workspaceStudies = {
     typeof workspaceView === 'undefined' || !workspaceView.repeats ? null : steadyReport, 'Steady'],
   native: [typeof nativeReport === 'undefined' || !nativeReport?.selection || typeof nativeReport.sources !== 'boolean' ||
     typeof workspaceView === 'undefined' || !workspaceView.nativeSourceStatus ? null : nativeReport, 'Hook'],
+  snippet: [typeof snippetReport === 'undefined' || typeof workspaceView === 'undefined' ||
+    !workspaceView.hasSnippet?.(snippetReport) ? null : snippetReport, 'Snippet'],
   precheck: [typeof precheckReport === 'undefined' || !precheckReport?.results?.observed ||
     !precheckReport.results.cold || !precheckReport.qualifies ||
     typeof workspaceView === 'undefined' || !workspaceView.repairSubset ||
@@ -481,8 +483,8 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
       !Object.values(soloReport.results).every(view => view.codex.code.meetsTarget));
   badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
     eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') :
-    variant.value === 'precheck' && id !== 'code' ? 'Control' :
-    ['map', 'precheck'].includes(variant.value) ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
+    ['precheck', 'snippet'].includes(variant.value) && id !== 'code' ? 'Control' :
+    ['map', 'precheck', 'snippet'].includes(variant.value) ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
   badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
   if (retry) {
@@ -521,6 +523,17 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
     revisionView.annotate(panel, report, details);
   } else if (workspaceBaseline) {
     workspaceView.annotate(panel, report, workspaceBaseline);
+    if (variant.value === 'snippet') {
+      const reason = panel.querySelector('.reason');
+      reason.textContent = reason.textContent
+        .replace('This control workload receives no hook.', 'These requests have no approved edit target and receive no tip.')
+        .replace('No metered hook exposure', 'No metered tip')
+        .replace('on named requests', 'when the file was named')
+        .replace('on unnamed requests', 'when the file was unspecified')
+        .replace('on asked requests', 'when tests were requested')
+        .replace('on implicit requests', 'when tests were unspecified') ||
+        'At least one repeat missed the target. Check passes by request in the repair tables.';
+    }
     if (variant.value === 'linked' && linkedComparison.value === 'attachment' &&
         !report.optimized.attached && !report.optimized.unknownCalls) {
       const note = document.createElement('p');
@@ -749,7 +762,7 @@ function render() {
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = (agent === 'codex' ? 'Codex' : 'Claude Code') +
-    (['checked', 'linked', 'map'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
+    (['checked', 'linked', 'map', 'snippet'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
   const pipeline = ['json', 'contract'].includes(variant.value);
   const raw = variant.value === 'raw';
   const automatic = variant.value === 'automatic' || raw;
@@ -798,10 +811,11 @@ function render() {
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
     decision.textContent = name + ' · Inconclusive. Incomplete usage records prevent a full cost comparison. Keep the standard setup.';
-  } else if (variant.value === 'precheck') {
-    const { baseline, optimized, omissions } = reports.code;
+  } else if (['precheck', 'snippet'].includes(variant.value)) {
+    const { baseline, optimized, omissions = [] } = reports.code;
+    const inconclusive = Object.values(dataset).some(band => band[agent].code.inconclusive);
     const outcome = count ? 'Repairs met the local target at both prices.' :
-      reports.code.inconclusive ? 'The repair comparison is inconclusive.' : 'Repairs missed the local target.';
+      inconclusive ? 'The repair comparison is inconclusive.' : 'Repairs missed the local target.';
     const smallest = omissions.filter(row => row.savings !== null).sort((a, b) => a.savings - b.savings)[0];
     const sensitivity = count && smallest?.savings < 0.3 ?
       ' Excluding repair ' + smallest.omitted.slice(-2) + ' alone, the estimated cost per correct repair is ' +
@@ -873,6 +887,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    snippet: 'Each client attempted 20 projects twice per setup, for 160 sessions on local Qwen3 4B Instruct. ' +
+      'Each session allowed one attempt, up to eight calls and 2,048 generated tokens per call. ' +
+      'Estimates include tip tokens, tool turns and failures. Local setup over 200 uses and tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     precheck: 'Each client attempted 18 projects twice per setup, for 144 sessions on local Qwen3 4B Instruct. ' +
       'One session per attempt, up to eight calls and 2,048 generated tokens per call. All model calls, examples, tool turns and failures count. ' +
       'The local check and setup have no separate fee. ' +
@@ -1024,8 +1042,8 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     }
     if (id === 'try-json' || !id) variant.value = 'contract';
     render();
-    if (['map', 'precheck'].includes(id) && variant.value !== id) {
-      const study = id === 'map' ? 'Project path map' : 'First read';
+    if (['map', 'precheck', 'snippet'].includes(id) && variant.value !== id) {
+      const study = { map: 'Project path map', precheck: 'First read', snippet: 'Targeted edit reminder' }[id];
       decision.textContent = study + ' data is unavailable. Showing ' + variant.selectedOptions[0].textContent +
         '. ' + decision.textContent;
       syncViewHash();

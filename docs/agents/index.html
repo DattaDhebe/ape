@@ -9,12 +9,12 @@
   <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code on recorded local experiments.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/agents/">
   <link rel="stylesheet" href="style.css">
-  <script src="results.js?v=precheck" defer></script>
+  <script src="results.js?v=snippet" defer></script>
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
   <script src="retry.js" defer></script>
-  <script src="workspace.js?v=precheck" defer></script>
-  <script src="view.js?v=precheck" defer></script>
+  <script src="workspace.js?v=snippet" defer></script>
+  <script src="view.js?v=snippet" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="snippet">Workspace · Targeted edit reminder</option>
         <option value="precheck">Workspace · Failing example on first read</option>
         <option value="map">Workspace · Project path map</option>
         <option value="native">Workspace · Native prompt hook</option>
@@ -92,6 +93,7 @@
   <section id="workspace-info" hidden aria-labelledby="workspace-title">
     <div class="heading">
       <h2 id="workspace-title">What did the agent do in the project?</h2>
+      <a data-study="snippet" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/snippet">Read the study ↗</a>
       <a data-study="precheck" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/precheck/README.md">Read the study ↗</a>
       <a data-study="map" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/map/README.md">Read the study ↗</a>
       <a data-study="workspace" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
@@ -103,6 +105,8 @@
       <a data-study="steady" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/steady">Read the study ↗</a>
       <a data-study="linked" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/README.md">Read the study ↗</a>
     </div>
+    <p data-study="snippet" hidden><strong>Standard</strong> and <strong>Snippet</strong> can both save a whole file or replace one unique, exact match. In Snippet, the local project tool can add one tip about replacing just the faulty text on the first full read of an approved editable file. Project setup stays unchanged.</p>
+    <p data-study="snippet" hidden>Each client tried eight repairs and twelve unrelated requests twice per setup. Extraction, classification and writing use only the supplied request and serve as controls. <a href="https://github.com/DattaDhebe/ape/blob/b5233b97b5c912339e3ab0e1799b9fb16fb4e1cf/eval/agent/snippet/plan.json">See the frozen plan ↗</a></p>
     <p data-study="precheck" hidden><strong>Standard</strong> and <strong>Precheck</strong> start with the same instructions, request and tools. After the first full read of the affected code, Precheck can show one approved public example that failed on that exact file. The agent still has to save a fix. The installer stays unchanged.</p>
     <p data-study="precheck" hidden>Each client tried six repairs and twelve other tasks twice per setup. Only repairs have an approved example. The other tasks measure variation without a reminder. <a href="https://github.com/DattaDhebe/ape/blob/87443deacdc18aafd58bdd5a2a56957d82d998f5/eval/agent/precheck/plan.json">See the frozen plan ↗</a></p>
     <p data-study="map" hidden><strong>Standard</strong> keeps the default role and project instructions. <strong>Map</strong> lists the paths already available through <code>list_files</code> and suggests reading a relevant file directly. The list contains no file contents. <strong>Map + role</strong> also replaces the default role with a shorter one for the same five tools.</p>
@@ -145,7 +149,7 @@
         </select>
       </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -154,7 +158,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -170,6 +174,22 @@
           <tbody></tbody>
         </table>
         <p data-study="precheck" id="precheck-outcome" role="status" hidden></p>
+        <p data-study="snippet" id="snippet-outcome" role="status" hidden></p>
+        <p data-study="snippet" hidden>One session counts as one attempt. Average first input includes cached tokens. Missing usage makes known spend a lower bound. Cost per pass is undefined with missing usage or zero passes. Only recorded tool actions count.</p>
+        <div id="snippet-edits" data-study="snippet" hidden>
+          <table id="snippet-writes">
+            <caption>What did the agent try to save?</caption>
+            <thead><tr><th scope="col">Write calls</th><th scope="col">Standard</th><th scope="col">Snippet</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Every write counts, including repeated attempts. A targeted edit requires a unique match against the unchanged file from the last full read.</p>
+          <table id="snippet-slices">
+            <caption>Correct repairs by request</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Standard</th><th scope="col">Snippet</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Each request belongs to one row in each pair. Snippet needs at least 30% lower cost per correct repair at both prices, with no loss of passes in any group. These checks apply overall and in each repeat.</p>
+        </div>
         <p data-study="map" id="map-cost-note" role="status" hidden></p>
           <div data-study="guided steady native" hidden>
             <table id="guide-matched">
@@ -197,6 +217,22 @@
           </table>
           <p data-study="sources" hidden>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
           <p data-study="linked" hidden>“Delivery only” counts sessions that received the right file without a successful read or search. Other sessions can include both. We count each attachment once and charge its tokens on every call that received it. A wrong file disqualifies both file comparisons for that client.</p>
+        </div>
+        <div id="snippet-panel" data-study="snippet" hidden>
+          <table id="snippet-repairs">
+            <caption>How far did the repairs get?</caption>
+            <thead><tr><th scope="col">Repair sessions</th><th scope="col">Standard</th><th scope="col">Snippet</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="snippet-changes"></p>
+          <p>A tip counts only when a metered call included the original file and the tip. A correct repair must finish normally with a saved file that passes two public and eight hidden tests.</p>
+          <p>When the user asked for tests, the agent also had to run a passing check after its last save. “Missed required check” counts otherwise passing edits that lacked that verification.</p>
+          <table id="snippet-spend">
+            <caption>Repair outcomes · calls and estimated spend</caption>
+            <thead><tr><th scope="col">Outcome</th><th scope="col">Standard</th><th scope="col">Snippet</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Each row includes all metered calls for those repairs. Other failures include missed checks, failed hidden tests and incomplete delivery. Interrupted sessions show only known charges.</p>
         </div>
         <div id="precheck-panel" data-study="precheck" hidden>
           <table id="precheck-repairs">

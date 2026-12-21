@@ -36,6 +36,7 @@ import { published as verifiedWorkspace } from '../eval/agent/workspace/evidence
 import { published as verifiedSources } from '../eval/agent/sources/evidence.mjs';
 import { published as verifiedDesk } from '../eval/agent/desk/evidence.mjs';
 import { published as verifiedPrecheck } from '../eval/agent/precheck/evidence.mjs';
+import { published as verifiedSnippet } from '../eval/agent/snippet/evidence.mjs';
 import { published as verifiedMap } from '../eval/agent/map/evidence.mjs';
 import { published as verifiedNative } from '../eval/agent/native/evidence.mjs';
 import { published as verifiedSteady } from '../eval/agent/steady/evidence.mjs';
@@ -160,7 +161,7 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry, verifiedWorkspace, verifiedSources, verifiedDesk, verifiedChecked, verifiedGuided, verifiedLinked, verifiedSteady, verifiedNative, verifiedMap, verifiedPrecheck };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry, verifiedWorkspace, verifiedSources, verifiedDesk, verifiedChecked, verifiedGuided, verifiedLinked, verifiedSteady, verifiedNative, verifiedMap, verifiedPrecheck, verifiedSnippet };
 
 export async function browserRevision() {
   const body = (await readText(new URL('../profiles/revision.mjs', import.meta.url)))
@@ -291,6 +292,7 @@ export async function agentScript() {
     'const sourcesReport = ' + JSON.stringify(await verifiedSources()) + ';\n' +
     'const deskReport = ' + JSON.stringify(await verifiedDesk()) + ';\n' +
     'const precheckReport = ' + JSON.stringify(await verifiedPrecheck()) + ';\n' +
+    'const snippetReport = ' + JSON.stringify(await verifiedSnippet()) + ';\n' +
     'const mapReport = ' + JSON.stringify(await verifiedMap()) + ';\n' +
     'const nativeReport = ' + JSON.stringify(await verifiedNative()) + ';\n' +
     // The original replies have the same charges. The view reconstructs

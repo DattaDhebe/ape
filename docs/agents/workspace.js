@@ -63,11 +63,54 @@ const workspaceView = (() => {
     return 'Repair sessions · ' + first + last + (missing ? ' Missing tool history in ' + missing + '.' : '');
   }
 
+  function hasSnippet(report) {
+    return !!report?.qualifies && ['observed', 'cold'].every(mode => ['codex', 'claude'].every(agent => {
+      const groups = report.results?.[mode]?.[agent];
+      const code = groups?.code;
+      return ['code', 'classification', 'extraction', 'writing'].every(id => groups?.[id]?.byRepeat?.length === 2) &&
+        [code, ...code.byRepeat].every(row => [row.baseline, row.optimized].every(r => r?.edits && r.costs));
+    }));
+  }
+
+  function snippetRows(repairSum) {
+    const edits = key => repairSum(r => r.edits[key]);
+    const split = (label, key) => {
+      const total = repairSum(r => r.edits[key].attempts);
+      const passed = repairSum(r => r.edits[key].first);
+      return [label, passed.map((n, i) => n + '/' + total[i]), String];
+    };
+    return {
+      writes: [
+        ['Full saves', repairSum(r => r.edits.full - r.edits.fullRejected)],
+        ['Full writes rejected', edits('fullRejected')],
+        ['Targeted saves', repairSum(r => r.edits.partial - r.edits.rejected)],
+        ['Targeted edits rejected', edits('rejected')],
+        ['All write attempts', repairSum(r => r.edits.full + r.edits.partial)],
+      ],
+      slices: [
+        split('File named', 'named'), split('File unspecified', 'unnamed'),
+        split('Tests requested', 'asked'), split('Tests unspecified', 'implicit'),
+      ],
+      repairs: [
+        ['Attempts', repairSum(r => r.attempts)],
+        ['Tip shown', repairSum(r => r.shown)],
+        ['Saved an edit', repairSum(r => r.edited)],
+        ['Saved a targeted edit', edits('targeted')],
+        ['Correct with targeted edit', edits('targetedPass')],
+        ['Passed all ten tests', edits('executable')],
+        ['Passing check after save', edits('verified')],
+        ['Missed required check', edits('missedCheck')],
+        ['Correct repairs', repairSum(r => r.first)],
+      ],
+    };
+  }
+
   function breakdown(reports, scope, round, study = 'workspace') {
     const native = study === 'native';
     const guides = native || study === 'guided' || study === 'steady';
     const precheck = study === 'precheck';
-    const mixed = guides || ['desk', 'checked', 'linked', 'map', 'precheck'].includes(study);
+    const snippet = study === 'snippet';
+    const mixed = guides || precheck || snippet || ['desk', 'checked', 'linked', 'map'].includes(study);
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : study === 'map' && round === 'matched' ?
       groups.flatMap(g => g.byRepeat.filter(r => r.repeat <= 3)) :
@@ -100,8 +143,9 @@ const workspaceView = (() => {
       const unknown = sum(r => r.unknownCalls);
       return sum(r => r.variableCost).map((cost, i) => first[i] && !unknown[i] ? cost / first[i] : null);
     }
-    const includeRepairs = precheck && ['all', 'code'].includes(scope);
+    const includeRepairs = (precheck || snippet) && ['all', 'code'].includes(scope);
     const repairSum = field => sum(r => r.costs ? field(r) : 0);
+    const edits = includeRepairs && snippet ? snippetRows(repairSum) : null;
     const repairCosts = includeRepairs ? [
       ['Correct repair', 'correct'], ['No saved edit', 'noSave'], ['Failed public tests', 'failedPublic'],
       ['Other failed repair', 'other'], ['Interrupted', 'interrupted'],
@@ -130,7 +174,7 @@ const workspaceView = (() => {
         ['First passes', sum(r => r.first)],
         ...(mixed ? [
           ['Read or found content', sum(r => r.modelReads)],
-          ['Missed lookup', sum(r => r.noLookup)],
+          ...(!snippet ? [['Missed lookup', sum(r => r.noLookup)]] : []),
           [study === 'checked' ? 'Requested checks' : 'Ran checks', sum(r => r.checked)],
         ] : [[study === 'sources' ? 'No lookup credit' : 'No content read', sum(r => r.noLookup)]]),
         ['Edited a file', sum(r => r.edited)],
@@ -139,18 +183,20 @@ const workspaceView = (() => {
         ...(mixed ? [
           ['Avg. first input', firstInput(), n => n === null ? '—' : number(n)],
           ['Metered calls', sum(r => r.calls)],
-          [study === 'map' || precheck ? 'Sessions with unknown usage' : 'Unverified calls', sum(r => r.unknownCalls)],
+          [study === 'map' || precheck || snippet ? 'Sessions with unknown usage' : 'Unverified calls', sum(r => r.unknownCalls)],
         ] : [['Model calls', sum(r => r.calls)]]),
         ['Fresh input tokens', sum(r => r.input)],
         ['Cache reads', sum(r => r.cacheRead)],
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
         [mixed ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
-        ...(['linked', 'steady', 'native', 'map', 'precheck'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
+        ...(['linked', 'steady', 'native', 'map', 'precheck', 'snippet'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
       ],
       repairCosts,
       changes: includeRepairs ? [repairSum(r => r.gained)[1], repairSum(r => r.lost)[1]] : [],
-      repairs: includeRepairs ? [
+      writes: edits?.writes ?? [],
+      slices: edits?.slices ?? [],
+      repairs: edits ? edits.repairs : includeRepairs ? [
         ['Attempts', repairSum(r => r.attempts)],
         ['Example shown', sum(r => r.shown)],
         ['Saved an edit', sum(r => r.edited)],
@@ -167,7 +213,7 @@ const workspaceView = (() => {
         ['Document unconfirmed', sum(r => r.missedSource)],
         ['Original code read', sum(r => r.required ? 0 : r.consulted)],
       ] : [],
-      subsets: mixed ? [
+      subsets: mixed && !snippet ? [
         ['Self-contained', passes('inlinePassed', 'inline'), String],
         ['Needs a file', passes('filePassed', 'fileTasks'), String],
       ] : [],
@@ -226,7 +272,7 @@ const workspaceView = (() => {
 
   function repeats(study) {
     const round = document.getElementById('workspace-round');
-    const two = study === 'precheck';
+    const two = study === 'precheck' || study === 'snippet';
     const third = round.querySelector('[value="3"]');
     if (!two && !third) round.add(new Option('3', '3'));
     if (two && third) {
@@ -256,22 +302,27 @@ const workspaceView = (() => {
     for (const header of info.querySelectorAll('.route-grid thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, sources, repairs, repairCosts, changes, subsets, actions, feedback, outcomes, guided, pairs, delivery, spend } =
+    const { usage, files, sources, repairs, repairCosts, changes, writes, slices, subsets, actions, feedback, outcomes, guided, pairs, delivery, spend } =
       breakdown(reports, scope.value, round.value, study);
     const note = document.getElementById('save-outcomes');
     note.textContent = outcomes;
     note.hidden = !outcomes;
     fill('workspace-usage', usage);
     if (files.length) fill('workspace-files', files);
-    if (study === 'precheck') {
-      document.getElementById('precheck-panel').hidden = !repairs.length;
-      if (repairs.length) {
-        fill('precheck-repairs', repairs);
-        const costs = repairCosts.map(([label, calls, spends]) => [label,
-          calls.map((n, i) => number(n) + ' · ' + dollars(spends[i])), String]);
-        fill('precheck-spend', costs);
-        document.getElementById('precheck-changes').textContent = 'On the same tasks in the same repeats, Precheck gained ' +
-          number(changes[0]) + ' correct repairs and lost ' + number(changes[1]) + ' compared with Standard.';
+    const repairStudy = study === 'precheck' || study === 'snippet';
+    if (repairStudy) document.getElementById(study + '-panel').hidden = !repairs.length;
+    if (study === 'snippet') document.getElementById('snippet-edits').hidden = !repairs.length;
+    if (repairs.length) {
+      fill(study + '-repairs', repairs);
+      const costs = repairCosts.map(([name, calls, spends]) => [name,
+        calls.map((n, i) => number(n) + ' · ' + dollars(spends[i])), String]);
+      fill(study + '-spend', costs);
+      document.getElementById(study + '-changes').textContent = 'On the same tasks in the same repeats, ' + label + ' gained ' +
+        number(changes[0]) + ' correct repairs and lost ' + number(changes[1]) + ' compared with Standard.';
+      if (study === 'snippet') {
+        fill('snippet-writes', writes);
+        fill('snippet-slices', slices);
+      } else {
         const details = document.getElementById('precheck-sensitivity');
         details.hidden = round.value !== 'all';
         if (!details.hidden) {
@@ -283,10 +334,10 @@ const workspaceView = (() => {
         }
       }
     }
-    if (sources.length) {
-      fill('map-sources', sources);
+    if (sources.length) fill('map-sources', sources);
+    if (study === 'map' || repairStudy) {
       const [a, b] = usage.at(-1)[1];
-      const note = document.getElementById(study === 'precheck' ? 'precheck-outcome' : 'map-cost-note');
+      const note = document.getElementById(repairStudy ? study + '-outcome' : 'map-cost-note');
       const matched = round.value === 'matched';
       const estimate = !a || b === null ? 'Cost change is undefined for this selection.' :
         'Estimated cost per pass ' + (Math.abs(b / a - 1) < 0.0005 ? 'changed by less than 0.1%.' :
@@ -294,8 +345,8 @@ const workspaceView = (() => {
       const split = ['all', '4'].includes(round.value) && Object.values(reports).some(g => g.splitPath);
       const caveat = scope.value === 'all' ? ' This includes controls and cannot establish a saving on repairs.' :
         scope.value === 'code' ? ' All repair attempts count, including those without a reminder.' :
-        ' Control tasks received no example. Differences may reflect cache history or generation.';
-      note.textContent = estimate + (study === 'precheck' ? caveat : matched ?
+        ' Control tasks receive no reminder. Differences may reflect cache history or generation.';
+      note.textContent = estimate + (repairStudy ? caveat : matched ?
         ' Repeats 1–3 exclude the interrupted round. Their cold starts and setup order are unbalanced.' :
         split ? ' This comparison is inconclusive because project paths changed in repeat four.' : '');
     }
@@ -346,5 +397,5 @@ const workspaceView = (() => {
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { checkedPair, linkedPair, mapPair, repairSubset, linkedAuditRows, auditRows, guidedDecision, nativeSourceStatus, breakdown, repeats, show, annotate };
+  return { checkedPair, linkedPair, mapPair, repairSubset, hasSnippet, linkedAuditRows, auditRows, guidedDecision, nativeSourceStatus, breakdown, repeats, show, annotate };
 })();
