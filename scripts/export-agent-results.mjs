@@ -38,6 +38,7 @@ import { published as verifiedDesk } from '../eval/agent/desk/evidence.mjs';
 import { published as verifiedPrecheck } from '../eval/agent/precheck/evidence.mjs';
 import { published as verifiedSnippet } from '../eval/agent/snippet/evidence.mjs';
 import { published as verifiedOnSave } from '../eval/agent/onsave/evidence.mjs';
+import { published as verifiedCompact } from '../eval/agent/compact/evidence.mjs';
 import { published as verifiedMap } from '../eval/agent/map/evidence.mjs';
 import { published as verifiedNative } from '../eval/agent/native/evidence.mjs';
 import { published as verifiedSteady } from '../eval/agent/steady/evidence.mjs';
@@ -294,6 +295,7 @@ export async function agentScript() {
     'const deskReport = ' + JSON.stringify(await verifiedDesk()) + ';\n' +
     'const precheckReport = ' + JSON.stringify(await verifiedPrecheck()) + ';\n' +
     'const onsaveReport = ' + JSON.stringify(await verifiedOnSave()) + ';\n' +
+    'const compactReport = ' + JSON.stringify(await verifiedCompact()) + ';\n' +
     'const snippetReport = ' + JSON.stringify(await verifiedSnippet()) + ';\n' +
     'const mapReport = ' + JSON.stringify(await verifiedMap()) + ';\n' +
     'const nativeReport = ' + JSON.stringify(await verifiedNative()) + ';\n' +

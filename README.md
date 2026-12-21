@@ -116,6 +116,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**Do shorter instructions always cost less?** In [160 sessions with a task-specific role](https://dattadhebe.github.io/ape/agents/#compact), Codex received 36.2% fewer tokens on the opening calls. Lower cache reuse made those inputs 14.3% more expensive at the study rates. Correct repairs fell from 5 to 4 of 16 in Codex and from 10 to 8 in Claude Code. [See which tasks improved and why the role stays off](eval/agent/compact/README.md).
+
 **Should the agent run tests after every save?** In [160 local sessions](https://dattadhebe.github.io/ape/agents/#onsave), automatic checks raised estimated cost per correct repair by 23.8% for Codex and 119.5% for Claude Code. Codex completed 6 → 7 of 16 repairs and Claude Code completed 5 → 4. [No session recovered after two consecutive failing saves](eval/agent/onsave/README.md#what-happened-after-consecutive-failures). Checks stay on demand.
 
 **Does a reminder prevent full-file rewrites?** In [160 local project sessions](https://dattadhebe.github.io/ape/agents/#snippet), both clients could replace a unique snippet. All 65 write attempts still used full-file replacement. Codex completed 2 of 16 repairs with standard tools and 1 of 16 with a tip. Claude Code completed none under the full criteria. [Nine standard fixes passed the grader but skipped a requested check](eval/agent/snippet/README.md). The reminder stays disabled.

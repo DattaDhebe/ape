@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Choosing shorter instructions from an ordinary request
+
+In [160 sessions and 456 metered calls](compact/README.md), a shorter role raised estimated cost per correct repair by 36.7% for Codex and 20.9% for Claude Code at discounted cache rates. Only one of eight repair projects activated the role. Both clients solved it twice with standard instructions and failed it twice with the shorter role. Claude Code writing improved from 2/8 to 6/8, including two passes with the wrong role. [Explore activation, costs and accuracy by repeat](https://dattadhebe.github.io/ape/agents/#compact). Project setup keeps the standard role.
+
 ## Running approved tests after each save
 
 Both agents kept their default roles in [160 fresh sessions](onsave/README.md). Codex completed 6 → 7 of 16 repairs and Claude Code completed 5 → 4. Estimated cost per completion rose 23.8% and 119.5% respectively. The 15 sessions with consecutive test failures used 107 model calls without a completed repair. [Compare automatic and manual verification](https://dattadhebe.github.io/ape/agents/#onsave). Automatic checks stay off.

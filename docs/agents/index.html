@@ -8,13 +8,13 @@
   <title>Agent benchmarks · Agent Prompt Engineer</title>
   <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code on recorded local experiments.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/agents/">
-  <link rel="stylesheet" href="style.css?v=onsave">
-  <script src="results.js?v=onsave" defer></script>
+  <link rel="stylesheet" href="style.css?v=compact">
+  <script src="results.js?v=compact" defer></script>
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
   <script src="retry.js" defer></script>
-  <script src="workspace.js?v=onsave" defer></script>
-  <script src="view.js?v=onsave" defer></script>
+  <script src="workspace.js?v=compact" defer></script>
+  <script src="view.js?v=compact" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="compact">Workspace · Compact role</option>
         <option value="onsave">Workspace · Check every save</option>
         <option value="snippet">Workspace · Targeted edit reminder</option>
         <option value="precheck">Workspace · Failing example on first read</option>
@@ -94,6 +95,7 @@
   <section id="workspace-info" hidden aria-labelledby="workspace-title">
     <div class="heading">
       <h2 id="workspace-title">What did the agent do in the project?</h2>
+      <a data-study="compact" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/compact">Read the study ↗</a>
       <a data-study="onsave" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/onsave">Read the study ↗</a>
       <a data-study="snippet" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/snippet">Read the study ↗</a>
       <a data-study="precheck" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/precheck/README.md">Read the study ↗</a>
@@ -107,6 +109,8 @@
       <a data-study="steady" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/steady">Read the study ↗</a>
       <a data-study="linked" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/README.md">Read the study ↗</a>
     </div>
+    <p data-study="compact" hidden><strong>Standard</strong> keeps the agent’s default role. <strong>Compact</strong> uses the request alone to select a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/compact.mjs">shorter role</a> for the task. If no role matches, the default stays active. Both setups keep the same request, project rules and five tools. Tests run only when the agent calls them.</p>
+    <p data-study="compact" hidden>All four workloads can use Compact. Eight projects need a JavaScript repair. Extraction, classification and writing each have two self-contained requests and two requiring a specific file. Only the isolated experiment permits this role change. <a href="https://github.com/DattaDhebe/ape/blob/09d3a26800aca5dd2cfe6b85a7aadce457f9d180/eval/agent/compact/plan.json">See the frozen plan ↗</a></p>
     <p data-study="onsave" hidden><strong>Standard</strong> and <strong>On save</strong> keep the agent’s default role, request, project rules and five tools. Both can run tests on demand. With On save, the local project tool also runs approved public tests after each successful save and returns a short result when available.</p>
     <p data-study="onsave" hidden>Eight projects require a code fix. The other twelve are controls covering extraction, classification and writing. They have no editable file. The installer stays unchanged. <a href="https://github.com/DattaDhebe/ape/blob/a4e565e50ec3e0467a97f4512c156fdfd031bb48/eval/agent/onsave/plan.json">See the frozen plan ↗</a></p>
     <p data-study="snippet" hidden><strong>Standard</strong> and <strong>Snippet</strong> can both save a whole file or replace one unique, exact match. In Snippet, the local project tool can add one tip about replacing just the faulty text on the first full read of an approved editable file. Project setup stays unchanged.</p>
@@ -153,7 +157,7 @@
         </select>
       </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome compact-repairs compact-writes compact-slices compact-changes compact-outcome">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -162,7 +166,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome compact-repairs compact-writes compact-slices compact-changes compact-outcome">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -178,6 +182,22 @@
           <tbody></tbody>
         </table>
         <p data-study="precheck" id="precheck-outcome" role="status" hidden></p>
+        <p data-study="compact" id="compact-outcome" role="status" hidden></p>
+        <p data-study="compact" hidden>Each session gets one attempt. Known spend includes failures and unchanged requests. With missing charges it gives a lower bound. Cost per pass is undefined with missing charges or zero passes.</p>
+        <div id="compact-edits" data-study="compact" hidden>
+          <table id="compact-writes">
+            <caption>What did the agent try to save?</caption>
+            <thead><tr><th scope="col">Write calls</th><th scope="col">Standard</th><th scope="col">Compact</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Both setups can save the full function or replace one exact match. Each recorded write counts, including rejected attempts and repeated edits.</p>
+          <table id="compact-slices">
+            <caption>Completed repairs by request</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Standard</th><th scope="col">Compact</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>The first four repairs name the file. Odd-numbered repairs request tests. Each repair appears in one row per pair. Compact must preserve the total number of working fixes and the completed requests in each group.</p>
+        </div>
         <p data-study="onsave" id="onsave-outcome" role="status" hidden></p>
         <p data-study="onsave" hidden>Each session counts once, even if the agent runs several checks or receives multiple results. A missing charge leaves only a minimum spend. Cost per pass is undefined with missing charges or zero passes.</p>
         <div id="onsave-detail" data-study="onsave" hidden>
@@ -231,6 +251,15 @@
           </table>
           <p data-study="sources" hidden>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
           <p data-study="linked" hidden>“Delivery only” counts sessions that received the right file without a successful read or search. Other sessions can include both. We count each attachment once and charge its tokens on every call that received it. A wrong file disqualifies both file comparisons for that client.</p>
+        </div>
+        <div id="compact-panel" data-study="compact" hidden>
+          <table id="compact-repairs">
+            <caption>How far did the repairs get?</caption>
+            <thead><tr><th scope="col">Repair sessions</th><th scope="col">Standard</th><th scope="col">Compact</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="compact-changes"></p>
+          <p>A working fix passes two public and eight hidden tests. A completed request also requires a normal finish and, when the user requested tests, a passing check after the final save. “Missed required check” counts working fixes without that verification.</p>
         </div>
         <div id="onsave-panel" data-study="onsave" hidden>
           <table id="onsave-repairs">
@@ -300,32 +329,35 @@
             <p id="precheck-effect" role="status"></p>
           </details>
         </div>
-        <div data-study="map precheck" hidden>
+        <div data-study="map precheck compact" hidden>
           <table id="map-sources">
             <caption>Did the model receive the right source?</caption>
             <thead><tr><th scope="col">Sessions</th><th scope="col">Standard</th><th scope="col">Map</th></tr></thead>
             <tbody></tbody>
           </table>
           <p>A document counts as verified when the model received a matching read or search hit from the required file. A pass also requires a correct answer. An interrupted session with no tool record counts as unconfirmed.</p>
-          <p>Self-contained requests need no lookup. Code is counted separately. Reading the original code is optional for scoring. A saved fix must pass two public and eight hidden tests.</p>
+          <p data-study="map precheck" hidden>Self-contained requests need no lookup. Code is counted separately. Reading the original code is optional for scoring. A saved fix must pass two public and eight hidden tests.</p>
+          <p data-study="compact" hidden>Reading the original code is tracked separately. Extraction needs exact typed JSON and classification needs the exact label. Writing requires a majority of three blinded AI reviewers on every criterion.</p>
         </div>
-        <div data-study="desk checked guided linked steady native map precheck" hidden>
+        <div data-study="desk checked guided linked steady native map precheck compact" hidden>
           <table id="workspace-subsets">
             <caption>First passes by source of information</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
             <tbody></tbody>
           </table>
+          <p data-study="compact" hidden>Repairs count as file tasks. A dash means the group is empty. Each workload needs at least 30% lower cost per pass at both prices and no decline in first passes in either group, overall and in each repeat.</p>
           <p data-study="desk" hidden>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
           <p data-study="precheck" hidden>Each repair requires a saved edit. Each other workload has two self-contained requests and two requiring a document. No example is approved on these control tasks. A dash means no tasks in the group.</p>
           <p data-study="checked linked native map" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
           <p data-study="guided steady" hidden>Each of six repairs required a saved change that passed two public and eight hidden tests. Each other workload had three self-contained requests and three requiring a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
         </div>
-        <div data-study="guided steady native" hidden>
+        <div data-study="guided steady native compact" hidden>
           <table id="workspace-guided">
             <caption>Guide use in project sessions</caption>
             <thead><tr><th scope="col">Sessions</th><th scope="col">Standard</th><th scope="col">Guided</th></tr></thead>
             <tbody></tbody>
           </table>
+          <p data-study="compact" hidden>“Role selected” counts sessions where a metered call included the shorter role. “Wrong role” counts selections for a different task. Each workload needs a selection in both repeats and no wrong roles.</p>
           <p data-study="guided steady" hidden>“Default role” counts every Standard session and every fallback. All count toward cost and accuracy. Each workload needs at least one guide selection in each repeat and no wrong guides.</p>
           <p data-study="native" hidden>“No reminder” includes all Standard sessions and all fallbacks. Each workload needs at least one reminder in every repeat, with no wrong tasks or mistaken assumptions about whether a document is needed. <span id="native-source-status"></span></p>
         </div>
@@ -375,12 +407,13 @@
         <p>The cards below show cost and accuracy on the project tasks. The separate audit can block both comparisons involving a file. It leaves Standard → Short unchanged.</p>
       </div>
     </div>
-    <div id="guide-review" data-study="guided steady native" hidden>
+    <div id="guide-review" data-study="guided steady native compact" hidden>
       <table id="guide-audit">
         <caption>Guide selection on separate held-out requests</caption>
         <thead><tr><th scope="col">Task</th><th scope="col">Total</th><th scope="col">Correct</th><th scope="col">Unchanged</th><th scope="col">Wrong</th></tr></thead>
         <tbody></tbody>
       </table>
+      <p data-study="compact" hidden>Compact reuses a separate audit of 96 requests. “Correct” means the role matched the intended task. “Unchanged” means the default role stayed active. All controls should stay unchanged. A wrong selection or a task category without a correct selection blocks rollout for both clients. This audit stays fixed across filters.</p>
       <p data-study="steady" hidden>On 48 requests with a known task, Steady selected 32 correct guides and kept the default role for 16. It left all 48 controls unchanged.</p>
       <p data-study="guided steady" hidden>“Correct” means the guide matched the intended task. “Unchanged” means the agent kept its default role. All controls should stay unchanged. This audit applies to both clients and stays fixed across filters.</p>
       <p data-study="guided steady" hidden>The cards below assess the project runs. Even if all four meet the target, a single wrong selection or a workload without a correct guide in this audit blocks rollout for both clients.</p>
