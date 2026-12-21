@@ -5,7 +5,7 @@ import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
 import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
-  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady, verifiedNative, verifiedMap } from '../scripts/export-agent-results.mjs';
+  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady, verifiedNative, verifiedMap, verifiedPrecheck } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all thirty-three comparison views', async () => {
+test('the demo includes all thirty-four comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady', 'native', 'map']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady', 'native', 'map', 'precheck']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
@@ -351,6 +351,43 @@ test('map dashboard preserves all three comparisons, source checks and price cha
               else assert.ok(cost !== null && Math.abs(cost - sum(r => r.variableCost) / passes) < 1e-12);
             }
           }
+        }
+      }
+    }
+  }
+});
+
+test('precheck page keeps controls separate from matched repair outcomes across both prices and repeats', async () => {
+  const { breakdown } = runInNewContext(await read('docs/agents/workspace.js') + '\nworkspaceView', {
+    number: String, dollars: String,
+  });
+  const html = await read('docs/agents/index.html');
+  for (const id of ['precheck-repairs', 'precheck-spend', 'precheck-outcome']) {
+    assert.ok(html.includes('id="' + id + '"'));
+  }
+  const report = await verifiedPrecheck();
+  const stored = runInNewContext(await read('docs/agents/results.js') + '\nJSON.stringify(precheckReport)');
+  assert.deepEqual(report, JSON.parse(stored));
+  for (const band of Object.values(report.results)) for (const tasks of Object.values(band)) {
+    for (const scope of ['all', ...Object.keys(tasks)]) for (const round of ['all', '1', '2']) {
+      const view = breakdown(tasks, scope, round, 'precheck');
+      const groups = (scope === 'all' ? Object.values(tasks) : [tasks[scope]])
+        .map(t => round === 'all' ? t : t.byRepeat[Number(round) - 1]);
+      for (const [i, arm] of ['baseline', 'optimized'].entries()) {
+        const sum = k => groups.reduce((n, g) => n + g[arm][k], 0);
+        const expected = !sum('first') || sum('unknownCalls') ? null : sum('variableCost') / sum('first');
+        assert.equal(view.usage.at(-1)[1][i], expected);
+        if (scope === 'all' || scope === 'code') {
+          const code = (round === 'all' ? tasks.code : tasks.code.byRepeat[Number(round) - 1])[arm];
+          const fields = ['attempts', 'shown', 'edited', 'checked', 'publicFailed', 'publicPassed', 'first', 'shownPassed'];
+          assert.deepEqual(Array.from(view.repairs, row => row[1][i]), fields.map(k => code[k]));
+          assert.equal(view.repairCosts.reduce((n, row) => n + row[1][i], 0), code.calls);
+          assert.ok(Math.abs(view.repairCosts.reduce((n, row) => n + row[2][i], 0) - code.variableCost) < 1e-12);
+          if (i) assert.deepEqual(Array.from(view.changes), [code.gained, code.lost]);
+        } else {
+          assert.equal(view.repairs.length + view.changes.length + view.repairCosts.length, 0);
+          assert.equal(sum('shown'), 0);
+          assert.equal(groups[0].meetsTarget, false);
         }
       }
     }

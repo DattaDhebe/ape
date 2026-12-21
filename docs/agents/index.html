@@ -9,12 +9,12 @@
   <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code on recorded local experiments.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/agents/">
   <link rel="stylesheet" href="style.css">
-  <script src="results.js?v=map" defer></script>
+  <script src="results.js?v=precheck" defer></script>
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
   <script src="retry.js" defer></script>
-  <script src="workspace.js?v=map" defer></script>
-  <script src="view.js?v=map" defer></script>
+  <script src="workspace.js?v=precheck" defer></script>
+  <script src="view.js?v=precheck" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="precheck">Workspace · Failing example on first read</option>
         <option value="map">Workspace · Project path map</option>
         <option value="native">Workspace · Native prompt hook</option>
         <option value="steady">Workspace · Steady role + JSON</option>
@@ -91,6 +92,7 @@
   <section id="workspace-info" hidden aria-labelledby="workspace-title">
     <div class="heading">
       <h2 id="workspace-title">What did the agent do in the project?</h2>
+      <a data-study="precheck" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/precheck/README.md">Read the study ↗</a>
       <a data-study="map" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/map/README.md">Read the study ↗</a>
       <a data-study="workspace" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
       <a data-study="sources" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/sources">Read the study ↗</a>
@@ -101,6 +103,8 @@
       <a data-study="steady" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/steady">Read the study ↗</a>
       <a data-study="linked" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/README.md">Read the study ↗</a>
     </div>
+    <p data-study="precheck" hidden><strong>Standard</strong> and <strong>Precheck</strong> start with the same instructions, request and tools. After the first full read of the affected code, Precheck can show one approved public example that failed on that exact file. The agent still has to save a fix. The installer stays unchanged.</p>
+    <p data-study="precheck" hidden>Each client tried six repairs and twelve other tasks twice per setup. Only repairs have an approved example. The other tasks measure variation without a reminder. <a href="https://github.com/DattaDhebe/ape/blob/87443deacdc18aafd58bdd5a2a56957d82d998f5/eval/agent/precheck/plan.json">See the frozen plan ↗</a></p>
     <p data-study="map" hidden><strong>Standard</strong> keeps the default role and project instructions. <strong>Map</strong> lists the paths already available through <code>list_files</code> and suggests reading a relevant file directly. The list contains no file contents. <strong>Map + role</strong> also replaces the default role with a shorter one for the same five tools.</p>
     <p data-study="map" hidden>Compare Standard → Map to isolate the path list and reading hint. Compare Map → Map + role to isolate the role change. This local experiment leaves the installer unchanged. <a href="https://github.com/DattaDhebe/ape/blob/600936a8f40d1ab93a2c550e56e735a347dc2304/eval/agent/map/plan.json">See the frozen experiment plan ↗</a></p>
     <p data-study="native" hidden><strong>Standard</strong> runs without a hook. <strong>Hook</strong> runs a local <a href="https://github.com/DattaDhebe/ape/blob/68a454aa722ed14ab79dad2c264f494e1c61bab2/profiles/task-hook.mjs">UserPromptSubmit hook</a> when the agent receives a request. It can add one fixed reminder, such as reading a named document first. Both setups keep the original request, default role, project rules, five tools and unedited reply.</p>
@@ -141,7 +145,7 @@
         </select>
       </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -150,7 +154,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -165,6 +169,7 @@
           <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
           <tbody></tbody>
         </table>
+        <p data-study="precheck" id="precheck-outcome" role="status" hidden></p>
         <p data-study="map" id="map-cost-note" role="status" hidden></p>
           <div data-study="guided steady native" hidden>
             <table id="guide-matched">
@@ -180,7 +185,7 @@
         <p data-study="desk" hidden>Each session counts as one attempt. Average first input includes all cached and fresh tokens on the initial call. Code repairs must pass executable tests on the saved edit. A missed lookup counts only when a non-code task required a file and the agent had no successful read or matching search. A session counts once for running checks, even if a check failed or ran more than once.</p>
         <p data-study="checked" hidden>Each session counts as one attempt. “Missed lookup” counts non-code tasks that required a file and had no successful read or matching search. “Requested checks” counts sessions where the agent called the check tool at least once. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Where charges are missing, known spend is a minimum and cost per pass is undefined.</p>
         <p data-study="guided steady native" hidden>One attempt per session. “Missed lookup” counts non-code requests that required a file and had no successful read or matching search. “Ran checks” counts sessions with at least one check. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Missing charges leave only a minimum spend and make cost per pass undefined.</p>
-        <p data-study="map" hidden>Each session counts as one attempt. A successful read or search counts as a lookup even for the wrong file. “Missed lookup” counts document tasks with a tool record but no successful lookup. Average first input includes cached and fresh tokens. With incomplete usage, recorded spend is a minimum and cost per pass is undefined.</p>
+        <p data-study="map precheck" hidden>Each session counts as one attempt. A successful read or search counts as a lookup even for the wrong file. “Missed lookup” counts document tasks with a tool record but no successful lookup. Average first input includes cached and fresh tokens. With incomplete usage, recorded spend is a minimum and cost per pass is undefined.</p>
         <p data-study="linked" hidden>Each session counts as one attempt. “Read or found content” counts sessions with a successful read or search. “Missed lookup” counts non-code tasks that needed a file but had neither a successful lookup nor the right attachment. Average first input includes cached and fresh tokens. A missing charge makes known spend a minimum and cost per pass unknown.</p>
       </div>
       <div>
@@ -193,7 +198,43 @@
           <p data-study="sources" hidden>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
           <p data-study="linked" hidden>“Delivery only” counts sessions that received the right file without a successful read or search. Other sessions can include both. We count each attachment once and charge its tokens on every call that received it. A wrong file disqualifies both file comparisons for that client.</p>
         </div>
-        <div data-study="map" hidden>
+        <div id="precheck-panel" data-study="precheck" hidden>
+          <table id="precheck-repairs">
+            <caption>How far did the repairs get?</caption>
+            <thead><tr><th scope="col">Repair sessions</th><th scope="col">Standard</th><th scope="col">Precheck</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="precheck-changes"></p>
+          <p>“Example shown” requires a metered response after the model received the example. The evaluator ran the public tests on the final saved edit, even when the agent skipped the check tool. A correct repair also had to pass eight hidden tests and finish normally.</p>
+          <table id="precheck-spend">
+            <caption>Repair outcomes · calls and estimated spend</caption>
+            <thead><tr><th scope="col">Outcome</th><th scope="col">Standard</th><th scope="col">Precheck</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Each row includes all metered calls for those repairs. “Other failed repair” includes public passes that failed hidden tests or delivery. Interrupted attempts show only known charges.</p>
+          <details id="precheck-sensitivity">
+            <summary>Did one repair drive the result?</summary>
+            <p>Exclude one project from both setups in both repeats to see how much it affects the estimate. These figures use the recorded calls. They do not simulate a different cache history or change the decision.</p>
+            <label class="cache">Repair to exclude
+              <select id="precheck-exclude" aria-controls="precheck-subset precheck-effect">
+                <option value="all">None · all six projects</option>
+                <option value="0">Repair 01</option>
+                <option value="1">Repair 02</option>
+                <option value="2">Repair 03</option>
+                <option value="3">Repair 04</option>
+                <option value="4">Repair 05</option>
+                <option value="5">Repair 06</option>
+              </select>
+            </label>
+            <table id="precheck-subset">
+              <caption>Repairs across both repeats</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Precheck</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p id="precheck-effect" role="status"></p>
+          </details>
+        </div>
+        <div data-study="map precheck" hidden>
           <table id="map-sources">
             <caption>Did the model receive the right source?</caption>
             <thead><tr><th scope="col">Sessions</th><th scope="col">Standard</th><th scope="col">Map</th></tr></thead>
@@ -202,13 +243,14 @@
           <p>A document counts as verified when the model received a matching read or search hit from the required file. A pass also requires a correct answer. An interrupted session with no tool record counts as unconfirmed.</p>
           <p>Self-contained requests need no lookup. Code is counted separately. Reading the original code is optional for scoring. A saved fix must pass two public and eight hidden tests.</p>
         </div>
-        <div data-study="desk checked guided linked steady native map" hidden>
+        <div data-study="desk checked guided linked steady native map precheck" hidden>
           <table id="workspace-subsets">
             <caption>First passes by source of information</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
             <tbody></tbody>
           </table>
           <p data-study="desk" hidden>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+          <p data-study="precheck" hidden>Each repair requires a saved edit. Each other workload has two self-contained requests and two requiring a document. No example is approved on these control tasks. A dash means no tasks in the group.</p>
           <p data-study="checked linked native map" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
           <p data-study="guided steady" hidden>Each of six repairs required a saved change that passed two public and eight hidden tests. Each other workload had three self-contained requests and three requiring a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
         </div>

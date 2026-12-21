@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { record, verify } from '../eval/agent/precheck/report.mjs';
+import { outcomes } from '../eval/agent/precheck/outcomes.mjs';
 import { blind } from '../eval/agent/report.mjs';
 
 const items = [
@@ -127,4 +128,37 @@ test('precheck rejects impossible exposures, forged grades, leaked text and mism
   const rows = runs();
   delete rows[1].trials[0].shownAt;
   await assert.rejects(record(study, rows, panel), /hook exposure/);
+});
+
+test('precheck accounts once for every failed repair and pairs gains and losses by task and repeat', async () => {
+  const rows = runs();
+  // One lost pass due to a failed public check and another due to a hidden one.
+  rows[1].trials[0].answer = 'function solve(x) { return 0 }';
+  rows[3].trials[0].answer = 'function solve(x) { return 1 }';
+  rows[4].trials[0] = { id: 'c', status: 'unmetered', calls: [charge(50)], problem: 'no-final', shownAt: null };
+  Object.assign(rows[6].trials[0], { answer: '', tools: [read()] });
+  const data = await record(study, rows, panel);
+  const scored = verify(study, data);
+  const report = outcomes(study, data);
+  for (const [key, band] of Object.entries(report.results)) {
+    const a = band.codex.code, b = band.claude.code;
+    assert.deepEqual([a.optimized.lost, a.optimized.gained, b.optimized.lost, b.optimized.gained], [2, 0, 0, 2]);
+    assert.equal(a.optimized.costs.failedPublic.tasks, 1);
+    assert.equal(a.optimized.costs.other.tasks, 1);
+    assert.equal(b.baseline.costs.noSave.calls, 2);
+    assert.equal(b.baseline.costs.interrupted.calls, 1);
+    assert.equal(b.baseline.costPerSuccess, null);
+    for (const agent of ['codex', 'claude']) {
+      const code = band[agent].code;
+      for (const group of [code, ...code.byRepeat]) {
+        for (const arm of ['baseline', 'optimized']) {
+          const { gained, lost, costs, ...original } = group[arm];
+          const sum = Object.values(costs).reduce((n, r) => n + r.spend, 0);
+          assert.ok(Math.abs(sum - original.variableCost) <= 1e-12);
+          const reference = scored.results[key][agent].code;
+          assert.deepEqual(original, (group === code ? reference : reference.byRepeat[group.repeat - 1])[arm]);
+        }
+      }
+    }
+  }
 });

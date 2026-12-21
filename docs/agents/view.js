@@ -51,6 +51,11 @@ const workspaceStudies = {
     typeof workspaceView === 'undefined' || !workspaceView.repeats ? null : steadyReport, 'Steady'],
   native: [typeof nativeReport === 'undefined' || !nativeReport?.selection || typeof nativeReport.sources !== 'boolean' ||
     typeof workspaceView === 'undefined' || !workspaceView.nativeSourceStatus ? null : nativeReport, 'Hook'],
+  precheck: [typeof precheckReport === 'undefined' || !precheckReport?.results?.observed ||
+    !precheckReport.results.cold || !precheckReport.qualifies ||
+    typeof workspaceView === 'undefined' || !workspaceView.repairSubset ||
+    !Object.values(precheckReport.results).every(band => ['codex', 'claude'].every(agent =>
+      band[agent]?.code?.omissions?.length === 6)) ? null : precheckReport, 'Precheck'],
   get map() {
     if (!mapComparison || typeof mapReport === 'undefined' || typeof workspaceView === 'undefined' ||
         !workspaceView.mapPair || !['map', 'combined', 'role'].every(key =>
@@ -476,7 +481,8 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
       !Object.values(soloReport.results).every(view => view.codex.code.meetsTarget));
   badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
     eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') :
-    variant.value === 'map' ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
+    variant.value === 'precheck' && id !== 'code' ? 'Control' :
+    ['map', 'precheck'].includes(variant.value) ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
   badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
   if (retry) {
@@ -792,6 +798,17 @@ function render() {
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
     decision.textContent = name + ' · Inconclusive. Incomplete usage records prevent a full cost comparison. Keep the standard setup.';
+  } else if (variant.value === 'precheck') {
+    const { baseline, optimized, omissions } = reports.code;
+    const outcome = count ? 'Repairs met the local target at both prices.' :
+      reports.code.inconclusive ? 'The repair comparison is inconclusive.' : 'Repairs missed the local target.';
+    const smallest = omissions.filter(row => row.savings !== null).sort((a, b) => a.savings - b.savings)[0];
+    const sensitivity = count && smallest?.savings < 0.3 ?
+      ' Excluding repair ' + smallest.omitted.slice(-2) + ' alone, the estimated cost per correct repair is ' +
+      change(smallest.savings) + '.' : '';
+    decision.textContent = name + ' · Correct repairs ' + baseline.first + ' → ' + optimized.first +
+      ' of ' + baseline.attempts + '. ' + outcome + sensitivity +
+      ' The other three workloads are controls. Keep the standard setup.';
   } else if (variant.value === 'map' && Object.values(reports).some(g => g.splitPath)) {
     decision.textContent = name + ' · Inconclusive. In repeat four the temporary project path changed between these setups. ' +
       'Keep the standard setup.';
@@ -856,6 +873,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    precheck: 'Each client attempted 18 projects twice per setup, for 144 sessions on local Qwen3 4B Instruct. ' +
+      'One session per attempt, up to eight calls and 2,048 generated tokens per call. All model calls, examples, tool turns and failures count. ' +
+      'The local check and setup have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     map: 'Each client attempted 16 synthetic projects four times per setup. The three comparisons share 384 sessions across both clients. ' +
       'Each session allowed eight calls to local Qwen3 4B Instruct with up to 2,048 output tokens per call. ' +
       'Estimates count instructions, tool turns and failures. Local setup and tools have no separate fee. ' +
@@ -1003,8 +1024,9 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     }
     if (id === 'try-json' || !id) variant.value = 'contract';
     render();
-    if (id === 'map' && variant.value !== id) {
-      decision.textContent = 'Project path map data is unavailable. Showing ' + variant.selectedOptions[0].textContent +
+    if (['map', 'precheck'].includes(id) && variant.value !== id) {
+      const study = id === 'map' ? 'Project path map' : 'First read';
+      decision.textContent = study + ' data is unavailable. Showing ' + variant.selectedOptions[0].textContent +
         '. ' + decision.textContent;
       syncViewHash();
     }
