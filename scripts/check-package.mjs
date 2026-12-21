@@ -2,7 +2,7 @@
 // No client, model or network access required.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtemp, readdir, readFile, rm, writeFile, cp } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -51,6 +51,25 @@ try {
   }
   run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
+  // Exercise package resolution using the README's project command.
+  const project = await mkdtemp(join(dir, 'node tests-'));
+  const modules = join(project, 'node_modules');
+  await mkdir(modules);
+  await cp(src, join(modules, manifest.name), { recursive: true });
+  const sample = join(project, 'example.test.mjs');
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  for (const broken of [false, true]) {
+    await writeFile(sample, "import test from 'node:test';\n" +
+      "test('ordinary success', () => {});\n" + (broken ? "test('payment error', () => {throw Error('bad total')});\n" : ''));
+    const trial = spawnSync(process.execPath, ['--test', '--test-reporter=agent-prompt-engineer/reporter.mjs'],
+      { cwd: project, encoding: 'utf8', env, windowsHide: true, timeout: 30000 });
+    assert.ifError(trial.error);
+    assert.equal(trial.status, Number(broken), trial.stderr);
+    assert.doesNotMatch(trial.stdout, /ordinary success/);
+    assert.match(trial.stdout, /pass 1/);
+    if (broken) assert.match(trial.stdout, /bad total/);
+  }
   const existing = await mkdtemp(join(dir, 'existing project-'));
   const guide = join(existing, 'AGENTS.md');
   const before = Buffer.from('Project rules\r\nKeep user-visible names intact.');

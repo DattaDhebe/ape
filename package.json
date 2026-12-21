@@ -11,6 +11,7 @@
   },
   "files": [
     "ape.mjs",
+    "reporter.mjs",
     "install.mjs",
     "setup.mjs",
     "profiles/coding.md",
@@ -64,6 +65,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:compact": "node --test --test-reporter=./reporter.mjs"
   }
 }

@@ -77,6 +77,12 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 
 We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
 
+## Send shorter test reports to any coding agent
+
+Using `node --test`? [Add APE’s compact reporter](eval/reporter/README.md) once to your local test script. Agents running that script see failures, skips, warnings and totals without a separate line for every ordinary pass. Keep the full report when you need individual passing test names or timings.
+
+In [paired runs on Node.js 22 and 24](eval/reporter/README.md#what-changed), 55 passes and one failure used **81.2% fewer test output tokens** with the complete failure trace. A single failing test saved nothing. This measures output size only. Try `npm run test:compact` in this checkout.
+
 ## Check a JSON reply before retrying
 
 If a program expects a fixed JSON object from any agent, [try the offline checker](https://dattadhebe.github.io/ape/accept/). It checks the original reply first. When one Markdown fence surrounds the object, APE removes the fence only if the same field check then passes. It never asks a model, fills in values or edits your project.
