@@ -1,6 +1,6 @@
 # APE · Agent Prompt Engineer
 
-[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
+[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
 
 **Set up your coding agent once. Then describe the change in your own words.**
 
@@ -76,6 +76,22 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 3. Run the same check after each fix. Record whether it passed on the first attempt and count all tokens, including failures and retries. [Compare cost per correct task](https://dattadhebe.github.io/ape/compare/) over repeated matched tasks. One example cannot establish typical savings.
 
 We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
+
+## Check a JSON reply before retrying
+
+If a program expects a fixed JSON object from any agent, [try the offline checker](https://dattadhebe.github.io/ape/accept/). It checks the original reply first. When one Markdown fence surrounds the object, APE removes the fence only if the same field check then passes. It never asks a model, fills in values or edits your project.
+
+**When did this help?** In [651 local model calls](eval/agent/handoff/README.md), Codex with Qwen2.5 Coder 7B saved an estimated 72.7% per correct extraction and 34.4% per correct classification with discounted cache reads. Claude Code saved 5.7% and 4.1% on that model. On Qwen3 4B the largest saving was 5.5%. Three unwrapped replies had wrong values. These results apply to a program that retries a failed format once. [Explore the costs and mistakes](https://dattadhebe.github.io/ape/accept/#evidence).
+
+Configure this once in the program that consumes the agent’s **final text**. Keep the original reply and pipe a copy to the following command. Replace the field list with the names and types your application requires.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape accept --json "name:string,count:integer"
+```
+
+Exit code 0 writes only the accepted object. Check its values against your source before using it. For example, both `{"name":"pears","count":8}` and `{"name":"pears","count":18}` pass this check. Exit 1 means the reply was declined. Exit 2 indicates a usage or processing error. On either, use your original fallback. Keep tool logs, streaming events and surrounding chat out of the input.
+
+The CLI takes up to 64 KiB of UTF-8 and requires one flat object with 1–16 unique fields of type `string`, `boolean` or `integer`. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node ape.mjs`. Remove the filter to undo it. Project setup never enables this check on ordinary chat.
 
 ## Optional local launcher
 

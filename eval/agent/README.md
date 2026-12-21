@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Checking a JSON reply before a real retry
+
+The [two-model study](handoff/README.md) covered 288 matched pairs with 651 metered calls. With Qwen2.5 Coder 7B, Codex needed 42 fewer retries and cleared the cost and accuracy checks for both structured workloads. Claude Code avoided 24 retries, but neither workload cleared 30%. Qwen3 4B needed few retries to begin with. Three unwrapped replies contained incorrect values. [Try a local check and compare both models](https://dattadhebe.github.io/ape/accept/#evidence).
+
 ## Showing a known failing test after the first read
 
 In [144 local sessions](precheck/README.md), the hook delivered the approved example on every eligible repair and stayed silent on all controls. With discounted input caching, estimated cost per correct repair rose 75.9% for Codex and fell 66.3% for Claude Code. Without one project that caused two Claude Code exits, both setups solved 2 of 10 Claude Code repairs and the saving disappeared. [Compare the failures and exclude each repair in turn](https://dattadhebe.github.io/ape/agents/#precheck). The hook stays out of setup.

@@ -1,7 +1,7 @@
 // Verify a freshly unpacked npm archive from a directory outside the checkout.
 // No client, model or network access required.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
@@ -28,6 +28,17 @@ try {
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
+  const accept = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--json', spec],
+    { cwd, input, encoding: 'utf8', windowsHide: true });
+  const accepted = accept('city:string', '\x60\x60\x60json\n{"city":"Pune"}\n\x60\x60\x60');
+  assert.equal(accepted.status, 0);
+  assert.equal(accepted.stdout, '{"city":"Pune"}');
+  for (const [spec, status] of [['city:integer', 1], ['city:unknown', 2]]) {
+    const result = accept(spec, '{"city":"Pune"}');
+    assert.equal(result.status, status);
+    assert.equal(result.stdout, '');
+    assert.doesNotMatch(result.stderr, /Pune/);
+  }
   assert.match(run('ask', '--help'), /ask codex\|claude \[--full\] \[--4b\] \[--track\]/);
   const coding = run('setup', '--print').trim();
   assert.equal(coding, (await readFile(join(root, 'profiles/coding.md'), 'utf8')).trim());

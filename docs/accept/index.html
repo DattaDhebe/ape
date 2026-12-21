@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Check JSON before retrying · APE</title>
+  <meta name="description" content="Check a coding agent’s JSON reply locally. See when removing one Markdown fence can avoid a retry and which errors still need a fallback.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/accept/">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="view.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="evidence.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="../agents/">Published tests</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handoff">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Check JSON before retrying</h1>
+  <p class="lead">Try the final reply from any coding agent. APE can remove one Markdown fence and check the object again without another model call. Your data stays in this tab.</p>
+  <noscript>This check needs JavaScript. It works offline from a local copy of this folder.</noscript>
+  <div class="samples" role="group" aria-label="Load an example reply">
+    <span>Example order <strong>8 pears</strong></span>
+    <div class="options">
+      <button type="button" id="fenced">Markdown fence</button>
+      <button type="button" id="plain">Plain JSON</button>
+      <button type="button" id="wrong-type">Wrong type</button>
+      <button type="button" id="wrong-count">Wrong count</button>
+    </div>
+  </div>
+  <div class="demo">
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">Your requirements</h2>
+      <label for="spec">Required fields</label>
+      <input id="spec" type="text" value="name:string,count:integer" aria-describedby="types" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <p class="hint" id="types">Use 1–16 unique fields in one flat object. Types can be <code>string</code>, <code>integer</code> or <code>boolean</code>. Extra keys fail the check.</p>
+      <div class="row"><label for="reply">Final reply</label><span class="hint" id="bytes"></span></div>
+      <textarea id="reply" rows="5" aria-describedby="bytes" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">```json
+{"name":"pears","count":8}
+```</textarea>
+    </section>
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title">Local check</h2>
+      <div id="result" role="status" aria-atomic="true">
+        <strong id="decision">Waiting for the checker</strong>
+        <p id="reason">If the checker fails to load, keep your usual validation and retry process.</p>
+      </div>
+      <h3>Output to your program</h3>
+      <pre id="output" tabindex="0" aria-label="Accepted JSON" hidden></pre>
+      <p id="empty" class="hint">No output</p>
+      <p id="caution" class="hint">Check the values against the source. Try <strong>Wrong count</strong> to see how a mistake can pass the format check.</p>
+    </section>
+  </div>
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Did checking locally save a retry?</h2>
+    <p class="hint">Each local model ran 288 tasks. Both setups could try once more after a format failure. We checked the actual values after the retry decision. Select a comparison to see the costs and mistakes.</p>
+    <div class="filters">
+      <label>Local model
+        <select id="model">
+          <option value="qwen3">Qwen3 4B Instruct</option>
+          <option value="coder">Qwen2.5 Coder 7B</option>
+        </select>
+      </label>
+      <label>Client and task
+        <select id="group">
+          <option value="codex-extraction">Codex · Extraction</option>
+          <option value="codex-classification">Codex · Classification</option>
+          <option value="claude-extraction">Claude Code · Extraction</option>
+          <option value="claude-classification">Claude Code · Classification</option>
+        </select>
+      </label>
+      <label>Trial
+        <select id="round">
+          <option value="all">All 3 repeats</option>
+          <option value="1">Repeat 1</option>
+          <option value="2">Repeat 2</option>
+          <option value="3">Repeat 3</option>
+        </select>
+      </label>
+      <label>Price per million input tokens
+        <select id="rate">
+          <option value="discounted">$0.10 reads · $1.25 writes · $1 fresh</option>
+          <option value="full">$1 for all input</option>
+        </select>
+      </label>
+    </div>
+    <div class="panel comparison">
+      <div>
+        <h3>Estimated cost per correct answer</h3>
+        <p id="change" aria-live="polite">Waiting for the local results</p>
+        <p id="accuracy"></p>
+        <p class="hint" id="mistakes"></p>
+        <p class="hint" id="rule"></p>
+      </div>
+      <table>
+        <caption id="caption">Results per setup</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
+        <tbody id="stats"></tbody>
+      </table>
+    </div>
+    <p class="hint">Each repeat uses the same 12 tasks per workload. Output is priced at $4 per million tokens. We include failed calls and retries. Setup has zero provider fees over 200 uses. These are estimates. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handoff">Study design and all results ↗</a></p>
+  </section>
+  <section class="usage" aria-labelledby="cli-title">
+    <h2 id="cli-title">Use it with your coding agent</h2>
+    <p>When your program expects a fixed set of JSON fields, pipe only the agent’s final text reply to this command. Replace the example fields with yours.</p>
+    <pre tabindex="0"><code>npx --ignore-scripts DattaDhebe/ape accept --json "name:string,count:integer"</code></pre>
+    <p>Keep the original reply for your fallback. Exit code <strong>0</strong> sends accepted JSON to standard output. Code <strong>1</strong> means the reply failed validation and produced no output. Code <strong>2</strong> signals a usage or processing error.</p>
+    <p>Start each field name with an English letter and use up to 64 ASCII letters, digits or underscores. The names <code>constructor</code> and <code>prototype</code> are reserved. Write integers without decimals or exponents, between −9,007,199,254,740,991 and 9,007,199,254,740,991.</p>
+    <p>Use UTF-8 up to 65,536 bytes. The checker runs locally. The first use of npx downloads APE from GitHub.</p>
+  </section>
+</main>
+</body>
+</html>

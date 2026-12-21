@@ -6,10 +6,11 @@
   "license": "MIT",
   "repository": "github:DattaDhebe/ape",
   "bin": {
-    "ape": "install.mjs",
-    "agent-prompt-engineer": "install.mjs"
+    "ape": "ape.mjs",
+    "agent-prompt-engineer": "ape.mjs"
   },
   "files": [
+    "ape.mjs",
     "install.mjs",
     "setup.mjs",
     "profiles/coding.md",
@@ -40,6 +41,7 @@
     "eval/run.mjs",
     "local.mjs",
     "objects.mjs",
+    "profiles/accept.mjs",
     "profiles/context.mjs",
     "profiles/delivery.mjs",
     "profiles/format.mjs",
