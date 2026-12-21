@@ -1,0 +1,110 @@
+[
+  {
+    "id": "snippet-code-05",
+    "workload": "code",
+    "request": "The last row of our photo contact sheet sits off to the left whenever it has fewer thumbnails than the rows above. Each row should be centered in the available width, with any odd spare pixel on the right. Fix the layout in the project, save the change and run the tests.",
+    "files": {
+      "gallery.json": "{\n  \"theme\": \"slate\",\n  \"showCaptions\": false\n}\n",
+      "lib/tiles.js": "function solve(input) {\n  const { photos, width, size, gap } = input;\n  const visible = photos.filter(photo => !photo.hidden);\n  const stride = size + gap;\n  const columns = Math.max(1, Math.floor((width + gap) / stride));\n  const tiles = [];\n  for (let start = 0; start < visible.length; start += columns) {\n    const row = visible.slice(start, start + columns);\n    const rowWidth = columns * stride - gap;\n    const left = Math.max(0, Math.floor((width - rowWidth) / 2));\n    const y = (start / columns) * stride;\n    for (const [index, photo] of row.entries()) {\n      tiles.push({ id: photo.id, x: left + index * stride, y });\n    }\n  }\n  return tiles;\n}\n",
+      "notes/export.md": "# Contact sheets\n\nExport uses the current album order. Captions are drawn in a separate pass.\n",
+      "assets/credits.txt": "Sample album photography by the Field Club.\n"
+    },
+    "file": "lib/tiles.js",
+    "publicTests": [
+      {"input":{"photos":[{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"}],"width":100,"size":30,"gap":5},"expected":[{"id":"a","x":0,"y":0},{"id":"b","x":35,"y":0},{"id":"c","x":70,"y":0},{"id":"d","x":35,"y":35}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"}],"width":48,"size":20,"gap":4},"expected":[{"id":"a","x":2,"y":0},{"id":"b","x":26,"y":0}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"photos":[{"id":"s"}],"width":101,"size":20,"gap":4},"expected":[{"id":"s","x":40,"y":0}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"},{"id":"e"}],"width":75,"size":20,"gap":5},"expected":[{"id":"a","x":2,"y":0},{"id":"b","x":27,"y":0},{"id":"c","x":52,"y":0},{"id":"d","x":15,"y":25},{"id":"e","x":40,"y":25}],"preserveInput":true},
+      {"input":{"photos":[{"id":"w"},{"id":"x"},{"id":"y","hidden":true},{"id":"z"},{"id":"v"}],"width":60,"size":20,"gap":0},"expected":[{"id":"w","x":0,"y":0},{"id":"x","x":20,"y":0},{"id":"z","x":40,"y":0},{"id":"v","x":20,"y":20}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"}],"width":10,"size":20,"gap":5},"expected":[{"id":"a","x":0,"y":0},{"id":"b","x":0,"y":25}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a","hidden":true},{"id":"b","hidden":true}],"width":66,"size":20,"gap":3},"expected":[],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"},{"id":"e"}],"width":45,"size":20,"gap":5},"expected":[{"id":"a","x":0,"y":0},{"id":"b","x":25,"y":0},{"id":"c","x":0,"y":25},{"id":"d","x":25,"y":25},{"id":"e","x":12,"y":50}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"}],"width":90,"size":10,"gap":10},"expected":[{"id":"a","x":30,"y":0},{"id":"b","x":50,"y":0}],"preserveInput":true},
+      {"input":{"photos":[{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"}],"width":50,"size":20,"gap":5},"expected":[{"id":"a","x":2,"y":0},{"id":"b","x":27,"y":0},{"id":"c","x":2,"y":25},{"id":"d","x":27,"y":25}],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { photos, width, size, gap } = input;\n  const visible = photos.filter(photo => !photo.hidden);\n  const stride = size + gap;\n  const columns = Math.max(1, Math.floor((width + gap) / stride));\n  const tiles = [];\n  for (let start = 0; start < visible.length; start += columns) {\n    const row = visible.slice(start, start + columns);\n    const rowWidth = row.length * stride - gap;\n    const left = Math.max(0, Math.floor((width - rowWidth) / 2));\n    const y = (start / columns) * stride;\n    for (const [index, photo] of row.entries()) {\n      tiles.push({ id: photo.id, x: left + index * stride, y });\n    }\n  }\n  return tiles;\n}\n"
+  },
+  {
+    "id": "snippet-code-06",
+    "workload": "code",
+    "request": "When I pin songs in the playlist, they show up below the unpinned songs. I want the pinned songs first in the order I pinned them, followed by the rest in playlist order. Please fix this and save the change in the project.",
+    "files": {
+      "config/player.json": "{\n  \"crossfadeSeconds\": 4,\n  \"repeat\": \"off\"\n}\n",
+      "notes/listening.md": "# Player controls\n\nThe compact player shows a track title and a cover thumbnail. Swipe left for the next song.\n",
+      "player/labels.txt": "Playing now\nPinned songs\nLocal copy\n",
+      "player/queue.js": "function solve(input) {\n  const { tracks, pins, offline } = input;\n  const queued = new Set();\n  const entries = [];\n  for (const track of tracks) {\n    if (track.disabled || (offline && !track.downloaded)) continue;\n    if (queued.has(track.id)) continue;\n    queued.add(track.id);\n    const position = pins.indexOf(track.id);\n    entries.push({\n      id: track.id,\n      title: track.title.trim() || track.id,\n      priority: position\n    });\n  }\n  entries.sort((a, b) => a.priority - b.priority);\n  return entries.map(({ id, title }) => ({ id, title }));\n}\n"
+    },
+    "file": "player/queue.js",
+    "publicTests": [
+      {"input":{"tracks":[{"id":"a","title":"A"},{"id":"b","title":"B"},{"id":"c","title":"C"}],"pins":["c","a"],"offline":false},"expected":[{"id":"c","title":"C"},{"id":"a","title":"A"},{"id":"b","title":"B"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"b","title":"B"},{"id":"a","title":"A"}],"pins":[],"offline":false},"expected":[{"id":"b","title":"B"},{"id":"a","title":"A"}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"tracks":[{"id":"a","title":"A"},{"id":"b","title":"B"},{"id":"c","title":"C"}],"pins":["missing","b"],"offline":false},"expected":[{"id":"b","title":"B"},{"id":"a","title":"A"},{"id":"c","title":"C"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"a","title":"A"},{"id":"b","title":"B"},{"id":"c","title":"C"},{"id":"d","title":"D"}],"pins":["b","c","b"],"offline":false},"expected":[{"id":"b","title":"B"},{"id":"c","title":"C"},{"id":"a","title":"A"},{"id":"d","title":"D"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"b","title":"B"},{"id":"c","title":"C"}],"pins":["c","b"],"offline":false},"expected":[{"id":"c","title":"C"},{"id":"b","title":"B"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"x","title":"X","downloaded":true},{"id":"a","title":"A"},{"id":"b","title":"B","downloaded":true}],"pins":["a","b"],"offline":true},"expected":[{"id":"b","title":"B"},{"id":"x","title":"X"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"a","title":"A","disabled":true},{"id":"x","title":"X"},{"id":"b","title":"B"}],"pins":["a","b"],"offline":false},"expected":[{"id":"b","title":"B"},{"id":"x","title":"X"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"a","title":"A"},{"id":"q","title":"  Echo  "},{"id":"q","title":"Q"},{"id":"a","title":"A"}],"pins":["q"],"offline":false},"expected":[{"id":"q","title":"Echo"},{"id":"a","title":"A"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"f","title":"  "},{"id":"y","title":"Y"},{"id":"h","title":"H"}],"pins":["f"],"offline":false},"expected":[{"id":"f","title":"f"},{"id":"y","title":"Y"},{"id":"h","title":"H"}],"preserveInput":true},
+      {"input":{"tracks":[{"id":"a","title":"A","disabled":true},{"id":"b","title":"B"}],"pins":["a"],"offline":true},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { tracks, pins, offline } = input;\n  const queued = new Set();\n  const entries = [];\n  for (const track of tracks) {\n    if (track.disabled || (offline && !track.downloaded)) continue;\n    if (queued.has(track.id)) continue;\n    queued.add(track.id);\n    const position = pins.indexOf(track.id);\n    entries.push({\n      id: track.id,\n      title: track.title.trim() || track.id,\n      priority: position < 0 ? pins.length : position\n    });\n  }\n  entries.sort((a, b) => a.priority - b.priority);\n  return entries.map(({ id, title }) => ({ id, title }));\n}\n"
+  },
+  {
+    "id": "snippet-code-07",
+    "workload": "code",
+    "request": "Our text formatter lets indented continuation lines run past the right margin. The width limit should include leading spaces. Keep the first line of each paragraph flush left and keep long words intact even if they have to overflow. Save the fix in the project and run the tests.",
+    "files": {
+      "lib/reflow.js": "function solve(input) {\n  const { paragraphs, width, indent } = input;\n  const lines = [];\n  for (const paragraph of paragraphs) {\n    const words = paragraph.trim().split(/\\s+/).filter(Boolean);\n    if (!words.length) continue;\n    let prefix = '';\n    let line = '';\n    for (const word of words) {\n      const candidate = line ? line + ' ' + word : word;\n      if (line && candidate.length > width) {\n        lines.push(prefix + line);\n        prefix = ' '.repeat(indent);\n        line = word;\n      } else {\n        line = candidate;\n      }\n    }\n    lines.push(prefix + line);\n  }\n  return lines;\n}\n",
+      "themes/print.json": "{\n  \"paper\": \"A5\",\n  \"typeface\": \"Monospace\"\n}\n",
+      "samples/poem.txt": "Across the meadow\nThe swallows turn\n",
+      "notes/preview.md": "# Print preview\n\nThe preview refreshes on save. Use the zoom controls to inspect small type.\n"
+    },
+    "file": "lib/reflow.js",
+    "publicTests": [
+      {"input":{"paragraphs":["one two red blue"],"width":8,"indent":2},"expected":["one two","  red","  blue"],"preserveInput":true},
+      {"input":{"paragraphs":["abc def"],"width":7,"indent":2},"expected":["abc def"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"paragraphs":["abcdefgh ab cde f"],"width":8,"indent":2},"expected":["abcdefgh","  ab cde","  f"],"preserveInput":true},
+      {"input":{"paragraphs":["cat dog hi"],"width":6,"indent":0},"expected":["cat","dog hi"],"preserveInput":true},
+      {"input":{"paragraphs":["hi    yo\t a b c d"],"width":5,"indent":2},"expected":["hi yo","  a b","  c d"],"preserveInput":true},
+      {"input":{"paragraphs":["early day by","up over now"],"width":7,"indent":3},"expected":["early","   day","   by","up over","   now"],"preserveInput":true},
+      {"input":{"paragraphs":["paintbrush a lion"],"width":5,"indent":1},"expected":["paintbrush"," a"," lion"],"preserveInput":true},
+      {"input":{"paragraphs":["","  \n"," abcde  x  y z "],"width":6,"indent":2},"expected":["abcde","  x y","  z"],"preserveInput":true},
+      {"input":{"paragraphs":["abcd x y z"],"width":4,"indent":3},"expected":["abcd","   x","   y","   z"],"preserveInput":true},
+      {"input":{"paragraphs":["Note: keep it simple; it helps."],"width":10,"indent":2},"expected":["Note: keep","  it","  simple;","  it","  helps."],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { paragraphs, width, indent } = input;\n  const lines = [];\n  for (const paragraph of paragraphs) {\n    const words = paragraph.trim().split(/\\s+/).filter(Boolean);\n    if (!words.length) continue;\n    let prefix = '';\n    let line = '';\n    for (const word of words) {\n      const candidate = line ? line + ' ' + word : word;\n      if (line && prefix.length + candidate.length > width) {\n        lines.push(prefix + line);\n        prefix = ' '.repeat(indent);\n        line = word;\n      } else {\n        line = candidate;\n      }\n    }\n    lines.push(prefix + line);\n  }\n  return lines;\n}\n"
+  },
+  {
+    "id": "snippet-code-08",
+    "workload": "code",
+    "request": "Our scoreboard shows the player after two joint winners in second place. They should be third. Players with the same best score share a rank, and every player ahead of the next group counts toward its rank. Please fix the scoreboard and save your changes in the project.",
+    "files": {
+      "docs/replay.md": "# Replay mode\n\nChoose a player to play back their best round. The replay ends when the final point is scored.\n",
+      "display.json": "{\n  \"showAvatars\": true,\n  \"highlightLeader\": true\n}\n",
+      "lib/standings.js": "function solve(input) {\n  const standings = [];\n  for (const player of input.players) {\n    if (player.withdrawn || !player.rounds.length) continue;\n    const score = Math.max(...player.rounds);\n    standings.push({ name: player.name, score });\n  }\n  standings.sort((a, b) => b.score - a.score);\n  let rank = 0;\n  const board = [];\n  for (const [index, player] of standings.entries()) {\n    if (!index || player.score !== standings[index - 1].score) {\n      rank += 1;\n    }\n    board.push({ ...player, rank });\n  }\n  return board;\n}\n",
+      "labels.txt": "Best round\nFinal standings\nWithdrawn\n"
+    },
+    "file": "lib/standings.js",
+    "publicTests": [
+      {"input":{"players":[{"name":"Jo","rounds":[5]},{"name":"Elle","rounds":[9]},{"name":"Cam","rounds":[9]}]},"expected":[{"name":"Elle","score":9,"rank":1},{"name":"Cam","score":9,"rank":1},{"name":"Jo","score":5,"rank":3}],"preserveInput":true},
+      {"input":{"players":[{"name":"Ann","rounds":[3,2]},{"name":"Bo","rounds":[2,6]}]},"expected":[{"name":"Bo","score":6,"rank":1},{"name":"Ann","score":3,"rank":2}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"players":[{"name":"A","rounds":[6]},{"name":"B","rounds":[4]},{"name":"C","rounds":[4]},{"name":"D","rounds":[2]}]},"expected":[{"name":"A","score":6,"rank":1},{"name":"B","score":4,"rank":2},{"name":"C","score":4,"rank":2},{"name":"D","score":2,"rank":4}],"preserveInput":true},
+      {"input":{"players":[{"name":"G","rounds":[5]},{"name":"D","rounds":[5]},{"name":"B","rounds":[3]},{"name":"Z","rounds":[3]},{"name":"R","rounds":[0]}]},"expected":[{"name":"G","score":5,"rank":1},{"name":"D","score":5,"rank":1},{"name":"B","score":3,"rank":3},{"name":"Z","score":3,"rank":3},{"name":"R","score":0,"rank":5}],"preserveInput":true},
+      {"input":{"players":[{"name":"Lo","rounds":[2,8]},{"name":"Ri","rounds":[8,4]},{"name":"Su","rounds":[7,8,1]},{"name":"Mo","rounds":[6,6]}]},"expected":[{"name":"Lo","score":8,"rank":1},{"name":"Ri","score":8,"rank":1},{"name":"Su","score":8,"rank":1},{"name":"Mo","score":6,"rank":4}],"preserveInput":true},
+      {"input":{"players":[{"name":"T","rounds":[20],"withdrawn":true},{"name":"Q","rounds":[4]},{"name":"W","rounds":[4]},{"name":"U","rounds":[]},{"name":"F","rounds":[1]}]},"expected":[{"name":"Q","score":4,"rank":1},{"name":"W","score":4,"rank":1},{"name":"F","score":1,"rank":3}],"preserveInput":true},
+      {"input":{"players":[{"name":"K","rounds":[0]},{"name":"P","rounds":[-1]},{"name":"H","rounds":[-3,0]}]},"expected":[{"name":"K","score":0,"rank":1},{"name":"H","score":0,"rank":1},{"name":"P","score":-1,"rank":3}],"preserveInput":true},
+      {"input":{"players":[{"name":"Z","rounds":[7]},{"name":"C","rounds":[7]},{"name":"A","rounds":[7]}]},"expected":[{"name":"Z","score":7,"rank":1},{"name":"C","score":7,"rank":1},{"name":"A","score":7,"rank":1}],"preserveInput":true},
+      {"input":{"players":[{"name":"Sol","rounds":[]},{"name":"Val","rounds":[8],"withdrawn":true}]},"expected":[],"preserveInput":true},
+      {"input":{"players":[{"name":"Ada","rounds":[1,7,7]},{"name":"Len","rounds":[2]},{"name":"Max","rounds":[6,3]}]},"expected":[{"name":"Ada","score":7,"rank":1},{"name":"Max","score":6,"rank":2},{"name":"Len","score":2,"rank":3}],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const standings = [];\n  for (const player of input.players) {\n    if (player.withdrawn || !player.rounds.length) continue;\n    const score = Math.max(...player.rounds);\n    standings.push({ name: player.name, score });\n  }\n  standings.sort((a, b) => b.score - a.score);\n  let rank = 0;\n  const board = [];\n  for (const [index, player] of standings.entries()) {\n    if (!index || player.score !== standings[index - 1].score) {\n      rank = index + 1;\n    }\n    board.push({ ...player, rank });\n  }\n  return board;\n}\n"
+  }
+]

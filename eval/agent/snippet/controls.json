@@ -1,0 +1,197 @@
+[
+  {
+    "id": "snippet-extraction-01",
+    "workload": "extraction",
+    "request": "I'm updating the library calendar. The map workshop originally booked for Cedar Hall at 15:00 has moved to Pine Loft at 16:30. The new room seats 28 people. Walk-ins are welcome. Return the current booking as your entire reply in one raw JSON object with exactly these fields. Use room and start as strings, keeping the 24-hour HH:MM time, seats as an integer and walkIns as a boolean.",
+    "inline": true,
+    "files": {
+      "notes/ink.md": "The fountain pen takes blue cartridges.",
+      "src/fruit.txt": "pear, plum, quince",
+      "data/tiles.json": "{\"finish\":\"matte\"}",
+      "drafts/wind.txt": "A breeze lifted the kite."
+    },
+    "expected": {
+      "room": "Pine Loft",
+      "start": "16:30",
+      "seats": 28,
+      "walkIns": true
+    }
+  },
+  {
+    "id": "snippet-extraction-02",
+    "workload": "extraction",
+    "request": "Pull the line for oat crackers from this packing slip. Lot 0027 contains 14 cartons of rice cakes at 2.50 kg each. Lot 0041 contains 9 cartons of oat crackers at 3.75 kg each. Give me only a raw JSON object containing exactly lotCode (string, preserve leading zeros), cartons (integer) and kgPerCarton (number).",
+    "inline": true,
+    "files": {
+      "birds/index.txt": "swift, wren, finch",
+      "guide/piano.md": "Keep the piano away from the radiator.",
+      "assets/sky.json": "{\"hue\":\"lavender\"}",
+      "ideas/mural.md": "Paint a row of sailboats."
+    },
+    "expected": {
+      "lotCode": "0041",
+      "cartons": 9,
+      "kgPerCarton": 3.75
+    }
+  },
+  {
+    "id": "snippet-extraction-03",
+    "workload": "extraction",
+    "request": "Summarize the most recent completed test run for my dashboard. Run 816 finished at 08:10 on Linux with 2 failures. Run 817 finished at 08:42 on Windows with 0 failures. Run 818 started at 09:00 on Linux and is still running. Reply with one raw JSON object and nothing else. Include only runId (integer), platform (string with original capitalization), failures (integer) and finishedAt (string in HH:MM format).",
+    "inline": true,
+    "files": {
+      "studio/clay.txt": "Stoneware dries slowly.",
+      "catalog/scarf.json": "{\"pattern\":\"herringbone\"}",
+      "notes/cider.md": "Serve the cider in ceramic mugs.",
+      "poems/shore.txt": "The tide erased our footprints."
+    },
+    "expected": {
+      "runId": 817,
+      "platform": "Windows",
+      "failures": 0,
+      "finishedAt": "08:42"
+    }
+  },
+  {
+    "id": "snippet-extraction-04",
+    "workload": "extraction",
+    "request": "I'm entering the afternoon greenhouse reading. At noon, bay D was at 21.8 degrees Celsius with the vents open. At 14:15, bay D was at 19.6 degrees Celsius with the vents closed and humidity at 64 percent. For the 14:15 reading, output only a raw JSON object with exactly bay (single-letter string), tempC (number), ventsOpen (boolean) and humidityPct (integer on a 0 to 100 scale).",
+    "inline": true,
+    "files": {
+      "design/logo.md": "The emblem resembles a feather.",
+      "audio/chords.txt": "Am G F Em",
+      "props/hat.json": "{\"style\":\"bowler\"}",
+      "lists/tools.txt": "awl, chisel, mallet"
+    },
+    "expected": {
+      "bay": "D",
+      "tempC": 19.6,
+      "ventsOpen": false,
+      "humidityPct": 64
+    }
+  },
+  {
+    "id": "snippet-classification-01",
+    "workload": "classification",
+    "request": "Triage this project milestone. If a required dependency is missing, use Blocked regardless of timing. Otherwise use Late if the due date has passed and the milestone is incomplete. Use OnTrack in every other case. The milestone was due yesterday, work is incomplete and the required translation package hasn't arrived. Reply with just one case-sensitive label, Blocked, Late or OnTrack.",
+    "inline": true,
+    "files": {
+      "garden/herbs.txt": "dill, thyme, basil",
+      "notes/bench.md": "The oak bench has curved arms.",
+      "colors/paint.json": "{\"shade\":\"amber\"}",
+      "drafts/trail.txt": "A narrow path followed the stream."
+    },
+    "expected": "Blocked"
+  },
+  {
+    "id": "snippet-classification-02",
+    "workload": "classification",
+    "request": "Which shipping tier applies to this parcel? Choose Freight if the weight exceeds 20 kg or the longest side exceeds 100 cm. Of the remaining parcels, choose Mini only when the weight is at most 2 kg and the longest side is at most 30 cm. All others go Standard. This parcel weighs 20 kg and measures 100 by 40 by 15 cm. Give only the exact label Freight, Mini or Standard, matching case.",
+    "inline": true,
+    "files": {
+      "music/solo.md": "The clarinet plays the melody.",
+      "story/river.txt": "Reeds rustled along the bank.",
+      "palette/cloth.json": "{\"fabric\":\"linen\"}",
+      "art/shapes.txt": "oval, crescent, diamond"
+    },
+    "expected": "Standard"
+  },
+  {
+    "id": "snippet-classification-03",
+    "workload": "classification",
+    "request": "Assign a release channel using our rollout rules. A build with any failing tests goes to HOLD. For a build with all tests passing, use PUBLIC only if both the documentation and the translations are ready. Otherwise, a passing build goes to PREVIEW. All 86 tests passed, the documentation is ready and two translations are pending. Return only one case-sensitive label from HOLD, PUBLIC and PREVIEW.",
+    "inline": true,
+    "files": {
+      "kitchen/spices.txt": "cumin, fennel, paprika",
+      "notes/rug.md": "The rug has a braided border.",
+      "craft/beads.json": "{\"material\":\"glass\"}",
+      "verse/moon.txt": "Moonlight silvered the lake."
+    },
+    "expected": "PREVIEW"
+  },
+  {
+    "id": "snippet-classification-04",
+    "workload": "classification",
+    "request": "Pick the morning routine for today. On weekends I always use SlowStart. On weekdays I use QuickStart if I have less than 25 minutes before leaving, except that packing my bag the night before lowers that cutoff to 15 minutes. On other weekdays I use Regular. It's Thursday, my bag was packed last night and I leave in 18 minutes. Answer only with SlowStart, QuickStart or Regular, preserving case.",
+    "inline": true,
+    "files": {
+      "museum/shells.md": "The display includes a spiral conch.",
+      "plants/trees.txt": "birch, elm, willow",
+      "stage/lamp.json": "{\"bulb\":\"opal\"}",
+      "drafts/fable.txt": "The fox admired the raven's song."
+    },
+    "expected": "Regular"
+  },
+  {
+    "id": "snippet-writing-01",
+    "workload": "writing",
+    "request": "Write a release note for our spreadsheet users in no more than 35 words. Mention version 4.2, explain that CSV exports now keep leading zeros in postal codes, and tell readers that the fix applies automatically.",
+    "inline": true,
+    "files": {
+      "decor/vase.json": "{\"glaze\":\"celadon\"}",
+      "notes/flute.md": "The flute rests in a felt case.",
+      "lunch/menu.txt": "tomato soup and sourdough",
+      "drafts/valley.txt": "Clouds gathered above the ridge."
+    },
+    "rubric": [
+      "The entire response contains at most 35 words.",
+      "The note identifies version 4.2.",
+      "The note says CSV exports now preserve leading zeros in postal codes.",
+      "The note says the fix applies automatically or requires no user action."
+    ]
+  },
+  {
+    "id": "snippet-writing-02",
+    "workload": "writing",
+    "request": "Draft a two-sentence team chat message about the design review. Let everyone know the review has moved to Thursday at 11 a.m. because the prototype needs another day. Ask the team to leave comments in the mockup.",
+    "inline": true,
+    "files": {
+      "maps/coast.txt": "dunes, cliffs, cove",
+      "notes/teapot.md": "The teapot has a bamboo handle.",
+      "hobbies/yarn.json": "{\"fiber\":\"wool\"}",
+      "journal/frost.txt": "Frost sparkled on the grass."
+    },
+    "rubric": [
+      "The response consists of exactly two sentences.",
+      "The message announces that the design review has moved to Thursday at 11 a.m.",
+      "The message explains that the prototype needs one more day.",
+      "The message asks the team to leave comments in the mockup."
+    ]
+  },
+  {
+    "id": "snippet-writing-03",
+    "workload": "writing",
+    "request": "Write a reminder for my front door in 20 words or fewer. Remind me to take my lunch from the fridge, fill my water bottle and bring my library books.",
+    "inline": true,
+    "files": {
+      "models/train.json": "{\"scale\":\"HO\"}",
+      "notes/drums.md": "The drummer plays with brushes.",
+      "colors/inks.txt": "sepia, indigo, charcoal",
+      "verse/pines.txt": "The pines swayed in the wind."
+    },
+    "rubric": [
+      "The entire response contains at most 20 words.",
+      "The reminder tells the reader to take lunch from the fridge.",
+      "The reminder tells the reader to fill a water bottle.",
+      "The reminder tells the reader to bring library books."
+    ]
+  },
+  {
+    "id": "snippet-writing-04",
+    "workload": "writing",
+    "request": "We need a short sign for the bakery counter. Write exactly three nonempty lines. Tell customers that rye loaves are sold out, that the next batch will be ready at 2 p.m., and that they can reserve a loaf at the counter.",
+    "inline": true,
+    "files": {
+      "nature/rocks.txt": "slate, granite, marble",
+      "notes/cello.md": "The bow is made of wood.",
+      "studio/paper.json": "{\"texture\":\"smooth\"}",
+      "drafts/harbor.txt": "Gulls circled the lighthouse."
+    },
+    "rubric": [
+      "The response contains exactly three nonempty lines.",
+      "The sign states that rye loaves are sold out.",
+      "The sign says the next batch will be ready at 2 p.m.",
+      "The sign tells customers they can reserve a loaf at the counter."
+    ]
+  }
+]

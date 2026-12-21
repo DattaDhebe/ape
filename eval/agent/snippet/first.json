@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "snippet-code-01",
+    "workload": "code",
+    "request": "Fix and save src/lib/picking.js and run the tests. A three-slot cart gets five crates when the first stop asks for two and the next asks for three. Fill only the available slots, allowing a partial stop. Keep priority stops first and preserve list order within each group. Continue skipping closed stops and invalid crate counts.",
+    "files": {
+      "src/lib/picking.js": "function solve(input) {\n  const picks = [];\n  let free = input.capacity;\n  if (!Number.isInteger(free) || free <= 0) return picks;\n\n  const stops = input.stops.filter(stop => !stop.closed);\n  const rush = stops.filter(stop => stop.priority);\n  const regular = stops.filter(stop => !stop.priority);\n  for (const stop of rush.concat(regular)) {\n    if (free === 0) break;\n    if (!Number.isInteger(stop.crates) || stop.crates < 1) continue;\n\n    const count = Math.min(input.capacity, stop.crates);\n    picks.push({ id: stop.id, crates: count });\n    free -= count;\n  }\n  return picks;\n}\n",
+      "docs/handbook.md": "# Receiving desk\n\nLeave signed delivery slips in the blue tray.\n",
+      "labels.json": "{\"format\":\"A6\",\"copies\":2}\n",
+      "warehouse.txt": "Returns desk near bay C\n"
+    },
+    "file": "src/lib/picking.js",
+    "publicTests": [
+      {
+        "input": {
+          "capacity": 3,
+          "stops": [
+            {
+              "id": "East",
+              "crates": 2
+            },
+            {
+              "id": "West",
+              "crates": 3
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "East",
+            "crates": 2
+          },
+          {
+            "id": "West",
+            "crates": 1
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 6,
+          "stops": [
+            {
+              "id": "Oak",
+              "crates": 2
+            },
+            {
+              "id": "Pine",
+              "crates": 1,
+              "priority": true
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "Pine",
+            "crates": 1
+          },
+          {
+            "id": "Oak",
+            "crates": 2
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "capacity": 5,
+          "stops": [
+            {
+              "id": "A",
+              "crates": 3
+            },
+            {
+              "id": "B",
+              "crates": 2,
+              "priority": true
+            },
+            {
+              "id": "C",
+              "crates": 4,
+              "priority": true
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "B",
+            "crates": 2
+          },
+          {
+            "id": "C",
+            "crates": 3
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 4,
+          "stops": [
+            {
+              "id": "M",
+              "crates": 3
+            },
+            {
+              "id": "N",
+              "crates": 2,
+              "priority": true
+            },
+            {
+              "id": "P",
+              "crates": 1
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "N",
+            "crates": 2
+          },
+          {
+            "id": "M",
+            "crates": 2
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 6,
+          "stops": [
+            {
+              "id": "G",
+              "crates": 1
+            },
+            {
+              "id": "H",
+              "crates": 2
+            },
+            {
+              "id": "I",
+              "crates": 6
+            },
+            {
+              "id": "J",
+              "crates": 3
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "G",
+            "crates": 1
+          },
+          {
+            "id": "H",
+            "crates": 2
+          },
+          {
+            "id": "I",
+            "crates": 3
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 4,
+          "stops": [
+            {
+              "id": "Hill",
+              "crates": 8,
+              "priority": true,
+              "closed": true
+            },
+            {
+              "id": "Park",
+              "crates": 6
+            },
+            {
+              "id": "Port",
+              "crates": 1
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "Park",
+            "crates": 4
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 3,
+          "stops": [
+            {
+              "id": "a",
+              "crates": 0
+            },
+            {
+              "id": "b",
+              "crates": -2
+            },
+            {
+              "id": "c",
+              "crates": 2.5,
+              "priority": true
+            },
+            {
+              "id": "d",
+              "crates": "3"
+            },
+            {
+              "id": "e",
+              "crates": 2
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "e",
+            "crates": 2
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 7,
+          "stops": [
+            {
+              "id": "Elm",
+              "crates": 3
+            },
+            {
+              "id": "Ash",
+              "crates": 4
+            },
+            {
+              "id": "Fir",
+              "crates": 1
+            }
+          ]
+        },
+        "expected": [
+          {
+            "id": "Elm",
+            "crates": 3
+          },
+          {
+            "id": "Ash",
+            "crates": 4
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 0,
+          "stops": [
+            {
+              "id": "Depot",
+              "crates": 1,
+              "priority": true
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 2.5,
+          "stops": [
+            {
+              "id": "South",
+              "crates": 4
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const picks = [];\n  let free = input.capacity;\n  if (!Number.isInteger(free) || free <= 0) return picks;\n\n  const stops = input.stops.filter(stop => !stop.closed);\n  const rush = stops.filter(stop => stop.priority);\n  const regular = stops.filter(stop => !stop.priority);\n  for (const stop of rush.concat(regular)) {\n    if (free === 0) break;\n    if (!Number.isInteger(stop.crates) || stop.crates < 1) continue;\n\n    const count = Math.min(free, stop.crates);\n    picks.push({ id: stop.id, crates: count });\n    free -= count;\n  }\n  return picks;\n}\n"
+  },
+  {
+    "id": "snippet-code-02",
+    "workload": "code",
+    "request": "Fix and save src/lib/contactSheet.js. When two film rolls both have a frame 4, only the first roll appears on the contact sheet. Keep the first usable shot for each frame on each roll in submission order. Rejected shots and invalid frame numbers should still be skipped. Preserve frame zero and the existing caption formatting.",
+    "files": {
+      "src/lib/contactSheet.js": "function solve(input) {\n  const printedFrames = new Set();\n  const contactSheet = [];\n  for (const shot of input) {\n    if (shot.rejected) continue;\n    if (!Number.isInteger(shot.frame) || shot.frame < 0) continue;\n\n    const key = shot.frame;\n    if (printedFrames.has(key)) continue;\n    printedFrames.add(key);\n\n    const title = typeof shot.caption === 'string' ? shot.caption.trim() : '';\n    contactSheet.push({\n      roll: shot.roll,\n      frame: shot.frame,\n      caption: title || 'Untitled'\n    });\n  }\n  return contactSheet;\n}\n",
+      "lab.txt": "Use the side entrance for courier pickups.\n",
+      "config/export.json": "{\"dpi\":300,\"paper\":\"matte\"}\n",
+      "docs/storage.md": "# Negatives\n\nReturn sleeved negatives to the archive cabinet.\n"
+    },
+    "file": "src/lib/contactSheet.js",
+    "publicTests": [
+      {
+        "input": [
+          {
+            "roll": "A",
+            "frame": 4,
+            "caption": "River"
+          },
+          {
+            "roll": "B",
+            "frame": 4,
+            "caption": "Bridge"
+          }
+        ],
+        "expected": [
+          {
+            "roll": "A",
+            "frame": 4,
+            "caption": "River"
+          },
+          {
+            "roll": "B",
+            "frame": 4,
+            "caption": "Bridge"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "C",
+            "frame": 1,
+            "caption": "  Pine "
+          },
+          {
+            "roll": "C",
+            "frame": 1,
+            "caption": "Birch"
+          }
+        ],
+        "expected": [
+          {
+            "roll": "C",
+            "frame": 1,
+            "caption": "Pine"
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": [
+          {
+            "roll": "West",
+            "frame": 0,
+            "caption": "  "
+          },
+          {
+            "roll": "East",
+            "frame": 0,
+            "caption": "Sunrise"
+          },
+          {
+            "roll": "West",
+            "frame": 0,
+            "caption": "Meadow"
+          }
+        ],
+        "expected": [
+          {
+            "roll": "West",
+            "frame": 0,
+            "caption": "Untitled"
+          },
+          {
+            "roll": "East",
+            "frame": 0,
+            "caption": "Sunrise"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "A",
+            "frame": 2,
+            "caption": "Skip",
+            "rejected": true
+          },
+          {
+            "roll": "B",
+            "frame": 2,
+            "caption": "Ice"
+          },
+          {
+            "roll": "A",
+            "frame": 2,
+            "caption": " Snow "
+          }
+        ],
+        "expected": [
+          {
+            "roll": "B",
+            "frame": 2,
+            "caption": "Ice"
+          },
+          {
+            "roll": "A",
+            "frame": 2,
+            "caption": "Snow"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "B",
+            "frame": 3,
+            "caption": "Pier"
+          },
+          {
+            "roll": "B",
+            "frame": 1,
+            "caption": "Walk"
+          },
+          {
+            "roll": "A",
+            "frame": 3,
+            "caption": "Arch"
+          },
+          {
+            "roll": "A",
+            "frame": 1,
+            "caption": "Dock"
+          }
+        ],
+        "expected": [
+          {
+            "roll": "B",
+            "frame": 3,
+            "caption": "Pier"
+          },
+          {
+            "roll": "B",
+            "frame": 1,
+            "caption": "Walk"
+          },
+          {
+            "roll": "A",
+            "frame": 3,
+            "caption": "Arch"
+          },
+          {
+            "roll": "A",
+            "frame": 1,
+            "caption": "Dock"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "T",
+            "frame": 1,
+            "caption": "   "
+          },
+          {
+            "roll": "T",
+            "frame": 1,
+            "caption": "Copy"
+          },
+          {
+            "roll": "T",
+            "frame": 2,
+            "caption": null
+          },
+          {
+            "roll": "T",
+            "frame": 3,
+            "caption": 17
+          }
+        ],
+        "expected": [
+          {
+            "roll": "T",
+            "frame": 1,
+            "caption": "Untitled"
+          },
+          {
+            "roll": "T",
+            "frame": 2,
+            "caption": "Untitled"
+          },
+          {
+            "roll": "T",
+            "frame": 3,
+            "caption": "Untitled"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "P",
+            "frame": -1,
+            "caption": ""
+          },
+          {
+            "roll": "P",
+            "frame": 1.5,
+            "caption": ""
+          },
+          {
+            "roll": "P",
+            "frame": "3",
+            "caption": ""
+          },
+          {
+            "roll": "P",
+            "frame": 3,
+            "caption": "  Fog  "
+          }
+        ],
+        "expected": [
+          {
+            "roll": "P",
+            "frame": 3,
+            "caption": "Fog"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "A1",
+            "frame": 23,
+            "caption": ""
+          },
+          {
+            "roll": "A12",
+            "frame": 3,
+            "caption": ""
+          },
+          {
+            "roll": "A12",
+            "frame": 23,
+            "caption": ""
+          }
+        ],
+        "expected": [
+          {
+            "roll": "A1",
+            "frame": 23,
+            "caption": "Untitled"
+          },
+          {
+            "roll": "A12",
+            "frame": 3,
+            "caption": "Untitled"
+          },
+          {
+            "roll": "A12",
+            "frame": 23,
+            "caption": "Untitled"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "roll": "B",
+            "frame": 7,
+            "caption": "Old"
+          },
+          {
+            "roll": "B",
+            "frame": 7,
+            "caption": "Reject",
+            "rejected": true
+          },
+          {
+            "roll": "B",
+            "frame": 7,
+            "caption": "New"
+          }
+        ],
+        "expected": [
+          {
+            "roll": "B",
+            "frame": 7,
+            "caption": "Old"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const printedFrames = new Set();\n  const contactSheet = [];\n  for (const shot of input) {\n    if (shot.rejected) continue;\n    if (!Number.isInteger(shot.frame) || shot.frame < 0) continue;\n\n    const key = JSON.stringify([shot.roll, shot.frame]);\n    if (printedFrames.has(key)) continue;\n    printedFrames.add(key);\n\n    const title = typeof shot.caption === 'string' ? shot.caption.trim() : '';\n    contactSheet.push({\n      roll: shot.roll,\n      frame: shot.frame,\n      caption: title || 'Untitled'\n    });\n  }\n  return contactSheet;\n}\n"
+  },
+  {
+    "id": "snippet-code-03",
+    "workload": "code",
+    "request": "Fix and save src/lib/loopSearch.js and run the tests. Searching for both piano and soft returns clips tagged only piano. Each result should match every requested tag. A blank search should still return all unmuted clips. Preserve library order, case-insensitive matching, and whitespace handling.",
+    "files": {
+      "src/lib/loopSearch.js": "function solve(input) {\n  const normalizeTag = tag => tag.trim().toLowerCase();\n  const requestedTags = input.tags.map(normalizeTag).filter(Boolean);\n  const matches = [];\n\n  for (const loop of input.loops) {\n    if (loop.muted) continue;\n    if (requestedTags.length === 0) {\n      matches.push(loop.id);\n      continue;\n    }\n\n    const tags = new Set((loop.tags || []).map(normalizeTag));\n    const included = requestedTags.some(tag => tags.has(tag));\n    if (included) matches.push(loop.id);\n  }\n  return matches;\n}\n",
+      "docs/studio.md": "# Recording booth\n\nHang headphones on the rack after each session.\n",
+      "mix.json": "{\"channels\":2,\"preset\":\"studio\"}\n",
+      "credits.txt": "Field recordings by Rowan\n"
+    },
+    "file": "src/lib/loopSearch.js",
+    "publicTests": [
+      {
+        "input": {
+          "tags": [
+            "piano",
+            "soft"
+          ],
+          "loops": [
+            {
+              "id": "ballad",
+              "tags": [
+                "piano",
+                "soft"
+              ]
+            },
+            {
+              "id": "riff",
+              "tags": [
+                "piano"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "ballad"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            " kick "
+          ],
+          "loops": [
+            {
+              "id": "one",
+              "tags": [
+                "Kick"
+              ]
+            },
+            {
+              "id": "two",
+              "tags": [
+                "kick"
+              ],
+              "muted": true
+            }
+          ]
+        },
+        "expected": [
+          "one"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "tags": [
+            "bright",
+            "reed",
+            "solo"
+          ],
+          "loops": [
+            {
+              "id": "flute",
+              "tags": [
+                "bright",
+                "solo"
+              ]
+            },
+            {
+              "id": "clarinet",
+              "tags": [
+                "solo",
+                "reed",
+                "bright",
+                "dry"
+              ]
+            },
+            {
+              "id": "bassoon",
+              "tags": [
+                "reed"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "clarinet"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [],
+          "loops": [
+            {
+              "id": "z",
+              "tags": null
+            },
+            {
+              "id": "x",
+              "tags": [
+                "pop"
+              ],
+              "muted": true
+            },
+            {
+              "id": "a",
+              "tags": []
+            }
+          ]
+        },
+        "expected": [
+          "z",
+          "a"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            " ",
+            "\t"
+          ],
+          "loops": [
+            {
+              "id": "lead",
+              "tags": [
+                "warm"
+              ]
+            },
+            {
+              "id": "bed"
+            }
+          ]
+        },
+        "expected": [
+          "lead",
+          "bed"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            " DRY ",
+            "hard",
+            ""
+          ],
+          "loops": [
+            {
+              "id": "full",
+              "tags": [
+                " dry",
+                "HARD "
+              ]
+            },
+            {
+              "id": "thin",
+              "tags": [
+                "Hard"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "full"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            "drum",
+            "drum"
+          ],
+          "loops": [
+            {
+              "id": "kick",
+              "tags": [
+                "drum"
+              ]
+            },
+            {
+              "id": "pluck",
+              "tags": [
+                "bass"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "kick"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            "pad",
+            "high"
+          ],
+          "loops": [
+            {
+              "id": "low",
+              "tags": [
+                "pad",
+                "low"
+              ]
+            },
+            {
+              "id": "solo",
+              "tags": [
+                "high"
+              ]
+            },
+            {
+              "id": "open",
+              "tags": null
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            "bell",
+            "fm"
+          ],
+          "loops": [
+            {
+              "id": "z",
+              "tags": [
+                "fm",
+                "bell"
+              ]
+            },
+            {
+              "id": "b",
+              "tags": [
+                "bell",
+                "fm"
+              ],
+              "muted": true
+            },
+            {
+              "id": "a",
+              "tags": [
+                "bell",
+                "FM",
+                "bell"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "z",
+          "a"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "tags": [
+            "bass"
+          ],
+          "loops": [
+            {
+              "id": "organ",
+              "tags": [
+                "bassline"
+              ]
+            },
+            {
+              "id": "fx",
+              "tags": []
+            },
+            {
+              "id": "quiet"
+            },
+            {
+              "id": "sub",
+              "tags": [
+                "bass"
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "sub"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const normalizeTag = tag => tag.trim().toLowerCase();\n  const requestedTags = input.tags.map(normalizeTag).filter(Boolean);\n  const matches = [];\n\n  for (const loop of input.loops) {\n    if (loop.muted) continue;\n    if (requestedTags.length === 0) {\n      matches.push(loop.id);\n      continue;\n    }\n\n    const tags = new Set((loop.tags || []).map(normalizeTag));\n    const included = requestedTags.every(tag => tags.has(tag));\n    if (included) matches.push(loop.id);\n  }\n  return matches;\n}\n"
+  },
+  {
+    "id": "snippet-code-04",
+    "workload": "code",
+    "request": "Fix and save src/lib/finalists.js. With two places and team totals of 9, 7 and 7 puzzles solved, only two teams advance. Admit everyone tied for the last qualifying place. Keep higher totals first and alphabetical team order for ties. Continue excluding withdrawn teams and teams without results. Zero places should admit nobody.",
+    "files": {
+      "src/lib/finalists.js": "function solve(input) {\n  const places = input.places;\n  if (!Number.isInteger(places) || places < 1) return [];\n\n  const standings = [];\n  for (const entry of input.entries) {\n    if (entry.withdrawn || !entry.rounds || entry.rounds.length === 0) continue;\n    const solved = entry.rounds.reduce((sum, count) => sum + count, 0);\n    standings.push({ team: entry.team, solved });\n  }\n\n  standings.sort((a, b) => {\n    if (a.solved !== b.solved) return b.solved - a.solved;\n    return a.team.localeCompare(b.team);\n  });\n  const finalists = standings.slice(0, places);\n  return finalists.map(row => row.team);\n}\n",
+      "hall.txt": "Place extra chairs along the rear wall.\n",
+      "config/board.json": "{\"theme\":\"chalk\",\"showLogo\":true}\n",
+      "docs/volunteers.md": "# Check-in\n\nCollect blank name tags from the front desk.\n"
+    },
+    "file": "src/lib/finalists.js",
+    "publicTests": [
+      {
+        "input": {
+          "places": 2,
+          "entries": [
+            {
+              "team": "Oak",
+              "rounds": [
+                9
+              ]
+            },
+            {
+              "team": "Elm",
+              "rounds": [
+                7
+              ]
+            },
+            {
+              "team": "Ash",
+              "rounds": [
+                7
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Oak",
+          "Ash",
+          "Elm"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 1,
+          "entries": [
+            {
+              "team": "Red",
+              "rounds": [
+                4
+              ]
+            },
+            {
+              "team": "Blue",
+              "rounds": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Blue"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "places": 1,
+          "entries": [
+            {
+              "team": "Wolf",
+              "rounds": [
+                3,
+                2
+              ]
+            },
+            {
+              "team": "Fox",
+              "rounds": [
+                5
+              ]
+            },
+            {
+              "team": "Hare",
+              "rounds": [
+                4
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Fox",
+          "Wolf"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 3,
+          "entries": [
+            {
+              "team": "B",
+              "rounds": [
+                8
+              ]
+            },
+            {
+              "team": "A",
+              "rounds": [
+                8
+              ]
+            },
+            {
+              "team": "D",
+              "rounds": [
+                4,
+                1
+              ]
+            },
+            {
+              "team": "C",
+              "rounds": [
+                1,
+                4
+              ]
+            },
+            {
+              "team": "E",
+              "rounds": [
+                4
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 2,
+          "entries": [
+            {
+              "team": "Sky",
+              "rounds": [
+                20
+              ],
+              "withdrawn": true
+            },
+            {
+              "team": "Sun",
+              "rounds": []
+            },
+            {
+              "team": "Moon",
+              "rounds": [
+                4
+              ]
+            },
+            {
+              "team": "Star",
+              "rounds": [
+                0
+              ]
+            },
+            {
+              "team": "Cloud",
+              "rounds": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Moon",
+          "Cloud",
+          "Star"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 2,
+          "entries": [
+            {
+              "team": "X",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "team": "Z",
+              "rounds": [
+                5
+              ]
+            },
+            {
+              "team": "Y",
+              "rounds": [
+                1,
+                1
+              ]
+            },
+            {
+              "team": "W",
+              "rounds": [
+                1
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Z",
+          "Y"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 5,
+          "entries": [
+            {
+              "team": "South",
+              "rounds": [
+                2
+              ]
+            },
+            {
+              "team": "North",
+              "rounds": [
+                2
+              ]
+            },
+            {
+              "team": "West",
+              "rounds": null
+            }
+          ]
+        },
+        "expected": [
+          "North",
+          "South"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 0,
+          "entries": [
+            {
+              "team": "Brook",
+              "rounds": [
+                4
+              ]
+            },
+            {
+              "team": "Vale",
+              "rounds": [
+                4
+              ]
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 1,
+          "entries": [
+            {
+              "team": "Town",
+              "rounds": []
+            },
+            {
+              "team": "City",
+              "rounds": [
+                6
+              ],
+              "withdrawn": true
+            },
+            {
+              "team": "Port"
+            }
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 2,
+          "entries": [
+            {
+              "team": "Jade",
+              "rounds": [
+                3
+              ]
+            },
+            {
+              "team": "Mint",
+              "rounds": [
+                2,
+                1
+              ]
+            },
+            {
+              "team": "Gold",
+              "rounds": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "team": "Ruby",
+              "rounds": [
+                3
+              ]
+            }
+          ]
+        },
+        "expected": [
+          "Gold",
+          "Jade",
+          "Mint",
+          "Ruby"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const places = input.places;\n  if (!Number.isInteger(places) || places < 1) return [];\n\n  const standings = [];\n  for (const entry of input.entries) {\n    if (entry.withdrawn || !entry.rounds || entry.rounds.length === 0) continue;\n    const solved = entry.rounds.reduce((sum, count) => sum + count, 0);\n    standings.push({ team: entry.team, solved });\n  }\n\n  standings.sort((a, b) => {\n    if (a.solved !== b.solved) return b.solved - a.solved;\n    return a.team.localeCompare(b.team);\n  });\n  const finalists = standings.filter(row =>\n    row.solved >= standings[Math.min(places, standings.length) - 1].solved\n  );\n  return finalists.map(row => row.team);\n}\n"
+  }
+]
