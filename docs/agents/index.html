@@ -8,13 +8,13 @@
   <title>Agent benchmarks · Agent Prompt Engineer</title>
   <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code on recorded local experiments.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/agents/">
-  <link rel="stylesheet" href="style.css">
-  <script src="results.js?v=snippet" defer></script>
+  <link rel="stylesheet" href="style.css?v=onsave">
+  <script src="results.js?v=onsave" defer></script>
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
   <script src="retry.js" defer></script>
-  <script src="workspace.js?v=snippet" defer></script>
-  <script src="view.js?v=snippet" defer></script>
+  <script src="workspace.js?v=onsave" defer></script>
+  <script src="view.js?v=onsave" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="onsave">Workspace · Check every save</option>
         <option value="snippet">Workspace · Targeted edit reminder</option>
         <option value="precheck">Workspace · Failing example on first read</option>
         <option value="map">Workspace · Project path map</option>
@@ -45,7 +46,7 @@
         <option value="steady">Workspace · Steady role + JSON</option>
         <option value="linked">Workspace · Short role + file</option>
         <option value="guided">Workspace · Guide by request</option>
-        <option value="checked">Workspace · Checks on save</option>
+        <option value="checked">Workspace · Short role + checks</option>
         <option value="desk">Workspace · Short role</option>
         <option value="sources">Workspace · Approved file</option>
         <option value="workspace">Workspace · APE setup</option>
@@ -93,6 +94,7 @@
   <section id="workspace-info" hidden aria-labelledby="workspace-title">
     <div class="heading">
       <h2 id="workspace-title">What did the agent do in the project?</h2>
+      <a data-study="onsave" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/onsave">Read the study ↗</a>
       <a data-study="snippet" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/snippet">Read the study ↗</a>
       <a data-study="precheck" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/precheck/README.md">Read the study ↗</a>
       <a data-study="map" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/map/README.md">Read the study ↗</a>
@@ -105,6 +107,8 @@
       <a data-study="steady" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/steady">Read the study ↗</a>
       <a data-study="linked" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/README.md">Read the study ↗</a>
     </div>
+    <p data-study="onsave" hidden><strong>Standard</strong> and <strong>On save</strong> keep the agent’s default role, request, project rules and five tools. Both can run tests on demand. With On save, the local project tool also runs approved public tests after each successful save and returns a short result when available.</p>
+    <p data-study="onsave" hidden>Eight projects require a code fix. The other twelve are controls covering extraction, classification and writing. They have no editable file. The installer stays unchanged. <a href="https://github.com/DattaDhebe/ape/blob/a4e565e50ec3e0467a97f4512c156fdfd031bb48/eval/agent/onsave/plan.json">See the frozen plan ↗</a></p>
     <p data-study="snippet" hidden><strong>Standard</strong> and <strong>Snippet</strong> can both save a whole file or replace one unique, exact match. In Snippet, the local project tool can add one tip about replacing just the faulty text on the first full read of an approved editable file. Project setup stays unchanged.</p>
     <p data-study="snippet" hidden>Each client tried eight repairs and twelve unrelated requests twice per setup. Extraction, classification and writing use only the supplied request and serve as controls. <a href="https://github.com/DattaDhebe/ape/blob/b5233b97b5c912339e3ab0e1799b9fb16fb4e1cf/eval/agent/snippet/plan.json">See the frozen plan ↗</a></p>
     <p data-study="precheck" hidden><strong>Standard</strong> and <strong>Precheck</strong> start with the same instructions, request and tools. After the first full read of the affected code, Precheck can show one approved public example that failed on that exact file. The agent still has to save a fix. The installer stays unchanged.</p>
@@ -149,7 +153,7 @@
         </select>
       </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -158,7 +162,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched steady-delivery native-spend map-sources map-cost-note precheck-repairs precheck-spend precheck-changes precheck-outcome snippet-repairs snippet-writes snippet-slices snippet-spend snippet-changes snippet-outcome onsave-repairs onsave-checks onsave-slices onsave-changes onsave-outcome">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -174,6 +178,16 @@
           <tbody></tbody>
         </table>
         <p data-study="precheck" id="precheck-outcome" role="status" hidden></p>
+        <p data-study="onsave" id="onsave-outcome" role="status" hidden></p>
+        <p data-study="onsave" hidden>Each session counts once, even if the agent runs several checks or receives multiple results. A missing charge leaves only a minimum spend. Cost per pass is undefined with missing charges or zero passes.</p>
+        <div id="onsave-detail" data-study="onsave" hidden>
+          <table id="onsave-slices">
+            <caption>Completed repairs by request</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Standard</th><th scope="col">On save</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Each repair appears once per pair of rows. The target requires at least 30% lower cost per completed repair at both prices. The number of working fixes must hold or improve, as must completed requests overall and in each group. These checks apply across both repeats and in each repeat.</p>
+        </div>
         <p data-study="snippet" id="snippet-outcome" role="status" hidden></p>
         <p data-study="snippet" hidden>One session counts as one attempt. Average first input includes cached tokens. Missing usage makes known spend a lower bound. Cost per pass is undefined with missing usage or zero passes. Only recorded tool actions count.</p>
         <div id="snippet-edits" data-study="snippet" hidden>
@@ -217,6 +231,22 @@
           </table>
           <p data-study="sources" hidden>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
           <p data-study="linked" hidden>“Delivery only” counts sessions that received the right file without a successful read or search. Other sessions can include both. We count each attachment once and charge its tokens on every call that received it. A wrong file disqualifies both file comparisons for that client.</p>
+        </div>
+        <div id="onsave-panel" data-study="onsave" hidden>
+          <table id="onsave-repairs">
+            <caption>Working code and completed requests</caption>
+            <thead><tr><th scope="col">Repair sessions</th><th scope="col">Standard</th><th scope="col">On save</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="onsave-changes"></p>
+          <p>A completed request needs a normal finish and a saved edit that passes two public and eight hidden tests. “Missed requested check” counts edits passing all ten where the user also asked for tests and the last save lacked a passing check.</p>
+          <p>Either an agent check call or an automatic result received by the model can verify the final save. “Manual checks only” counts how many requests would pass if only agent calls satisfied a testing request. Requests without that requirement keep their original grade.</p>
+          <table id="onsave-checks">
+            <caption>Checks during repairs</caption>
+            <thead><tr><th scope="col">Checks</th><th scope="col">Standard</th><th scope="col">On save</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Every automatic run counts, including repeat saves. “Results received” counts automatic results matched to a save in a metered model call. Separate grading runs never satisfy a testing request.</p>
         </div>
         <div id="snippet-panel" data-study="snippet" hidden>
           <table id="snippet-repairs">

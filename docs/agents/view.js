@@ -51,6 +51,8 @@ const workspaceStudies = {
     typeof workspaceView === 'undefined' || !workspaceView.repeats ? null : steadyReport, 'Steady'],
   native: [typeof nativeReport === 'undefined' || !nativeReport?.selection || typeof nativeReport.sources !== 'boolean' ||
     typeof workspaceView === 'undefined' || !workspaceView.nativeSourceStatus ? null : nativeReport, 'Hook'],
+  onsave: [typeof onsaveReport === 'undefined' || typeof workspaceView === 'undefined' ||
+    !workspaceView.hasOnSave?.(onsaveReport) ? null : onsaveReport, 'On save'],
   snippet: [typeof snippetReport === 'undefined' || typeof workspaceView === 'undefined' ||
     !workspaceView.hasSnippet?.(snippetReport) ? null : snippetReport, 'Snippet'],
   precheck: [typeof precheckReport === 'undefined' || !precheckReport?.results?.observed ||
@@ -483,8 +485,8 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
       !Object.values(soloReport.results).every(view => view.codex.code.meetsTarget));
   badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
     eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') :
-    ['precheck', 'snippet'].includes(variant.value) && id !== 'code' ? 'Control' :
-    ['map', 'precheck', 'snippet'].includes(variant.value) ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
+    ['precheck', 'snippet', 'onsave'].includes(variant.value) && id !== 'code' ? 'Control' :
+    ['map', 'precheck', 'snippet', 'onsave'].includes(variant.value) ? (report.inconclusive || other.inconclusive ? 'Inconclusive' : 'Target missed') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
   badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
   if (retry) {
@@ -523,6 +525,18 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
     revisionView.annotate(panel, report, details);
   } else if (workspaceBaseline) {
     workspaceView.annotate(panel, report, workspaceBaseline);
+    if (variant.value === 'onsave') {
+      const reason = panel.querySelector('.reason');
+      reason.textContent = reason.textContent
+        .replace('No metered automatic check result.', id === 'code' ?
+          'No model call included an automatic test result.' : 'These requests have no approved file to edit.')
+        .replace('Fewer passes on executable repairs.', 'Fewer edits passed all ten tests.')
+        .replace('on named repairs', 'when the file was named')
+        .replace('on unnamed repairs', 'when the file was unspecified')
+        .replace('on asked repairs', 'when tests were requested')
+        .replace('on implicit repairs', 'when tests were unspecified') ||
+        'At least one repeat missed a requirement. Compare the repair results by request and repeat.';
+    }
     if (variant.value === 'snippet') {
       const reason = panel.querySelector('.reason');
       reason.textContent = reason.textContent
@@ -762,7 +776,7 @@ function render() {
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = (agent === 'codex' ? 'Codex' : 'Claude Code') +
-    (['checked', 'linked', 'map', 'snippet'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
+    (['checked', 'linked', 'map', 'snippet', 'onsave'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
   const pipeline = ['json', 'contract'].includes(variant.value);
   const raw = variant.value === 'raw';
   const automatic = variant.value === 'automatic' || raw;
@@ -811,7 +825,7 @@ function render() {
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
     decision.textContent = name + ' · Inconclusive. Incomplete usage records prevent a full cost comparison. Keep the standard setup.';
-  } else if (['precheck', 'snippet'].includes(variant.value)) {
+  } else if (['precheck', 'snippet', 'onsave'].includes(variant.value)) {
     const { baseline, optimized, omissions = [] } = reports.code;
     const inconclusive = Object.values(dataset).some(band => band[agent].code.inconclusive);
     const outcome = count ? 'Repairs met the local target at both prices.' :
@@ -887,6 +901,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    onsave: 'Each client tried 20 projects twice per setup, for 160 sessions on local Qwen3 4B Instruct. ' +
+      'Each session allowed one attempt, up to eight calls and 2,048 generated tokens per call. ' +
+      'Estimates include returned test results, tool turns and failures. Local checks and setup over 200 uses have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     snippet: 'Each client attempted 20 projects twice per setup, for 160 sessions on local Qwen3 4B Instruct. ' +
       'Each session allowed one attempt, up to eight calls and 2,048 generated tokens per call. ' +
       'Estimates include tip tokens, tool turns and failures. Local setup over 200 uses and tools have no separate fee. ' +
@@ -1042,8 +1060,8 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     }
     if (id === 'try-json' || !id) variant.value = 'contract';
     render();
-    if (['map', 'precheck', 'snippet'].includes(id) && variant.value !== id) {
-      const study = { map: 'Project path map', precheck: 'First read', snippet: 'Targeted edit reminder' }[id];
+    if (['map', 'precheck', 'snippet', 'onsave'].includes(id) && variant.value !== id) {
+      const study = { map: 'Project path map', precheck: 'First read', snippet: 'Targeted edit reminder', onsave: 'On save' }[id];
       decision.textContent = study + ' data is unavailable. Showing ' + variant.selectedOptions[0].textContent +
         '. ' + decision.textContent;
       syncViewHash();

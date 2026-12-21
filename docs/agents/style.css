@@ -121,8 +121,8 @@ aside p{margin:8px 0}
 #workspace-info caption{font-size:15px;font-weight:600;padding-bottom:4px;color:var(--ink)}
 #workspace-info :is(th,td){padding:4px 2px}
 #workspace-info .route-grid td:last-child{color:var(--purple)}
-#workspace-info table:not(#workspace-feedback,#workspace-guided,#guide-audit,#linked-audit,#snippet-slices) tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
-#snippet-slices tbody tr:nth-child(3){border-top:1px solid var(--line)}
+#workspace-info table:not(#workspace-feedback,#workspace-guided,#guide-audit,#linked-audit,#snippet-slices,#onsave-slices) tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
+:is(#snippet-slices,#onsave-slices) tbody tr:nth-child(3),#onsave-checks tbody tr:nth-child(2){border-top:1px solid var(--line)}
 .workspace-scope-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 #guide-review{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 #workspace-info #guide-review p{margin:10px 0 0;color:var(--muted)}
@@ -287,7 +287,8 @@ code{overflow-wrap:anywhere}
   .samples button{flex:1 1 132px}
   #try-dispatch .samples button{flex-basis:114px;padding-inline:4px}
   #dispatch-request{field-sizing:content;min-height:8em;max-height:25em}
-  #controls{align-items:stretch;flex-direction:column}
+  #controls{align-items:stretch;flex-flow:column nowrap}
+  #controls .cache{min-width:0;max-width:100%}
   fieldset label{flex:1;text-align:center}
   fieldset span{padding:9px 6px}
   .cache{justify-content:space-between}

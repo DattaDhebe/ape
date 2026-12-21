@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Running approved tests after each save
+
+Both agents kept their default roles in [160 fresh sessions](onsave/README.md). Codex completed 6 → 7 of 16 repairs and Claude Code completed 5 → 4. Estimated cost per completion rose 23.8% and 119.5% respectively. The 15 sessions with consecutive test failures used 107 model calls without a completed repair. [Compare automatic and manual verification](https://dattadhebe.github.io/ape/agents/#onsave). Automatic checks stay off.
+
 ## Encouraging targeted edits after a full read
 
 In [160 local sessions](snippet/README.md), both setups offered full-file saves and exact replacements. The tip appeared on 24 of 32 Snippet repair attempts. Neither client used a targeted edit. Codex went from 2 to 1 completed repairs out of 16. Claude Code passed none, including six Standard attempts where the agent saved working code but omitted a requested check. [Compare saves, verification and costs](https://dattadhebe.github.io/ape/agents/#snippet). The reminder stays disabled.
