@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Shorter Node.js test reports · APE</title>
+  <meta name="description" content="Give any coding agent shorter Node.js test reports. Download APE’s offline reporter and compare output tokens on passing and failing tests.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="../agents/">Agent benchmarks</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/reporter">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Shorter Node.js test reports</h1>
+  <p class="lead">Give any coding agent the failures, warnings, skips and totals it needs. APE hides individual lines for ordinary passes. It runs locally with no dependencies.</p>
+
+  <section class="panel setup" aria-labelledby="setup">
+    <div class="bar">
+      <h2 id="setup">Try it in your project</h2>
+      <a id="download" href="reporter.mjs" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg>Download reporter.mjs</a>
+    </div>
+    <p>Save the file in your project root and review it. If you use <code>node --test</code>, try this command from that folder.</p>
+    <div class="command">
+      <code id="command">node --test --test-reporter=./reporter.mjs</code>
+      <button type="button" id="copy" hidden>Copy command</button>
+    </div>
+    <span role="status" id="status"></span>
+    <p>To use it automatically, add the reporter flag once to your usual test script. Keep your existing options and file selection. Remove the flag to restore full output.</p>
+  </section>
+
+  <section aria-labelledby="title" class="panel">
+    <div class="bar">
+      <h2 id="title">Test output tokens</h2>
+      <div class="filters" id="filters" hidden>
+        <label>Test run
+          <select id="scenario">
+            <option value="mixed">55 passed, 1 failed</option>
+            <option value="focus">6 passed</option>
+            <option value="broader">55 passed</option>
+            <option value="failure">1 failed</option>
+          </select>
+        </label>
+        <label>Node.js
+          <select id="node">
+            <option value="24">24.22.3</option>
+            <option value="22">22.22.0</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="fallback">See all three runs in the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/reporter#what-changed">published results</a>. Enable JavaScript to compare them here.</p>
+    <div id="comparison" hidden>
+      <div class="results">
+        <div role="status" aria-atomic="true">
+          <div class="headline"><strong id="reduction"></strong> reduction across 3 runs</div>
+          <div class="bar"><span>Full report</span><strong id="full"></strong></div>
+          <progress id="full-bar" aria-hidden="true"></progress>
+          <div class="bar"><span>Compact report</span><strong id="compact"></strong></div>
+          <progress id="compact-bar" aria-hidden="true"></progress>
+        </div>
+        <table id="runs">
+          <caption>Tokens per test run</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="note"></p>
+    </div>
+    <p>Each run produced two reports from the same tests on Windows. We counted the text with <code>o200k_base</code>. Agent accuracy and total task cost remain unmeasured for this reporter.</p>
+  </section>
+  <p class="hint">Need passing test names or timings? Keep the full report. Both versions include console output and stack traces that may contain private details. Keep your logs local.</p>
+</main>
+</body>
+</html>

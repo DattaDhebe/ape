@@ -79,7 +79,7 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 ## Send shorter test reports to any coding agent
 
-Using `node --test`? [Add APE’s compact reporter](eval/reporter/README.md) once to your local test script. Agents running that script see failures, skips, warnings and totals without a separate line for every ordinary pass. Keep the full report when you need individual passing test names or timings.
+Using `node --test`? [Download APE’s compact reporter](https://dattadhebe.github.io/ape/reporter/) and [add it once to your local test script](eval/reporter/README.md). Agents running that script see failures, skips, warnings and totals without a separate line for every ordinary pass. Keep the full report when you need individual passing test names or timings.
 
 In [paired runs on Node.js 22 and 24](eval/reporter/README.md#what-changed), 55 passes and one failure used **81.2% fewer test output tokens** with the complete failure trace. A single failing test saved nothing. This measures output size only. Try `npm run test:compact` in this checkout.
 
