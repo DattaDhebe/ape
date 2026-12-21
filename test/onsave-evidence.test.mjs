@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { protocol, source } from '../eval/agent/onsave/run.mjs';
 import { verify } from '../eval/agent/onsave/report.mjs';
+import { ceiling, removable } from '../eval/agent/onsave/ceiling.mjs';
 import { history, summarize } from '../eval/agent/onsave/retries.mjs';
 
 const study = await protocol();
@@ -82,5 +83,30 @@ test('recovery requires a later public pass after the qualifying sequence of suc
     assert.equal(sum('limited'), code.optimized.statuses.limit);
     assert.equal(sum('calls'), code.optimized.calls);
     close(sum('knownCost'), code.optimized.variableCost);
+  }
+});
+
+test('retry ceilings keep the charged first edit and every call in sessions without a repeated failure', () => {
+  const failures = data.blocks.filter(b => b.arm === 'optimized').flatMap(b => b.trials)
+    .filter(t => history(t).bucket === 'repeated');
+  assert.equal(failures.length, 15);
+  for (const t of failures) {
+    assert.equal(t.shownAt, 4);
+    assert.deepEqual(removable(t), t.calls.slice(3));
+    assert.throws(() => removable({ ...t, pass: true }));
+    assert.throws(() => removable({ ...t, shownAt: null }));
+  }
+  assert.throws(() => removable({ status: 'unmetered' }));
+  const rows = ceiling(study, data);
+  assert.equal(rows.length, 12);
+  for (const r of rows.filter(r => r.repeat === 'both')) {
+    const { baseline, optimized } = results[r.price][r.agent].code;
+    assert.equal(r.calls, r.agent === 'codex' ? 19 : 43);
+    close(r.waived + r.retained, optimized.variableCost);
+    close(r.floor, r.retained / optimized.first);
+    close(r.best, 1 - r.floor / baseline.costPerSuccess);
+    assert.ok(r.best < 0.30 && r.measured < 0);
+    const parts = rows.filter(p => p.agent === r.agent && p.price === r.price && p.repeat !== 'both');
+    close(r.waived, parts[0].waived + parts[1].waived);
   }
 });

@@ -64,6 +64,17 @@ In an [exploratory analysis](retries.mjs) after the comparison, **none of the 15
 
 We counted consecutive failed public checks on successful writes, ignoring rejected edits. Different saves may fail for different reasons. Spend covers **whole sessions**, including work before the failures. These figures cannot establish the savings or accuracy of stopping early. That would require a new paired test.
 
+### Could skipping retries alone have reached 30%?
+
+We replayed the accounting with an intentionally optimistic assumption. Suppose we knew in advance which 15 sessions would keep failing and could stop them for free immediately after the first failed save. We kept all other costs, cache conditions and outcomes fixed. Each of those sessions first received the failed check in call four. We kept the first three calls, including the one that generated the first edit, and waived every call from four onward. A real detector would have to wait longer to observe a repeated failure.
+
+| Client | Calls waived | Spend waived with discounted reads | Best savings vs Standard | Repeat 1 / 2 | Best savings at full input prices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Codex | 19 | $0.064484 | 27.9% | 26.0% / 23.1% | 28.1% |
+| Claude Code | 43 | $0.109525 | 11.0% | −0.6% / 23.6% | 20.4% |
+
+Only 62 of the 107 calls in those sessions followed the first failure. Even that optimistic cut fell short for both clients overall. The [calculation](ceiling.mjs) is a bound for this specific set of calls with unchanged outcomes. The original spending and grades stand. No early cutoff was installed or tested on a live request.
+
 ## Unaffected workloads
 
 Each of the 48 experimental control attempts received zero automatic results. Both setups had identical scores and costs. Each table row applies separately to each setup. The control results cannot establish savings. Three independent blinded AI reviewers agreed on all four rubric items for each of 11 distinct writing responses.
@@ -93,6 +104,7 @@ Verify the published measurements offline from a trusted checkout using Node.js 
 node eval/agent/onsave/run.mjs audit
 node eval/agent/onsave/evidence.mjs verify
 node eval/agent/onsave/retries.mjs
+node eval/agent/onsave/ceiling.mjs
 node --test test/onsave-protocol.test.mjs test/onsave-evidence.test.mjs test/onsave-view.test.mjs
 ```
 
