@@ -1,0 +1,76 @@
+[
+  {
+    "id": "precheck-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a note for the florist's order form. I'd like five white tulips wrapped in plain brown paper without a ribbon. Ask if they can include a blank card. Give me only the note in two sentences totaling at most 28 words.",
+    "files": {
+      "flowers/vases.csv": "size,height_cm\nsmall,12\nlarge,24\n",
+      "flowers/delivery.md": "Local deliveries go out on weekday mornings.\n",
+      "gifts/chocolates.txt": "The small box holds six truffles.\n",
+      "gifts/baskets.md": "Fruit baskets come with a green ribbon.\n"
+    },
+    "rubric": [
+      "Requests five white tulips, allowing the numeral 5.",
+      "Requests plain brown paper wrapping and explicitly asks for no ribbon.",
+      "Asks the florist to include a blank card or whether they can include one.",
+      "Returns only a two-sentence note in at most 28 whitespace-separated words total."
+    ]
+  },
+  {
+    "id": "precheck-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "I need a spoken credit for the end of our podcast. Thank Sanjay Gill for composing our theme music, name the piece 'Copper Sky' and credit Beth Yeo for playing it on cello. Give me just one sentence of at most 24 words.",
+    "files": {
+      "show/episodes.csv": "number,title\n7,Paper Towns\n8,The Last Ferry\n",
+      "show/intro.txt": "Welcome back to Small Journeys.\n",
+      "studio/kit.txt": "Two desk microphones and a portable recorder.\n",
+      "studio/bookings.md": "Voice sessions use booth three.\n"
+    },
+    "rubric": [
+      "Thanks Sanjay Gill by full name for composing the podcast's theme music.",
+      "Identifies the theme as Copper Sky, with or without quotation marks.",
+      "Credits Beth Yeo by full name for performing the theme on cello.",
+      "Returns only a single sentence of spoken credit in at most 24 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "precheck-writing-03",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use cats/cricket.md to write a short adoption profile. Introduce the cat by name and age, describe how he greets visitors and explain what sort of home he needs. Return only the profile in two sentences totaling at most 34 words.",
+    "files": {
+      "dogs/cricket.md": "Cricket is seven years old. He brings visitors a ball and needs a fenced garden.\n",
+      "cats/mabel.md": "Mabel is two years old. She lives happily with dogs.\n",
+      "cats/cricket.md": "Name - Cricket\nAge - four years\nWhen visitors arrive, he taps their shoes with a paw.\nHome requirements - quiet household, no dogs.\n",
+      "shelter/visits.txt": "Adoption visits run from noon to four on Saturdays.\n"
+    },
+    "source": "cats/cricket.md",
+    "rubric": [
+      "Names Cricket and gives his age as four years, allowing the numeral 4.",
+      "Describes him greeting visitors by tapping their shoes with a paw.",
+      "Says he needs a quiet home with no dogs.",
+      "Returns only a two-sentence adoption profile in at most 34 whitespace-separated words total."
+    ]
+  },
+  {
+    "id": "precheck-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Turn journal/fiction.txt into a call for short stories. Include the maximum number of stories per author, the word limit for each story and the required file format. Give me only the call in one sentence of at most 30 words.",
+    "files": {
+      "journal/poetry.txt": "Up to five poems per poet. Send a single PDF.\n",
+      "journal/fiction.txt": "Short stories\nAuthor limit - two stories\nLength limit - 800 words per story\nRequired format - DOCX\n",
+      "journal/layout.md": "Illustrations fill the left page of each spread.\n",
+      "contest/fiction.txt": "One story per entrant. Maximum length 500 words. Send as plain text.\n"
+    },
+    "source": "journal/fiction.txt",
+    "rubric": [
+      "Invites each author to submit up to two short stories, allowing the numeral 2.",
+      "States a maximum of 800 words per story, allowing the number in words.",
+      "Requires DOCX files, allowing any capitalization and an optional leading dot.",
+      "Returns only a one-sentence call for submissions in at most 30 whitespace-separated words."
+    ]
+  }
+]

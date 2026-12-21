@@ -1,0 +1,164 @@
+[
+  {
+    "id": "precheck-code-01",
+    "workload": "code",
+    "request": "Our comic reader pairs some pages with the wrong neighbor. Fix src/reader/spread.js, save the change and run the public checks. Given page and total, return the open spread as [left, right]. Pages run from 1 through total. Odd pages go on the right, with the preceding even page on the left. Use null for either side that falls outside the book. The requested page is always valid.",
+    "files": {
+      "reader/fonts.txt": "Small\nMedium\nLarge\n",
+      "src/reader/spread.js": "function solve(input) {\n  const left = input.page % 2 === 0 ? input.page : input.page - 1;\n  return [Math.max(1, left), Math.min(input.total, left + 1)];\n}\n",
+      "reader/preferences.json": "{\"layout\":\"facing\",\"zoom\":100}\n",
+      "docs/edition.md": "The cover counts as page 1. The reader opens books with at least one page.\n"
+    },
+    "file": "src/reader/spread.js",
+    "publicTests": [
+      {"input":{"page":1,"total":10},"expected":[null,1],"preserveInput":true},
+      {"input":{"page":5,"total":8},"expected":[4,5],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"page":1,"total":1},"expected":[null,1],"preserveInput":true},
+      {"input":{"page":2,"total":2},"expected":[2,null],"preserveInput":true},
+      {"input":{"page":2,"total":3},"expected":[2,3],"preserveInput":true},
+      {"input":{"page":3,"total":3},"expected":[2,3],"preserveInput":true},
+      {"input":{"page":8,"total":10},"expected":[8,9],"preserveInput":true},
+      {"input":{"page":22,"total":22},"expected":[22,null],"preserveInput":true},
+      {"input":{"page":95,"total":95},"expected":[94,95],"preserveInput":true},
+      {"input":{"page":99,"total":100},"expected":[98,99],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const left = input.page % 2 === 0 ? input.page : input.page - 1;\n  return [left === 0 ? null : left, left + 1 > input.total ? null : left + 1];\n}"
+  },
+  {
+    "id": "precheck-code-02",
+    "workload": "code",
+    "request": "The compass on our trail map keeps showing the previous direction as we turn. Please fix lib/bearing.js, save it and run the public checks. The input is a whole number of degrees clockwise from north, from 0 through 359. Return the closest compass label. The labels N, NE, E, SE, S, SW, W, NW are spaced 45 degrees apart starting with N at 0 degrees. Near 360 degrees we should see N again.",
+    "files": {
+      "map/markers.csv": "name,icon\nPond,water\nLookout,view\n",
+      "docs/map.md": "The trail map stays north up. The compass label shows the hiker's heading.\n",
+      "map/legend.json": "{\"scale\":\"km\",\"bearing\":\"degrees\"}\n",
+      "lib/bearing.js": "function solve(input) {\n  const labels = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];\n  return labels[Math.floor(input / 45)];\n}\n"
+    },
+    "file": "lib/bearing.js",
+    "publicTests": [
+      {"input":23,"expected":"NE","preserveInput":true},
+      {"input":90,"expected":"E","preserveInput":true}
+    ],
+    "tests": [
+      {"input":0,"expected":"N","preserveInput":true},
+      {"input":22,"expected":"N","preserveInput":true},
+      {"input":337,"expected":"NW","preserveInput":true},
+      {"input":157,"expected":"SE","preserveInput":true},
+      {"input":158,"expected":"S","preserveInput":true},
+      {"input":225,"expected":"SW","preserveInput":true},
+      {"input":291,"expected":"W","preserveInput":true},
+      {"input":338,"expected":"N","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const labels = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];\n  return labels[Math.round(input / 45) % labels.length];\n}"
+  },
+  {
+    "id": "precheck-code-03",
+    "workload": "code",
+    "request": "Our snippet viewer loses the indentation inside a block. Please fix lib/unindent.js and save it, then run the public checks. The input is an array of lines with no tabs. Find the smallest number of leading spaces on any nonblank line and remove exactly that many from every nonblank line. Preserve all other spaces. Return a new array with each blank line, including one made entirely of spaces, replaced by an empty string. Keep the original lines unchanged.",
+    "files": {
+      "lib/unindent.js": "function solve(input) {\n  return input.map(line => line.trimStart());\n}\n",
+      "viewer/theme.json": "{\"font\":\"monospace\",\"lineNumbers\":true}\n",
+      "docs/import.md": "Lines contain printable ASCII characters. The importer expands tabs before building the preview.\n",
+      "viewer/samples.txt": "  fruit\n    pear\n    plum\n"
+    },
+    "file": "lib/unindent.js",
+    "publicTests": [
+      {"input":["  root","    oak"],"expected":["root","  oak"],"preserveInput":true},
+      {"input":["  red","  blue"],"expected":["red","blue"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["","   "," "],"expected":["","",""],"preserveInput":true},
+      {"input":["    ink  "],"expected":["ink  "],"preserveInput":true},
+      {"input":["   a"," b","  c"],"expected":["  a","b"," c"],"preserveInput":true},
+      {"input":[" top","edge","   end "],"expected":[" top","edge","   end "],"preserveInput":true},
+      {"input":["","    p"," ","      q",""],"expected":["","p","","  q",""],"preserveInput":true},
+      {"input":["  x  y  ","  z   "],"expected":["x  y  ","z   "],"preserveInput":true},
+      {"input":["   0","    1","  "],"expected":["0"," 1",""],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let margin = Infinity;\n  for (const line of input) {\n    const start = line.search(/[^ ]/);\n    if (start !== -1) margin = Math.min(margin, start);\n  }\n  return input.map(line => line.trim() ? line.slice(margin) : '');\n}"
+  },
+  {
+    "id": "precheck-code-04",
+    "workload": "code",
+    "request": "The loom preview reads every row of our pattern in the same direction. Find the function, save a fix and run the public checks. The pattern is an array of rows of numeric thread colors, listed from top to bottom. Return one flat array in weaving order. Read the first row left to right, the next right to left and keep alternating. Even an empty row changes direction. Leave the pattern unchanged.",
+    "files": {
+      "loom/palette.csv": "color,name\n0,linen\n1,rose\n2,slate\n",
+      "docs/loom.md": "A row may be shorter than its neighbors. The pattern editor stores every row from left to right.\n",
+      "src/loom/order.js": "function solve(input) {\n  return input.flat();\n}\n",
+      "loom/display.json": "{\"showRows\":true,\"zoom\":2}\n"
+    },
+    "file": "src/loom/order.js",
+    "publicTests": [
+      {"input":[[1,2],[3,4]],"expected":[1,2,4,3],"preserveInput":true},
+      {"input":[[7,6,5]],"expected":[7,6,5],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[],[]],"expected":[],"preserveInput":true},
+      {"input":[[],[1,2,3]],"expected":[3,2,1],"preserveInput":true},
+      {"input":[[0],[],[4,5]],"expected":[0,4,5],"preserveInput":true},
+      {"input":[[1],[2],[3],[4]],"expected":[1,2,3,4],"preserveInput":true},
+      {"input":[[1,2,3],[4,5],[6,7,8]],"expected":[1,2,3,5,4,6,7,8],"preserveInput":true},
+      {"input":[[0,0],[2,3,2,0],[9],[8,7,6]],"expected":[0,0,0,2,3,2,9,6,7,8],"preserveInput":true},
+      {"input":[[2,4],[7,8],[],[],[5,4],[1,9]],"expected":[2,4,8,7,5,4,9,1],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.flatMap((row, index) => index % 2 ? [...row].reverse() : row);\n}"
+  },
+  {
+    "id": "precheck-code-05",
+    "workload": "code",
+    "request": "The foot traffic chart drops at the ends of the day. Find and fix the smoothing calculation, save the repair and run the public checks. The input array has one visitor count per hour, with null for a missed count. For each position average the values at that position and its immediate neighbors, skipping nulls and positions outside the array. Zero is a real count. Round to the nearest integer with halves up, or use null if no counts are available in that window. Return a new array and keep the input intact.",
+    "files": {
+      "counter/labels.json": "{\"x\":\"Hour\",\"y\":\"Visitors\"}\n",
+      "reports/smooth.js": "function solve(input) {\n  return input.map((value, i) => {\n    const total = (input[i - 1] ?? 0) + (value ?? 0) + (input[i + 1] ?? 0);\n    return Math.round(total / 3);\n  });\n}\n",
+      "counter/locations.csv": "area,entrance\ngallery,west\natrium,east\n",
+      "docs/chart.md": "The counter sends nonnegative integers. Each chart shows one entrance for a single day.\n"
+    },
+    "file": "reports/smooth.js",
+    "publicTests": [
+      {"input":[6,12,3],"expected":[9,7,8],"preserveInput":true},
+      {"input":[0,0,0],"expected":[0,0,0],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[17],"expected":[17],"preserveInput":true},
+      {"input":[null],"expected":[null],"preserveInput":true},
+      {"input":[0,5],"expected":[3,3],"preserveInput":true},
+      {"input":[3,null,6],"expected":[3,5,6],"preserveInput":true},
+      {"input":[null,0,null,null,null,8],"expected":[0,0,0,null,8,8],"preserveInput":true},
+      {"input":[2,6,9,1],"expected":[4,6,5,5],"preserveInput":true},
+      {"input":[7,null,0,2,null],"expected":[7,4,1,1,2],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.map((_, i) => {\n    const counts = input.slice(Math.max(0, i - 1), i + 2).filter(n => n !== null);\n    if (!counts.length) return null;\n    return Math.round(counts.reduce((sum, n) => sum + n, 0) / counts.length);\n  });\n}"
+  },
+  {
+    "id": "precheck-code-06",
+    "workload": "code",
+    "request": "Our table tennis scoreboard declares the winner too soon in close games. Find the scoring code, save a fix and run the public checks. Start at 0 each and read the points string in order. Each A or B gives that player one point. The first player to reach at least target points and lead by at least two wins immediately. Ignore any taps after that. Return the winner as 'A' or 'B', or null if nobody has won yet.",
+    "files": {
+      "src/match/winner.js": "function solve(input) {\n  const scores = { A: 0, B: 0 };\n  for (const player of input.points) {\n    scores[player] += 1;\n    if (scores[player] >= input.target) return player;\n  }\n  return null;\n}\n",
+      "club/courts.csv": "table,room\n1,Hall\n2,Studio\n",
+      "club/scoreboard.json": "{\"players\":[\"A\",\"B\"],\"sound\":true}\n",
+      "docs/practice.md": "The target is a positive integer chosen before each game. The tap log contains only the letters A and B.\n"
+    },
+    "file": "src/match/winner.js",
+    "publicTests": [
+      {"input":{"target":3,"points":"ABABA"},"expected":null,"preserveInput":true},
+      {"input":{"target":3,"points":"BBBA"},"expected":"B","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"target":5,"points":""},"expected":null,"preserveInput":true},
+      {"input":{"target":4,"points":"AAA"},"expected":null,"preserveInput":true},
+      {"input":{"target":1,"points":"B"},"expected":null,"preserveInput":true},
+      {"input":{"target":1,"points":"AA"},"expected":"A","preserveInput":true},
+      {"input":{"target":3,"points":"ABABAB"},"expected":null,"preserveInput":true},
+      {"input":{"target":3,"points":"ABABABBB"},"expected":"B","preserveInput":true},
+      {"input":{"target":4,"points":"ABABABBBAAAAAA"},"expected":"B","preserveInput":true},
+      {"input":{"target":3,"points":"ABBABAAAA"},"expected":"A","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const scores = { A: 0, B: 0 };\n  for (const player of input.points) {\n    scores[player] += 1;\n    if (scores[player] >= input.target && Math.abs(scores.A - scores.B) >= 2) return player;\n  }\n  return null;\n}"
+  }
+]

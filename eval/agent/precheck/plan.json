@@ -1,0 +1,68 @@
+{
+  "question": "Does showing one known failing public example after the first full read of the affected source reduce the cost of correctly completed code repairs?",
+  "scope": "18 independent synthetic projects withheld from development. Six repairs and four controls each for typed extraction, exact classification and rubric writing. Two repeats, two setups and two native clients yield 144 attempts. Preserve all tasks and assess controls separately. Publish the plan and fixtures before collection.",
+  "arms": "Standard has no hook. Precheck registers a native PostToolUse command for the five-tool local host. A trusted host has approved the first public failure for each editable file before the session. On a successful full read of that exact path and original contents, send only its input, expected result and fixed advice, once. No parsing the request, attaching files, hidden tests, rewriting, postprocessing, role changes, optimizer inference or extra model calls. The 12 non-code tasks have no approved case and should receive no reminder. The check tool is available to both setups.",
+  "matching": "The clients receive the original request, default role, project instructions, Git commit, model, tools and reasoning settings. Use a fresh disposable project and home, matched paths and a fresh server per 18-session block with one warm slot. Check each pair of initial model inputs in memory with the frozen inputDigest, excluding top-level metadata, client_metadata, prompt_cache_key and Codex input IDs. Normalize only the verified native hook envelope for the local transport as separate lower-privilege text after its matched tool result. Preserve original code and other tool results. Only count an exposure after metering the response.",
+  "schedule": "Interleave workloads in round one, reverse the full schedule in round two. Codex runs Standard first in round one and Precheck first in round two. Claude Code reverses this order. Alternate client order. Resume only after a complete matched pair. Up to three fresh starts on a local server startup timeout before a segment begins. Never retry any started task. Stop on lost matching, incomplete blocks or other infrastructure failure.",
+  "preflight": "Validate first public failures, second public passes and reference implementations outside both arms. Run two fresh mock sessions per setup per client with identical initial inputs. Verify original source, repeated read without duplicate, search, broken save, failing check, repair and passing check. No mock responses enter measured tasks.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a provider call times out after 240 seconds (no-final) or a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "To pass, require a completed response with a correct answer. Code must save a real executable fix passing two public and eight hidden tests. Extraction requires exact typed JSON. Classification requires the exact case-sensitive label. Three independent AI reviewers blinded to setup score every distinct writing response. Require a majority on each of four criteria. For each file-dependent non-code request also require a successful nonempty read/search of the actual source. Check a matching tool ID, operation, arguments and original content or exact search hits in a metered provider request. A different path or an unverified result fails even for a correct answer. For code, original source consultation is descriptive, not a pass requirement. Record a boolean, never raw answers, answer hashes, tool arguments, client logs or private prompts. Also grade both public cases on each final saved edit separately. Count public failures even when the model never invoked the check tool. Expose only the public pass bit and number of the first metered call containing the example alongside the original anonymous fields.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is a local file operation, so its provider charge is zero over 200 uses. All role and tool tokens consumed by the model are metered. There is no fee for running public tests locally. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice. The host already has the approved public failure, so local preflight checks and the hook add zero provider charges. All resulting input and output count. Each arm is priced on its own observed cache usage as well as at the full rate on every input token.",
+  "decision": "Divide all attempt costs by successful tasks. Savings equal one minus the ratio of candidate to baseline cost per success. No division at zero passes. Require at least 30 percent lower cost, with 50 percent as stretch, and no loss of first passes overall or on either source subset for each workload, pooled and per repeat at both prices. Any unknown usage prevents qualification. Require actual metered exposure in every repeat to credit an improvement to the hook. Unchanged control workloads cannot qualify from incidental differences. Both clients need independent evidence across all workloads for the overall goal. This component study cannot by itself justify deployment or a claim about hosted bills.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "temperature": 0,
+  "sources": {
+    "run.mjs": "ae725cc682e12c1503cd8a548c7b648d71fcfb579f19478a602277143c6e3d28",
+    "transport.mjs": "f69f07dcef738a63a37c8cff84b517f43752953f41550b3d66e3b74f2379d3ed",
+    "probe.mjs": "66a17aa6be51c234db84a21d2fa4ea284539b20240a0bf198336ed2b490da2ed",
+    "fixture.mjs": "bc48f776d8b4f5598c934a870e36d935dc616ece827cc129cac0b490eb887d1f",
+    "report.mjs": "ae0d50e01bdf0df7ac608dc324c3d7f97e0f25edd0566ec88af902435879a2e0",
+    "code.json": "4fd4efa7f7a80d7add59306b3e4af4bb9394724fce4cc280e27a5ec63a165efd",
+    "exact.json": "907cbea4bf59af0b43995dcdb535a0c63fd6ef022957687a05507d9e330f8d37",
+    "writing.json": "334d673445d5ea5677257504d6d8d23170771c240370ea2e3fe80cae4fe8c023",
+    "../../../profiles/precheck.mjs": "1c9b3ce339578e950f17be5877ed06e6f3919e76448bc8d80a45f2c2b62bbd8b",
+    "../map/plan.json": "2457353e820f74290dc4ca7b3157e67addf6c35134eed47a56c65b6f12fd7b43",
+    "../map/run.mjs": "a6ae08d5b701f20c1a4d05b57d159cb8385f18376d6f422989bfce9f4923bf28",
+    "../map/client.mjs": "3a68e89fea88854c876e0d689df911e333bbff7f0423a1da70183e09ceaab6b9",
+    "../map/transport.mjs": "fa13b4e500e9f71bb267998f1c6d7038b231818916afa4a4c04a6a4f650bc6bf",
+    "../map/lookup.mjs": "01fa0ab8a46aaafca0cece294d7ef6a6e1f3e093a3ba45eef3f4c0612ffd78fa",
+    "../map/probe.mjs": "0f09acdbb1a361cb3807f3f249a96fed1a6fdd2a053bc3f825e7de62bd18c509",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840",
+    "../desk/report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../workspace/report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48"
+  }
+}

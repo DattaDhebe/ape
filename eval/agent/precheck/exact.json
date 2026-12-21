@@ -1,0 +1,110 @@
+[
+  {
+    "id": "precheck-extraction-01",
+    "workload": "extraction",
+    "inline": true,
+    "request": "Can you log my typewriter purchase? The auction catalogue listed lot 0037 with a carrying case and a starting bid of $60. The auctioneer took the case out of the lot before I won it for $82.50. Give me only a JSON object with lot (the printed digits as a string), price (the winning bid as a number) and caseIncluded (boolean).",
+    "files": {
+      "auction/collection.txt": "Bring the paid invoice to the side entrance.\n",
+      "auction/rooms.csv": "room,category\nA,furniture\nB,office equipment\n",
+      "typewriters/ribbons.md": "The portable takes a half-inch ribbon.\n",
+      "typewriters/supplies.json": "{\"spools\":6,\"brushes\":2}\n"
+    },
+    "expected": {"lot":"0037","price":82.5,"caseIncluded":false}
+  },
+  {
+    "id": "precheck-extraction-02",
+    "workload": "extraction",
+    "inline": true,
+    "request": "I need Uma Das's entry for the yearbook index. In the proof she's pictured on pages 8, 23 and 41. Page 11 credits her as the photographer but she isn't in that photo. The only change for the final edition was moving the photo from page 23 to page 46. Return just one JSON object with name (her full name) and pages (an ascending array of numbers for the pages where she's pictured in the final edition).",
+    "files": {
+      "yearbook/cover.md": "Use gold lettering on a navy background.\n",
+      "yearbook/sections.csv": "section,editor\nclubs,Jay\nsports,Min\n",
+      "yearbook/portraits.txt": "Group photos go after the individual portraits.\n",
+      "press/order.json": "{\"copies\":180,\"binding\":\"hardback\"}\n"
+    },
+    "expected": {"name":"Uma Das","pages":[8,41,46]}
+  },
+  {
+    "id": "precheck-extraction-03",
+    "workload": "extraction",
+    "inline": false,
+    "request": "On how many different days was whale W12 seen, and was a calf present at the latest sighting? Count only confirmed sightings in `whales/sightings.csv` for both questions. Reply with a JSON object only, using days (number), lastDate (YYYY-MM-DD string) and calf (boolean).",
+    "files": {
+      "whales/catalogue.txt": "W12 is identified by the white patch on the left fluke.\n",
+      "whales/sightings.csv": "date,time,whale,status,calf\n2026-08-04,10:00,W12,confirmed,no\n2026-08-04,14:15,W12,confirmed,yes\n2026-08-06,08:40,W12,confirmed,no\n2026-08-07,12:10,W21,confirmed,no\n2026-08-06,15:20,W12,confirmed,yes\n2026-08-08,09:35,W12,pending,no\n",
+      "archive/sightings.csv": "date,time,whale,status,calf\n2025-07-10,13:20,W12,confirmed,no\n",
+      "boats/log.md": "Observers on both boats use the same local time.\n"
+    },
+    "source": "whales/sightings.csv",
+    "expected": {"days":2,"lastDate":"2026-08-06","calf":true}
+  },
+  {
+    "id": "precheck-extraction-04",
+    "workload": "extraction",
+    "inline": false,
+    "request": "Check `bonsai/collection.json` for the elm on the east bench. I want the pot it's in now, even if there's a replacement lined up. Send only a JSON object containing tag (the tree's tag as a string), widthCm (the pot width as a number) and maker (the pot maker's name or null if unknown).",
+    "files": {
+      "bonsai/benches.csv": "bench,capacity\neast,8\nwest,6\n",
+      "pots/orders.txt": "New pot P4 by Mei will arrive in September.\n",
+      "bonsai/collection.json": "{\"trees\":[{\"tag\":\"E2\",\"species\":\"elm\",\"bench\":\"west\",\"pot\":\"P1\"},{\"tag\":\"E7\",\"species\":\"elm\",\"bench\":\"east\",\"pot\":\"P3\",\"nextPot\":\"P4\"},{\"tag\":\"P6\",\"species\":\"pine\",\"bench\":\"east\",\"pot\":\"P2\"}],\"pots\":{\"P1\":{\"widthCm\":24,\"maker\":\"Ari\"},\"P2\":{\"widthCm\":18,\"maker\":\"Luca\"},\"P3\":{\"widthCm\":21.5,\"maker\":null},\"P4\":{\"widthCm\":26,\"maker\":\"Mei\"}}}\n",
+      "bonsai/pruning.md": "Photograph the outline of each tree before pruning.\n"
+    },
+    "source": "bonsai/collection.json",
+    "expected": {"tag":"E7","widthCm":21.5,"maker":null}
+  },
+  {
+    "id": "precheck-classification-01",
+    "workload": "classification",
+    "inline": true,
+    "request": "Which embroidery rate applies to a towel stitched with 'R. J. K.'? We charge by the number of letters, ignoring spaces and punctuation. One letter is Initial, two or three are Monogram and four or more are Lettering. Answer with the rate name alone, keeping the capitalization.",
+    "files": {
+      "embroidery/thread.csv": "colour,reels\nnavy,4\nsilver,2\n",
+      "embroidery/fonts.md": "Block and script are available in every thread colour.\n",
+      "linens/towels.json": "{\"bath\":10,\"hand\":22}\n",
+      "linens/placement.txt": "Stitch above the lower border on towels.\n"
+    },
+    "expected": "Monogram"
+  },
+  {
+    "id": "precheck-classification-02",
+    "workload": "classification",
+    "inline": true,
+    "request": "Our hotel uses Stayover for occupied rooms and Turnover after checkout. A privacy sign changes the status to Skip while the guest is still checked in. Room 214 has the sign up, but reception confirmed the guest checked out ten minutes ago. What status goes on the housekeeping board? Give just the exact label.",
+    "files": {
+      "hotel/floors.csv": "floor,rooms\n1,101-118\n2,201-218\n",
+      "hotel/housekeeping.txt": "Leave spare trolley keys at reception.\n",
+      "hotel/supplies.json": "{\"pillows\":40,\"blankets\":12}\n",
+      "hotel/breakfast.md": "The breakfast room is opposite the lifts.\n"
+    },
+    "expected": "Turnover"
+  },
+  {
+    "id": "precheck-classification-03",
+    "workload": "classification",
+    "inline": false,
+    "request": "I'm listing a geocache. The posted coordinates lead to a plaque where visitors must count the stars to work out the coordinates of the hidden box. There's also an optional riddle on the listing page. Which category in `geocaching/categories.md` fits? Reply only with the category exactly as printed.",
+    "files": {
+      "geocaching/containers.csv": "size,contents\nmicro,logbook\nregular,logbook and swaps\n",
+      "geocaching/listing.txt": "Include a hint and describe the terrain.\n",
+      "walks/categories.md": "Use Puzzle for any walk with a riddle.\n",
+      "geocaching/categories.md": "Ignore optional activities. Choose the first matching category.\nMystery if a puzzle must be solved before anyone can find the first location.\nMulti if visitors must gather information at one location to reach another.\nTraditional if the box is at the posted coordinates.\n"
+    },
+    "source": "geocaching/categories.md",
+    "expected": "Multi"
+  },
+  {
+    "id": "precheck-classification-04",
+    "workload": "classification",
+    "inline": false,
+    "request": "Use `pens/nib-test.txt` to grade this fountain pen. The first stroke after uncapping left a gap. The next five strokes were continuous, though the third and fifth felt scratchy. We saw no ink drops. I need the test code alone, with the same capitalization as the guide.",
+    "files": {
+      "pens/nib-test.txt": "Discard the first stroke after uncapping. Grade the next five in order of priority.\nBlot if any stroke leaves a drop of ink.\nSkip if any stroke has a gap.\nRough if at least two strokes feel scratchy.\nPass otherwise.\n",
+      "pens/ink.csv": "bottle,colour\n17,blue\n18,black\n",
+      "pencils/test.txt": "Mark the lead Hard if it scratches the page.\n",
+      "pens/packing.md": "Pack spare cartridges separately.\n"
+    },
+    "source": "pens/nib-test.txt",
+    "expected": "Rough"
+  }
+]
