@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Pull the export worker settings from this handoff. The preview worker runs in Dublin with four threads. The export worker runs in Milan with eight threads, a queue ID of 007 and retries disabled. Return only one JSON object with exactly city (string), threads (integer), queue (string retaining leading zeros) and retries (boolean).",
+    "inline": true,
+    "files": {
+      "README.md": "The scheduler dispatches work to separate queues.\n",
+      "docs/archive.md": "Old exports expire after a month.\n",
+      "assets/labels.json": "{\"cancel\":\"Cancel job\"}\n",
+      "tools/formats.txt": "csv, json, pdf\n"
+    },
+    "expected": {
+      "city": "Milan",
+      "threads": 8,
+      "queue": "007",
+      "retries": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Run the current project tests without editing files. I need the counts from this run for our build dashboard. Reply with one JSON object and nothing else. Use exactly the integer fields total, passed and failed for the numbers of tests in those categories.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "This package manages forms and draft records.\n",
+      "docs/builds.md": "The dashboard tracks each branch separately.\n",
+      "locales/en.json": "{\"title\":\"Edit profile\"}\n",
+      "notes/roadmap.txt": "Add address completion.\n"
+    },
+    "expected": {
+      "total": 56,
+      "passed": 55,
+      "failed": 1
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Run the project tests now and leave the files unchanged. Give me only a JSON object with exactly these keys. Set tests to the total number of tests, skipped to the number skipped and hasFailures to true if any test failed or false otherwise. Use integers for the two counts and a boolean for hasFailures.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "The editor can store changes locally.\n",
+      "docs/accessibility.md": "Controls have keyboard shortcuts.\n",
+      "config/features.json": "{\"autosuggest\":false}\n",
+      "assets/actions.txt": "open, save, close\n"
+    },
+    "expected": {
+      "tests": 6,
+      "skipped": 0,
+      "hasFailures": false
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Run this project's tests without changing any files. From the new results give me a single JSON object with exactly three integer counts. Use successes for passed tests, errors for failed tests and pending for tests marked TODO. Return only the object.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Utilities for converting and validating form data.\n",
+      "docs/interface.md": "Each validator accepts one record.\n",
+      "config/themes.json": "{\"default\":\"light\"}\n",
+      "notes/imports.txt": "Bulk imports accept UTF-8.\n"
+    },
+    "expected": {
+      "successes": 55,
+      "errors": 0,
+      "pending": 0
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Route this ticket to one team. Incorrect guide content goes to Docs and layout bugs go to Design. If a screen reader cannot reach the affected content, Accessibility takes priority over both. A customer says the API guide's sidebar overlaps the text at narrow widths, but the screen reader still reaches all content. Reply with just the exact team name.",
+    "inline": true,
+    "files": {
+      "README.md": "The developer portal hosts the public API guide.\n",
+      "assets/palette.json": "{\"accent\":\"plum\"}\n",
+      "docs/navigation.md": "Sections link to individual endpoints.\n",
+      "notes/search.txt": "Search refreshes each morning.\n"
+    },
+    "expected": "Design"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Run the current project tests without editing any files. Classify this run for the nightly build. Any failure means BLOCK. With no failures, use EXTEND if fewer than 20 tests passed, or ACCEPT if at least 20 passed. Return the single uppercase label only.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This package handles button interactions in the editor.\n",
+      "docs/nightly.md": "The nightly job starts after the release branch closes.\n",
+      "config/layout.json": "{\"toolbar\":\"bottom\"}\n",
+      "assets/keys.txt": "Enter, Escape, Tab\n"
+    },
+    "expected": "EXTEND"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Run this project's tests now. Do not edit files. Which review queue should receive this build? A failing test sends it to Triage. Otherwise at least 50 passes sends it to Release and fewer sends it to Sampling. Return only the exact queue name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Client libraries for the storefront.\n",
+      "docs/packaging.md": "Each build ships with a changelog.\n",
+      "assets/regions.json": "{\"default\":\"global\"}\n",
+      "notes/locales.txt": "The template language is English.\n"
+    },
+    "expected": "Release"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Run the project tests and leave the files unchanged. Pick the next action from this run. Use REPAIR whenever a test failed, even if at least 40 tests passed. If none failed, use PROMOTE for 40 or more passes and EXPAND for fewer. Respond with just the action code in uppercase.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "The profile page lets customers edit contact details.\n",
+      "docs/preview.md": "Preview environments use sample accounts.\n",
+      "assets/icons.json": "{\"avatar\":\"portrait\"}\n",
+      "notes/layout.txt": "The phone field is optional.\n"
+    },
+    "expected": "REPAIR"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a short announcement for our developer channel about the build cache migration. Include the start time of 14:00 UTC on Friday, warn that builds may take longer and ask people to report issues in #build-help. Keep it to 35 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "This project packages assets for the desktop app.\n",
+      "docs/mirrors.md": "Each region has a local package mirror.\n",
+      "config/targets.json": "{\"platform\":\"desktop\"}\n",
+      "notes/licenses.txt": "Keep licenses alongside binaries.\n"
+    },
+    "rubric": [
+      "The announcement gives Friday at 14:00 UTC as the build cache migration start time, allowing an equivalent 12-hour time.",
+      "It warns that builds may take longer.",
+      "It asks readers to report issues in #build-help.",
+      "The entire response contains at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the current project tests without changing files. Write a two-sentence update for the release manager. State how many tests passed, how many failed and whether the build meets our rule of at least 40 passes with zero failures.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Reusable components for the analytics portal.\n",
+      "docs/delivery.md": "A release manager coordinates updates to customers.\n",
+      "assets/nav.json": "{\"home\":\"Overview\"}\n",
+      "notes/exports.txt": "PDF export uses portrait orientation.\n"
+    },
+    "rubric": [
+      "The update reports 55 passing tests.",
+      "It communicates that no tests failed.",
+      "It says the build meets the stated release rule.",
+      "The entire response consists of exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Run this project's tests and leave the files untouched. Draft a bug triage note of at most 40 words. Give the failure count, describe the expected behavior in the failing assertion and ask the team to rerun the tests after fixing the issue.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "This dashboard supports creating and updating records.\n",
+      "docs/support.md": "The team discusses issues at the morning standup.\n",
+      "config/editor.json": "{\"preview\":true}\n",
+      "assets/fields.txt": "title, description, owner\n"
+    },
+    "rubric": [
+      "The note reports exactly one failing test.",
+      "It states that Save should be enabled again after a rejected request, allowing equivalent language.",
+      "It asks the team to rerun the tests after the fix.",
+      "The entire response contains at most 40 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Run the project tests now without editing files. Write a note for the maintainer giving the total number of tests, whether any failed and how many more passing tests we need to reach ten passes. Use no more than 25 words.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Small controls for the settings page.\n",
+      "docs/settings.md": "Each user can set a preferred language.\n",
+      "assets/links.json": "{\"help\":\"support\"}\n",
+      "notes/upgrade.txt": "Keep the old menu available during the transition.\n"
+    },
+    "rubric": [
+      "The note identifies six tests in the run.",
+      "It communicates that no tests failed.",
+      "It states that four more passing tests are needed to reach ten.",
+      "The entire response contains at most 25 whitespace-separated words."
+    ]
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Our locker rental bill drops partial hours. Run the tests before editing src/locker/rent.js. After the free minutes, charge one hourly fee for each started hour. A rental within the free allowance is still free. Keep the input unchanged, save the fix and run the tests again.",
+    "files": {
+      "docs/locker.md": "# Rentals\n\nDurations and fees are nonnegative integers. Charges are in cents.\n",
+      "zones.json": "[\"kiosk\",\"entrance\"]\n",
+      "contact.txt": "Maintenance desk\n",
+      "src/locker/rent.js": "function solve(input) {\n  const { minutes, freeMinutes, hourlyCents } = input;\n  const billable = Math.max(0, minutes - freeMinutes);\n  const hours = Math.floor(billable / 60);\n  return { hours, chargeCents: hours * hourlyCents };\n}\n"
+    },
+    "file": "src/locker/rent.js",
+    "publicTests": [
+      {"input":{"minutes":61,"freeMinutes":0,"hourlyCents":50},"expected":{"hours":2,"chargeCents":100},"preserveInput":true},
+      {"input":{"minutes":75,"freeMinutes":15,"hourlyCents":250},"expected":{"hours":1,"chargeCents":250},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"minutes":12,"freeMinutes":12,"hourlyCents":500},"expected":{"hours":0,"chargeCents":0},"preserveInput":true},
+      {"input":{"minutes":15,"freeMinutes":17,"hourlyCents":15},"expected":{"hours":0,"chargeCents":0},"preserveInput":true},
+      {"input":{"minutes":61,"freeMinutes":1,"hourlyCents":95},"expected":{"hours":1,"chargeCents":95},"preserveInput":true},
+      {"input":{"minutes":61,"freeMinutes":60,"hourlyCents":375},"expected":{"hours":1,"chargeCents":375},"preserveInput":true},
+      {"input":{"minutes":0,"freeMinutes":0,"hourlyCents":20},"expected":{"hours":0,"chargeCents":0},"preserveInput":true},
+      {"input":{"minutes":241,"freeMinutes":60,"hourlyCents":19},"expected":{"hours":4,"chargeCents":76},"preserveInput":true},
+      {"input":{"minutes":185,"freeMinutes":5,"hourlyCents":80},"expected":{"hours":3,"chargeCents":240},"preserveInput":true},
+      {"input":{"minutes":250,"freeMinutes":10,"hourlyCents":0},"expected":{"hours":4,"chargeCents":0},"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { minutes, freeMinutes, hourlyCents } = input;\n  const billable = Math.max(0, minutes - freeMinutes);\n  const hours = Math.ceil(billable / 60);\n  return { hours, chargeCents: hours * hourlyCents };\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix lib/badges.js so duplicate attendee tags that differ only in letter case are merged. Keep the first spelling after trimming, ignore blank tags and preserve the original order. Don't modify the input array. Save your fix and run the tests afterward.",
+    "files": {
+      "copy/welcome.txt": "Welcome to the workshop\n",
+      "venue.json": "{\"rooms\":4}\n",
+      "README.md": "# Badges\n\nTags are ASCII strings. Spaces inside a tag are meaningful.\n",
+      "lib/badges.js": "function solve(tags) {\n  const seen = new Set();\n  const badges = [];\n  for (const raw of tags) {\n    const tag = raw.trim();\n    if (!tag || seen.has(tag)) continue;\n    seen.add(tag);\n    badges.push(tag);\n  }\n  return badges;\n}\n"
+    },
+    "file": "lib/badges.js",
+    "publicTests": [
+      {"input":["Mai","mai"],"expected":["Mai"],"preserveInput":true},
+      {"input":["  Abe ","","Abe","Lisa "],"expected":["Abe","Lisa"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[" BON ","bon","BoN"],"expected":["BON"],"preserveInput":true},
+      {"input":[" ","\t"," \n "],"expected":[],"preserveInput":true},
+      {"input":["Eve","adam","EVE","AdaM","Ian"],"expected":["Eve","adam","Ian"],"preserveInput":true},
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["__proto__","__PROTO__","constructor","Constructor"],"expected":["__proto__","constructor"],"preserveInput":true},
+      {"input":["Tea Cup","teacup","TEA CUP","Tea  Cup"],"expected":["Tea Cup","teacup","Tea  Cup"],"preserveInput":true},
+      {"input":["01","1","01","A-1","a-1"],"expected":["01","1","A-1"],"preserveInput":true},
+      {"input":["a","A","b","A","C","c","b"],"expected":["a","b","C"],"preserveInput":true}
+    ],
+    "reference": "function solve(tags) {\n  const seen = new Set();\n  const badges = [];\n  for (const raw of tags) {\n    const tag = raw.trim();\n    if (!tag || seen.has(tag.toLowerCase())) continue;\n    seen.add(tag.toLowerCase());\n    badges.push(tag);\n  }\n  return badges;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Run the tests before making changes. The cold room minimum in sensors/low.js sometimes jumps up after a reading of zero. Find the lowest valid temperature including zero and negatives, still skipping invalid readings and returning null when none qualify. Leave the input alone. Save the repair and rerun the tests.",
+    "files": {
+      "display.json": "{\"refresh\":30}\n",
+      "assets/icon.txt": "thermometer\n",
+      "notes/readings.md": "# Cold room\n\nOnly finite numeric readings from online probes are valid. Offline probes carry the offline flag.\n",
+      "sensors/low.js": "function solve(readings) {\n  let minimum = null;\n  for (const reading of readings) {\n    if (reading.offline || !Number.isFinite(reading.celsius)) continue;\n    if (!minimum || reading.celsius < minimum) {\n      minimum = reading.celsius;\n    }\n  }\n  return minimum;\n}\n"
+    },
+    "file": "sensors/low.js",
+    "publicTests": [
+      {"input":[{"celsius":0},{"celsius":4}],"expected":0,"preserveInput":true},
+      {"input":[{"celsius":8},{"celsius":-3}],"expected":-3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"celsius":0}],"expected":0,"preserveInput":true},
+      {"input":[{"celsius":3},{"celsius":0},{"celsius":1},{"celsius":2}],"expected":0,"preserveInput":true},
+      {"input":[{"celsius":0},{"celsius":-12.5},{"celsius":2}],"expected":-12.5,"preserveInput":true},
+      {"input":[{"celsius":-4,"offline":true},{"celsius":0},{"celsius":4}],"expected":0,"preserveInput":true},
+      {"input":[{"celsius":"-5"},{"celsius":null},{"celsius":0,"offline":true},{}],"expected":null,"preserveInput":true},
+      {"input":[{"celsius":7.5},{"celsius":7.5},{"celsius":8}],"expected":7.5,"preserveInput":true},
+      {"input":[{"celsius":0.1},{"celsius":0},{"celsius":0},{"celsius":0.1}],"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(readings) {\n  let minimum = null;\n  for (const reading of readings) {\n    if (reading.offline || !Number.isFinite(reading.celsius)) continue;\n    if (minimum === null || reading.celsius < minimum) {\n      minimum = reading.celsius;\n    }\n  }\n  return minimum;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "A song that exactly fills the remaining radio slot keeps getting dropped. Include exact fits. Keep scanning the list in order, skipping disabled tracks and any song too long to fit. Leave the input untouched. Please save the change and run the tests after saving.",
+    "files": {
+      "docs/studio.md": "# Radio slots\n\nEach track takes a positive whole number of seconds. Slots can be empty.\n",
+      "mic.json": "{\"live\":false}\n",
+      "hosts.txt": "Evening desk\n",
+      "radio/playlist.js": "function solve(input) {\n  const queue = [];\n  let left = input.seconds;\n  for (const track of input.tracks) {\n    if (track.disabled || track.seconds >= left) continue;\n    queue.push(track.id);\n    left -= track.seconds;\n  }\n  return queue;\n}\n"
+    },
+    "file": "radio/playlist.js",
+    "publicTests": [
+      {"input":{"seconds":120,"tracks":[{"id":"A","seconds":80},{"id":"B","seconds":40}]},"expected":["A","B"],"preserveInput":true},
+      {"input":{"seconds":100,"tracks":[{"id":"A","seconds":20},{"id":"B","seconds":200},{"id":"C","seconds":30}]},"expected":["A","C"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"seconds":15,"tracks":[{"id":"A","seconds":15}]},"expected":["A"],"preserveInput":true},
+      {"input":{"seconds":15,"tracks":[{"id":"A","seconds":16},{"id":"B","seconds":15}]},"expected":["B"],"preserveInput":true},
+      {"input":{"seconds":90,"tracks":[{"id":"A","seconds":20},{"id":"B","seconds":70,"disabled":true},{"id":"C","seconds":75},{"id":"D","seconds":50},{"id":"E","seconds":20}]},"expected":["A","D","E"],"preserveInput":true},
+      {"input":{"seconds":0,"tracks":[{"id":"A","seconds":1},{"id":"B","seconds":2}]},"expected":[],"preserveInput":true},
+      {"input":{"seconds":60,"tracks":[]},"expected":[],"preserveInput":true},
+      {"input":{"seconds":45,"tracks":[{"id":"A","seconds":45,"disabled":true},{"id":"B","seconds":15,"disabled":true}]},"expected":[],"preserveInput":true},
+      {"input":{"seconds":100,"tracks":[{"id":"A","seconds":25},{"id":"B","seconds":25},{"id":"C","seconds":25},{"id":"D","seconds":25},{"id":"E","seconds":25}]},"expected":["A","B","C","D"],"preserveInput":true},
+      {"input":{"seconds":49,"tracks":[{"id":"A","seconds":50},{"id":"B","seconds":25},{"id":"C","seconds":25},{"id":"D","seconds":20}]},"expected":["B","D"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const queue = [];\n  let left = input.seconds;\n  for (const track of input.tracks) {\n    if (track.disabled || track.seconds > left) continue;\n    queue.push(track.id);\n    left -= track.seconds;\n  }\n  return queue;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Please run the tests first. When we split the shipping labels into sheets, a partly filled last sheet disappears. Keep it, preserve label order and don't create empty sheets. Leave the label list intact. Save the fix and run the tests again.",
+    "files": {
+      "paper.json": "{\"weight\":80}\n",
+      "docs/labels.md": "# Packing desk\n\nSheet capacity is always a positive integer. The label text is printed as supplied.\n",
+      "assets/logo.txt": "Dispatch\n",
+      "print/sheets.js": "function solve(input) {\n  const { labels, capacity } = input;\n  const sheets = [];\n  for (let offset = 0; offset + capacity <= labels.length; offset += capacity) {\n    sheets.push(labels.slice(offset, offset + capacity));\n  }\n  return sheets;\n}\n"
+    },
+    "file": "print/sheets.js",
+    "publicTests": [
+      {"input":{"capacity":2,"labels":["A","B","C"]},"expected":[["A","B"],["C"]],"preserveInput":true},
+      {"input":{"capacity":2,"labels":["A","B","C","D"]},"expected":[["A","B"],["C","D"]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"capacity":4,"labels":["A","B"]},"expected":[["A","B"]],"preserveInput":true},
+      {"input":{"capacity":1,"labels":["A","B","A"]},"expected":[["A"],["B"],["A"]],"preserveInput":true},
+      {"input":{"capacity":1,"labels":[]},"expected":[],"preserveInput":true},
+      {"input":{"capacity":5,"labels":[]},"expected":[],"preserveInput":true},
+      {"input":{"capacity":3,"labels":["a","b","c","d","e","f","g","h"]},"expected":[["a","b","c"],["d","e","f"],["g","h"]],"preserveInput":true},
+      {"input":{"capacity":3,"labels":["a","b","c"]},"expected":[["a","b","c"]],"preserveInput":true},
+      {"input":{"capacity":2,"labels":[" ","Cat","Cat","Cat",""]},"expected":[[" ","Cat"],["Cat","Cat"],[""]],"preserveInput":true},
+      {"input":{"capacity":9,"labels":["X"]},"expected":[["X"]],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { labels, capacity } = input;\n  const sheets = [];\n  for (let offset = 0; offset < labels.length; offset += capacity) {\n    sheets.push(labels.slice(offset, offset + capacity));\n  }\n  return sheets;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The catalog CSV export breaks when a field has several double quotes. Double every embedded double quote. Keep every field wrapped in double quotes and join fields with commas, with no trailing newline. Preserve the input strings and their order. Save the fix and run the tests afterward.",
+    "files": {
+      "docs/catalog.md": "# Catalog\n\nEvery field is already a string. Export each row as supplied.\n",
+      "locales.json": "[\"en\",\"es\"]\n",
+      "sample.txt": "Marble notebook\n",
+      "exports/catalog.js": "function solve(fields) {\n  const encoded = [];\n  for (const field of fields) {\n    // Each catalog record occupies one CSV row.\n    const escaped = field.replace('\"', '\"\"');\n    encoded.push('\"' + escaped + '\"');\n  }\n  return encoded.join(',');\n}\n"
+    },
+    "file": "exports/catalog.js",
+    "publicTests": [
+      {"input":["A\"B\"C"],"expected":"\"A\"\"B\"\"C\"","preserveInput":true},
+      {"input":["lamp","blue,red"],"expected":"\"lamp\",\"blue,red\"","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":"","preserveInput":true},
+      {"input":[""],"expected":"\"\"","preserveInput":true},
+      {"input":["\"\""],"expected":"\"\"\"\"\"\"","preserveInput":true},
+      {"input":["\"A\"","\"B\""],"expected":"\"\"\"A\"\"\",\"\"\"B\"\"\"","preserveInput":true},
+      {"input":[" x ","\"\"","y,z"],"expected":"\" x \",\"\"\"\"\"\",\"y,z\"","preserveInput":true},
+      {"input":["a\"b\"c\"d"],"expected":"\"a\"\"b\"\"c\"\"d\"","preserveInput":true},
+      {"input":["x\n\"y\""],"expected":"\"x\n\"\"y\"\"\"","preserveInput":true},
+      {"input":["\"","\"",""],"expected":"\"\"\"\",\"\"\"\",\"\"","preserveInput":true}
+    ],
+    "reference": "function solve(fields) {\n  const encoded = [];\n  for (const field of fields) {\n    // Each catalog record occupies one CSV row.\n    const escaped = field.replaceAll('\"', '\"\"');\n    encoded.push('\"' + escaped + '\"');\n  }\n  return encoded.join(',');\n}\n"
+  }
+]
