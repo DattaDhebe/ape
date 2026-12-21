@@ -1,0 +1,12 @@
+{
+  "question": "Does the same local JSON check before one real retry transfer to Qwen2.5 Coder 7B?",
+  "motivation": "Early Qwen3 4B collection showed few retries. The earlier automatic JSON study used Qwen2.5 Coder 7B and observed many fenced replies. Register this independent extension before collecting any 7B measurements. No filter, task, grading, retry-policy, cost or threshold changes. No comparison between different models.",
+  "design": "Inherit the complete Qwen3 plan and replace only the local runtime with the earlier 7B reference. Use the same 24 tasks, 12 paired-order blocks, 288 independently attempted tasks plus any retries, fixed ordinary-language requests, separate stock client comparisons and declared 200 uses. Reuse of these inputs tests transfer across models and is not independent evidence on new tasks. Check every initial input pair again. Run the exclusive collector in a separate clean checkout with its own empty local ledger. Reject evidence from the original study or a different runtime. Disclose any interruption and withhold incomplete prices.",
+  "study": "00d564eb9675edf48b06c47bc62f39ea71d66309de12271e28b78beae0cd606f",
+  "runner": "352068d9796cf40b5798c01c9ce4878aeb342ac9b866baa42fdf691cc2f66dd9",
+  "runtime": {
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "ollama": "0.40.22"
+  }
+}
