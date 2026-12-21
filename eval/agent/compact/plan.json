@@ -1,0 +1,82 @@
+{
+  "question": "Can a short, automatically selected native role and edit guidance reduce the cost of correct project work in both clients?",
+  "scope": "20 independent synthetic tasks. Eight repairs to complete functions, four typed extractions, four exact classifications and four rubric writing requests. Each non-code workload has two inline requests and two requiring a designated project file. Freeze before collection. 160 fresh sessions in both clients, two setups and two counterbalanced repeats. Separately reuse a 96-case intent audit as a regression check.",
+  "arms": "Standard retains the native role. Compact selects a fixed task-specific role from the request alone, with a stable common prefix. Unknown requests use the native role. Project rules and user text are unchanged. Both setups offer the same five tools and both whole-function saves and exact replacements. No read tips, automatic tests, output editing, examples in the role, role tuning on study cases or optimizer calls. The host approves native role substitution only in this isolated protocol.",
+  "matching": "Match the exact tool hash, model, reasoning settings, start state and initial input outside the active role, ignoring ephemeral metadata and session IDs. On fallback require matching complete initial inputs. For selected roles, omit only the client role field from the comparison digest plus the default Claude clean Git-status reminder that is absent under its native role setting. Require the clean one-commit fixture, unchanged project instructions and request. Neither provider input is stripped of that context. Count what the model actually sees. Reject missing or duplicate native guides. Keep one warm model slot per cold block of 20. Reprice all input at the full rate as well.",
+  "schedule": "Interleave workloads in round one, reverse the full schedule in round two. Codex runs Standard first in round one and Compact first in round two. Claude Code reverses this order. Alternate client order. Resume only after a complete matched pair. Up to three fresh starts on a local server startup timeout before a segment begins. Never retry any started task. Stop on lost matching, incomplete blocks or other infrastructure failure.",
+  "preflight": "Require two public tests and eight hidden tests per repair. Original must fail the first public test and pass the second. Reference must pass all ten. Two native scripted sessions per setup per client must reproduce the initial input and show a repeated read, refused stale or invalid edit, failed test, successful exact edit and passing test. Exclude mock runs from measurements.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a provider call times out after 240 seconds (no-final) or a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "Require a normal finish. Score saved repairs on both public and eight hidden tests, preserving inputs. Require a passing check after the last save on odd-numbered repair requests. IDs 01–04 name the file, 05–08 require discovery. The first two requests per non-code workload are inline. For the other two require a matched metered read or relevant search on the designated source. Extraction requires exact typed JSON, classification the exact label, writing a majority on each criterion from three blinded AI reviewers. Include unchanged fallbacks, wrong selections, rejected writes, retries and incomplete tasks. Publish anonymous counts, usage, tool metadata and votes only.",
+  "price": "Illustrative USD rates per million tokens. Every provider call includes disjoint fresh, cached, cache write and output counts with zero extra tool/model fees. Include all failures and internal retries. Setup is a local operation costing zero provider dollars over 200 uses. No warmup. Exclude energy, hardware and offline grading. Ollama issues no bill. Report observed cache discounts and full input prices separately.",
+  "decision": "Use one minus the ratio of optimized to baseline cost per correct task. Zero successes leave cost per success and savings undefined. Require at least 30 percent reduction, 50 percent stretch, with nondecreasing first passes overall and per inline or file subset. For code require working fixes and passes by path and testing requirement to hold too. Require metered activation and no wrong selections. Apply per workload in each client pooled and in every repeat at both prices. Require all workloads to qualify and no misroutes on the separate intent regression check with some correct coverage in every category for deployment. Preserve current defaults otherwise.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "826ebeda558fca718ee571a73ce450ef86b355e2ba64d86c5ee4d699325c44a9",
+    "claude": "3b41766369f1496294cb6a9111db85c832fc2e3d1a35a779b244e4ec0e57cb7a"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "temperature": 0,
+  "sources": {
+    "first.json": "fc0074ec03927325575510abfecbf0b347aa7d032195f59212fdaaa7c1a3a091",
+    "second.json": "d161aea1f000481d271a9332198a4fd97d20ab794406d121f4ed586c67f86b0f",
+    "controls.json": "4a7aededb0e601c51e4a71b2707ee87dc9e2dde90ec7159b92b591c986107695",
+    "client.mjs": "d8fec14afcd2c8541f675450ac6e25b7de068af132cc824ee299edab9f5f29c8",
+    "transport.mjs": "381bb2b0c7eb40c1e80a897f8b26073e35713e8cc9786c67916e66ecdd4afcf5",
+    "run.mjs": "017e8e0b2afd081fb95cd83fbb8d73444763d599d5f7093f029186edb2b4066b",
+    "probe.mjs": "ee50c9c89d5b8ba95dd9c504f680ee0cddf89435293d9fc2b9e563000d48d449",
+    "report.mjs": "a7b3627c2c45ce5bc950e81916e1746151e9dfffbb7d24ba1692c02531a3fd18",
+    "evidence.mjs": "599d0f61f8f3243e0fe16df32efaa2bee5084a032b2d0bf4ea43e85b38636587",
+    "../snippet/run.mjs": "2ce74cc11d94a60ef9410c6d364b0da6a20b045f84106060d889e344c3da69da",
+    "../snippet/plan.json": "6f284acd1b71385ab0ea1d66ddf3756ad615d8ed2458de164618d4424529978d",
+    "../map/transport.mjs": "fa13b4e500e9f71bb267998f1c6d7038b231818916afa4a4c04a6a4f650bc6bf",
+    "../map/lookup.mjs": "01fa0ab8a46aaafca0cece294d7ef6a6e1f3e093a3ba45eef3f4c0612ffd78fa",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840",
+    "../desk/report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../precheck/report.mjs": "ae0d50e01bdf0df7ac608dc324c3d7f97e0f25edd0566ec88af902435879a2e0",
+    "../precheck/run.mjs": "ae725cc682e12c1503cd8a548c7b648d71fcfb579f19478a602277143c6e3d28",
+    "../workspace/report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "audit.mjs": "a72a20c66e2a879b0187cfbe87b70c8b3a6c9df395baac7505e80f616114c252",
+    "../onsave/plan.json": "12cc04daf192e15e75309e93acedf9b003b0dad6aefc26147676dd88e29fb29a",
+    "../onsave/run.mjs": "14c5dcf153635efb4196bf39716ea5515b7e449f3e864d12353670ad66cdce39",
+    "../snippet/report.mjs": "4d01313448832d90941226a5de51bdc065b536f8acb1d93cc1caa54a59aadc64",
+    "../snippet/tools.mjs": "20bf704c34e5b2f89d891a918f397104af82fb5ca58aa38d93ff2c14e1501cd4",
+    "../../../profiles/guide.mjs": "ed506ece7f1b94e2efa58741ff5f41f16b636c5030a4e96ed975f658325cfeaf",
+    "../../../profiles/compact.mjs": "e4e9ea765fc1f0abbd07668c65a5f4fdececbac9316930020e8ea18be358fd60",
+    "../../../test/fixtures/steady-intent.json": "f6693e666dd3fa9ef328b84d0ee73a930544f2b11c5b8d0f045dffc0dbad3e18",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd"
+  }
+}

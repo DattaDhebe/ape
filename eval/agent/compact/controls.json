@@ -1,0 +1,202 @@
+[
+  {
+    "id": "compact-extraction-01",
+    "workload": "extraction",
+    "request": "Pull the current settings for the greenhouse controller from this handover note. The old unit used channel 14 with a target of 21 degrees Celsius. The replacement uses channel 09, a target of 22.5 degrees Celsius and automatic misting disabled. Return only one JSON object with exactly channel (two-digit string), targetC (number) and misting (boolean).",
+    "inline": true,
+    "files": {
+      "events/exhibit.md": "The mosaic hangs beside the entrance.\n",
+      "notes/supplies.txt": "clips, envelopes, stamps\n",
+      "archive/map.json": "{\"edition\":3}\n",
+      "music/sets.txt": "Opening duet followed by a solo.\n"
+    },
+    "expected": {
+      "channel": "09",
+      "targetC": 22.5,
+      "misting": false
+    }
+  },
+  {
+    "id": "compact-extraction-02",
+    "workload": "extraction",
+    "request": "I'm updating the rehearsal calendar. The brass section booked Room Cedar on Friday at 18:15 for 45 minutes. The strings booked Room Birch on Thursday at 17:30 for 60 minutes. Give me the booking for the strings as a single JSON object and nothing else. Include only room (full room name as a string), day (weekday string), start (HH:MM string) and minutes (integer).",
+    "inline": true,
+    "files": {
+      "gallery/guide.txt": "Ink drawings are on the east wall.\n",
+      "drafts/lantern.md": "Paper lanterns hang from the balcony.\n",
+      "plants/tray.json": "{\"seeds\":12}\n",
+      "handbook/recycling.txt": "Flatten cardboard before collection.\n"
+    },
+    "expected": {
+      "room": "Room Birch",
+      "day": "Thursday",
+      "start": "17:30",
+      "minutes": 60
+    }
+  },
+  {
+    "id": "compact-extraction-03",
+    "workload": "extraction",
+    "request": "Find the newest released build for Linux in release/builds.csv. Use the highest build number among the matching rows. Reply with one JSON object only, containing exactly build (integer), tag (string), warnings (integer) and signed (boolean).",
+    "inline": false,
+    "files": {
+      "release/README.md": "Release notes are filed by platform.\n",
+      "samples/builds.csv": "build,platform,status,tag,warnings,signed\n820,Linux,released,example,8,no\n",
+      "release/builds.csv": "build,platform,status,tag,warnings,signed\n612,Linux,released,Juniper,3,no\n641,Linux,released,Maple,0,yes\n659,Windows,released,Aspen,4,yes\n652,Linux,queued,Alder,1,no\n",
+      "assets/icons.txt": "circle, square, triangle\n"
+    },
+    "source": "release/builds.csv",
+    "expected": {
+      "build": 641,
+      "tag": "Maple",
+      "warnings": 0,
+      "signed": true
+    }
+  },
+  {
+    "id": "compact-extraction-04",
+    "workload": "extraction",
+    "request": "Use dispatch/parcels.txt to look up the parcel for Harbor Books. Send back just one JSON object with the three fields tracking (string including leading zeros), weightKg (number) and pieces (integer). Use the corrected weight.",
+    "inline": false,
+    "files": {
+      "archive/parcels.txt": "Harbor Books, tracking 00129, weight 8 kg, 3 pieces.\n",
+      "dispatch/labels.md": "Adhesive labels go on the flat side.\n",
+      "dispatch/zones.json": "{\"east\":4,\"west\":2}\n",
+      "dispatch/parcels.txt": "Bay Books, tracking 31741, weight 2 kg, 1 piece.\nHarbor Books, tracking 00428, recorded weight 6 kg, 5 pieces.\nWeight correction for tracking 00428 replaces 6 kg with 5.75 kg.\nHarbor Cafe, tracking 01428, weight 11 kg, 2 pieces.\n"
+    },
+    "source": "dispatch/parcels.txt",
+    "expected": {
+      "tracking": "00428",
+      "weightKg": 5.75,
+      "pieces": 5
+    }
+  },
+  {
+    "id": "compact-classification-01",
+    "workload": "classification",
+    "request": "Assign a maintenance priority to a broken lift. Use Critical if anyone is trapped. Otherwise use Urgent if no other lift works in the building, or Routine if another lift works. Nobody is trapped, and the only other lift is out of service. Reply with exactly one label, Critical, Urgent or Routine, preserving case.",
+    "inline": true,
+    "files": {
+      "notes/vases.md": "The tallest vase has a blue rim.\n",
+      "lists/grain.txt": "oats, barley, rye\n",
+      "themes/banner.json": "{\"stripe\":\"teal\"}\n",
+      "poems/shore.txt": "Shells glistened in the sand.\n"
+    },
+    "expected": "Urgent"
+  },
+  {
+    "id": "compact-classification-02",
+    "workload": "classification",
+    "request": "Which fee band applies to this bicycle rental? A flat fee covers rides of up to 30 minutes, including exactly 30. Longer rides have an hourly fee. Rides using a staff pass are free regardless of duration. This rider used a regular pass for 30 minutes. Return only the exact label FLAT, HOURLY or FREE.",
+    "inline": true,
+    "files": {
+      "kitchen/spices.txt": "fennel, cumin, coriander\n",
+      "journal/lake.md": "A canoe drifted past the jetty.\n",
+      "stock/paper.json": "{\"reams\":7}\n",
+      "projects/wall.txt": "Paint the lower panel green.\n"
+    },
+    "expected": "FLAT"
+  },
+  {
+    "id": "compact-classification-03",
+    "workload": "classification",
+    "request": "Route a manuscript using editorial/queues.md. The author submitted a complete manuscript with 2,600 words and asked for an anonymous review. Return just the queue label exactly as written in the file.",
+    "inline": false,
+    "files": {
+      "editorial/queues.md": "Route incomplete manuscripts to Return.\nFor complete manuscripts, anonymous review requests always go to Masked.\nOther complete manuscripts go to Brief if under 1500 words and Feature otherwise.\n",
+      "editorial/fonts.json": "{\"headings\":\"serif\"}\n",
+      "drafts/queues.md": "Send all complete submissions to Reading.\n",
+      "public/office.txt": "Office hours end at five.\n"
+    },
+    "source": "editorial/queues.md",
+    "expected": "Masked"
+  },
+  {
+    "id": "compact-classification-04",
+    "workload": "classification",
+    "request": "Apply the rules in warehouse/restock.txt to part V8. We have 6 units on the shelf and 4 confirmed inbound, with a target level of 10 units. Give me only the exact action code from that file.",
+    "inline": false,
+    "files": {
+      "warehouse/bins.csv": "part,bin\nV8,T3\n",
+      "returns/restock.txt": "Every returned part gets INSPECT.\n",
+      "warehouse/restock.txt": "Count shelf stock and confirmed inbound units together.\nUse ORDER for a total below the target.\nUse HOLD for a total equal to the target.\nUse REDISTRIBUTE for a total above the target.\n",
+      "notes/pallets.md": "Return empty pallets to the yard.\n"
+    },
+    "source": "warehouse/restock.txt",
+    "expected": "HOLD"
+  },
+  {
+    "id": "compact-writing-01",
+    "workload": "writing",
+    "request": "Write a two-sentence reminder for our board game night. Mention the new start time of 7 pm, tell players to use the side entrance and ask them to bring a pencil.",
+    "inline": true,
+    "files": {
+      "library/history.md": "The first catalogue was handwritten.\n",
+      "supplies/mugs.json": "{\"size\":\"large\"}\n",
+      "archive/cast.txt": "Narrator, baker, gardener\n",
+      "notes/butterflies.txt": "The wings have copper spots.\n"
+    },
+    "rubric": [
+      "The entire response consists of exactly two sentences.",
+      "The reminder gives 7 pm as the new start time for board game night, allowing equivalent time notation.",
+      "The reminder tells players to use the side entrance.",
+      "The reminder asks players to bring a pencil."
+    ]
+  },
+  {
+    "id": "compact-writing-02",
+    "workload": "writing",
+    "request": "Draft a status update for our map app users in at most 30 words. Say that the search outage is over, apologize for the disruption and ask users to refresh the map.",
+    "inline": true,
+    "files": {
+      "records/ink.txt": "blue, violet, black\n",
+      "sewing/guide.md": "Use a narrow hem.\n",
+      "drafts/lunch.json": "{\"dish\":\"risotto\"}\n",
+      "notes/clouds.txt": "High clouds crossed the valley.\n"
+    },
+    "rubric": [
+      "The entire response has at most 30 whitespace-separated words.",
+      "The update states that search is working again.",
+      "The update apologizes for the disruption.",
+      "The update asks users to refresh the map."
+    ]
+  },
+  {
+    "id": "compact-writing-03",
+    "workload": "writing",
+    "request": "Write a short visitor notice based on museum/access.md. Tell visitors which entrance is closed, which entrance to use and the day the closure ends. Keep the notice to 28 words or fewer.",
+    "inline": false,
+    "files": {
+      "archive/access.md": "The west entrance closed last month. Visitors used the south entrance.\n",
+      "museum/floors.json": "{\"levels\":4}\n",
+      "museum/access.md": "The east entrance is closed for repairs. Its closure ends on Thursday. Visitors should enter through the courtyard entrance during repairs.\n",
+      "museum/events.txt": "New sculpture exhibition upstairs.\n"
+    },
+    "source": "museum/access.md",
+    "rubric": [
+      "The notice says the east entrance is closed.",
+      "The notice directs visitors to the courtyard entrance.",
+      "The notice identifies Thursday as the day the closure ends.",
+      "The entire response has at most 28 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "compact-writing-04",
+    "workload": "writing",
+    "request": "Turn studio/packing.md into a checklist for our print team. Give exactly three nonempty lines. Include the approved wrapping material, the label placement and the collection deadline.",
+    "inline": false,
+    "files": {
+      "studio/packing.md": "Wrap each print in glassine paper. Place the label on the back of the package. Have all packages ready for collection by 3 pm.\n",
+      "drafts/packing.md": "Use tissue paper and put labels on the front. Collection is planned for 5 pm.\n",
+      "studio/trays.txt": "The trays are sorted by size.\n",
+      "media/prints.csv": "type,count\nposter,8\n"
+    },
+    "source": "studio/packing.md",
+    "rubric": [
+      "The response contains exactly three nonempty lines.",
+      "The checklist directs the team to wrap prints in glassine paper.",
+      "The checklist directs the team to put the label on the back of the package.",
+      "The checklist says packages must be ready for collection by 3 pm, accepting equivalent time notation."
+    ]
+  }
+]

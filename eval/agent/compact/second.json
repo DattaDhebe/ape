@@ -1,0 +1,110 @@
+[
+  {
+    "id": "compact-code-05",
+    "workload": "code",
+    "request": "My greenhouse dashboard splits a continuous stream of sensor pings into separate bursts. Pings arrive in time order. Start a new burst only if the gap since the previous unmuted ping from that sensor exceeds the limit. Keep bursts in the order they started, ignore muted pings and leave the input alone. Save the fix and run the tests.",
+    "files": {
+      "theme.json": "{\"units\":\"metric\",\"chart\":\"timeline\"}\n",
+      "docs/pings.md": "# Sensor pings\n\nTimestamps and the gap limit are measured in whole minutes. Sensors have unique names.\n",
+      "monitor/bursts.js": "function solve(input) {\n  const { pings, gap } = input;\n  const activeBySensor = new Map();\n  const bursts = [];\n\n  for (const ping of pings) {\n    if (ping.muted) continue;\n    const sensor = ping.sensor;\n    const minute = ping.minute;\n    let burst = activeBySensor.get(sensor);\n\n    if (!burst || minute - burst.start > gap) {\n      burst = {\n        sensor,\n        start: minute,\n        end: minute,\n        count: 0\n      };\n      activeBySensor.set(sensor, burst);\n      bursts.push(burst);\n    }\n\n    burst.end = minute;\n    burst.count += 1;\n  }\n\n  return bursts;\n}\n",
+      "labels.txt": "Humidity\nTemperature\nMoisture\n"
+    },
+    "file": "monitor/bursts.js",
+    "publicTests": [
+      {"input":{"gap":5,"pings":[{"sensor":"A","minute":0},{"sensor":"A","minute":4},{"sensor":"A","minute":8}]},"expected":[{"sensor":"A","start":0,"end":8,"count":3}],"preserveInput":true},
+      {"input":{"gap":3,"pings":[{"sensor":"B","minute":2},{"sensor":"B","minute":6}]},"expected":[{"sensor":"B","start":2,"end":2,"count":1},{"sensor":"B","start":6,"end":6,"count":1}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"gap":2,"pings":[{"sensor":"A","minute":1},{"sensor":"A","minute":3},{"sensor":"A","minute":5},{"sensor":"A","minute":7}]},"expected":[{"sensor":"A","start":1,"end":7,"count":4}],"preserveInput":true},
+      {"input":{"gap":3,"pings":[{"sensor":"B","minute":1},{"sensor":"A","minute":2},{"sensor":"B","minute":3},{"sensor":"B","minute":5},{"sensor":"A","minute":7}]},"expected":[{"sensor":"B","start":1,"end":5,"count":3},{"sensor":"A","start":2,"end":2,"count":1},{"sensor":"A","start":7,"end":7,"count":1}],"preserveInput":true},
+      {"input":{"gap":1,"pings":[{"sensor":"A","minute":0},{"sensor":"A","minute":1,"muted":true},{"sensor":"A","minute":2}]},"expected":[{"sensor":"A","start":0,"end":0,"count":1},{"sensor":"A","start":2,"end":2,"count":1}],"preserveInput":true},
+      {"input":{"gap":0,"pings":[{"sensor":"X","minute":4},{"sensor":"Z","minute":4},{"sensor":"X","minute":4},{"sensor":"X","minute":5}]},"expected":[{"sensor":"X","start":4,"end":4,"count":2},{"sensor":"Z","start":4,"end":4,"count":1},{"sensor":"X","start":5,"end":5,"count":1}],"preserveInput":true},
+      {"input":{"gap":4,"pings":[{"sensor":"N","minute":0,"muted":true},{"sensor":"N","minute":1},{"sensor":"N","minute":8},{"sensor":"N","minute":9},{"sensor":"N","minute":13}]},"expected":[{"sensor":"N","start":1,"end":1,"count":1},{"sensor":"N","start":8,"end":13,"count":3}],"preserveInput":true},
+      {"input":{"gap":9,"pings":[]},"expected":[],"preserveInput":true},
+      {"input":{"gap":5,"pings":[{"sensor":"A","minute":1},{"sensor":"B","minute":5},{"sensor":"A","minute":7},{"sensor":"B","minute":9},{"sensor":"B","minute":13}]},"expected":[{"sensor":"A","start":1,"end":1,"count":1},{"sensor":"B","start":5,"end":13,"count":3},{"sensor":"A","start":7,"end":7,"count":1}],"preserveInput":true},
+      {"input":{"gap":1,"pings":[{"sensor":"X","minute":3,"muted":true}]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { pings, gap } = input;\n  const activeBySensor = new Map();\n  const bursts = [];\n\n  for (const ping of pings) {\n    if (ping.muted) continue;\n    const sensor = ping.sensor;\n    const minute = ping.minute;\n    let burst = activeBySensor.get(sensor);\n\n    if (!burst || minute - burst.end > gap) {\n      burst = {\n        sensor,\n        start: minute,\n        end: minute,\n        count: 0\n      };\n      activeBySensor.set(sensor, burst);\n      bursts.push(burst);\n    }\n\n    burst.end = minute;\n    burst.count += 1;\n  }\n\n  return bursts;\n}\n"
+  },
+  {
+    "id": "compact-code-06",
+    "workload": "code",
+    "request": "Two runners tied for first and the next finisher showed up in second place. Please fix the race leaderboard and save the change. Place should be one plus the number of runners with a faster time after penalties. Preserve entry order for ties, exclude withdrawals and keep the source results unchanged.",
+    "files": {
+      "display.json": "{\"showClub\":true,\"theme\":\"light\"}\n",
+      "docs/season.md": "# Race day\n\nAll times and penalties use whole milliseconds. Penalties add time.\n",
+      "race/standings.js": "function solve(input) {\n  const finishers = [];\n  for (const result of input.results) {\n    if (result.withdrawn) continue;\n    finishers.push({\n      runner: result.runner,\n      time: result.millis + result.penalty\n    });\n  }\n\n  finishers.sort((a, b) => a.time - b.time);\n  const leaderboard = [];\n  let place = 0;\n  for (let i = 0; i < finishers.length; i++) {\n    const current = finishers[i];\n    if (i === 0 || finishers[i - 1].time !== current.time) {\n      place += 1;\n    }\n\n    leaderboard.push({\n      runner: current.runner,\n      time: current.time,\n      place\n    });\n  }\n\n  return leaderboard;\n}\n",
+      "venue.txt": "River track\nEast entrance\n"
+    },
+    "file": "race/standings.js",
+    "publicTests": [
+      {"input":{"results":[{"runner":"K","millis":100,"penalty":0},{"runner":"P","millis":100,"penalty":0},{"runner":"G","millis":130,"penalty":0}]},"expected":[{"runner":"K","time":100,"place":1},{"runner":"P","time":100,"place":1},{"runner":"G","time":130,"place":3}],"preserveInput":true},
+      {"input":{"results":[{"runner":"Z","millis":110,"penalty":0},{"runner":"A","millis":100,"penalty":0}]},"expected":[{"runner":"A","time":100,"place":1},{"runner":"Z","time":110,"place":2}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"results":[{"runner":"D","millis":35,"penalty":0},{"runner":"H","millis":10,"penalty":0},{"runner":"C","millis":30,"penalty":0},{"runner":"E","millis":10,"penalty":0},{"runner":"K","millis":30,"penalty":0}]},"expected":[{"runner":"H","time":10,"place":1},{"runner":"E","time":10,"place":1},{"runner":"C","time":30,"place":3},{"runner":"K","time":30,"place":3},{"runner":"D","time":35,"place":5}],"preserveInput":true},
+      {"input":{"results":[{"runner":"A","millis":51,"penalty":10},{"runner":"B","millis":52,"penalty":9},{"runner":"C","millis":59,"penalty":3}]},"expected":[{"runner":"A","time":61,"place":1},{"runner":"B","time":61,"place":1},{"runner":"C","time":62,"place":3}],"preserveInput":true},
+      {"input":{"results":[{"runner":"X","millis":3,"penalty":0,"withdrawn":true},{"runner":"L","millis":4,"penalty":0},{"runner":"M","millis":4,"penalty":0},{"runner":"P","millis":5,"penalty":0}]},"expected":[{"runner":"L","time":4,"place":1},{"runner":"M","time":4,"place":1},{"runner":"P","time":5,"place":3}],"preserveInput":true},
+      {"input":{"results":[{"runner":"D","millis":20,"penalty":10},{"runner":"C","millis":20,"penalty":10},{"runner":"A","millis":20,"penalty":10}]},"expected":[{"runner":"D","time":30,"place":1},{"runner":"C","time":30,"place":1},{"runner":"A","time":30,"place":1}],"preserveInput":true},
+      {"input":{"results":[{"runner":"C","millis":100,"penalty":0},{"runner":"A","millis":120,"penalty":0},{"runner":"B","millis":120,"penalty":0},{"runner":"D","millis":120,"penalty":0},{"runner":"E","millis":200,"penalty":0}]},"expected":[{"runner":"C","time":100,"place":1},{"runner":"A","time":120,"place":2},{"runner":"B","time":120,"place":2},{"runner":"D","time":120,"place":2},{"runner":"E","time":200,"place":5}],"preserveInput":true},
+      {"input":{"results":[{"runner":"G","millis":2,"penalty":0,"withdrawn":true}]},"expected":[],"preserveInput":true},
+      {"input":{"results":[{"runner":"K","millis":10,"penalty":100},{"runner":"N","millis":70,"penalty":0},{"runner":"E","millis":50,"penalty":0}]},"expected":[{"runner":"E","time":50,"place":1},{"runner":"N","time":70,"place":2},{"runner":"K","time":110,"place":3}],"preserveInput":true},
+      {"input":{"results":[]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const finishers = [];\n  for (const result of input.results) {\n    if (result.withdrawn) continue;\n    finishers.push({\n      runner: result.runner,\n      time: result.millis + result.penalty\n    });\n  }\n\n  finishers.sort((a, b) => a.time - b.time);\n  const leaderboard = [];\n  let place = 0;\n  for (let i = 0; i < finishers.length; i++) {\n    const current = finishers[i];\n    if (i === 0 || finishers[i - 1].time !== current.time) {\n      place = i + 1;\n    }\n\n    leaderboard.push({\n      runner: current.runner,\n      time: current.time,\n      place\n    });\n  }\n\n  return leaderboard;\n}\n"
+  },
+  {
+    "id": "compact-code-07",
+    "workload": "code",
+    "request": "The festival checkout takes a coupon off each ticket instead of once per order. Apply it once when the order reaches the minimum ticket count, capped at the subtotal. Keep voided orders and invalid quantities out of the report. Preserve the remaining order sequence and the original data. Save your correction and run the tests.",
+    "files": {
+      "venue.json": "{\"zone\":\"main\",\"seating\":\"general\"}\n",
+      "docs/prices.md": "# Festival tickets\n\nPrices and coupon amounts are nonnegative integer cents. Ticket counts must be positive integers.\n",
+      "sales/checkout.js": "function solve(input) {\n  const { orders, minimum, coupon } = input;\n  const ticketInvoices = [];\n\n  for (const order of orders) {\n    if (order.voided) continue;\n    const quantity = order.quantity;\n    if (!Number.isInteger(quantity) || quantity < 1) continue;\n\n    const subtotal = order.price * quantity;\n    let discount = 0;\n    if (quantity >= minimum) {\n      discount = Math.min(subtotal, coupon * quantity);\n    }\n\n    ticketInvoices.push({\n      id: order.id,\n      subtotal,\n      discount,\n      due: subtotal - discount\n    });\n  }\n\n  return ticketInvoices;\n}\n",
+      "templates/ticket.txt": "Admit one guest\n"
+    },
+    "file": "sales/checkout.js",
+    "publicTests": [
+      {"input":{"minimum":2,"coupon":100,"orders":[{"id":"M","quantity":3,"price":500}]},"expected":[{"id":"M","subtotal":1500,"discount":100,"due":1400}],"preserveInput":true},
+      {"input":{"minimum":3,"coupon":150,"orders":[{"id":"P","quantity":2,"price":800}]},"expected":[{"id":"P","subtotal":1600,"discount":0,"due":1600}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"minimum":3,"coupon":20,"orders":[{"id":"A","quantity":3,"price":100},{"id":"B","quantity":4,"price":100},{"id":"C","quantity":1,"price":100}]},"expected":[{"id":"A","subtotal":300,"discount":20,"due":280},{"id":"B","subtotal":400,"discount":20,"due":380},{"id":"C","subtotal":100,"discount":0,"due":100}],"preserveInput":true},
+      {"input":{"minimum":2,"coupon":150,"orders":[{"id":"F","quantity":2,"price":50},{"id":"G","quantity":2,"price":100}]},"expected":[{"id":"F","subtotal":100,"discount":100,"due":0},{"id":"G","subtotal":200,"discount":150,"due":50}],"preserveInput":true},
+      {"input":{"minimum":2,"coupon":150,"orders":[{"id":"B","quantity":2,"price":0},{"id":"A","quantity":5,"price":100,"voided":true}]},"expected":[{"id":"B","subtotal":0,"discount":0,"due":0}],"preserveInput":true},
+      {"input":{"minimum":1,"coupon":49,"orders":[{"id":"K","quantity":1,"price":50},{"id":"B","quantity":2,"price":0},{"id":"C","quantity":2,"price":50}]},"expected":[{"id":"K","subtotal":50,"discount":49,"due":1},{"id":"B","subtotal":0,"discount":0,"due":0},{"id":"C","subtotal":100,"discount":49,"due":51}],"preserveInput":true},
+      {"input":{"minimum":2,"coupon":25,"orders":[{"id":"A","quantity":0,"price":100},{"id":"B","quantity":1.2,"price":100},{"id":"C","quantity":-2,"price":100},{"id":"D","quantity":"4","price":200},{"id":"E","quantity":4,"price":200}]},"expected":[{"id":"E","subtotal":800,"discount":25,"due":775}],"preserveInput":true},
+      {"input":{"minimum":2,"coupon":0,"orders":[{"id":"A","quantity":4,"price":20},{"id":"B","quantity":7,"price":10}]},"expected":[{"id":"A","subtotal":80,"discount":0,"due":80},{"id":"B","subtotal":70,"discount":0,"due":70}],"preserveInput":true},
+      {"input":{"minimum":3,"coupon":25,"orders":[{"id":"A","quantity":2,"price":200},{"id":"B","quantity":2,"price":200}]},"expected":[{"id":"A","subtotal":400,"discount":0,"due":400},{"id":"B","subtotal":400,"discount":0,"due":400}],"preserveInput":true},
+      {"input":{"minimum":1,"coupon":10,"orders":[]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { orders, minimum, coupon } = input;\n  const ticketInvoices = [];\n\n  for (const order of orders) {\n    if (order.voided) continue;\n    const quantity = order.quantity;\n    if (!Number.isInteger(quantity) || quantity < 1) continue;\n\n    const subtotal = order.price * quantity;\n    let discount = 0;\n    if (quantity >= minimum) {\n      discount = Math.min(subtotal, coupon);\n    }\n\n    ticketInvoices.push({\n      id: order.id,\n      subtotal,\n      discount,\n      due: subtotal - discount\n    });\n  }\n\n  return ticketInvoices;\n}\n"
+  },
+  {
+    "id": "compact-code-08",
+    "workload": "code",
+    "request": "Our unread feed drops messages from different chat rooms when they share an ID. Deduplicate by the exact pair of room and ID, keeping the first eligible message in arrival order. Both are strings and can contain punctuation. Still skip deleted or blank messages, trim previews and keep the inputs unchanged. Save a fix in the project.",
+    "files": {
+      "preferences.json": "{\"density\":\"compact\",\"avatars\":true}\n",
+      "docs/inbox.md": "# Unread feed\n\nMessages arrive in display order. The preview uses the full trimmed message body.\n",
+      "chat/unread.js": "function solve(input) {\n  const deliveredMessages = new Set();\n  const unreadMessages = [];\n\n  for (const message of input.messages) {\n    if (message.deleted) continue;\n    const preview = message.body.trim();\n    if (preview.length === 0) continue;\n\n    // Chat delivery may repeat an earlier message after a reconnect.\n    const key = message.id;\n    if (deliveredMessages.has(key)) continue;\n    deliveredMessages.add(key);\n\n    unreadMessages.push({\n      room: message.room,\n      id: message.id,\n      preview\n    });\n  }\n\n  return unreadMessages;\n}\n",
+      "assets/icons.txt": "Bell\nEnvelope\n"
+    },
+    "file": "chat/unread.js",
+    "publicTests": [
+      {"input":{"messages":[{"room":"a","id":"1","body":"Blue"},{"room":"b","id":"1","body":"Green"}]},"expected":[{"room":"a","id":"1","preview":"Blue"},{"room":"b","id":"1","preview":"Green"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"a","id":"1","body":"Blue"},{"room":"a","id":"1","body":"Green"}]},"expected":[{"room":"a","id":"1","preview":"Blue"}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"messages":[{"room":"a","id":"1","body":" Hi ","deleted":true},{"room":"a","id":"1","body":"   "},{"room":"a","id":"1","body":" Yes "},{"room":"a","id":"1","body":"More"}]},"expected":[{"room":"a","id":"1","preview":"Yes"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"z","id":"5","body":"A"},{"room":"a","id":"5","body":"B"},{"room":"z","id":"5","body":"C"},{"room":"z","id":"6","body":"D"}]},"expected":[{"room":"z","id":"5","preview":"A"},{"room":"a","id":"5","preview":"B"},{"room":"z","id":"6","preview":"D"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"a:b","id":"c","body":"Hi"},{"room":"a","id":"b:c","body":"Yo"},{"room":"a","id":"c","body":"Talk"}]},"expected":[{"room":"a:b","id":"c","preview":"Hi"},{"room":"a","id":"b:c","preview":"Yo"},{"room":"a","id":"c","preview":"Talk"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"ab","id":"c","body":"One"},{"room":"a","id":"bc","body":"Two"},{"room":"ab","id":"c","body":"Repeat"}]},"expected":[{"room":"ab","id":"c","preview":"One"},{"room":"a","id":"bc","preview":"Two"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"News","id":"x","body":"A"},{"room":"news","id":"x","body":"B"},{"room":"news","id":"X","body":"C"}]},"expected":[{"room":"News","id":"x","preview":"A"},{"room":"news","id":"x","preview":"B"},{"room":"news","id":"X","preview":"C"}],"preserveInput":true},
+      {"input":{"messages":[{"room":"A","id":"id","body":" \n"},{"room":"B","id":"id","body":"Gone","deleted":true}]},"expected":[],"preserveInput":true},
+      {"input":{"messages":[{"room":"a","id":"001","body":" White board "},{"room":"a","id":"1","body":"One"},{"room":"b","id":"1","body":"Two"},{"room":"b","id":"001","body":" End "}]},"expected":[{"room":"a","id":"001","preview":"White board"},{"room":"a","id":"1","preview":"One"},{"room":"b","id":"1","preview":"Two"},{"room":"b","id":"001","preview":"End"}],"preserveInput":true},
+      {"input":{"messages":[]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const deliveredMessages = new Set();\n  const unreadMessages = [];\n\n  for (const message of input.messages) {\n    if (message.deleted) continue;\n    const preview = message.body.trim();\n    if (preview.length === 0) continue;\n\n    // Chat delivery may repeat an earlier message after a reconnect.\n    const key = JSON.stringify([message.room, message.id]);\n    if (deliveredMessages.has(key)) continue;\n    deliveredMessages.add(key);\n\n    unreadMessages.push({\n      room: message.room,\n      id: message.id,\n      preview\n    });\n  }\n\n  return unreadMessages;\n}\n"
+  }
+]

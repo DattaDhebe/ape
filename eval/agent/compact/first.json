@@ -1,0 +1,990 @@
+[
+  {
+    "id": "compact-code-01",
+    "workload": "code",
+    "request": "Our airport bus board says there are no more departures at 23:50 even though a bus runs daily at 00:05. In src/transit/next.js find the shortest wait in minutes, including departures tomorrow. A bus leaving now has zero wait. For ties keep the first listed trip. Skip closed trips and invalid departure minutes as before. Save the fix and run the tests. Leave the timetable intact.",
+    "files": {
+      "src/transit/next.js": "function solve(input) {\n  // Daily departures use local minutes since midnight.\n  const minutesPerDay = 24 * 60;\n  let upcoming = null;\n  for (const trip of input.trips) {\n    const departure = trip.minute;\n    if (trip.closed || !Number.isInteger(departure)) continue;\n    if (departure < 0 || departure >= minutesPerDay) continue;\n\n    const wait = departure - input.now;\n    if (wait < 0) continue;\n    if (upcoming === null || wait < upcoming.wait) {\n      upcoming = { route: trip.route, wait };\n    }\n  }\n  // The kiosk clears the board when no route is available.\n  return upcoming;\n}\n",
+      "radio.txt": "Drivers use channel five.\n",
+      "ops/parking.md": "# Depot\n\nUse the side entrance after dusk.\n",
+      "display.json": "{\"brightness\":60}\n"
+    },
+    "file": "src/transit/next.js",
+    "publicTests": [
+      {
+        "input": {
+          "now": 1430,
+          "trips": [
+            {
+              "route": "L",
+              "minute": 5
+            }
+          ]
+        },
+        "expected": {
+          "route": "L",
+          "wait": 15
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 540,
+          "trips": [
+            {
+              "route": "K",
+              "minute": 600
+            },
+            {
+              "route": "V",
+              "minute": 555
+            }
+          ]
+        },
+        "expected": {
+          "route": "V",
+          "wait": 15
+        },
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "now": 100,
+          "trips": [
+            {
+              "route": "D",
+              "minute": 80
+            },
+            {
+              "route": "B",
+              "minute": 10
+            },
+            {
+              "route": "Z",
+              "minute": 75
+            }
+          ]
+        },
+        "expected": {
+          "route": "B",
+          "wait": 1350
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 1439,
+          "trips": [
+            {
+              "route": "N",
+              "minute": 0
+            },
+            {
+              "route": "X",
+              "minute": 1439
+            }
+          ]
+        },
+        "expected": {
+          "route": "X",
+          "wait": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 0,
+          "trips": [
+            {
+              "route": "Z",
+              "minute": 1439
+            },
+            {
+              "route": "A",
+              "minute": 1439
+            }
+          ]
+        },
+        "expected": {
+          "route": "Z",
+          "wait": 1439
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 90,
+          "trips": [
+            {
+              "route": "A",
+              "minute": 95,
+              "closed": true
+            },
+            {
+              "route": "R",
+              "minute": 60
+            },
+            {
+              "route": "J",
+              "minute": 0
+            }
+          ]
+        },
+        "expected": {
+          "route": "J",
+          "wait": 1350
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 1439,
+          "trips": [
+            {
+              "route": "A",
+              "minute": 1440
+            },
+            {
+              "route": "B",
+              "minute": -1
+            },
+            {
+              "route": "C",
+              "minute": "0"
+            },
+            {
+              "route": "F",
+              "minute": 0.5
+            },
+            {
+              "route": "N",
+              "minute": 1
+            }
+          ]
+        },
+        "expected": {
+          "route": "N",
+          "wait": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 400,
+          "trips": [
+            {
+              "route": "A",
+              "minute": 125
+            },
+            {
+              "route": "W",
+              "minute": 750
+            },
+            {
+              "route": "T",
+              "minute": 1220
+            }
+          ]
+        },
+        "expected": {
+          "route": "W",
+          "wait": 350
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 20,
+          "trips": [
+            {
+              "route": "A",
+              "minute": 9,
+              "closed": true
+            },
+            {
+              "route": "V",
+              "minute": null
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 535,
+          "trips": []
+        },
+        "expected": null,
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  // Daily departures use local minutes since midnight.\n  const minutesPerDay = 24 * 60;\n  let upcoming = null;\n  for (const trip of input.trips) {\n    const departure = trip.minute;\n    if (trip.closed || !Number.isInteger(departure)) continue;\n    if (departure < 0 || departure >= minutesPerDay) continue;\n\n    const wait = (departure - input.now + minutesPerDay) % minutesPerDay;\n    if (upcoming === null || wait < upcoming.wait) {\n      upcoming = { route: trip.route, wait };\n    }\n  }\n  // The kiosk clears the board when no route is available.\n  return upcoming;\n}\n"
+  },
+  {
+    "id": "compact-code-02",
+    "workload": "code",
+    "request": "Fix the cashback total in src/rewards/cashback.js. Two eligible purchases of 15 cents at 10% should earn 2 cents together. Drop fractional reward cents separately for each purchase before adding them up. Keep all eligible order IDs in arrival order, even when a reward is zero. Refunded orders and prices other than positive whole cents still earn nothing and stay off the list. Save the change without modifying the input.",
+    "files": {
+      "src/rewards/cashback.js": "function solve(input) {\n  const ids = [];\n  let rewardCents = 0;\n  // The merchant supplies an integer rate from 0 to 100.\n  const percent = input.rate;\n  for (const order of input.orders) {\n    if (order.refunded) continue;\n    const paid = order.cents;\n    if (!Number.isInteger(paid) || paid <= 0) continue;\n\n    // Include the order in the loyalty statement for reconciliation.\n    ids.push(order.id);\n    const points = paid * percent / 100;\n    rewardCents += points;\n  }\n\n  // The payment processor only accepts integer cents.\n  return { ids, rewardCents: Math.floor(rewardCents) };\n}\n",
+      "branding.json": "{\"logo\":\"sunrise\"}\n",
+      "shops.txt": "Harbour branch closed on Mondays.\n",
+      "ops/kiosk.md": "# Service desk\n\nRestock ink during the evening shift.\n"
+    },
+    "file": "src/rewards/cashback.js",
+    "publicTests": [
+      {
+        "input": {
+          "rate": 10,
+          "orders": [
+            {
+              "id": "A",
+              "cents": 15
+            },
+            {
+              "id": "B",
+              "cents": 15
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "rewardCents": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 5,
+          "orders": [
+            {
+              "id": "P",
+              "cents": 200
+            },
+            {
+              "id": "Q",
+              "cents": 100,
+              "refunded": true
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "P"
+          ],
+          "rewardCents": 10
+        },
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "rate": 1,
+          "orders": [
+            {
+              "id": "a",
+              "cents": 99
+            },
+            {
+              "id": "b",
+              "cents": 99
+            },
+            {
+              "id": "c",
+              "cents": 99
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "rewardCents": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 25,
+          "orders": [
+            {
+              "id": "c",
+              "cents": 11
+            },
+            {
+              "id": "a",
+              "cents": 6
+            },
+            {
+              "id": "b",
+              "cents": 7
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "c",
+            "a",
+            "b"
+          ],
+          "rewardCents": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 0,
+          "orders": [
+            {
+              "id": "w",
+              "cents": 12
+            },
+            {
+              "id": "p",
+              "cents": 13
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "w",
+            "p"
+          ],
+          "rewardCents": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 100,
+          "orders": [
+            {
+              "id": "s",
+              "cents": 0
+            },
+            {
+              "id": "h",
+              "cents": -1
+            },
+            {
+              "id": "q",
+              "cents": 12
+            },
+            {
+              "id": "f",
+              "cents": 9,
+              "refunded": true
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "q"
+          ],
+          "rewardCents": 12
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 7,
+          "orders": [
+            {
+              "id": "R",
+              "cents": 101
+            },
+            {
+              "id": "X",
+              "cents": 999,
+              "refunded": true
+            },
+            {
+              "id": "Y",
+              "cents": 14
+            },
+            {
+              "id": "U",
+              "cents": 13
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "R",
+            "Y",
+            "U"
+          ],
+          "rewardCents": 7
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 50,
+          "orders": [
+            {
+              "id": "B",
+              "cents": 3
+            },
+            {
+              "id": "Z",
+              "cents": 1.2
+            },
+            {
+              "id": "Z2",
+              "cents": "500"
+            },
+            {
+              "id": "C",
+              "cents": 7
+            },
+            {
+              "id": "M",
+              "cents": null
+            }
+          ]
+        },
+        "expected": {
+          "ids": [
+            "B",
+            "C"
+          ],
+          "rewardCents": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 15,
+          "orders": [
+            {
+              "id": "m",
+              "cents": 50,
+              "refunded": true
+            },
+            {
+              "id": "n",
+              "cents": 10,
+              "refunded": true
+            }
+          ]
+        },
+        "expected": {
+          "ids": [],
+          "rewardCents": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rate": 9,
+          "orders": []
+        },
+        "expected": {
+          "ids": [],
+          "rewardCents": 0
+        },
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const ids = [];\n  let rewardCents = 0;\n  // The merchant supplies an integer rate from 0 to 100.\n  const percent = input.rate;\n  for (const order of input.orders) {\n    if (order.refunded) continue;\n    const paid = order.cents;\n    if (!Number.isInteger(paid) || paid <= 0) continue;\n\n    // Include the order in the loyalty statement for reconciliation.\n    ids.push(order.id);\n    const points = paid * percent / 100;\n    rewardCents += Math.floor(points);\n  }\n\n  // The payment processor only accepts integer cents.\n  return { ids, rewardCents: Math.floor(rewardCents) };\n}\n"
+  },
+  {
+    "id": "compact-code-03",
+    "workload": "code",
+    "request": "Please repair src/plans/licenses.js, save it and run the tests. On the subscription screen, buying 6 seats then changing the same plan to 4 shows 10 seats. Each valid entry replaces that plan's seat count. Zero cancels that plan, and a later purchase can restore it. Still ignore previews, negative counts and noninteger counts. Leave the change history untouched.",
+    "files": {
+      "src/plans/licenses.js": "function solve(input) {\n  // Each customer can subscribe to several plans independently.\n  const active = new Map();\n  for (const change of input.changes) {\n    if (change.preview) continue;\n    const count = change.seats;\n    if (!Number.isInteger(count) || count < 0) continue;\n\n    if (count === 0) {\n      active.delete(change.name);\n    } else {\n      const previous = active.get(change.name) || 0;\n      active.set(change.name, previous + count);\n    }\n  }\n\n  let seats = 0;\n  for (const value of active.values()) {\n    seats += value;\n  }\n  return { plans: active.size, seats };\n}\n",
+      "team.txt": "Route new requests to the product owner.\n",
+      "theme.json": "{\"icon\":\"compass\"}\n",
+      "docs/desk.md": "# Desks\n\nReserve meeting rooms in advance.\n"
+    },
+    "file": "src/plans/licenses.js",
+    "publicTests": [
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "cloud",
+              "seats": 6
+            },
+            {
+              "name": "cloud",
+              "seats": 4
+            }
+          ]
+        },
+        "expected": {
+          "plans": 1,
+          "seats": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "basic",
+              "seats": 1
+            },
+            {
+              "name": "sync",
+              "seats": 3
+            }
+          ]
+        },
+        "expected": {
+          "plans": 2,
+          "seats": 4
+        },
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "a",
+              "seats": 1
+            },
+            {
+              "name": "b",
+              "seats": 3
+            },
+            {
+              "name": "a",
+              "seats": 9
+            },
+            {
+              "name": "b",
+              "seats": 2
+            }
+          ]
+        },
+        "expected": {
+          "plans": 2,
+          "seats": 11
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "x",
+              "seats": 3
+            },
+            {
+              "name": "x",
+              "seats": 0
+            },
+            {
+              "name": "x",
+              "seats": 4
+            },
+            {
+              "name": "x",
+              "seats": 2
+            }
+          ]
+        },
+        "expected": {
+          "plans": 1,
+          "seats": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "r",
+              "seats": 5
+            },
+            {
+              "name": "r",
+              "seats": 5
+            },
+            {
+              "name": "r",
+              "seats": 0,
+              "preview": true
+            }
+          ]
+        },
+        "expected": {
+          "plans": 1,
+          "seats": 5
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "p",
+              "seats": 4
+            },
+            {
+              "name": "p",
+              "seats": -2
+            },
+            {
+              "name": "p",
+              "seats": 1.2
+            },
+            {
+              "name": "p",
+              "seats": "9"
+            },
+            {
+              "name": "p",
+              "seats": 7,
+              "preview": true
+            }
+          ]
+        },
+        "expected": {
+          "plans": 1,
+          "seats": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "a",
+              "seats": 3
+            },
+            {
+              "name": "b",
+              "seats": 1
+            },
+            {
+              "name": "b",
+              "seats": 0
+            },
+            {
+              "name": "a",
+              "seats": 2
+            }
+          ]
+        },
+        "expected": {
+          "plans": 1,
+          "seats": 2
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "q",
+              "seats": 0
+            },
+            {
+              "name": "q",
+              "seats": 4
+            },
+            {
+              "name": "q",
+              "seats": 0
+            }
+          ]
+        },
+        "expected": {
+          "plans": 0,
+          "seats": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": [
+            {
+              "name": "p",
+              "seats": 1
+            },
+            {
+              "name": "q",
+              "seats": 1
+            },
+            {
+              "name": "p",
+              "seats": 2
+            },
+            {
+              "name": "p",
+              "seats": 3
+            },
+            {
+              "name": "p",
+              "seats": null
+            }
+          ]
+        },
+        "expected": {
+          "plans": 2,
+          "seats": 4
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "changes": []
+        },
+        "expected": {
+          "plans": 0,
+          "seats": 0
+        },
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  // Each customer can subscribe to several plans independently.\n  const active = new Map();\n  for (const change of input.changes) {\n    if (change.preview) continue;\n    const count = change.seats;\n    if (!Number.isInteger(count) || count < 0) continue;\n\n    if (count === 0) {\n      active.delete(change.name);\n    } else {\n      active.set(change.name, count);\n    }\n  }\n\n  let seats = 0;\n  for (const value of active.values()) {\n    seats += value;\n  }\n  return { plans: active.size, seats };\n}\n"
+  },
+  {
+    "id": "compact-code-04",
+    "workload": "code",
+    "request": "The maintenance report undercounts downtime when a short outage falls inside a longer one. Fix and save src/schedules/downtime.js. Return the total number of distinct minutes covered by the outages. Overlapping minutes count only once, and end times are exclusive. Keep ignoring voided blocks and intervals with noninteger endpoints or an end at or before the start. Do not reorder or edit my original blocks.",
+    "files": {
+      "src/schedules/downtime.js": "function solve(input) {\n  const intervals = input.blocks.filter(block =>\n    !block.voided && Number.isInteger(block.start) &&\n    Number.isInteger(block.end) && block.end > block.start);\n  if (intervals.length === 0) return 0;\n  intervals.sort((left, right) => left.start - right.start);\n\n  let minutes = 0;\n  let from = intervals[0].start;\n  let until = intervals[0].end;\n  for (const slot of intervals.slice(1)) {\n    if (slot.start > until) {\n      minutes += until - from;\n      from = slot.start;\n    }\n    until = slot.end;\n  }\n  return minutes + until - from;\n}\n",
+      "building.json": "{\"floor\":2}\n",
+      "desk.md": "# Visitor access\n\nUse the gate on the east side.\n",
+      "ops/security.txt": "Reception closes at dusk.\n"
+    },
+    "file": "src/schedules/downtime.js",
+    "publicTests": [
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 20,
+              "end": 90
+            },
+            {
+              "start": 30,
+              "end": 40
+            }
+          ]
+        },
+        "expected": 70,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 0,
+              "end": 15
+            },
+            {
+              "start": 10,
+              "end": 30
+            },
+            {
+              "start": 40,
+              "end": 45
+            }
+          ]
+        },
+        "expected": 35,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 40,
+              "end": 60
+            },
+            {
+              "start": 5,
+              "end": 80
+            },
+            {
+              "start": 10,
+              "end": 20
+            },
+            {
+              "start": 22,
+              "end": 24
+            }
+          ]
+        },
+        "expected": 75,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 10,
+              "end": 50
+            },
+            {
+              "start": 10,
+              "end": 20
+            },
+            {
+              "start": 10,
+              "end": 30
+            }
+          ]
+        },
+        "expected": 40,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 15,
+              "end": 18
+            },
+            {
+              "start": 0,
+              "end": 20
+            },
+            {
+              "start": 17,
+              "end": 25
+            },
+            {
+              "start": 24,
+              "end": 26
+            }
+          ]
+        },
+        "expected": 26,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 1,
+              "end": 4
+            },
+            {
+              "start": 4,
+              "end": 6
+            },
+            {
+              "start": 6,
+              "end": 9
+            },
+            {
+              "start": 1,
+              "end": 4
+            }
+          ]
+        },
+        "expected": 8,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 0,
+              "end": 80,
+              "voided": true
+            },
+            {
+              "start": 3,
+              "end": 3
+            },
+            {
+              "start": 9,
+              "end": 2
+            },
+            {
+              "start": 1.5,
+              "end": 3
+            },
+            {
+              "start": 4,
+              "end": 8.5
+            },
+            {
+              "start": 2,
+              "end": 9
+            },
+            {
+              "start": 3,
+              "end": 5
+            }
+          ]
+        },
+        "expected": 7,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 0,
+              "end": 9
+            },
+            {
+              "start": 1,
+              "end": 3
+            },
+            {
+              "start": 11,
+              "end": 14
+            },
+            {
+              "start": 12,
+              "end": 13
+            }
+          ]
+        },
+        "expected": 12,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": [
+            {
+              "start": 0,
+              "end": 9,
+              "voided": true
+            },
+            {
+              "start": "3",
+              "end": 8
+            },
+            {
+              "start": 4,
+              "end": null
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "blocks": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  const intervals = input.blocks.filter(block =>\n    !block.voided && Number.isInteger(block.start) &&\n    Number.isInteger(block.end) && block.end > block.start);\n  if (intervals.length === 0) return 0;\n  intervals.sort((left, right) => left.start - right.start);\n\n  let minutes = 0;\n  let from = intervals[0].start;\n  let until = intervals[0].end;\n  for (const slot of intervals.slice(1)) {\n    if (slot.start > until) {\n      minutes += until - from;\n      from = slot.start;\n    }\n    until = Math.max(until, slot.end);\n  }\n  return minutes + until - from;\n}\n"
+  }
+]
