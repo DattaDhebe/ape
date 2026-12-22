@@ -86,3 +86,21 @@ select{font:inherit;font-weight:400;color:inherit;border:1px solid #c7cada;backg
   .comparison td,.comparison th{padding:6px 1px;overflow-wrap:anywhere}
   select{font-size:13px}
 }
+#installed{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:12px}
+#installed .comparison{display:block;min-width:0}
+#installed .demo .comparison{display:grid;grid-template-rows:auto 1fr auto auto;gap:0;align-items:start}
+#installed .comparison h3{font-size:17px;color:var(--ink)}
+#installed .comparison table{margin:0}
+#installed .comparison td{font-variant-numeric:tabular-nums}
+#installed .comparison .loss{color:#943810;font-weight:650}
+#installed .installed-change{margin:16px 0;font-size:clamp(17px,2vw,21px);letter-spacing:-.4px;font-weight:700}
+#installed-summary{margin:16px 0;padding:16px;background:#f0edfe;border-radius:12px;color:#392689}
+#installed-summary .hint{color:inherit}
+#installed-checks{margin-bottom:16px}
+@media(max-width:540px){
+  #installed .comparison table{table-layout:fixed}
+  #installed .comparison td,#installed .comparison th{overflow-wrap:anywhere}
+  #installed .demo .comparison th:first-child{width:42%}
+  #installed-results>.comparison th:first-child{width:31%}
+  #installed-results>.comparison th:nth-child(2){width:17%}
+}

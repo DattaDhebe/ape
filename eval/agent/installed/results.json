@@ -1,0 +1,2598 @@
+{
+  "planSha256": "36b823a8229151e4cff51cea20b21d2570a1939f2477490920c8bd36f8436a87",
+  "blocks": [
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "trials": [
+        {
+          "id": "installed-extraction-01",
+          "calls": [
+            {
+              "input": 5319,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1668,
+              "output": 29,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-01",
+          "calls": [
+            {
+              "input": 5328,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-02",
+          "calls": [
+            {
+              "input": 5328,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-01",
+          "calls": [
+            {
+              "input": 5324,
+              "output": 61,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 7
+        },
+        {
+          "id": "installed-extraction-03",
+          "calls": [
+            {
+              "input": 5326,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1676,
+              "output": 26,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-01",
+          "calls": [
+            {
+              "input": 5392,
+              "output": 376,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-04",
+          "calls": [
+            {
+              "input": 5334,
+              "output": 32,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-02",
+          "calls": [
+            {
+              "input": 5336,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-05",
+          "calls": [
+            {
+              "input": 5325,
+              "output": 27,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-02",
+          "calls": [
+            {
+              "input": 5326,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 17
+        },
+        {
+          "id": "installed-extraction-06",
+          "calls": [
+            {
+              "input": 5333,
+              "output": 32,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1682,
+              "output": 32,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-02",
+          "calls": [
+            {
+              "input": 5362,
+              "output": 196,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-07",
+          "calls": [
+            {
+              "input": 5316,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-03",
+          "calls": [
+            {
+              "input": 5376,
+              "output": 4,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-08",
+          "calls": [
+            {
+              "input": 5321,
+              "output": 42,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1671,
+              "output": 34,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-03",
+          "calls": [
+            {
+              "input": 5342,
+              "output": 66,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 11
+        },
+        {
+          "id": "installed-extraction-09",
+          "calls": [
+            {
+              "input": 5321,
+              "output": 30,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1669,
+              "output": 22,
+              "cacheRead": 3666,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-03",
+          "calls": [
+            {
+              "input": 5411,
+              "output": 611,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-10",
+          "calls": [
+            {
+              "input": 5334,
+              "output": 47,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1683,
+              "output": 43,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-04",
+          "calls": [
+            {
+              "input": 5348,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-11",
+          "calls": [
+            {
+              "input": 5332,
+              "output": 37,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1682,
+              "output": 24,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-04",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 31,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 16
+        },
+        {
+          "id": "installed-extraction-12",
+          "calls": [
+            {
+              "input": 5327,
+              "output": 40,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1675,
+              "output": 42,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-04",
+          "calls": [
+            {
+              "input": 5373,
+              "output": 251,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-13",
+          "calls": [
+            {
+              "input": 5331,
+              "output": 20,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-05",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-14",
+          "calls": [
+            {
+              "input": 5329,
+              "output": 35,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-05",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 10
+        },
+        {
+          "id": "installed-extraction-15",
+          "calls": [
+            {
+              "input": 5320,
+              "output": 25,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-05",
+          "calls": [
+            {
+              "input": 5374,
+              "output": 415,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-16",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 19,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "trials": [
+        {
+          "id": "installed-extraction-01",
+          "calls": [
+            {
+              "input": 1640,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 29,
+              "cacheRead": 1634,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-01",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-02",
+          "calls": [
+            {
+              "input": 1650,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 33,
+              "cacheRead": 1644,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-01",
+          "calls": [
+            {
+              "input": 1648,
+              "output": 45,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 5
+        },
+        {
+          "id": "installed-extraction-03",
+          "calls": [
+            {
+              "input": 1649,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 26,
+              "cacheRead": 1643,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-01",
+          "calls": [
+            {
+              "input": 1713,
+              "output": 382,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-04",
+          "calls": [
+            {
+              "input": 1656,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 36,
+              "cacheRead": 1650,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-02",
+          "calls": [
+            {
+              "input": 1657,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-05",
+          "calls": [
+            {
+              "input": 1647,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 32,
+              "cacheRead": 1641,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-02",
+          "calls": [
+            {
+              "input": 1649,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 17
+        },
+        {
+          "id": "installed-extraction-06",
+          "calls": [
+            {
+              "input": 1655,
+              "output": 32,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 31,
+              "cacheRead": 1649,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-02",
+          "calls": [
+            {
+              "input": 1686,
+              "output": 113,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-07",
+          "calls": [
+            {
+              "input": 1639,
+              "output": 42,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 42,
+              "cacheRead": 1633,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-03",
+          "calls": [
+            {
+              "input": 1697,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-08",
+          "calls": [
+            {
+              "input": 1644,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 38,
+              "cacheRead": 1638,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-03",
+          "calls": [
+            {
+              "input": 1665,
+              "output": 60,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 9
+        },
+        {
+          "id": "installed-extraction-09",
+          "calls": [
+            {
+              "input": 1644,
+              "output": 30,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 30,
+              "cacheRead": 1638,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-03",
+          "calls": [
+            {
+              "input": 1734,
+              "output": 217,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-10",
+          "calls": [
+            {
+              "input": 1655,
+              "output": 47,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 47,
+              "cacheRead": 1649,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-04",
+          "calls": [
+            {
+              "input": 1671,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-11",
+          "calls": [
+            {
+              "input": 1656,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-04",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 43,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 0
+        },
+        {
+          "id": "installed-extraction-12",
+          "calls": [
+            {
+              "input": 1646,
+              "output": 46,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 46,
+              "cacheRead": 1640,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-04",
+          "calls": [
+            {
+              "input": 1696,
+              "output": 243,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-13",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 24,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 24,
+              "cacheRead": 1648,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-05",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-14",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 52,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 52,
+              "cacheRead": 1645,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-05",
+          "calls": [
+            {
+              "input": 1652,
+              "output": 39,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 8
+        },
+        {
+          "id": "installed-extraction-15",
+          "calls": [
+            {
+              "input": 1642,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 29,
+              "cacheRead": 1636,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-05",
+          "calls": [
+            {
+              "input": 1697,
+              "output": 290,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-16",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 33,
+              "cacheRead": 1648,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "trials": [
+        {
+          "id": "installed-extraction-16",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 28,
+              "cacheRead": 1648,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-05",
+          "calls": [
+            {
+              "input": 1697,
+              "output": 73,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-15",
+          "calls": [
+            {
+              "input": 1642,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 29,
+              "cacheRead": 1636,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-05",
+          "calls": [
+            {
+              "input": 1652,
+              "output": 43,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 1
+        },
+        {
+          "id": "installed-extraction-14",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 52,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 48,
+              "cacheRead": 1645,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-05",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-13",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 24,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 20,
+              "cacheRead": 1648,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-code-04",
+          "calls": [
+            {
+              "input": 1696,
+              "output": 226,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-12",
+          "calls": [
+            {
+              "input": 1646,
+              "output": 46,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 42,
+              "cacheRead": 1640,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-04",
+          "calls": [
+            {
+              "input": 1654,
+              "output": 40,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 13
+        },
+        {
+          "id": "installed-extraction-11",
+          "calls": [
+            {
+              "input": 1656,
+              "output": 37,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 37,
+              "cacheRead": 1650,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-04",
+          "calls": [
+            {
+              "input": 1671,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-10",
+          "calls": [
+            {
+              "input": 1655,
+              "output": 43,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-03",
+          "calls": [
+            {
+              "input": 1734,
+              "output": 78,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-09",
+          "calls": [
+            {
+              "input": 1644,
+              "output": 30,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 26,
+              "cacheRead": 1638,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-03",
+          "calls": [
+            {
+              "input": 1665,
+              "output": 73,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 6
+        },
+        {
+          "id": "installed-extraction-08",
+          "calls": [
+            {
+              "input": 1644,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 42,
+              "cacheRead": 1638,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-03",
+          "calls": [
+            {
+              "input": 1697,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-07",
+          "calls": [
+            {
+              "input": 1639,
+              "output": 42,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 42,
+              "cacheRead": 1633,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-02",
+          "calls": [
+            {
+              "input": 1686,
+              "output": 53,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-06",
+          "calls": [
+            {
+              "input": 1655,
+              "output": 32,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 32,
+              "cacheRead": 1649,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-02",
+          "calls": [
+            {
+              "input": 1649,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 2
+        },
+        {
+          "id": "installed-extraction-05",
+          "calls": [
+            {
+              "input": 1647,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 36,
+              "cacheRead": 1641,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-02",
+          "calls": [
+            {
+              "input": 1657,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-04",
+          "calls": [
+            {
+              "input": 1656,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 36,
+              "cacheRead": 1650,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-01",
+          "calls": [
+            {
+              "input": 1713,
+              "output": 338,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-03",
+          "calls": [
+            {
+              "input": 1649,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 21,
+              "output": 26,
+              "cacheRead": 1643,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-01",
+          "calls": [
+            {
+              "input": 1648,
+              "output": 58,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 4
+        },
+        {
+          "id": "installed-extraction-02",
+          "calls": [
+            {
+              "input": 1650,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 33,
+              "cacheRead": 1644,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-01",
+          "calls": [
+            {
+              "input": 1651,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-01",
+          "calls": [
+            {
+              "input": 1640,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 21,
+              "output": 29,
+              "cacheRead": 1634,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "trials": [
+        {
+          "id": "installed-extraction-16",
+          "calls": [
+            {
+              "input": 5332,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1681,
+              "output": 23,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-05",
+          "calls": [
+            {
+              "input": 5374,
+              "output": 383,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-15",
+          "calls": [
+            {
+              "input": 5320,
+              "output": 25,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-05",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 43,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 15
+        },
+        {
+          "id": "installed-extraction-14",
+          "calls": [
+            {
+              "input": 5329,
+              "output": 35,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-05",
+          "calls": [
+            {
+              "input": 5328,
+              "output": 4,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-13",
+          "calls": [
+            {
+              "input": 5333,
+              "output": 20,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-04",
+          "calls": [
+            {
+              "input": 5373,
+              "output": 398,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-12",
+          "calls": [
+            {
+              "input": 5324,
+              "output": 42,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-04",
+          "calls": [
+            {
+              "input": 5330,
+              "output": 41,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ],
+          "review": 3
+        },
+        {
+          "id": "installed-extraction-11",
+          "calls": [
+            {
+              "input": 5334,
+              "output": 37,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            },
+            {
+              "input": 1683,
+              "output": 37,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-04",
+          "calls": [
+            {
+              "input": 5349,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-10",
+          "calls": [
+            {
+              "input": 5332,
+              "output": 37,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-03",
+          "calls": [
+            {
+              "input": 5413,
+              "output": 210,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-09",
+          "calls": [
+            {
+              "input": 5322,
+              "output": 142,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-03",
+          "calls": [
+            {
+              "input": 5341,
+              "output": 65,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 14
+        },
+        {
+          "id": "installed-extraction-08",
+          "calls": [
+            {
+              "input": 5322,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-03",
+          "calls": [
+            {
+              "input": 5377,
+              "output": 4,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-07",
+          "calls": [
+            {
+              "input": 5318,
+              "output": 38,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-02",
+          "calls": [
+            {
+              "input": 5363,
+              "output": 161,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-06",
+          "calls": [
+            {
+              "input": 5333,
+              "output": 28,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-02",
+          "calls": [
+            {
+              "input": 5328,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 17
+        },
+        {
+          "id": "installed-extraction-05",
+          "calls": [
+            {
+              "input": 5325,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1675,
+              "output": 27,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-02",
+          "calls": [
+            {
+              "input": 5337,
+              "output": 4,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-04",
+          "calls": [
+            {
+              "input": 5334,
+              "output": 27,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-code-01",
+          "calls": [
+            {
+              "input": 5392,
+              "output": 74,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-03",
+          "calls": [
+            {
+              "input": 5326,
+              "output": 22,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-writing-01",
+          "calls": [
+            {
+              "input": 5325,
+              "output": 78,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ],
+          "review": 12
+        },
+        {
+          "id": "installed-extraction-02",
+          "calls": [
+            {
+              "input": 5329,
+              "output": 33,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1679,
+              "output": 29,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        },
+        {
+          "id": "installed-classification-01",
+          "calls": [
+            {
+              "input": 5329,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": false,
+              "raw": false,
+              "delivered": false
+            }
+          ]
+        },
+        {
+          "id": "installed-extraction-01",
+          "calls": [
+            {
+              "input": 5318,
+              "output": 29,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": false,
+              "changed": true,
+              "raw": false,
+              "delivered": true
+            },
+            {
+              "input": 1667,
+              "output": 15,
+              "cacheRead": 3665,
+              "cacheWrite": 0,
+              "extraCost": 0,
+              "object": true,
+              "changed": false,
+              "raw": true,
+              "delivered": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1011",
+      "1011",
+      "1011"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1011",
+      "1011",
+      "1011"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0111",
+      "0111",
+      "0111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1011",
+      "1011",
+      "1011"
+    ]
+  ]
+}

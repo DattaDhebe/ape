@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Delivering a JSON object after coding setup
+
+[Compare 124 fresh tasks and 43 actual retry calls](https://dattadhebe.github.io/ape/accept/#installed) with the same coding guides on both sides. A stricter output check raised exact Claude Code deliveries from 2 to 8 of 32 at unchanged total cost. The separate application avoided six retries and cut estimated spend by 2.8% with discounted reads. Codex went from 17 to 20 correct first deliveries, below the 30% savings target. Only the [verified Claude Code launcher](installed/README.md) enables this check with the coding setup.
+
 ## Selecting a hint while preserving the original request
 
 The [192-attempt comparison](contract/README.md) included 553 metered calls. The selector recognized 7 of 24 projects. In Codex, the four selected extraction attempts cost less and still passed, but the eight unchanged attempts cost enough more to erase that saving. Claude Code lost a classification pass. Its first repeat and pooled results are inconclusive after an interruption. Neither agent passed a repair. The selector also changed one ambiguous control and remains off. [Compare selected and unchanged requests at your own prices](https://dattadhebe.github.io/ape/reporter/?study=contract#tasks).

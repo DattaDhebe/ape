@@ -174,16 +174,36 @@ The CLI takes up to 64 KiB of UTF-8 and requires one flat object with 1–16 uni
 
 ## Optional local launcher
 
-For read-only experiments, use the [general instructions](#automatic-setup) with the launcher below. The coding setup above works directly in your usual agent without Ollama.
+The project rules above work in your usual agent without Ollama. For a read-only task with pasted code or data, you can also use a local model.
+
+### With the coding setup
+
+After a fresh `ape setup --agent all`, run this in your trusted Git root with Claude Code 2.1.351 and Ollama 0.40.22 with `qwen2.5-coder:7b` installed.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape ask claude
+```
+
+> A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.
+
+On a verified cold start the launcher can remove one Markdown fence, leaving the JSON exactly as written. It checks the installed guides and the request automatically. Use `--full` to keep the original reply. Check the values yourself.
+
+**Same tokens, more usable answers.** In [32 local extraction attempts](https://dattadhebe.github.io/ape/accept/#installed), Claude Code delivered 8 exact objects instead of 2. Estimated cost per correct delivery fell 75%. Total spend stayed the same and 24 attempts still failed. Codex improved from 17 to 20, below the cost target, so its coding setup keeps the original response. [Read the limits and retry results](eval/agent/installed/README.md).
+
+### With the general instructions
+
+Use the [general installer](#automatic-setup) in a separate project for the earlier comparison.
 
 **Use the local launcher with Ollama.** After setup, choose one command in your trusted Git project. You need the native client and a local copy of `qwen2.5-coder:7b`. No separate checkout is needed.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 ask codex
-npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 ask claude
+npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask codex
+npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask claude
 ```
 
 Try “A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.” The [verified launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. [Try the detection rule in your browser](https://dattadhebe.github.io/ape/agents/#raw).
+
+The general launcher leaves replies alone when the requested JSON belongs to an API or file. It also checks for duplicate keys and invalid Unicode before removing a fence. [See which valid requests it misses](eval/agent/automatic/README.md#requests-about-software-output).
 
 Each line starts an independent read-only turn. Paste the relevant data or code. For repository edits, start your regular agent in the project with the installed rules. Append `--full` to the launcher command for unchanged replies, or type `/exit` to finish.
 
@@ -221,11 +241,11 @@ A [test of shorter native instructions](https://dattadhebe.github.io/ape/agents/
 
 **[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
 
-For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/eb9ae576f905603337dd3dfe788af2dddad527b5). The v0.6.0 installer predates these flags.
+For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/69b768a316cc2efdf2bfd562c32264c37db1221e). The v0.6.0 installer predates these flags.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#eb9ae576f905603337dd3dfe788af2dddad527b5 ask codex --track
-npx --ignore-scripts github:DattaDhebe/ape#eb9ae576f905603337dd3dfe788af2dddad527b5 ask claude --4b --track
+npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask codex --track
+npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask claude --4b --track
 ```
 
 Ask one question per line. Check the answer against your acceptance criteria. Type `/pass` or `/fail` to finish that task. Use `/retry` to mark the current attempt as failed and repeat the same question in a fresh turn. `/exit` ends the session. You can omit `--track` to skip ratings.

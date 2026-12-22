@@ -8,9 +8,11 @@ const action = /\b(?:fix|debug|repair|patch|implement|replace|configure|reconfig
 const program = /\b(?:api|endpoint|handler|controller|middleware|webhook|backend|frontend|server|cli|stdout|stderr|stdin|curl|terminal|script|command|application|service|microservice|tool|sdk|bot|program|codebase|module|parser|printer|serializer|linter|compiler|lambda|route|workflow|pipeline|plugin|config|configuration|settings|feature flag|database|repo|repository|bug|regression|test suite|unit tests?|test cases?|fixture|code review|merge request|pull request|readme|file|directory|folder)\b/i;
 const destination = /\b(?:returns|produces|emits|outputs|responds|prints|generates|writes|should (?:return|emit|respond|print|output|generate)|needs to (?:return|emit|respond|print|output)|so (?:it|this|that)|instead of)\b|\b[\w-]+\.(?:json|jsonl|ya?ml|ini|md|txt|log|sql|toml|js|ts|py|sh)\b|(?:^|\s)(?:[a-z]:[\\/]|[./~]\/|\/\w)|\w+\(\)/i;
 
+const indirect = /\b(?:runner|worker|daemon|process|task runner|job|adapter|binary|subprocess|entrypoint|executable|utility|is meant to|is supposed to|on success|on failure|spot the issue)\b|\b(?:get|have|let|force|allow|tell|make|want)\s+(?!me\b)[^.!?\n]{1,80}?\s+(?:return|emit|print|output|produce|respond|generate)\b/i;
+
 export function otherOutput(request) {
   return typeof request !== 'string' || request.length > 8192 ||
-    action.test(request) || program.test(request) || destination.test(request);
+    action.test(request) || program.test(request) || destination.test(request) || indirect.test(request);
 }
 
 export function replyRequested(request) {

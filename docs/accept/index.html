@@ -13,6 +13,8 @@
   <script src="view.js" defer></script>
   <script src="results.js" defer></script>
   <script src="evidence.js" defer></script>
+  <script src="installed-data.js" defer></script>
+  <script src="installed.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -58,6 +60,7 @@
   <section id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">Did checking locally save a retry?</h2>
     <p class="hint">Each local model ran 288 tasks. Both setups could try once more after a format failure. We checked the actual values after the retry decision. Select a comparison to see the costs and mistakes.</p>
+    <p class="hint"><a href="#installed">See the separate coding setup study with and without retries ↓</a></p>
     <div class="filters">
       <label>Local model
         <select id="model">
@@ -103,6 +106,79 @@
       </table>
     </div>
     <p class="hint">Each repeat uses the same 12 tasks per workload. Output is priced at $4 per million tokens. We include failed calls and retries. Setup has zero provider fees over 200 uses. These are estimates. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handoff">Study design and all results ↗</a></p>
+  </section>
+  <section id="installed" aria-labelledby="installed-title">
+    <h2 id="installed-title">What changed after installing the coding guide?</h2>
+    <p class="hint">Both setups used <code>ape setup --agent all</code> and local Qwen2.5 Coder 7B. Standard kept each reply intact. The filter could remove one Markdown fence when the request called for a single JSON object. We checked the keys, types and values against the source.</p>
+    <p class="hint"><strong>Whose output should be JSON?</strong> “Fix the API so it returns only a JSON object” describes a code change. The stricter filter leaves the assistant’s reply intact on requests like this.</p>
+    <p class="hint">The stricter filter runs on a verified cold start of <code>ape ask claude</code> with the tested coding setup. Codex keeps the original reply. Use <code>--full</code> to opt out. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/installed#try-it">Check the requirements ↗</a></p>
+    <p id="installed-fallback" class="hint" role="status">Results are unavailable. This comparison needs JavaScript and the complete local study file.</p>
+    <div id="installed-results" hidden>
+      <div class="filters">
+        <label>Delivery policy
+          <select id="installed-policy">
+            <option value="guarded">Stricter coding filter</option>
+            <option value="original">Original filter</option>
+          </select>
+        </label>
+        <label>Coding agent
+          <select id="installed-agent">
+            <option value="codex">Codex</option>
+            <option value="claude">Claude Code</option>
+          </select>
+        </label>
+        <label>Trial
+          <select id="installed-repeat">
+            <option value="all">Both repeats</option>
+            <option value="1">Repeat 1</option>
+            <option value="2">Repeat 2</option>
+          </select>
+        </label>
+        <label>Price per million input tokens
+          <select id="installed-price">
+            <option value="observed">$0.10 reads · $1.25 writes · $1 fresh</option>
+            <option value="full">$1 for all input</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="installed-checks"></p>
+      <div class="demo">
+        <section class="panel comparison" aria-labelledby="installed-one-title">
+          <h3 id="installed-one-title">Read-only launcher · One call</h3>
+          <p class="hint">Each setup received the same initial reply. Total spend and token use were identical. Only the number of correct deliveries could change.</p>
+          <p class="installed-change" id="installed-change"></p>
+          <table>
+            <caption>JSON extraction without retries</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Filter</th></tr></thead>
+            <tbody id="installed-one"></tbody>
+          </table>
+        </section>
+        <section class="panel comparison" aria-labelledby="installed-retry-title">
+          <h3 id="installed-retry-title">Application · One retry allowed</h3>
+          <p class="hint">A separate program tried once more if it could not parse an object. A valid object with incorrect values did not trigger a retry.</p>
+          <p class="installed-change" id="installed-retry-change"></p>
+          <table>
+            <caption>JSON extraction with a retry on parse failure</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Filter</th></tr></thead>
+            <tbody id="installed-retry"></tbody>
+          </table>
+        </section>
+      </div>
+      <div id="installed-summary" role="status" aria-atomic="true">
+        <p id="installed-outcome"></p>
+        <p id="installed-decision" class="hint"></p>
+      </div>
+      <div class="comparison panel">
+        <table>
+          <caption>Other tasks · Same results in both setups</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">First passes</th><th scope="col">Spend</th><th scope="col">Cost per pass</th></tr></thead>
+          <tbody id="installed-other"></tbody>
+        </table>
+        <p class="hint">One call per task, with no retries. Each function had eight tests. Classification required the exact label. Three blinded reviewers checked four criteria per writing task. The study used supplied text and code without editing project files.</p>
+      </div>
+      <p class="hint">Each repeat included 16 extractions and five tasks of each other type. Spend includes failures and each setup’s own retries. Output cost $4 per million tokens. Setup over 200 uses and local tools had no provider fee. All amounts are estimates in USD. Zero passes leave cost per pass undefined.</p>
+    </div>
+    <p class="hint"><a href="https://github.com/DattaDhebe/ape/blob/b6ef781b0a172d28cbd7496779182fffad11090e/eval/agent/installed/plan.json">Frozen study plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/a55e94eb53ca7d9366185d58fa2dacf4c767c511/eval/agent/installed/safeguard.json">Stricter filter plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/installed">Study files ↗</a></p>
   </section>
   <section class="usage" aria-labelledby="cli-title">
     <h2 id="cli-title">Use it with your coding agent</h2>

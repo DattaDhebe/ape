@@ -28,7 +28,11 @@ test('general launcher and browser distinguish program output from the requested
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await writeFile(join(cwd, 'AGENTS.md'), guide);
   await writeFile(join(cwd, 'CLAUDE.md'), '@AGENTS.md\n');
-  const controls = [];
+  const controls = [
+    'Can you get the runner to print only a JSON object on success?',
+    'Our worker is meant to emit only a JSON object. Can you spot the issue?',
+    'Let the notifier return only a JSON object with keys id and name.',
+  ];
   for (const [file, size, before] of groups) {
     const list = await read(file);
     assert.equal(list.length, size);

@@ -6,6 +6,8 @@ import { readText, sha256 } from './eval/run.mjs';
 import { enabledFor, projectGuide } from './profiles/verified.mjs';
 import { codexContext } from './profiles/ollama.mjs';
 import { deliverObject, replyRequested } from './profiles/reply-target.mjs';
+import { codingDelivery, codingRequest } from './profiles/coding-delivery.mjs';
+import { installedPolicy } from './profiles/installed-policy.mjs';
 import { session } from './profiles/session.mjs';
 import { send } from './eval/agent/route/native.mjs';
 
@@ -14,9 +16,11 @@ const measurements = 'd0040d7dd82be34a9864c749fc8da44d39f2b70eed7f306807dd041ab7
 
 // Only evaluate the project rule on requests for a raw object. Recheck the
 // project and qualification for each turn, including after interactive edits.
-export async function automaticPolicy({ agent, cwd, version, request }) {
+export async function automaticPolicy({ agent, cwd, version, request, cold }) {
   try {
     if (!['codex', 'claude'].includes(agent) || !replyRequested(request)) return null;
+    const installed = await installedPolicy({ agent, cwd, version, request, cold });
+    if (installed) return installed;
     const frozen = await protocol();
     if (frozen.planSha256 !== planHash || frozen.plan.agents[agent] !== version ||
         await projectGuide(agent, cwd) !== frozen.guide) return null;
@@ -37,12 +41,15 @@ export async function automaticPolicy({ agent, cwd, version, request }) {
 }
 
 export function deliver(policy, request, result, models) {
+  const coding = policy?.profile === 'coding';
   if (!policy || !replyRequested(request) || sha256(request) !== policy.requestHash ||
+      (coding && (policy.agent !== 'claude' || result.cacheRead !== 0 || !codingRequest(request))) ||
       !verifiedTurn(policy, result) || !Array.isArray(models) || models.length !== 1 ||
       models[0]?.digest !== policy.runtime.digest || models[0].context_length !== codexContext) {
     return { text: result.answer, eligible: false };
   }
-  return { text: deliverObject(request, result.answer), eligible: true };
+  const text = coding ? codingDelivery(request, result.answer) : deliverObject(request, result.answer);
+  return { text, eligible: true };
 }
 
 async function resident(endpoint) {
@@ -58,8 +65,10 @@ async function resident(endpoint) {
 export async function respond(turn, full = false) {
   const { agent, cwd, endpoint, request } = turn;
   const enabled = full ? [] : await enabledFor(agent, cwd, endpoint);
+  const prior = !full && agent === 'claude' && codingRequest(request) ? await resident(endpoint) : null;
+  const cold = Array.isArray(prior) && prior.length === 0;
   const result = await answer({ agent, cwd, request, enabled, endpoint });
-  const policy = full || result.call.topic ? null : await automaticPolicy(turn);
+  const policy = full || result.call.topic ? null : await automaticPolicy({ ...turn, cold });
   const { text, eligible } = deliver(policy, request, result, policy && await resident(endpoint));
   const status = text !== result.answer ? 'Removed one JSON fence. Check the values.' :
     eligible ? 'JSON request recognized. Kept the original reply.' :

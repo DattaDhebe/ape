@@ -57,6 +57,16 @@ try {
   for (const name of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md']) {
     assert.equal((await readFile(join(cwd, name), 'utf8')).trim(), coding);
   }
+  {
+    const { automaticPolicy } = await import(pathToFileURL(join(root, 'ask.mjs')));
+    const request = 'A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.';
+    const turn = { cwd, request, agent: 'claude', version: '2.1.351 (Claude Code)', cold: true };
+    assert.equal((await automaticPolicy(turn))?.profile, 'coding');
+    assert.equal(await automaticPolicy({ ...turn, cold: false }), null);
+    assert.equal(await automaticPolicy({ ...turn, agent: 'codex', version: 'codex-cli 0.177.4' }), null);
+    await writeFile(join(root, 'eval/agent/installed/results.json'), '{}\n');
+    assert.equal(await automaticPolicy(turn), null);
+  }
   run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
   const nested = await mkdtemp(join(dir, 'nested-'));
