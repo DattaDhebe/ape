@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dattadhebe.github.io/ape/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/accept/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/agents/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/compare/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/reporter/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/rows/</loc></url>
   <url><loc>https://dattadhebe.github.io/ape/prompts/support-ticket-routing/</loc></url>
   <url><loc>https://dattadhebe.github.io/ape/prompts/product-review-sentiment/</loc></url>
   <url><loc>https://dattadhebe.github.io/ape/prompts/first-failing-test/</loc></url>

@@ -1,0 +1,19 @@
+nav{flex-wrap:wrap;gap:18px}
+.demo .row{margin-top:0;margin-bottom:12px}
+#size,.demo .hint{margin-top:0;font-variant-numeric:tabular-nums}
+.demo p.hint{margin-top:10px}
+#source{font-size:14px;margin-top:0}
+.options.actions{margin-top:12px}
+button:disabled{cursor:default;opacity:.55}
+#output{max-height:11em;margin-top:12px;font-size:14px}
+#result{margin-top:0}
+#feedback:empty{display:none}
+#download:enabled{background:var(--purple);color:#fff}
+.comparison>div{min-width:0}
+.comparison td{white-space:nowrap}
+@media(max-width:540px){
+  #source{font-size:16px;max-height:13em}
+  .filters{gap:12px}
+  .comparison td{white-space:normal}
+  .samples{gap:8px}
+}

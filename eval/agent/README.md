@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Shortening repeated JSON records
+
+In the [128-session attachment comparison](rows/README.md), removing repeated field names and indentation reduced opening model input by 6.0% in Codex and 12.8% in Claude Code. Neither agent reached the 30% cost target. Codex writing lost a pass. Claude Code used 11 more calls on repairs, with four attempts reaching the call limit. [Try the opt-in data filter and compare results](https://dattadhebe.github.io/ape/rows/).
+
 ## Returning test results with approved saves
 
 In the [paired check comparison](paired/README.md), Claude Code completed two more repairs with nine fewer model calls and eleven more test runs. Estimated savings of 39.4% fell below 30% with a $0.001 fee per test request. Codex extraction improved from 4 to 6 passes out of 8, but writing fell from 2 to 0. The public installer leaves automatic checks off. [Compare the costs, extra runs and manual-only scores](https://dattadhebe.github.io/ape/reporter/?study=paired#tasks).

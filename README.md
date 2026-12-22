@@ -89,6 +89,42 @@ Review the preview and add `--yes` to apply. Everyone running `npm test` here se
 
 **What did it save?** In [144 local sessions](https://dattadhebe.github.io/ape/reporter/#tasks), Claude Code finished 6 of 12 repairs with either reporter and spent an estimated 14.4% less per correct repair at discounted cache rates. Codex finished 2 of 12 with either reporter and spent 2.8% more. Codex writing also lost two passes. [See all four workloads](eval/agent/suite/README.md). This stays optional.
 
+## Shorten JSON attachments
+
+[Try a file in your browser](https://dattadhebe.github.io/ape/rows/) or use the experimental filter in a program that already attaches data to an agent. APE can store shared field names once, then check that the table restores the exact original bytes. It leaves the question, project instructions and source files alone. This stays off in `ape setup`.
+
+In [128 local sessions](https://dattadhebe.github.io/ape/rows/#evidence), the attachments shrank 47.8% in bytes. The largest estimated saving per correct task was 18.4% for Codex classification, with only 2 of 8 correct labels in each setup. Codex writing lost one pass. Claude Code repairs cost 8.5% more per success at discounted cache rates.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape rows --help
+```
+
+For a host using Node.js, install once with `npm install --save-dev --ignore-scripts github:DattaDhebe/ape#37eae449dad606c007ae783efc6dbbb7fb4669be`. At the point where the host already attaches a UTF-8 JSON string, use the following code. Keep the user’s ordinary request separate.
+
+```js
+import { compactRows } from 'agent-prompt-engineer/rows.mjs'
+
+const attachment = compactRows(originalJSON)
+```
+
+Use only for approved data when the client can interpret a table. If the task concerns exact JSON, formatting, field order, code or instructions, send the original. Remove the call to undo. [Review the measurements and limitations](eval/agent/rows/README.md).
+
+<details>
+<summary>Use standard input with any host</summary>
+
+In a shell with byte-preserving redirection such as Bash or cmd.exe, use separate input and output files. Choose new output names. Skip the second command unless the first one exits successfully.
+
+```sh
+npx --yes --ignore-scripts github:DattaDhebe/ape#37eae449dad606c007ae783efc6dbbb7fb4669be rows --strict < records.json > table.json
+npx --yes --ignore-scripts github:DattaDhebe/ape#37eae449dad606c007ae783efc6dbbb7fb4669be rows --restore < table.json > restored.json
+```
+
+Without flags, the filter passes unsupported data through unchanged. With `--strict` it writes only new, smaller tables. With `--restore` it accepts only canonical APE tables from a previous conversion. Both flags exit 1 with empty output on refusal. Discard output on any nonzero exit. Keep your original. A modified table can restore different data.
+
+The limit is 256 KiB. Use flat arrays with identical field names in the same order and scalar values. APE checks for an exact match with compact or indented JSON using two spaces, four spaces or one tab, consistent LF or CRLF, and at most one final line ending. If integers could lose precision or the check fails, it keeps the input.
+
+</details>
+
 ## Check a JSON reply before retrying
 
 If a program expects a fixed JSON object from any agent, [try the offline checker](https://dattadhebe.github.io/ape/accept/). It checks the original reply first. When one Markdown fence surrounds the object, APE removes the fence only if the same field check then passes. It never asks a model, fills in values or edits your project.

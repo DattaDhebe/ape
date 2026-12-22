@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Shorten JSON attachments · APE</title>
+  <meta name="description" content="Compare JSON records with a reversible table, verify the original and see how smaller attachments affected accuracy and cost in coding agents. Runs locally.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/rows/">
+  <link rel="stylesheet" href="../accept/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="evidence.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#evidence">Accuracy &amp; cost</a><a href="#usage">Use in a project</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Shorten a JSON attachment</h1>
+  <p class="lead">When records share the same fields, APE can list those names once. Try a sample or add your own data. Everything runs in this tab. No uploads or model calls.</p>
+  <noscript>Enable JavaScript for the local comparison, or see the command below.</noscript>
+  <div class="samples">
+    <div class="options" role="group" aria-label="Choose sample data">
+      <button id="pretty" type="button">Indented</button>
+      <button id="dense" type="button">Minified</button>
+      <button id="nested" type="button">Nested</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div class="options">
+      <button id="open" type="button">Open local JSON</button>
+      <button id="mode" type="button" aria-pressed="false">Restore table</button>
+      <input type="file" accept=".json,application/json" aria-label="Open local JSON" id="file" hidden>
+    </div>
+  </div>
+  <div class="demo">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="row"><h2 id="input-title">Original data</h2><span class="hint" id="bytes"></span></div>
+      <textarea id="source" rows="11" aria-labelledby="input-title" aria-describedby="origin" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste one JSON array or open a local file"></textarea>
+      <p class="hint" id="origin">Open a file to preserve original line endings. Pasting or typing uses the text in this box.</p>
+    </section>
+    <section class="panel" aria-labelledby="output-title">
+      <div class="row"><h2 id="output-title">Compact table</h2><span class="hint" id="size"></span></div>
+      <div id="result" role="status" aria-atomic="true">
+        <strong id="decision">Waiting for data</strong>
+        <p id="reason">Keep the original if the check cannot run.</p>
+      </div>
+      <pre id="output" tabindex="0" aria-labelledby="output-title" hidden></pre>
+      <div class="options actions">
+        <button type="button" id="copy" disabled>Copy</button>
+        <button type="button" id="download" disabled>Download</button>
+      </div>
+      <p class="hint" id="feedback" role="status"></p>
+    </section>
+  </div>
+  <p class="hint">Use a UTF-8 array up to 256 KiB with the same fields in the same order. Nested values, unfamiliar formats and uncertain conversions stay unchanged. Only restore tables you created and trust. Modified values cannot be detected.</p>
+  <section id="evidence" aria-labelledby="study-title">
+    <h2 id="study-title">Did a smaller attachment lower the cost of a correct answer?</h2>
+    <p class="hint"><strong>No workload reached the 30% target.</strong> The largest estimated saving was 18.4% for Codex classification, with 2 of 8 correct labels in each setup. Codex writing lost a pass. Claude Code repairs cost 8.5% more per success with discounted cache reads.</p>
+    <p class="hint">We ran 128 fresh Codex and Claude Code sessions with a local Qwen3 4B model. Each setup got the same four projects per workload twice. Three attachments could shrink. The fourth stayed unchanged. A failed attempt still costs tokens.</p>
+    <div class="filters">
+      <label>Agent<select id="client"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload"><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="code">Code repairs</option><option value="writing">Writing</option></select></label>
+      <label>Attempts<select id="repeat"><option value="all">Both repeats</option><option value="0">Repeat 1</option><option value="1">Repeat 2</option></select></label>
+      <label>Input per million tokens<select id="price"><option value="observed">$1 fresh · $0.10 reads · $1.25 writes</option><option value="cold">$1 for all input</option></select></label>
+    </div>
+    <p id="waiting">If the comparison fails to load, see the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/rows">published results</a>.</p>
+    <div class="panel comparison" id="comparison" hidden>
+      <div role="status" aria-atomic="true">
+        <h3>Estimated savings per correct task</h3>
+        <p id="change"></p>
+        <p id="conclusion"></p>
+        <p id="rule" class="hint"></p>
+      </div>
+      <table>
+        <caption id="caption">Results</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Original</th><th scope="col">APE</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+    </div>
+    <p class="hint">Output costs $4 per million tokens in both estimates. Local setup and tools have zero provider fees. The model ran locally without a bill. The target requires at least 30% savings and preserved first-attempt accuracy across both price assumptions and repeats. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/rows">See methods, regressions and sensitivity ↗</a></p>
+  </section>
+  <section class="usage" id="usage" aria-labelledby="use-title">
+    <h2 id="use-title">Use the filter with a coding agent</h2>
+    <p>This experiment stays off in project setup. Use it only for a separate data attachment when the task needs the values. Keep the original for source edits, instructions, formatting or questions about the literal JSON.</p>
+    <pre><code>npx --ignore-scripts DattaDhebe/ape rows --help</code></pre>
+    <p>In a host that already supplies JSON to an agent, pass the attachment through <code>ape rows</code> once per request. Keep your original question and project rules. Review correctness with representative tasks before adopting the filter.</p>
+    <a href="https://github.com/DattaDhebe/ape#shorten-json-attachments">Integration and undo ↗</a>
+  </section>
+</main>
+</body>
+</html>
