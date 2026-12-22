@@ -66,6 +66,16 @@ try {
   run('reporter', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), ['package.json']);
   assert.equal(await readFile(packageFile, 'utf8'), plain);
+  const selection = ' --test-concurrency=2 test/*.test.js lib/ui.spec.mjs';
+  const scoped = plain.replace('node --test', 'node --test' + selection);
+  await writeFile(packageFile, scoped);
+  run('reporter', '--yes');
+  run('reporter', '--check');
+  assert.equal(JSON.parse(await readFile(packageFile, 'utf8')).scripts.test,
+    'node --test --test-reporter=./ape-reporter.mjs' + selection);
+  run('reporter', '--undo', '--yes');
+  assert.deepEqual(await readdir(cwd), ['package.json']);
+  assert.equal(await readFile(packageFile, 'utf8'), scoped);
   // Exercise package resolution using the README's project command.
   const project = await mkdtemp(join(dir, 'node tests-'));
   const modules = join(project, 'node_modules');

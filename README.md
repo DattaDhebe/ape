@@ -79,7 +79,7 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 ## Send shorter test reports to any coding agent
 
-If your `npm test` script is exactly `node --test`, preview shorter reports with one command.
+If your npm test script runs `node --test`, preview shorter reports with one command. You can keep [file selections and concurrency](eval/reporter/README.md#use-it-in-your-project), such as `node --test --test-concurrency=2 test/*.test.js`.
 
 ```sh
 npx --ignore-scripts DattaDhebe/ape reporter

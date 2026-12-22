@@ -14,21 +14,52 @@ const help = [
   'Usage: ape reporter [--target DIR] [--dry-run | --check | --yes]',
   '       ape reporter --undo [--target DIR] [--dry-run | --yes]',
   '',
-  'Choose a trusted project where scripts.test is exactly "node --test".',
+  'Use a trusted project with "node --test", optionally followed by --test-concurrency=N',
+  'and relative .test or .spec files, e.g. node --test --test-concurrency=1 test/*.test.js',
   'Preview by default. Pass --yes to write or --check to verify the installed files.',
   'This changes npm test for everyone using this checkout. Setup runs no project scripts.',
   'The compact reporter hides ordinary pass lines. Keep full output if you need them.',
   'Use the same APE version for undo. Avoid concurrent edits to the project.',
 ].join('\n');
 
+// Only recognize a short list of existing Node test arguments. Do not
+// interpret shell syntax, enumerate files or expand globs during setup.
+function selection(suffix) {
+  if (!suffix) return true;
+  if (!suffix.startsWith(' ') || /[^ a-zA-Z0-9_./=*-]/.test(suffix)) return false;
+  const args = suffix.slice(1).split(' ');
+  if (/^--test-concurrency=[1-9]\d{0,2}$/.test(args[0])) args.shift();
+  return args.every(arg => {
+    const parts = arg.replace(/^\.\//, '').split('/');
+    const file = parts.pop();
+    if (!/^(?:[a-zA-Z0-9_][a-zA-Z0-9_.-]*|\*)\.(?:test|spec)\.[cm]?js$/.test(file)) return false;
+    // Keep wildcard expansion under an explicit relative path, so even a
+    // filename beginning with a dash cannot turn into an additional option.
+    if (file.startsWith('*') && !arg.includes('/')) return false;
+    return parts.every((p, i) => p === '**' ? i === parts.length - 1 && (i > 0 || arg.startsWith('./')) :
+      /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(p) && !p.endsWith('.'));
+  });
+}
+
+// Map the decoded ASCII prefix back to the source token. The command can
+// contain JSON escapes. Insert before any filenames and keep all original
+// manifest bytes (including the spellings of the paths) reversible.
+function prefixLength(token) {
+  let offset = 1;
+  for (let i = 0; i < command.length; i++) {
+    offset += token[offset] !== '\\' ? 1 : token[offset + 1] === 'u' ? 6 : 2;
+  }
+  return offset;
+}
+
 // Validate the whole document, then scan only strings and container boundaries.
 // JSON.parse alone collapses duplicate keys. Re-serializing the object would
 // also change unrelated whitespace, escapes, numeric literals and key ordering.
-function scriptEnd(text, installed) {
+function scriptPosition(text, installed) {
   try { JSON.parse(text.replace(/^\uFEFF/, '')); }
   catch { throw new Error('Invalid JSON in package.json.'); }
   const stack = [];
-  let end;
+  let found;
   for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[\[\]{}]/g)) {
     const [token, colon] = match;
     if (token === '{' || token === '[') {
@@ -43,9 +74,12 @@ function scriptEnd(text, installed) {
         frame.seen.add(value);
         frame.key = value;
       } else if (stack.length === 2 && stack[0].key === 'scripts' && stack[1].key === 'test') {
-        if (value !== command + (installed ? flag : '')) break;
-        end = match.index + token.length - 1;
-        if (installed && text.slice(end - flag.length, end) !== flag) throw new Error('Reporter flag changed.');
+        const prefix = command + (installed ? flag : '');
+        const suffix = value.slice(prefix.length);
+        if (!value.startsWith(prefix) || !selection(suffix)) break;
+        const offset = match.index + prefixLength(token);
+        if (installed && !text.startsWith(flag, offset)) throw new Error('Reporter flag changed.');
+        found = { offset, suffix };
         continue;
       }
       if ([reporter, receipt].some(file => value.toLowerCase().includes(file))) {
@@ -53,9 +87,9 @@ function scriptEnd(text, installed) {
       }
     }
   }
-  if (end === undefined) throw new Error(installed ? 'The installed test script changed.' :
-    'Expected scripts.test to be exactly "node --test" in package.json.');
-  return end;
+  if (!found) throw new Error(installed ? 'The installed test script changed.' :
+    'Expected node --test with supported test options or file selections. See ape reporter --help.');
+  return found;
 }
 
 function directory(root) {
@@ -163,9 +197,9 @@ export async function setupReporter(args) {
   if (!prior && (values.undo || values.check)) throw new Error('No recorded reporter setup.');
   if (!prior && copy) throw new Error('Refusing to replace an existing ' + reporter);
   const text = pkg.data.toString('utf8');
-  const end = scriptEnd(text, !!prior);
-  const original = prior ? Buffer.from(text.slice(0, end - flag.length) + text.slice(end)) : pkg.data;
-  const installed = prior ? pkg.data : Buffer.from(text.slice(0, end) + flag + text.slice(end));
+  const { offset, suffix } = scriptPosition(text, !!prior);
+  const original = prior ? Buffer.from(text.slice(0, offset) + text.slice(offset + flag.length)) : pkg.data;
+  const installed = prior ? pkg.data : Buffer.from(text.slice(0, offset) + flag + text.slice(offset));
   if (installed.length > sizeLimit) throw new Error('Updated package.json would exceed 1 MiB.');
   // The installed file may travel with the project. Include the same
   // license as the standalone download, without a dependency on APE.
@@ -191,7 +225,7 @@ export async function setupReporter(args) {
   }
   console.log('Project', root);
   console.log(values.undo ? 'Remove' : 'Create', reporter, 'and', receipt);
-  console.log('Set package.json scripts.test to', values.undo ? command : command + flag);
+  console.log('Set package.json scripts.test to', command + (values.undo ? '' : flag) + suffix);
   if (!values.undo) console.log('This hides ordinary passing test lines for everyone running npm test here.');
   if (!values.yes) return console.log('Preview only. Pass --yes to apply.');
   const done = [];

@@ -4,13 +4,26 @@
 
 ## Use it in your project
 
-**For a project where `npm test` runs exactly `node --test`**, preview the change from the project's root.
+If your npm test script starts with `node --test`, preview the change from a trusted project root.
 
 ```sh
 npx --ignore-scripts DattaDhebe/ape reporter
 ```
 
-Check the preview. Add `--yes` to apply it, then run the same command with `--check` in place of `--yes`. This installs a licensed standalone `ape-reporter.mjs` and adds its reporter flag to `scripts.test`. Setup runs no project scripts. It affects everyone who runs `npm test` in this checkout, including coding agents. No prompt or model configuration changes. Existing options, command chains, duplicate JSON keys and occupied paths block this automatic setup.
+Check the preview. Add `--yes` to apply it, then run the same command with `--check` in place of `--yes`. This installs a licensed standalone `ape-reporter.mjs` and adds its reporter flag to `scripts.test`. Setup runs no project scripts. It affects everyone who runs `npm test` in this checkout, including coding agents. No prompt or model configuration changes. The installer inserts the reporter flag immediately after `node --test` so the existing test selection stays in place.
+
+Supported examples include these scripts.
+
+```sh
+node --test
+node --test --test-concurrency=2
+node --test test/save.test.mjs test/retry.spec.cjs
+node --test --test-concurrency=1 test/*.test.js
+```
+
+Use single spaces. An optional `--test-concurrency=N` with N from 1 to 999 can precede relative filenames ending in `.test` or `.spec` plus `.js`, `.cjs` or `.mjs`. For wildcards, use a directory prefix, such as `test/*.test.js`, `test/**/*.spec.mjs` or `./*.test.cjs`. Setup preserves the original path expressions. Your existing shell and Node version still determine which files match.
+
+Other flags, quoted arguments, command chains, parent paths, duplicate JSON keys and occupied paths block automatic setup. Use the manual option below for other Node test scripts.
 
 Keep the receipt `.ape-reporter.json` for undo. It stores the version and three checksums. Preview with `reporter --undo` and restore with `reporter --undo --yes` using the same APE version. Later changes to the manifest, reporter or receipt stop automatic undo. Review those changes before removing the reporter flag and files manually. For a trusted checkout of APE, substitute `node /path/to/ape/ape.mjs` for the npx command.
 
