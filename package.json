@@ -11,6 +11,8 @@
   },
   "files": [
     "ape.mjs",
+    "rows.mjs",
+    "docs/rows/codec.mjs",
     "reporter.mjs",
     "reporter-setup.mjs",
     "install.mjs",

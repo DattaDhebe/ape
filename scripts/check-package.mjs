@@ -30,6 +30,14 @@ try {
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
   const accept = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--json', spec],
     { cwd, input, encoding: 'utf8', windowsHide: true });
+  const rows = (input, ...args) => spawnSync(process.execPath, [cli, 'rows', ...args], { cwd, input, windowsHide: true });
+  const original = Buffer.from(JSON.stringify(Array(12).fill({ stationName: 'Kochi', weekday: true }), null, 2));
+  const packed = rows(original, '--strict');
+  assert.equal(packed.status, 0);
+  assert.ok(packed.stdout.length < original.length);
+  assert.deepEqual(rows(packed.stdout, '--restore').stdout, original);
+  assert.deepEqual(rows(Buffer.from([254, 255, 0])).stdout, Buffer.from([254, 255, 0]));
+  assert.equal(rows(original, '--restore').status, 1);
   const accepted = accept('city:string', '\x60\x60\x60json\n{"city":"Pune"}\n\x60\x60\x60');
   assert.equal(accepted.status, 0);
   assert.equal(accepted.stdout, '{"city":"Pune"}');
