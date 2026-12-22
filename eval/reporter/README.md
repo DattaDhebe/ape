@@ -53,7 +53,11 @@ Each pair below came from one test run rendered twice. We counted the full text 
 
 The focused run used the six save-check tests. The larger run used eight of APE's existing test files. For the mixed run we added a [deliberate failure](declined.mjs). The failure alone saved nothing. The [measurement script](measure.mjs) checks the outcome, expected counts and that only passing lines disappeared. The [reporter tests](../../test/reporter.test.mjs) cover nested failures, timeouts, skips, TODOs and unusual events.
 
-**These are test output tokens.** No agent answered a request in this measurement. A client may truncate logs, cache them, or use another tokenizer. We have no end-to-end savings or agent accuracy result for this reporter.
+**These are test output tokens.** No agent answered a request in this measurement. A client may truncate logs, cache them, or use another tokenizer.
+
+## What happened in agent sessions?
+
+In a [separate comparison of 144 project sessions](../agent/suite/README.md), the test tool rendered both reports on each run and returned the selected one. Estimated savings per correct task ranged from 14.4% to 25.7% across Claude Code workloads at discounted cache rates. Codex saved 29.4% on classification but spent 36.7% more per correct writing task after losing two passes. No workload cleared the 30% target. [Compare the two agents, repeats and prices](https://dattadhebe.github.io/ape/reporter/#tasks).
 
 ## Reproduce
 

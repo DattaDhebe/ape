@@ -79,9 +79,15 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 ## Send shorter test reports to any coding agent
 
-Using `node --test`? [Download APE’s compact reporter](https://dattadhebe.github.io/ape/reporter/) and [add it once to your local test script](eval/reporter/README.md). Agents running that script see failures, skips, warnings and totals without a separate line for every ordinary pass. Keep the full report when you need individual passing test names or timings.
+If your `npm test` script is exactly `node --test`, preview shorter reports with one command.
 
-In [paired runs on Node.js 22 and 24](eval/reporter/README.md#what-changed), 55 passes and one failure used **81.2% fewer test output tokens** with the complete failure trace. A single failing test saved nothing. This measures output size only. Try `npm run test:compact` in this checkout.
+```sh
+npx --ignore-scripts DattaDhebe/ape reporter
+```
+
+Review the preview and add `--yes` to apply. Everyone running `npm test` here sees failures, skips, warnings and totals without a separate line for every ordinary pass. [Verify or undo setup](eval/reporter/README.md#use-it-in-your-project) or [download the reporter for other test options](https://dattadhebe.github.io/ape/reporter/). Keep full output when passing names or timings matter.
+
+**What did it save?** In [144 local sessions](https://dattadhebe.github.io/ape/reporter/#tasks), Claude Code finished 6 of 12 repairs with either reporter and spent an estimated 14.4% less per correct repair at discounted cache rates. Codex finished 2 of 12 with either reporter and spent 2.8% more. Codex writing also lost two passes. [See all four workloads](eval/agent/suite/README.md). This stays optional.
 
 ## Check a JSON reply before retrying
 

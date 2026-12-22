@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Shortening test output while keeping the prompt unchanged
+
+All 72 pairs in the [144-session test reporter study](suite/README.md) started with matching inputs. Estimated cost per correct repair fell 14.4% in Claude Code and rose 2.8% in Codex at discounted cache rates. Both held their repair pass counts. Codex writing fell from 6 to 4 passes out of 8. The reporter stays optional. [Compare whole tasks and output-only measurements](https://dattadhebe.github.io/ape/reporter/#tasks).
+
 ## Choosing shorter instructions from an ordinary request
 
 In [160 sessions and 456 metered calls](compact/README.md), a shorter role raised estimated cost per correct repair by 36.7% for Codex and 20.9% for Claude Code at discounted cache rates. Only one of eight repair projects activated the role. Both clients solved it twice with standard instructions and failed it twice with the shorter role. Claude Code writing improved from 2/8 to 6/8, including two passes with the wrong role. [Explore activation, costs and accuracy by repeat](https://dattadhebe.github.io/ape/agents/#compact). Project setup keeps the standard role.

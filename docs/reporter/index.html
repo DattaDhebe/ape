@@ -8,9 +8,11 @@
   <title>Shorter Node.js test reports · APE</title>
   <meta name="description" content="Give any coding agent shorter Node.js test reports. Download APE’s offline reporter and compare output tokens on passing and failing tests.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=tasks">
   <script src="results.js" defer></script>
-  <script src="view.js" defer></script>
+  <script src="view.js?v=setup" defer></script>
+  <script src="tasks-data.js" defer></script>
+  <script src="tasks.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -26,13 +28,30 @@
       <h2 id="setup">Try it in your project</h2>
       <a id="download" href="reporter.mjs" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg>Download reporter.mjs</a>
     </div>
-    <p>Save the file in your project root and review it. If you use <code>node --test</code>, try this command from that folder.</p>
+    <p><strong>For projects where <code>npm test</code> runs exactly <code>node --test</code></strong>, preview the change in the project root. This works with any agent that runs your npm test script. No separate download needed.</p>
+    <div class="command">
+      <code id="preview">npx --ignore-scripts DattaDhebe/ape reporter</code>
+      <button type="button" id="copy-preview" hidden>Copy preview</button>
+    </div>
+    <p id="preview-status" role="status" hidden></p>
+    <p>Review the preview. Add <code>--yes</code> to apply, then replace it with <code>--check</code> to verify. Everyone running <code>npm test</code> in this checkout will see shorter reports.</p>
+    <details>
+      <summary>How to undo or use a pinned version</summary>
+      <p>Setup adds <code>ape-reporter.mjs</code>, saves three checksums in <code>.ape-reporter.json</code> and edits the test script in <code>package.json</code>. Keep all three files. Use <code>reporter --undo</code> to preview restoration and <code>reporter --undo --yes</code> to restore. Later edits block automatic undo.</p>
+      <p>For the same version throughout setup and undo, start with the pinned preview.</p>
+      <div class="command">
+        <code id="pinned">npx --ignore-scripts github:DattaDhebe/ape#bb09809ea5ada815bf168216c7b51933d66c7423 reporter</code>
+        <button type="button" id="copy-pinned" hidden>Copy pinned preview</button>
+      </div>
+      <p id="pinned-status" role="status" hidden></p>
+    </details>
+    <p><strong>Trying one run or using additional test options?</strong> Save the download in your project root and review it. Try this command from that folder.</p>
     <div class="command">
       <code id="command">node --test --test-reporter=./reporter.mjs</code>
       <button type="button" id="copy" hidden>Copy command</button>
     </div>
     <span role="status" id="status"></span>
-    <p>To use it automatically, add the reporter flag once to your usual test script. Keep your existing options and file selection. Remove the flag to restore full output.</p>
+    <p>For manual setup, add the reporter flag to your usual test script. Keep existing options and file selection. Remove the flag to restore full output.</p>
   </section>
 
   <section aria-labelledby="title" class="panel">
@@ -73,7 +92,91 @@
       </div>
       <p id="note"></p>
     </div>
-    <p>Each run produced two reports from the same tests on Windows. We counted the text with <code>o200k_base</code>. Agent accuracy and total task cost remain unmeasured for this reporter.</p>
+    <p>Each run produced two reports from the same tests on Windows. We counted the text with <code>o200k_base</code>. For the cost of the whole task, <a href="#tasks">compare agent sessions</a>.</p>
+  </section>
+
+  <section id="tasks" class="panel" aria-labelledby="task-title">
+    <div class="bar">
+      <h2 id="task-title">Cost per correct task</h2>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">Read the study ↗</a>
+    </div>
+    <p>In 144 fresh sessions, Codex and Claude Code each tried the same 18 projects twice with each reporter. Both setups used local Qwen3 4B Instruct, identical starting prompts and the same tools. When an agent ran tests, APE removed only the ordinary pass lines.</p>
+    <div class="filters" id="task-filters" hidden>
+      <label>Agent
+        <select id="task-agent">
+          <option value="codex">Codex</option>
+          <option value="claude">Claude Code</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="task-workload">
+          <option value="code">Code repairs</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Input pricing
+        <select id="task-price">
+          <option value="observed">Discounted cache reads</option>
+          <option value="cold">Full input price</option>
+        </select>
+      </label>
+      <label>Repeat
+        <select id="task-repeat">
+          <option value="all">Both repeats</option>
+          <option value="1">Repeat 1</option>
+          <option value="2">Repeat 2</option>
+        </select>
+      </label>
+    </div>
+    <p id="task-fallback" role="status">The comparison needs JavaScript and the local results file. See the study for the numbers.</p>
+    <div id="task-results" hidden>
+      <div class="task-outcome" role="status" aria-atomic="true">
+        <div>Estimated cost per correct task with the compact reporter</div>
+        <strong id="task-change"></strong>
+        <p id="task-verdict"></p>
+      </div>
+      <div class="task-grid">
+        <table id="task-summary">
+          <caption>Results for this selection</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table id="task-reports">
+          <caption>Test output received by the model</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div>
+          <table id="task-subsets">
+            <caption>First passes by requirement</caption>
+            <thead><tr><th scope="col">Tasks</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="task-scoring"></p>
+        </div>
+        <table id="task-usage">
+          <caption>Usage across all attempts</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <table id="task-rounds">
+        <caption>First passes and savings at this price</caption>
+        <thead><tr><th scope="col">Repeat</th><th scope="col">Full</th><th scope="col">Compact</th><th scope="col">Savings</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>Both repeats stay visible here. Negative savings mean a higher cost. Missing charges or zero successes leave cost per pass undefined for the affected setup.</p>
+    </div>
+    <details>
+      <summary>How to read the comparison</summary>
+      <p>Each synthetic task had one attempt, with up to eight model calls. First and eventual passes are therefore equal. Estimated cost per pass divides spend on all attempts, including failures, by correct completions. With unverified calls, spend and token counts cover only known usage.</p>
+      <p>We priced each million tokens at $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full pricing uses $1 for all input on the same calls. Local setup over 200 uses and tools had no separate fee. These estimates exclude equipment, electricity and grading. Ollama issued no bill.</p>
+      <p>A report counts as received when a metered follow-up call contains the matching test output. A report can show a failing test and still answer the user’s question. Each size in bytes counts the reports the model received, including repeats. Tool text already counts toward model input.</p>
+      <p>The target is 30% lower cost per correct task, with 50% as the stretch goal. Both setups must deliver requested reports. First passes must hold overall and in every subgroup, as must working repairs. The checks apply to each workload, both prices and each repeat. These small samples cover one model in a controlled project environment.</p>
+      <p><a href="https://github.com/DattaDhebe/ape/blob/283d7dc100488385003b0a3a009454b116340efd/eval/agent/suite/plan.json">Inspect the frozen plan ↗</a></p>
+    </details>
   </section>
   <p class="hint">Need passing test names or timings? Keep the full report. Both versions include console output and stack traces that may contain private details. Keep your logs local.</p>
 </main>
