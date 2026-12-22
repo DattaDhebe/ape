@@ -2,27 +2,33 @@
   const get = id => document.getElementById('task-' + id);
   const study = typeof location !== 'undefined' && new URLSearchParams(location.search).get('study');
   const early = study === 'early', paired = study === 'paired', status = study === 'status';
-  const contract = study === 'contract';
+  const contract = study === 'contract', volume = study === 'volume';
   get('picker').hidden = false;
-  if (early || paired || status || contract) {
+  if (early || paired || status || contract || volume) {
     for (const id of ['suite-name', study + '-link', 'suite-intro', 'suite-plan']) get(id).hidden = true;
     get('suite-link').hidden = false;
     for (const part of ['name', 'intro', 'plan', 'method']) get(study + '-' + part).hidden = false;
     get('caption').textContent = 'Estimated cost per correct task with ' +
-      (contract ? 'the task selector' : status ? 'a shorter role and save reminders' :
+      (volume ? 'coding setup and the first 12 pass lines' :
+        contract ? 'the task selector' : status ? 'a shorter role and save reminders' :
         paired ? 'paired checks and shorter reports' : 'early test results');
+    if (volume) {
+      get('report-rule').textContent = 'Every matched first pass must hold. Both setups must receive requested results and large reports. ';
+      get('reports-caption').textContent = 'Test reports and pass lines';
+    }
     if (contract) {
       get('report-rule').textContent = 'Each task needs the evidence it requested. A hint for the wrong workload fails the comparison. ';
     }
     if (paired || status) get('reports-caption').textContent = status ? 'Saves, reminders and test results' : 'Test activity and results received';
     for (const id of ['summary', 'reports', 'subsets', 'usage', 'rounds']) {
       const cells = get(id).tHead.rows[0].cells;
-      cells[1].textContent = status || contract ? 'Standard' : 'On demand';
-      cells[2].textContent = contract ? 'Selector' : status ? 'Reminders' : paired ? 'Paired' : 'Early';
+      cells[1].textContent = status || contract || volume ? 'Standard' : 'On demand';
+      cells[2].textContent = volume ? 'APE' : contract ? 'Selector' : status ? 'Reminders' : paired ? 'Paired' : 'Early';
     }
   }
   // Never substitute one study for another when a data file is missing.
-  const report = contract ? typeof contractReport !== 'undefined' && contractReport :
+  const report = volume ? typeof volumeReport !== 'undefined' && volumeReport :
+    contract ? typeof contractReport !== 'undefined' && contractReport :
     status ? typeof statusReport !== 'undefined' && statusReport :
     paired ? typeof pairedReport !== 'undefined' && pairedReport :
     early ? typeof earlyReport !== 'undefined' && earlyReport :
@@ -31,10 +37,11 @@
   const labels = {
     beforeAndAfter: 'Tests before and after', afterOnly: 'Tests after only',
     named: 'File named', unnamed: 'File unspecified',
-    selfContained: 'Self-contained', focus: '6 passed', green: '55 passed', mixed: '55 passed, 1 failed',
+    selfContained: 'Self-contained', focus: '6 passed', green: volume ? '144 passed' : '55 passed',
+    mixed: volume ? '144 passed, 1 failed' : '55 passed, 1 failed',
     fromFile: 'Project file required', testReport: 'Test report required',
   };
-  const groups = code => code ? ['beforeAndAfter', 'afterOnly', 'named', 'unnamed'] :
+  const groups = code => code ? ['beforeAndAfter', 'afterOnly', 'named', 'unnamed', ...(volume ? ['focus', 'green'] : [])] :
     contract ? ['selfContained', 'fromFile', 'testReport'] : ['selfContained', 'focus', 'green', 'mixed'];
   const count = n => Number.isSafeInteger(n) && n >= 0;
   const amount = n => Number.isFinite(n) && n >= 0;
@@ -55,6 +62,25 @@
       r.ready <= r.delivered && r.strict <= r.first && r.extra <= r.attached &&
       r.repeated <= Math.min(r.attempts, r.manual, r.attached) &&
       (automatic || !r.attached && r.strict === r.first);
+  }
+
+  // Client clipping occurs after the reporter builds its output. Count the
+  // two operations independently, even when several checks ran in one session.
+  function volumeCounts(r, arm, code) {
+    const parts = groups(code).map(k => r.split[k]);
+    const total = key => parts.reduce((n, part) => n + part[key], 0);
+    const factor = code ? 3 : 1;
+    return ['clipped', 'lines', 'eligibleLines', 'omitted', 'bytes'].every(k => count(r[k])) &&
+      r.clipped <= (arm === 'baseline' ? r.delivered : 0) && r.failed <= r.delivered &&
+      r.omitted === (arm === 'optimized' ? r.eligibleLines : 0) &&
+      r.lines >= r.eligibleLines + 6 * r.delivered && r.lines - r.eligibleLines <= 12 * r.delivered &&
+      r.lines <= 146 * r.delivered && r.clipped * 132 <= r.eligibleLines &&
+      r.reportBytes <= r.bytes && r.requested <= r.sessions && r.sessions <= r.delivered &&
+      r.delivered <= r.checks && r.sessions <= r.attempts - r.unknownCalls &&
+      r.requested <= r.attempts - (r.split.selfContained?.attempts ?? 0) &&
+      r.first === r.success && r.first <= r.attempts - r.unknownCalls &&
+      parts.every(p => p.first <= p.attempts) && total('attempts') === factor * r.attempts &&
+      total('first') === factor * r.first;
   }
 
   function contractCounts(r, arm, workload) {
@@ -86,6 +112,12 @@
       if (!count(a?.only) || !count(b?.only) || a.only > a.first || b.only > b.first ||
           a.first - a.only !== b.first - b.only || a.first + b.only > a.attempts || a.attempts !== b.attempts) return false;
     }
+    if (volume) {
+      const a = row?.baseline, b = row?.optimized;
+      if (!a || !b || !count(row.lost) || !count(row.gained) || row.lost > a.first || row.gained > b.first ||
+          a.first - row.lost !== b.first - row.gained || a.first + row.gained > a.attempts ||
+          a.attempts !== b.attempts || row.meetsTarget && (row.lost || !a.eligibleLines || !b.eligibleLines)) return false;
+    }
     return typeof row?.inconclusive === 'boolean' && typeof row.meetsTarget === 'boolean' &&
       Array.isArray(row.reasons) && (row.savings === null || Number.isFinite(row.savings)) &&
       arms.every(arm => {
@@ -96,6 +128,7 @@
           r.first <= r.attempts && amount(r.variableCost) && count(r.statuses?.exit) && count(r.statuses.limit) &&
           (r.unknownCalls || !r.first ? r.costPerSuccess === null && row.savings === null : amount(r.costPerSuccess)) &&
           groups(code).every(k => count(r.split?.[k]?.first) && count(r.split[k].attempts)) &&
+          (!volume || volumeCounts(r, arm, code)) &&
           (!contract || contractCounts(r, arm, workload)) &&
           (!status || ((r.initialInput === null && r.unknownCalls || count(r.initialInput)) &&
             count(r.writes) && count(r.notes) && count(r.reminded) && r.reminded <= r.attempts &&
@@ -121,6 +154,12 @@
     if (a.unknownCalls || b.unknownCalls) reasons.push('Some model calls could not be priced.');
     if (!a.first || !b.first) reasons.push('At least one setup had no correct completions.');
     if (!a.requested || !b.requested) reasons.push('A setup received no requested test reports.');
+    if (volume) {
+      if (groups[0].byRepeat.some(r => !r.baseline.eligibleLines || !r.optimized.eligibleLines)) {
+        reasons.push('A repeat lacked a matching report above 12 passes in at least one setup.');
+      }
+      if (groups[0].lost) reasons.push('APE lost at least one matched first pass across the two repeats.');
+    }
     if (contract) {
       if (report.falseSelections) reasons.push('The separate control check failed. Automatic hints stay off.');
       if (b.wrong) reasons.push('A hint targeted the wrong workload.');
@@ -249,7 +288,8 @@
     const both = [group('observed'), group('cold')];
     const valid = r => ready(r, workload) && (!custom || arms.every(k => amount(r[k].extraCost) && r[k].setup === 0));
     const complete = both.every(g => valid(g) && Array.isArray(g.byRepeat) &&
-      g.byRepeat.length === 2 && g.byRepeat.every((r, i) => r?.repeat === i + 1 && valid(r)));
+      g.byRepeat.length === 2 && g.byRepeat.every((r, i) => r?.repeat === i + 1 && valid(r)) &&
+      (!volume || ['lost', 'gained'].every(k => g[k] === g.byRepeat[0][k] + g.byRepeat[1][k])));
     get('fallback').hidden = complete;
     get('results').hidden = !complete;
     if (!complete) {
@@ -266,15 +306,33 @@
     get('change').textContent = change === null ? 'Undefined' : !change ? 'Unchanged' :
       savings(Math.abs(change)) + (change > 0 ? ' lower' : ' higher');
     get('verdict').textContent = decision(both, row, custom);
-    if (contract) breakdown([agent, workload, repeat].join('/'), row, price, rates);
     const pair = format => [format(a), format(b)];
     const counts = (name, key) => [name, pair(r => number(r[key]))];
+    if (volume) {
+      get('volume-outcome').hidden = false;
+      const spend = a.unknownCalls || b.unknownCalls ? 'Total spend is unknown.' :
+        a.variableCost === b.variableCost ? 'Total spend was unchanged.' :
+          'Estimated spend went from ' + dollars(a.variableCost) + ' to ' + dollars(b.variableCost) + '.';
+      get('volume-outcome').textContent = 'On the same tasks, APE gained ' + row.gained +
+        (row.gained === 1 ? ' first pass' : ' first passes') + ' and lost ' + row.lost + '. ' + spend;
+      get('volume-comparison').hidden = false;
+      table('volume-lines', [
+        counts('Passes in test totals', 'lines'),
+        counts('Pass lines beyond 12 per report', 'eligibleLines'),
+        counts('Pass lines omitted by APE', 'omitted'),
+        ['Pass lines from reporter', pair(r => number(r.lines - r.omitted))],
+      ]);
+      table('volume-prices', ['all', '1', '2'].map((key, i) => [i ? key : 'Both',
+        both.map(group => savings((i ? group.byRepeat[i - 1] : group).savings)), false, repeat === key]));
+    }
+    if (contract) breakdown([agent, workload, repeat].join('/'), row, price, rates);
     table('summary', [
       ['Estimated cost per pass', pair(r => dollars(r.costPerSuccess))],
       ['First passes', pair(passes), b.first < a.first],
       ...(paired && code ? [['Passes without automatic results', pair(r => r.strict + '/' + r.attempts),
         b.strict < a.strict]] : []),
       ...(status || contract ? [counts('Passed only in this setup', 'only')] : []),
+      ...(volume ? [['Passed only in this setup', [number(row.lost), number(row.gained)]]] : []),
       ['First-pass accuracy', pair(r => percent(r.first / r.attempts))],
       ['Failed tasks', pair(r => number(r.attempts - r.first))],
       ['Known spend', pair(r => dollars(r.variableCost))],
@@ -313,16 +371,21 @@
         counts('Total recorded test runs', 'checks'),
       ] : [counts('Test tool calls', 'checks')]),
       counts('Reports received', 'delivered'),
+      ...(volume ? [
+        ['Received without clipping', pair(r => number(r.delivered - r.clipped))],
+        counts('Clipped by the client', 'clipped'),
+      ] : []),
       counts('Reports showing failures', 'failed'),
-      counts('Report bytes', 'reportBytes'),
+      counts(volume ? 'Report bytes before clipping' : 'Report bytes', 'reportBytes'),
       ...(contract && workload === 'classification' ? [
         ['Exact correct label', pair(r => number(r.labels.right))],
         ['Wrong allowed label', pair(r => number(r.labels.wrong))],
         ['Other or empty reply', pair(r => number(r.labels.other))],
       ] : []),
     ]);
+    const names = volume && code ? { ...labels, focus: '8 tests', green: '146 tests' } : labels;
     const subsets = groups(code).map(k =>
-      [labels[k], pair(r => passes(r.split[k])), b.split[k].first < a.split[k].first]);
+      [names[k], pair(r => passes(r.split[k])), b.split[k].first < a.split[k].first]);
     if (code) subsets.push(
       ['Fixes passing all ten tests', pair(r => number(r.executable)), b.executable < a.executable],
       counts('Failed check before first save when requested', 'before'),
@@ -339,6 +402,9 @@
     if (contract && workload === 'classification') {
       get('scoring').textContent += ' A correct label alone can still fail if the requested evidence was missing.';
     }
+    if (volume && code) {
+      get('scoring').textContent += ' The suite sizes include both public tests. The order of checks reflects when tests ran, even if the agent received several results together.';
+    }
     if ((paired || status || contract) && code) {
       get('scoring').textContent += ' Before and after refer to when the tests ran. The agent could see both results together after saving.';
     }
@@ -346,6 +412,10 @@
       ...(status || contract ? [['Opening input tokens', pair(r => r.initialInput === null ? 'Unknown' : number(r.initialInput))]] : []),
       counts('Fresh input tokens', 'input'), counts('Cache read tokens', 'cacheRead'),
       counts('Cache write tokens', 'cacheWrite'), counts('Output tokens', 'output'),
+      ...(volume ? [
+        ['All tokens', pair(r => number(units.reduce((n, k) => n + r[k], 0)))],
+        counts('All tool reply bytes', 'bytes'),
+      ] : []),
       ...(paired && code ? [
         counts('Agent test calls plus automatic runs', 'checks'),
         counts('Extra runs on after-only tasks', 'extra'),

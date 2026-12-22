@@ -92,6 +92,15 @@ try {
   run('reporter', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), ['package.json']);
   assert.equal(await readFile(packageFile, 'utf8'), plain);
+  assert.match(run('reporter', '--sample'), /first 12 ordinary passes/);
+  assert.deepEqual(await readdir(cwd), ['package.json']);
+  run('reporter', '--sample', '--yes');
+  assert.match(run('reporter', '--check'), /first 12 ordinary passes/);
+  assert.equal(JSON.parse(await readFile(packageFile, 'utf8')).scripts.test,
+    'node --test --test-reporter=./ape-reporter.mjs');
+  run('reporter', '--undo', '--yes');
+  assert.deepEqual(await readdir(cwd), ['package.json']);
+  assert.equal(await readFile(packageFile, 'utf8'), plain);
   const selection = ' --test-concurrency=2 test/*.test.js lib/ui.spec.mjs';
   const scoped = plain.replace('node --test', 'node --test' + selection);
   await writeFile(packageFile, scoped);

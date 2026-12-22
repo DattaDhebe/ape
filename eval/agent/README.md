@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Coding setup with small and large test suites
+
+In the [425-call comparison](volume/README.md), 11 of 12 Codex repairs with APE produced working code. None met every requirement for verification and completion. With discounted cache reads the whole task mix cost 18.8% less per success in Codex and 3.0% more in Claude Code. Neither qualified across all four workloads. [Explore failures, clipping, omitted lines and both price assumptions](https://dattadhebe.github.io/ape/reporter/?study=volume#tasks).
+
 ## Delivering a JSON object after coding setup
 
 [Compare 124 fresh tasks and 43 actual retry calls](https://dattadhebe.github.io/ape/accept/#installed) with the same coding guides on both sides. A stricter output check raised exact Claude Code deliveries from 2 to 8 of 32 at unchanged total cost. The separate application avoided six retries and cut estimated spend by 2.8% with discounted reads. Codex went from 17 to 20 correct first deliveries, below the 30% savings target. Only the [verified Claude Code launcher](installed/README.md) enables this check with the coding setup.

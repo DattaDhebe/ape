@@ -3,6 +3,7 @@ import test from 'node:test';
 import { blind } from '../eval/agent/report.mjs';
 import { protocol } from '../eval/agent/volume/run.mjs';
 import { labeled } from '../eval/agent/volume/record.mjs';
+import { breakdown } from '../eval/agent/volume/breakdown.mjs';
 import { record, verify } from '../eval/agent/volume/report.mjs';
 
 const study = await protocol();
@@ -60,6 +61,31 @@ test('replacement passes cannot hide the loss of an original answer', async () =
     assert.equal(extraction.gained, 2);
     assert.ok(!extraction.meetsTarget);
     assert.ok(extraction.byRepeat.every(r => r.lost === 1 && r.gained === 1 && !r.meetsTarget));
+  }
+});
+
+test('secondary size comparison keeps failed requests and drops both repeats of a project together', async () => {
+  const data = await sample((task, block) => task.workload === 'classification' &&
+    block.arm === 'optimized' && task.inline);
+  const report = breakdown(study, data);
+  assert.equal(report.length, 16);
+  for (const { workload, pooled, large, other, leaveOut } of report) {
+    const code = workload === 'code';
+    assert.equal(leaveOut.length, code ? 6 : 4);
+    assert.equal(large.baseline.tasks, code ? 8 : 4);
+    assert.equal(other.optimized.tasks, 4);
+    for (const arm of ['baseline', 'optimized']) {
+      for (const k of ['tasks', 'first', 'calls', 'tokens', 'openingTokens', 'spend']) {
+        assert.ok(Math.abs(pooled[arm][k] - large[arm][k] - other[arm][k]) < 1e-10);
+      }
+    }
+    if (code) assert.ok(leaveOut.every(v => v === null));
+    if (workload === 'classification') {
+      assert.equal(large.optimized.first, 4);
+      assert.equal(other.optimized.first, 2);
+      assert.equal(leaveOut[0], large.savings);
+      assert.ok(leaveOut.slice(1).every(v => v < pooled.savings));
+    }
   }
 });
 

@@ -118,6 +118,10 @@ npx --ignore-scripts DattaDhebe/ape reporter
 
 Review the preview and add `--yes` to apply. Everyone running `npm test` here sees failures, skips, warnings and totals without a separate line for every ordinary pass. [Verify or undo setup](eval/reporter/README.md#use-it-in-your-project) or [download the reporter for other test options](https://dattadhebe.github.io/ape/reporter/). Keep full output when passing names or timings matter.
 
+**Want to keep short runs intact?** Preview `npx --ignore-scripts DattaDhebe/ape reporter --sample`. It shows the first 12 ordinary passes and adds a notice when it hides more. Small runs keep their usual output. [See how to switch modes](eval/reporter/README.md#keep-small-reports-intact).
+
+In [144 sessions with the coding setup and this option](https://dattadhebe.github.io/ape/reporter/?study=volume#tasks), Codex used 3.4% fewer tokens but completed 0 of 12 verified repairs, down from 2. Claude Code used 2.3% fewer tokens and lost three classification passes. Only Codex writing cleared both price checks, and a single project accounted for the gains. [See the 425-call comparison](eval/agent/volume/README.md). The reporter stays off in `ape setup`.
+
 **What did it save?** In [144 local sessions](https://dattadhebe.github.io/ape/reporter/#tasks), Claude Code finished 6 of 12 repairs with either reporter and spent an estimated 14.4% less per correct repair at discounted cache rates. Codex finished 2 of 12 with either reporter and spent 2.8% more. Codex writing also lost two passes. [See all four workloads](eval/agent/suite/README.md). This stays optional.
 
 ## Shorten JSON attachments

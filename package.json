@@ -14,6 +14,7 @@
     "rows.mjs",
     "docs/rows/codec.mjs",
     "reporter.mjs",
+    "profiles/sample-reporter.mjs",
     "reporter-setup.mjs",
     "install.mjs",
     "inherit.mjs",

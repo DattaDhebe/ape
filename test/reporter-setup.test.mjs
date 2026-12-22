@@ -73,6 +73,53 @@ test('reporter setup and undo require explicit approval, preserve unrelated byte
   assert.deepEqual(snapshot(), before);
 });
 
+test('sample mode preserves the original test selection, hides only later passes and supports normal undo', async t => {
+  const { cwd, put, snapshot, run, refuses, log } = fixture(t);
+  const selection = ' --test-concurrency=1 totals.test.mjs';
+  const text = plain.replace('node --test', 'node --test' + selection);
+  put(pkg, text);
+  put('totals.test.mjs', `
+    import test from 'node:test';
+    for (let i = 1; i <= 16; i++) test('total case ' + i, () => {});
+    test('regression', () => { throw Error('mismatched line items'); });
+  `);
+  const original = snapshot();
+  await run('--sample');
+  assert.deepEqual(snapshot(), original);
+  assert.match(log.join(' '), /first 12 ordinary passes/);
+  await run('--sample', '--yes');
+  const applied = snapshot();
+  assert.equal(JSON.parse(applied[pkg]).scripts.test, installed + selection);
+  assert.match(applied[copy].toString(), /MIT License/);
+  await run('--check');
+  await run('--sample', '--check');
+  await run('--yes');
+  assert.deepEqual(snapshot(), applied);
+  const env = { ...process.env, NO_COLOR: '1' };
+  delete env.NODE_TEST_CONTEXT;
+  delete env.FORCE_COLOR;
+  const result = spawnSync(process.execPath, JSON.parse(applied[pkg]).scripts.test.split(' ').slice(1), {
+    cwd, encoding: 'utf8', windowsHide: true, timeout: 30000, env,
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /total case 12/);
+  assert.doesNotMatch(result.stdout, /total case 13/);
+  assert.match(result.stdout, /mismatched line items/);
+  assert.match(result.stdout, /pass 16/);
+  assert.match(result.stdout, /fail 1/);
+  put(copy, 'changed');
+  await refuses('--undo', '--yes');
+  await refuses('--sample', '--check');
+  put(copy, applied[copy]);
+  await run('--undo', '--yes');
+  assert.deepEqual(snapshot(), original);
+  await run('--yes');
+  await refuses('--sample', '--yes');
+  await refuses('--sample', '--check');
+  await run('--undo', '--yes');
+  assert.deepEqual(snapshot(), original);
+});
+
 test('reporter setup rejects invalid flags, command chains and untrusted manifest structures without running scripts', async t => {
   const { put, snapshot, run, refuses, log } = fixture(t);
   await run('--help');

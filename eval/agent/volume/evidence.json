@@ -1,0 +1,6707 @@
+{
+  "blocks": [
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "version": "codex-cli 0.177.4",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "8815c23581436fe9d4f2310726b9856724ff4d63bb6712b2cae8530973cf0b89",
+      "trials": [
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 5317,
+              "output": 53,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 60,
+              "cacheRead": 5348,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 102,
+              "cacheRead": 5444,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 219,
+              "cacheRead": 5631,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 142,
+              "output": 189,
+              "cacheRead": 5790,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 83,
+              "output": 91,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 73,
+              "output": 2,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 55,
+              "output": 38,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 7,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 66,
+              "output": 53,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 64,
+              "output": 71,
+              "cacheRead": 5345,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 116,
+              "output": 268,
+              "cacheRead": 5451,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 135,
+              "output": 170,
+              "cacheRead": 5728,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 68,
+              "output": 48,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 67,
+              "output": 53,
+              "cacheRead": 5342,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 222,
+              "cacheRead": 5433,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 124,
+              "output": 45,
+              "cacheRead": 5665,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2374,
+              "output": 210,
+              "cacheRead": 5813,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 37,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 26,
+              "cacheRead": 5339,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 58,
+              "output": 40,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2368,
+              "output": 3,
+              "cacheRead": 5326,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 61,
+              "output": 58,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 131,
+              "cacheRead": 5347,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 4,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 65,
+              "output": 53,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 66,
+              "output": 68,
+              "cacheRead": 5345,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 161,
+              "output": 242,
+              "cacheRead": 5450,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 179,
+              "output": 223,
+              "cacheRead": 5702,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 76,
+              "cacheRead": 5253,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 59,
+              "cacheRead": 5382,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 114,
+              "output": 227,
+              "cacheRead": 5476,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 146,
+              "output": 144,
+              "cacheRead": 5699,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 38,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2368,
+              "output": 38,
+              "cacheRead": 5329,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 60,
+              "output": 41,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 91,
+              "cacheRead": 5329,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 62,
+              "output": 31,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 0,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 59,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 74,
+              "cacheRead": 5360,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 211,
+              "cacheRead": 5469,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2453,
+              "output": 264,
+              "cacheRead": 5779,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 143,
+              "output": 263,
+              "cacheRead": 8381,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2374,
+              "output": 227,
+              "cacheRead": 8766,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13712,
+              "passes": 145,
+              "received": true,
+              "clipped": true
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 62,
+              "output": 20,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 163,
+              "output": 24,
+              "cacheRead": 5330,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 72,
+              "output": 47,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 2,
+              "cacheRead": 5346,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 51,
+              "output": 40,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 87,
+              "cacheRead": 5319,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 13,
+          "publicPassed": null
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "optimized",
+      "repeat": 1,
+      "version": "codex-cli 0.177.4",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "8815c23581436fe9d4f2310726b9856724ff4d63bb6712b2cae8530973cf0b89",
+      "trials": [
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 5401,
+              "output": 54,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 59,
+              "cacheRead": 5433,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 221,
+              "cacheRead": 5528,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 142,
+              "output": 33,
+              "cacheRead": 5745,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 199,
+              "output": 151,
+              "cacheRead": 5899,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 83,
+              "output": 77,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 73,
+              "output": 2,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 55,
+              "output": 30,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 15,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-04",
+          "status": "limit",
+          "calls": [
+            {
+              "input": 66,
+              "output": 144,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 64,
+              "output": 57,
+              "cacheRead": 5520,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 116,
+              "output": 330,
+              "cacheRead": 5612,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 199,
+              "output": 34,
+              "cacheRead": 5886,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 417,
+              "output": 253,
+              "cacheRead": 6098,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 153,
+              "output": 197,
+              "cacheRead": 6643,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 417,
+              "output": 270,
+              "cacheRead": 6973,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 173,
+              "output": 150,
+              "cacheRead": 7516,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": false,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 68,
+              "output": 62,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 67,
+              "output": 56,
+              "cacheRead": 5440,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 273,
+              "cacheRead": 5534,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 124,
+              "output": 131,
+              "cacheRead": 5817,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 37,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 26,
+              "cacheRead": 5423,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 58,
+              "output": 36,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 297,
+              "output": 3,
+              "cacheRead": 5406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 61,
+              "output": 38,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 97,
+              "cacheRead": 5411,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 3,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 65,
+              "output": 53,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 66,
+              "output": 68,
+              "cacheRead": 5429,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 161,
+              "output": 288,
+              "cacheRead": 5534,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 179,
+              "output": 188,
+              "cacheRead": 5832,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 65,
+              "cacheRead": 5337,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 58,
+              "cacheRead": 5455,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 114,
+              "output": 339,
+              "cacheRead": 5548,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 171,
+              "output": 35,
+              "cacheRead": 5858,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 282,
+              "output": 189,
+              "cacheRead": 6043,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 38,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 297,
+              "output": 38,
+              "cacheRead": 5413,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 60,
+              "output": 41,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 89,
+              "cacheRead": 5413,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 62,
+              "output": 31,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 16,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 75,
+              "output": 54,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 70,
+              "cacheRead": 5439,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 284,
+              "cacheRead": 5544,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 181,
+              "output": 152,
+              "cacheRead": 5795,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 169,
+              "cacheRead": 6103,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 62,
+              "output": 20,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 163,
+              "output": 19,
+              "cacheRead": 5414,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 72,
+              "output": 39,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 2,
+              "cacheRead": 5422,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 51,
+              "output": 36,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 65,
+              "cacheRead": 5399,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 19,
+          "publicPassed": null
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "optimized",
+      "repeat": 1,
+      "version": "2.1.351 (Claude Code)",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "1bea06c0543eb26316aa823fb047849a44d433dfd373a9313785987bf2947d9e",
+      "trials": [
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2159,
+              "output": 50,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 67,
+              "cacheRead": 2187,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 96,
+              "output": 213,
+              "cacheRead": 2276,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 129,
+              "output": 195,
+              "cacheRead": 2470,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 185,
+              "output": 130,
+              "cacheRead": 2773,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2151,
+              "output": 117,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2143,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2124,
+              "output": 28,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 1,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-04",
+          "status": "limit",
+          "calls": [
+            {
+              "input": 2134,
+              "output": 94,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 50,
+              "output": 70,
+              "cacheRead": 2227,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 102,
+              "output": 330,
+              "cacheRead": 2318,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 153,
+              "output": 224,
+              "cacheRead": 2611,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 298,
+              "cacheRead": 2967,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 246,
+              "output": 228,
+              "cacheRead": 3436,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 317,
+              "cacheRead": 3889,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 217,
+              "output": 179,
+              "cacheRead": 4406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2137,
+              "output": 64,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 58,
+              "cacheRead": 2200,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 92,
+              "output": 163,
+              "cacheRead": 2282,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 109,
+              "output": 212,
+              "cacheRead": 2442,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 156,
+              "cacheRead": 2742,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 365,
+              "output": 20,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 26,
+              "cacheRead": 2184,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2127,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 3,
+              "cacheRead": 2168,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 351,
+              "output": 54,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 78,
+              "cacheRead": 2184,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 9,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2133,
+              "output": 58,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 52,
+              "output": 73,
+              "cacheRead": 2191,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 147,
+              "output": 444,
+              "cacheRead": 2287,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 167,
+              "output": 52,
+              "cacheRead": 2725,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 207,
+              "cacheRead": 2923,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 371,
+              "output": 79,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 60,
+              "cacheRead": 2228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 100,
+              "output": 286,
+              "cacheRead": 2309,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 166,
+              "output": 178,
+              "cacheRead": 2543,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 157,
+              "cacheRead": 2866,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2132,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 35,
+              "cacheRead": 2173,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 350,
+              "output": 20,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 248,
+              "cacheRead": 2169,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 63,
+              "output": 164,
+              "cacheRead": 2838,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 41,
+              "output": 83,
+              "cacheRead": 3039,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 40,
+              "output": 286,
+              "cacheRead": 3138,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "read_file",
+              "ok": false,
+              "bytes": 21
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2131,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 27,
+              "cacheRead": 2172,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 11,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2144,
+              "output": 51,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 79,
+              "cacheRead": 2195,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 289,
+              "cacheRead": 2281,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 195,
+              "output": 37,
+              "cacheRead": 2509,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 223,
+              "cacheRead": 2720,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 214
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2132,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 24,
+              "cacheRead": 2173,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 363,
+              "output": 59,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 35,
+              "cacheRead": 2200,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 47,
+              "cacheRead": 2267,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 60
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2121,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 88,
+              "cacheRead": 2162,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 6,
+          "publicPassed": null
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "version": "2.1.351 (Claude Code)",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "1bea06c0543eb26316aa823fb047849a44d433dfd373a9313785987bf2947d9e",
+      "trials": [
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2074,
+              "output": 50,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 73,
+              "cacheRead": 2102,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 230,
+              "cacheRead": 2183,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 136,
+              "output": 41,
+              "cacheRead": 2401,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 185,
+              "output": 160,
+              "cacheRead": 2557,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 197
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2067,
+              "output": 92,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2059,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2038,
+              "output": 35,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 10,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2048,
+              "output": 47,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 50,
+              "output": 64,
+              "cacheRead": 2094,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 102,
+              "output": 256,
+              "cacheRead": 2179,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 165,
+              "cacheRead": 2431,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 229,
+              "cacheRead": 2695,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 153,
+              "output": 86,
+              "cacheRead": 3188,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 479,
+              "cacheRead": 3406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 155,
+              "output": 385,
+              "cacheRead": 4147,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2054,
+              "output": 68,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 71,
+              "cacheRead": 2121,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 349,
+              "cacheRead": 2202,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 109,
+              "output": 53,
+              "cacheRead": 2562,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 198,
+              "cacheRead": 2703,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 201
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 365,
+              "output": 20,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 26,
+              "cacheRead": 2100,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 3,
+              "cacheRead": 2085,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 353,
+              "output": 53,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 114,
+              "cacheRead": 2101,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 14,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2051,
+              "output": 51,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 52,
+              "output": 70,
+              "cacheRead": 2102,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 147,
+              "output": 280,
+              "cacheRead": 2195,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 164,
+              "output": 117,
+              "cacheRead": 2472,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 138,
+              "cacheRead": 2732,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 371,
+              "output": 72,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 66,
+              "cacheRead": 2137,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 100,
+              "output": 285,
+              "cacheRead": 2224,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 173,
+              "output": 136,
+              "cacheRead": 2450,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 224,
+              "cacheRead": 2738,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2049,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 35,
+              "cacheRead": 2090,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 351,
+              "output": 20,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 86,
+              "cacheRead": 2086,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2047,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 25,
+              "cacheRead": 2088,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 8,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2059,
+              "output": 54,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 85,
+              "cacheRead": 2113,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 289,
+              "cacheRead": 2205,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 166,
+              "output": 151,
+              "cacheRead": 2462,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 205,
+              "cacheRead": 2758,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 214
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2048,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 24,
+              "cacheRead": 2089,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 362,
+              "output": 20,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 2,
+              "cacheRead": 2097,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2037,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 89,
+              "cacheRead": 2078,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 12,
+          "publicPassed": null
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "version": "2.1.351 (Claude Code)",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "1bea06c0543eb26316aa823fb047849a44d433dfd373a9313785987bf2947d9e",
+      "trials": [
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2059,
+              "output": 20,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 76,
+              "cacheRead": 2078,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 18,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2056,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 2,
+              "cacheRead": 2097,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2048,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 24,
+              "cacheRead": 2089,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2059,
+              "output": 54,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 85,
+              "cacheRead": 2113,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 289,
+              "cacheRead": 2205,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 166,
+              "output": 151,
+              "cacheRead": 2462,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 205,
+              "cacheRead": 2758,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 214
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2047,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 25,
+              "cacheRead": 2088,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 8,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2045,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 96,
+              "cacheRead": 2086,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 355,
+              "output": 20,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 35,
+              "cacheRead": 2090,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2065,
+              "output": 72,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 66,
+              "cacheRead": 2137,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 100,
+              "output": 310,
+              "cacheRead": 2224,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 161,
+              "output": 48,
+              "cacheRead": 2487,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 140,
+              "cacheRead": 2675,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 357,
+              "output": 51,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 52,
+              "output": 70,
+              "cacheRead": 2102,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 147,
+              "output": 280,
+              "cacheRead": 2195,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 164,
+              "output": 117,
+              "cacheRead": 2472,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 184,
+              "cacheRead": 2732,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 353,
+              "output": 53,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 114,
+              "cacheRead": 2101,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 14,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2519,
+              "output": 3,
+              "cacheRead": 2085,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 365,
+              "output": 20,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2082,
+              "output": 26,
+              "cacheRead": 2100,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2053,
+              "output": 68,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 71,
+              "cacheRead": 2121,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 344,
+              "cacheRead": 2202,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 109,
+              "output": 53,
+              "cacheRead": 2557,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2555,
+              "output": 203,
+              "cacheRead": 2698,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 201
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2048,
+              "output": 47,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 50,
+              "output": 64,
+              "cacheRead": 2094,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 102,
+              "output": 256,
+              "cacheRead": 2179,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 165,
+              "cacheRead": 2431,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 229,
+              "cacheRead": 2695,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 153,
+              "output": 86,
+              "cacheRead": 3188,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 479,
+              "cacheRead": 3406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 155,
+              "output": 385,
+              "cacheRead": 4147,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 344,
+              "output": 35,
+              "cacheRead": 1716,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 10,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2058,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2067,
+              "output": 92,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2053,
+              "output": 50,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 73,
+              "cacheRead": 2102,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 230,
+              "cacheRead": 2183,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 136,
+              "output": 41,
+              "cacheRead": 2401,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 185,
+              "output": 144,
+              "cacheRead": 2557,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 197
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "optimized",
+      "repeat": 2,
+      "version": "2.1.351 (Claude Code)",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "1bea06c0543eb26316aa823fb047849a44d433dfd373a9313785987bf2947d9e",
+      "trials": [
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2143,
+              "output": 20,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 88,
+              "cacheRead": 2162,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 6,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2141,
+              "output": 59,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 35,
+              "cacheRead": 2200,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 47,
+              "cacheRead": 2267,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 60
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2132,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 149,
+              "output": 24,
+              "cacheRead": 2173,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2144,
+              "output": 51,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 79,
+              "cacheRead": 2195,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 289,
+              "cacheRead": 2281,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 195,
+              "output": 37,
+              "cacheRead": 2509,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 223,
+              "cacheRead": 2720,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 214
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2131,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 27,
+              "cacheRead": 2172,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 11,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2128,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 236,
+              "cacheRead": 2169,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 63,
+              "output": 174,
+              "cacheRead": 2826,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 41,
+              "output": 202,
+              "cacheRead": 3037,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 40,
+              "output": 356,
+              "cacheRead": 3255,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "read_file",
+              "ok": false,
+              "bytes": 21
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 354,
+              "output": 20,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 35,
+              "cacheRead": 2173,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2149,
+              "output": 79,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 60,
+              "cacheRead": 2228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 100,
+              "output": 429,
+              "cacheRead": 2309,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 158,
+              "output": 139,
+              "cacheRead": 2694,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 355,
+              "output": 58,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 52,
+              "output": 73,
+              "cacheRead": 2191,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 147,
+              "output": 241,
+              "cacheRead": 2287,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 164,
+              "output": 190,
+              "cacheRead": 2525,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 232,
+              "cacheRead": 2858,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 351,
+              "output": 54,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 169,
+              "output": 78,
+              "cacheRead": 2184,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 9,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2127,
+              "output": 20,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 263,
+              "output": 3,
+              "cacheRead": 2168,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 365,
+              "output": 20,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 468,
+              "output": 26,
+              "cacheRead": 2184,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2136,
+              "output": 60,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 53,
+              "output": 59,
+              "cacheRead": 2196,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 92,
+              "output": 388,
+              "cacheRead": 2279,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 109,
+              "output": 37,
+              "cacheRead": 2664,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 268,
+              "output": 206,
+              "cacheRead": 2789,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-04",
+          "status": "limit",
+          "calls": [
+            {
+              "input": 2134,
+              "output": 94,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 50,
+              "output": 70,
+              "cacheRead": 2227,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 102,
+              "output": 330,
+              "cacheRead": 2318,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 153,
+              "output": 224,
+              "cacheRead": 2611,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 298,
+              "cacheRead": 2967,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 246,
+              "output": 228,
+              "cacheRead": 3436,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 403,
+              "output": 317,
+              "cacheRead": 3889,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 217,
+              "output": 179,
+              "cacheRead": 4406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": false,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 346,
+              "output": 28,
+              "cacheRead": 1800,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 17,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2142,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2151,
+              "output": 117,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2138,
+              "output": 53,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 51,
+              "output": 67,
+              "cacheRead": 2190,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 96,
+              "output": 404,
+              "cacheRead": 2279,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 152,
+              "output": 53,
+              "cacheRead": 2641,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 185,
+              "output": 175,
+              "cacheRead": 2825,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "optimized",
+      "repeat": 2,
+      "version": "codex-cli 0.177.4",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "8815c23581436fe9d4f2310726b9856724ff4d63bb6712b2cae8530973cf0b89",
+      "trials": [
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 5384,
+              "output": 36,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 65,
+              "cacheRead": 5399,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 19,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 71,
+              "output": 39,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 2,
+              "cacheRead": 5422,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 20,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 163,
+              "output": 19,
+              "cacheRead": 5414,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 74,
+              "output": 54,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 70,
+              "cacheRead": 5439,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 284,
+              "cacheRead": 5544,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 181,
+              "output": 181,
+              "cacheRead": 5795,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 31,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 16,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 60,
+              "output": 41,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 84,
+              "cacheRead": 5413,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 38,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 297,
+              "output": 38,
+              "cacheRead": 5413,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 79,
+              "output": 65,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 58,
+              "cacheRead": 5455,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 114,
+              "output": 339,
+              "cacheRead": 5548,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 171,
+              "output": 35,
+              "cacheRead": 5858,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 282,
+              "output": 175,
+              "cacheRead": 6043,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1108,
+              "passes": 146,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 61,
+              "output": 53,
+              "cacheRead": 5337,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 66,
+              "output": 68,
+              "cacheRead": 5429,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 161,
+              "output": 252,
+              "cacheRead": 5534,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 179,
+              "output": 227,
+              "cacheRead": 5796,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 61,
+              "output": 38,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 83,
+              "cacheRead": 5411,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 5,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 58,
+              "output": 36,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 297,
+              "output": 3,
+              "cacheRead": 5406,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 1221,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 74,
+              "output": 37,
+              "cacheRead": 5333,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 502,
+              "output": 26,
+              "cacheRead": 5423,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1943,
+              "passes": 144,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 68,
+              "output": 62,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 67,
+              "output": 55,
+              "cacheRead": 5440,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 227,
+              "cacheRead": 5533,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 124,
+              "output": 193,
+              "cacheRead": 5770,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 215,
+              "cacheRead": 6062,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 66,
+              "output": 144,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 64,
+              "output": 57,
+              "cacheRead": 5520,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 116,
+              "output": 328,
+              "cacheRead": 5612,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 197,
+              "output": 34,
+              "cacheRead": 5886,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 417,
+              "output": 271,
+              "cacheRead": 6096,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 150,
+              "output": 54,
+              "cacheRead": 6662,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 417,
+              "output": 258,
+              "cacheRead": 6845,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 150,
+              "output": 264,
+              "cacheRead": 7399,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 1350,
+              "passes": 7,
+              "received": true,
+              "clipped": false
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": false,
+          "executable": false
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 55,
+              "output": 30,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 15,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 73,
+              "output": 2,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 83,
+              "output": 77,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 69,
+              "output": 54,
+              "cacheRead": 5332,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 59,
+              "cacheRead": 5433,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 304,
+              "cacheRead": 5528,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 210,
+              "output": 227,
+              "cacheRead": 5760,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "version": "codex-cli 0.177.4",
+      "planSha256": "ce929d455d36958b93396f9685f3b8f7e777efad904fe66c2d0e48c60ffeb1dc",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "8815c23581436fe9d4f2310726b9856724ff4d63bb6712b2cae8530973cf0b89",
+      "trials": [
+        {
+          "id": "volume-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 5300,
+              "output": 40,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 87,
+              "cacheRead": 5319,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 13,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 71,
+              "output": 56,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 43,
+              "cacheRead": 5355,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 20,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 163,
+              "output": 24,
+              "cacheRead": 5330,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-06",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 74,
+              "output": 54,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 70,
+              "cacheRead": 5355,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 120,
+              "output": 187,
+              "cacheRead": 5460,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 143,
+              "output": 176,
+              "cacheRead": 5652,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 139,
+              "cacheRead": 5946,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 66
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 31,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 0,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 60,
+              "output": 41,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 91,
+              "cacheRead": 5329,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 63,
+              "output": 38,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2368,
+              "output": 38,
+              "cacheRead": 5329,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 79,
+              "output": 82,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 55,
+              "cacheRead": 5388,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 114,
+              "output": 290,
+              "cacheRead": 5478,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 191,
+              "output": 143,
+              "cacheRead": 5719,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2374,
+              "output": 138,
+              "cacheRead": 6032,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 50
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 210
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 13008,
+              "passes": 146,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-05",
+          "status": "limit",
+          "calls": [
+            {
+              "input": 61,
+              "output": 57,
+              "cacheRead": 5253,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 66,
+              "output": 73,
+              "cacheRead": 5349,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 161,
+              "output": 195,
+              "cacheRead": 5459,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 57,
+              "output": 64,
+              "cacheRead": 5787,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 55,
+              "output": 75,
+              "cacheRead": 5882,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 56,
+              "output": 466,
+              "cacheRead": 5985,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 206,
+              "output": 124,
+              "cacheRead": 6335,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2475,
+              "output": 412,
+              "cacheRead": 6644,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 56
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 315
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            },
+            {
+              "tool": "write_file",
+              "ok": false,
+              "bytes": 52
+            },
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13758,
+              "passes": 145,
+              "received": true,
+              "clipped": true
+            },
+            {
+              "tool": "write_file",
+              "ok": false,
+              "bytes": 52
+            }
+          ],
+          "empty": true,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null,
+          "executable": false
+        },
+        {
+          "id": "volume-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 61,
+              "output": 58,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 183,
+              "output": 160,
+              "cacheRead": 5347,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 594,
+              "passes": 6,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 2,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 58,
+              "output": 40,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2368,
+              "output": 3,
+              "cacheRead": 5326,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 12958,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 74,
+              "output": 37,
+              "cacheRead": 5249,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 2442,
+              "output": 26,
+              "cacheRead": 5339,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "check",
+              "ok": false,
+              "bytes": 13680,
+              "passes": 144,
+              "received": true,
+              "clipped": true
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 68,
+              "output": 62,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 67,
+              "output": 56,
+              "cacheRead": 5356,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 106,
+              "output": 267,
+              "cacheRead": 5450,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 124,
+              "output": 212,
+              "cacheRead": 5727,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 150,
+              "cacheRead": 6038,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 202
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        },
+        {
+          "id": "volume-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 66,
+              "output": 53,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 64,
+              "output": 71,
+              "cacheRead": 5345,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 116,
+              "output": 333,
+              "cacheRead": 5451,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 201,
+              "output": 149,
+              "cacheRead": 5733,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 143,
+              "cacheRead": 6058,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 54
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 215
+            },
+            {
+              "tool": "write_file",
+              "ok": false,
+              "bytes": 52
+            },
+            {
+              "tool": "search",
+              "ok": false,
+              "bytes": 11
+            }
+          ],
+          "empty": true,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null,
+          "executable": false
+        },
+        {
+          "id": "volume-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 55,
+              "output": 38,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 7,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 73,
+              "output": 2,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 83,
+              "output": 91,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": null
+        },
+        {
+          "id": "volume-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 69,
+              "output": 57,
+              "cacheRead": 5248,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 65,
+              "output": 55,
+              "cacheRead": 5352,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 269,
+              "cacheRead": 5443,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 150,
+              "output": 180,
+              "cacheRead": 5700,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 199,
+              "output": 129,
+              "cacheRead": 6009,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 51
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 198
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            },
+            {
+              "tool": "check",
+              "ok": true,
+              "bytes": 644,
+              "passes": 8,
+              "received": true,
+              "clipped": false
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "publicPassed": true,
+          "executable": true
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    [
+      "0001",
+      "0001",
+      "0001"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0001",
+      "0001",
+      "0001"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1110",
+      "1110",
+      "1110"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ]
+  ]
+}

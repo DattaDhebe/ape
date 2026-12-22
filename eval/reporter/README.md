@@ -27,6 +27,20 @@ Other flags, quoted arguments, command chains, parent paths, duplicate JSON keys
 
 Keep the receipt `.ape-reporter.json` for undo. It stores the version and three checksums. Preview with `reporter --undo` and restore with `reporter --undo --yes` using the same APE version. Later changes to the manifest, reporter or receipt stop automatic undo. Review those changes before removing the reporter flag and files manually. For a trusted checkout of APE, substitute `node /path/to/ape/ape.mjs` for the npx command.
 
+### Keep small reports intact
+
+The optional [sample reporter](../../profiles/sample-reporter.mjs) prints the first 12 ordinary passing tests. It adds one notice when it starts hiding additional pass lines. Failures, test diagnostics, skipped cases, TODOs and the final counts stay visible. It never filters by searching the words in a log.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape reporter --sample
+```
+
+Review the preview, then repeat with `--yes` to install. Use `reporter --check` to see which mode is active. Both modes use the same receipt and undo command. To switch modes, first review `reporter --undo` and apply it with `reporter --undo --yes`. Preview the new mode before installing again.
+
+The setting applies to everyone using the changed npm test script. Agents that run a different command keep their own output. If a task needs every passing name or timing, use the original script shown by the undo preview. Compacting output does not skip tests.
+
+**Cost and accuracy.** The [144-session study](../agent/volume/README.md) tested both this reporter and the coding instructions together. Codex lost two completed repairs. Claude Code lost three classifications. Neither client met the goal across workloads. [Compare both prices and the separate repeats](https://dattadhebe.github.io/ape/reporter/?study=volume#tasks) before enabling the option.
+
 ### Manual setup with other test options
 
 For a project that already uses `node --test`, save [reporter.mjs](https://github.com/DattaDhebe/ape/blob/main/reporter.mjs) at the project root and review it. It uses only built-in Node.js modules. Keep your usual test selection and other options. Node accepts a reporter module as a flag. [Node.js 22](https://nodejs.org/download/release/latest-v22.x/docs/api/test.html#custom-reporters) · [Node.js 24](https://nodejs.org/docs/latest-v24.x/api/test.html#custom-reporters)

@@ -11,7 +11,7 @@ const command = 'node --test';
 const flag = ' --test-reporter=./' + reporter;
 const sizeLimit = 1024 * 1024;
 const help = [
-  'Usage: ape reporter [--target DIR] [--dry-run | --check | --yes]',
+  'Usage: ape reporter [--sample] [--target DIR] [--dry-run | --check | --yes]',
   '       ape reporter --undo [--target DIR] [--dry-run | --yes]',
   '',
   'Use a trusted project with "node --test", optionally followed by --test-concurrency=N',
@@ -19,6 +19,8 @@ const help = [
   'Preview by default. Pass --yes to write or --check to verify the installed files.',
   'This changes npm test for everyone using this checkout. Setup runs no project scripts.',
   'The compact reporter hides ordinary pass lines. Keep full output if you need them.',
+  'Use --sample to show the first 12 ordinary passes and a notice when more are hidden.',
+  'Both modes keep failures, diagnostics and totals. Undo before changing modes.',
   'Use the same APE version for undo. Avoid concurrent edits to the project.',
 ].join('\n');
 
@@ -182,6 +184,7 @@ const sha = data => createHash('sha256').update(data).digest('hex');
 
 export async function setupReporter(args) {
   const { values, tokens } = parseArgs({ args, tokens: true, options: {
+    sample: { type: 'boolean' },
     target: { type: 'string' }, 'dry-run': { type: 'boolean' }, check: { type: 'boolean' },
     yes: { type: 'boolean' }, undo: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   } });
@@ -204,7 +207,12 @@ export async function setupReporter(args) {
   // The installed file may travel with the project. Include the same
   // license as the standalone download, without a dependency on APE.
   const content = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8').trimEnd();
-  const source = Buffer.from(content('./reporter.mjs') + '\n\n/*\n' + content('./LICENSE') + '\n*/\n');
+  const licensed = path => Buffer.from(content(path) + '\n\n/*\n' + content('./LICENSE') + '\n*/\n');
+  const compact = licensed('./reporter.mjs');
+  // Match a known, bundled file before accepting an existing installation.
+  // A receipt never supplies a module path or triggers a dynamic import.
+  const sampled = values.sample || (prior && !copy?.data.equals(compact));
+  const source = sampled ? licensed('./profiles/sample-reporter.mjs') : compact;
   const record = Buffer.from(JSON.stringify({
     version: 1, original: sha(original), installed: sha(installed), reporter: sha(source),
   }, null, 2) + '\n');
@@ -212,7 +220,8 @@ export async function setupReporter(args) {
     if (!copy?.data.equals(source) || !prior.data.equals(record)) {
       throw new Error('Reporter setup changed. Review local edits and verify the APE version.');
     }
-    if (!values.undo) return console.log('Verified the reporter, receipt and npm test script.');
+    if (!values.undo) return console.log('Verified the reporter, receipt and npm test script.',
+      sampled ? 'Showing the first 12 ordinary passes.' : 'Hiding ordinary passes.');
   }
   const plan = values.undo ? [
     [manifest, pkg, { data: original }], [reporter, copy, null], [receipt, prior, null],
@@ -226,7 +235,9 @@ export async function setupReporter(args) {
   console.log('Project', root);
   console.log(values.undo ? 'Remove' : 'Create', reporter, 'and', receipt);
   console.log('Set package.json scripts.test to', command + (values.undo ? '' : flag) + suffix);
-  if (!values.undo) console.log('This hides ordinary passing test lines for everyone running npm test here.');
+  if (!values.undo) console.log(sampled
+    ? 'Show the first 12 ordinary passes, then hide additional ones for everyone running npm test here.'
+    : 'This hides ordinary passing test lines for everyone running npm test here.');
   if (!values.yes) return console.log('Preview only. Pass --yes to apply.');
   const done = [];
   try {

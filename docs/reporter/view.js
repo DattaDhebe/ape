@@ -1,6 +1,6 @@
 (() => {
   const get = id => document.getElementById(id);
-  for (const [code, button, label] of [['command', 'copy', 'status'],
+  for (const [code, button, label] of [['command', 'copy', 'status'], ['sample', 'copy-sample', 'sample-status'],
     ['preview', 'copy-preview', 'preview-status'], ['pinned', 'copy-pinned', 'pinned-status']]) {
     const command = get(code);
     const copy = get(button);
