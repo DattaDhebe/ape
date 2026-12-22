@@ -1,0 +1,10 @@
+{
+  "study": "36b823a8229151e4cff51cea20b21d2570a1939f2477490920c8bd36f8436a87",
+  "reason": "The development request to fix an API that returns only a JSON object was incorrectly selected. Keep the original experiment intact. Separately test a stricter eligibility check against 30 new independent coding controls and every paired trial. Freeze before inspecting these new controls, their scores, or task outcomes. No further tuning on these tasks.",
+  "decision": "This secondary analysis can only veto. Require both the original and stricter single-call decisions to qualify independently per client, no lost passes including the retry comparison and zero new control selections. Keep every unchanged charge and result on newly declined tasks. No activation on other setups or other clients. Confirm in new native sessions before shipping.",
+  "sources": {
+    "code-controls.json": "0a1f482867f6b0871636a40d1d375d31ddb6bdf7406dad3b61234e2620a8118d",
+    "safeguard.mjs": "3cb79a31c681051ccc4856c144866c337f4495f30ceadff6bacdfe99b98da789",
+    "../../../profiles/coding-delivery.mjs": "2c5e126a2e4e651d697f5aae5d6a867899d55bdc3461483bafbae9bbb1e92499"
+  }
+}
