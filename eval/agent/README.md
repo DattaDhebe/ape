@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Running approved tests before the first model call
+
+The [early test study](early/README.md) covered 144 sessions and 396 calls. For the eight requests per client that received test totals early, Codex used 16 → 8 calls but completed 4 → 3 requests. Claude Code used 16 → 14 calls and completed 6 → 4. Across the full comparison, only Codex classification met the target. Neither client received early totals on repairs. [Compare all attempts and try your own token rates](https://dattadhebe.github.io/ape/reporter/?study=early#tasks).
+
 ## Shortening test output while keeping the prompt unchanged
 
 All 72 pairs in the [144-session test reporter study](suite/README.md) started with matching inputs. Estimated cost per correct repair fell 14.4% in Claude Code and rose 2.8% in Codex at discounted cache rates. Both held their repair pass counts. Codex writing fell from 6 to 4 passes out of 8. The reporter stays optional. [Compare whole tasks and output-only measurements](https://dattadhebe.github.io/ape/reporter/#tasks).

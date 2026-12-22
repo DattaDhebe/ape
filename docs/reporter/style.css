@@ -70,6 +70,12 @@ tbody th{font-weight:400}
 #task-filters{margin-top:16px}
 #task-filters label{flex:1 1 126px}
 #task-filters label:nth-child(3){flex-grow:1.45;flex-basis:205px}
+#task-rates{min-width:0;margin:16px 0 0;padding:10px 14px 14px;border:1px solid var(--line);border-radius:10px}
+#task-rates legend{font-weight:650;padding:0 4px}
+#task-rates label{flex:1 1 130px}
+#task-rates input{font:inherit;font-weight:400;color:inherit;min-width:0;width:100%;background:white;padding:8px;border:1px solid #c7cada;border-radius:8px}
+#task-rates p{margin-top:10px}
+#task-rate-warning{color:#9d3527;font-weight:600}
 #tasks .task-outcome{margin:18px 0;padding:14px 16px;background:#f0edfe;color:#392689;border-radius:10px}
 #task-change{display:block;font-size:clamp(26px,4vw,36px);line-height:1.3;letter-spacing:-1px}
 #task-verdict{color:inherit;margin-top:5px}
@@ -87,5 +93,5 @@ tbody th{font-weight:400}
 @media(max-width:510px){
   #task-filters label,#task-filters label:nth-child(3){flex-basis:100%}
   #tasks th,#tasks td{font-size:13px;padding:7px 2px}
-  #tasks th{overflow-wrap:anywhere}
+  #tasks th,#tasks td{overflow-wrap:anywhere}
 }

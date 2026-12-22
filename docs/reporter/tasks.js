@@ -1,6 +1,21 @@
 (() => {
-  if (typeof suiteReport === 'undefined' || !suiteReport?.results) return;
   const get = id => document.getElementById('task-' + id);
+  const early = typeof location !== 'undefined' && new URLSearchParams(location.search).get('study') === 'early';
+  get('picker').hidden = false;
+  if (early) {
+    for (const id of ['suite-name', 'early-link', 'suite-intro', 'suite-plan']) get(id).hidden = true;
+    for (const id of ['early-name', 'suite-link', 'early-intro', 'early-plan', 'early-method']) get(id).hidden = false;
+    get('caption').textContent = 'Estimated cost per correct task with early test results';
+    for (const id of ['summary', 'reports', 'subsets', 'usage', 'rounds']) {
+      const cells = get(id).tHead.rows[0].cells;
+      cells[1].textContent = 'On demand';
+      cells[2].textContent = 'Early';
+    }
+  }
+  // Never substitute one study for another when a data file is missing.
+  const report = early ? typeof earlyReport !== 'undefined' && earlyReport :
+    typeof suiteReport !== 'undefined' && suiteReport;
+  if (!report?.results) return;
   const labels = {
     beforeAndAfter: 'Tests before and after', afterOnly: 'Tests after only',
     named: 'File named', unnamed: 'File unspecified',
@@ -11,10 +26,12 @@
   const count = n => Number.isSafeInteger(n) && n >= 0;
   const amount = n => Number.isFinite(n) && n >= 0;
   const number = n => n.toLocaleString('en-US');
-  const dollars = n => n === null ? 'Undefined' : '$' + n.toFixed(6);
+  const dollars = n => n === null ? 'Undefined' : n > 0 && n < 1e-6 ? '<$0.000001' : '$' + n.toFixed(6);
   const percent = n => (n * 100).toFixed(1) + '%';
   const passes = part => part.first + '/' + part.attempts;
   const arms = ['baseline', 'optimized'];
+  const units = ['input', 'cacheRead', 'cacheWrite', 'output'];
+  const eligible = r => r.split.beforeAndAfter?.attempts ?? (r.attempts - r.split.selfContained.attempts);
 
   // Keep an incomplete download from displaying a partial comparison.
   function ready(row, code) {
@@ -27,7 +44,11 @@
           'executable', 'before', 'after'].every(k => count(r[k])) && r.attempts > 0 &&
           r.first <= r.attempts && amount(r.variableCost) && count(r.statuses?.exit) && count(r.statuses.limit) &&
           (r.unknownCalls || !r.first ? r.costPerSuccess === null && row.savings === null : amount(r.costPerSuccess)) &&
-          groups(code).every(k => count(r.split?.[k]?.first) && count(r.split[k].attempts));
+          groups(code).every(k => count(r.split?.[k]?.first) && count(r.split[k].attempts)) &&
+          (!early || ['early', 'earlyRuns', 'manual', 'earlyOnly', 'repeated'].every(k => count(r[k])) &&
+            r.early <= r.earlyRuns && r.earlyRuns <= (arm === 'optimized' ? eligible(r) : 0) &&
+            r.manual + r.earlyRuns === r.checks &&
+            r.earlyOnly + r.repeated <= r.early);
       });
   }
 
@@ -38,12 +59,13 @@
     return (n < 0 ? '−' : '') + value;
   }
 
-  function decision(groups, row) {
+  function decision(groups, row, custom) {
     const { baseline: a, optimized: b } = row;
     const reasons = [];
     if (a.unknownCalls || b.unknownCalls) reasons.push('Some model calls could not be priced.');
     if (!a.first || !b.first) reasons.push('At least one setup had no correct completions.');
     if (!a.requested || !b.requested) reasons.push('A setup received no requested test reports.');
+    if (early && !b.early) reasons.push('No session received early results, so this selection cannot show their effect.');
     if (b.first < a.first) reasons.push('First passes fell.');
     if (b.executable < a.executable) reasons.push('Fewer repairs passed all ten tests.');
     const losses = Object.keys(labels).filter(k => b.split[k]?.first < a.split[k]?.first);
@@ -54,7 +76,9 @@
     const verdict = target ? 'met the target' : groups.some(group => group.inconclusive) ?
       'was inconclusive' : 'missed the target';
     if (row.inconclusive && !reasons.length) reasons.push('The two repeats did not establish a consistent result.');
-    return ['Across both prices and repeats, this workload ' + verdict + '.', ...reasons].join(' ');
+    if (custom && a.costPerSuccess === 0) reasons.push('Zero baseline cost leaves savings undefined.');
+    const scope = custom ? 'At the original study prices across both repeats' : 'Across both prices and repeats';
+    return [scope + ', this workload ' + verdict + '.', ...reasons].join(' ');
   }
 
   function table(id, rows) {
@@ -75,28 +99,61 @@
     }
   }
 
+  function prices() {
+    const rates = {};
+    for (const key of units) {
+      const value = get('rate-' + key).value.trim();
+      if (!/^(?:\d{1,7}(?:\.\d{0,6})?|\.\d{1,6})$/.test(value) || Number(value) > 1e6) return null;
+      rates[key] = Number(value);
+    }
+    return rates;
+  }
+
+  // Both studies have zero setup fees. Reprice each repeat and the pooled
+  // counts separately. Never average percentages or alter the study verdict.
+  function reprice(row, rates) {
+    const cost = r => {
+      const variableCost = r.extraCost + units.reduce((sum, k) => sum + r[k] * rates[k], 0) / 1e6;
+      const costPerSuccess = r.unknownCalls || !r.first ? null : variableCost / r.first;
+      return { ...r, variableCost, costPerSuccess };
+    };
+    const baseline = cost(row.baseline), optimized = cost(row.optimized);
+    const a = baseline.costPerSuccess, b = optimized.costPerSuccess;
+    const savings = a && b !== null ? 1 - b / a : null;
+    return { ...row, baseline, optimized, savings };
+  }
+
   function render() {
     const price = get('price').value;
+    const custom = price === 'custom';
+    const rates = custom ? prices() : null;
+    get('rates').hidden = !custom;
+    get('rate-warning').hidden = !custom || !!rates;
     const workload = get('workload').value;
     const agent = get('agent').value;
     const repeat = get('repeat').value;
     const code = workload === 'code';
-    const group = p => suiteReport.results[p]?.[agent]?.[workload];
+    const group = p => report.results[p]?.[agent]?.[workload];
     const both = [group('observed'), group('cold')];
-    const complete = both.every(g => ready(g, code) && Array.isArray(g.byRepeat) &&
-      g.byRepeat.length === 2 && g.byRepeat.every((r, i) => r?.repeat === i + 1 && ready(r, code)));
+    const valid = r => ready(r, code) && (!custom || arms.every(k => amount(r[k].extraCost) && r[k].setup === 0));
+    const complete = both.every(g => valid(g) && Array.isArray(g.byRepeat) &&
+      g.byRepeat.length === 2 && g.byRepeat.every((r, i) => r?.repeat === i + 1 && valid(r)));
     get('fallback').hidden = complete;
     get('results').hidden = !complete;
     if (!complete) {
       get('fallback').textContent = 'Results are incomplete for this agent and workload. See the study for details.';
       return;
     }
-    const g = group(price);
+    if (custom && !rates) {
+      get('results').hidden = true;
+      return;
+    }
+    const g = custom ? { ...reprice(both[0], rates), byRepeat: both[0].byRepeat.map(r => reprice(r, rates)) } : group(price);
     const row = repeat === 'all' ? g : g.byRepeat[Number(repeat) - 1];
     const { baseline: a, optimized: b, savings: change } = row;
     get('change').textContent = change === null ? 'Undefined' : !change ? 'Unchanged' :
       savings(Math.abs(change)) + (change > 0 ? ' lower' : ' higher');
-    get('verdict').textContent = decision(both, row);
+    get('verdict').textContent = decision(both, row, custom);
     const pair = format => [format(a), format(b)];
     const counts = (name, key) => [name, pair(r => number(r[key]))];
     table('summary', [
@@ -110,7 +167,14 @@
     table('reports', [
       ['Requested reports seen', pair(r => r.requested + '/' + (r.attempts - (r.split.selfContained?.attempts ?? 0)))],
       counts('Sessions with a report', 'sessions'),
-      counts('Test tool calls', 'checks'),
+      ...(early ? [
+        ['Early runs / eligible tasks', pair(r => r.earlyRuns + '/' + eligible(r))],
+        counts('Early results received', 'early'),
+        counts('One-call finishes with early results', 'earlyOnly'),
+        counts('Rechecks after early results', 'repeated'),
+        counts('Agent test calls', 'manual'),
+        counts('Total recorded test runs', 'checks'),
+      ] : [counts('Test tool calls', 'checks')]),
       counts('Reports received', 'delivered'),
       counts('Reports showing failures', 'failed'),
       counts('Report bytes', 'reportBytes'),
@@ -141,6 +205,7 @@
       r.optimized.first < r.baseline.first, repeat === String(r.repeat)]));
   }
   for (const key of ['price', 'workload', 'agent', 'repeat']) get(key).addEventListener('change', render);
+  for (const key of units) get('rate-' + key).addEventListener('input', render);
   get('filters').hidden = false;
   render();
 })();

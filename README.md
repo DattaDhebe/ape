@@ -122,6 +122,10 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**What would the same calls cost at your prices?** Open the [test results comparison](https://dattadhebe.github.io/ape/reporter/?study=early#tasks), choose **Your rates** under **Token pricing** and enter your input, output and cache prices. The calculator works locally. It keeps the original calls, failures and pass counts fixed.
+
+**Can you save a model call by giving the agent test totals up front?** In [144 fresh sessions](eval/agent/early/README.md), only Codex classification met the target. Passes rose from 3 to 4 of 8 and estimated cost per correct label fell 62.6% with discounted cache reads. Both clients lost two correct extractions. Early checks stay off.
+
 **Do shorter instructions always cost less?** In [160 sessions with a task-specific role](https://dattadhebe.github.io/ape/agents/#compact), Codex received 36.2% fewer tokens on the opening calls. Lower cache reuse made those inputs 14.3% more expensive at the study rates. Correct repairs fell from 5 to 4 of 16 in Codex and from 10 to 8 in Claude Code. [See which tasks improved and why the role stays off](eval/agent/compact/README.md).
 
 **Should the agent run tests after every save?** In [160 local sessions](https://dattadhebe.github.io/ape/agents/#onsave), automatic checks raised estimated cost per correct repair by 23.8% for Codex and 119.5% for Claude Code. Codex completed 6 → 7 of 16 repairs and Claude Code completed 5 → 4. [No session recovered after two consecutive failing saves](eval/agent/onsave/README.md#what-happened-after-consecutive-failures). Checks stay on demand.
