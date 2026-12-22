@@ -33,7 +33,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -44,7 +44,7 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup
+npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup
 ```
 
 | Agent | Setup option | Project file |
@@ -60,6 +60,29 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 - `--agent cursor --dry-run` previews a single client. Change `cursor` to your choice.
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
+
+<details>
+<summary>Working in a subfolder or monorepo?</summary>
+
+Start at the root. If you normally open a subfolder, run the following from there. Choose `codex`, `claude` or `both`.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape setup --agent both --dry-run
+```
+
+APE checks each selected client for a direct coding rule at the nearest ordinary Git root. When it finds the rule alone or verifies the paragraph appended by setup, it can skip the extra copy for that client. A fully inherited setup writes nothing. Otherwise review the preview, replace `--dry-run` with `--yes` to apply, then with `--check` to verify files. Only local changes get an undo record. Use `--local` with the same agent selection if the subfolder must work on its own.
+
+This check assumes ordinary client settings. Imports, overrides, custom settings, linked worktrees, complex guides and other clients can fall back to local setup. Check the active instructions in a fresh session where you work. The default interactive menu and `--agent all` keep the ordinary file setup.
+
+**What we observed** in [fresh native sessions](scripts/check-inheritance.mjs) with Codex CLI 0.177.4 and Claude Code 2.1.351
+
+- Both clients received one direct root rule alongside their existing parent and child instructions. A [separate check](scripts/check-duplicates.mjs) found two copies when both folders contained the rule.
+- Claude Code omitted the parent’s `@AGENTS.md` and `@./AGENTS.md` imports when launched in a child. Setup supplied the missing Claude rule locally and kept Codex at one copy.
+- In a single folder Claude Code loaded the same import once even when repeated. A separate direct rule plus the import counted twice.
+
+Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs` with both clients installed to inspect the inputs. The local mock stops before inference. These counts establish which text reached the client request. They do not measure cost per successful task.
+
+</details>
 
 **Already have instructions?** [Check for missing or duplicate rules](https://dattadhebe.github.io/ape/#rule-check). Select the guide your agent reads, plus `AGENTS.md` if the guide imports it. For a custom agent, select one Markdown or text file. The checker reports line numbers and reads files locally without uploading or editing them. It checks exact copies and standalone shared imports. An agent may still load different instructions because of overrides, nested directories or its settings.
 

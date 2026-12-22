@@ -63,10 +63,35 @@ test('flag repeated imports, local plus imported copies and duplicates in the sh
   assert.match(both, /CLAUDE\.md.*line 3.*import on line 1.*duplicate.*2 copies/);
   const repeat = gemini('@./AGENTS.md\n\n@AGENTS.md');
   assert.match(check('review', shared(), repeat), /2 AGENTS\.md imports on lines 1, 3.*repeated imports/);
-  assert.match(check('review', shared(rule + '\n' + rule), repeat), /GEMINI\.md.*4 copies/);
+  assert.match(check('review', shared(rule + '\n' + rule), repeat), /GEMINI\.md.*If Gemini loads every import separately.*4 copies/);
   check('review', shared(''), repeat);
   check('review', claude(rule + '\n@AGENTS.md'));
   check('review', shared('@AGENTS.md'));
+});
+
+test('Claude Code counts the shared file once even when imported twice', () => {
+  for (const second of ['@AGENTS.md', '@./AGENTS.md']) {
+    const both = '@AGENTS.md\n\n' + second;
+    const output = check('review', shared(), claude(both));
+    assert.match(output, /CLAUDE\.md.*2 AGENTS\.md imports on lines 1, 3.*repeated imports.*loaded the shared file once/);
+    assert.doesNotMatch(output, /duplicate|copies/);
+    assert.match(check('review', shared(), claude(both + '\n' + rule)), /CLAUDE\.md.*duplicate.*2 copies/);
+    assert.match(check('review', claude(both), shared(rule + '\n' + rule)), /CLAUDE\.md.*duplicate.*2 copies/);
+    assert.match(check('review', claude(both)), /Select AGENTS\.md/);
+    assert.match(check('review', shared(''), claude(both)), /shared file lacks/);
+  }
+});
+
+test('extra literal text can use input without counting as another active rule', () => {
+  const example = '~~~text\n' + rule + '\n~~~\n<!-- ' + rule + ' -->';
+  for (const guide of [shared, claude]) {
+    const output = check('ok', guide(example + '\n' + rule));
+    assert.match(output, /1 APE rule on line 5.*Rule text on lines 2, 4.*may still use input tokens/);
+    assert.doesNotMatch(output, /duplicate|copies/);
+    assert.ok(!output.includes(rule));
+    assert.match(check('missing', guide(example)), /No active APE rule.*Rule text on lines 2, 4/);
+  }
+  assert.match(check('review', override(example)), /lacks an active APE rule.*Rule text on lines 2, 4/);
 });
 
 test('a nonempty Codex override can hide the shared rule without affecting other imports', () => {

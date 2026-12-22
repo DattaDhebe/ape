@@ -85,7 +85,7 @@
             </div>
             <p id="rulePrivacy" class="hint">Runs locally. No uploads or edits. Up to five UTF-8 files, 32 KiB each.</p>
             <div id="ruleFindings" role="status" aria-live="polite" aria-atomic="true"></div>
-            <p class="hint">This checks exact rule lines. Start a fresh session and check the agent’s active instructions for one copy. Nested rules and disabled project instructions can change what it loads.</p>
+            <p class="hint">This checks exact rule lines. Start a fresh session and check the agent’s active instructions for one copy. If you work in a subfolder, <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">check which rules it inherits</a>. A parent import can be missing even if a direct rule works.</p>
           </details>
       </div>
       <div class="practicePanel">
@@ -281,7 +281,7 @@
     <h3><span class="stepNumber" aria-hidden="true">2</span><span id="codingAction">Send one setup message</span></h3>
     <button class="btn primary" id="copyCodingMessage"><svg aria-hidden="true"><use href="#copy"/></svg><span id="codingCopyLabel">Copy message</span></button>
   </div>
-  <p class="hint" id="codingRequirements">Open a trusted project root in your agent with Node.js 22 or 24 and Git. Setup preserves existing rules and adds .agent-prompt-engineer.json for checks and undo.</p>
+  <p class="hint" id="codingRequirements">Open a trusted project root in your agent with Node.js 22 or 24 and Git. Setup keeps existing rules and records changes in .agent-prompt-engineer.json for undo.</p>
   <p id="codingMessage" tabindex="0"></p>
   <details id="codingManual">
     <summary>Set up offline without a terminal</summary>

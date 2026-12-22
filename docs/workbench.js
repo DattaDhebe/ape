@@ -17,7 +17,7 @@ function codingSetupFor(agent) {
   const files = paths.length === 1 ? paths[0] : paths.slice(0, -1).join(', ') + ' and ' + paths.at(-1);
   // The browser saves a basename. Show the full project path alongside it.
   const downloads = paths.map(path => ({ path, name: path.split('/').pop(), content: rule + '\n' }));
-  const command = 'npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup --agent ' + agent;
   const message = [
     'Run this preview in the project root.',
     command + ' --dry-run',
@@ -43,10 +43,11 @@ function inspectCodingRules(files) {
     }
     const client = name === 'CLAUDE.md' || name === 'GEMINI.md';
     const mention = /@(?:\.\/)?AGENTS\.md\b/i;
-    const copies = [], imports = [];
+    const copies = [], imports = [], mentions = [];
     let fence, comment;
     for (const [index, line] of text.split('\n').entries()) {
       const n = index + 1;
+      if (line.includes(rule)) mentions.push(n);
       if (fence) {
         if (fence.end.test(line)) fence = undefined;
         continue;
@@ -76,7 +77,8 @@ function inspectCodingRules(files) {
     }
     if (fence) return { error: 'Unclosed code fence on line ' + fence.n + '.' };
     if (comment) return { error: 'Unclosed comment on line ' + comment + '.' };
-    return { copies, imports, empty: !text.trim() };
+    const active = new Set(copies);
+    return { copies, imports, other: mentions.filter(n => !active.has(n)), empty: !text.trim() };
   }
 
   const guides = new Map();
@@ -96,18 +98,20 @@ function inspectCodingRules(files) {
   let review = false, missing = false;
   const at = ns => ns.length === 1 ? 'line ' + ns[0] :
     'lines ' + ns.slice(0, 5).join(', ') + (ns.length > 5 ? ' and ' + (ns.length - 5) + ' more' : '');
-  for (const [name, { copies, imports, empty, error }] of guides) {
+  for (const [name, { copies, imports, other, empty, error }] of guides) {
     if (error) {
       lines.push(name + ' · ' + error);
       review = true;
       continue;
     }
+    const note = other.length ? ' Rule text on ' + at(other) +
+      ' does not count as an active rule. It may still use input tokens.' : '';
     if (name === 'AGENTS.override.md' && !copies.length) {
       if (empty) {
         lines.push('AGENTS.override.md is empty. ' + (shared ? 'Codex can use AGENTS.md.' : 'Select AGENTS.md to check the shared rule.'));
         if (!shared) missing = true;
       } else {
-        lines.push('AGENTS.override.md takes precedence in Codex and lacks the APE rule.');
+        lines.push('AGENTS.override.md takes precedence in Codex and lacks an active APE rule.' + note);
         review = true;
       }
       continue;
@@ -116,7 +120,10 @@ function inspectCodingRules(files) {
     if (copies.length) facts.push(copies.length + ' APE ' + (copies.length === 1 ? 'rule' : 'rules') + ' on ' + at(copies));
     if (imports.length) facts.push(imports.length + ' AGENTS.md ' + (imports.length === 1 ? 'import' : 'imports') + ' on ' + at(imports));
     let finding = name + ' · ' + (facts.join(' and ') || 'No active APE rule') + '.';
-    const total = copies.length + imports.length * (shared?.copies?.length ?? 0);
+    // scripts/check-duplicates.mjs found one shared file in Claude Code
+    // for both repeated and mixed spellings of the same reference.
+    const repeatedClaude = name === 'CLAUDE.md' && imports.length > 1;
+    const total = copies.length + (repeatedClaude ? 1 : imports.length) * (shared?.copies?.length ?? 0);
     if (imports.length && !shared?.copies) {
       finding += shared ? ' Resolve the shared file issue first.' : ' Select AGENTS.md to check the import.';
       review = true;
@@ -126,13 +133,17 @@ function inspectCodingRules(files) {
     }
     if (imports.length > 1) {
       finding += ' Review repeated imports.';
+      if (repeatedClaude) finding += ' Claude Code loaded the shared file once in our test.';
       review = true;
     }
     if (total > 1) {
-      finding += imports.length ? ' Check for duplicate rules across ' + total + ' copies.' : ' Keep one copy of the rule.';
+      if (!imports.length) finding += ' Keep one copy of the rule.';
+      else if (name === 'GEMINI.md' && imports.length > 1) {
+        finding += ' If Gemini loads every import separately, it gets ' + total + ' copies.';
+      } else finding += ' Check for duplicate rules across ' + total + ' copies.';
       review = true;
     }
-    lines.push(finding);
+    lines.push(finding + note);
   }
   return { status: review ? 'review' : missing ? 'missing' : 'ok', lines };
 }

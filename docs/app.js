@@ -56,7 +56,7 @@ function clearRuleCheck() {
 }
 function showRuleCheck({ status, lines }) {
   const heading = document.createElement('strong');
-  heading.textContent = { ok: 'Rule found without duplicates', missing: 'Missing rule', review: 'Review needed' }[status];
+  heading.textContent = { ok: 'Active rule check passed', missing: 'Missing rule', review: 'Review needed' }[status];
   const list = document.createElement('ul');
   for (const line of lines) {
     const li = document.createElement('li');
