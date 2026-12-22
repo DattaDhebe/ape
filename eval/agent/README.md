@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Testing on the first source read and after saves
+
+In the [455-call study](readback/README.md), Codex saved working code on 8 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 with either setup, gaining one pass in the first repeat and losing one in the second. None of the 11 automatic sessions with multiple saves finished correctly. [Inspect verification gaps, repeat results and test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks).
+
 ## Coding setup with small and large test suites
 
 In the [425-call comparison](volume/README.md), 11 of 12 Codex repairs with APE produced working code. None met every requirement for verification and completion. With discounted cache reads the whole task mix cost 18.8% less per success in Codex and 3.0% more in Claude Code. Neither qualified across all four workloads. [Explore failures, clipping, omitted lines and both price assumptions](https://dattadhebe.github.io/ape/reporter/?study=volume#tasks).

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { studyPage } from './reporter-page.mjs';
 import { protocol, source } from '../eval/agent/suite/run.mjs';
 import { verify } from '../eval/agent/volume/report.mjs';
 
@@ -26,7 +27,6 @@ for (const { trials, arm, agent } of fixture.blocks) {
 const report = verify(study, fixture);
 const read = file => readFileSync(new URL('../docs/reporter/' + file, import.meta.url), 'utf8');
 const html = read('index.html');
-const script = read('tasks.js');
 
 test('the sample preview copies the short command and leaves the compact preview available', async () => {
   const sample = html.match(/<code id="sample">([^<]+)<\/code>/)[1];
@@ -46,41 +46,7 @@ test('the sample preview copies the short command and leaves the compact preview
   assert.ok(!status.hidden && status.textContent === 'Command copied.');
 });
 
-function page(volumeReport) {
-  const elements = {};
-  for (const [, tag, id, attrs] of html.matchAll(/<(\w+)[^>]* id="task-([^"]+)"([^>]*)>/g)) {
-    const content = html.split('id="task-' + id + '"')[1].split('</' + tag + '>')[0];
-    const el = elements[id] = {
-      hidden: attrs.includes('hidden'),
-      addEventListener(event, action) { this[event] = action; },
-    };
-    if (tag === 'input') el.value = attrs.match(/value="([^"]+)"/)[1];
-    if (tag === 'select') el.value = content.match(/<option value="([^"]+)"/)[1];
-    if (tag !== 'table') continue;
-    const cells = Array.from(content.matchAll(/<th scope="col">([^<]+)</g), m => ({ textContent: m[1] }));
-    el.tHead = { rows: [{ cells }] };
-    const rows = [];
-    el.tBodies = [{
-      replaceChildren() { rows.length = 0; },
-      insertRow() {
-        const row = [];
-        rows.push(row);
-        return {
-          setAttribute(name, value) { row[name] = value; },
-          append(cell) { row.push(cell); },
-          insertCell() { const cell = {}; row.push(cell); return cell; },
-        };
-      },
-    }];
-    el.active = () => rows.filter(r => r['aria-current']).map(r => r[0].textContent);
-    el.values = () => Object.fromEntries(rows.map(([key, ...values]) =>
-      [key.textContent, values.map(c => c.textContent)]));
-  }
-  const document = { getElementById: id => elements[id.slice(5)], createElement: () => ({}) };
-  runInNewContext(script, { document, volumeReport, suiteReport: report, pairedReport: report,
-    URLSearchParams, location: { search: '?study=volume' } });
-  return elements;
-}
+const page = volumeReport => studyPage('volume', { volumeReport, suiteReport: report, pairedReport: report });
 
 test('the large-suite comparison identifies the joint intervention and requires its own report', () => {
   assert.match(html, /src="volume-data\.js" defer>[\s\S]*src="tasks\.js/);

@@ -80,13 +80,13 @@ tbody th{font-weight:400}
 #task-rate-warning{color:#9d3527;font-weight:600}
 #tasks .task-outcome{margin:18px 0;padding:14px 16px;background:#f0edfe;color:#392689;border-radius:10px}
 #task-change{display:block;font-size:clamp(26px,4vw,36px);line-height:1.3;letter-spacing:-1px}
-#task-verdict,#task-volume-outcome{color:inherit;margin-top:5px}
-#task-volume-outcome{font-weight:600}
+#task-verdict,#task-volume-outcome,#task-readback-outcome{color:inherit;margin-top:5px}
+#task-volume-outcome,#task-readback-outcome{font-weight:600}
 #tasks .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px 5%}
 #task-summary tbody tr:first-child td{font-weight:700}
 #tasks .declined{color:#9d3527;font-weight:700}
-#task-rounds,#task-volume-comparison{margin-top:22px}
-#task-rounds tr[aria-current],#task-volume-prices tr[aria-current]{background:#f4f2ff}
+#task-rounds,#task-volume-comparison,#task-readback-comparison{margin-top:22px}
+#task-rounds tr[aria-current],#task-volume-prices tr[aria-current],#task-readback-prices tr[aria-current]{background:#f4f2ff}
 #tasks details{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 #tasks summary{cursor:pointer;color:var(--purple);font-weight:650}
 @media(max-width:760px){

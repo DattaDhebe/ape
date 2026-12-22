@@ -108,6 +108,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice
 
 This preview reads a reminder setting, shows the failing check, fixes the interval and shows both tests passing. It changes no project files. [Connect a coding agent](examples/repair-host.md#connect-a-coding-agent) to try the exercise yourself, or [integrate the experimental helper](examples/repair-host.md#add-feedback-to-an-existing-tool-host) in a tool host that already has permission to test edits. Regular setup leaves automatic checks off.
 
+**Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](eval/agent/readback/README.md).
+
 ## What reduced cost per correct task?
 
 **Shorter prompts can still cost more.** In a [192-attempt experiment](https://dattadhebe.github.io/ape/reporter/?study=contract#tasks), Codex used 21.6% fewer opening input tokens on extraction. It reused fewer cached tokens and cost 2.5% more per correct answer at discounted rates. Neither client completed a repair that passed all checks. The [task selector](eval/agent/contract/README.md) stays off. Claude Code’s pooled results are inconclusive after an interruption.

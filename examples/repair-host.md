@@ -74,4 +74,4 @@ export function startRepair({ approved, target, runApprovedSuite }) {
 - Keep the original tool result for local edits and send the returned result to the agent. Only counts and status are appended. The original result may already contain private data. Continue to apply your existing privacy controls.
 - Call `close()` at the end of the turn or on cancellation. The host owns cancellation of any work already in progress. To disable the integration, omit it and return the original tool results.
 
-The [frozen comparison](../eval/agent/readback/plan.json) measures the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. It does not establish savings for this practice exercise or your own runner.
+The [455-call comparison](../eval/agent/readback/README.md) measured the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. Neither client cleared the cost and accuracy checks. [Try different test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) before deciding whether to evaluate the policy on your own runner.

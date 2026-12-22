@@ -2,14 +2,15 @@
   const get = id => document.getElementById('task-' + id);
   const study = typeof location !== 'undefined' && new URLSearchParams(location.search).get('study');
   const early = study === 'early', paired = study === 'paired', status = study === 'status';
-  const contract = study === 'contract', volume = study === 'volume';
+  const contract = study === 'contract', volume = study === 'volume', readback = study === 'readback';
+  const attached = paired || readback;
   get('picker').hidden = false;
-  if (early || paired || status || contract || volume) {
+  if (early || attached || status || contract || volume) {
     for (const id of ['suite-name', study + '-link', 'suite-intro', 'suite-plan']) get(id).hidden = true;
     get('suite-link').hidden = false;
     for (const part of ['name', 'intro', 'plan', 'method']) get(study + '-' + part).hidden = false;
     get('caption').textContent = 'Estimated cost per correct task with ' +
-      (volume ? 'coding setup and the first 12 pass lines' :
+      (readback ? 'test counts on reads and saves' : volume ? 'coding setup and the first 12 pass lines' :
         contract ? 'the task selector' : status ? 'a shorter role and save reminders' :
         paired ? 'paired checks and shorter reports' : 'early test results');
     if (volume) {
@@ -19,15 +20,17 @@
     if (contract) {
       get('report-rule').textContent = 'Each task needs the evidence it requested. A hint for the wrong workload fails the comparison. ';
     }
-    if (paired || status) get('reports-caption').textContent = status ? 'Saves, reminders and test results' : 'Test activity and results received';
+    if (readback) get('report-rule').textContent = 'No matched first pass may be lost. Both setups must receive requested reports. ';
+    if (attached || status) get('reports-caption').textContent = status ? 'Saves, reminders and test results' : 'Test activity and results received';
     for (const id of ['summary', 'reports', 'subsets', 'usage', 'rounds']) {
       const cells = get(id).tHead.rows[0].cells;
       cells[1].textContent = status || contract || volume ? 'Standard' : 'On demand';
-      cells[2].textContent = volume ? 'APE' : contract ? 'Selector' : status ? 'Reminders' : paired ? 'Paired' : 'Early';
+      cells[2].textContent = readback ? 'Automatic' : volume ? 'APE' : contract ? 'Selector' : status ? 'Reminders' : paired ? 'Paired' : 'Early';
     }
   }
   // Never substitute one study for another when a data file is missing.
-  const report = volume ? typeof volumeReport !== 'undefined' && volumeReport :
+  const report = readback ? typeof readbackReport !== 'undefined' && readbackReport :
+    volume ? typeof volumeReport !== 'undefined' && volumeReport :
     contract ? typeof contractReport !== 'undefined' && contractReport :
     status ? typeof statusReport !== 'undefined' && statusReport :
     paired ? typeof pairedReport !== 'undefined' && pairedReport :
@@ -83,6 +86,23 @@
       total('first') === factor * r.first;
   }
 
+  function readbackCounts(r, code) {
+    const parts = groups(code).map(k => r.split[k]);
+    const total = key => parts.reduce((n, part) => n + part[key], 0);
+    return ['finishedWorking', 'verified', 'missedStart', 'missedEnd', 'late', 'publicOnly', 'bytes',
+      'multiple', 'multiplePassed', 'multipleLimits', 'multipleCalls', 'ambiguousSaves']
+      .every(k => count(r[k])) && r.first === r.success && r.first <= r.attempts - r.unknownCalls &&
+      r.late <= r.delivered && r.delivered <= r.checks && r.failed <= r.delivered &&
+      r.reportBytes <= r.bytes && r.requested <= r.sessions && r.sessions <= r.attempts &&
+      r.multiple <= (code ? r.attempts : 0) && r.multiplePassed + r.multipleLimits <= r.multiple &&
+      r.multiplePassed <= r.first && r.multipleCalls <= r.calls && r.multipleLimits <= r.statuses.limit &&
+      r.ambiguousSaves <= r.attached - r.seen &&
+      r.finishedWorking === r.verified + r.missedStart + r.missedEnd && r.finishedWorking <= r.executable &&
+      r.verified === (code ? r.first : 0) && r.executable + r.publicOnly <= (code ? r.attempts : 0) &&
+      parts.every(p => p.first <= p.attempts) && total('attempts') === (code ? 2 : 1) * r.attempts &&
+      total('first') === (code ? 2 : 1) * r.first;
+  }
+
   function contractCounts(r, arm, workload) {
     const code = workload === 'code';
     const known = r.attempts - r.unknownCalls;
@@ -112,11 +132,11 @@
       if (!count(a?.only) || !count(b?.only) || a.only > a.first || b.only > b.first ||
           a.first - a.only !== b.first - b.only || a.first + b.only > a.attempts || a.attempts !== b.attempts) return false;
     }
-    if (volume) {
+    if (volume || readback) {
       const a = row?.baseline, b = row?.optimized;
       if (!a || !b || !count(row.lost) || !count(row.gained) || row.lost > a.first || row.gained > b.first ||
           a.first - row.lost !== b.first - row.gained || a.first + row.gained > a.attempts ||
-          a.attempts !== b.attempts || row.meetsTarget && (row.lost || !a.eligibleLines || !b.eligibleLines)) return false;
+          a.attempts !== b.attempts || row.meetsTarget && (row.lost || volume && (!a.eligibleLines || !b.eligibleLines))) return false;
     }
     return typeof row?.inconclusive === 'boolean' && typeof row.meetsTarget === 'boolean' &&
       Array.isArray(row.reasons) && (row.savings === null || Number.isFinite(row.savings)) &&
@@ -133,7 +153,8 @@
           (!status || ((r.initialInput === null && r.unknownCalls || count(r.initialInput)) &&
             count(r.writes) && count(r.notes) && count(r.reminded) && r.reminded <= r.attempts &&
             r.reminded <= r.notes && r.notes <= r.writes && (code || !r.writes) && (arm === 'optimized' || !r.notes))) &&
-          (!paired || pairedCounts(r, code && arm === 'optimized')) &&
+          (!attached || pairedCounts(r, code && arm === 'optimized')) &&
+          (!readback || readbackCounts(r, code)) &&
           (!early || ['early', 'earlyRuns', 'manual', 'earlyOnly', 'repeated'].every(k => count(r[k])) &&
             r.early <= r.earlyRuns && r.earlyRuns <= (arm === 'optimized' ? eligible(r) : 0) &&
             r.manual + r.earlyRuns === r.checks &&
@@ -166,6 +187,13 @@
       if (!b.activated) reasons.push('No hint was selected here. Identical opening requests can still have different cache histories, so differences cannot show a hint’s effect.');
     }
     if (early && !b.early) reasons.push('No session received early results, so this selection cannot show their effect.');
+    if (readback) {
+      if (groups[0].lost) reasons.push('At least one matched first pass was lost.');
+      if (!b.split.beforeAndAfter) reasons.push('This read-only workload received no automatic checks. Differences cannot establish their effect.');
+      else if (groups[0].byRepeat.some(r => !r.optimized.prior || !r.optimized.post)) {
+        reasons.push('At least one repeat lacked a delivered read or save result.');
+      }
+    }
     if (paired && b.split.beforeAndAfter && groups[0].byRepeat.some(r => !r.optimized.seen)) {
       reasons.push('In at least one repeat the model received no automatic test results.');
     }
@@ -289,7 +317,7 @@
     const valid = r => ready(r, workload) && (!custom || arms.every(k => amount(r[k].extraCost) && r[k].setup === 0));
     const complete = both.every(g => valid(g) && Array.isArray(g.byRepeat) &&
       g.byRepeat.length === 2 && g.byRepeat.every((r, i) => r?.repeat === i + 1 && valid(r)) &&
-      (!volume || ['lost', 'gained'].every(k => g[k] === g.byRepeat[0][k] + g.byRepeat[1][k])));
+      (!(volume || readback) || ['lost', 'gained'].every(k => g[k] === g.byRepeat[0][k] + g.byRepeat[1][k])));
     get('fallback').hidden = complete;
     get('results').hidden = !complete;
     if (!complete) {
@@ -308,6 +336,33 @@
     get('verdict').textContent = decision(both, row, custom);
     const pair = format => [format(a), format(b)];
     const counts = (name, key) => [name, pair(r => number(r[key]))];
+    if (readback) {
+      get('readback-outcome').hidden = false;
+      get('readback-outcome').textContent = 'On the same tasks, Automatic gained ' + row.gained +
+        (row.gained === 1 ? ' first pass' : ' first passes') + ' and lost ' + row.lost + '.';
+      get('readback-comparison').hidden = !code;
+      if (code) {
+        table('readback-repairs', [
+          counts('Saved code passed all tests', 'executable'),
+          ['Of those, did not finish', pair(r => number(r.executable - r.finishedWorking))],
+          counts('Missed early verification', 'missedStart'),
+          counts('Missed only final check', 'missedEnd'),
+          counts('Fully verified and complete', 'verified'),
+          counts('Sessions with multiple saves', 'multiple'),
+          counts('Of those, fully complete', 'multiplePassed'),
+          counts('Of those, hit the call limit', 'multipleLimits'),
+          counts('Model calls in multiple-save sessions', 'multipleCalls'),
+        ]);
+        const unit = rates ?? { input: 1, cacheRead: price === 'cold' ? 1 : 0.1,
+          cacheWrite: price === 'cold' ? 1 : 1.25, output: 4, calls: 0, checks: 0 };
+        const fees = [...new Set([0, 0.0005, 0.001, 0.005, 0.01, unit.checks])].sort((x, y) => x - y);
+        table('readback-prices', fees.map(fee => {
+          const priced = reprice(row, { ...unit, checks: fee });
+          return ['$' + fee, [dollars(priced.baseline.costPerSuccess), dollars(priced.optimized.costPerSuccess),
+            savings(priced.savings)], false, fee === unit.checks];
+        }));
+      }
+    }
     if (volume) {
       get('volume-outcome').hidden = false;
       const spend = a.unknownCalls || b.unknownCalls ? 'Total spend is unknown.' :
@@ -329,10 +384,10 @@
     table('summary', [
       ['Estimated cost per pass', pair(r => dollars(r.costPerSuccess))],
       ['First passes', pair(passes), b.first < a.first],
-      ...(paired && code ? [['Passes without automatic results', pair(r => r.strict + '/' + r.attempts),
+      ...(attached && code ? [[readback ? 'Manual-only passes' : 'Passes without automatic results', pair(r => r.strict + '/' + r.attempts),
         b.strict < a.strict]] : []),
       ...(status || contract ? [counts('Passed only in this setup', 'only')] : []),
-      ...(volume ? [['Passed only in this setup', [number(row.lost), number(row.gained)]]] : []),
+      ...(volume || readback ? [['Passed only in this setup', [number(row.lost), number(row.gained)]]] : []),
       ['First-pass accuracy', pair(r => percent(r.first / r.attempts))],
       ['Failed tasks', pair(r => number(r.attempts - r.first))],
       ['Known spend', pair(r => dollars(r.variableCost))],
@@ -354,13 +409,15 @@
         counts('Sessions with a reminder', 'reminded'),
       ] : []),
       counts('Sessions with a report', paired ? 'ready' : 'sessions'),
-      ...(paired ? [
+      ...(attached ? [
         counts('Agent test calls', 'manual'),
         ...(code ? [
           counts('Automatic test runs', 'attached'),
           counts('Automatic results received', 'seen'),
-          counts('Before-save results received', 'prior'),
+          counts(readback ? 'First-read results received' : 'Before-save results received', 'prior'),
           counts('After-save results received', 'post'),
+          ...(readback ? [counts('Results too late for early credit', 'late')] : []),
+          ...(readback ? [counts('Uncredited repeated save results', 'ambiguousSaves')] : []),
         ] : []),
       ] : early ? [
         ['Early runs / eligible tasks', pair(r => r.earlyRuns + '/' + eligible(r))],
@@ -405,6 +462,9 @@
     if (volume && code) {
       get('scoring').textContent += ' The suite sizes include both public tests. The order of checks reflects when tests ran, even if the agent received several results together.';
     }
+    if (readback && code) {
+      get('scoring').textContent += ' Early credit requires seeing the failure by the call proposing the edit. Manual-only passes count only checks requested by the agent.';
+    }
     if ((paired || status || contract) && code) {
       get('scoring').textContent += ' Before and after refer to when the tests ran. The agent could see both results together after saving.';
     }
@@ -412,11 +472,11 @@
       ...(status || contract ? [['Opening input tokens', pair(r => r.initialInput === null ? 'Unknown' : number(r.initialInput))]] : []),
       counts('Fresh input tokens', 'input'), counts('Cache read tokens', 'cacheRead'),
       counts('Cache write tokens', 'cacheWrite'), counts('Output tokens', 'output'),
-      ...(volume ? [
+      ...(volume || readback ? [
         ['All tokens', pair(r => number(units.reduce((n, k) => n + r[k], 0)))],
         counts('All tool reply bytes', 'bytes'),
       ] : []),
-      ...(paired && code ? [
+      ...(attached && code ? [
         counts('Agent test calls plus automatic runs', 'checks'),
         counts('Extra runs on after-only tasks', 'extra'),
         counts('Sessions rechecked by agent', 'repeated'),

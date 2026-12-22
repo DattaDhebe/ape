@@ -8,7 +8,7 @@
   <title>Shorter Node.js test reports · APE</title>
   <meta name="description" content="Give any coding agent shorter Node.js test reports. Download APE’s offline reporter and compare output tokens on passing and failing tests.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/">
-  <link rel="stylesheet" href="style.css?v=paired">
+  <link rel="stylesheet" href="style.css?v=readback">
   <script src="results.js" defer></script>
   <script src="view.js?v=sample" defer></script>
   <script src="tasks-data.js" defer></script>
@@ -17,8 +17,9 @@
   <script src="status-data.js" defer></script>
   <script src="contract-data.js" defer></script>
   <script src="volume-data.js" defer></script>
+  <script src="readback-data.js" defer></script>
   <script src="../compare/coverage.js" defer></script>
-  <script src="tasks.js?v=paired" defer></script>
+  <script src="tasks.js?v=readback" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -123,6 +124,8 @@
         <strong id="task-contract-name" aria-current="page" hidden>Task hints</strong>
         <a id="task-volume-link" href="?study=volume#tasks">Large test suites</a>
         <strong id="task-volume-name" aria-current="page" hidden>Large test suites</strong>
+        <a id="task-readback-link" href="?study=readback#tasks">Read and save checks</a>
+        <strong id="task-readback-name" aria-current="page" hidden>Read and save checks</strong>
       </nav>
     </div>
     <p id="task-suite-intro">In 144 fresh sessions, Codex and Claude Code each tried the same 18 projects twice with each reporter. Both setups used local Qwen3 4B Instruct, identical starting prompts and the same tools. When an agent ran tests, APE removed only the ordinary pass lines. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">Read the study ↗</a></p>
@@ -151,6 +154,10 @@
       <p><strong>Does a shorter report cut the cost of a finished task?</strong> Codex and Claude Code used local Qwen3 4B Instruct on the same projects. Both setups kept the existing project rules, user requests and tools. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/volume">Read the study ↗</a></p>
       <p><strong>Standard</strong> returned full Node.js test reports. <strong>APE</strong> ran <code>ape setup --agent all</code> and used an experimental reporter that keeps the first 12 ordinary passes, all failures, diagnostics and complete totals. Smaller reports stay intact. Agents decided when to run tests.</p>
       <p>This comparison measures both changes together. <a href="#sample-setup">Preview the sample option ↑</a> to try this reporter. The standalone download above hides all ordinary passes.</p>
+    </div>
+    <div id="task-readback-intro" hidden>
+      <p><strong>Can an agent see the failure before it edits?</strong> In 144 local sessions on Qwen3 4B Instruct, Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 in both setups. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/readback">Read the study ↗</a></p>
+      <p><strong>On demand</strong> ran tests when the agent asked. <strong>Automatic</strong> also ran an approved suite on the first read of the editable file and after saves. A previous manual check replaced the first automatic run. Both setups returned full reports for manual requests. Project setup leaves this option off. <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md">Try the practice server ↗</a></p>
     </div>
     <div class="filters" id="task-filters" hidden>
       <label>Agent
@@ -198,12 +205,13 @@
       <p>The same rates apply to both setups. Tokens and accuracy come from the local runs. Your rates stay in this tab.</p>
       <p id="task-rate-warning" role="alert" hidden>Enter a price from 0 to 1000000 in each box. Use a decimal point and up to six decimal places.</p>
     </fieldset>
-    <p id="task-fallback" role="status">The comparison needs JavaScript and the local results file. Read the studies on <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">shorter reports</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/early">early test results</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/paired">paired checks</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/status">save reminders</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contract">task hints</a> and <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/volume">large test suites</a>.</p>
+    <p id="task-fallback" role="status">The comparison needs JavaScript and the local results file. Read the studies on <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">shorter reports</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/early">early test results</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/paired">paired checks</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/status">save reminders</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contract">task hints</a> and <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/volume">large test suites</a>, or <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/readback">read and save checks</a>.</p>
     <div id="task-results" hidden>
       <div class="task-outcome" role="status" aria-atomic="true">
         <div id="task-caption">Estimated cost per correct task with the compact reporter</div>
         <strong id="task-change"></strong>
         <p id="task-volume-outcome" hidden></p>
+        <p id="task-readback-outcome" hidden></p>
         <p id="task-verdict"></p>
       </div>
       <div class="task-grid">
@@ -230,6 +238,21 @@
           <thead><tr><th scope="col">Measure</th><th scope="col">Full</th><th scope="col">Compact</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+      <div id="task-readback-comparison" hidden>
+        <div class="task-grid">
+          <table id="task-readback-repairs">
+            <caption>What happened to working code?</caption>
+            <thead><tr><th scope="col">Repairs</th><th scope="col">On demand</th><th scope="col">Automatic</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <table id="task-readback-prices">
+            <caption>Estimated cost per correct repair</caption>
+            <thead><tr><th scope="col">Fee per test request</th><th scope="col">On demand</th><th scope="col">Automatic</th><th scope="col">Savings</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p>For finished sessions with working code we count the first missing check. The multiple-save rows cover all sessions with two or more successful writes, including incorrect code. The fee table replaces the test fee only. It keeps the selected token prices, model fees and outcomes. Try your own fees under <strong>Your rates</strong>.</p>
       </div>
       <div id="task-volume-comparison" hidden>
         <div class="task-grid">
@@ -275,6 +298,12 @@
         <p>Each group of six tasks began with an empty cache. Earlier tasks can affect later costs even when the first input is identical. Opening input counts the first model call of each attempt and is already in the usage totals. Claude Code omitted the automatic clean Git status with the shorter role.</p>
         <p>“Requested files seen” and “Requested reports seen” count sessions that received the required evidence in a metered follow-up, divided by all sessions that required it. A matching search result can satisfy a file request. An interrupted session with unknown usage contributes no tool or label counts.</p>
       </div>
+      <div id="task-readback-method" hidden>
+        <p>A test on the original file earned early credit only if the failure reached the model by the call that proposed the first successful edit. An agent that requested tests and a save together could miss this condition. Final verification required a passing result on the last saved file in a later model call.</p>
+        <p>All test requests count toward cost, including automatic runs, failed calls and rechecks. Only a matching result in a metered model call counts as received. Ambiguous copies earn no credit. Manual-only passes exclude automatic checks while keeping the same sessions and costs.</p>
+        <p>If several saves produced identical test counts, all copies had to reach the model for any to earn credit. Identical counts can describe different bugs. A task that required more than one save may have been harder to begin with.</p>
+        <p>For repairs, the tool host needed authorization to test one editable file. The three other workloads had read-only projects. The two repeats reversed project and setup order. Both setups started each block with a cold cache. Differences on tasks without automatic checks can reflect cache history and variation between runs.</p>
+      </div>
       <div id="task-volume-method" hidden>
         <p>Each repeat included six repair projects and four projects per other workload. The second repeat reversed the task order. Each setup started each block with an empty cache. Test suites contained six or 144 companion tests. Repairs added two public tests, and mixed reports added one failing test.</p>
         <p>We count a gain when only APE passed the same task in the same repeat and a loss when only Standard passed. A single loss rules out that workload, even if other tasks improved. Both setups must receive a requested report and a report with more than 12 passing lines in each repeat.</p>
@@ -292,6 +321,7 @@
         <a id="task-paired-plan" href="https://github.com/DattaDhebe/ape/blob/84d9b3d9a6d8c0f9f15b206e5349a8f9ffb78a30/eval/agent/paired/plan.json" hidden>Inspect the frozen plan ↗</a>
         <a id="task-status-plan" href="https://github.com/DattaDhebe/ape/blob/70c1456a6efd01b83d516fc0136b6c539ced81d8/eval/agent/status/plan.json" hidden>Inspect the frozen plan ↗</a>
         <a id="task-contract-plan" href="https://github.com/DattaDhebe/ape/blob/f79c8139f667c2daad07c4304509d868a33785ac/eval/agent/contract/plan.json" hidden>Inspect the frozen plan ↗</a>
+        <a id="task-readback-plan" href="https://github.com/DattaDhebe/ape/blob/566e3a2e9c482396f87fe7839dfba0659d32e8bd/eval/agent/readback/plan.json" hidden>Inspect the frozen plan ↗</a>
         <a id="task-volume-plan" href="https://github.com/DattaDhebe/ape/blob/a42e3ca7681a5a8b11dc8b5d3af333b71ce3666e/eval/agent/volume/plan.json" hidden>Inspect the frozen plan ↗</a></p>
     </details>
   </section>
