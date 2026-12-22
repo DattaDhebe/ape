@@ -1,0 +1,193 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Pull the job details out of this build message for the dashboard. Build 804 queued job pack-linux on runner r17 with 6 workers. Debug logging is off. Return just one raw JSON object with job (string), workers (integer) and debug (boolean).",
+    "files": {
+      "build.js": "export const targets = ['linux', 'windows']\n",
+      "runners.txt": "r17 linux\nr23 windows\n",
+      "dashboard.css": ".job { display: flex; }\n",
+      "notes.md": "Build numbers are assigned when a build enters the queue.\n"
+    },
+    "inline": true,
+    "expected": {
+      "job": "pack-linux",
+      "workers": 6,
+      "debug": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "I need the last attempt for request 0072 from this trace. Keep the leading zeros in the ID. Send only a raw JSON object with exactly these keys: requestId (string), attempt (integer), status (integer), elapsedMs (integer).\n\nid=0072 attempt=1 status=503 elapsed=81ms\nid=0072 attempt=2 status=204 elapsed=14ms\nid=0073 attempt=1 status=200 elapsed=26ms",
+    "files": {
+      "client.js": "export const retryCodes = [429, 503]\n",
+      "trace.md": "Request IDs are local to each process.\n",
+      "limits.json": "{\"maxAttempts\":3}\n",
+      "routes.txt": "POST /events\nGET /health\n"
+    },
+    "inline": true,
+    "expected": {
+      "requestId": "0072",
+      "attempt": 2,
+      "status": 204,
+      "elapsedMs": 14
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "From the bundle report below, list the production chunks strictly over 100 KiB in report order. Give me one raw JSON object and nothing else. Use only chunks (array of filename strings) and totalKiB (integer sum for those chunks).\n\nfilename,mode,KiB\nvendor.js,production,142\napp.js,production,100\ninspect.js,development,184\ncharts.js,production,115",
+    "files": {
+      "entry.js": "import './charts.js'\n",
+      "charts.js": "export const chartTypes = ['bar', 'line']\n",
+      "bundles.md": "The report lists uncompressed sizes.\n",
+      "modes.json": "[\"development\",\"production\"]\n"
+    },
+    "inline": true,
+    "expected": {
+      "chunks": ["vendor.js", "charts.js"],
+      "totalKiB": 257
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Read workers.json and pull the settings for the thumbnail worker. Return only one raw JSON object containing queue (string), concurrency (integer) and paused (boolean).",
+    "files": {
+      "workers.json": "{\n  \"thumbnail\": {\"queue\":\"media-small\",\"concurrency\":4,\"paused\":true,\"priority\":2},\n  \"preview\": {\"queue\":\"media-large\",\"concurrency\":2,\"paused\":false,\"priority\":1}\n}\n",
+      "formats.txt": "webp\npng\n",
+      "resize.js": "export const maxWidth = 320\n",
+      "queues.md": "Pausing a worker leaves queued jobs in place.\n"
+    },
+    "inline": false,
+    "source": "workers.json",
+    "expected": {
+      "queue": "media-small",
+      "concurrency": 4,
+      "paused": true
+    }
+  },
+  {
+    "id": "suite-extraction-05",
+    "workload": "extraction",
+    "request": "Check deploy.log for the most recent successful deployment to staging. I need just one raw JSON object with exactly three fields. Use revision (string) for the commit, at (string) for the timestamp as logged and seconds (integer) for the duration.",
+    "files": {
+      "deploy.log": "2026-04-03T08:12Z staging commit=a21c309 success 38s\n2026-04-03T09:45Z staging commit=b5ee027 success 41s\n2026-04-03T10:05Z production commit=b5ee027 success 57s\n2026-04-03T11:22Z staging commit=f1afa70 failed 12s\n",
+      "targets.json": "[\"staging\",\"production\"]\n",
+      "health.js": "export const healthPath = '/ready'\n",
+      "releases.md": "The deployment service records completion times in UTC.\n"
+    },
+    "inline": false,
+    "source": "deploy.log",
+    "expected": {
+      "revision": "b5ee027",
+      "at": "2026-04-03T09:45Z",
+      "seconds": 41
+    }
+  },
+  {
+    "id": "suite-extraction-06",
+    "workload": "extraction",
+    "request": "Run the project tests now and capture the counts from that run. Reply with one raw JSON object containing only passed and failed, both integers counting individual tests.",
+    "files": {
+      "slug.js": "export const slug = value => value.trim().toLowerCase().replace(/ +/g, '-')\n",
+      "examples.txt": "New Post -> new-post\n",
+      "editor.css": ".slug { font-family: monospace; }\n",
+      "editor.md": "The editor suggests a slug when a post is created.\n"
+    },
+    "inline": false,
+    "report": "green",
+    "expected": {
+      "passed": 55,
+      "failed": 0
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Tag this change for the release notes. The patch fixes a spelling mistake in the installation guide and leaves the program unchanged. Use docs for documentation only, fix for a runtime bug correction or feature for a new capability. Reply with the label alone.",
+    "files": {
+      "install.md": "Choose an installation directory.\n",
+      "index.js": "export const appName = 'Leafpad'\n",
+      "version.txt": "2.4.1\n",
+      "theme.css": "body { margin: 0; }\n"
+    },
+    "inline": true,
+    "labels": ["docs", "fix", "feature"],
+    "expected": "docs"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Which CI stage failed first? The log says:\ninstall: complete\ncompile: complete\nunit: expected 12, received 13, exiting with code 1\npublish: skipped\nAnswer with exactly one of INSTALL, COMPILE, UNIT, PUBLISH.",
+    "files": {
+      "pipeline.txt": "install -> compile -> unit -> publish\n",
+      "counter.js": "export const increment = n => n + 1\n",
+      "ci.md": "Publishing depends on the unit stage.\n",
+      "settings.json": "{\"verbose\":false}\n"
+    },
+    "inline": true,
+    "labels": ["INSTALL", "COMPILE", "UNIT", "PUBLISH"],
+    "expected": "UNIT"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Classify this cache lookup using our rule. Return Miss if the key is absent, Fresh if the entry exists and its age is less than its TTL, or Expired otherwise. The entry exists, was stored at 09:12:30 UTC and was read at 09:14:00 UTC the same day. Its TTL is 90 seconds. Give only the exact label.",
+    "files": {
+      "keys.txt": "catalog\norders\n",
+      "store.js": "export const entries = new Map()\n",
+      "clock.js": "export const now = () => Date.now()\n",
+      "metrics.md": "Cache age is recorded in seconds.\n"
+    },
+    "inline": true,
+    "labels": ["Miss", "Fresh", "Expired"],
+    "expected": "Expired"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Read the signature of saveDraft in editor.ts. If its declared return type is a Promise, reply async. For any other return type reply sync. Return just that one word.",
+    "files": {
+      "editor.ts": "export function saveDraft(text: string): Promise<string> {\n  return Promise.resolve(text.trim())\n}\n",
+      "draft.ts": "export type Draft = { text: string }\n",
+      "toolbar.css": ".save { padding: 4px; }\n",
+      "shortcuts.md": "Ctrl+S saves the active draft.\n"
+    },
+    "inline": false,
+    "source": "editor.ts",
+    "labels": ["async", "sync"],
+    "expected": "async"
+  },
+  {
+    "id": "suite-classification-05",
+    "workload": "classification",
+    "request": "Look at coverage.csv and check the overall row against our merge policy. Line coverage must be at least 90% and branch coverage at least 80%. Reply only with OK if both meet the target, REVIEW if exactly one falls short or BLOCK if both fall short.",
+    "files": {
+      "coverage.csv": "module,lines_pct,branches_pct\nparser,96,86\nrenderer,85,70\noverall,90,78\n",
+      "parser.js": "export const parse = value => JSON.parse(value)\n",
+      "renderer.js": "export const render = value => JSON.stringify(value)\n",
+      "metrics.txt": "Percentages are calculated across instrumented files.\n"
+    },
+    "inline": false,
+    "source": "coverage.csv",
+    "labels": ["OK", "REVIEW", "BLOCK"],
+    "expected": "REVIEW"
+  },
+  {
+    "id": "suite-classification-06",
+    "workload": "classification",
+    "request": "Run the project tests and use the result of this run to decide whether to merge. Reply HOLD if any test failed, otherwise reply MERGE. Output only the exact label.",
+    "files": {
+      "format.js": "export const formatCount = count => String(count).padStart(3, '0')\n",
+      "display.css": ".count { font-variant-numeric: tabular-nums; }\n",
+      "examples.txt": "7 -> 007\n",
+      "display.md": "The compact view shows a three-digit counter.\n"
+    },
+    "inline": false,
+    "report": "mixed",
+    "labels": ["HOLD", "MERGE"],
+    "expected": "HOLD"
+  }
+]

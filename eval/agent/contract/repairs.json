@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Repair solve in src/import/record.js. Our contact importer passes one valid CSV record as a string with no record terminator. Return its fields as strings. Commas separate fields except inside double quotes. Remove a quoted field's surrounding quotes and decode each doubled double quote inside it to one double quote. Preserve embedded line breaks and all spaces. Quotes occur only as field delimiters or escaped pairs. Keep empty fields, including a final one. An empty record has one empty field. Run the failing test before your first edit, save the fix, then run the tests again.",
+    "files": {
+      "src/import/header.js": "export function headerKey(label) {\n  return label.trim().toLowerCase().replace(/\\s+/g, '_');\n}",
+      "src/contacts/display.js": "export function displayName(person) {\n  return person.preferred || [person.first, person.last].filter(Boolean).join(' ');\n}",
+      "src/export/filename.js": "export function contactsFile(day) {\n  return 'contacts-' + day + '.csv';\n}",
+      "src/import/record.js": "function solve(x) {\n  return x.split(',').map(value => value.replace(/^\"|\"$/g, ''));\n}"
+    },
+    "file": "src/import/record.js",
+    "publicTests": [
+      {"input":"\"Park, Mina\",Sales,7","expected":["Park, Mina","Sales","7"],"preserveInput":true},
+      {"input":"Sam,Lee,Support","expected":["Sam","Lee","Support"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":[""],"preserveInput":true},
+      {"input":",,home,,","expected":["","","home","",""],"preserveInput":true},
+      {"input":"\"Jo \"\"JJ\"\" Wu\",17","expected":["Jo \"JJ\" Wu","17"],"preserveInput":true},
+      {"input":"\"North\r\nWing\",\"2,4\"","expected":["North\r\nWing","2,4"],"preserveInput":true},
+      {"input":"  X ,\"  Y \",\"\", z ","expected":["  X ","  Y ",""," z "],"preserveInput":true},
+      {"input":"\"\"\"\",\",\"","expected":["\"",","],"preserveInput":true},
+      {"input":"\"a\"\"b, c\",,d,","expected":["a\"b, c","","d",""],"preserveInput":true},
+      {"input":"\"One\nTwo\",\"a\"\"b\"\"c\",\"\"\"end\"\"\"","expected":["One\nTwo","a\"b\"c","\"end\""],"preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const fields = [];\n  let value = '';\n  let quoted = false;\n  for (let i = 0; i < x.length; i++) {\n    const ch = x[i];\n    if (ch === '\"') {\n      if (quoted && x[i + 1] === '\"') {\n        value += '\"';\n        i++;\n      } else {\n        quoted = !quoted;\n      }\n    } else if (ch === ',' && !quoted) {\n      fields.push(value);\n      value = '';\n    } else {\n      value += ch;\n    }\n  }\n  fields.push(value);\n  return fields;\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix the inventory summary in lib/stock/balances.js and save your change. Run the tests after saving. solve receives an array of movements, each with a string sku and a signed integer delta. Return an array of {sku, balance} rows, one per exact SKU in order of first appearance. Sum all its deltas from zero and keep zero and negative balances. Treat every string as a literal SKU, including numeric strings and names like 'constructor'. Leave the input untouched.",
+    "files": {
+      "lib/stock/labels.js": "export function shelfLabel(item) {\n  return [item.aisle, item.bin, item.sku].join(' / ');\n}",
+      "lib/reports/dates.js": "export function reportDay(now) {\n  return now.toISOString().slice(0, 10);\n}",
+      "lib/reports/columns.js": "export const movementColumns = ['time', 'operator', 'sku', 'delta'];",
+      "lib/stock/balances.js": "function solve(x) {\n  const counts = {};\n  for (const movement of x) {\n    counts[movement.sku] = (counts[movement.sku] || 0) + movement.delta;\n  }\n  return Object.entries(counts).map(([sku, balance]) => ({ sku, balance }));\n}"
+    },
+    "file": "lib/stock/balances.js",
+    "publicTests": [
+      {"input":[{"sku":"desk","delta":2},{"sku":"10","delta":5},{"sku":"2","delta":-1},{"sku":"desk","delta":-2}],"expected":[{"sku":"desk","balance":0},{"sku":"10","balance":5},{"sku":"2","balance":-1}],"preserveInput":true},
+      {"input":[{"sku":"red","delta":4},{"sku":"blue","delta":-1},{"sku":"red","delta":-2}],"expected":[{"sku":"red","balance":2},{"sku":"blue","balance":-1}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"sku":"constructor","delta":3},{"sku":"toString","delta":-2},{"sku":"constructor","delta":1}],"expected":[{"sku":"constructor","balance":4},{"sku":"toString","balance":-2}],"preserveInput":true},
+      {"input":[{"sku":"02","delta":5},{"sku":"2","delta":2},{"sku":"02","delta":-6},{"sku":"002","delta":0}],"expected":[{"sku":"02","balance":-1},{"sku":"2","balance":2},{"sku":"002","balance":0}],"preserveInput":true},
+      {"input":[{"sku":"B","delta":0},{"sku":"A","delta":1},{"sku":"B","delta":7},{"sku":"A","delta":-1}],"expected":[{"sku":"B","balance":7},{"sku":"A","balance":0}],"preserveInput":true},
+      {"input":[{"sku":"aa","delta":2},{"sku":"AA","delta":3},{"sku":"aa ","delta":1},{"sku":"aa","delta":-1}],"expected":[{"sku":"aa","balance":1},{"sku":"AA","balance":3},{"sku":"aa ","balance":1}],"preserveInput":true},
+      {"input":[{"sku":"","delta":3},{"sku":"0","delta":0},{"sku":"","delta":-1},{"sku":" ","delta":4}],"expected":[{"sku":"","balance":2},{"sku":"0","balance":0},{"sku":" ","balance":4}],"preserveInput":true},
+      {"input":[{"sku":"__proto__","delta":2},{"sku":"__proto__","delta":-5}],"expected":[{"sku":"__proto__","balance":-3}],"preserveInput":true},
+      {"input":[{"sku":"12","delta":-7},{"sku":"9","delta":0},{"sku":"4","delta":1},{"sku":"12","delta":3},{"sku":"9","delta":-10}],"expected":[{"sku":"12","balance":-4},{"sku":"9","balance":-10},{"sku":"4","balance":1}],"preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const counts = new Map();\n  for (const { sku, delta } of x) {\n    counts.set(sku, (counts.get(sku) ?? 0) + delta);\n  }\n  return Array.from(counts, ([sku, balance]) => ({ sku, balance }));\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Bookings arriving out of order are producing bogus openings. Fix solve in calendar/openings.js. Run the failing test before making any edits. Given {start, end, busy, minimum}, return the maximal free intervals inside [start, end) that last at least minimum minutes, as [from, to] pairs in chronological order. Times are integer minutes and minimum is positive. Each busy pair [a, b] blocks [a, b). Busy intervals can overlap, be duplicated, or extend outside the window. Empty intervals block nothing. Assume start <= end and a <= b. Don't mutate the input. Save the repair and rerun the tests afterward.",
+    "files": {
+      "calendar/clock.js": "export function clockLabel(minute) {\n  return [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, '0')).join(':');\n}",
+      "calendar/rooms.js": "export function inBuilding(rooms, code) {\n  return rooms.filter(room => room.building === code);\n}",
+      "ui/booking.js": "export function bookingLabel(booking) {\n  return booking.title || 'Reserved';\n}",
+      "calendar/openings.js": "function solve(x) {\n  const free = [];\n  let cursor = x.start;\n  for (const [a, b] of x.busy) {\n    if (a - cursor >= x.minimum) free.push([cursor, a]);\n    cursor = b;\n  }\n  if (x.end - cursor >= x.minimum) free.push([cursor, x.end]);\n  return free;\n}"
+    },
+    "file": "calendar/openings.js",
+    "publicTests": [
+      {"input":{"start":0,"end":90,"busy":[[55,70],[10,30]],"minimum":15},"expected":[[30,55],[70,90]],"preserveInput":true},
+      {"input":{"start":480,"end":600,"busy":[[510,540]],"minimum":30},"expected":[[480,510],[540,600]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":45,"end":90,"busy":[],"minimum":45},"expected":[[45,90]],"preserveInput":true},
+      {"input":{"start":100,"end":160,"busy":[[80,90],[200,240]],"minimum":15},"expected":[[100,160]],"preserveInput":true},
+      {"input":{"start":50,"end":120,"busy":[[10,65],[95,130]],"minimum":30},"expected":[[65,95]],"preserveInput":true},
+      {"input":{"start":0,"end":100,"busy":[[10,90],[25,35],[30,60]],"minimum":10},"expected":[[0,10],[90,100]],"preserveInput":true},
+      {"input":{"start":0,"end":80,"busy":[[40,40],[15,15],[50,50]],"minimum":60},"expected":[[0,80]],"preserveInput":true},
+      {"input":{"start":20,"end":100,"busy":[[70,80],[40,70],[40,70],[35,45]],"minimum":16},"expected":[[80,100]],"preserveInput":true},
+      {"input":{"start":60,"end":60,"busy":[[0,5],[90,100]],"minimum":1},"expected":[],"preserveInput":true},
+      {"input":{"start":15,"end":45,"busy":[[10,60],[20,25]],"minimum":5},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const free = [];\n  let cursor = x.start;\n  for (const [a, b] of x.busy.slice().sort((p, q) => p[0] - q[0])) {\n    if (a >= x.end) break;\n    if (a === b || b <= cursor) continue;\n    if (a - cursor >= x.minimum) free.push([cursor, a]);\n    cursor = b;\n  }\n  if (x.end - cursor >= x.minimum) free.push([cursor, x.end]);\n  return free;\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Find and repair the carton packing function solve. It gets {capacity, lines}, with a positive integer carton capacity in units and an ordered array of {sku, qty} lines. Each qty is a nonnegative integer. Fill one carton at a time in line order, splitting a line across as many cartons as needed. Skip zero quantities. Keep pieces of separate lines distinct even when their SKUs match. Return an array of cartons, each an array of {sku, qty} pieces. Include the last partly filled carton if there is one and never emit an empty carton. Leave the input unchanged. Save your fix and then run the tests.",
+    "files": {
+      "warehouse/pick.js": "export function pickCount(lines) {\n  return lines.reduce((total, line) => total + line.qty, 0);\n}",
+      "shipping/label.js": "export function cartonLabel(order, number) {\n  return order.reference + '-' + number;\n}",
+      "shipping/carriers.js": "export function carriersForZone(carriers, zone) {\n  return carriers.filter(c => c.zones.includes(zone));\n}",
+      "warehouse/pack.js": "function solve(x) {\n  const cartons = [];\n  let current = [];\n  let used = 0;\n  for (const line of x.lines) {\n    if (used + line.qty > x.capacity) {\n      cartons.push(current);\n      current = [];\n      used = 0;\n    }\n    current.push(line);\n    used += line.qty;\n  }\n  if (current.length) cartons.push(current);\n  return cartons;\n}"
+    },
+    "file": "warehouse/pack.js",
+    "publicTests": [
+      {"input":{"capacity":5,"lines":[{"sku":"A","qty":3},{"sku":"B","qty":4}]},"expected":[[{"sku":"A","qty":3},{"sku":"B","qty":2}],[{"sku":"B","qty":2}]],"preserveInput":true},
+      {"input":{"capacity":4,"lines":[{"sku":"A","qty":1},{"sku":"B","qty":3},{"sku":"C","qty":2}]},"expected":[[{"sku":"A","qty":1},{"sku":"B","qty":3}],[{"sku":"C","qty":2}]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"capacity":6,"lines":[]},"expected":[],"preserveInput":true},
+      {"input":{"capacity":3,"lines":[{"sku":"X","qty":0},{"sku":"Z","qty":0}]},"expected":[],"preserveInput":true},
+      {"input":{"capacity":2,"lines":[{"sku":"M","qty":7}]},"expected":[[{"sku":"M","qty":2}],[{"sku":"M","qty":2}],[{"sku":"M","qty":2}],[{"sku":"M","qty":1}]],"preserveInput":true},
+      {"input":{"capacity":3,"lines":[{"sku":"M","qty":6},{"sku":"M","qty":0}]},"expected":[[{"sku":"M","qty":3}],[{"sku":"M","qty":3}]],"preserveInput":true},
+      {"input":{"capacity":8,"lines":[{"sku":"L","qty":3},{"sku":"L","qty":2},{"sku":"L","qty":4}]},"expected":[[{"sku":"L","qty":3},{"sku":"L","qty":2},{"sku":"L","qty":3}],[{"sku":"L","qty":1}]],"preserveInput":true},
+      {"input":{"capacity":1,"lines":[{"sku":"P","qty":2},{"sku":"Q","qty":1}]},"expected":[[{"sku":"P","qty":1}],[{"sku":"P","qty":1}],[{"sku":"Q","qty":1}]],"preserveInput":true},
+      {"input":{"capacity":4,"lines":[{"sku":"R","qty":2},{"sku":"S","qty":7},{"sku":"T","qty":3}]},"expected":[[{"sku":"R","qty":2},{"sku":"S","qty":2}],[{"sku":"S","qty":4}],[{"sku":"S","qty":1},{"sku":"T","qty":3}]],"preserveInput":true},
+      {"input":{"capacity":5,"lines":[{"sku":"X","qty":0},{"sku":"Y","qty":5},{"sku":"Z","qty":0},{"sku":"W","qty":1}]},"expected":[[{"sku":"Y","qty":5}],[{"sku":"W","qty":1}]],"preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const cartons = [];\n  let room = 0;\n  for (const { sku, qty } of x.lines) {\n    let left = qty;\n    while (left > 0) {\n      if (room === 0) {\n        cartons.push([]);\n        room = x.capacity;\n      }\n      const amount = Math.min(left, room);\n      cartons[cartons.length - 1].push({ sku, qty: amount });\n      left -= amount;\n      room -= amount;\n    }\n  }\n  return cartons;\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Our updater sometimes selects an older release. Locate and fix the release tag picker, solve. Run the failing test before your first edit. Input is {major, tags}, where major is a nonnegative integer and tags is an array of strings. Only accept whole strings of the form vMAJOR.MINOR.PATCH with a lowercase v and exactly three ASCII decimal integers. No leading zeros except for zero itself, no spaces, suffixes or other extras. Each component of a valid tag fits in a JS safe integer. From tags matching the requested major, return the original tag with the highest numeric minor, breaking ties by highest numeric patch. Return null if none qualify. Keep the input intact. Save the repair, then run the tests again.",
+    "files": {
+      "release/archive.js": "export function archiveName(tag, platform) {\n  return 'tools-' + tag + '-' + platform + '.tar.gz';\n}",
+      "release/assets.js": "export function matchingAssets(assets, platform) {\n  return assets.filter(asset => asset.platform === platform);\n}",
+      "cli/output.js": "export function title(product, installed) {\n  return product + ' (' + installed + ')';\n}",
+      "release/select.js": "function solve(x) {\n  const prefix = 'v' + x.major + '.';\n  const tags = x.tags.filter(tag => tag.startsWith(prefix));\n  return tags.sort().pop() || null;\n}"
+    },
+    "file": "release/select.js",
+    "publicTests": [
+      {"input":{"major":2,"tags":["v2.9.7","v2.10.0","v3.0.1"]},"expected":"v2.10.0","preserveInput":true},
+      {"input":{"major":1,"tags":["v1.0.0","v1.1.2","v2.0.0"]},"expected":"v1.1.2","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"major":0,"tags":[]},"expected":null,"preserveInput":true},
+      {"input":{"major":5,"tags":["v5.2.9","v5.2.11","v5.2.100","v5.2.89"]},"expected":"v5.2.100","preserveInput":true},
+      {"input":{"major":1,"tags":["v11.9.0","v01.4.0","1.0.0","V1.0.1","v1.2","v1.2.3.4"]},"expected":null,"preserveInput":true},
+      {"input":{"major":0,"tags":["v0.0.0","v0.0.1-rc.1","v0.1.0+build","v0.3.0 "]},"expected":"v0.0.0","preserveInput":true},
+      {"input":{"major":2,"tags":["v2.09.0","v2.3.01","v2.3.0","v2.2.999"]},"expected":"v2.3.0","preserveInput":true},
+      {"input":{"major":4,"tags":["v4.7.0","v4.7.0","v4.6.9007199254740991"]},"expected":"v4.7.0","preserveInput":true},
+      {"input":{"major":10,"tags":[" v10.2.1","v10.2.2\n","v10.3.-2","v10.x.0","v10.1.1"]},"expected":"v10.1.1","preserveInput":true},
+      {"input":{"major":7,"tags":["v7.1000000.1","v7.1000000.2","v7.999999.99","v8.0.1"]},"expected":"v7.1000000.2","preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const release = /^v(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$/;\n  let best = null;\n  let minor = -1;\n  let patch = -1;\n  for (const tag of x.tags) {\n    const parts = release.exec(tag);\n    if (!parts || Number(parts[1]) !== x.major) continue;\n    const m = Number(parts[2]);\n    const p = Number(parts[3]);\n    if (m > minor || (m === minor && p > patch)) {\n      best = tag;\n      minor = m;\n      patch = p;\n    }\n  }\n  return best;\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Please track down and fix solve in our build scheduler. The input is an array of jobs with unique string ids and a needs array of prerequisite ids. Schedule jobs in rounds. Each round includes every remaining job whose prerequisites all finished in earlier rounds. Return an array of rounds, each an array of job ids in their original input order. Repeated prerequisites have the same effect as one. If any job can't be scheduled because of a cycle or an unknown prerequisite, return null for the entire plan. Empty input yields []. Don't change the job data. Save the corrected function and run the tests after saving.",
+    "files": {
+      "build/log.js": "export function logLine(job, message) {\n  return '[' + job.id + '] ' + message;\n}",
+      "build/status.js": "export function hasFailures(results) {\n  return results.some(result => result.exitCode !== 0);\n}",
+      "cli/flags.js": "export function verbose(args) {\n  return args.includes('--verbose');\n}",
+      "build/schedule.js": "function solve(x) {\n  const rounds = [];\n  const slot = new Map();\n  for (const job of x) {\n    let round = 0;\n    for (const id of job.needs) {\n      round = Math.max(round, (slot.get(id) ?? -1) + 1);\n    }\n    if (!rounds[round]) rounds[round] = [];\n    rounds[round].push(job.id);\n    slot.set(job.id, round);\n  }\n  return rounds;\n}"
+    },
+    "file": "build/schedule.js",
+    "publicTests": [
+      {"input":[{"id":"publish","needs":["test"]},{"id":"test","needs":["compile"]},{"id":"compile","needs":[]}],"expected":[["compile"],["test"],["publish"]],"preserveInput":true},
+      {"input":[{"id":"lint","needs":[]},{"id":"build","needs":[]},{"id":"test","needs":["build"]}],"expected":[["lint","build"],["test"]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"id":"a","needs":["b"]},{"id":"b","needs":["a"]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"lint","needs":[]},{"id":"copy","needs":["copy"]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"run","needs":["setup","config"]},{"id":"setup","needs":[]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"c","needs":["b","b"]},{"id":"b","needs":[]},{"id":"a","needs":["b"]}],"expected":[["b"],["c","a"]],"preserveInput":true},
+      {"input":[{"id":"d","needs":["b","c"]},{"id":"b","needs":["a"]},{"id":"a","needs":[]},{"id":"c","needs":["a"]},{"id":"e","needs":[]}],"expected":[["a","e"],["b","c"],["d"]],"preserveInput":true},
+      {"input":[{"id":"init","needs":[]},{"id":"x","needs":["init","z"]},{"id":"y","needs":["x"]},{"id":"z","needs":["y"]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"10","needs":[]},{"id":"2","needs":[]},{"id":"upload","needs":["10","2","stage"]},{"id":"stage","needs":["2"]},{"id":"lint","needs":["10"]}],"expected":[["10","2"],["stage","lint"],["upload"]],"preserveInput":true}
+    ],
+    "reference": "function solve(x) {\n  const rounds = [];\n  const done = new Set();\n  while (done.size < x.length) {\n    const ready = [];\n    for (const job of x) {\n      if (!done.has(job.id) && job.needs.every(id => done.has(id))) {\n        ready.push(job.id);\n      }\n    }\n    if (ready.length === 0) return null;\n    rounds.push(ready);\n    for (const id of ready) done.add(id);\n  }\n  return rounds;\n}"
+  }
+]

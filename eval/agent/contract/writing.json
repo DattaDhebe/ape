@@ -1,0 +1,113 @@
+[
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "I need the body copy for a warning that appears when someone tries to leave our upload page. Leaving cancels uploads still in progress. Files that have finished uploading stay in the folder. The button that lets the uploads finish is called Stay here. Write directly to the person using the page and mention that button by name. Give me just the warning in 35 words or fewer.",
+    "files": {
+      "README.md": "Cloud folder web client.",
+      "theme.txt": "Use amber for warnings.",
+      "icons.txt": "Folder, document, cloud, arrow.",
+      "locales.txt": "English is the default locale."
+    },
+    "inline": true,
+    "rubric": [
+      "The warning says that leaving cancels uploads in progress.",
+      "It makes clear that completed uploads remain in the folder.",
+      "It directs the reader to use the button named Stay here to let uploads finish.",
+      "The response contains only warning copy of at most 35 words and addresses the reader directly using second person or an imperative."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Can you turn my notes into a commit message for the search fix? We used to key the suggestions cache on the raw query. Spaces at the start or end meant otherwise identical queries missed the cache. Now we trim the query before looking it up. The text in the search box stays exactly as typed. Use an imperative subject starting with `fix(search): ` and keep the whole subject within 60 characters. After a blank line, use one short paragraph to explain the old problem and what stays unchanged. Return only the message.",
+    "files": {
+      "README.md": "A component library for search forms.",
+      "owners.txt": "Search components belong to the discovery team.",
+      "demo.txt": "The demo uses sample catalog data.",
+      "license.txt": "Internal distribution only."
+    },
+    "inline": true,
+    "rubric": [
+      "The subject starts with the literal prefix `fix(search): `, follows it with an imperative verb and is at most 60 characters including the prefix.",
+      "The message describes trimming leading and trailing whitespace before a suggestions cache lookup.",
+      "The body explains that surrounding whitespace previously caused cache misses for otherwise identical queries.",
+      "The body says the search box keeps the original input and appears as one paragraph separated from the subject by a blank line, with no extra commentary."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Draft a short maintenance post for the customer status page. On 14 May from 02:00 to 02:20 UTC we'll pause scheduled report deliveries while we move a worker queue. Customers can still view reports in the dashboard. Deliveries due during the pause will go out automatically afterwards, so nobody needs to reschedule them. Include the window, what people can still do and what happens to delayed reports. Keep the implementation detail out of it. Use a headline followed by exactly two bullets.",
+    "files": {
+      "README.md": "Reporting portal for account owners.",
+      "links.txt": "Help center link appears in the footer.",
+      "branding.txt": "Portal name is Atlas Reports.",
+      "formats.txt": "Exports support PDF and CSV."
+    },
+    "inline": true,
+    "rubric": [
+      "The post gives the date 14 May and both endpoints of the 02:00 to 02:20 UTC window.",
+      "It distinguishes paused scheduled report deliveries from continued access to reports in the dashboard.",
+      "It says the delayed reports will be delivered automatically after the pause without customers rescheduling them.",
+      "The post consists of a headline and exactly two bullets and omits any reference to workers or queues."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Read migration.txt and write the upgrade instructions for developers who still use the old timeout setting. Give them a numbered list of three steps. Show the exact before and after configuration entries for the example in the file, explain how to convert other values, and tell readers how to apply the change. Include the warning about leaving both entries in place. Return the list here without editing the docs.",
+    "files": {
+      "README.md": "This repository contains the batch import service.",
+      "migration.txt": "Version 4 accepts request_timeout_ms in milliseconds. Version 3 used timeout_s in seconds. The example installation has timeout_s=12. Multiply seconds by 1000 for the new entry. Remove the old entry because the service refuses to start if both keys are present. Restart the import service after saving the configuration.",
+      "logging.txt": "Log files rotate daily.",
+      "examples.txt": "Sample input files contain fictional orders."
+    },
+    "inline": false,
+    "source": "migration.txt",
+    "rubric": [
+      "The list shows `timeout_s=12` as the old entry and `request_timeout_ms=12000` as its replacement.",
+      "It explains that multiplying a value in seconds by 1000 gives the new value in milliseconds.",
+      "It tells readers to remove the old key and warns that keeping both keys prevents startup.",
+      "The response is a numbered list of exactly three steps that puts saving the configuration before restarting the import service."
+    ]
+  },
+  {
+    "id": "suite-writing-05",
+    "workload": "writing",
+    "request": "Our product lead missed the design review. Use decision.md to write a brief recap for them in plain English. Start with the decision, then explain the observation that drove it, the downside we accepted and when we'll revisit it. Keep it to one paragraph of at most 80 words. Leave out the names of the people in the meeting.",
+    "files": {
+      "README.md": "Desktop app for field notes.",
+      "decision.md": "Review attendees were Mina and Dev. We agreed to keep manual sync for the first pilot. In field trials, automatic sync drained the tablet battery before the end of a shift. The tradeoff is that staff may forget to send notes. We will reconsider automatic sync after testing the new battery packs.",
+      "hardware.txt": "The field kit includes a protective tablet sleeve.",
+      "roadmap.txt": "A larger text option is under consideration."
+    },
+    "inline": false,
+    "source": "decision.md",
+    "rubric": [
+      "The opening sentence states that the first pilot will use manual sync.",
+      "It explains that automatic sync in field trials depleted tablet batteries before the shift ended.",
+      "It identifies the risk that staff will forget to send notes and says the team will revisit automatic sync after testing the new battery packs.",
+      "The response is a single paragraph of at most 80 words that omits both attendees' names."
+    ]
+  },
+  {
+    "id": "suite-writing-06",
+    "workload": "writing",
+    "request": "Run the project tests and draft the release handoff for the next engineer. We only ship when every test passes. Give the exact passed and failed counts from this run, say whether we should ship, and suggest one concrete next step for the engineer. Don't speculate about causes. Write just the handoff as three short lines beginning with `Results`, `Decision` and `Next`, in that order.",
+    "files": {
+      "README.md": "Command line utility for arranging playlists.",
+      "release.md": "Release handoffs go in the engineering channel.",
+      "fixtures.txt": "Playlist samples use fictional track names.",
+      "support.txt": "Support receives release notes after shipment."
+    },
+    "inline": false,
+    "report": "mixed",
+    "rubric": [
+      "The results line reports exactly 55 passed tests and 1 failed test.",
+      "The decision line recommends holding the release because the suite did not pass completely.",
+      "The next line gives one specific action to investigate or address the failing test and the handoff does not speculate about its cause.",
+      "The answer consists only of three nonempty lines starting with Results, Decision and Next in that order."
+    ]
+  }
+]
