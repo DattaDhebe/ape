@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run the project tests before changing freight/net.js. Our crate totals go wrong when a recorded gross weight is below the empty weight. Subtract the empty weight from the gross for each crate, count a negative result as zero, and sum those individual net weights. Leave the input unchanged. Save the fix and run the tests again.",
+    "files": {
+      "docs/weighing.md": "# Packing slips\n\nThe export records gross and empty weights in whole grams for every crate.\n",
+      "labels.json": "{\"net\":\"Contents (g)\"}\n",
+      "depots.txt": "South quay\nInland terminal\n",
+      "freight/net.js": "function solve(crates) {\n  let total = 0;\n  for (const crate of crates) {\n    total += crate.gross - crate.empty;\n  }\n  return Math.max(0, total);\n}\n"
+    },
+    "file": "freight/net.js",
+    "publicTests": [
+      {"input":[{"gross":2300,"empty":250},{"gross":110,"empty":160}],"expected":2050,"preserveInput":true},
+      {"input":[{"gross":2000,"empty":300},{"gross":480,"empty":70}],"expected":2110,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[{"gross":0,"empty":45}],"expected":0,"preserveInput":true},
+      {"input":[{"gross":12,"empty":12},{"gross":9,"empty":0}],"expected":9,"preserveInput":true},
+      {"input":[{"gross":0,"empty":900},{"gross":24,"empty":2}],"expected":22,"preserveInput":true},
+      {"input":[{"gross":2,"empty":4},{"gross":7,"empty":4},{"gross":1,"empty":5},{"gross":35,"empty":30}],"expected":8,"preserveInput":true},
+      {"input":[{"gross":10,"empty":8},{"gross":100,"empty":120},{"gross":100,"empty":80}],"expected":22,"preserveInput":true},
+      {"input":[{"gross":7700,"empty":0}],"expected":7700,"preserveInput":true},
+      {"input":[{"gross":12,"empty":13},{"gross":6,"empty":29}],"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(crates) {\n  let total = 0;\n  for (const crate of crates) {\n    total += Math.max(0, crate.gross - crate.empty);\n  }\n  return Math.max(0, total);\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix invites/personalize.js. Every occurrence of %name% in an invitation should be replaced by the literal guest name in one pass. Match case exactly and keep dollar signs and any placeholder text in the name as typed. Preserve the input object, save the change and run the project tests afterward.",
+    "files": {
+      "docs/editor.md": "# Invitations\n\nA guest name and a template are strings. An empty name is allowed for an unclaimed seat.\n",
+      "languages.txt": "English\nFrench\n",
+      "assets/print.json": "{\"paper\":\"A5\",\"orientation\":\"portrait\"}\n",
+      "invites/personalize.js": "function solve(input) {\n  const { template, name } = input;\n  return template.replace('%name%', name);\n}\n"
+    },
+    "file": "invites/personalize.js",
+    "publicTests": [
+      {"input":{"template":"Hello %name%! Seat for %name%.","name":"Sam"},"expected":"Hello Sam! Seat for Sam.","preserveInput":true},
+      {"input":{"template":"Welcome, %name%.","name":"Mai"},"expected":"Welcome, Mai.","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"template":"","name":"Zoe"},"expected":"","preserveInput":true},
+      {"input":{"template":"%Name% / %NAME% / %name%","name":"Ivy"},"expected":"%Name% / %NAME% / Ivy","preserveInput":true},
+      {"input":{"template":"%name%%name%","name":"Jo"},"expected":"JoJo","preserveInput":true},
+      {"input":{"template":"Name: %name%\nBadge: %name%","name":""},"expected":"Name: \nBadge: ","preserveInput":true},
+      {"input":{"template":"%name% booked","name":"$&"},"expected":"$& booked","preserveInput":true},
+      {"input":{"template":"%name% and %name%","name":"%name% Jr"},"expected":"%name% Jr and %name% Jr","preserveInput":true},
+      {"input":{"template":"No guest listed.","name":"$$"},"expected":"No guest listed.","preserveInput":true},
+      {"input":{"template":"<%name%>","name":"$$"},"expected":"<$$>","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { template, name } = input;\n  return template.split('%name%').join(name);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "The sync client waits too long on its first retry. Run the project tests before editing sync/backoff.js. Retry numbers start at one. Start with the base delay, double it for each later retry and cap every delay at the limit, including the first. Keep the input intact, save the repair, then rerun the tests.",
+    "files": {
+      "docs/client.md": "# Retry settings\n\nRetries range from 1 to 20. Base and limit are whole milliseconds from 0 to 60000.\n",
+      "ui/messages.json": "{\"busy\":\"Waiting to reconnect\"}\n",
+      "support.txt": "Queued uploads survive a client restart.\n",
+      "sync/backoff.js": "function solve(settings) {\n  const { retry, base, limit } = settings;\n  const delay = base * 2 ** retry;\n  return Math.min(delay, limit);\n}\n"
+    },
+    "file": "sync/backoff.js",
+    "publicTests": [
+      {"input":{"retry":1,"base":150,"limit":5000},"expected":150,"preserveInput":true},
+      {"input":{"retry":8,"base":500,"limit":4000},"expected":4000,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"retry":2,"base":600,"limit":1800},"expected":1200,"preserveInput":true},
+      {"input":{"retry":3,"base":10,"limit":40},"expected":40,"preserveInput":true},
+      {"input":{"retry":1,"base":51,"limit":40},"expected":40,"preserveInput":true},
+      {"input":{"retry":5,"base":34,"limit":500},"expected":500,"preserveInput":true},
+      {"input":{"retry":7,"base":5,"limit":900},"expected":320,"preserveInput":true},
+      {"input":{"retry":1,"base":0,"limit":20},"expected":0,"preserveInput":true},
+      {"input":{"retry":20,"base":2,"limit":60000},"expected":60000,"preserveInput":true},
+      {"input":{"retry":4,"base":30,"limit":0},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(settings) {\n  const { retry, base, limit } = settings;\n  const delay = base * 2 ** (retry - 1);\n  return Math.min(delay, limit);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our fabric cutting list keeps putting short pieces ahead of longer ones. Find and fix the selection code so it returns up to the requested limit of lengths, longest first by numeric value. Keep duplicate pieces, return an empty array for a zero limit and leave the input untouched. Save your changes and run the project tests after saving.",
+    "files": {
+      "stock/guide.md": "Each length is a positive whole number of millimetres. The display limit is a nonnegative integer.\n",
+      "ui/options.json": "{\"units\":\"mm\",\"view\":\"cutting list\"}\n",
+      "notes/loom.txt": "Rolls are stored on the west wall.\n",
+      "cutting/longest.js": "function solve(order) {\n  const sorted = order.lengths.slice().sort().reverse();\n  return sorted.slice(0, order.limit);\n}\n"
+    },
+    "file": "cutting/longest.js",
+    "publicTests": [
+      {"input":{"lengths":[75,120,8,60],"limit":2},"expected":[120,75],"preserveInput":true},
+      {"input":{"lengths":[30,90,40],"limit":2},"expected":[90,40],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"lengths":[10,10,5,9],"limit":3},"expected":[10,10,9],"preserveInput":true},
+      {"input":{"lengths":[],"limit":3},"expected":[],"preserveInput":true},
+      {"input":{"lengths":[42,120],"limit":0},"expected":[],"preserveInput":true},
+      {"input":{"lengths":[1200,9,98,121],"limit":7},"expected":[1200,121,98,9],"preserveInput":true},
+      {"input":{"lengths":[7],"limit":1},"expected":[7],"preserveInput":true},
+      {"input":{"lengths":[800,1000,1000,800],"limit":2},"expected":[1000,1000],"preserveInput":true},
+      {"input":{"lengths":[900,12,10,2],"limit":4},"expected":[900,12,10,2],"preserveInput":true},
+      {"input":{"lengths":[11,101,1001],"limit":1},"expected":[1001],"preserveInput":true}
+    ],
+    "reference": "function solve(order) {\n  const sorted = order.lengths.slice().sort((a, b) => b - a);\n  return sorted.slice(0, order.limit);\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run the project tests before editing anything. Fix the lighting console's channel filter. A channel qualifies only when its flags include every bit in the required mask. Extra bits are fine, and a zero mask should select everything. Return the matching channel IDs in their original order. Preserve the input, save the fix and run the tests again.",
+    "files": {
+      "manual/lighting.md": "# Channels\n\nIDs are strings. Flags and the required mask are unsigned eight-bit integers.\n",
+      "presets.json": "{\"scene\":\"matinee\"}\n",
+      "notes/power.txt": "Switch off the lamps after rehearsal.\n",
+      "console/channels.js": "function solve(input) {\n  const { channels, required } = input;\n  return channels.filter(channel => (channel.flags & required) !== 0)\n    .map(channel => channel.id);\n}\n"
+    },
+    "file": "console/channels.js",
+    "publicTests": [
+      {"input":{"required":3,"channels":[{"id":"A","flags":1},{"id":"B","flags":3},{"id":"C","flags":2}]},"expected":["B"],"preserveInput":true},
+      {"input":{"required":4,"channels":[{"id":"Blue","flags":0},{"id":"Red","flags":12}]},"expected":["Red"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"required":0,"channels":[{"id":"L","flags":0},{"id":"B","flags":222},{"id":"A","flags":1}]},"expected":["L","B","A"],"preserveInput":true},
+      {"input":{"required":0,"channels":[]},"expected":[],"preserveInput":true},
+      {"input":{"required":255,"channels":[{"id":"Gold","flags":127},{"id":"Mint","flags":255}]},"expected":["Mint"],"preserveInput":true},
+      {"input":{"required":129,"channels":[{"id":"Spot","flags":131},{"id":"Side","flags":1},{"id":"Back","flags":128},{"id":"Main","flags":129}]},"expected":["Spot","Main"],"preserveInput":true},
+      {"input":{"required":5,"channels":[{"id":"5","flags":2},{"id":"1","flags":4},{"id":"9","flags":9}]},"expected":[],"preserveInput":true},
+      {"input":{"required":128,"channels":[{"id":"R","flags":255},{"id":"G","flags":128},{"id":"B","flags":127}]},"expected":["R","G"],"preserveInput":true},
+      {"input":{"required":6,"channels":[{"id":"Z","flags":14},{"id":"P","flags":15},{"id":"D","flags":6}]},"expected":["Z","P","D"],"preserveInput":true},
+      {"input":{"required":32,"channels":[]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { channels, required } = input;\n  return channels.filter(channel => (channel.flags & required) === required)\n    .map(channel => channel.id);\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our change dispenser overcounts small coins when the refund needs several large ones. Find the bug and fix it. Use as many 25-cent quarters as fit, then 10-cent dimes, 5-cent nickels and 1-cent pennies in that order. Return all four counts in the existing object, including zeros. Keep the input unchanged, save your fix and run the project tests afterward.",
+    "files": {
+      "manual/refunds.md": "# Coin refunds\n\nRefunds are nonnegative whole cents. Quarters are 25 cents, dimes 10, nickels 5 and pennies 1. The dispenser has enough of each.\n",
+      "receipt.txt": "Keep your receipt for thirty days.\n",
+      "terminal.json": "{\"mode\":\"self-service\"}\n",
+      "kiosk/change.js": "function solve(refund) {\n  let remaining = refund.cents;\n  const counts = {};\n  for (const [name, value] of [['quarters', 25], ['dimes', 10], ['nickels', 5], ['pennies', 1]]) {\n    counts[name] = Math.floor(remaining / value);\n    if (counts[name]) remaining -= value;\n  }\n  return counts;\n}\n"
+    },
+    "file": "kiosk/change.js",
+    "publicTests": [
+      {"input":{"cents":67},"expected":{"quarters":2,"dimes":1,"nickels":1,"pennies":2},"preserveInput":true},
+      {"input":{"cents":43},"expected":{"quarters":1,"dimes":1,"nickels":1,"pennies":3},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"cents":0},"expected":{"quarters":0,"dimes":0,"nickels":0,"pennies":0},"preserveInput":true},
+      {"input":{"cents":4},"expected":{"quarters":0,"dimes":0,"nickels":0,"pennies":4},"preserveInput":true},
+      {"input":{"cents":5},"expected":{"quarters":0,"dimes":0,"nickels":1,"pennies":0},"preserveInput":true},
+      {"input":{"cents":24},"expected":{"quarters":0,"dimes":2,"nickels":0,"pennies":4},"preserveInput":true},
+      {"input":{"cents":25},"expected":{"quarters":1,"dimes":0,"nickels":0,"pennies":0},"preserveInput":true},
+      {"input":{"cents":75},"expected":{"quarters":3,"dimes":0,"nickels":0,"pennies":0},"preserveInput":true},
+      {"input":{"cents":99},"expected":{"quarters":3,"dimes":2,"nickels":0,"pennies":4},"preserveInput":true},
+      {"input":{"cents":141},"expected":{"quarters":5,"dimes":1,"nickels":1,"pennies":1},"preserveInput":true}
+    ],
+    "reference": "function solve(refund) {\n  let remaining = refund.cents;\n  const counts = {};\n  for (const [name, value] of [['quarters', 25], ['dimes', 10], ['nickels', 5], ['pennies', 1]]) {\n    counts[name] = Math.floor(remaining / value);\n    remaining -= counts[name] * value;\n  }\n  return counts;\n}\n"
+  }
+]

@@ -1,0 +1,345 @@
+{
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "template": [
+    {
+      "role": "system",
+      "count": 1
+    },
+    {
+      "role": "developer",
+      "count": 1
+    },
+    {
+      "role": "user",
+      "count": 1
+    },
+    {
+      "role": "system",
+      "count": 1
+    },
+    {
+      "role": "assistant",
+      "count": 1
+    },
+    {
+      "role": "tool",
+      "count": 1
+    }
+  ],
+  "rounds": [
+    {
+      "codex": {
+        "control": {
+          "input": 5600,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "role": {
+          "input": 1134,
+          "output": 2,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "project": {
+          "input": 1134,
+          "output": 2,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "task": {
+          "input": 600,
+          "output": 2,
+          "cacheRead": 5096,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "description": {
+          "input": 953,
+          "output": 2,
+          "cacheRead": 4743,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "property": {
+          "input": 953,
+          "output": 2,
+          "cacheRead": 4743,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "arguments": {
+          "input": 905,
+          "output": 2,
+          "cacheRead": 4791,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "read": {
+          "input": 372,
+          "output": 2,
+          "cacheRead": 5324,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "write": {
+          "input": 372,
+          "output": 2,
+          "cacheRead": 5324,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "check": {
+          "input": 301,
+          "output": 2,
+          "cacheRead": 5395,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      },
+      "claude": {
+        "control": {
+          "input": 2320,
+          "output": 2,
+          "cacheRead": 3,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "role": {
+          "input": 1395,
+          "output": 2,
+          "cacheRead": 1023,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "project": {
+          "input": 782,
+          "output": 2,
+          "cacheRead": 1637,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "task": {
+          "input": 782,
+          "output": 2,
+          "cacheRead": 1637,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "description": {
+          "input": 1215,
+          "output": 2,
+          "cacheRead": 1204,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "property": {
+          "input": 1176,
+          "output": 2,
+          "cacheRead": 1243,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "arguments": {
+          "input": 1176,
+          "output": 2,
+          "cacheRead": 1243,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "read": {
+          "input": 344,
+          "output": 2,
+          "cacheRead": 2075,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "write": {
+          "input": 344,
+          "output": 2,
+          "cacheRead": 2075,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "check": {
+          "input": 287,
+          "output": 2,
+          "cacheRead": 2132,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "lateSystem": {
+          "input": 392,
+          "output": 2,
+          "cacheRead": 2027,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      }
+    },
+    {
+      "claude": {
+        "lateSystem": {
+          "input": 2419,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "check": {
+          "input": 392,
+          "output": 2,
+          "cacheRead": 2027,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "write": {
+          "input": 287,
+          "output": 2,
+          "cacheRead": 2132,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "read": {
+          "input": 344,
+          "output": 2,
+          "cacheRead": 2075,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "arguments": {
+          "input": 344,
+          "output": 2,
+          "cacheRead": 2075,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "property": {
+          "input": 1176,
+          "output": 2,
+          "cacheRead": 1243,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "description": {
+          "input": 1215,
+          "output": 2,
+          "cacheRead": 1204,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "task": {
+          "input": 1176,
+          "output": 2,
+          "cacheRead": 1243,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "project": {
+          "input": 782,
+          "output": 2,
+          "cacheRead": 1637,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "role": {
+          "input": 1395,
+          "output": 2,
+          "cacheRead": 1023,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "control": {
+          "input": 686,
+          "output": 2,
+          "cacheRead": 1637,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      },
+      "codex": {
+        "check": {
+          "input": 5693,
+          "output": 2,
+          "cacheRead": 3,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "write": {
+          "input": 301,
+          "output": 2,
+          "cacheRead": 5395,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "read": {
+          "input": 372,
+          "output": 2,
+          "cacheRead": 5324,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "arguments": {
+          "input": 372,
+          "output": 2,
+          "cacheRead": 5324,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "property": {
+          "input": 905,
+          "output": 2,
+          "cacheRead": 4791,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "description": {
+          "input": 953,
+          "output": 2,
+          "cacheRead": 4743,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "task": {
+          "input": 953,
+          "output": 2,
+          "cacheRead": 4743,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "project": {
+          "input": 600,
+          "output": 2,
+          "cacheRead": 5096,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "role": {
+          "input": 1134,
+          "output": 2,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "control": {
+          "input": 1038,
+          "output": 2,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      }
+    }
+  ]
+}

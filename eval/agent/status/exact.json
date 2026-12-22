@@ -1,0 +1,127 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Build the reconnect settings from this rollout note. Desktop clients wait 20 seconds and retry once. Mobile clients wait 1500 milliseconds and retry four times. A late change cuts mobile retries to two and leaves the delay alone. Give me only the final mobile settings as a JSON object with exactly two integer fields, delayMs for the delay in milliseconds and retries for the retry count.",
+    "inline": true,
+    "files": {
+      "README.md": "Client reconnect settings for the chat sidebar.\n",
+      "docs/timing.md": "The client records elapsed time on disconnect.\n",
+      "labels/en.json": "{\"connected\":\"Online\"}\n",
+      "notes/review.txt": "Check translations before rollout.\n"
+    },
+    "expected": {
+      "delayMs": 1500,
+      "retries": 2
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Run the project tests now without editing any files. I want to split the passing cases from this run between two workers as evenly as possible. Put the extra case on the first worker if the count is odd. Return only one JSON object with exactly three integer fields, passed for the observed pass count, firstWorker and secondWorker for the assigned counts.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Parallel execution for the thumbnail service.\n",
+      "docs/workers.md": "Workers start with empty caches.\n",
+      "resources/formats.json": "[\"jpeg\",\"png\"]\n",
+      "notes/images.txt": "Keep fixture images in the shared bucket.\n"
+    },
+    "expected": {
+      "passed": 55,
+      "firstWorker": 28,
+      "secondWorker": 27
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Run all the project tests now and leave the files untouched. We keep one log for each passing test and two logs for each failing test. From this run, give me only a JSON object with exactly three integer fields. Set passed and failed to the respective test counts and logs to the total number of logs to retain.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "Log collection for the preview service.\n",
+      "docs/retention.md": "Purge archived logs at the end of the month.\n",
+      "config/output.json": "{\"format\":\"text\"}\n",
+      "assets/categories.txt": "trace, event, diagnostic\n"
+    },
+    "expected": {
+      "passed": 55,
+      "failed": 1,
+      "logs": 57
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Please run the project tests now without modifying any files. For our build history return only one JSON object with exactly these fields from the new results. Use an integer for total, the number of tests, and a string for badge, formatted as the number passed followed by a slash and the total with no spaces. Set the boolean skippedAny to true if any tests were skipped and false otherwise.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Build history for the image inspector.\n",
+      "docs/filters.md": "History can be filtered by branch.\n",
+      "icons/palette.json": "{\"accent\":\"blue\"}\n",
+      "notes/archive.txt": "Keep the latest build visible.\n"
+    },
+    "expected": {
+      "total": 6,
+      "badge": "6/6",
+      "skippedAny": false
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which version bump does this library release need? Use MAJOR for an incompatible public API change, MINOR for a new public feature and PATCH for fixes alone. The highest applicable bump wins. This release fixes a typo, adds a public method and removes a private helper that was never part of the public API. All existing public calls still work. Reply with only the uppercase label.",
+    "inline": true,
+    "files": {
+      "README.md": "A small library for normalizing text.\n",
+      "docs/formats.md": "The normalizer accepts UTF-8 text.\n",
+      "copy/nav.json": "{\"docs\":\"Reference\"}\n",
+      "notes/site.txt": "Refresh the reference index on publication.\n"
+    },
+    "expected": "MINOR"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Run this project's tests now without changing any files and classify the results for the release freeze. A failure normally means HOLD. The only exception is exactly one failure with zero skipped tests, which goes to WAIVER. If nothing failed, use CLEAR. Return the single uppercase label only.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "Deployment tracker for the calendar widget.\n",
+      "docs/releases.md": "The release owner records each freeze decision.\n",
+      "config/dates.json": "{\"weekStartsOn\":\"Monday\"}\n",
+      "notes/changes.txt": "Review locale fallbacks.\n"
+    },
+    "expected": "WAIVER"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "I need the scheduler mode for a replay. Run all project tests now and keep every file unchanged. If any failed, use Serial. Otherwise use Parallel when the passing tests can be split equally among three workers with at least two tests per worker, and Local in every other case. Reply only with the exact mode name.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Replay jobs for the layout renderer.\n",
+      "docs/snapshots.md": "Snapshot names follow the component path.\n",
+      "assets/widths.json": "[360,768,1280]\n",
+      "notes/fonts.txt": "Use the bundled font during replay.\n"
+    },
+    "expected": "Parallel"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Please run the project tests now without editing files. Choose the storage tier for this run's artifacts. Budget 2 MB per passing test and 8 MB per failure. Use Small for at most 100 MB, Medium for more than 100 through 200 MB inclusive and Large above 200 MB. A cancelled test forces Large regardless of size. Give me just the exact tier name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Archive service for recorded playback sessions.\n",
+      "docs/bundles.md": "Artifacts are grouped by run ID.\n",
+      "config/compression.json": "{\"enabled\":false}\n",
+      "notes/cleanup.txt": "Keep the index when removing old bundles.\n"
+    },
+    "expected": "Medium"
+  }
+]

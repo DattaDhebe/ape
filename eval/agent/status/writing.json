@@ -1,0 +1,77 @@
+[
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Draft a migration tip for developers who use our API client. Tell them to replace the timeoutMs option with timeoutSeconds in version 4. Show how to express the old value of 2500 milliseconds in seconds. Remind them that version 3 still uses timeoutMs. Use at most 40 words.",
+    "inline": true,
+    "files": {
+      "README.md": "A small API client for desktop applications.\n",
+      "docs/events.md": "Listeners receive a copy of each event.\n",
+      "assets/themes.json": "{\"default\":\"light\"}\n",
+      "notes/examples.txt": "Use the sandbox endpoint in examples.\n"
+    },
+    "rubric": [
+      "The tip tells developers to replace timeoutMs with timeoutSeconds in version 4, preserving the spelling and case of both option names.",
+      "It gives 2.5 seconds as the new value for the old timeout, allowing an equivalent numeric expression assigned to timeoutSeconds.",
+      "It explains that version 3 still uses timeoutMs.",
+      "The entire response contains at most 40 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run this project's tests now without editing files. Write a scheduling note to QA about this run. We need three minutes to review each passing test and have a 20-minute slot. Include the pass count, the total review time and whether the slot is long enough. Keep the note under 30 words.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This utility batches image uploads.\n",
+      "docs/review.md": "A reviewer signs off on each batch.\n",
+      "config/uploads.json": "{\"format\":\"png\"}\n",
+      "notes/archive.txt": "Older batches are archived by month.\n"
+    },
+    "rubric": [
+      "The note reports six passing tests.",
+      "It gives 18 minutes as the total review time.",
+      "It says the review fits in the slot, including an equivalent statement that two minutes remain.",
+      "The entire response contains fewer than 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Run the current project tests and leave all files untouched. Draft a comment for our pull request reviewers about this run. Give the total test count and say whether every test passed. If they all passed, ask for a manual keyboard navigation check. Otherwise ask for the failures to be investigated. Use exactly two bullets and no other text.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "A searchable catalogue of keyboard shortcuts.\n",
+      "docs/search.md": "Search ignores capitalization.\n",
+      "locales/en.json": "{\"filter\":\"Filter shortcuts\"}\n",
+      "notes/tags.txt": "Tags are grouped by application.\n"
+    },
+    "rubric": [
+      "The comment identifies 55 as the total number of tests in this run.",
+      "It makes clear that all tests passed.",
+      "It asks reviewers to check keyboard navigation manually and does not request an investigation of failures.",
+      "The response consists of exactly two bullet points with no other text."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Please run all project tests now without changing any files. A teammate thinks every test passed. Draft a reply that confirms or corrects that claim using the actual pass count and failure count. Ask the teammate to take ownership of any failing test. Leave out file paths and stack traces.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A browser editor for shared snippets.\n",
+      "docs/labels.md": "Labels can be attached to multiple snippets.\n",
+      "config/panel.json": "{\"dock\":\"left\"}\n",
+      "notes/history.txt": "Show recent changes first.\n"
+    },
+    "rubric": [
+      "The reply reports 55 passing tests.",
+      "It corrects the teammate's claim by communicating that one test failed.",
+      "It asks the teammate to take responsibility for the failing test, allowing a request to investigate or fix it personally.",
+      "The response contains no file paths or stack traces."
+    ]
+  }
+]
