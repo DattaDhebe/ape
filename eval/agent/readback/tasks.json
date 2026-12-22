@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Update the passenger count for harbor shuttle 0098 from this dispatch note. We had 24 bookings, three cancellations and four people who boarded from the standby line. Everyone with a remaining booking boarded. The shuttle has 26 passenger seats. Reply with just a JSON object with exactly three fields. Give shuttle as a four-digit string, aboard as the integer passenger count and full as a boolean indicating whether all seats are occupied.",
+    "inline": true,
+    "files": {
+      "README.md": "The harbor desk posts departures and boarding updates here.\n",
+      "docs/docks.md": "South pier serves the island route on weekends.\n",
+      "src/berth.js": "function berthLabel(number) { return 'Pier ' + number; }\n",
+      "assets/routes.txt": "Island, Lighthouse, Market\n"
+    },
+    "expected": {
+      "shuttle": "0098",
+      "aboard": 25,
+      "full": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Please run the whole project test suite now without editing files. For our runner budget, charge 90 seconds once for startup and 12 seconds for each individual test, regardless of outcome. Ignore actual timings. Return only one JSON object with exactly three integer fields. Put the number of tests in tests, the total seconds charged in charged and the balance of our 180 seconds after this run in remaining.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This dashboard tracks machines at a community print shop.\n",
+      "docs/jobs.md": "The job list shows the printer and the requested stock.\n",
+      "config/paper.json": "{\"default\":\"A4\"}\n",
+      "notes/ink.txt": "List ink cartridges by manufacturer.\n"
+    },
+    "expected": {
+      "tests": 6,
+      "charged": 162,
+      "remaining": 18
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Run every test in this project now. Keep all files unchanged. For the audit export we assign one consecutive serial number to each test result. The first result of this run gets 0440. Send just a JSON object with exactly three fields. Use count for the integer number of results, last for the last serial used and next for the first unused serial after this run. Both serials must be four-digit strings.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This catalog tracks equipment loans for a makerspace.\n",
+      "docs/loans.md": "A member can renew a loan from the equipment list.\n",
+      "src/tag.js": "function assetTag(id) { return 'EQ-' + String(id).padStart(5, '0'); }\n",
+      "assets/categories.txt": "Optics, Measuring, Woodworking\n"
+    },
+    "expected": {
+      "count": 55,
+      "last": "0494",
+      "next": "0495"
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Run the project's full tests now without changing anything. Last night's run had 51 passes and three failures. Give me only a JSON object with exactly these three fields comparing the new run with last night. Use integer passDelta and failDelta for the new counts minus the old counts. Set the boolean improved to true only if passes increased and failures decreased.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A reading tracker records the books in each classroom.\n",
+      "docs/teachers.md": "Teachers can share a reading list by grade.\n",
+      "config/covers.json": "{\"thumbnailWidth\":120}\n",
+      "notes/series.txt": "Keep series together when sorting by title.\n"
+    },
+    "expected": {
+      "passDelta": 4,
+      "failDelta": -2,
+      "improved": true
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which conveyor should take this parcel? Its sides measure 40, 25 and 35 cm and it weighs 8 kg. Use Freight if it weighs over 8 kg or any side is longer than 50 cm. For all other parcels use Compact when the sum of the three sides is under 100 cm and Regular otherwise. Reply with only the conveyor name.",
+    "inline": true,
+    "files": {
+      "README.md": "The sorting desk prints labels for outgoing parcels.\n",
+      "docs/labels.md": "Place the destination above the barcode.\n",
+      "config/printer.json": "{\"orientation\":\"landscape\"}\n",
+      "notes/returns.txt": "Returned packages go to the counter by the entrance.\n"
+    },
+    "expected": "Regular"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Run the entire test suite for this project now and leave the files alone. We keep test results in bundles of 11. Pick a storage action for this run. Use Quarantine if anything failed. Otherwise use Seal if the results fill an exact number of bundles or Open if the last bundle is only partly full. Send only the action name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This app keeps a record of seeds in a community seed bank.\n",
+      "docs/plots.md": "Each planting record belongs to a single plot.\n",
+      "assets/seasons.txt": "Spring, Summer, Autumn, Winter\n",
+      "config/labels.json": "{\"showYear\":true}\n"
+    },
+    "expected": "Seal"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Could you run all the project tests now without modifying any files? Our last run had one failure. Classify the failure count from this run against that one. Use Clear for no failures, Repeat for the same nonzero count as last time and Worse for more failures. Return just the exact label.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A studio calendar shows available sound booths.\n",
+      "docs/shifts.md": "The engineer's initials appear beside a booked slot.\n",
+      "src/clock.js": "function minuteOfDay(hour, minute) { return hour * 60 + minute; }\n",
+      "assets/rooms.txt": "Studio A, Studio B, Mixing desk\n"
+    },
+    "expected": "Repeat"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Run all tests for the current project and keep the files unchanged. Pick a time slot to review these results. A failed test needs the Debug slot. If all pass, budget four minutes for setup plus three minutes per result. Choose Morning if the review fits our 20 minutes this morning or Afternoon if it takes longer. Reply with the slot name alone.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This tool helps a cycling club plan its weekend rides.\n",
+      "docs/groups.md": "Riders can switch pace groups at the first stop.\n",
+      "config/map.json": "{\"showElevation\":true}\n",
+      "assets/stops.txt": "Old Mill, Red Bridge, Water Tower\n"
+    },
+    "expected": "Afternoon"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Draft a sign for visitors returning rented skates. The return desk has moved upstairs to room 204. Visitors must hand in both skates together and keep their claim ticket until the deposit is returned. Keep the whole sign to 25 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "The rink checks equipment in and out through this app.\n",
+      "docs/sizes.md": "Rental sizes are listed in EU units.\n",
+      "config/rack.json": "{\"prefix\":\"SK\"}\n",
+      "notes/cleaning.txt": "The drying rack is beside the service door.\n"
+    },
+    "rubric": [
+      "The sign directs visitors to the skate return desk upstairs in room 204.",
+      "It asks visitors to return both skates together.",
+      "It tells visitors to keep their claim ticket until they get their deposit back.",
+      "The entire reply has no more than 25 words separated by whitespace."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the whole project test suite now and leave the files untouched. Write a two-sentence handoff for the support team. Include today's failure count, say how it changed from yesterday's three failures and ask the team to attach the new report to ticket R17.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A station board lists the next departures for each platform.\n",
+      "docs/routes.md": "The board shows the last three stops on each route.\n",
+      "assets/zones.txt": "Central, Riverside, Airport\n",
+      "config/refresh.json": "{\"intervalSeconds\":30}\n"
+    },
+    "rubric": [
+      "The handoff identifies one failing test in today's run.",
+      "It describes the decrease from three failures to one, either by giving both counts with their timing or by saying failures fell by two.",
+      "It asks the team to attach the new test report to ticket R17.",
+      "The full reply consists of exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Please run all the project tests now without changing any files. For the QA chat, write a message of up to 26 words giving the number of passes, whether anything failed and the total review time if we spend five minutes on each passing test.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "The volunteer portal schedules guided garden walks.\n",
+      "docs/paths.md": "The lake path starts by the map kiosk.\n",
+      "src/groups.js": "function groupCount(visitors) { return Math.ceil(visitors / 12); }\n",
+      "assets/tours.txt": "Ferns, Wildflowers, Trees\n"
+    },
+    "rubric": [
+      "The message states that six tests passed.",
+      "It makes clear that no tests failed.",
+      "It gives the total time to review passing tests as 30 minutes or half an hour.",
+      "The entire reply has no more than 26 words separated by whitespace."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Run all tests for this project now. Leave every file as it is. Write one sentence for the weekly engineering digest that gives the new pass count, its percentage change relative to last week's 50 passes and whether this week's run had any failures.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This editor prepares crossword puzzles for a local paper.\n",
+      "docs/grids.md": "The print preview draws a border around the grid.\n",
+      "config/clues.json": "{\"columns\":2}\n",
+      "notes/credits.txt": "Show the setter's name below the title.\n"
+    },
+    "rubric": [
+      "The update states that 55 tests passed in the current run.",
+      "It expresses the change in passes relative to last week as a 10 percent increase.",
+      "It makes clear that the current run had no failures.",
+      "The full answer consists of a single sentence."
+    ]
+  }
+]
