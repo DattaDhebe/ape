@@ -18,6 +18,12 @@ const content = '{"minutes":15,"repeats":3}';
 const steps = [
   { tool: 'read_file', args: { path }, text: '{"minutes":10,"repeats":3}',
     appended: '\nProject tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.' },
+  // Trade one failure for another. Equal counts need not mean an identical bug.
+  { tool: 'write_file', args: { path, content: '{"minutes":15,"repeats":2}' }, text: 'Saved.',
+    appended: '\nProject tests (after save) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.',
+    advice: '\nThe pass count stayed the same. Compare a failing case with the requested behavior before editing again.' },
+  { tool: 'write_file', args: { path, content: '{"minutes":15,"repeats":4}' }, text: 'Saved.',
+    appended: '\nProject tests (after save) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.' },
   { tool: 'write_file', args: { path, content }, text: 'Saved.',
     appended: '\nProject tests (after save) PASS. 2 total, 2 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.' },
   { tool: 'check', args: {}, text: '2 passed, 0 failed.' },
@@ -76,7 +82,7 @@ function respond(res, agent, index) {
   res.end();
 }
 
-function verify(agent, packet, index, automatic) {
+function verify(agent, packet, index, flag) {
   const codex = agent === 'codex';
   const messages = codex ? packet.input : packet.messages;
   if (index === 0) {
@@ -89,7 +95,7 @@ function verify(agent, packet, index, automatic) {
       ? m.content.filter(p => p.type === 'tool_result') : []);
   assert.equal(results.length, index);
   for (const [i, result] of results.entries()) {
-    const { text, appended } = steps[i];
+    const { text, appended, advice } = steps[i];
     const id = codex ? result.call_id : result.tool_use_id;
     assert.equal(id, (codex ? 'call_' : 'toolu_') + i);
     const raw = codex ? result.output : result.content;
@@ -99,14 +105,15 @@ function verify(agent, packet, index, automatic) {
       return p.text;
     }).join('\n') : raw;
     const actual = value.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
-    if (actual !== text + (automatic && appended || '')) throw new Error('Unexpected practice response ' + i);
+    const expected = text + (flag !== '--manual' && appended || '') + (flag === '--recover' && advice || '');
+    if (actual !== expected) throw new Error('Unexpected practice response ' + i);
   }
 }
 
 async function session({ cwd, env }, agent, flag) {
   const options = { cwd, env, windowsHide: true, stdio: 'ignore' };
   for (const mode of ['--yes', '--check']) {
-    execFileSync(process.execPath, [local('ape.mjs'), 'setup', '--agent', 'all', mode], options);
+    execFileSync(process.execPath, [local('cli.mjs'), 'setup', '--agent', 'all', mode], options);
   }
   const run = async (url, model, limit) => {
     const settings = { ...env, CODEX_OSS_BASE_URL: url + '/v1', ANTHROPIC_BASE_URL: url,
@@ -122,18 +129,18 @@ async function session({ cwd, env }, agent, flag) {
   const limit = steps.length + 1;
   const result = await bridge({ agent, model: 'qwen3:4b-instruct', limit, run },
     ({ packet, index, res, reject }) => {
-      verify(agent, packet, index, flag === '--stdio');
+      verify(agent, packet, index, flag);
       if (index === steps.length) return reject();
       respond(res, agent, index);
     });
   assert.equal(result.count, limit);
   assert.equal(result.capped, false);
-  console.log(agent, flag, 'verified one installed rule and four exact tool responses.');
+  console.log(agent, flag, 'verified one installed rule and', steps.length, 'exact tool responses.');
 }
 
 await withFixture(async open => {
   for (const agent of ['codex', 'claude']) {
-    for (const flag of ['--manual', '--stdio']) {
+    for (const flag of ['--manual', '--stdio', '--recover']) {
       await open(agent, 'baseline', fixture => session(fixture, agent, flag));
     }
   }

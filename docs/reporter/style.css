@@ -85,7 +85,10 @@ tbody th{font-weight:400}
 #tasks .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px 5%}
 #task-summary tbody tr:first-child td{font-weight:700}
 #tasks .declined{color:#9d3527;font-weight:700}
-#task-rounds,#task-volume-comparison,#task-readback-comparison{margin-top:22px}
+#task-rounds,#task-volume-comparison,#task-readback-comparison,#task-recovery{margin-top:22px}
+#task-recovery{border-top:1px solid var(--line);padding-top:14px}
+#task-recovery-cost{table-layout:fixed}
+#task-recovery-cost thead th:first-child{width:44%}
 #task-rounds tr[aria-current],#task-volume-prices tr[aria-current],#task-readback-prices tr[aria-current]{background:#f4f2ff}
 #tasks details{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 #tasks summary{cursor:pointer;color:var(--purple);font-weight:650}

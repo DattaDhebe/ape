@@ -18,14 +18,14 @@ const tools = [
 ].map(([name, description, properties]) => ({ name, description,
   inputSchema: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false } }));
 
-export function practice(enabled) {
+export function practice(enabled, recovery = false) {
   let settings = { minutes: 10, repeats: 3 };
   function check() {
     const passed = Number(settings.minutes === 15) + Number(settings.repeats === 3);
     return { total: 2, passed, failed: 2 - passed, cancelled: 0, skipped: 0, todo: 0 };
   }
 
-  const feedback = repairFeedback({ approved: enabled, target, check });
+  const feedback = repairFeedback({ approved: enabled, target, check, recovery });
   async function call(name, args = {}) {
     const definition = tools.find(t => t.name === name);
     if (!definition || !args || typeof args !== 'object' || Array.isArray(args) ||
@@ -33,7 +33,7 @@ export function practice(enabled) {
         !definition.inputSchema.required.every(k => Object.hasOwn(args, k))) return rejected();
     if (name === 'check') {
       const counts = check();
-      feedback.tested();
+      feedback.tested(counts);
       return reply(counts.passed + ' passed, ' + counts.failed + ' failed.', !!counts.failed);
     }
     if (args.path !== target) return rejected();
@@ -52,8 +52,8 @@ export function practice(enabled) {
   return { call, close: feedback.close };
 }
 
-async function serve(enabled) {
-  const host = practice(enabled);
+async function serve(flag) {
+  const host = practice(flag !== '--manual', flag === '--recover');
   const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
   let ready = false;
   const send = (id, response) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, ...response }) + '\n');
@@ -96,15 +96,23 @@ function mainModule() {
 
 if (mainModule()) {
   const args = process.argv.slice(2);
-  if (args.length === 1 && ['--stdio', '--manual'].includes(args[0])) await serve(args[0] === '--stdio');
-  else if (!args.length) {
-    const host = practice(true);
+  if (args.length === 1 && ['--stdio', '--manual', '--recover'].includes(args[0])) await serve(args[0]);
+  else if (!args.length || args.length === 1 && args[0] === '--preview-recovery') {
+    const recovery = args.length > 0;
+    const host = practice(true, recovery);
     const read = await host.call('read_file', { path: target });
+    console.log(read.content[0].text);
+    if (recovery) {
+      console.log('Trying 15 minutes with the wrong repeat count.');
+      const wrong = await host.call('write_file', { path: target, content: '{"minutes":15,"repeats":2}' });
+      console.log(wrong.content[0].text);
+      console.log('Restoring the original repeat count of 3.');
+    }
     const saved = await host.call('write_file', { path: target, content: '{"minutes":15,"repeats":3}' });
-    console.log(read.content[0].text + '\n' + saved.content[0].text);
+    console.log(saved.content[0].text);
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--stdio | --manual]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --stdio | --manual | --recover]');
     process.exitCode = 2;
   }
 }

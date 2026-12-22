@@ -30,6 +30,8 @@ try {
   const demo = join(root, manifest.bin['ape-practice']);
   const preview = execFileSync(process.execPath, [demo], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(preview, /current files\) FAIL[\s\S]+after save\) PASS/);
+  const recovery = execFileSync(process.execPath, [demo, '--preview-recovery'], { cwd, encoding: 'utf8', windowsHide: true });
+  assert.match(recovery, /after save\) FAIL[\s\S]+Compare a failing case[\s\S]+after save\) PASS/);
   assert.deepEqual(await readdir(cwd), []);
   {
     const { repairChecks } = await import(pathToFileURL(join(root, 'profiles/repair-checks.mjs')));
@@ -104,6 +106,11 @@ try {
   assert.match(run('setup', '--target', child, '--agent', 'both', '--yes'), /Reusing the Git root/);
   run('setup', '--target', child, '--agent', 'both', '--check');
   assert.deepEqual(await readdir(child), []);
+  await writeFile(join(child, 'AGENTS.md'), coding + '\n\n' + coding);
+  const duplicate = spawnSync(process.execPath, [cli, 'setup', '--target', child, '--agent', 'codex', '--check'],
+    { cwd, encoding: 'utf8', windowsHide: true });
+  assert.equal(duplicate.status, 1);
+  assert.match(duplicate.stderr, /2 active APE rules on lines 1, 3/);
   const packageFile = join(cwd, 'package.json');
   const plain = '{"scripts":{"test":"node --test"}}\n';
   await writeFile(packageFile, plain);

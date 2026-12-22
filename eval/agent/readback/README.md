@@ -60,6 +60,25 @@ A repair needed a normal finish, a saved function that passed two public and eig
 
 This descriptive check counts two or more accepted writes to the target. The 11 automatic sessions used 87 model calls and completed no repairs. The projects may have been harder to begin with. The successful multi-save repair on demand also shows why a fixed stop after one edit could discard working solutions.
 
+### When could a recovery reminder help?
+
+**No agent received a reminder in this study.** We replayed all 24 automatic repair histories through the [optional adapter](../../../profiles/repair-feedback.mjs). The detector and the [independent timing calculation](opportunity.mjs) agreed on which save would trigger a reminder. We kept the original actions, token counts, outcomes and grades fixed.
+
+We compared two possible times to intervene. **No gain** marks the first save where tests still failed and the number passing stayed flat or fell compared with the previous check of that same suite. A manual check can supply that comparison. **Two failed saves** waits for checks to fail on two consecutive saves.
+
+| Client | Timing | Affected | Unconfirmed results¹ | Later model calls | Later tests | Share of spend, discounted / full |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Codex | No gain | 5/12 | 2 | 24/73 | 11 | 35.1% / 35.6% |
+| Codex | Two failed saves | 4/12 | 2 | 10/73 | 7 | 18.2% / 16.6% |
+| Claude Code | No gain | 7/12 | 5 | 28/80 | 16 | 32.4% / 41.0% |
+| Claude Code | Two failed saves | 7/12 | 7 | 9/80 | 9 | 13.3% / 15.1% |
+
+¹ The host ran the test but the original study could not verify receipt of the triggering result. Repeated counts can refer to different failures.
+
+The denominator is spending on **all automatic repairs for that client**. We counted only calls and test runs after the model response that proposed the edit. Both timings can cover the same session. None of the affected repairs finished correctly or passed all ten tests. The shares show how much later work occurred. They cannot tell us how an agent would respond or what a reminder would save.
+
+The [dashboard](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) shows each repeat and recalculates these shares at your prices. The [practice server](../../../examples/repair-host.md#try-a-recovery-reminder) can try the earlier reminder once. It never stops a retry. Measuring its effect on accuracy and cost requires new matched trials.
+
 ### Test delivery
 
 | Client | Automatic checks on read / save | Received on read / save | Extra initial runs on final-only tasks | Sessions with a manual recheck after automatic save |
@@ -110,8 +129,9 @@ Verify the published results in a trusted checkout with Node.js 22 or 24.
 node eval/agent/readback/run.mjs audit
 node eval/agent/readback/evidence.mjs verify
 node eval/agent/readback/breakdown.mjs
+node eval/agent/readback/opportunity.mjs
 node scripts/export-readback.mjs
-node --test "test/readback-*.test.mjs" test/repair-checks.test.mjs test/repair-feedback.test.mjs test/repair-practice.test.mjs
+node --test "test/readback-*.test.mjs" "test/recovery*.test.mjs" test/repair-checks.test.mjs test/repair-feedback.test.mjs test/repair-practice.test.mjs
 ```
 
 For a new run use the [pinned versions and model digest](plan.json), Git, the supplied synthetic fixtures and an empty local study directory under `.agent-local/trials/`. Set `APE_CLAUDE_BIN` and `OLLAMA_MODELS` if needed. Resume only after a full pair of blocks. The fixture server is for these isolated test projects only.

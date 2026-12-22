@@ -40,7 +40,19 @@ Use the three practice tools in an empty workspace. Disable unrelated tools for 
 
 Look for two passes on the save. A successful save can still have failing tests. If your agent runs the tests before opening the file, that run replaces the automatic check on first read. For a comparison, start another fresh session with `--manual` in place of `--stdio`. The agent can still run `check` and gets the same manual result. Stop the server and remove the entry to undo the exercise.
 
-Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify both modes in four disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule in temporary projects and verifies the actual tool responses in follow-up requests. No inference or billing estimate is involved.
+## Try a recovery reminder
+
+Run this local preview with Git and npm. It makes a deliberately incorrect edit, shows the reminder and then corrects the edit. It never opens your project files.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-recovery
+```
+
+The first edit fixes the interval but accidentally changes the repeat count. One test still fails. The reminder says “The pass count stayed the same. Compare a failing case with the requested behavior before editing again.” The two failures have different causes.
+
+Use `--recover` in place of `--stdio` in the MCP configuration to try this with your agent. An eligible save can add the reminder once per practice session. A correct first save never gets one. The reminder adds no test run and cannot stop a retry. Switch back to `--stdio` for counts alone or `--manual` for agent-requested checks only.
+
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all three modes in six disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder.
 
 ## Add feedback to an existing tool host
 
@@ -71,7 +83,8 @@ export function startRepair({ approved, target, runApprovedSuite }) {
 - Supply `approved: true` only when both running the suite on the first read and rerunning after every save are independently permitted. Use an exact canonical project-relative path with forward slashes. Keep the runner, paths, timeouts, permissions and sandbox under host control. Never construct commands from agent input.
 - Serialize operations. Call `completed` from the host with the actual result after the operation finishes. Only a confirmed successful `read_file` or `write_file` on the authorized target should have `isError: false`. The adapter accepts a plain `{ content: [{ type: 'text', text }], isError: false }` result. Other formats pass through unchanged. An ambiguous write result stops feedback.
 - The zero-argument runner checks current state and returns exactly `{ total, passed, failed, skipped, cancelled, todo }` with nonnegative integer counts that sum to a positive total. A failing test is a normal result. A thrown runner error or invalid counts disable feedback for the turn. A host that already ran the suite sets `ranApprovedSuite` even if tests failed.
-- Keep the original tool result for local edits and send the returned result to the agent. Only counts and status are appended. The original result may already contain private data. Continue to apply your existing privacy controls.
+- Keep the original tool result for local edits and send the returned result to the agent. By default only counts and status are appended. The original result may already contain private data. Continue to apply your existing privacy controls.
+- To try the experimental reminder, add `recovery: true` to the options only when the same tests run throughout the turn. Use `turn.tested(counts)` after manual runs to supply the same six verified counts. Calling `tested()` without counts clears the comparison. A save can trigger the reminder only when two adjacent checks failed, the total stayed the same, no tests were skipped, cancelled or marked TODO and the number passing stayed flat or fell. Identical totals cannot prove the suite stayed the same. Close the instance if test membership or permissions change.
 - Call `close()` at the end of the turn or on cancellation. The host owns cancellation of any work already in progress. To disable the integration, omit it and return the original tool results.
 
 The [455-call comparison](../eval/agent/readback/README.md) measured the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. Neither client cleared the cost and accuracy checks. [Try different test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) before deciding whether to evaluate the policy on your own runner.

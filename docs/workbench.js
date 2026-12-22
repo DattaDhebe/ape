@@ -28,58 +28,61 @@ function codingSetupFor(agent) {
 
 // Mirror install.mjs includesRule in strict mode, retaining line numbers.
 // Only the selected text is available. Nothing follows an import on disk.
-function inspectCodingRules(files) {
+function scanCodingGuide(name, source) {
   const rule = codingSetupFor('custom').message;
+  const text = source.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
+  if (/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\uFEFF]/.test(text)) {
+    return { error: 'Check the encoding for unsupported characters.' };
+  }
+  const client = name === 'CLAUDE.md' || name === 'GEMINI.md';
+  const mention = /@(?:\.\/)?AGENTS\.md\b/i;
+  const copies = [], imports = [], mentions = [];
+  let fence, comment;
+  for (const [index, line] of text.split('\n').entries()) {
+    const n = index + 1;
+    if (line.includes(rule)) mentions.push(n);
+    if (fence) {
+      if (fence.end.test(line)) fence = undefined;
+      continue;
+    }
+    const start = line.match(/^ {0,3}(\x60{3,}|~{3,})/)?.[1];
+    if (start && !comment) {
+      fence = { n, end: new RegExp('^ {0,3}' + start[0] + '{' + start.length + ',}\\s*$') };
+      continue;
+    }
+    const badImport = { error: 'Put the AGENTS.md import on its own line. Check line ' + n + '.' };
+    if (comment || line.includes('<!--') || line.includes('-->')) {
+      if (client && !comment && mention.test(line.split('<!--')[0])) return badImport;
+      for (const marker of line.match(/<!--|-->/g) ?? []) {
+        const open = marker === '<!--';
+        if (!!comment === open) return { error: 'Malformed comment on line ' + n + '.' };
+        comment = open ? n : undefined;
+      }
+      continue;
+    }
+    if (/^(?: {4}| *\t)/.test(line)) continue;
+    const content = line.trim();
+    if (content === rule) copies.push(n);
+    else if (/^@(?:\.\/)?AGENTS\.md$/.test(content)) {
+      if (client) imports.push(n);
+      if (name === 'AGENTS.md') return { error: 'The file imports itself on line ' + n + '.' };
+    } else if (client && mention.test(content)) return badImport;
+  }
+  if (fence) return { error: 'Unclosed code fence on line ' + fence.n + '.' };
+  if (comment) return { error: 'Unclosed comment on line ' + comment + '.' };
+  const active = new Set(copies);
+  return { copies, imports, other: mentions.filter(n => !active.has(n)), empty: !text.trim() };
+}
+
+// The packaged CLI and the offline page agree on which lines are active.
+if (typeof module === 'object' && module?.exports) module.exports = { scanCodingGuide };
+
+function inspectCodingRules(files) {
   const standard = ['AGENTS.md', 'AGENTS.override.md', 'CLAUDE.md', 'GEMINI.md', 'copilot-instructions.md'];
   const invalid = () => ({ status: 'review', lines: [
     'Choose up to five different guides from one project, or a single custom .md or .txt file.',
   ] });
   if (!Array.isArray(files) || !files.length || files.length > standard.length) return invalid();
-
-  function scan(name, source) {
-    const text = source.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
-    if (/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\uFEFF]/.test(text)) {
-      return { error: 'Check the encoding for unsupported characters.' };
-    }
-    const client = name === 'CLAUDE.md' || name === 'GEMINI.md';
-    const mention = /@(?:\.\/)?AGENTS\.md\b/i;
-    const copies = [], imports = [], mentions = [];
-    let fence, comment;
-    for (const [index, line] of text.split('\n').entries()) {
-      const n = index + 1;
-      if (line.includes(rule)) mentions.push(n);
-      if (fence) {
-        if (fence.end.test(line)) fence = undefined;
-        continue;
-      }
-      const start = line.match(/^ {0,3}(\x60{3,}|~{3,})/)?.[1];
-      if (start && !comment) {
-        fence = { n, end: new RegExp('^ {0,3}' + start[0] + '{' + start.length + ',}\\s*$') };
-        continue;
-      }
-      const badImport = { error: 'Put the AGENTS.md import on its own line. Check line ' + n + '.' };
-      if (comment || line.includes('<!--') || line.includes('-->')) {
-        if (client && !comment && mention.test(line.split('<!--')[0])) return badImport;
-        for (const marker of line.match(/<!--|-->/g) ?? []) {
-          const open = marker === '<!--';
-          if (!!comment === open) return { error: 'Malformed comment on line ' + n + '.' };
-          comment = open ? n : undefined;
-        }
-        continue;
-      }
-      if (/^(?: {4}| *\t)/.test(line)) continue;
-      const content = line.trim();
-      if (content === rule) copies.push(n);
-      else if (/^@(?:\.\/)?AGENTS\.md$/.test(content)) {
-        if (client) imports.push(n);
-        if (name === 'AGENTS.md') return { error: 'The file imports itself on line ' + n + '.' };
-      } else if (client && mention.test(content)) return badImport;
-    }
-    if (fence) return { error: 'Unclosed code fence on line ' + fence.n + '.' };
-    if (comment) return { error: 'Unclosed comment on line ' + comment + '.' };
-    const active = new Set(copies);
-    return { copies, imports, other: mentions.filter(n => !active.has(n)), empty: !text.trim() };
-  }
 
   const guides = new Map();
   for (const file of files) {
@@ -90,7 +93,7 @@ function inspectCodingRules(files) {
       name = 'Custom instructions';
     }
     if (guides.has(name)) return invalid();
-    guides.set(name, scan(name, file.text));
+    guides.set(name, scanCodingGuide(name, file.text));
   }
 
   const shared = guides.get('AGENTS.md');

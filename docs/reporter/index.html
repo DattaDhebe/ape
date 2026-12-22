@@ -8,7 +8,7 @@
   <title>Shorter Node.js test reports · APE</title>
   <meta name="description" content="Give any coding agent shorter Node.js test reports. Download APE’s offline reporter and compare output tokens on passing and failing tests.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/">
-  <link rel="stylesheet" href="style.css?v=readback">
+  <link rel="stylesheet" href="style.css?v=recovery">
   <script src="results.js" defer></script>
   <script src="view.js?v=sample" defer></script>
   <script src="tasks-data.js" defer></script>
@@ -17,9 +17,9 @@
   <script src="status-data.js" defer></script>
   <script src="contract-data.js" defer></script>
   <script src="volume-data.js" defer></script>
-  <script src="readback-data.js" defer></script>
+  <script src="readback-data.js?v=recovery" defer></script>
   <script src="../compare/coverage.js" defer></script>
-  <script src="tasks.js?v=readback" defer></script>
+  <script src="tasks.js?v=recovery" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -253,6 +253,18 @@
           </table>
         </div>
         <p>For finished sessions with working code we count the first missing check. The multiple-save rows cover all sessions with two or more successful writes, including incorrect code. The fee table replaces the test fee only. It keeps the selected token prices, model fees and outcomes. Try your own fees under <strong>Your rates</strong>.</p>
+        <div id="task-recovery" class="task-grid" hidden>
+          <table id="task-recovery-cost">
+            <caption>What happened after a failed edit?</caption>
+            <thead><tr><th scope="col">Automatic checks</th><th scope="col">No gain</th><th scope="col">Two failed saves</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div>
+            <p><strong>No gain</strong> marks the first save where tests still failed and the number passing stayed flat or fell. <strong>Two failed saves</strong> waits for two consecutive saves with failing checks. A repair can appear in both columns.</p>
+            <p>We counted only calls and tests <strong>after</strong> the model proposed that edit. The percentage uses spending on all repairs with automatic checks. Identical counts made some results hard to trace.</p>
+            <p>Neither client received a reminder in this study. Whether a reminder saves money is still unknown. Stopping early could lose correct fixes. <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#try-a-recovery-reminder">Try the reminder locally</a>.</p>
+          </div>
+        </div>
       </div>
       <div id="task-volume-comparison" hidden>
         <div class="task-grid">

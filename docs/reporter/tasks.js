@@ -300,6 +300,38 @@
     panel.hidden = false;
   }
 
+  // Exploratory timing only. Keep the two overlapping groups out of the
+  // study verdict. Missing or impossible counts suppress this panel alone.
+  function recovery(agent, repeat, total, rates) {
+    const panel = get('recovery');
+    panel.hidden = true;
+    if (!Array.isArray(report.recovery) || !total || total.unknownCalls) return;
+    const entries = report.recovery.filter(r => r?.agent === agent &&
+      r.repeat === (repeat === 'all' ? 'both' : Number(repeat)));
+    if (entries.length !== 2) return;
+    const rows = ['early', 'delayed'].map(key => entries.find(r => r.timing === key));
+    if (!rows.every(r => r && r.attempts === total.attempts && count(r.activations) &&
+        r.activations <= total.attempts && count(r.passed) && r.passed <= Math.min(r.activations, total.first) &&
+        r.activations - r.passed <= total.attempts - total.first &&
+        count(r.uncredited) && r.uncredited <= r.activations &&
+        amount(r.extraCost) && r.extraCost <= total.extraCost &&
+        pricesFor.every(k => count(r[k]) && r[k] <= total[k]) &&
+        r.calls + r.activations <= total.calls && r.checks + r.activations <= total.checks &&
+        (r.calls ? r.activations && r.output >= r.calls : !r.checks && !r.extraCost && units.every(k => !r[k])))) return;
+    const spend = charge(total, rates).variableCost;
+    const costs = rows.map(r => charge(r, rates).variableCost);
+    table('recovery-cost', [
+      ['Repairs affected', rows.map(r => r.activations + '/' + r.attempts)],
+      ['Of those, completed correctly', rows.map(r => number(r.passed))],
+      ['Unconfirmed results at that save', rows.map(r => number(r.uncredited))],
+      ['Later model calls', rows.map(r => number(r.calls))],
+      ['Later test runs', rows.map(r => number(r.checks))],
+      ['Estimated cost after that edit', costs.map(dollars)],
+      ['Share of repair spend', costs.map(n => spend ? percent(n / spend) : 'Undefined')],
+    ]);
+    panel.hidden = false;
+  }
+
   function render() {
     const price = get('price').value;
     const custom = price === 'custom';
@@ -341,6 +373,7 @@
       get('readback-outcome').textContent = 'On the same tasks, Automatic gained ' + row.gained +
         (row.gained === 1 ? ' first pass' : ' first passes') + ' and lost ' + row.lost + '.';
       get('readback-comparison').hidden = !code;
+      get('recovery').hidden = true;
       if (code) {
         table('readback-repairs', [
           counts('Saved code passed all tests', 'executable'),
@@ -355,6 +388,7 @@
         ]);
         const unit = rates ?? { input: 1, cacheRead: price === 'cold' ? 1 : 0.1,
           cacheWrite: price === 'cold' ? 1 : 1.25, output: 4, calls: 0, checks: 0 };
+        recovery(agent, repeat, b, unit);
         const fees = [...new Set([0, 0.0005, 0.001, 0.005, 0.01, unit.checks])].sort((x, y) => x - y);
         table('readback-prices', fees.map(fee => {
           const priced = reprice(row, { ...unit, checks: fee });

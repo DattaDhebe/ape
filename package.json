@@ -6,11 +6,14 @@
   "license": "MIT",
   "repository": "github:DattaDhebe/ape",
   "bin": {
-    "ape": "ape.mjs",
+    "ape": "cli.mjs",
     "ape-practice": "examples/repair-host.mjs",
-    "agent-prompt-engineer": "ape.mjs"
+    "agent-prompt-engineer": "cli.mjs"
   },
   "files": [
+    "cli.mjs",
+    "audit-setup.mjs",
+    "docs/workbench.js",
     "ape.mjs",
     "examples/repair-host.mjs",
     "rows.mjs",
