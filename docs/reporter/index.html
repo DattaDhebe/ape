@@ -15,6 +15,8 @@
   <script src="early-data.js" defer></script>
   <script src="paired-data.js" defer></script>
   <script src="status-data.js" defer></script>
+  <script src="contract-data.js" defer></script>
+  <script src="../compare/coverage.js" defer></script>
   <script src="tasks.js?v=paired" defer></script>
 </head>
 <body>
@@ -110,6 +112,8 @@
         <strong id="task-paired-name" aria-current="page" hidden>Paired checks</strong>
         <a id="task-status-link" href="?study=status#tasks">Save reminders</a>
         <strong id="task-status-name" aria-current="page" hidden>Save reminders</strong>
+        <a id="task-contract-link" href="?study=contract#tasks">Task hints</a>
+        <strong id="task-contract-name" aria-current="page" hidden>Task hints</strong>
       </nav>
     </div>
     <p id="task-suite-intro">In 144 fresh sessions, Codex and Claude Code each tried the same 18 projects twice with each reporter. Both setups used local Qwen3 4B Instruct, identical starting prompts and the same tools. When an agent ran tests, APE removed only the ordinary pass lines. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">Read the study ↗</a></p>
@@ -127,6 +131,12 @@
       <p><strong>Two workload wins in Codex.</strong> At discounted cache rates, estimated cost per pass fell 76.0% for extraction and 62.3% for writing. Codex lost a repair that named the file and had no classification passes. Claude Code lost extraction and classification passes. The experiment stays off.</p>
       <p><strong>Claude Code results are inconclusive.</strong> A repair timed out during repeat two. Five known calls count toward spend. One charge is missing, and restarting the model changed the cache history. All pooled Claude Code results and its second repeat are affected.</p>
       <p><strong>Standard</strong> used the original client role and full reports. <strong>Reminders</strong> used a shorter fixed role, a conditional note after successful saves and shorter test output. Claude Code also omitted its automatic clean Git status with the custom role. Agents requested all test runs. This measures the combined effect. Tool totals exclude the interrupted session.</p>
+    </div>
+    <div id="task-contract-intro" hidden>
+      <p><strong>Automatic hints stay off.</strong> Codex and Claude Code each tried 24 projects twice per setup on local Qwen3 4B Instruct. The 192 attempts include an interrupted Claude Code repair and four supplemental requests. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contract">Read the study ↗</a></p>
+      <p><strong>Selector</strong> used a shorter role and one task hint on 7 of 24 projects, covering three repairs, two extractions, two classifications and no writing. The other 17 kept the <strong>Standard</strong> instructions. All requests, project rules, tools and full test reports stayed intact.</p>
+      <p>In a separate check, the selector changed 1 of 40 requests that should have stayed unchanged. That rules out automatic use even if a workload reaches the savings target.</p>
+      <p><strong>Claude Code’s first repeat and pooled results are inconclusive.</strong> We counted the interrupted repair as failed and kept its five metered calls. The final cost is unknown. The last four requests in that setup used a fresh cache and replacement input checks. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/contract/supplement.md">See the interruption record ↗</a></p>
     </div>
     <div class="filters" id="task-filters" hidden>
       <label>Agent
@@ -174,7 +184,7 @@
       <p>The same rates apply to both setups. Tokens and accuracy come from the local runs. Your rates stay in this tab.</p>
       <p id="task-rate-warning" role="alert" hidden>Enter a price from 0 to 1000000 in each box. Use a decimal point and up to six decimal places.</p>
     </fieldset>
-    <p id="task-fallback" role="status">The comparison needs JavaScript and the local results file. Read the studies on <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">shorter reports</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/early">early test results</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/paired">paired checks</a> and <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/status">save reminders</a>.</p>
+    <p id="task-fallback" role="status">The comparison needs JavaScript and the local results file. Read the studies on <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite">shorter reports</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/early">early test results</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/paired">paired checks</a>, <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/status">save reminders</a> and <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contract">task hints</a>.</p>
     <div id="task-results" hidden>
       <div class="task-outcome" role="status" aria-atomic="true">
         <div id="task-caption">Estimated cost per correct task with the compact reporter</div>
@@ -206,6 +216,17 @@
           <tbody></tbody>
         </table>
       </div>
+      <details id="task-breakdown" hidden>
+        <summary>Which requests actually changed?</summary>
+        <p>The selector groups requests the same way in both columns. Only the Selector setup changed the instructions on selected requests. The rest kept the original instructions. Their outcomes and cache costs can still vary.</p>
+        <table id="task-parts">
+          <caption>First passes and known spend by group</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Selector</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="task-ceiling"></p>
+        <p><a href="../compare/#coverage">Try this calculation with your own totals</a></p>
+      </details>
       <table id="task-rounds">
         <caption>First passes and savings at this price</caption>
         <thead><tr><th scope="col">Repeat</th><th scope="col">Full</th><th scope="col">Compact</th><th scope="col">Savings</th></tr></thead>
@@ -219,17 +240,23 @@
       <p>We priced each million tokens at $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full pricing uses $1 for all input on the same calls. Local setup over 200 uses and tools had no separate fee. These estimates exclude equipment, electricity and grading. Ollama issued no bill.</p>
       <p id="task-early-method" hidden>Eligible tasks ask for current results or a check before editing. The early setup counts a run even if the model never received the totals. Receipt requires a matching first metered call. A one-call finish can still fail grading. Rechecks count sessions where the agent saw another report before saving any edits. A repair always requires a new passing check after the last save.</p>
       <p id="task-status-method" hidden>“Passed only in this setup” counts wins on the same project and repeat where the other setup failed. A reminder counts once per distinct save receipt that reached a metered follow-up. A repair still needs a received passing report after the final save. Opening input includes the instructions, tools and project context in the first call of each attempt. Those tokens are already in the usage totals. This profile is isolated from regular project setup.</p>
+      <div id="task-contract-method" hidden>
+        <p>Both setups include every request, including those the selector left unchanged. “Passed only in this setup” counts cases where the other setup failed on the same project and repeat. The 40 controls were separate and made no model calls.</p>
+        <p>Each group of six tasks began with an empty cache. Earlier tasks can affect later costs even when the first input is identical. Opening input counts the first model call of each attempt and is already in the usage totals. Claude Code omitted the automatic clean Git status with the shorter role.</p>
+        <p>“Requested files seen” and “Requested reports seen” count sessions that received the required evidence in a metered follow-up, divided by all sessions that required it. A matching search result can satisfy a file request. An interrupted session with unknown usage contributes no tool or label counts.</p>
+      </div>
       <div id="task-paired-method" hidden>
         <p>A preapproved local project hook ran tests immediately before the first successful write unless the agent had already run them. It also ran tests after every accepted write. The save response included the counts and status for each run. A separate text selector failed an independent audit and played no role in the study. Downloading the reporter alone leaves testing on demand.</p>
         <p>Automatic runs count even when their results never reached the model. To draw a conclusion about repairs, the study required a matching save response in a metered follow-up call in each repeat. Agent test calls include invalid requests. Extra runs count checks before a save when the task asked for tests only afterward. Rechecks count sessions where the agent requested tests after the hook tested a saved edit.</p>
         <p>Passes without automatic results show which original passes still qualify when only checks requested by the agent count. This measure uses the same sessions and leaves the cost calculation unchanged.</p>
       </div>
       <p>An on-demand report counts as received when a metered follow-up call contains the matching test output. A report can show a failing test and still answer the user’s question. Each size in bytes counts the reports the model received, including repeats. Tool text already counts toward model input.</p>
-      <p>The target is 30% lower cost per correct task, with 50% as the stretch goal. Both setups must deliver requested reports. First passes must hold overall and in every subgroup, as must working repairs. The checks apply to each workload, both prices and each repeat. These small samples cover one model in a controlled project environment.</p>
+      <p>The target is 30% lower cost per correct task, with 50% as the stretch goal. <span id="task-report-rule">Both setups must deliver requested reports. </span>First passes must hold overall and in every subgroup, as must working repairs. The checks apply to each workload, both prices and each repeat. These small samples cover one model in a controlled project environment.</p>
       <p><a id="task-suite-plan" href="https://github.com/DattaDhebe/ape/blob/283d7dc100488385003b0a3a009454b116340efd/eval/agent/suite/plan.json">Inspect the frozen plan ↗</a>
         <a id="task-early-plan" href="https://github.com/DattaDhebe/ape/blob/8dc32648bcadd1bf29b6bac4fee53470764382ec/eval/agent/early/plan.json" hidden>Inspect the frozen plan ↗</a>
         <a id="task-paired-plan" href="https://github.com/DattaDhebe/ape/blob/84d9b3d9a6d8c0f9f15b206e5349a8f9ffb78a30/eval/agent/paired/plan.json" hidden>Inspect the frozen plan ↗</a>
-        <a id="task-status-plan" href="https://github.com/DattaDhebe/ape/blob/70c1456a6efd01b83d516fc0136b6c539ced81d8/eval/agent/status/plan.json" hidden>Inspect the frozen plan ↗</a></p>
+        <a id="task-status-plan" href="https://github.com/DattaDhebe/ape/blob/70c1456a6efd01b83d516fc0136b6c539ced81d8/eval/agent/status/plan.json" hidden>Inspect the frozen plan ↗</a>
+        <a id="task-contract-plan" href="https://github.com/DattaDhebe/ape/blob/f79c8139f667c2daad07c4304509d868a33785ac/eval/agent/contract/plan.json" hidden>Inspect the frozen plan ↗</a></p>
     </details>
   </section>
   <p class="hint">Need passing test names or timings? Keep the full report. Both versions include console output and stack traces that may contain private details. Keep your logs local.</p>

@@ -102,6 +102,8 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 ## What reduced cost per correct task?
 
+**Shorter prompts can still cost more.** In a [192-attempt experiment](https://dattadhebe.github.io/ape/reporter/?study=contract#tasks), Codex used 21.6% fewer opening input tokens on extraction. It reused fewer cached tokens and cost 2.5% more per correct answer at discounted rates. Neither client completed a repair that passed all checks. The [task selector](eval/agent/contract/README.md) stays off. Claude Code’s pooled results are inconclusive after an interruption.
+
 **Before paying for a trial**, [check how much of the work a rule could affect](https://dattadhebe.github.io/ape/compare/#coverage). For example, if every task already passes and the rule covers 20% of spending, even making those tasks free saves at most 20% with other costs unchanged. Use past totals from a single agent and workload. The calculator stays in your browser.
 
 In [144 local sessions](https://dattadhebe.github.io/ape/reporter/?study=status#tasks), a shorter role, save reminders and compact test reports cut estimated cost per correct Codex extraction by 76.0% and writing by 62.3% at discounted cache rates. Codex lost a previously passing repair. Claude Code lost extraction and classification passes, and one call lacked a price. [This experiment](eval/agent/status/README.md) stays off. A separate [approved file experiment](https://dattadhebe.github.io/ape/agents/#sources) also lost correct repairs.

@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Selecting a hint while preserving the original request
+
+The [192-attempt comparison](contract/README.md) included 553 metered calls. The selector recognized 7 of 24 projects. In Codex, the four selected extraction attempts cost less and still passed, but the eight unchanged attempts cost enough more to erase that saving. Claude Code lost a classification pass. Its first repeat and pooled results are inconclusive after an interruption. Neither agent passed a repair. The selector also changed one ambiguous control and remains off. [Compare selected and unchanged requests at your own prices](https://dattadhebe.github.io/ape/reporter/?study=contract#tasks).
+
 ## A shorter role and a reminder after saving
 
 In the [144-session comparison](status/README.md) with Qwen3 4B Instruct, Codex met the 50% stretch target for extraction and writing at both prices. Repair passes rose from 2 to 5 out of 12, but a named-file case regressed and classification had no successes. Claude Code lost two extraction and two classification passes. One repair timed out without final usage. The second Claude repeat and its pooled results are inconclusive. This profile remains isolated from project setup.

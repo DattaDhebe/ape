@@ -75,7 +75,14 @@ async function supplement() {
       inputs.set(id, await probe(open, plan, items.find(t => t.id === id)));
     }
     console.log('Four replacement input checks completed without inference.');
-    await writeFile(file, raw + failure, { flag: 'wx', mode: 0o600 });
+    try {
+      await writeFile(file, raw + failure, { flag: 'wx', mode: 0o600 });
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      // The server may have timed out before the first start marker.
+      // Any later byte means an attempt may already have been charged.
+      if (await readFile(file, 'utf8') !== raw + failure) throw new Error('Supplement already started.');
+    }
     let cursor = 0;
     while (cursor < remaining.length) {
       await withLocalServer(async endpoint => {
