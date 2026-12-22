@@ -59,6 +59,14 @@ try {
   }
   run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
+  const nested = await mkdtemp(join(dir, 'nested-'));
+  await mkdir(join(nested, '.git', 'objects'), { recursive: true });
+  await writeFile(join(nested, '.git', 'HEAD'), 'ref: refs/heads/main\n');
+  const child = await mkdtemp(join(nested, 'child-'));
+  run('setup', '--target', nested, '--agent', 'both', '--yes');
+  assert.match(run('setup', '--target', child, '--agent', 'both', '--yes'), /Reusing the Git root/);
+  run('setup', '--target', child, '--agent', 'both', '--check');
+  assert.deepEqual(await readdir(child), []);
   const packageFile = join(cwd, 'package.json');
   const plain = '{"scripts":{"test":"node --test"}}\n';
   await writeFile(packageFile, plain);

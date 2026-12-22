@@ -45,7 +45,19 @@ async function accept(args) {
   process.stdout.write(result.text);
 }
 
-if (process.argv[2] === 'rows') {
+if (process.argv[2] === 'setup') {
+  const { planSetup, help } = await import('./inherit.mjs');
+  const plan = planSetup(process.argv.slice(3));
+  if (plan.reused) {
+    console.log('Reusing the Git root coding rule for ' + plan.reused.join(' and ') + '.\n' +
+      'Check the active rules in a fresh agent session. Use --local for a separate setup.');
+  }
+  if (plan.args) {
+    process.argv = [...process.argv.slice(0, 3), ...plan.args];
+    await import('./install.mjs');
+    if (plan.help) console.log(help);
+  }
+} else if (process.argv[2] === 'rows') {
   try {
     const { runRows } = await import('./rows.mjs');
     await runRows(process.argv.slice(3));

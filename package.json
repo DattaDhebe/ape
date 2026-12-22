@@ -16,6 +16,7 @@
     "reporter.mjs",
     "reporter-setup.mjs",
     "install.mjs",
+    "inherit.mjs",
     "setup.mjs",
     "profiles/coding.md",
     "AGENTS.md",
