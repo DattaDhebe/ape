@@ -8,7 +8,7 @@
 npx --ignore-scripts DattaDhebe/ape setup
 ```
 
-Run this once at the root of a trusted project. It previews changes before writing. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
+Run this once at the root of a trusted project. It previews changes before writing. In a Git subfolder, choose `codex`, `claude` or `both` to reuse a verified rule from the project root. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
 
 **Check costs before switching.** Both clients used more tokens in the [192-session setup comparison](https://dattadhebe.github.io/ape/agents/#workspace). Try the [practice project](#try-it-on-a-tiny-project) first. APE has yet to meet the 30% target across workloads.
 
@@ -33,7 +33,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#46ccda15a996ba1c0a2b06af73ac6b711309482b setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -44,7 +44,7 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup
+npx --ignore-scripts github:DattaDhebe/ape#46ccda15a996ba1c0a2b06af73ac6b711309482b setup
 ```
 
 | Agent | Setup option | Project file |
@@ -72,7 +72,9 @@ npx --ignore-scripts DattaDhebe/ape setup --agent both --dry-run
 
 APE checks each selected client for a direct coding rule at the nearest ordinary Git root. When it finds the rule alone or verifies the paragraph appended by setup, it can skip the extra copy for that client. A fully inherited setup writes nothing. Otherwise review the preview, replace `--dry-run` with `--yes` to apply, then with `--check` to verify files. Only local changes get an undo record. Use `--local` with the same agent selection if the subfolder must work on its own.
 
-This check assumes ordinary client settings. Imports, overrides, custom settings, linked worktrees, complex guides and other clients can fall back to local setup. Check the active instructions in a fresh session where you work. The default interactive menu and `--agent all` keep the ordinary file setup.
+This check assumes ordinary client settings. Imports, overrides, custom settings, linked worktrees, complex guides and other clients can fall back to local setup. Check the active instructions in a fresh session where you work. Selecting `codex`, `claude` or `both` in the terminal menu runs the same check. The default `all` choice still prepares all four local guides. A local receipt covers only the files changed in that folder.
+
+In [eight fresh sessions comparing the previous and current menus](scripts/check-menu.mjs), choosing `both` under direct root guides reduced the coding rule from two copies to one in each client. With a parent Claude import, Codex also went from two copies to one and Claude Code kept one local copy. Each avoided copy removed 431 bytes of repeated rule text. Both clients kept the original request, tools and instructions from both folders. The mock stopped before inference, so these counts cannot establish accuracy or cost per success. Run `node scripts/check-menu.mjs` with both clients installed to repeat the check.
 
 **What we observed** in [fresh native sessions](scripts/check-inheritance.mjs) with Codex CLI 0.177.4 and Claude Code 2.1.351
 
@@ -84,7 +86,9 @@ Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs`
 
 </details>
 
-**Already have instructions?** [Check for missing or duplicate rules](https://dattadhebe.github.io/ape/#rule-check). Select the guide your agent reads, plus `AGENTS.md` if the guide imports it. For a custom agent, select one Markdown or text file. The checker reports line numbers and reads files locally without uploading or editing them. It checks exact copies and standalone shared imports. An agent may still load different instructions because of overrides, nested directories or its settings.
+**Already have instructions?** Run `npx --ignore-scripts DattaDhebe/ape setup --agent both --check` in your project or replace `both` with the client you use. It flags duplicate active lines in the selected guides and their supported shared imports. It never deletes existing instructions. Check ancestor files separately.
+
+[Check for missing or duplicate rules](https://dattadhebe.github.io/ape/#rule-check). Select the guide your agent reads, plus `AGENTS.md` if the guide imports it. For a custom agent, select one Markdown or text file. The checker reports line numbers and reads files locally without uploading or editing them. It checks exact copies and standalone shared imports. An agent may still load different instructions because of overrides, nested directories or its settings.
 
 **What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the installed rule once with coding tools available. Two more loaded the individual download files. Run `node scripts/check-setup.mjs --download` to check that path with both clients against a local mock. These checks verify activation only. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
 
@@ -107,6 +111,14 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice
 ```
 
 This preview reads a reminder setting, shows the failing check, fixes the interval and shows both tests passing. It changes no project files. [Connect a coding agent](examples/repair-host.md#connect-a-coding-agent) to try the exercise yourself, or [integrate the experimental helper](examples/repair-host.md#add-feedback-to-an-existing-tool-host) in a tool host that already has permission to test edits. Regular setup leaves automatic checks off.
+
+To see what happens after a wrong edit, run
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-recovery
+```
+
+The preview shows one reminder when a save fails to increase the number of tests passing. [Try it in an MCP client](examples/repair-host.md#try-a-recovery-reminder). It leaves retries available and runs no additional tests. In the original study, 52 model calls followed this pattern across 12 unsuccessful repairs. [See the cost of those calls](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). Whether the reminder would have changed those outcomes remains unmeasured.
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](eval/agent/readback/README.md).
 

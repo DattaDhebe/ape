@@ -17,7 +17,7 @@ function codingSetupFor(agent) {
   const files = paths.length === 1 ? paths[0] : paths.slice(0, -1).join(', ') + ' and ' + paths.at(-1);
   // The browser saves a basename. Show the full project path alongside it.
   const downloads = paths.map(path => ({ path, name: path.split('/').pop(), content: rule + '\n' }));
-  const command = 'npx --ignore-scripts github:DattaDhebe/ape#83652011f76dacbfcf622f95bdcbf8d900ed79a6 setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#46ccda15a996ba1c0a2b06af73ac6b711309482b setup --agent ' + agent;
   const message = [
     'Run this preview in the project root.',
     command + ' --dry-run',
