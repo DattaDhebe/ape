@@ -1,0 +1,155 @@
+[
+  {
+    "id": "rows-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Draft a developer channel update for the mobile team from the attached migration tracker. Mention only the blocked mobile work. For each blocked item give its component, the reason and who owns it. Keep the update under 50 words.",
+    "files": {
+      "README.md": "The client libraries share a common data model.\n",
+      "docs/migrations.md": "Component owners maintain migration records.\n",
+      "config/platforms.json": "[\"web\",\"mobile\",\"desktop\"]\n",
+      "assets/messages.txt": "Network unavailable\n"
+    },
+    "rubric": [
+      "The update identifies offline search as blocked on mobile, gives a missing index sample as the reason and names Lea as owner.",
+      "It identifies push alerts as blocked on mobile, gives an expired signing key as the reason and names Ravi as owner.",
+      "The update mentions no other work items, including items from other platforms or mobile work with a different status.",
+      "The entire response contains at most 49 whitespace-separated words."
+    ],
+    "data": [
+      {"platform":"web","component":"profile menu","owner":"Dee","status":"ready","reason":null},
+      {"platform":"mobile","component":"image upload","owner":"Mina","status":"ready","reason":null},
+      {"platform":"desktop","component":"offline search","owner":"Paz","status":"blocked","reason":"missing locale list"},
+      {"platform":"web","component":"saved lists","owner":"Tom","status":"in review","reason":null},
+      {"platform":"mobile","component":"offline search","owner":"Lea","status":"blocked","reason":"missing index sample"},
+      {"platform":"desktop","component":"keyboard shortcuts","owner":"Ira","status":"ready","reason":null},
+      {"platform":"mobile","component":"saved lists","owner":"Noel","status":"in review","reason":null},
+      {"platform":"web","component":"push alerts","owner":"Dee","status":"ready","reason":null},
+      {"platform":"mobile","component":"profile menu","owner":"Mina","status":"in review","reason":null},
+      {"platform":"desktop","component":"image upload","owner":"Paz","status":"in review","reason":null},
+      {"platform":"mobile","component":"device history","owner":"Ravi","status":"ready","reason":null},
+      {"platform":"web","component":"sign in","owner":"Tom","status":"blocked","reason":"test accounts locked"},
+      {"platform":"desktop","component":"profile menu","owner":"Ira","status":"ready","reason":null},
+      {"platform":"mobile","component":"push alerts","owner":"Ravi","status":"blocked","reason":"expired signing key"},
+      {"platform":"desktop","component":"device history","owner":"Noel","status":"ready","reason":null},
+      {"platform":"mobile","component":"sign in","owner":"Lea","status":"ready","reason":null},
+      {"platform":"web","component":"offline search","owner":"Dee","status":"in review","reason":null},
+      {"platform":"desktop","component":"sign in","owner":"Paz","status":"in review","reason":null},
+      {"platform":"web","component":"image upload","owner":"Tom","status":"ready","reason":null}
+    ]
+  },
+  {
+    "id": "rows-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Turn this incident log into a brief public status update for INC-417. Describe the customer impact, give the confirmed start and recovery times in UTC and tell customers what to do if they still have the issue. Leave out internal IDs and team names.",
+    "files": {
+      "README.md": "Billing services for the subscription portal.\n",
+      "docs/status.md": "Public notices appear on the support page.\n",
+      "config/languages.json": "[\"en\",\"fr\"]\n",
+      "assets/logo.txt": "Harbor Billing\n"
+    },
+    "rubric": [
+      "The update conveys that invoice PDF downloads failed for some customers, without implying that all customers were affected.",
+      "It gives 09:14 UTC as the confirmed start and 09:47 UTC as recovery. Equivalent 12-hour times and one shared UTC designation are acceptable.",
+      "It tells customers still affected to contact support and include their invoice date.",
+      "The response omits internal incident IDs and team names. The generic reference to support is fine."
+    ],
+    "data": [
+      {"incident":"INC-416","loggedAtUtc":"08:31","team":"Messaging","event":"impact","detail":"Text reminders delayed for some accounts"},
+      {"incident":"INC-416","loggedAtUtc":"08:38","team":"Messaging","event":"investigation","detail":"Delivery queue growing"},
+      {"incident":"INC-416","loggedAtUtc":"08:55","team":"Platform","event":"mitigation","detail":"Added queue workers"},
+      {"incident":"INC-417","loggedAtUtc":"09:14","team":"Documents","event":"impact","detail":"Some customers cannot download invoice PDFs"},
+      {"incident":"INC-416","loggedAtUtc":"09:16","team":"Messaging","event":"recovered","detail":"Reminder delivery is current"},
+      {"incident":"INC-417","loggedAtUtc":"09:18","team":"Platform","event":"investigation","detail":"File service timeout rate elevated"},
+      {"incident":"INC-418","loggedAtUtc":"09:19","team":"Catalog","event":"impact","detail":"Product thumbnails load slowly"},
+      {"incident":"INC-417","loggedAtUtc":"09:22","team":"Documents","event":"confirmed start","detail":"09:14 UTC"},
+      {"incident":"INC-416","loggedAtUtc":"09:25","team":"Messaging","event":"customer advice","detail":"Check the phone number on the account"},
+      {"incident":"INC-418","loggedAtUtc":"09:26","team":"Catalog","event":"confirmed start","detail":"09:19 UTC"},
+      {"incident":"INC-417","loggedAtUtc":"09:30","team":"Platform","event":"mitigation","detail":"Switched downloads to secondary storage"},
+      {"incident":"INC-418","loggedAtUtc":"09:32","team":"Catalog","event":"mitigation","detail":"Refreshed image cache"},
+      {"incident":"INC-417","loggedAtUtc":"09:35","team":"Documents","event":"monitoring","detail":"Download failures declining"},
+      {"incident":"INC-418","loggedAtUtc":"09:42","team":"Catalog","event":"recovered","detail":"Product pages load normally"},
+      {"incident":"INC-417","loggedAtUtc":"09:47","team":"Documents","event":"recovered","detail":"Invoice PDF downloads restored"},
+      {"incident":"INC-418","loggedAtUtc":"09:48","team":"Catalog","event":"customer advice","detail":"Reload the product page"},
+      {"incident":"INC-417","loggedAtUtc":"09:51","team":"Documents","event":"customer advice","detail":"If downloads still fail, contact support with the invoice date"},
+      {"incident":"INC-417","loggedAtUtc":"10:00","team":"Platform","event":"follow-up","detail":"Review storage health checks"}
+    ]
+  },
+  {
+    "id": "rows-writing-03",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write release notes for our command line users from this changelog. Cover only the shipped CLI changes in version 3.8, with one bullet per change. Preserve the exact flag name and mention the operating system for any platform-specific fix.",
+    "files": {
+      "README.md": "Tools for synchronizing local folders with a shared drive.\n",
+      "docs/versions.md": "Minor releases are tracked individually.\n",
+      "config/products.json": "[\"CLI\",\"Desktop\",\"Web\"]\n",
+      "notes/examples.txt": "mirror sync images\n"
+    },
+    "rubric": [
+      "The notes describe the --preview flag for listing planned file changes before syncing, with the exact flag name.",
+      "They say that a problem syncing paths containing spaces was fixed on Windows.",
+      "They announce that interrupted uploads resume automatically.",
+      "The response has exactly three bullets, each covering one distinct shipped CLI change in 3.8, with no other changes mentioned. An optional heading is fine."
+    ],
+    "data": [
+      {"version":"3.7","product":"CLI","shipped":true,"platform":"all","change":"Show upload progress by default"},
+      {"version":"3.8","product":"Desktop","shipped":true,"platform":"macOS","change":"Restore the menu bar icon on login"},
+      {"version":"3.8","product":"CLI","shipped":false,"platform":"all","change":"Add --archive to store replaced files"},
+      {"version":"3.8","product":"CLI","shipped":true,"platform":"all","change":"Add --preview to list planned file changes before syncing"},
+      {"version":"3.7","product":"Web","shipped":true,"platform":"all","change":"Allow copying folder links"},
+      {"version":"3.8","product":"Desktop","shipped":true,"platform":"Windows","change":"Allow sync from network drives"},
+      {"version":"3.8","product":"Web","shipped":false,"platform":"all","change":"Offer folder activity charts"},
+      {"version":"3.9","product":"CLI","shipped":false,"platform":"Linux","change":"Fix duplicate sync notifications"},
+      {"version":"3.7","product":"Desktop","shipped":true,"platform":"all","change":"Remember the last folder"},
+      {"version":"3.8","product":"CLI","shipped":true,"platform":"Windows","change":"Fix sync failures for paths containing spaces"},
+      {"version":"3.8","product":"Web","shipped":true,"platform":"all","change":"Show last sync time on the dashboard"},
+      {"version":"3.8","product":"Desktop","shipped":false,"platform":"all","change":"Resume interrupted downloads automatically"},
+      {"version":"3.8","product":"CLI","shipped":false,"platform":"macOS","change":"Preserve custom folder icons"},
+      {"version":"3.7","product":"CLI","shipped":true,"platform":"all","change":"Add --quiet to hide progress"},
+      {"version":"3.8","product":"CLI","shipped":true,"platform":"all","change":"Automatically resume interrupted uploads"},
+      {"version":"3.8","product":"Desktop","shipped":true,"platform":"all","change":"Add a sync history panel"},
+      {"version":"3.8","product":"Web","shipped":true,"platform":"all","change":"Enable drag and drop uploads"},
+      {"version":"3.9","product":"CLI","shipped":false,"platform":"all","change":"Print a completion summary"},
+      {"version":"3.8","product":"Web","shipped":false,"platform":"all","change":"Show storage quotas by folder"},
+      {"version":"3.7","product":"CLI","shipped":true,"platform":"Linux","change":"Handle links to moved files"}
+    ]
+  },
+  {
+    "id": "rows-writing-04",
+    "workload": "writing",
+    "inline": true,
+    "request": "Use the attached deployment schedule to draft a handoff for whoever takes over the staging deploy of the search API. Give the assigned engineer and UTC window, explain the rollback trigger and tell them where to post the outcome. Use at most 40 words.",
+    "files": {
+      "README.md": "This project coordinates service deployments.\n",
+      "docs/regions.md": "Staging clusters share a release calendar.\n",
+      "config/environments.json": "[\"staging\",\"production\"]\n",
+      "notes/channels.txt": "Each deployment has a reporting channel.\n"
+    },
+    "rubric": [
+      "The handoff names Jin as the engineer for the staging search API deployment and gives the window from 17:10 to 17:40 UTC. Equivalent 12-hour times are fine.",
+      "It says to roll back if the error rate exceeds 3% for five minutes. It must preserve the strict threshold and duration.",
+      "It directs the reader to post the outcome in #search-stage.",
+      "The entire response contains at most 40 whitespace-separated words."
+    ],
+    "data": [
+      {"service":"billing API","environment":"staging","engineer":"Luz","windowUtc":"12:00-12:30","rollback":{"metric":"error rate","above":"1%","minutes":4},"channel":"#billing-stage"},
+      {"service":"search API","environment":"production","engineer":"Tori","windowUtc":"12:40-13:10","rollback":{"metric":"error rate","above":"1%","minutes":2},"channel":"#search-live"},
+      {"service":"web portal","environment":"production","engineer":"Raj","windowUtc":"13:15-13:45","rollback":{"metric":"page load time","above":"4s","minutes":5},"channel":"#web-live"},
+      {"service":"index worker","environment":"staging","engineer":"Mia","windowUtc":"13:45-14:15","rollback":{"metric":"queue depth","above":600,"minutes":10},"channel":"#index-stage"},
+      {"service":"email service","environment":"staging","engineer":"Jin","windowUtc":"14:15-14:45","rollback":{"metric":"queue depth","above":250,"minutes":3},"channel":"#email-stage"},
+      {"service":"billing API","environment":"production","engineer":"Raj","windowUtc":"14:50-15:20","rollback":{"metric":"error rate","above":"1%","minutes":2},"channel":"#billing-live"},
+      {"service":"media proxy","environment":"production","engineer":"Mia","windowUtc":"15:30-16:00","rollback":{"metric":"latency","above":"800ms","minutes":5},"channel":"#media-live"},
+      {"service":"web portal","environment":"staging","engineer":"Luz","windowUtc":"16:00-16:30","rollback":{"metric":"page load time","above":"5s","minutes":8},"channel":"#web-stage"},
+      {"service":"search UI","environment":"staging","engineer":"Tori","windowUtc":"16:35-17:05","rollback":{"metric":"page load time","above":"3s","minutes":4},"channel":"#ui-stage"},
+      {"service":"search API","environment":"staging","engineer":"Jin","windowUtc":"17:10-17:40","rollback":{"metric":"error rate","above":"3%","minutes":5},"channel":"#search-stage"},
+      {"service":"index worker","environment":"production","engineer":"Mia","windowUtc":"17:45-18:15","rollback":{"metric":"queue depth","above":500,"minutes":5},"channel":"#index-live"},
+      {"service":"email service","environment":"production","engineer":"Raj","windowUtc":"18:15-18:45","rollback":{"metric":"queue depth","above":200,"minutes":5},"channel":"#email-live"},
+      {"service":"media proxy","environment":"staging","engineer":"Jin","windowUtc":"19:00-19:30","rollback":{"metric":"latency","above":"950ms","minutes":5},"channel":"#media-stage"},
+      {"service":"search UI","environment":"production","engineer":"Tori","windowUtc":"19:35-20:05","rollback":{"metric":"page load time","above":"2s","minutes":4},"channel":"#ui-live"},
+      {"service":"calendar API","environment":"staging","engineer":"Luz","windowUtc":"20:05-20:35","rollback":{"metric":"error rate","above":"2%","minutes":3},"channel":"#calendar-stage"},
+      {"service":"calendar API","environment":"production","engineer":"Mia","windowUtc":"20:40-21:10","rollback":{"metric":"error rate","above":"1%","minutes":3},"channel":"#calendar-live"}
+    ]
+  }
+]

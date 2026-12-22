@@ -1,0 +1,208 @@
+[
+  {
+    "id": "rows-code-01",
+    "workload": "code",
+    "request": "Fix usage/banner.js so our storage banner changes at the right points. The attached QA records show the expected banner for each account. Use the same two whole-number percentage thresholds for every quota, without rounding usage. Leave inputs unchanged, save the fix and run the tests afterward.",
+    "files": {
+      "README.md": "# Storage meter\n\nEach account has a positive quota in MiB. The amount used can exceed it. Both values are whole numbers.\n",
+      "icons.json": "[\"normal\",\"warning\",\"full\"]\n",
+      "docs/archive.md": "An archived workspace still counts towards storage.\n",
+      "usage/banner.js": "function solve(account) {\n  const { usedMiB, quotaMiB } = account;\n  const percent = 100 * usedMiB / quotaMiB;\n  if (percent > 100) return 'full';\n  if (percent > 80) return 'warning';\n  return 'normal';\n}\n"
+    },
+    "file": "usage/banner.js",
+    "publicTests": [
+      {"input":{"usedMiB":64,"quotaMiB":80},"expected":"warning","preserveInput":true},
+      {"input":{"usedMiB":41,"quotaMiB":60},"expected":"normal","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"usedMiB":750,"quotaMiB":750},"expected":"full","preserveInput":true},
+      {"input":{"usedMiB":0,"quotaMiB":1},"expected":"normal","preserveInput":true},
+      {"input":{"usedMiB":699,"quotaMiB":700},"expected":"warning","preserveInput":true},
+      {"input":{"usedMiB":7999,"quotaMiB":10000},"expected":"normal","preserveInput":true},
+      {"input":{"usedMiB":1440,"quotaMiB":1800},"expected":"warning","preserveInput":true},
+      {"input":{"usedMiB":1,"quotaMiB":1},"expected":"full","preserveInput":true},
+      {"input":{"usedMiB":105,"quotaMiB":100},"expected":"full","preserveInput":true},
+      {"input":{"usedMiB":81,"quotaMiB":101},"expected":"warning","preserveInput":true}
+    ],
+    "reference": "function solve(account) {\n  const { usedMiB, quotaMiB } = account;\n  const percent = 100 * usedMiB / quotaMiB;\n  if (percent >= 100) return 'full';\n  if (percent >= 80) return 'warning';\n  return 'normal';\n}\n",
+    "data": [
+      {"usedMiB":234,"quotaMiB":500,"expectedBanner":"normal"},
+      {"usedMiB":400,"quotaMiB":500,"expectedBanner":"warning"},
+      {"usedMiB":500,"quotaMiB":500,"expectedBanner":"full"},
+      {"usedMiB":1814,"quotaMiB":2048,"expectedBanner":"warning"},
+      {"usedMiB":103,"quotaMiB":100,"expectedBanner":"full"},
+      {"usedMiB":79,"quotaMiB":100,"expectedBanner":"normal"},
+      {"usedMiB":8,"quotaMiB":10,"expectedBanner":"warning"},
+      {"usedMiB":99,"quotaMiB":100,"expectedBanner":"warning"},
+      {"usedMiB":0,"quotaMiB":2048,"expectedBanner":"normal"},
+      {"usedMiB":80,"quotaMiB":100,"expectedBanner":"warning"},
+      {"usedMiB":100,"quotaMiB":100,"expectedBanner":"full"},
+      {"usedMiB":399,"quotaMiB":500,"expectedBanner":"normal"},
+      {"usedMiB":499,"quotaMiB":500,"expectedBanner":"warning"},
+      {"usedMiB":101,"quotaMiB":100,"expectedBanner":"full"},
+      {"usedMiB":191,"quotaMiB":240,"expectedBanner":"normal"},
+      {"usedMiB":193,"quotaMiB":240,"expectedBanner":"warning"},
+      {"usedMiB":1944,"quotaMiB":2000,"expectedBanner":"warning"},
+      {"usedMiB":799,"quotaMiB":1000,"expectedBanner":"normal"},
+      {"usedMiB":1000,"quotaMiB":1000,"expectedBanner":"full"},
+      {"usedMiB":1600,"quotaMiB":2000,"expectedBanner":"warning"},
+      {"usedMiB":2047,"quotaMiB":2048,"expectedBanner":"warning"},
+      {"usedMiB":2048,"quotaMiB":2048,"expectedBanner":"full"},
+      {"usedMiB":7510,"quotaMiB":8192,"expectedBanner":"warning"},
+      {"usedMiB":3270,"quotaMiB":4096,"expectedBanner":"normal"}
+    ]
+  },
+  {
+    "id": "rows-code-02",
+    "workload": "code",
+    "request": "The media browser cuts off too much of a filename in media/title.js. The attached import examples pair each file with its expected title. Strip the final dot and everything after it, but leave the filename alone if the final dot is the first or last character or there's no dot. Preserve the input, save the repair and run tests after saving.",
+    "files": {
+      "README.md": "# Media library\n\nThe title helper takes one filename as a string, without any directory components.\n",
+      "docs/search.md": "Search indexes both the original filename and its title.\n",
+      "panels.json": "[\"recent\",\"favorites\"]\n",
+      "media/title.js": "function solve(filename) {\n  const dot = filename.indexOf('.');\n  if (dot <= 0 || dot === filename.length - 1) return filename;\n  return filename.slice(0, dot);\n}\n"
+    },
+    "file": "media/title.js",
+    "publicTests": [
+      {"input":"brief.rev3.pdf","expected":"brief.rev3","preserveInput":true},
+      {"input":"report.xml","expected":"report","preserveInput":true}
+    ],
+    "tests": [
+      {"input":".gitignore","expected":".gitignore","preserveInput":true},
+      {"input":".notes.backup","expected":".notes","preserveInput":true},
+      {"input":"plain","expected":"plain","preserveInput":true},
+      {"input":"list.v2.","expected":"list.v2.","preserveInput":true},
+      {"input":"a.b.c.d","expected":"a.b.c","preserveInput":true},
+      {"input":".","expected":".","preserveInput":true},
+      {"input":"Two Words.01.MOV","expected":"Two Words.01","preserveInput":true},
+      {"input":"1.2","expected":"1","preserveInput":true}
+    ],
+    "reference": "function solve(filename) {\n  const dot = filename.lastIndexOf('.');\n  if (dot <= 0 || dot === filename.length - 1) return filename;\n  return filename.slice(0, dot);\n}\n",
+    "data": [
+      {"filename":"Sunset.2.raw","expectedTitle":"Sunset.2"},
+      {"filename":"intro.wav","expectedTitle":"intro"},
+      {"filename":".draft","expectedTitle":".draft"},
+      {"filename":".draft.wav","expectedTitle":".draft"},
+      {"filename":"Season.1.Episode.4.mp4","expectedTitle":"Season.1.Episode.4"},
+      {"filename":"Media index","expectedTitle":"Media index"},
+      {"filename":"logo.final.SVG","expectedTitle":"logo.final"},
+      {"filename":"export.tar.gz","expectedTitle":"export.tar"},
+      {"filename":"notes.","expectedTitle":"notes."},
+      {"filename":"a.b.","expectedTitle":"a.b."},
+      {"filename":"003.ogg","expectedTitle":"003"},
+      {"filename":"rough cut.2.mp3","expectedTitle":"rough cut.2"},
+      {"filename":"cover.v2.JPEG","expectedTitle":"cover.v2"},
+      {"filename":".config.json","expectedTitle":".config"},
+      {"filename":"Roll.02.006.dng","expectedTitle":"Roll.02.006"},
+      {"filename":"TODO","expectedTitle":"TODO"},
+      {"filename":"ambient.flac","expectedTitle":"ambient"},
+      {"filename":".cache","expectedTitle":".cache"},
+      {"filename":"draft captions.en.srt","expectedTitle":"draft captions.en"},
+      {"filename":"demo.theme.mix.09.aif","expectedTitle":"demo.theme.mix.09"},
+      {"filename":"Cedar Hall.png","expectedTitle":"Cedar Hall"},
+      {"filename":"credits.en_US.vtt","expectedTitle":"credits.en_US"}
+    ]
+  },
+  {
+    "id": "rows-code-03",
+    "workload": "code",
+    "request": "Please repair our bin tag printer in print/tag.js. The attached scans show the correct tag for each aisle and bin number. Trim and uppercase the aisle, keep the hyphen and pad the bin number on the left with zeros to the minimum width shown. Never truncate long numbers. Don't change the input. Save the fix, then run the tests.",
+    "files": {
+      "docs/bins.md": "# Bin locations\n\nAn aisle is an ASCII code, sometimes with surrounding whitespace. Bin numbers are nonnegative integers.\n",
+      "printer.json": "{\"copies\":1}\n",
+      "assets/footer.txt": "Return empty tubs to receiving.\n",
+      "print/tag.js": "function solve(location) {\n  const aisle = location.aisle.trim().toUpperCase();\n  const number = String(location.binNumber).padEnd(3, '0');\n  return aisle + '-' + number;\n}\n"
+    },
+    "file": "print/tag.js",
+    "publicTests": [
+      {"input":{"aisle":" b ","binNumber":13},"expected":"B-0013","preserveInput":true},
+      {"input":{"aisle":"z","binNumber":9124},"expected":"Z-9124","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"aisle":" nW","binNumber":0},"expected":"NW-0000","preserveInput":true},
+      {"input":{"aisle":"RT ","binNumber":5},"expected":"RT-0005","preserveInput":true},
+      {"input":{"aisle":"b3","binNumber":108},"expected":"B3-0108","preserveInput":true},
+      {"input":{"aisle":"q","binNumber":8000},"expected":"Q-8000","preserveInput":true},
+      {"input":{"aisle":"m","binNumber":111111},"expected":"M-111111","preserveInput":true},
+      {"input":{"aisle":"\ta9\t","binNumber":5},"expected":"A9-0005","preserveInput":true},
+      {"input":{"aisle":"KH","binNumber":70},"expected":"KH-0070","preserveInput":true},
+      {"input":{"aisle":" x ","binNumber":100},"expected":"X-0100","preserveInput":true}
+    ],
+    "reference": "function solve(location) {\n  const aisle = location.aisle.trim().toUpperCase();\n  const number = String(location.binNumber).padStart(4, '0');\n  return aisle + '-' + number;\n}\n",
+    "data": [
+      {"aisle":"c","binNumber":8,"expectedTag":"C-0008"},
+      {"aisle":" a","binNumber":91,"expectedTag":"A-0091"},
+      {"aisle":"CS ","binNumber":795,"expectedTag":"CS-0795"},
+      {"aisle":" rd ","binNumber":2001,"expectedTag":"RD-2001"},
+      {"aisle":"e","binNumber":10000,"expectedTag":"E-10000"},
+      {"aisle":"W2","binNumber":0,"expectedTag":"W2-0000"},
+      {"aisle":" g ","binNumber":23,"expectedTag":"G-0023"},
+      {"aisle":"p","binNumber":1000,"expectedTag":"P-1000"},
+      {"aisle":"s","binNumber":9,"expectedTag":"S-0009"},
+      {"aisle":"j","binNumber":90,"expectedTag":"J-0090"},
+      {"aisle":"b","binNumber":900,"expectedTag":"B-0900"},
+      {"aisle":"L","binNumber":9000,"expectedTag":"L-9000"},
+      {"aisle":" West ","binNumber":10001,"expectedTag":"WEST-10001"},
+      {"aisle":"sT","binNumber":440,"expectedTag":"ST-0440"},
+      {"aisle":"N1","binNumber":17,"expectedTag":"N1-0017"},
+      {"aisle":" A ","binNumber":210,"expectedTag":"A-0210"},
+      {"aisle":"e4","binNumber":99,"expectedTag":"E4-0099"},
+      {"aisle":"h","binNumber":999,"expectedTag":"H-0999"},
+      {"aisle":"r","binNumber":9999,"expectedTag":"R-9999"},
+      {"aisle":"st","binNumber":11,"expectedTag":"ST-0011"},
+      {"aisle":" b ","binNumber":10,"expectedTag":"B-0010"},
+      {"aisle":"m","binNumber":16382,"expectedTag":"M-16382"},
+      {"aisle":"gb ","binNumber":730,"expectedTag":"GB-0730"},
+      {"aisle":"p2","binNumber":7,"expectedTag":"P2-0007"}
+    ]
+  },
+  {
+    "id": "rows-code-04",
+    "workload": "code",
+    "request": "Seeking backward sometimes moves the cursor outside a clip. Fix editor/seek.js so it adds the signed offset to the current frame and stays within the clip's inclusive first and last frames. The attached playback traces show expected cursor positions. Keep the entire input unchanged. Save your change and run the tests afterward.",
+    "files": {
+      "README.md": "# Clip editor\n\nFrame numbers are whole numbers on the project timeline. The current frame starts inside its clip.\n",
+      "player.json": "{\"fps\":24}\n",
+      "docs/cuts.md": "A clip can be as short as one frame.\n",
+      "editor/seek.js": "function solve(cursor) {\n  const { clip, frame, offset } = cursor;\n  const target = frame + offset;\n  return Math.max(0, Math.min(clip.last, target));\n}\n"
+    },
+    "file": "editor/seek.js",
+    "publicTests": [
+      {"input":{"clip":{"first":23,"last":41},"frame":25,"offset":-8},"expected":23,"preserveInput":true},
+      {"input":{"clip":{"first":23,"last":41},"frame":39,"offset":6},"expected":41,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"clip":{"first":0,"last":19},"frame":19,"offset":-37},"expected":0,"preserveInput":true},
+      {"input":{"clip":{"first":5,"last":5},"frame":5,"offset":-1},"expected":5,"preserveInput":true},
+      {"input":{"clip":{"first":45,"last":102},"frame":50,"offset":-5},"expected":45,"preserveInput":true},
+      {"input":{"clip":{"first":3,"last":14},"frame":4,"offset":0},"expected":4,"preserveInput":true},
+      {"input":{"clip":{"first":11,"last":27},"frame":22,"offset":-4},"expected":18,"preserveInput":true},
+      {"input":{"clip":{"first":100,"last":199},"frame":100,"offset":-500},"expected":100,"preserveInput":true},
+      {"input":{"clip":{"first":52,"last":99},"frame":98,"offset":1},"expected":99,"preserveInput":true},
+      {"input":{"clip":{"first":0,"last":0},"frame":0,"offset":2},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(cursor) {\n  const { clip, frame, offset } = cursor;\n  const target = frame + offset;\n  return Math.max(clip.first, Math.min(clip.last, target));\n}\n",
+    "data": [
+      {"clip":{"first":0,"last":119},"frame":75,"offset":-80,"expectedFrame":0},
+      {"clip":{"first":120,"last":299},"frame":129,"offset":-24,"expectedFrame":120},
+      {"clip":{"first":120,"last":299},"frame":296,"offset":10,"expectedFrame":299},
+      {"clip":{"first":120,"last":299},"frame":157,"offset":-20,"expectedFrame":137},
+      {"clip":{"first":300,"last":496},"frame":300,"offset":-1,"expectedFrame":300},
+      {"clip":{"first":300,"last":496},"frame":301,"offset":-1,"expectedFrame":300},
+      {"clip":{"first":300,"last":496},"frame":493,"offset":3,"expectedFrame":496},
+      {"clip":{"first":497,"last":497},"frame":497,"offset":1,"expectedFrame":497},
+      {"clip":{"first":497,"last":497},"frame":497,"offset":-1,"expectedFrame":497},
+      {"clip":{"first":498,"last":905},"frame":560,"offset":0,"expectedFrame":560},
+      {"clip":{"first":498,"last":905},"frame":500,"offset":-100,"expectedFrame":498},
+      {"clip":{"first":498,"last":905},"frame":905,"offset":42,"expectedFrame":905},
+      {"clip":{"first":906,"last":1023},"frame":920,"offset":6,"expectedFrame":926},
+      {"clip":{"first":906,"last":1023},"frame":921,"offset":-16,"expectedFrame":906},
+      {"clip":{"first":906,"last":1023},"frame":921,"offset":-15,"expectedFrame":906},
+      {"clip":{"first":1024,"last":1071},"frame":1050,"offset":-10,"expectedFrame":1040},
+      {"clip":{"first":1024,"last":1071},"frame":1039,"offset":-24,"expectedFrame":1024},
+      {"clip":{"first":1024,"last":1071},"frame":1065,"offset":35,"expectedFrame":1071},
+      {"clip":{"first":1072,"last":1318},"frame":1200,"offset":-36,"expectedFrame":1164},
+      {"clip":{"first":1072,"last":1318},"frame":1318,"offset":1,"expectedFrame":1318}
+    ]
+  }
+]
