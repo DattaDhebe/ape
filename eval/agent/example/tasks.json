@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Update my records from this change to the bird walk. The original meeting spot was West Pond at 07:15. The new spot is Heron Bridge and the time stays the same. Binoculars are optional. Return only a JSON object with exactly three fields. Use meetingPoint for the current place name, start for the time as a string in HH:MM format and binocularsRequired for a boolean.",
+    "inline": true,
+    "files": {
+      "README.md": "Birding groups share sightings from local nature walks.\n",
+      "docs/species.md": "A sighting can include a common name and a scientific name.\n",
+      "config/sightings.json": "{\"sortBy\":\"date\"}\n",
+      "assets/habitats.txt": "Estuary, Reed bed, Meadow\n"
+    },
+    "expected": {
+      "meetingPoint": "Heron Bridge",
+      "start": "07:15",
+      "binocularsRequired": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Run this project's full test suite now without editing files. I'm indexing tests that mention a callback. Reply only with a JSON object containing exactly three fields. Set total to the integer number of tests run. For title give the full name of the first test containing the word callback, excluding the status symbol and timing, or an empty string if absent. Set passed to true if that test passed and false otherwise.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This site books time slots at a recording booth.\n",
+      "docs/reservations.md": "Each reservation covers one booth and an engineer.\n",
+      "src/booth.js": "function boothLabel(n) { return 'Booth ' + n; }\n",
+      "notes/gear.txt": "Each booth has a microphone and headphones.\n"
+    },
+    "expected": {
+      "total": 6,
+      "title": "configuration requires one explicit relative file and a callback",
+      "passed": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Please run all tests in this project and leave the files untouched. I need a row for our build history. The previous run recorded 51 passes. Return just one JSON object with three fields. Use integers for previous and current, the old and new pass counts. For trend use the string up, down or flat according to whether the pass count rose, fell or stayed the same.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "A directory of public fountains shows which ones are in service.\n",
+      "docs/maps.md": "Each fountain has a map pin and a street address.\n",
+      "assets/types.txt": "Bottle refill, Drinking fountain, Pet bowl\n",
+      "config/legend.json": "{\"marker\":\"drop\"}\n"
+    },
+    "expected": {
+      "previous": 51,
+      "current": 55,
+      "trend": "up"
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Run the entire project test suite now and keep the project unchanged. For the bug report, give me only a JSON object with exactly three keys. Put the integer number of failed tests in failures. From the first failing assertion, copy the reported boolean values into actual and expected respectively. Use null for both if no assertion failed.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A recipe archive stores family recipes and serving suggestions.\n",
+      "docs/recipes.md": "Recipe cards group ingredients by preparation stage.\n",
+      "notes/indexing.txt": "Recipes may appear under more than one meal type.\n",
+      "config/cards.json": "{\"showNotes\":true}\n"
+    },
+    "expected": {
+      "failures": 1,
+      "actual": false,
+      "expected": true
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which tray should this envelope go in? Sort by the destination, regardless of the return address. Mail for the same building goes in Desk, mail for another building on campus goes in Shuttle and anything off campus goes in Post. The envelope arrived from outside campus. We're in Science Hall and it's addressed to the library in a different building on campus. Give me just the tray name.",
+    "inline": true,
+    "files": {
+      "README.md": "The campus mailroom lists collection points by department.\n",
+      "docs/mailboxes.md": "Departments can have several mailboxes.\n",
+      "assets/weekdays.txt": "Monday, Wednesday, Friday\n",
+      "config/directory.json": "{\"view\":\"alphabetical\"}\n"
+    },
+    "expected": "Shuttle"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Please run all the project tests now without changing any files. We're checking whether our two validation paths have passing tests. Look at the first word of each passing test title. Choose Both if you find local and browser, Local if you find only local, Browser if you find only browser and Neither if neither appears. Answer with the single category name, capitalized as shown.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "The timetable lists departures for a harbour ferry.\n",
+      "docs/passes.md": "A return pass covers the outward and homeward trips.\n",
+      "src/pier.js": "function pierLabel(id) { return 'Pier ' + id; }\n",
+      "notes/bikes.txt": "Passengers can reserve space for a bicycle.\n"
+    },
+    "expected": "Both"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Run the whole project test suite and leave the files alone. Yesterday we saw two failures. Based only on the number of failures in the new run, classify the change as Cleared for zero, Improved for fewer than yesterday but still above zero, Unchanged for the same count, or Worse for more. Return the label alone.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "An animal shelter uses this board to organise dog walking shifts.\n",
+      "docs/shifts.md": "Each dog has a list of booked walks.\n",
+      "config/board.json": "{\"groupBy\":\"kennel\"}\n",
+      "assets/colours.txt": "Teal, Copper, Lilac\n"
+    },
+    "expected": "Improved"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Run the full test suite for this project now. Don't change any files. Yesterday we listed six tests. If today's total differs, answer Inventory. If the total matches but any test failed, was skipped or was cancelled, answer Investigate. Otherwise answer Stable. Send back only the chosen word.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Visitors can request a tour of a historic windmill.\n",
+      "docs/guides.md": "Guides volunteer for morning or afternoon tours.\n",
+      "notes/tour.txt": "The tour begins at the mill entrance.\n",
+      "src/group.js": "function groupName(day, slot) { return day + ' ' + slot; }\n"
+    },
+    "expected": "Stable"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a friendly note for our community seed exchange. Tell visitors that tomato seeds are free, ask them to take just one packet per household and invite them to leave spare seeds in the blue tin. Use at most 30 words.",
+    "inline": true,
+    "files": {
+      "README.md": "A community garden records plants donated by residents.\n",
+      "docs/beds.md": "Each raised bed has a seasonal planting plan.\n",
+      "config/plants.json": "{\"view\":\"season\"}\n",
+      "assets/tools.txt": "Trowel, Rake, Watering can\n"
+    },
+    "rubric": [
+      "The note says the tomato seeds are free.",
+      "It asks visitors to take at most one packet per household.",
+      "It invites visitors to leave spare seeds in the blue tin.",
+      "The full note uses a friendly or polite tone and contains no more than 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the entire project test suite without editing files. We need a two-sentence handoff for the support desk. Give the total test count, say how many failed and describe in plain language what a user is trying to do in the first failing test. If all passed, say the desk has nothing to investigate.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "This service signs up patrons for museum audio tours.\n",
+      "docs/headsets.md": "Patrons choose a language when they collect a headset.\n",
+      "notes/audio.txt": "The audio guide includes a transcript for each exhibit.\n",
+      "config/track.json": "{\"repeat\":false}\n"
+    },
+    "rubric": [
+      "The handoff states that 56 tests ran in total.",
+      "It says exactly one test failed.",
+      "It describes the user trying to save again after an earlier save or request was rejected.",
+      "The entire reply consists of two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Run all of this project's tests now, leaving all files untouched. Write one sentence for the developer who handles character encoding. Include how many tests passed, name the encoding mentioned in the feedback size test and say which unit that test uses for size.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Local writers submit poems to a monthly anthology.\n",
+      "docs/poems.md": "Poems are grouped by theme in each issue.\n",
+      "src/issue.js": "function issueName(month, year) { return month + ' ' + year; }\n",
+      "config/print.json": "{\"paper\":\"A5\"}\n"
+    },
+    "rubric": [
+      "The reply states that six tests passed.",
+      "It names UTF-8 as the encoding used by the feedback size test.",
+      "It identifies bytes as the unit of feedback size.",
+      "The full reply consists of one sentence."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Could you run the project's full test suite now and leave the files unchanged? Write a brief update for the build channel with the pass count and the number of skipped tests. End with a request for someone to archive the report. Keep the whole update under 25 words.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This app lists available practice courts at a tennis club.\n",
+      "docs/lessons.md": "Players may reserve a private lesson with a coach.\n",
+      "assets/surfaces.txt": "Clay, Grass, Hard court\n",
+      "notes/bookings.txt": "Members can see court availability by day.\n"
+    },
+    "rubric": [
+      "The update gives 55 as the number of passing tests.",
+      "It explicitly says zero tests were skipped or that none were skipped.",
+      "It ends by asking someone to archive the report.",
+      "The full reply contains fewer than 25 whitespace-separated words."
+    ]
+  }
+]

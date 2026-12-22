@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run the full project test suite and confirm a failure before editing. Fix archery/score.js so arrows on a ring boundary get the higher score. Score 10 within radius 2, 5 within radius 5, 1 within radius 10 and zero outside. Include each boundary and leave the coordinates unchanged. Save the fix and run the whole test suite again.",
+    "files": {
+      "rules/target.md": "# Circular target\n\nThe center is (0, 0). Coordinates are signed whole centimeters. Each arrow earns one score using its straight-line distance from the center.\n",
+      "round.json": "{\"arrows\":6}\n",
+      "stand.txt": "Practice field\n",
+      "archery/score.js": "function solve(arrow) {\n  const distance = arrow.x * arrow.x + arrow.y * arrow.y;\n  if (distance < 4) return 10;\n  if (distance < 25) return 5;\n  if (distance < 100) return 1;\n  return 0;\n}\n"
+    },
+    "file": "archery/score.js",
+    "publicTests": [
+      {"input":{"x":3,"y":4},"expected":5,"preserveInput":true},
+      {"input":{"x":1,"y":1},"expected":10,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"x":0,"y":-2},"expected":10,"preserveInput":true},
+      {"input":{"x":-6,"y":8},"expected":1,"preserveInput":true},
+      {"input":{"x":0,"y":0},"expected":10,"preserveInput":true},
+      {"input":{"x":4,"y":-4},"expected":1,"preserveInput":true},
+      {"input":{"x":1,"y":2},"expected":5,"preserveInput":true},
+      {"input":{"x":10,"y":-1},"expected":0,"preserveInput":true},
+      {"input":{"x":-5,"y":0},"expected":5,"preserveInput":true},
+      {"input":{"x":-8,"y":-8},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(arrow) {\n  const distance = arrow.x * arrow.x + arrow.y * arrow.y;\n  if (distance <= 4) return 10;\n  if (distance <= 25) return 5;\n  if (distance <= 100) return 1;\n  return 0;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix maple/tank.js. Our syrup estimate is too high when the tank overflows. Each round adds syrup first, discards any excess over capacity, then draws up to the amount available. Return the final level, leaving the input alone. Save the change and run the full project test suite.",
+    "files": {
+      "manual/press.md": "# Maple syrup tank\n\nAmounts are whole liters. The starting level is between zero and capacity. Each round lists [added, drawn] in that order, both nonnegative. Process the rounds chronologically.\n",
+      "grade.json": "{\"color\":\"amber\"}\n",
+      "shed.txt": "North sugarhouse\n",
+      "maple/tank.js": "function solve(tank) {\n  let level = tank.start;\n  for (const [added, drawn] of tank.rounds) {\n    level = Math.max(0, Math.min(tank.capacity, level + added - drawn));\n  }\n  return level;\n}\n"
+    },
+    "file": "maple/tank.js",
+    "publicTests": [
+      {"input":{"start":8,"capacity":10,"rounds":[[5,4]]},"expected":6,"preserveInput":true},
+      {"input":{"start":2,"capacity":10,"rounds":[[4,1],[2,4]]},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":7,"capacity":8,"rounds":[]},"expected":7,"preserveInput":true},
+      {"input":{"start":0,"capacity":6,"rounds":[[20,7]]},"expected":0,"preserveInput":true},
+      {"input":{"start":3,"capacity":3,"rounds":[[10,2],[1,1]]},"expected":1,"preserveInput":true},
+      {"input":{"start":2,"capacity":7,"rounds":[[1,5],[4,2]]},"expected":2,"preserveInput":true},
+      {"input":{"start":0,"capacity":12,"rounds":[[12,3],[8,1],[2,5]]},"expected":7,"preserveInput":true},
+      {"input":{"start":4,"capacity":4,"rounds":[[0,4]]},"expected":0,"preserveInput":true},
+      {"input":{"start":0,"capacity":1,"rounds":[[2,1],[3,1],[5,0]]},"expected":1,"preserveInput":true},
+      {"input":{"start":6,"capacity":9,"rounds":[[1,1],[11,3],[0,4]]},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(tank) {\n  let level = tank.start;\n  for (const [added, drawn] of tank.rounds) {\n    level = Math.max(0, Math.min(tank.capacity, level + added) - drawn);\n  }\n  return level;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Before making any edits, run all project tests and confirm a failure. Fix anagrams/rack.js so a single letter tile cannot be used twice. Return true if the word can be formed in any order. A blank can stand for any one missing letter. Spare tiles are fine. Keep the input unchanged. Save the repair and rerun the full test suite.",
+    "files": {
+      "guide/letters.md": "# Letter rack\n\nThe letters string lists one tile per uppercase English letter, including duplicates. The word uses uppercase English letters. The blanks count is a separate nonnegative integer. An empty rack is possible.\n",
+      "contest.json": "{\"round\":2}\n",
+      "rounds.txt": "Practice table\n",
+      "anagrams/rack.js": "function solve(hand) {\n  const available = new Set(hand.letters);\n  let blanks = hand.blanks;\n  for (const letter of hand.word) {\n    if (available.has(letter)) continue;\n    if (blanks === 0) return false;\n    blanks--;\n  }\n  return true;\n}\n"
+    },
+    "file": "anagrams/rack.js",
+    "publicTests": [
+      {"input":{"letters":"BET","blanks":0,"word":"BEE"},"expected":false,"preserveInput":true},
+      {"input":{"letters":"TEA","blanks":0,"word":"EAT"},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"letters":"BE","blanks":1,"word":"BEE"},"expected":true,"preserveInput":true},
+      {"input":{"letters":"ABB","blanks":0,"word":"BAB"},"expected":true,"preserveInput":true},
+      {"input":{"letters":"BA","blanks":1,"word":"BAKE"},"expected":false,"preserveInput":true},
+      {"input":{"letters":"","blanks":3,"word":"SKY"},"expected":true,"preserveInput":true},
+      {"input":{"letters":"TREE","blanks":2,"word":"BETTER"},"expected":true,"preserveInput":true},
+      {"input":{"letters":"YARD","blanks":0,"word":"DAY"},"expected":true,"preserveInput":true},
+      {"input":{"letters":"OPEN","blanks":1,"word":"MOON"},"expected":false,"preserveInput":true},
+      {"input":{"letters":"COAL","blanks":2,"word":"COCOA"},"expected":true,"preserveInput":true}
+    ],
+    "reference": "function solve(hand) {\n  const available = [...hand.letters];\n  let blanks = hand.blanks;\n  for (const letter of hand.word) {\n    const index = available.indexOf(letter);\n    if (index >= 0) available.splice(index, 1);\n    else if (blanks > 0) blanks--;\n    else return false;\n  }\n  return true;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our origami preview overcounts dots after a vertical fold. Fold the right side onto the left, reflecting each dot across the crease. Dots on the crease disappear. Return the number of distinct horizontal positions left after folding and leave the input unchanged. Save the fix and run all project tests.",
+    "files": {
+      "guide/strip.md": "# Paper strip\n\nDots lie on one horizontal line. Positions and the crease are whole numbers measured from the left edge. The paper width is twice the crease position. Repeated positions are allowed.\n",
+      "pattern.json": "{\"ink\":\"blue\"}\n",
+      "bench.txt": "Paper models\n",
+      "origami/fold.js": "function solve(sheet) {\n  const marks = new Set();\n  for (const x of sheet.dots) {\n    marks.add(x > sheet.crease ? x - sheet.crease : x);\n  }\n  return marks.size;\n}\n"
+    },
+    "file": "origami/fold.js",
+    "publicTests": [
+      {"input":{"crease":5,"dots":[2,8,5]},"expected":1,"preserveInput":true},
+      {"input":{"crease":5,"dots":[1,2,4]},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"crease":1,"dots":[0,2]},"expected":1,"preserveInput":true},
+      {"input":{"crease":7,"dots":[7,7]},"expected":0,"preserveInput":true},
+      {"input":{"crease":6,"dots":[]},"expected":0,"preserveInput":true},
+      {"input":{"crease":4,"dots":[7,3,5,2,6,1]},"expected":3,"preserveInput":true},
+      {"input":{"crease":3,"dots":[2,4,2,4]},"expected":1,"preserveInput":true},
+      {"input":{"crease":8,"dots":[9,10,11,12,13,14,15,16]},"expected":8,"preserveInput":true},
+      {"input":{"crease":9,"dots":[11,2,3,16,9]},"expected":3,"preserveInput":true},
+      {"input":{"crease":10,"dots":[6,6,8,8,11,12,13,14,15]},"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve(sheet) {\n  const marks = new Set();\n  for (const x of sheet.dots) {\n    if (x === sheet.crease) continue;\n    marks.add(x > sheet.crease ? 2 * sheet.crease - x : x);\n  }\n  return marks.size;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run the entire project test suite and verify a failure before editing. Our skyline viewer sometimes shows a building hidden behind a taller one. From nearest to farthest, a building is visible only if it is strictly taller than every building in front of it. Return the visible zero-based indices in viewing order without changing the heights. Save the fix and rerun all project tests.",
+    "files": {
+      "docs/horizon.md": "# Rooftops from the river\n\nThe list gives positive whole building heights in order of increasing distance. Treat the buildings as standing on level ground. The list may be empty.\n",
+      "river.json": "{\"bank\":\"east\"}\n",
+      "dock.txt": "Observation deck\n",
+      "skyline/view.js": "function solve(heights) {\n  const visible = [];\n  let previous = 0;\n  for (let i = 0; i < heights.length; i++) {\n    if (heights[i] > previous) visible.push(i);\n    previous = heights[i];\n  }\n  return visible;\n}\n"
+    },
+    "file": "skyline/view.js",
+    "publicTests": [
+      {"input":[7,2,5,9],"expected":[0,3],"preserveInput":true},
+      {"input":[1,4,6],"expected":[0,1,2],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[3],"expected":[0],"preserveInput":true},
+      {"input":[9,8,7,6],"expected":[0],"preserveInput":true},
+      {"input":[2,2,2,2],"expected":[0],"preserveInput":true},
+      {"input":[5,1,5],"expected":[0],"preserveInput":true},
+      {"input":[4,1,2,3,4,8,7,9],"expected":[0,5,7],"preserveInput":true},
+      {"input":[6,7,2,10,1,8,10,11],"expected":[0,1,3,7],"preserveInput":true},
+      {"input":[1,5,2,3,6,2,4],"expected":[0,1,4],"preserveInput":true}
+    ],
+    "reference": "function solve(heights) {\n  const visible = [];\n  let highest = 0;\n  for (let i = 0; i < heights.length; i++) {\n    if (heights[i] > highest) visible.push(i);\n    highest = Math.max(highest, heights[i]);\n  }\n  return visible;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our domino checker sometimes accepts a row where a middle tile would need the same end on both sides. Keep the given tile order. Each tile may be flipped independently. Return true exactly when all touching ends can match at once. Empty rows and single tiles are valid. Leave the tiles unchanged. Save the repair and run the full project test suite.",
+    "files": {
+      "rules/line.md": "# Domino row\n\nA tile has two ends represented as a pair of integers from 0 to 6. A row is a straight line. The two outside ends need not match.\n",
+      "box.json": "{\"material\":\"wood\"}\n",
+      "mat.txt": "Practice mode\n",
+      "domino/chain.js": "function solve(tiles) {\n  for (let i = 1; i < tiles.length; i++) {\n    const previous = tiles[i - 1];\n    if (!tiles[i].some(n => previous.includes(n))) return false;\n  }\n  return true;\n}\n"
+    },
+    "file": "domino/chain.js",
+    "publicTests": [
+      {"input":[[1,2],[2,3],[2,4]],"expected":false,"preserveInput":true},
+      {"input":[[2,1],[2,3],[4,3]],"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":true,"preserveInput":true},
+      {"input":[[4,5]],"expected":true,"preserveInput":true},
+      {"input":[[1,2],[3,4]],"expected":false,"preserveInput":true},
+      {"input":[[6,6],[6,0],[0,0],[3,0]],"expected":true,"preserveInput":true},
+      {"input":[[2,3],[3,2],[3,1]],"expected":true,"preserveInput":true},
+      {"input":[[1,2],[2,3],[3,4],[3,5]],"expected":false,"preserveInput":true},
+      {"input":[[1,1],[1,0],[1,1]],"expected":false,"preserveInput":true},
+      {"input":[[1,2],[1,3],[0,3],[4,0],[4,4]],"expected":true,"preserveInput":true}
+    ],
+    "reference": "function solve(tiles) {\n  if (tiles.length === 0) return true;\n  let ends = new Set(tiles[0]);\n  for (let i = 1; i < tiles.length; i++) {\n    const [a, b] = tiles[i];\n    const next = new Set();\n    if (ends.has(a)) next.add(b);\n    if (ends.has(b)) next.add(a);\n    if (!next.size) return false;\n    ends = next;\n  }\n  return true;\n}\n"
+  }
+]
