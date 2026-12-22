@@ -24,6 +24,57 @@
   };
   const count = value => value.toLocaleString('en-US');
 
+  function setupCoverage() {
+    const block = el('coverage-inputs');
+    const output = el('coverage-result');
+    const inputs = Array.from(block.querySelectorAll('input'));
+    const clear = () => {
+      output.classList.remove('error');
+      output.replaceChildren();
+    };
+    const error = message => {
+      output.classList.add('error');
+      output.textContent = message;
+    };
+    block.addEventListener('input', clear);
+    el('coverage-reset').addEventListener('click', () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      clear();
+      inputs[0].focus();
+    });
+    el('coverage-run').addEventListener('click', () => {
+      clear();
+      if (typeof coverage !== 'function') return error('Open the complete calculator folder to load the estimate.');
+      const values = {};
+      for (const input of inputs) {
+        const raw = input.value.trim();
+        const whole = input.inputMode === 'numeric';
+        if (!(whole ? /^\d+$/ : /^(?:\d+|\d*\.\d{1,9})$/).test(raw) || Number(raw) > 1e9 ||
+            (['coverage-tasks', 'coverage-uses'].includes(input.id) && !Number(raw))) {
+          input.focus();
+          return error('Enter all fields. Use whole counts, positive task totals and USD with up to nine decimal places. The maximum is 1 billion.');
+        }
+        values[input.id.slice('coverage-'.length)] = Number(raw);
+      }
+      const estimate = coverage(values);
+      if (!estimate) return error('Check that selected tasks, solves and spending fit the original totals. The remaining solves must fit the remaining tasks.');
+      const { bestSavings, possiblePasses, selectedShare, neededCut } = estimate;
+      if (bestSavings === null) return error('A savings estimate needs at least one solved task and a positive original cost including setup.');
+      const title = bestSavings === 0 ? 'Best case · unchanged cost per solve' :
+        'Best case · ' + rate(Math.abs(bestSavings)) + (bestSavings < 0 ? ' higher' : ' lower') + ' cost per solve';
+      const share = selectedShare === null ? 'The original run had no spending.' :
+        'Selected tasks accounted for ' + rate(selectedShare) + ' of run spend.';
+      const cut = bestSavings < 0.3 || neededCut === null || neededCut > 1 ?
+        'The 30% target is out of reach even if selected tasks cost nothing.' :
+        neededCut === 0 ? 'At that success rate, the 30% target needs no reduction in selected spending.' :
+          'To reach 30% at that success rate, selected spending would need to fall by about ' + rate(neededCut) + '.';
+      output.append(element('strong', title), element('p', share + ' At best, ' +
+        count(possiblePasses) + ' of ' + count(values.tasks) + ' tasks would pass. ' + cut),
+        element('p', 'This is an optimistic estimate. Run matched trials to measure savings and first-pass accuracy.'));
+    });
+    if (typeof location !== 'undefined' && location.hash === '#coverage') el('coverage').open = true;
+  }
+
   function addRound(sample) {
     const n = rounds.children.length + 1;
     const panel = element('div', '');
@@ -161,4 +212,5 @@
   form.addEventListener('input', update);
   addRound();
   update();
+  setupCoverage();
 })();

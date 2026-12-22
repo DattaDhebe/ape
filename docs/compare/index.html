@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://dattadhebe.github.io/ape/compare/">
   <link rel="stylesheet" href="style.css">
   <script src="math.js" defer></script>
+  <script src="coverage.js" defer></script>
   <script src="view.js" defer></script>
 </head>
 <body>
@@ -21,6 +22,38 @@
   <h1>What did a correct answer cost?</h1>
   <p class="lead">Compare two setups on one workload with any coding agent. Enter totals only. Your numbers stay in this tab.</p>
   <noscript>This calculator needs JavaScript. It works offline from a local copy of this folder.</noscript>
+  <details id="coverage" class="panel">
+    <summary>Before a trial, could your rule save 30%?</summary>
+    <p class="hint">Use past results from one agent and workload. Mark which tasks the new rule would change before checking their grades. Count each solved task once. Include all run charges, even failures and retries. Keep setup costs separate.</p>
+    <div id="coverage-inputs">
+      <div class="coverage-groups">
+        <fieldset>
+          <legend>All original tasks</legend>
+          <label>Tasks<input id="coverage-tasks" autocomplete="off" inputmode="numeric"></label>
+          <label>Solved<input id="coverage-passed" autocomplete="off" inputmode="numeric"></label>
+          <label>Run spend ($)<input id="coverage-spend" autocomplete="off" inputmode="decimal"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Selected tasks only</legend>
+          <label>Tasks selected<input id="coverage-selected" autocomplete="off" inputmode="numeric"></label>
+          <label>Already solved<input id="coverage-selectedPassed" autocomplete="off" inputmode="numeric"></label>
+          <label>Share of run spend ($)<input id="coverage-selectedSpend" autocomplete="off" inputmode="decimal"></label>
+        </fieldset>
+        <fieldset>
+          <legend>One-time setup</legend>
+          <label>Expected tasks<input id="coverage-uses" autocomplete="off" inputmode="numeric" value="200"></label>
+          <label>Original setup ($)<input id="coverage-baselineSetup" autocomplete="off" inputmode="decimal" value="0"></label>
+          <label>New setup ($)<input id="coverage-optimizedSetup" autocomplete="off" inputmode="decimal" value="0"></label>
+        </fieldset>
+      </div>
+      <p class="hint">For the best case, assume every selected task succeeds for free. All other results and spending stay the same. Each setup cost is spread over the expected tasks.</p>
+      <div class="coverage-buttons">
+        <button type="button" id="coverage-run">Estimate best case</button>
+        <button type="button" id="coverage-reset">Clear estimate</button>
+      </div>
+      <div id="coverage-result" role="status" aria-atomic="true"></div>
+    </div>
+  </details>
   <div class="grid">
     <div>
       <div class="row">

@@ -197,6 +197,8 @@ The [120-attempt study](decision/README.md) tested whether an automatic example 
 
 ## Screen a candidate offline
 
+**[Check the best case with totals only](https://dattadhebe.github.io/ape/compare/#coverage)** before collecting new sessions. For each workload, identify which baseline tasks the candidate would select. Give the calculator the task count, solved count and cost for the whole sample and for that subset. Include retries and failures. The calculator assumes all selected tasks succeed for free, with the unselected results and spend unchanged. It charges setup once at the stated volume. It also reports the cut in selected spending needed for 30% savings if every selected task passes. Repeat for each round. Changes to caching can affect the rest of the workload, so this calculation cannot replace measured comparisons.
+
 Run `node eval/agent/preflight.mjs` to check the classification selector against just the original outcomes. For a new experiment, use a development sample or previously scored baseline. Mark which requests the proposed rule selects before looking at their grades. Keep future evaluation cases separate.
 
 The check assumes every selected failure becomes a first-pass success, all original successes remain correct and total spending stays fixed. If even that falls short of 30%, the result gives the minimum proportional spending cut needed across all repeats. “Worth testing” only means that the arithmetic permits the target. Actual model calls, setup and accuracy still need measurement.
