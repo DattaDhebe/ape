@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "For the kiln log, use the second firing only. The first firing yielded 28 tiles. The second, batch 0064, held five trays of eight tiles each. Two tiles cracked and the rest were usable. Return only a JSON object with three fields. Keep batch as a four-digit string, give usable as an integer and set the boolean metOrder to whether this batch produced at least 38 usable tiles.",
+    "inline": true,
+    "files": {
+      "README.md": "A pottery studio uses this log to track glaze samples.\n",
+      "docs/shelves.md": "Shelf positions are numbered from the bottom up.\n",
+      "config/units.json": "{\"temperature\":\"C\"}\n",
+      "assets/finishes.txt": "Matte, Satin, Gloss\n"
+    },
+    "expected": {
+      "batch": "0064",
+      "usable": 38,
+      "metOrder": true
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Could you run all the tests in this project now and leave every file unchanged? Use the results to fill in our points table. Each pass earns three points and each failure costs two. Reply with just one JSON object containing exactly three integers named passed, failed and points for the two counts and the net score.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This widget manages a list of favorite radio stations.\n",
+      "docs/tuning.md": "The dial remembers the most recent station.\n",
+      "config/player.json": "{\"volume\":25}\n",
+      "notes/genres.txt": "Jazz, Folk, Classical\n"
+    },
+    "expected": {
+      "passed": 6,
+      "failed": 0,
+      "points": 18
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Please run the entire project's tests now without changing any files. I need the figures from that run for a report that fits ten test results per page. Give me only a JSON object with exactly three fields. Use integers for total, the number of tests, and pages, the fewest pages needed to show all results. Use a boolean for hasFailures, true if any tests failed.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This tool lays out exhibition labels for a museum.\n",
+      "docs/credits.md": "The lender appears below the artist's name.\n",
+      "config/font.json": "{\"family\":\"serif\"}\n",
+      "assets/materials.txt": "Stone, Bronze, Wood\n"
+    },
+    "expected": {
+      "total": 55,
+      "pages": 6,
+      "hasFailures": false
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Run the full set of project tests now, keeping all files as they are. For the dashboard, turn this run into a single JSON object and return nothing else. Include exactly three fields. Set passes and failures to the respective integer counts and failureRate to the percentage of all tests that failed, rounded to one decimal place and written as a string ending in % with no spaces.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "An orchard planner records fruit varieties by row.\n",
+      "docs/pruning.md": "Growers can attach photos to a pruning entry.\n",
+      "assets/fruit.json": "{\"pear\":\"Pears\",\"plum\":\"Plums\"}\n",
+      "notes/season.txt": "Show spring blossom dates on the timeline.\n"
+    },
+    "expected": {
+      "passes": 55,
+      "failures": 1,
+      "failureRate": "1.8%"
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which fare applies to my bike rental? I picked up the bike at 09:45 and returned it at 11:30 the same morning. The first 15 minutes are free. Based on billable time, use Sprint for under 45 minutes, Cruise for 45 through 90 minutes inclusive and Day for anything longer. Reply only with the fare name.",
+    "inline": true,
+    "files": {
+      "README.md": "The rental kiosk shows bike availability at nearby racks.\n",
+      "docs/locks.md": "The lock clicks when the bike is docked.\n",
+      "config/distance.json": "{\"unit\":\"km\"}\n",
+      "assets/styles.txt": "Road, Hybrid, Tandem\n"
+    },
+    "expected": "Cruise"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "I need a filing category for a fresh run. Run all of this project's tests now and keep the files unchanged. If any fail, file the run under Review. Otherwise use the number of passes to decide. Up to and including 55 goes in Standard and anything above 55 goes in Extended. Return the category name alone.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This viewer helps researchers browse scanned newspapers.\n",
+      "docs/zoom.md": "A double click enlarges a column.\n",
+      "config/paper.json": "{\"background\":\"ivory\"}\n",
+      "notes/indexing.txt": "Index each issue by publication date.\n"
+    },
+    "expected": "Standard"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Please run the tests for the whole project now. Leave all files untouched. Pick a queue for this run using the exact fraction of tests that failed. Zero failures goes to Archive. If there are failures, use Watch when at most one in 50 tests failed and Escalate when more than one in 50 failed. Give me just the queue name.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A helper for laying out seating plans on passenger ferries.\n",
+      "docs/decks.md": "Deck names appear on the left side of the plan.\n",
+      "assets/icons.json": "{\"stairs\":\"steps\",\"lift\":\"elevator\"}\n",
+      "notes/cabins.txt": "Show cabin doors in the detailed view.\n"
+    },
+    "expected": "Watch"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Can you run every test in this project now without editing any files? Choose a layout for the results of that run. Any failure requires Detail. With no failures, the layout is Card if all the passes fit in two rows of three, or Grid if we need more rows. Answer with only the layout name.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This app catalogs photographs for a hiking club.\n",
+      "docs/captions.md": "Captions appear beneath the image.\n",
+      "config/album.json": "{\"sortBy\":\"dateTaken\"}\n",
+      "assets/trails.txt": "Ridge, Creek, Meadow\n"
+    },
+    "expected": "Card"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Draft a notice for the choir in 28 words or fewer. Thursday's rehearsal was due to start at 6:20 pm and will now start 35 minutes later. Give the new start time for Thursday, say we're still meeting in the chapel and ask singers to bring a pencil.",
+    "inline": true,
+    "files": {
+      "README.md": "Choir members use this site to borrow sheet music.\n",
+      "docs/returns.md": "Loaned scores go back in the choir cabinet.\n",
+      "assets/parts.json": "{\"alto\":\"A\",\"tenor\":\"T\"}\n",
+      "notes/library.txt": "Sort folders by composer.\n"
+    },
+    "rubric": [
+      "The notice gives Thursday's new rehearsal time as 6:55 pm or 18:55.",
+      "It says the rehearsal location remains the chapel.",
+      "It asks singers to bring a pencil.",
+      "The full answer is at most 28 words, counting words separated by whitespace."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the project's full test suite now. Keep every file unchanged. Write a two-sentence note about this run for the release manager. Give the pass and failure counts and say how many failures would need to turn into passes to reach 56 passes without adding tests.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "The program previews knitting patterns in different colors.\n",
+      "docs/yarn.md": "Yarn colors can be saved as a palette.\n",
+      "assets/stitches.json": "{\"knit\":\"K\",\"purl\":\"P\"}\n",
+      "notes/swatches.txt": "Show the selected swatch above the pattern.\n"
+    },
+    "rubric": [
+      "The note reports 55 passes in the current run.",
+      "It reports one failure in the current run.",
+      "It says that turning one failed test into a pass would reach the goal of 56 passes.",
+      "The response has exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Please run all project tests now and leave the files alone. Using this run, write a note for our planning meeting in 25 words or fewer. Tell us how many tests passed, whether any failed and what percentage of our target of eight passes we achieved.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This utility tracks telescope reservations at an observatory.\n",
+      "docs/sky.md": "The evening view includes moonrise and sunset.\n",
+      "config/clock.json": "{\"zone\":\"UTC\"}\n",
+      "assets/objects.txt": "Planet, Cluster, Nebula\n"
+    },
+    "rubric": [
+      "The note identifies six passing tests.",
+      "It makes clear that no tests failed.",
+      "It reports 75 percent of the target achieved.",
+      "The full reply has no more than 25 words separated by whitespace."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "For the team chat, run the tests across the entire project now without making any file changes. Sum up this run in one sentence. Include the number of tests run, how many failed and how many complete groups of ten passing tests we can assign to reviewers.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This editor arranges chapters for audiobook recordings.\n",
+      "docs/playback.md": "The player resumes at the last bookmark.\n",
+      "config/speed.json": "{\"defaultRate\":1}\n",
+      "notes/narration.txt": "List the narrator beside the title.\n"
+    },
+    "rubric": [
+      "The update says 55 tests ran.",
+      "It states that zero tests failed.",
+      "It specifies five complete groups of ten passing tests for review.",
+      "The reply consists of one sentence."
+    ]
+  }
+]

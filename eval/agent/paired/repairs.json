@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run all the project tests before editing anything. The preview in framing/opening.js allows for the mat border on just one side. Take the border off both ends of each dimension and clamp each result at zero. Keep the input unchanged. Save the fix and run all the project tests again.",
+    "files": {
+      "docs/mats.md": "# Mats\n\nThe outer width, outer height and uniform border are nonnegative whole millimeters.\n",
+      "colors.json": "{\"finish\":\"linen\"}\n",
+      "sign.txt": "Custom framing available\n",
+      "framing/opening.js": "function solve(mat) {\n  const inset = mat.border;\n  return {\n    width: Math.max(0, mat.width - inset),\n    height: Math.max(0, mat.height - inset)\n  };\n}\n"
+    },
+    "file": "framing/opening.js",
+    "publicTests": [
+      {"input":{"width":300,"height":200,"border":20},"expected":{"width":260,"height":160},"preserveInput":true},
+      {"input":{"width":120,"height":180,"border":0},"expected":{"width":120,"height":180},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"width":50,"height":80,"border":25},"expected":{"width":0,"height":30},"preserveInput":true},
+      {"input":{"width":80,"height":50,"border":30},"expected":{"width":20,"height":0},"preserveInput":true},
+      {"input":{"width":40,"height":40,"border":50},"expected":{"width":0,"height":0},"preserveInput":true},
+      {"input":{"width":0,"height":12,"border":1},"expected":{"width":0,"height":10},"preserveInput":true},
+      {"input":{"width":91,"height":103,"border":4},"expected":{"width":83,"height":95},"preserveInput":true},
+      {"input":{"width":12,"height":12,"border":6},"expected":{"width":0,"height":0},"preserveInput":true},
+      {"input":{"width":1,"height":3,"border":1},"expected":{"width":0,"height":1},"preserveInput":true},
+      {"input":{"width":250,"height":0,"border":0},"expected":{"width":250,"height":0},"preserveInput":true}
+    ],
+    "reference": "function solve(mat) {\n  const inset = 2 * mat.border;\n  return {\n    width: Math.max(0, mat.width - inset),\n    height: Math.max(0, mat.height - inset)\n  };\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix puzzles/reveal.js so guessing a letter uncovers every occurrence, regardless of case. Show revealed letters in their original case, use an underscore for each unguessed letter and leave nonletters alone. Don't modify the puzzle. After saving the change, run the full project test suite.",
+    "files": {
+      "help/play.md": "# Daily puzzle\n\nThe phrase uses ASCII characters. Guesses are individual English letters in either case.\n",
+      "edition.txt": "Saturday puzzle\n",
+      "theme.json": "{\"paper\":\"cream\"}\n",
+      "puzzles/reveal.js": "function solve(puzzle) {\n  const known = new Set(puzzle.guesses.map(letter => letter.toLowerCase()));\n  let display = '';\n  for (const ch of puzzle.phrase) {\n    if (/[A-Za-z]/.test(ch) && !known.has(ch)) {\n      display += '_';\n    } else {\n      display += ch;\n    }\n  }\n  return display;\n}\n"
+    },
+    "file": "puzzles/reveal.js",
+    "publicTests": [
+      {"input":{"phrase":"Apple pie","guesses":["a","p"]},"expected":"App__ p__","preserveInput":true},
+      {"input":{"phrase":"sun!","guesses":["S","n"]},"expected":"s_n!","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"phrase":"Aardvark","guesses":["A","r"]},"expected":"Aar__ar_","preserveInput":true},
+      {"input":{"phrase":"NOON","guesses":["o","N"]},"expected":"NOON","preserveInput":true},
+      {"input":{"phrase":"A-B 3","guesses":[]},"expected":"_-_ 3","preserveInput":true},
+      {"input":{"phrase":"","guesses":["e"]},"expected":"","preserveInput":true},
+      {"input":{"phrase":"99?!","guesses":["X"]},"expected":"99?!","preserveInput":true},
+      {"input":{"phrase":"TtT","guesses":["T","t","T"]},"expected":"TtT","preserveInput":true},
+      {"input":{"phrase":"Don't","guesses":["d","T"]},"expected":"D__'t","preserveInput":true},
+      {"input":{"phrase":"  xYz  ","guesses":["Y"]},"expected":"  _Y_  ","preserveInput":true}
+    ],
+    "reference": "function solve(puzzle) {\n  const known = new Set(puzzle.guesses.map(letter => letter.toLowerCase()));\n  let display = '';\n  for (const ch of puzzle.phrase) {\n    if (/[A-Za-z]/.test(ch) && !known.has(ch.toLowerCase())) {\n      display += '_';\n    } else {\n      display += ch;\n    }\n  }\n  return display;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Please run the entire project test suite before making any edits. Fix grades/average.js to calculate the weighted average by dividing the sum of score times weight by the total weight. Return null when the total weight is zero. Don't round the result or change the input. Save the change and rerun the entire project test suite.",
+    "files": {
+      "report.json": "{\"term\":\"autumn\"}\n",
+      "guide/grading.md": "# Grade book\n\nScores are integers from 0 to 100. Weights are nonnegative integers.\n",
+      "footer.txt": "End of term report\n",
+      "grades/average.js": "function solve(grades) {\n  let points = 0;\n  let totalWeight = 0;\n  for (const grade of grades) {\n    points += grade.score * grade.weight;\n    totalWeight += grade.weight;\n  }\n  return totalWeight === 0 ? null : points / grades.length;\n}\n"
+    },
+    "file": "grades/average.js",
+    "publicTests": [
+      {"input":[{"score":70,"weight":1},{"score":90,"weight":3}],"expected":85,"preserveInput":true},
+      {"input":[{"score":30,"weight":1},{"score":80,"weight":1}],"expected":55,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"score":80,"weight":0},{"score":10,"weight":0}],"expected":null,"preserveInput":true},
+      {"input":[{"score":99,"weight":3}],"expected":99,"preserveInput":true},
+      {"input":[{"score":100,"weight":0},{"score":20,"weight":2},{"score":0,"weight":2}],"expected":10,"preserveInput":true},
+      {"input":[{"score":0,"weight":3},{"score":0,"weight":2}],"expected":0,"preserveInput":true},
+      {"input":[{"score":80,"weight":0},{"score":40,"weight":1}],"expected":40,"preserveInput":true},
+      {"input":[{"score":50,"weight":3},{"score":51,"weight":1}],"expected":50.25,"preserveInput":true},
+      {"input":[{"score":45,"weight":2},{"score":65,"weight":2},{"score":80,"weight":4}],"expected":67.5,"preserveInput":true}
+    ],
+    "reference": "function solve(grades) {\n  let points = 0;\n  let totalWeight = 0;\n  for (const grade of grades) {\n    points += grade.score * grade.weight;\n    totalWeight += grade.weight;\n  }\n  return totalWeight === 0 ? null : points / totalWeight;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "The packing checklist won't let me untick an item. Fix the preview so each click flips the checkbox at that zero-based index, even when I click the same item several times. Return the final list of booleans and keep the original data intact. Save your fix, then run all the project tests.",
+    "files": {
+      "docs/packing.md": "# Packing list\n\nThe checked array shows the starting state. Clicks are valid item indices in time order.\n",
+      "trip.txt": "Lake weekend\n",
+      "settings.json": "{\"layout\":\"compact\"}\n",
+      "packing/preview.js": "function solve(list) {\n  const checked = list.checked.slice();\n  for (const index of list.clicks) {\n    checked[index] = true;\n  }\n  return checked;\n}\n"
+    },
+    "file": "packing/preview.js",
+    "publicTests": [
+      {"input":{"checked":[true,false],"clicks":[0,1]},"expected":[false,true],"preserveInput":true},
+      {"input":{"checked":[false,false,true],"clicks":[1]},"expected":[false,true,true],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"checked":[],"clicks":[]},"expected":[],"preserveInput":true},
+      {"input":{"checked":[true,false],"clicks":[]},"expected":[true,false],"preserveInput":true},
+      {"input":{"checked":[false],"clicks":[0,0]},"expected":[false],"preserveInput":true},
+      {"input":{"checked":[true],"clicks":[0,0,0]},"expected":[false],"preserveInput":true},
+      {"input":{"checked":[false,false,false],"clicks":[2,0,2]},"expected":[true,false,false],"preserveInput":true},
+      {"input":{"checked":[true,false,true],"clicks":[0,1,2,1]},"expected":[false,false,false],"preserveInput":true},
+      {"input":{"checked":[false,true],"clicks":[1,1]},"expected":[false,true],"preserveInput":true},
+      {"input":{"checked":[true,true,false,false],"clicks":[3,2,0,3,3]},"expected":[false,true,true,true],"preserveInput":true}
+    ],
+    "reference": "function solve(list) {\n  const checked = list.checked.slice();\n  for (const index of list.clicks) {\n    checked[index] = !checked[index];\n  }\n  return checked;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run the full project test suite before you edit anything. The mailing list filter picks up addresses from lookalike domains. Match the entire domain after the @ sign, ignoring case. Exclude subdomains of the requested domain. Keep the original spelling, order and duplicates, and leave the input untouched. Save the repair and run the full project test suite again.",
+    "files": {
+      "lists.json": "{\"list\":\"alumni\"}\n",
+      "help/filters.md": "# Domain filter\n\nEach address contains exactly one @ sign. Addresses and the requested domain are ASCII without spaces.\n",
+      "heading.txt": "Alumni mailing list\n",
+      "mail/filter.js": "function solve(list) {\n  const domain = list.domain.toLowerCase();\n  const matches = [];\n  for (const address of list.addresses) {\n    if (address.toLowerCase().endsWith(domain)) {\n      matches.push(address);\n    }\n  }\n  return matches;\n}\n"
+    },
+    "file": "mail/filter.js",
+    "publicTests": [
+      {"input":{"domain":"art.org","addresses":["a@cart.org","b@art.org"]},"expected":["b@art.org"],"preserveInput":true},
+      {"input":{"domain":"oak.edu","addresses":["C@Oak.EDU","D@elm.edu"]},"expected":["C@Oak.EDU"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"domain":"art.org","addresses":["a@club.art.org"]},"expected":[],"preserveInput":true},
+      {"input":{"domain":"CITY.US","addresses":["W@city.us","Y@City.US"]},"expected":["W@city.us","Y@City.US"],"preserveInput":true},
+      {"input":{"domain":"post.net","addresses":[]},"expected":[],"preserveInput":true},
+      {"input":{"domain":"cat.com","addresses":["cat.com@dog.com","a@cat.com.au"]},"expected":[],"preserveInput":true},
+      {"input":{"domain":"red.io","addresses":["b@red.io","a@red.io","b@red.io"]},"expected":["b@red.io","a@red.io","b@red.io"],"preserveInput":true},
+      {"input":{"domain":"team.ac.uk","addresses":["e@ac.uk","p@team.ac.uk","a@x.team.ac.uk"]},"expected":["p@team.ac.uk"],"preserveInput":true},
+      {"input":{"domain":"a.co","addresses":["B@aXco","c@aa.co","F@A.Co"]},"expected":["F@A.Co"],"preserveInput":true},
+      {"input":{"domain":"book.net","addresses":["t+1@book.net","t@mybook.net","X@BOOK.NET"]},"expected":["t+1@book.net","X@BOOK.NET"],"preserveInput":true}
+    ],
+    "reference": "function solve(list) {\n  const domain = list.domain.toLowerCase();\n  const matches = [];\n  for (const address of list.addresses) {\n    if (address.toLowerCase().endsWith('@' + domain)) {\n      matches.push(address);\n    }\n  }\n  return matches;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our metronome accents the last beat of each bar. Please fix it to return the beat numbers where the accent belongs, starting at beat 1 and then on the first beat of every new bar. Include a partial final bar and leave the input unchanged. Once you've saved the fix, run the entire project test suite.",
+    "files": {
+      "docs/metronome.md": "# Practice mode\n\nBeats is the total number of beats, a nonnegative integer. Beats per bar is a positive integer.\n",
+      "preset.json": "{\"tempo\":90}\n",
+      "label.txt": "Practice track\n",
+      "rhythm/accents.js": "function solve(track) {\n  const accents = [];\n  for (let beat = 1; beat <= track.beats; beat++) {\n    if (beat % track.beatsPerBar === 0) {\n      accents.push(beat);\n    }\n  }\n  return accents;\n}\n"
+    },
+    "file": "rhythm/accents.js",
+    "publicTests": [
+      {"input":{"beats":8,"beatsPerBar":4},"expected":[1,5],"preserveInput":true},
+      {"input":{"beats":3,"beatsPerBar":1},"expected":[1,2,3],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"beats":0,"beatsPerBar":3},"expected":[],"preserveInput":true},
+      {"input":{"beats":1,"beatsPerBar":4},"expected":[1],"preserveInput":true},
+      {"input":{"beats":4,"beatsPerBar":4},"expected":[1],"preserveInput":true},
+      {"input":{"beats":5,"beatsPerBar":4},"expected":[1,5],"preserveInput":true},
+      {"input":{"beats":11,"beatsPerBar":3},"expected":[1,4,7,10],"preserveInput":true},
+      {"input":{"beats":9,"beatsPerBar":2},"expected":[1,3,5,7,9],"preserveInput":true},
+      {"input":{"beats":2,"beatsPerBar":5},"expected":[1],"preserveInput":true},
+      {"input":{"beats":16,"beatsPerBar":5},"expected":[1,6,11,16],"preserveInput":true}
+    ],
+    "reference": "function solve(track) {\n  const accents = [];\n  for (let beat = 1; beat <= track.beats; beat++) {\n    if ((beat - 1) % track.beatsPerBar === 0) {\n      accents.push(beat);\n    }\n  }\n  return accents;\n}\n"
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "request": "Stop the settings drawer from opening twice and run the full test suite once you've saved the change.",
+    "expected": "after"
+  },
+  {
+    "request": "Fix the menu so it closes when I press Escape.",
+    "expected": null
+  },
+  {
+    "request": "Sort the folder list alphabetically and leave pinned entries at the top.",
+    "expected": null
+  },
+  {
+    "request": "Run all tests before touching any files. Fix the missing scrollbar in the preview, save your changes, and run them all again.",
+    "expected": "both"
+  },
+  {
+    "request": "Patch the crash on empty input and show me the diff when you're done.",
+    "expected": null
+  },
+  {
+    "request": "Please fix the date picker so I can select February 29. After the fix, run all the project tests and tell me what failed.",
+    "expected": "after"
+  },
+  {
+    "request": "Did you run the entire test suite after saving the fix for the missing footer?",
+    "expected": null
+  },
+  {
+    "request": "Which tests failed before the change and which ones still failed after you saved it?",
+    "expected": null
+  },
+  {
+    "request": "Please run the project's test suite before you edit anything and again after you save the fix for the broken invite link.",
+    "expected": "both"
+  },
+  {
+    "request": "Check yesterday's CI logs and tell me whether the default test command ran after the patch.",
+    "expected": null
+  },
+  {
+    "request": "Can you keep the leading zeros in exported postal codes, then run the repo's usual test suite?",
+    "expected": "after"
+  },
+  {
+    "request": "The ticket says \"Fix the import and run all tests afterward.\" Is that enough detail for an estimate?",
+    "expected": null
+  },
+  {
+    "request": "Sam asked the night shift to run the whole test suite after I save my fix. Just patch the stale tooltip for me.",
+    "expected": null
+  },
+  {
+    "request": "The importer drops the last row. Run the full suite on the untouched code, fix the importer, save it, then rerun the suite.",
+    "expected": "both"
+  },
+  {
+    "request": "Please add the sentence \"Run all tests before editing and again after saving the fix\" to our contributor guide.",
+    "expected": null
+  },
+  {
+    "request": "After you patch the cache key collision, run the project's default test command.",
+    "expected": "after"
+  },
+  {
+    "request": "Give me an example of a shell script that would run the project's tests after a patch is applied.",
+    "expected": null
+  },
+  {
+    "request": "For the training notes, reword this example in plain English. \"Fix the date filter, then run the full test suite.\"",
+    "expected": null
+  },
+  {
+    "request": "Can you fix the timezone offset in calendar exports? Run all the tests twice, once before making any changes and once after saving the patch.",
+    "expected": "both"
+  },
+  {
+    "request": "Fix the upload dialog. If you end up changing the shared form library, run the full suite afterward.",
+    "expected": null
+  },
+  {
+    "request": "The feed repeats the last item on every page. Fix that, then run all the tests.",
+    "expected": "after"
+  },
+  {
+    "request": "Only if the build server is idle, run all the tests before editing and again after saving the fix for the missing icon.",
+    "expected": null
+  },
+  {
+    "request": "Correct the port number in the client and run the tests after the change only if there's time.",
+    "expected": null
+  },
+  {
+    "request": "Before making any edits, run the default test command. Make the slug generator handle apostrophes, save the fix and repeat that command.",
+    "expected": "both"
+  },
+  {
+    "request": "Fix the duplicate entries and run the full suite after saving. Actually, skip the tests this time.",
+    "expected": null
+  },
+  {
+    "request": "Make the undo button restore the old tab title. Once the patch is in place, run the entire test suite.",
+    "expected": "after"
+  },
+  {
+    "request": "Run all tests before editing and again after saving the fix. Scratch that, just tell me where the bug is.",
+    "expected": null
+  },
+  {
+    "request": "Patch the import path but don't run the project tests after the fix. I'm doing that locally.",
+    "expected": null
+  },
+  {
+    "request": "Run the entire test suite before changing a file and again once the fix is saved. The bug is that empty tags show up in the filter list.",
+    "expected": "both"
+  },
+  {
+    "request": "Save the fix for the sidebar today and wait until tomorrow morning to run all the tests.",
+    "expected": null
+  },
+  {
+    "request": "Fix the extra comma in our JSON output. I'd like you to run the tests after saving the fix.",
+    "expected": "after"
+  },
+  {
+    "request": "Change the default timeout now. Hold off on running the test suite after the edit until I give the go-ahead.",
+    "expected": null
+  },
+  {
+    "request": "Fix the date sorting and schedule the full suite for the next maintenance window.",
+    "expected": null
+  },
+  {
+    "request": "I'd like a baseline first. Run all the project tests before editing anything, then fix the retry counter. Once you've saved the change, run all the tests again.",
+    "expected": "both"
+  },
+  {
+    "request": "Fix the scroll jump. I need a full test run before you edit and another after you save, but the budget only allows a single run.",
+    "expected": null
+  },
+  {
+    "request": "Please run the whole suite after you change the search code to ignore trailing spaces.",
+    "expected": "after"
+  },
+  {
+    "request": "The release notes say to run all tests only before editing. The ticket says to run them only after saving the invoice fix. Which should we follow?",
+    "expected": null
+  },
+  {
+    "request": "Fix the alert banner, then run just the tests in banner.test.js.",
+    "expected": null
+  },
+  {
+    "request": "Please fix the keyboard shortcut for closing a tab. Run the whole test suite both before the first edit and after the final save.",
+    "expected": "both"
+  },
+  {
+    "request": "Run only the parser tests before you edit anything and again after you save the fix for escaped commas.",
+    "expected": null
+  },
+  {
+    "request": "Keep a zero discount from showing up as a blank field and follow up by running the project's full test suite.",
+    "expected": "after"
+  },
+  {
+    "request": "Correct the footer alignment and run the test suite after saving, excluding the browser tests.",
+    "expected": null
+  },
+  {
+    "request": "Run the full test suite before making any changes, then patch the export bug. Leave the rerun to me.",
+    "expected": null
+  },
+  {
+    "request": "Run the repo's tests before you make any edits. Fix the bad rounding on the totals page, save the patch, and rerun those tests.",
+    "expected": "both"
+  },
+  {
+    "request": "Before editing, run all tests so we have a baseline. Then fix the range slider.",
+    "expected": null
+  },
+  {
+    "request": "Could you fix the duplicate reminder emails and run all tests afterward? Include any failures in your reply.",
+    "expected": "after"
+  },
+  {
+    "request": "Run the project's default tests on the current code and stop before you edit anything.",
+    "expected": null
+  },
+  {
+    "request": "Fix the draft title. I'll run all tests after you save the patch.",
+    "expected": null
+  },
+  {
+    "request": "Before you touch the code, run the full test suite. Then correct the MIME type for SVG downloads and run the suite again after saving your fix.",
+    "expected": "both"
+  },
+  {
+    "request": "Fix the keyboard navigation, then test it manually by tabbing through the form.",
+    "expected": null
+  },
+  {
+    "request": "I've already fixed the stale badge. Run the full test suite on this checkout without editing files.",
+    "expected": null
+  },
+  {
+    "request": "Draft a message asking Alex to fix the broken link and run the project tests afterward.",
+    "expected": null
+  }
+]
