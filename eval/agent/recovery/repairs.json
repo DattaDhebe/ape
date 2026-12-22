@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run the full project test suite and confirm a failure before editing. Fix hotel/lift.js so the floor display skips 13 in both directions. One step down from 14 should land on 12 and one step up from 12 should land on 14. Return the final floor number without changing the trip. Save the fix and run all the project tests again.",
+    "files": {
+      "guide/floors.md": "# Hotel floors\n\nThe lobby is 0 and basements have negative numbers. All integer floors except 13 exist. The starting floor is valid. A positive step count goes up and a negative count goes down.\n",
+      "wing.json": "{\"wing\":\"west\"}\n",
+      "desk.txt": "Guest services\n",
+      "hotel/lift.js": "function solve(trip) {\n  let floor = trip.start + trip.steps;\n  if (trip.start < 13 && floor >= 13) floor++;\n  return floor;\n}\n"
+    },
+    "file": "hotel/lift.js",
+    "publicTests": [
+      {"input":{"start":15,"steps":-2},"expected":12,"preserveInput":true},
+      {"input":{"start":10,"steps":4},"expected":15,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":14,"steps":-1},"expected":12,"preserveInput":true},
+      {"input":{"start":12,"steps":1},"expected":14,"preserveInput":true},
+      {"input":{"start":19,"steps":-4},"expected":15,"preserveInput":true},
+      {"input":{"start":12,"steps":-14},"expected":-2,"preserveInput":true},
+      {"input":{"start":-1,"steps":14},"expected":14,"preserveInput":true},
+      {"input":{"start":21,"steps":-24},"expected":-4,"preserveInput":true},
+      {"input":{"start":14,"steps":0},"expected":14,"preserveInput":true},
+      {"input":{"start":12,"steps":0},"expected":12,"preserveInput":true}
+    ],
+    "reference": "function solve(trip) {\n  let floor = trip.start + trip.steps;\n  if (trip.start < 13 && floor >= 13) floor++;\n  if (trip.start > 13 && floor <= 13) floor--;\n  return floor;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix laundry/pairs.js. Our sorter counts two unmatched socks of different colors as a pair. Return the number of complete pairs with exactly matching color names, counting each sock at most once. Keep the input list unchanged. Save the repair and then run the full project test suite.",
+    "files": {
+      "help/sorting.md": "# Sorting socks\n\nEach string is the color name of one sock. Names are case sensitive and can appear in any order. A load may be empty.\n",
+      "cycle.json": "{\"program\":\"gentle\"}\n",
+      "station.txt": "Folding table\n",
+      "laundry/pairs.js": "function solve(colors) {\n  const totals = new Map();\n  for (const color of colors) {\n    totals.set(color, (totals.get(color) || 0) + 1);\n  }\n  let pairs = 0;\n  for (const count of totals.values()) pairs += count / 2;\n  return Math.floor(pairs);\n}\n"
+    },
+    "file": "laundry/pairs.js",
+    "publicTests": [
+      {"input":["red","blue","red","red"],"expected":1,"preserveInput":true},
+      {"input":["gray","navy","navy","gray"],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":["rose"],"expected":0,"preserveInput":true},
+      {"input":["teal","Teal"],"expected":0,"preserveInput":true},
+      {"input":["a","a","b","b","b","a","b","c"],"expected":3,"preserveInput":true},
+      {"input":["tan","tan","tan","tan","tan"],"expected":2,"preserveInput":true},
+      {"input":["white","green","red","blue"],"expected":0,"preserveInput":true},
+      {"input":["lime","lime","lime","pink","pink","pink"],"expected":2,"preserveInput":true},
+      {"input":["gray","gray","Gray","blue","Gray","gray","gray","gray","gray"],"expected":4,"preserveInput":true}
+    ],
+    "reference": "function solve(colors) {\n  const totals = new Map();\n  for (const color of colors) {\n    totals.set(color, (totals.get(color) || 0) + 1);\n  }\n  let pairs = 0;\n  for (const count of totals.values()) pairs += Math.floor(count / 2);\n  return pairs;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Run all the project tests and confirm there's a failure before making any edits. In editor/tabs.js, tabs on the second line can line up with the previous line. Expand each tab to spaces up to the next multiple of the tab width. Start every line at column zero and keep all other characters, including newlines. Leave the input alone. Save your change and rerun the whole project test suite.",
+    "files": {
+      "manual/columns.md": "# Plain text preview\n\nThe width is a positive integer. The text uses printable ASCII, tabs and LF line endings. Each printable character occupies one column. A tab already at a stop advances a full width.\n",
+      "theme.json": "{\"font\":\"mono\"}\n",
+      "status.txt": "Local draft\n",
+      "editor/tabs.js": "function solve(view) {\n  let result = '';\n  let column = 0;\n  for (const ch of view.text) {\n    if (ch === '\\t') {\n      const spaces = view.width - column % view.width;\n      result += ' '.repeat(spaces);\n      column += spaces;\n    } else {\n      result += ch;\n      column++;\n    }\n  }\n  return result;\n}\n"
+    },
+    "file": "editor/tabs.js",
+    "publicTests": [
+      {"input":{"text":"a\n\tb","width":4},"expected":"a\n    b","preserveInput":true},
+      {"input":{"text":"ab\tc","width":4},"expected":"ab  c","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"text":"","width":4},"expected":"","preserveInput":true},
+      {"input":{"text":"\n\n\t","width":2},"expected":"\n\n  ","preserveInput":true},
+      {"input":{"text":"abc\t\t","width":3},"expected":"abc      ","preserveInput":true},
+      {"input":{"text":" x\t\nz\tend","width":4},"expected":" x  \nz   end","preserveInput":true},
+      {"input":{"text":"\t\t\n\t","width":1},"expected":"  \n ","preserveInput":true},
+      {"input":{"text":"a\nbc\n\t \n","width":3},"expected":"a\nbc\n    \n","preserveInput":true},
+      {"input":{"text":"no tabs\n","width":8},"expected":"no tabs\n","preserveInput":true},
+      {"input":{"text":"r\t12\t\n\tz","width":3},"expected":"r  12 \n   z","preserveInput":true}
+    ],
+    "reference": "function solve(view) {\n  let result = '';\n  let column = 0;\n  for (const ch of view.text) {\n    if (ch === '\\t') {\n      const spaces = view.width - column % view.width;\n      result += ' '.repeat(spaces);\n      column += spaces;\n    } else {\n      result += ch;\n      column = ch === '\\n' ? 0 : column + 1;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "The gallery's peak visitor count comes out too low after a stray exit signal. Start the room empty, process the door events in order and ignore exits when nobody is inside. Return the highest number of visitors inside at once. Preserve the original events. Save the fix and run all the project tests.",
+    "files": {
+      "guide/door.md": "# Door sensor\n\nOne event represents one visitor. The sensor sends the string enter or exit. Events are in arrival order. An empty history has a peak of zero.\n",
+      "hall.json": "{\"collection\":\"ceramics\"}\n",
+      "hours.txt": "Open weekends\n",
+      "gallery/visitors.js": "function solve(events) {\n  let inside = 0;\n  let peak = 0;\n  for (const event of events) {\n    if (event === 'enter') inside++;\n    else inside--;\n    peak = Math.max(peak, inside);\n  }\n  return peak;\n}\n"
+    },
+    "file": "gallery/visitors.js",
+    "publicTests": [
+      {"input":["exit","enter","enter"],"expected":2,"preserveInput":true},
+      {"input":["enter","enter","exit","enter"],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":["exit","exit","exit","exit"],"expected":0,"preserveInput":true},
+      {"input":["enter","exit","exit","exit","enter","enter"],"expected":2,"preserveInput":true},
+      {"input":["exit","exit","enter","exit","enter","exit"],"expected":1,"preserveInput":true},
+      {"input":["enter","enter","enter","enter","exit"],"expected":4,"preserveInput":true},
+      {"input":["enter","exit","exit","enter","exit","exit","enter","enter","enter","exit"],"expected":3,"preserveInput":true},
+      {"input":["enter","enter","enter","exit","exit","exit","exit","exit","exit","enter","enter"],"expected":3,"preserveInput":true},
+      {"input":["enter","exit","enter","exit","enter","exit","enter","exit"],"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(events) {\n  let inside = 0;\n  let peak = 0;\n  for (const event of events) {\n    if (event === 'enter') inside++;\n    else if (inside > 0) inside--;\n    peak = Math.max(peak, inside);\n  }\n  return peak;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Before editing, run the full project test suite and make sure it fails. Notifications keep sounding when quiet hours cross midnight. Return true when the current minute is in the quiet period, including the start and excluding the end. Equal start and end times disable quiet hours. Keep the input intact. Save the change and rerun the full project test suite.",
+    "files": {
+      "help/clock.md": "# Daily notifications\n\nThe start, end and current minute are integers from 0 through 1439 measured from local midnight. Quiet hours follow the same schedule every day.\n",
+      "sound.json": "{\"tone\":\"bell\"}\n",
+      "preview.txt": "Notification preferences\n",
+      "alerts/quiet.js": "function solve(settings) {\n  const { start, end, minute } = settings;\n  return minute >= start && minute < end;\n}\n"
+    },
+    "file": "alerts/quiet.js",
+    "publicTests": [
+      {"input":{"start":1320,"end":420,"minute":30},"expected":true,"preserveInput":true},
+      {"input":{"start":480,"end":540,"minute":510},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":1320,"end":420,"minute":1320},"expected":true,"preserveInput":true},
+      {"input":{"start":1320,"end":420,"minute":420},"expected":false,"preserveInput":true},
+      {"input":{"start":1320,"end":420,"minute":700},"expected":false,"preserveInput":true},
+      {"input":{"start":0,"end":0,"minute":0},"expected":false,"preserveInput":true},
+      {"input":{"start":630,"end":630,"minute":712},"expected":false,"preserveInput":true},
+      {"input":{"start":1439,"end":0,"minute":1439},"expected":true,"preserveInput":true},
+      {"input":{"start":1439,"end":0,"minute":0},"expected":false,"preserveInput":true},
+      {"input":{"start":0,"end":60,"minute":60},"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve(settings) {\n  const { start, end, minute } = settings;\n  if (start > end) return minute >= start || minute < end;\n  return minute >= start && minute < end;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our change highlighter misses edits in repeated text. Match the longest common prefix first, then the longest common suffix within what's left of each string. Return the zero-based prefix length, removed text and inserted text as a three-element array. For identical strings use their full length and two empty strings. Don't change the input. Save the fix, then run all the project tests.",
+    "files": {
+      "guide/highlight.md": "# Change highlighting\n\nEach edit has an original string and its revised version. Both use printable ASCII. Match characters exactly, including spaces and case. A string may be empty.\n",
+      "colors.json": "{\"added\":\"green\"}\n",
+      "mode.txt": "Single replacement\n",
+      "review/change.js": "function solve(edit) {\n  const { original, revised } = edit;\n  let start = 0;\n  while (start < original.length && original[start] === revised[start]) start++;\n  let left = original.length;\n  let right = revised.length;\n  while (left > 0 && right > 0 && original[left - 1] === revised[right - 1]) {\n    left--;\n    right--;\n  }\n  return [start, original.slice(start, left), revised.slice(start, right)];\n}\n"
+    },
+    "file": "review/change.js",
+    "publicTests": [
+      {"input":{"original":"aaa","revised":"aaaa"},"expected":[3,"","a"],"preserveInput":true},
+      {"input":{"original":"cart","revised":"cast"},"expected":[2,"r","s"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"original":"","revised":""},"expected":[0,"",""],"preserveInput":true},
+      {"input":{"original":"flag","revised":"flag"},"expected":[4,"",""],"preserveInput":true},
+      {"input":{"original":"","revised":"new"},"expected":[0,"","new"],"preserveInput":true},
+      {"input":{"original":"old","revised":""},"expected":[0,"old",""],"preserveInput":true},
+      {"input":{"original":"baaa","revised":"baa"},"expected":[3,"a",""],"preserveInput":true},
+      {"input":{"original":"loop","revised":"lolop"},"expected":[2,"","l"],"preserveInput":true},
+      {"input":{"original":"Hello","revised":"hello"},"expected":[0,"H","h"],"preserveInput":true},
+      {"input":{"original":"box  one","revised":"box one"},"expected":[4," ",""],"preserveInput":true}
+    ],
+    "reference": "function solve(edit) {\n  const { original, revised } = edit;\n  let start = 0;\n  while (start < original.length && original[start] === revised[start]) start++;\n  let left = original.length;\n  let right = revised.length;\n  while (left > start && right > start && original[left - 1] === revised[right - 1]) {\n    left--;\n    right--;\n  }\n  return [start, original.slice(start, left), revised.slice(start, right)];\n}\n"
+  }
+]

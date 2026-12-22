@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Prepare the stock update for yarn lot 0037. We opened a carton of 48 skeins, set aside four damaged ones and reserved 16 good ones for a workshop. Everything else is available to sell. Reply only with a JSON object with exactly three fields. Give lot as a four-digit string, available as the integer number we can sell and reorder as a boolean that is true when fewer than 30 skeins are available.",
+    "inline": true,
+    "files": {
+      "README.md": "The shop maintains stock records for yarn and fabric.\n",
+      "docs/suppliers.md": "Each supplier has a separate delivery calendar.\n",
+      "config/shelf.json": "{\"aisle\":\"D\"}\n",
+      "notes/returns.txt": "Return samples to the fabric counter.\n"
+    },
+    "expected": {
+      "lot": "0037",
+      "available": 28,
+      "reorder": true
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Run the full test suite now and leave all project files alone. For the release checklist, we expected eight tests. Return just a JSON object with exactly three fields. Give observed as the integer number of tests run and shortfall as the integer number missing from the expected eight, or zero if none are missing. Set the boolean ready to true only if at least eight ran and none failed.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "A cinema booking service lists upcoming screenings.\n",
+      "docs/tickets.md": "Tickets are associated with a screening and seat.\n",
+      "src/seat.js": "function seat(row, number) { return row + '-' + number; }\n",
+      "assets/formats.txt": "Digital, Film, Outdoor\n"
+    },
+    "expected": {
+      "observed": 6,
+      "shortfall": 2,
+      "ready": false
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Please run all the project tests without making changes. I need to paginate the individual results for the audit portal. Each page holds up to 20 results and we fill a page before starting another. Return only a JSON object with exactly three integer fields. Use results for the total number of tests, pages for the number of pages needed and onLast for the number of results on the final page.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This portal tracks inspection certificates for campgrounds.\n",
+      "docs/permits.md": "Permits expire at the end of the booking season.\n",
+      "assets/sites.txt": "East Loop, Willow Bend, Ridge Trail\n",
+      "config/layout.json": "{\"theme\":\"sand\"}\n"
+    },
+    "expected": {
+      "results": 55,
+      "pages": 3,
+      "onLast": 15
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Could you run the whole project test suite now? Keep the project unchanged. For the issue tracker, return only one JSON object with exactly three fields. Put the number of passing tests in passed and the number of failing tests in failed as integers. Use firstFailure for the exact title of the first failing test, without a status symbol or timing. Use an empty string if every test passed.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "This service manages rehearsal schedules for a dance company.\n",
+      "docs/rehearsals.md": "A rehearsal can have several instructors.\n",
+      "src/date.js": "function yearOf(date) { return date.slice(0, 4); }\n",
+      "notes/reminders.txt": "Check the room number when rescheduling.\n"
+    },
+    "expected": {
+      "passed": 55,
+      "failed": 1,
+      "firstFailure": "retry after a rejected save"
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Choose a room for a pottery class of 16 students and one instructor. Count everyone in the room. Assign Annex if the group exceeds the studio limit of 18 people. For groups within that limit, use Studio if anyone needs a wheel and Patio otherwise. Two students will be using wheels. Reply with just the room name.",
+    "inline": true,
+    "files": {
+      "README.md": "An arts centre publishes a list of evening classes.\n",
+      "docs/classes.md": "The timetable groups classes by weekday.\n",
+      "assets/styles.txt": "Ceramics, Watercolour, Printing\n",
+      "config/display.json": "{\"showTeacher\":true}\n"
+    },
+    "expected": "Studio"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Please run all tests in this project without editing files and choose the next review channel. Failed tests go to Triage. If every test passes, each reviewer can sign off on up to 12 tests. Use Team if four reviewers can cover this run and Overflow if we need more. Reply with only the exact channel name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "The repair desk tracks instruments waiting for maintenance.\n",
+      "docs/repairs.md": "Each job has a ticket number and estimated pickup date.\n",
+      "src/tag.js": "function tag(n) { return 'M' + n; }\n",
+      "assets/types.txt": "Strings, Brass, Woodwind\n"
+    },
+    "expected": "Overflow"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Run the entire project test suite now, leaving the files unchanged. Route the report to one queue. Use Done if all tests pass. Otherwise use Forms if the title of any failing test mentions a save, or Platform for all other failures. Return just the queue name.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A farmers market accepts applications for weekend stalls.\n",
+      "docs/stalls.md": "The organiser assigns each vendor a row and stall number.\n",
+      "notes/traders.txt": "Each booking is for a single weekend.\n",
+      "config/site.json": "{\"rows\":[\"North\",\"South\"]}\n"
+    },
+    "expected": "Forms"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Run all the project tests now and keep the files as they are. Pick one release track. If any test fails, use Hold. With no failures, use Internal for fewer than five tests, Pilot for five through nine and Public for ten or more. Give me only the track name.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This app stores custom routes for a canoe club.\n",
+      "docs/routes.md": "Members can share a route with their group.\n",
+      "config/map.json": "{\"units\":\"km\"}\n",
+      "assets/seasons.txt": "Early season, Peak season, Late season\n"
+    },
+    "expected": "Pilot"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a short notice for artists collecting work after the exhibition. Pickup is on Friday from 4 to 6 pm at the courtyard gate. Each artist must bring their numbered receipt. Keep the notice to 24 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "A gallery records artworks on loan for exhibitions.\n",
+      "docs/exhibits.md": "Each work has a title and medium.\n",
+      "config/panel.json": "{\"showYear\":true}\n",
+      "assets/materials.txt": "Wood, Clay, Glass\n"
+    },
+    "rubric": [
+      "The notice gives the pickup day as Friday and the time window as 4 to 6 pm.",
+      "It identifies the courtyard gate as the collection point.",
+      "It tells artists to bring their numbered receipt.",
+      "The full reply contains at most 24 words separated by whitespace."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the full project test suite now without changing files. Write two sentences for our software team. State how many tests failed, describe what should happen after a rejected request according to the failing assertion, and ask the team to verify that behavior before release.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "The website collects suggestions for a local radio station.\n",
+      "docs/programmes.md": "Listeners can browse programmes by language.\n",
+      "src/show.js": "function showLabel(day, name) { return day + ' ' + name; }\n",
+      "notes/schedule.txt": "The evening schedule changes on weekends.\n"
+    },
+    "rubric": [
+      "The message says exactly one test failed.",
+      "It says saving should be enabled or possible again after a request is rejected.",
+      "It asks the team to test or verify that behavior before release.",
+      "The entire reply consists of exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Run every test in this project now and leave the files unchanged. Write a single sentence for the maintainer giving the total number of tests, whether all passed and how many more tests we need to reach our target of ten.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "A neighbourhood calendar tracks dates for street events.\n",
+      "docs/events.md": "Each event needs a name and at least one location.\n",
+      "assets/venues.txt": "Town Hall, Library, Bandstand\n",
+      "config/view.json": "{\"weekStartsOn\":\"Monday\"}\n"
+    },
+    "rubric": [
+      "The sentence states that six tests ran.",
+      "It makes clear that all tests passed or none failed.",
+      "It says four more tests are needed to reach the target.",
+      "The full reply consists of a single sentence."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Please run the entire test suite for this project without modifying the files. Write a note to the five reviewers giving the pass count, the failure count and how many passing tests each person should review if we split them equally. Use 28 words or fewer.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This dashboard manages a climbing gym membership programme.\n",
+      "docs/members.md": "A member may have multiple guest passes.\n",
+      "notes/lockers.txt": "Locker rentals are optional.\n",
+      "config/theme.json": "{\"accent\":\"orange\"}\n"
+    },
+    "rubric": [
+      "The note reports 55 passing tests.",
+      "It says no tests failed, either explicitly or by saying all tests passed.",
+      "It assigns 11 passing tests to each reviewer.",
+      "The entire reply contains at most 28 words separated by whitespace."
+    ]
+  }
+]
