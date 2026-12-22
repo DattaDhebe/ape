@@ -84,7 +84,7 @@ function synthetic() {
 
 test('the reporter page handles missing data without displaying partial results', () => {
   assert.ok(html.includes('id="tasks"'));
-  assert.ok(html.indexOf('src="tasks-data.js"') > 0 && html.indexOf('src="tasks-data.js"') < html.indexOf('src="tasks.js?v=early"'));
+  assert.ok(html.indexOf('src="tasks-data.js"') > 0 && html.indexOf('src="tasks-data.js"') < html.indexOf('src="tasks.js?v=paired"'));
   assert.match(html, /283d7dc100488385003b0a3a009454b116340efd\/eval\/agent\/suite\/plan.json/);
   const empty = page();
   assert.ok(empty.filters.hidden && empty.results.hidden && !empty.fallback.hidden);

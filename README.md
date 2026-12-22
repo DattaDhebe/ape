@@ -122,7 +122,9 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
-**What would the same calls cost at your prices?** Open the [test results comparison](https://dattadhebe.github.io/ape/reporter/?study=early#tasks), choose **Your rates** under **Token pricing** and enter your input, output and cache prices. The calculator works locally. It keeps the original calls, failures and pass counts fixed.
+**What would the same calls cost at your prices?** Open the [test results comparison](https://dattadhebe.github.io/ape/reporter/?study=paired#tasks), choose **Your rates** under **Token pricing** and enter your token prices and any separate model or test fees. The calculator works locally. It keeps the original calls, failures and pass counts fixed.
+
+**Do automatic checks save money?** In [144 local sessions](eval/agent/paired/README.md), Claude Code completed 8 → 10 of 12 repairs when the project ran tests with saves and shortened reports. Estimated cost per correct repair fell 39.4% with discounted cache reads and free test runs. A $0.001 fee per test request reduced the saving to 29.1%. Codex writing fell from 2 to 0 passes out of 8. Automatic checks stay experimental.
 
 **Can you save a model call by giving the agent test totals up front?** In [144 fresh sessions](eval/agent/early/README.md), only Codex classification met the target. Passes rose from 3 to 4 of 8 and estimated cost per correct label fell 62.6% with discounted cache reads. Both clients lost two correct extractions. Early checks stay off.
 

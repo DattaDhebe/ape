@@ -73,6 +73,8 @@ tbody th{font-weight:400}
 #task-rates{min-width:0;margin:16px 0 0;padding:10px 14px 14px;border:1px solid var(--line);border-radius:10px}
 #task-rates legend{font-weight:650;padding:0 4px}
 #task-rates label{flex:1 1 130px}
+#task-rates .fees{margin-top:12px}
+#task-rates .fees label{flex-basis:180px}
 #task-rates input{font:inherit;font-weight:400;color:inherit;min-width:0;width:100%;background:white;padding:8px;border:1px solid #c7cada;border-radius:8px}
 #task-rates p{margin-top:10px}
 #task-rate-warning{color:#9d3527;font-weight:600}

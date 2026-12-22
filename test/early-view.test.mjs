@@ -62,7 +62,7 @@ function synthetic() {
 }
 
 test('study links, method and labels agree, even when one file is missing', () => {
-  assert.ok(html.indexOf('src="early-data.js"') > 0 && html.indexOf('src="early-data.js"') < html.indexOf('src="tasks.js?v=early"'));
+  assert.ok(html.indexOf('src="early-data.js"') > 0 && html.indexOf('src="early-data.js"') < html.indexOf('src="tasks.js?v=paired"'));
   assert.match(html, /id="task-early-link" href="\?study=early#tasks"/);
   assert.match(html, /id="task-suite-link" href="\?study=suite#tasks"/);
   const missing = page();

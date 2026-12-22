@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Returning test results with approved saves
+
+In the [paired check comparison](paired/README.md), Claude Code completed two more repairs with nine fewer model calls and eleven more test runs. Estimated savings of 39.4% fell below 30% with a $0.001 fee per test request. Codex extraction improved from 4 to 6 passes out of 8, but writing fell from 2 to 0. The public installer leaves automatic checks off. [Compare the costs, extra runs and manual-only scores](https://dattadhebe.github.io/ape/reporter/?study=paired#tasks).
+
 ## Running approved tests before the first model call
 
 The [early test study](early/README.md) covered 144 sessions and 396 calls. For the eight requests per client that received test totals early, Codex used 16 → 8 calls but completed 4 → 3 requests. Claude Code used 16 → 14 calls and completed 6 → 4. Across the full comparison, only Codex classification met the target. Neither client received early totals on repairs. [Compare all attempts and try your own token rates](https://dattadhebe.github.io/ape/reporter/?study=early#tasks).
