@@ -1,0 +1,164 @@
+[
+  {
+    "id": "volume-code-01",
+    "workload": "code",
+    "request": "The brightness slider in image/tint.js can push a color channel below zero. Run all the tests before making changes. Add the signed offset to each RGB channel and keep each result between 0 and 255 inclusive. Preserve alpha and leave the input untouched. Save the fix and run all the tests again.",
+    "files": {
+      "guide/pixels.md": "# Brightness\n\nEach pixel has four integer channels in RGBA order, each from 0 to 255. The adjustment is an integer.\n",
+      "swatch.json": "{\"theme\":\"cool\"}\n",
+      "tools.txt": "Brush and eyedropper\n",
+      "image/tint.js": "function solve(input) {\n  const [red, green, blue, alpha] = input.pixel;\n  const shift = channel => Math.min(255, channel + input.offset);\n  return [shift(red), shift(green), shift(blue), alpha];\n}\n"
+    },
+    "file": "image/tint.js",
+    "publicTests": [
+      {"input":{"pixel":[2,40,255,100],"offset":-8},"expected":[0,32,247,100],"preserveInput":true},
+      {"input":{"pixel":[250,32,0,19],"offset":15},"expected":[255,47,15,19],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"pixel":[0,0,0,255],"offset":-1},"expected":[0,0,0,255],"preserveInput":true},
+      {"input":{"pixel":[255,1,20,0],"offset":-255},"expected":[0,0,0,0],"preserveInput":true},
+      {"input":{"pixel":[4,5,6,7],"offset":-5},"expected":[0,0,1,7],"preserveInput":true},
+      {"input":{"pixel":[0,128,255,50],"offset":0},"expected":[0,128,255,50],"preserveInput":true},
+      {"input":{"pixel":[14,7,123,200],"offset":999},"expected":[255,255,255,200],"preserveInput":true},
+      {"input":{"pixel":[255,199,5,100],"offset":-350},"expected":[0,0,0,100],"preserveInput":true},
+      {"input":{"pixel":[51,1,50,45],"offset":-2},"expected":[49,0,48,45],"preserveInput":true},
+      {"input":{"pixel":[200,230,37,255],"offset":25},"expected":[225,255,62,255],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const [red, green, blue, alpha] = input.pixel;\n  const shift = channel => Math.max(0, Math.min(255, channel + input.offset));\n  return [shift(red), shift(green), shift(blue), alpha];\n}\n"
+  },
+  {
+    "id": "volume-code-02",
+    "workload": "code",
+    "request": "Please fix timing/legs.js. The stopwatch gives cumulative milliseconds since the start, but our relay results need the duration of each leg. Start from zero and use the previous cumulative time at each step. Keep zero-length legs and don't change the input array. Save the repair and run all the tests after saving.",
+    "files": {
+      "docs/meet.md": "# Relay results\n\nThe clock sends a nondecreasing list of nonnegative integer timestamps. Times are in milliseconds.\n",
+      "assets/bell.txt": "Final lap\n",
+      "lanes.json": "[1,2,3,4]\n",
+      "timing/legs.js": "function solve(times) {\n  let previous = 0;\n  const legs = [];\n  for (const time of times) {\n    const duration = time - previous;\n    legs.push(duration);\n    previous = duration;\n  }\n  return legs;\n}\n"
+    },
+    "file": "timing/legs.js",
+    "publicTests": [
+      {"input":[1200,2800,4100],"expected":[1200,1600,1300],"preserveInput":true},
+      {"input":[740,1600],"expected":[740,860],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[0],"preserveInput":true},
+      {"input":[7,7,7,14],"expected":[7,0,0,7],"preserveInput":true},
+      {"input":[0,5,15,35,80],"expected":[0,5,10,20,45],"preserveInput":true},
+      {"input":[1,2,3,4,5],"expected":[1,1,1,1,1],"preserveInput":true},
+      {"input":[59000,61000,120500],"expected":[59000,2000,59500],"preserveInput":true},
+      {"input":[4,40,40,41],"expected":[4,36,0,1],"preserveInput":true},
+      {"input":[0,0,1,1,4],"expected":[0,0,1,0,3],"preserveInput":true}
+    ],
+    "reference": "function solve(times) {\n  let previous = 0;\n  const legs = [];\n  for (const time of times) {\n    const duration = time - previous;\n    legs.push(duration);\n    previous = time;\n  }\n  return legs;\n}\n"
+  },
+  {
+    "id": "volume-code-03",
+    "workload": "code",
+    "request": "Run all the tests before editing greenhouse/mist.js. The mister switches off too soon. Start with the given on/off state. Turn it on at or below the low humidity mark and off at or above the high mark. Between those marks keep its last state. Return the state after each reading without changing the input. Save the fix and rerun all the tests.",
+    "files": {
+      "readme.md": "# Propagation bench\n\nHumidity readings are percentages. The low mark is always below the high mark.\n",
+      "aisle.txt": "North bench\n",
+      "plants.json": "[\"mint\",\"sage\"]\n",
+      "greenhouse/mist.js": "function solve(input) {\n  let on = input.on;\n  const states = [];\n  for (const value of input.readings) {\n    if (value <= input.low) on = true;\n    else on = false;\n    states.push(on);\n  }\n  return states;\n}\n"
+    },
+    "file": "greenhouse/mist.js",
+    "publicTests": [
+      {"input":{"on":false,"low":40,"high":60,"readings":[35,50,70]},"expected":[true,true,false],"preserveInput":true},
+      {"input":{"on":true,"low":20,"high":45,"readings":[45,20]},"expected":[false,true],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"on":true,"low":20,"high":40,"readings":[]},"expected":[],"preserveInput":true},
+      {"input":{"on":true,"low":20,"high":40,"readings":[30,39,40,21]},"expected":[true,true,false,false],"preserveInput":true},
+      {"input":{"on":false,"low":10,"high":15,"readings":[11,12,13,14]},"expected":[false,false,false,false],"preserveInput":true},
+      {"input":{"on":false,"low":10,"high":15,"readings":[10,11,15,11,9]},"expected":[true,true,false,false,true],"preserveInput":true},
+      {"input":{"on":false,"low":0,"high":100,"readings":[0,100,0]},"expected":[true,false,true],"preserveInput":true},
+      {"input":{"on":true,"low":49,"high":51,"readings":[50,50,50]},"expected":[true,true,true],"preserveInput":true},
+      {"input":{"on":false,"low":3,"high":4,"readings":[4,3,4,3]},"expected":[false,true,false,true],"preserveInput":true},
+      {"input":{"on":true,"low":35,"high":50,"readings":[51,50,49,35,36,49]},"expected":[false,false,false,true,true,true],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let on = input.on;\n  const states = [];\n  for (const value of input.readings) {\n    if (value <= input.low) on = true;\n    else if (value >= input.high) on = false;\n    states.push(on);\n  }\n  return states;\n}\n"
+  },
+  {
+    "id": "volume-code-04",
+    "workload": "code",
+    "request": "Our scanner's preview changes the underlying scan. Flatten the rows in arrival order, keeping the first row as is, reversing the second and alternating like that for every row. Empty rows still count. Keep all input rows unchanged so a second preview works too. Save the fix and run all the tests afterward.",
+    "files": {
+      "manual/head.md": "# Print head\n\nThe scan arrives as an array of rows of pixel numbers. The head changes direction after every row.\n",
+      "tray.json": "{\"paper\":\"gloss\"}\n",
+      "screen.txt": "Preview panel\n",
+      "scanner/preview.js": "function solve(rows) {\n  const pixels = [];\n  for (let index = 0; index < rows.length; index++) {\n    const row = rows[index];\n    if (index % 2 === 1) row.reverse();\n    pixels.push(...row);\n  }\n  return pixels;\n}\n"
+    },
+    "file": "scanner/preview.js",
+    "publicTests": [
+      {"input":[[1,2],[4,3]],"expected":[1,2,3,4],"preserveInput":true},
+      {"input":[[1,2,3]],"expected":[1,2,3],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[],[9,8],[],[3,2,1]],"expected":[8,9,1,2,3],"preserveInput":true},
+      {"input":[[0],[],[1,2],[4,3]],"expected":[0,1,2,3,4],"preserveInput":true},
+      {"input":[[9],[8],[7],[6]],"expected":[9,8,7,6],"preserveInput":true},
+      {"input":[[1,2,3],[6,5,4],[7,8,9],[12,11,10]],"expected":[1,2,3,4,5,6,7,8,9,10,11,12],"preserveInput":true},
+      {"input":[[0,3],[3,0,3],[6,6]],"expected":[0,3,3,0,3,6,6],"preserveInput":true},
+      {"input":[[],[],[]],"expected":[],"preserveInput":true},
+      {"input":[[255,0],[20,0,30],[17],[16,0]],"expected":[255,0,30,0,20,17,0,16],"preserveInput":true}
+    ],
+    "reference": "function solve(rows) {\n  const pixels = [];\n  for (let index = 0; index < rows.length; index++) {\n    const row = rows[index].slice();\n    if (index % 2 === 1) row.reverse();\n    pixels.push(...row);\n  }\n  return pixels;\n}\n"
+  },
+  {
+    "id": "volume-code-05",
+    "workload": "code",
+    "request": "Run all the tests before changing anything. The map zooms out to include the origin even when no pins are there. Find the minimum and maximum x and y among just the pins. Keep returning null for an empty map and don't mutate the points. Save the correction and run all the tests again.",
+    "files": {
+      "notes/pins.md": "# Pin bounds\n\nEach pin has finite numeric x and y coordinates. Both coordinates may be negative.\n",
+      "layers.json": "[\"canals\",\"roads\"]\n",
+      "icons/marker.txt": "circle\n",
+      "map/bounds.js": "function solve(pins) {\n  if (!pins.length) return null;\n  let minX = 0, maxX = 0;\n  let minY = 0, maxY = 0;\n  for (const pin of pins) {\n    minX = Math.min(minX, pin.x);\n    maxX = Math.max(maxX, pin.x);\n    minY = Math.min(minY, pin.y);\n    maxY = Math.max(maxY, pin.y);\n  }\n  return { minX, maxX, minY, maxY };\n}\n"
+    },
+    "file": "map/bounds.js",
+    "publicTests": [
+      {"input":[{"x":3,"y":7},{"x":6,"y":4}],"expected":{"minX":3,"maxX":6,"minY":4,"maxY":7},"preserveInput":true},
+      {"input":[{"x":-3,"y":4},{"x":1,"y":-2}],"expected":{"minX":-3,"maxX":1,"minY":-2,"maxY":4},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"x":-11,"y":-4}],"expected":{"minX":-11,"maxX":-11,"minY":-4,"maxY":-4},"preserveInput":true},
+      {"input":[{"x":0,"y":0}],"expected":{"minX":0,"maxX":0,"minY":0,"maxY":0},"preserveInput":true},
+      {"input":[{"x":2,"y":-4},{"x":3,"y":-8},{"x":1,"y":-10}],"expected":{"minX":1,"maxX":3,"minY":-10,"maxY":-4},"preserveInput":true},
+      {"input":[{"x":-8,"y":-8},{"x":-4,"y":-2},{"x":-9,"y":-1}],"expected":{"minX":-9,"maxX":-4,"minY":-8,"maxY":-1},"preserveInput":true},
+      {"input":[{"x":1.5,"y":2.5},{"x":1.5,"y":0.25}],"expected":{"minX":1.5,"maxX":1.5,"minY":0.25,"maxY":2.5},"preserveInput":true},
+      {"input":[{"x":7,"y":1},{"x":7,"y":1}],"expected":{"minX":7,"maxX":7,"minY":1,"maxY":1},"preserveInput":true},
+      {"input":[{"x":-5,"y":2},{"x":-2,"y":8},{"x":-4,"y":7},{"x":-6,"y":1}],"expected":{"minX":-6,"maxX":-2,"minY":1,"maxY":8},"preserveInput":true}
+    ],
+    "reference": "function solve(pins) {\n  if (!pins.length) return null;\n  let minX = pins[0].x, maxX = pins[0].x;\n  let minY = pins[0].y, maxY = pins[0].y;\n  for (const pin of pins) {\n    minX = Math.min(minX, pin.x);\n    maxX = Math.max(maxX, pin.x);\n    minY = Math.min(minY, pin.y);\n    maxY = Math.max(maxY, pin.y);\n  }\n  return { minX, maxX, minY, maxY };\n}\n"
+  },
+  {
+    "id": "volume-code-06",
+    "workload": "code",
+    "request": "Please fix the initials on profile avatars. For names with several words, use the first letter of the first word and the first letter of the last word, in uppercase. A single word gets one initial. Ignore extra whitespace, return an empty string for a blank name and leave the input unchanged. Save the change and run all the tests afterward.",
+    "files": {
+      "help/display.md": "# Display names\n\nA name consists of English letters and whitespace. Only the initials appear on the compact avatar.\n",
+      "fonts.json": "{\"weight\":600}\n",
+      "assets/default.txt": "Portrait\n",
+      "profiles/initials.js": "function solve(name) {\n  const words = name.trim().split(/\\s+/);\n  if (!words[0]) return '';\n  const first = words[0][0];\n  const last = words.length > 1 ? words[1][0] : '';\n  return (first + last).toUpperCase();\n}\n"
+    },
+    "file": "profiles/initials.js",
+    "publicTests": [
+      {"input":"Mina Lynn Shaw","expected":"MS","preserveInput":true},
+      {"input":"Ada Byron","expected":"AB","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"   \t\n ","expected":"","preserveInput":true},
+      {"input":"hugo","expected":"H","preserveInput":true},
+      {"input":"a b c d e","expected":"AE","preserveInput":true},
+      {"input":"   ali    van  pelt  ","expected":"AP","preserveInput":true},
+      {"input":"a\tB\nC","expected":"AC","preserveInput":true},
+      {"input":"x","expected":"X","preserveInput":true},
+      {"input":"  vera  zane  ","expected":"VZ","preserveInput":true}
+    ],
+    "reference": "function solve(name) {\n  const words = name.trim().split(/\\s+/);\n  if (!words[0]) return '';\n  const first = words[0][0];\n  const last = words.length > 1 ? words[words.length - 1][0] : '';\n  return (first + last).toUpperCase();\n}\n"
+  }
+]

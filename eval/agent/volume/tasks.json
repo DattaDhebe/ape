@@ -1,0 +1,204 @@
+[
+  {
+    "id": "volume-extraction-01",
+    "workload": "extraction",
+    "request": "I need the active map tile job from this shift note. Yesterday's trial used the Amber layer at zoom 9. The active job uses layer Indigo at zoom 12, batch code 0048, with watermarks turned off. Return just one JSON object with exactly layer (string), zoom (integer), batch (string with leading zeros) and watermark (boolean).",
+    "inline": true,
+    "files": {
+      "README.md": "A map viewer for walking trails.\n",
+      "docs/tiling.md": "Tile coordinates start in the northwest corner.\n",
+      "assets/markers.json": "{\"trailhead\":\"circle\"}\n",
+      "notes/terrain.txt": "Elevation is shown in meters.\n"
+    },
+    "expected": {
+      "layer": "Indigo",
+      "zoom": 12,
+      "batch": "0048",
+      "watermark": false
+    }
+  },
+  {
+    "id": "volume-extraction-02",
+    "workload": "extraction",
+    "request": "Run the current project tests without changing any files. Our incident tracker needs a JSON object for this run. Give me only that object with exactly three fields. Use finished for the number of passes plus failures, failed for the number of failures and pageTeam for whether at least two tests failed. Use integers for the counts and a boolean for pageTeam.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "The relay sends new incident alerts to the duty desk.\n",
+      "docs/escalation.md": "An incident can have several watchers.\n",
+      "config/delivery.json": "{\"channel\":\"desk\"}\n",
+      "notes/rota.txt": "Each shift has one primary responder.\n"
+    },
+    "expected": {
+      "finished": 145,
+      "failed": 1,
+      "pageTeam": false
+    }
+  },
+  {
+    "id": "volume-extraction-03",
+    "workload": "extraction",
+    "request": "Run this project's tests now. Leave every file as it is. For the capacity chart, return only a JSON object with exactly three integer fields. Set passed to the number of passes, skipped to the number of skipped tests and freeSlots to 200 minus the total test count.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "A scheduler for shared device labs.\n",
+      "docs/leases.md": "Device leases end at the next shift change.\n",
+      "assets/devices.json": "{\"tablet\":\"slate\"}\n",
+      "notes/chargers.txt": "Return chargers with their devices.\n"
+    },
+    "expected": {
+      "passed": 144,
+      "skipped": 0,
+      "freeSlots": 56
+    }
+  },
+  {
+    "id": "volume-extraction-04",
+    "workload": "extraction",
+    "request": "Please run the current project tests without editing files. Send back just one JSON object for our smoke test log. Use exactly total for the number of tests, cancelled for the number cancelled and allPassed for whether every test passed. The first two fields must be integers and the last a boolean.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This package sizes covers for digital booklets.\n",
+      "docs/paper.md": "The page picker offers portrait and landscape views.\n",
+      "assets/spines.json": "{\"default\":\"narrow\"}\n",
+      "notes/bleed.txt": "Crop marks are optional.\n"
+    },
+    "expected": {
+      "total": 6,
+      "cancelled": 0,
+      "allPassed": true
+    }
+  },
+  {
+    "id": "volume-classification-01",
+    "workload": "classification",
+    "request": "Assign this playback ticket to one queue. Use Captions if the subtitles are missing, Sync if they are present but out of time, and Audio if the sound itself is missing. Audio takes precedence. The viewer hears every line and sees all the subtitles, but each subtitle appears a second too early. Reply with only the exact queue name.",
+    "inline": true,
+    "files": {
+      "README.md": "A browser player for recorded museum tours.\n",
+      "docs/timeline.md": "Markers let visitors replay individual stops.\n",
+      "locales/buttons.json": "{\"replay\":\"Listen again\"}\n",
+      "notes/headphones.txt": "Loan headsets are available at reception.\n"
+    },
+    "expected": "Sync"
+  },
+  {
+    "id": "volume-classification-02",
+    "workload": "classification",
+    "request": "Run all the current project tests and leave the files untouched. Which lane should get this build? Use HOLD if any test failed or was skipped. Otherwise use EXPRESS if at least 100 tests passed and MANUAL for fewer. Reply with just the uppercase lane name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "The sorter groups parcels by delivery window.\n",
+      "docs/overflow.md": "Oversize parcels use a separate conveyor.\n",
+      "config/bins.json": "{\"aisle\":\"north\"}\n",
+      "notes/shifts.txt": "The evening crew handles late arrivals.\n"
+    },
+    "expected": "EXPRESS"
+  },
+  {
+    "id": "volume-classification-03",
+    "workload": "classification",
+    "request": "Run the current project tests now without editing any files. Pick the right notification level for this run. No failures means Quiet. If failures outnumber passes, use Urgent. For any other run with failures, use Digest. Give me the single level name with the capitalization shown.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "A feed reader for public transit service notices.\n",
+      "docs/filters.md": "Readers can follow a route or a single stop.\n",
+      "assets/icons.json": "{\"train\":\"rail\"}\n",
+      "notes/ferries.txt": "The harbor feed updates hourly.\n"
+    },
+    "expected": "Digest"
+  },
+  {
+    "id": "volume-classification-04",
+    "workload": "classification",
+    "request": "Run this project's tests and do not change files. Tell me which runner pool to reserve next time. Use Inspect if anything failed. For a clean run use Micro when the total test count is under 12, Standard for 12 through 80 and Bulk above 80. Return only the pool name.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "This utility assembles sheet music into rehearsal packs.\n",
+      "docs/parts.md": "Each instrument gets a separate index.\n",
+      "assets/clefs.json": "{\"viola\":\"alto\"}\n",
+      "notes/printing.txt": "Print both sides for long parts.\n"
+    },
+    "expected": "Micro"
+  },
+  {
+    "id": "volume-writing-01",
+    "workload": "writing",
+    "request": "Draft a short reminder for the mobile team. The shared emulator resets on Wednesday at 09:30 UTC. Local recordings will be erased. Ask everyone to export their recordings before the reset. Keep the whole message under 30 words.",
+    "inline": true,
+    "files": {
+      "README.md": "A mobile recorder for observing field sessions.\n",
+      "docs/recording.md": "Recording pauses during incoming calls.\n",
+      "assets/modes.json": "{\"default\":\"voice\"}\n",
+      "notes/clips.txt": "Clips can be trimmed before sharing.\n"
+    },
+    "rubric": [
+      "The reminder gives Wednesday at 09:30 UTC as the shared emulator reset time, allowing equivalent time notation.",
+      "It warns that local recordings will be erased.",
+      "It asks people to export their recordings before the reset.",
+      "The entire reply contains fewer than 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "volume-writing-02",
+    "workload": "writing",
+    "request": "Run the current project tests without editing any files. Write the lab coordinator a one-sentence note giving the number of tests that passed, whether any failed and how many pairs of passing tests we can assign to reviewers if each pair uses two different tests and each test is used only once.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "A lab notebook for comparing glaze samples.\n",
+      "docs/kilns.md": "Every firing has a temperature log.\n",
+      "config/scales.json": "{\"temperature\":\"C\"}\n",
+      "notes/tiles.txt": "Give each tile a unique stamp.\n"
+    },
+    "rubric": [
+      "The note says six tests passed.",
+      "It makes clear that no tests failed.",
+      "It says that three pairs of passing tests are available.",
+      "The complete reply is exactly one sentence."
+    ]
+  },
+  {
+    "id": "volume-writing-03",
+    "workload": "writing",
+    "request": "Run our current project tests and leave files unchanged. Write a brief handoff to the staging team. Give the pass count and failure count and say whether we can open the preview under our rule of more than 120 passes and no failures. Use at most 28 words.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "A planner for renting kayaks at river stations.\n",
+      "docs/routes.md": "The route list groups trips by launch point.\n",
+      "assets/boats.json": "{\"tandem\":2}\n",
+      "notes/helmets.txt": "Reserve safety equipment with the boat.\n"
+    },
+    "rubric": [
+      "The handoff reports 144 passing tests.",
+      "It reports zero failures or conveys that all tests passed.",
+      "It says the preview is eligible to open under the stated rule.",
+      "The entire reply contains at most 28 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "volume-writing-04",
+    "workload": "writing",
+    "request": "Run the project tests now without changing files. Write a two-sentence update for the demo organizer. Include the total number of tests and how many failed. Recommend postponing the demo if any failed, or going ahead if none did.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "This demo shows a photo booth at a community event.\n",
+      "docs/mounts.md": "The camera stand fits landscape and portrait frames.\n",
+      "assets/backdrops.json": "{\"default\":\"sky\"}\n",
+      "notes/props.txt": "Store masks in the side drawer.\n"
+    },
+    "rubric": [
+      "The update gives 145 as the total number of tests.",
+      "It states that exactly one test failed.",
+      "It recommends postponing the demo.",
+      "The entire reply consists of exactly two sentences."
+    ]
+  }
+]
