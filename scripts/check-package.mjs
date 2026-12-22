@@ -27,6 +27,33 @@ try {
   assert.equal(manifest.bin.ape, manifest.bin['agent-prompt-engineer']);
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
+  const demo = join(root, manifest.bin['ape-practice']);
+  const preview = execFileSync(process.execPath, [demo], { cwd, encoding: 'utf8', windowsHide: true });
+  assert.match(preview, /current files\) FAIL[\s\S]+after save\) PASS/);
+  assert.deepEqual(await readdir(cwd), []);
+  {
+    const { repairChecks } = await import(pathToFileURL(join(root, 'profiles/repair-checks.mjs')));
+    let calls = 0;
+    const check = () => {
+      const failed = ++calls === 1 ? 1 : 0;
+      return { total: 2, passed: 2 - failed, failed, skipped: 0, cancelled: 0, todo: 0 };
+    };
+    const target = 'src/app.js';
+    assert.equal(await repairChecks({ target, check }).afterRead(target), null);
+    const host = repairChecks({ target, check, approved: true });
+    assert.match(await host.afterRead(target), /current files\) FAIL/);
+    assert.equal(await host.afterRead(target), null);
+    assert.match(await host.afterSave(target), /after save\) PASS/);
+    host.close();
+    assert.equal(await host.afterSave(target), null);
+    assert.equal(calls, 2);
+    const { repairFeedback } = await import(pathToFileURL(join(root, 'profiles/repair-feedback.mjs')));
+    const hostResult = repairFeedback({ target, check, approved: true });
+    const saved = { content: [{ type: 'text', text: 'Saved.' }], isError: false };
+    assert.match((await hostResult.afterTool('write_file', target, saved)).result.content[0].text, /after save\) PASS/);
+    assert.equal(calls, 3);
+    hostResult.close();
+  }
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
   const accept = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--json', spec],
     { cwd, input, encoding: 'utf8', windowsHide: true });

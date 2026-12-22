@@ -7,14 +7,20 @@
   "repository": "github:DattaDhebe/ape",
   "bin": {
     "ape": "ape.mjs",
+    "ape-practice": "examples/repair-host.mjs",
     "agent-prompt-engineer": "ape.mjs"
   },
   "files": [
     "ape.mjs",
+    "examples/repair-host.mjs",
     "rows.mjs",
     "docs/rows/codec.mjs",
     "reporter.mjs",
     "profiles/sample-reporter.mjs",
+    "profiles/repair-checks.mjs",
+    "profiles/repair-feedback.mjs",
+    "profiles/test-request.mjs",
+    "profiles/verified-save.mjs",
     "reporter-setup.mjs",
     "install.mjs",
     "inherit.mjs",

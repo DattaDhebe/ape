@@ -1,0 +1,77 @@
+# See test results while editing
+
+Try a reminder settings change in memory. The practice server offers one file, two integer settings and two tests. It cannot open your project files or run a command. Each new server process starts the exercise from scratch.
+
+## Try it without an agent
+
+From a checkout with Node.js 22 or 24, run `node examples/repair-host.mjs`. To try the GitHub package with Git and npm, run
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice
+```
+
+The preview reads the settings, changes the interval and shows the test counts that would travel with those two results.
+
+```text
+{"minutes":10,"repeats":3}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Saved.
+Project tests (after save) PASS. 2 total, 2 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.
+```
+
+## Connect a coding agent
+
+Use a fresh practice session. Add a local stdio MCP server called `ape-practice` to a client that supports it. Choose `node` as the command and supply the absolute path to [repair-host.mjs](repair-host.mjs) and `--stdio` as two separate arguments. For clients with an `mcpServers` configuration, the entry looks like this after substituting your checkout path.
+
+```json
+{
+  "mcpServers": {
+    "ape-practice": {
+      "command": "node",
+      "args": ["/absolute/path/to/ape/examples/repair-host.mjs", "--stdio"]
+    }
+  }
+}
+```
+
+Use the three practice tools in an empty workspace. Disable unrelated tools for this exercise. Ask in your own words, for example
+
+> Change the reminder interval to 15 minutes and keep the repeat count. Check the result.
+
+Look for two passes on the save. A successful save can still have failing tests. If your agent runs the tests before opening the file, that run replaces the automatic check on first read. For a comparison, start another fresh session with `--manual` in place of `--stdio`. The agent can still run `check` and gets the same manual result. Stop the server and remove the entry to undo the exercise.
+
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify both modes in four disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule in temporary projects and verifies the actual tool responses in follow-up requests. No inference or billing estimate is involved.
+
+## Add feedback to an existing tool host
+
+This experimental integration is separate from `ape setup`. Use it only in a trusted host that already authorizes a bounded, isolated test suite and one editable target. The host decides whether a request allows this timing. Keep ordinary handling when the request is ambiguous, tests are forbidden, the project rules conflict, the tool must return verbatim content, or the user must inspect a result before authorizing edits. The adapter cannot pause a parallel edit or force an agent to read the file.
+
+Install APE as a dependency in the **host**, then create one instance per approved repair. A checkout can use a relative import of [repair-feedback.mjs](../profiles/repair-feedback.mjs) instead.
+
+```sh
+npm install --ignore-scripts DattaDhebe/ape
+```
+
+```js
+import { repairFeedback } from 'agent-prompt-engineer/profiles/repair-feedback.mjs';
+
+export function startRepair({ approved, target, runApprovedSuite }) {
+  const turn = repairFeedback({ approved, target, check: runApprovedSuite });
+  return {
+    async completed({ name, canonicalPath, result, ranApprovedSuite }) {
+      if (ranApprovedSuite) turn.tested();
+      const response = await turn.afterTool(name, canonicalPath, result);
+      return response.result;
+    },
+    close: turn.close,
+  };
+}
+```
+
+- Supply `approved: true` only when both running the suite on the first read and rerunning after every save are independently permitted. Use an exact canonical project-relative path with forward slashes. Keep the runner, paths, timeouts, permissions and sandbox under host control. Never construct commands from agent input.
+- Serialize operations. Call `completed` from the host with the actual result after the operation finishes. Only a confirmed successful `read_file` or `write_file` on the authorized target should have `isError: false`. The adapter accepts a plain `{ content: [{ type: 'text', text }], isError: false }` result. Other formats pass through unchanged. An ambiguous write result stops feedback.
+- The zero-argument runner checks current state and returns exactly `{ total, passed, failed, skipped, cancelled, todo }` with nonnegative integer counts that sum to a positive total. A failing test is a normal result. A thrown runner error or invalid counts disable feedback for the turn. A host that already ran the suite sets `ranApprovedSuite` even if tests failed.
+- Keep the original tool result for local edits and send the returned result to the agent. Only counts and status are appended. The original result may already contain private data. Continue to apply your existing privacy controls.
+- Call `close()` at the end of the turn or on cancellation. The host owns cancellation of any work already in progress. To disable the integration, omit it and return the original tool results.
+
+The [frozen comparison](../eval/agent/readback/plan.json) measures the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. It does not establish savings for this practice exercise or your own runner.

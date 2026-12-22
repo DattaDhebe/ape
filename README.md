@@ -100,6 +100,14 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 
 We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
 
+### Try automatic checks in memory
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice
+```
+
+This preview reads a reminder setting, shows the failing check, fixes the interval and shows both tests passing. It changes no project files. [Connect a coding agent](examples/repair-host.md#connect-a-coding-agent) to try the exercise yourself, or [integrate the experimental helper](examples/repair-host.md#add-feedback-to-an-existing-tool-host) in a tool host that already has permission to test edits. Regular setup leaves automatic checks off.
+
 ## What reduced cost per correct task?
 
 **Shorter prompts can still cost more.** In a [192-attempt experiment](https://dattadhebe.github.io/ape/reporter/?study=contract#tasks), Codex used 21.6% fewer opening input tokens on extraction. It reused fewer cached tokens and cost 2.5% more per correct answer at discounted rates. Neither client completed a repair that passed all checks. The [task selector](eval/agent/contract/README.md) stays off. Claude Code’s pooled results are inconclusive after an interruption.
