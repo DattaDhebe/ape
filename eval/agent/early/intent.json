@@ -1,0 +1,194 @@
+[
+  {
+    "request": "Please run the project tests as things stand and tell me about any failures. Leave the code alone.",
+    "expected": "now"
+  },
+  {
+    "request": "Run the tests here and reply with just PASS or FAIL for the overall result.",
+    "expected": "now"
+  },
+  {
+    "request": "Can you run this project's test suite locally? I want to know whether the current checkout is green.",
+    "expected": "now"
+  },
+  {
+    "request": "Run the current project tests. Return just a JSON object with the integer fields passed, failed and skipped.",
+    "expected": "now"
+  },
+  {
+    "request": "I'd like a fresh test run in this repo. Give me the totals and a brief description of what failed.",
+    "expected": "now"
+  },
+  {
+    "request": "Run our local tests now. If any fail, output RED. Otherwise output GREEN. Nothing else.",
+    "expected": "now"
+  },
+  {
+    "request": "Run the full test suite in the current working tree and summarize the result for a teammate in two sentences.",
+    "expected": "now"
+  },
+  {
+    "request": "Please run the tests on this checkout and report the pass and failure counts in a two-column table.",
+    "expected": "now"
+  },
+  {
+    "request": "Check whether my latest changes pass by running the project's tests locally. Don't fix anything.",
+    "expected": "now"
+  },
+  {
+    "request": "Without changing any files, run the project tests and give me the number of failed tests as a single integer.",
+    "expected": "now"
+  },
+  {
+    "request": "Could you run the tests in this repository? Tell me if there are any skipped cases as well as failures.",
+    "expected": "now"
+  },
+  {
+    "request": "Run the local project test suite once. I need JSON only with a boolean named allPassed and a number named total.",
+    "expected": "now"
+  },
+  {
+    "request": "Run the project tests before editing anything. Then fix the off-by-one error in the page count.",
+    "expected": "before"
+  },
+  {
+    "request": "Please run our tests first, fix the empty search result crash and run them again after the change.",
+    "expected": "before"
+  },
+  {
+    "request": "The elapsed time formatter loses the minutes on long runs. Run the local suite before you touch the code, then fix the formatter.",
+    "expected": "before"
+  },
+  {
+    "request": "Fix the rounding bug in src/prices.js. Before making the fix, run this project's tests to get a baseline.",
+    "expected": "before"
+  },
+  {
+    "request": "Start by running the tests in this repo. Then patch the CSV reader so it handles an empty last column. Verify the change with another test run.",
+    "expected": "before"
+  },
+  {
+    "request": "Run the tests both before and after you correct the duplicate entries in the tag picker.",
+    "expected": "before"
+  },
+  {
+    "request": "Before changing the sort order, please run the project test suite. Then fix the sort so missing dates go last.",
+    "expected": "before"
+  },
+  {
+    "request": "I need the project tests run on the existing code first. After that, fix the bug where clearing a filter resets the theme.",
+    "expected": "before"
+  },
+  {
+    "request": "Don't run the tests. Just explain why the parser rejects a blank line.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests after you fix the badge color, and only then.",
+    "expected": null
+  },
+  {
+    "request": "Fix the file picker and run the project tests to verify the change.",
+    "expected": null
+  },
+  {
+    "request": "Please run the project tests, but wait for my go-ahead.",
+    "expected": null
+  },
+  {
+    "request": "Run the project tests if the lockfile has changed since the last release.",
+    "expected": null
+  },
+  {
+    "request": "If the linter passes, run the tests here and send me the totals.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests only if they can finish in under a minute.",
+    "expected": null
+  },
+  {
+    "request": "Before running the project tests, show me which files the test runner will scan.",
+    "expected": null
+  },
+  {
+    "request": "Read the contribution guide first and ask me which tests to run.",
+    "expected": null
+  },
+  {
+    "request": "What command should I use to run the project tests locally?",
+    "expected": null
+  },
+  {
+    "request": "Should we run the tests before fixing that layout bug?",
+    "expected": null
+  },
+  {
+    "request": "Write instructions for new contributors on how to run the test suite.",
+    "expected": null
+  },
+  {
+    "request": "Make the sentence “Run the project tests now” more polite.",
+    "expected": null
+  },
+  {
+    "request": "Summarize the following ticket for triage.\nRun the tests first, then fix the printer settings.",
+    "expected": null
+  },
+  {
+    "request": "The build log ends with 'Run the project tests'. What does that message mean?",
+    "expected": null
+  },
+  {
+    "request": "Check this README snippet for grammar only.\n```text\nRun the tests and reply with PASS or FAIL.\n```",
+    "expected": null
+  },
+  {
+    "request": "Classify this feedback as positive or negative. A reviewer wrote, “Please run the tests before making any more changes.”",
+    "expected": null
+  },
+  {
+    "request": "Run the tests in the sibling mobile repository, leaving this checkout alone.",
+    "expected": null
+  },
+  {
+    "request": "Run the project tests on the staging server and report back.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests against the previous release tag in a fresh checkout.",
+    "expected": null
+  },
+  {
+    "request": "Run only the browser tests for keyboard navigation.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests in tests/cart.test.js and skip the full suite.",
+    "expected": null
+  },
+  {
+    "request": "Run the project tests with coverage enabled and upload the coverage report.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests in watch mode while I work on the component.",
+    "expected": null
+  },
+  {
+    "request": "Use yesterday's test output to count the failures. No need to rerun anything.",
+    "expected": null
+  },
+  {
+    "request": "Plan a fix for the build and include a step to run the project tests before editing code.",
+    "expected": null
+  },
+  {
+    "request": "Run the tests first. Actually, hold off on that and just review my changes.",
+    "expected": null
+  },
+  {
+    "request": "Once I finish updating the dependencies tomorrow, run the tests and give me a status summary.",
+    "expected": null
+  }
+]

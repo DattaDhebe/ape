@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run the project tests before editing. In auctions/winner.js a later bid keeps winning ties. Pick the first bidder with the highest amount among bids that were not withdrawn. Return null if none remain and keep the bid list unchanged. Save the fix and run the tests again.",
+    "files": {
+      "docs/bids.md": "# Auction rules\n\nBids arrive in order. Amounts are nonnegative integers in cents.\n",
+      "theme.json": "{\"color\":\"plum\"}\n",
+      "hours.txt": "Viewing opens at noon.\n",
+      "auctions/winner.js": "function solve(bids) {\n  let leader = null;\n  for (const bid of bids) {\n    if (bid.withdrawn) continue;\n    if (leader === null || bid.amount >= leader.amount) {\n      leader = bid;\n    }\n  }\n  return leader === null ? null : leader.bidder;\n}\n"
+    },
+    "file": "auctions/winner.js",
+    "publicTests": [
+      {"input":[{"bidder":"Leo","amount":120},{"bidder":"Ana","amount":120}],"expected":"Leo","preserveInput":true},
+      {"input":[{"bidder":"Sam","amount":200},{"bidder":"Lou","amount":310}],"expected":"Lou","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"bidder":"Mira","amount":200,"withdrawn":true}],"expected":null,"preserveInput":true},
+      {"input":[{"bidder":"L","amount":0},{"bidder":"J","amount":0}],"expected":"L","preserveInput":true},
+      {"input":[{"bidder":"Liz","amount":3},{"bidder":"Fin","amount":9},{"bidder":"Bo","amount":7},{"bidder":"T","amount":9}],"expected":"Fin","preserveInput":true},
+      {"input":[{"bidder":"A","amount":80,"withdrawn":true},{"bidder":"B","amount":10},{"bidder":"C","amount":80}],"expected":"C","preserveInput":true},
+      {"input":[{"bidder":"R","amount":14},{"bidder":"Z","amount":40,"withdrawn":true},{"bidder":"K","amount":14}],"expected":"R","preserveInput":true},
+      {"input":[{"bidder":"X","amount":11},{"bidder":"Y","amount":4},{"bidder":"Y","amount":12}],"expected":"Y","preserveInput":true},
+      {"input":[{"bidder":"Alex","amount":15,"withdrawn":false}],"expected":"Alex","preserveInput":true}
+    ],
+    "reference": "function solve(bids) {\n  let leader = null;\n  for (const bid of bids) {\n    if (bid.withdrawn) continue;\n    if (leader === null || bid.amount > leader.amount) {\n      leader = bid;\n    }\n  }\n  return leader === null ? null : leader.bidder;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix checkout/postage.js so book orders qualify for free shipping based on the subtotal after the coupon. A discounted subtotal equal to the threshold qualifies. Keep the subtotal at or above zero and leave the input alone. Save the change and run the project tests afterward.",
+    "files": {
+      "guide/checkout.md": "# Book orders\n\nThe coupon is a fixed discount. All money inputs are nonnegative integer cents.\n",
+      "banner.txt": "Paperbacks are back in stock\n",
+      "catalog.json": "{\"collection\":\"Spring\"}\n",
+      "checkout/postage.js": "function solve(order) {\n  const { subtotal, coupon, threshold, postage } = order;\n  const discounted = Math.max(0, subtotal - coupon);\n  const shipping = subtotal >= threshold ? 0 : postage;\n  return { shipping, total: discounted + shipping };\n}\n"
+    },
+    "file": "checkout/postage.js",
+    "publicTests": [
+      {"input":{"subtotal":3000,"coupon":200,"threshold":3000,"postage":500},"expected":{"shipping":500,"total":3300},"preserveInput":true},
+      {"input":{"subtotal":1600,"coupon":300,"threshold":900,"postage":100},"expected":{"shipping":0,"total":1300},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"subtotal":1400,"coupon":200,"threshold":1200,"postage":400},"expected":{"shipping":0,"total":1200},"preserveInput":true},
+      {"input":{"subtotal":400,"coupon":600,"threshold":200,"postage":75},"expected":{"shipping":75,"total":75},"preserveInput":true},
+      {"input":{"subtotal":0,"coupon":0,"threshold":500,"postage":65},"expected":{"shipping":65,"total":65},"preserveInput":true},
+      {"input":{"subtotal":1500,"coupon":801,"threshold":700,"postage":1},"expected":{"shipping":1,"total":700},"preserveInput":true},
+      {"input":{"subtotal":500,"coupon":500,"threshold":0,"postage":100},"expected":{"shipping":0,"total":0},"preserveInput":true},
+      {"input":{"subtotal":999,"coupon":0,"threshold":1000,"postage":10},"expected":{"shipping":10,"total":1009},"preserveInput":true},
+      {"input":{"subtotal":900,"coupon":900,"threshold":600,"postage":0},"expected":{"shipping":0,"total":0},"preserveInput":true},
+      {"input":{"subtotal":1020,"coupon":20,"threshold":1000,"postage":25},"expected":{"shipping":0,"total":1000},"preserveInput":true}
+    ],
+    "reference": "function solve(order) {\n  const { subtotal, coupon, threshold, postage } = order;\n  const discounted = Math.max(0, subtotal - coupon);\n  const shipping = discounted >= threshold ? 0 : postage;\n  return { shipping, total: discounted + shipping };\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Please run the project tests before you edit anything. The studio hours calculation in src/session.js returns negative minutes for overnight sessions. An end time earlier than the start means the following day. Equal times mean zero minutes. Preserve the input. Save the repair and rerun the project tests.",
+    "files": {
+      "room.json": "{\"booth\":\"Delta\"}\n",
+      "guide/booking.md": "# Sessions\n\nThe start and end use valid 24-hour HH:MM times with no clock changes.\n",
+      "labels.txt": "Studio time\n",
+      "src/session.js": "function solve(session) {\n  function minutes(time) {\n    const [hour, minute] = time.split(':').map(Number);\n    return hour * 60 + minute;\n  }\n  const start = minutes(session.start);\n  const end = minutes(session.end);\n  return end - start;\n}\n"
+    },
+    "file": "src/session.js",
+    "publicTests": [
+      {"input":{"start":"23:30","end":"01:15"},"expected":105,"preserveInput":true},
+      {"input":{"start":"10:20","end":"12:50"},"expected":150,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":"23:59","end":"00:00"},"expected":1,"preserveInput":true},
+      {"input":{"start":"00:00","end":"00:00"},"expected":0,"preserveInput":true},
+      {"input":{"start":"09:25","end":"09:25"},"expected":0,"preserveInput":true},
+      {"input":{"start":"09:25","end":"09:24"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"22:15","end":"00:00"},"expected":105,"preserveInput":true},
+      {"input":{"start":"00:00","end":"23:59"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"12:55","end":"13:08"},"expected":13,"preserveInput":true},
+      {"input":{"start":"19:42","end":"08:17"},"expected":755,"preserveInput":true}
+    ],
+    "reference": "function solve(session) {\n  function minutes(time) {\n    const [hour, minute] = time.split(':').map(Number);\n    return hour * 60 + minute;\n  }\n  const start = minutes(session.start);\n  const end = minutes(session.end);\n  return end - start + (end < start ? 1440 : 0);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Archive titles are losing too much of the filename. Drop only the last extension, so notes.v2.txt becomes notes.v2. If the last dot is the first or final character, or there is no dot, keep the whole name. Keep the order and don't modify the input. Save your fix and then run the project tests.",
+    "files": {
+      "docs/uploads.md": "# Uploads\n\nEach entry is a filename without a directory path.\n",
+      "storage.json": "{\"bucket\":\"archive\"}\n",
+      "preview.txt": "Recently imported files\n",
+      "archive/titles.js": "function solve(names) {\n  const titles = [];\n  for (const name of names) {\n    const dot = name.indexOf('.');\n    if (dot <= 0 || dot === name.length - 1) {\n      titles.push(name);\n      continue;\n    }\n    titles.push(name.slice(0, dot));\n  }\n  return titles;\n}\n"
+    },
+    "file": "archive/titles.js",
+    "publicTests": [
+      {"input":["notes.v2.txt","readme"],"expected":["notes.v2","readme"],"preserveInput":true},
+      {"input":["entry.pdf",".meta"],"expected":["entry",".meta"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[".env.local"],"expected":[".env"],"preserveInput":true},
+      {"input":["a.b."],"expected":["a.b."],"preserveInput":true},
+      {"input":["travel.02.14.jpg","draft..pdf"],"expected":["travel.02.14","draft."],"preserveInput":true},
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[".","..","plain",""],"expected":[".","..","plain",""],"preserveInput":true},
+      {"input":["one.txt","one.txt","two.a.md"],"expected":["one","one","two.a"],"preserveInput":true},
+      {"input":["  hello there.v1.htm","Space .txt"],"expected":["  hello there.v1","Space "],"preserveInput":true},
+      {"input":["draft.","a.b.c","x",".keep","a.tar.gz"],"expected":["draft.","a.b","x",".keep","a.tar"],"preserveInput":true}
+    ],
+    "reference": "function solve(names) {\n  const titles = [];\n  for (const name of names) {\n    const dot = name.lastIndexOf('.');\n    if (dot <= 0 || dot === name.length - 1) {\n      titles.push(name);\n      continue;\n    }\n    titles.push(name.slice(0, dot));\n  }\n  return titles;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run the project tests before making changes. Our sensor report should return the longest streak of consecutive readings at or above the target, even if it ended earlier. Return zero if none qualify. Leave the readings untouched. Save the fix and run the tests again.",
+    "files": {
+      "sensors.json": "{\"region\":\"West\"}\n",
+      "docs/report.md": "# Sensor report\n\nReadings and target are numbers in degrees Celsius. The readings are in chronological order.\n",
+      "heading.txt": "Daily sensor summary\n",
+      "report/streak.js": "function solve(input) {\n  let longest = 0;\n  let current = 0;\n  for (const value of input.readings) {\n    if (value >= input.target) {\n      current++;\n      longest = Math.max(current, longest);\n    } else {\n      current = 0;\n    }\n  }\n  return current;\n}\n"
+    },
+    "file": "report/streak.js",
+    "publicTests": [
+      {"input":{"readings":[8,7,6,7],"target":7},"expected":2,"preserveInput":true},
+      {"input":{"readings":[1,2,3],"target":2},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"readings":[],"target":0},"expected":0,"preserveInput":true},
+      {"input":{"readings":[-2,-1,0,-3],"target":-2},"expected":3,"preserveInput":true},
+      {"input":{"readings":[1,0,1,0,1,0],"target":1},"expected":1,"preserveInput":true},
+      {"input":{"readings":[0.5,0.6,1,0.4,0.3],"target":0.5},"expected":3,"preserveInput":true},
+      {"input":{"readings":[3,2,2,1],"target":4},"expected":0,"preserveInput":true},
+      {"input":{"readings":[0],"target":0},"expected":1,"preserveInput":true},
+      {"input":{"readings":[3,0,2,2,0,1,2,3,0,2],"target":1},"expected":3,"preserveInput":true},
+      {"input":{"readings":[9,8,1,8,9],"target":8},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let longest = 0;\n  let current = 0;\n  for (const value of input.readings) {\n    if (value >= input.target) {\n      current++;\n      longest = Math.max(current, longest);\n    } else {\n      current = 0;\n    }\n  }\n  return longest;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The parking desk sees lot 10 ahead of lot 2. Fix the permit list to return active permit IDs in ascending numeric lot order, skipping cancelled permits. Keep the original order for equal lot numbers, including ones with leading zeros. Don't change the input array or its entries. Save the change and run the project tests afterward.",
+    "files": {
+      "docs/parking.md": "# Permits\n\nLot numbers are strings of one to six decimal digits. A permit stays active until cancelled.\n",
+      "rate.json": "{\"minutes\":60}\n",
+      "location.txt": "North entrance\n",
+      "desk/permits.js": "function solve(permits) {\n  const active = [];\n  for (const permit of permits) {\n    if (!permit.cancelled) active.push(permit);\n  }\n  active.sort((a, b) => a.lot.localeCompare(b.lot));\n  return active.map(permit => permit.id);\n}\n"
+    },
+    "file": "desk/permits.js",
+    "publicTests": [
+      {"input":[{"id":"A","lot":"10"},{"id":"B","lot":"2"}],"expected":["B","A"],"preserveInput":true},
+      {"input":[{"id":"P","lot":"4"},{"id":"Q","lot":"2","cancelled":true},{"id":"R","lot":"1"}],"expected":["R","P"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[{"id":"G","lot":"5"},{"id":"F","lot":"05"},{"id":"E","lot":"005"}],"expected":["G","F","E"],"preserveInput":true},
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"id":"X","lot":"9","cancelled":true}],"expected":[],"preserveInput":true},
+      {"input":[{"id":"A","lot":"20"},{"id":"B","lot":"0"},{"id":"C","lot":"2"},{"id":"D","lot":"00"}],"expected":["B","D","C","A"],"preserveInput":true},
+      {"input":[{"id":"1","lot":"100"},{"id":"2","lot":"09"},{"id":"3","lot":"11","cancelled":false}],"expected":["2","3","1"],"preserveInput":true},
+      {"input":[{"id":"V","lot":"8"},{"id":"U","lot":"8"},{"id":"T","lot":"8","cancelled":true}],"expected":["V","U"],"preserveInput":true},
+      {"input":[{"id":"K","lot":"999999"},{"id":"L","lot":"1000"},{"id":"M","lot":"99"}],"expected":["M","L","K"],"preserveInput":true},
+      {"input":[{"id":"Q","lot":"24"},{"id":"R","lot":"3","cancelled":true},{"id":"S","lot":"4"},{"id":"T","lot":"024"}],"expected":["S","Q","T"],"preserveInput":true}
+    ],
+    "reference": "function solve(permits) {\n  const active = [];\n  for (const permit of permits) {\n    if (!permit.cancelled) active.push(permit);\n  }\n  active.sort((a, b) => Number(a.lot) - Number(b.lot));\n  return active.map(permit => permit.id);\n}\n"
+  }
+]

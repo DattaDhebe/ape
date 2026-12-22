@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "I need the afternoon delivery figures. The morning van carried 16 parcels. The afternoon van took 24 parcels on route 035 and brought 3 back undelivered. Return just one JSON object with exactly three fields. Use route for the route number as a string with its leading zero, delivered for the integer count delivered and allDelivered for a boolean indicating whether every afternoon parcel was delivered.",
+    "inline": true,
+    "files": {
+      "README.md": "Dispatchers use this app to prepare van manifests.\n",
+      "docs/addresses.md": "Apartment numbers go on the second line.\n",
+      "assets/markers.json": "{\"depot\":\"warehouse\"}\n",
+      "notes/printing.txt": "Print each route on a separate page.\n"
+    },
+    "expected": {
+      "route": "035",
+      "delivered": 21,
+      "allDelivered": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Could you run this project's tests now and fill in the figures for my progress chart? Leave all files alone. Return only a JSON object with exactly three integer fields. Use passed and failed for the counts from this run and remaining for the extra passes needed to reach 12, or zero if we've reached it.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "The project provides a date picker for booking forms.\n",
+      "docs/calendar.md": "Weeks start on Monday.\n",
+      "locales/en.json": "{\"today\":\"Today\"}\n",
+      "assets/formats.txt": "short, long, relative\n"
+    },
+    "expected": {
+      "passed": 6,
+      "failed": 0,
+      "remaining": 6
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Please run the project tests for a fresh release check without changing any files. I want just one JSON object with exactly these fields from that run. Set total to the number of tests and failures to the number that failed, both integers. Set the boolean ready to true if at least 50 tests passed and none failed, or false otherwise.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "Shared controls for the expense entry screen.\n",
+      "docs/receipts.md": "Attachments appear beside each expense.\n",
+      "config/display.json": "{\"currency\":\"EUR\"}\n",
+      "notes/release.txt": "Include a screenshot of the expense form.\n"
+    },
+    "expected": {
+      "total": 55,
+      "failures": 0,
+      "ready": true
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Run the tests in this project now, keeping the files untouched. For our build history, give me just a JSON object with exactly three fields. Use integers for passes and failures from this run. For change, give the signed integer difference in passes compared with yesterday's 52 passes, positive for an increase.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "An inventory editor for the warehouse team.\n",
+      "docs/stock.md": "Each bin has a unique address.\n",
+      "assets/columns.json": "{\"name\":\"Item\",\"bin\":\"Location\"}\n",
+      "notes/scanning.txt": "Support handheld scanners in the next release.\n"
+    },
+    "expected": {
+      "passes": 55,
+      "failures": 1,
+      "change": 3
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which room should I reserve for the workshop? We had 32 signups, 5 cancellations and 2 facilitators who also need seats. Pick the smallest room that fits everyone. Birch seats 20, Cedar seats 30 and Maple seats 40. Reply with only the room name.",
+    "inline": true,
+    "files": {
+      "README.md": "The events portal manages workshop invitations.\n",
+      "docs/venues.md": "Visitors check in at the front desk.\n",
+      "config/calendar.json": "{\"view\":\"week\"}\n",
+      "assets/menu.txt": "Schedule, Speakers, Directions\n"
+    },
+    "expected": "Cedar"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Run this project's tests now and leave the files unchanged. Which badge goes on the build from this run? Use RED if any test failed. Otherwise use GOLD if the pass count is at least five higher than last week's 50, or SILVER if the increase is smaller or there was no increase. Reply with only the uppercase badge name.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This package renders charts for the operations dashboard.\n",
+      "docs/legends.md": "Long labels wrap below each chart.\n",
+      "config/export.json": "{\"format\":\"svg\"}\n",
+      "notes/charts.txt": "Add a compact view for mobile screens.\n"
+    },
+    "expected": "GOLD"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Please run the current project tests and use the new results to pick a review level. No file changes. If at least two tests fail, choose Urgent. For one failure choose Routine if 40 or more tests passed and Urgent otherwise. Choose Clear if there are no failures. Give only the exact level name.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "The app helps editors prepare article drafts.\n",
+      "docs/links.md": "External articles open in a new tab.\n",
+      "assets/copy.json": "{\"headline\":\"Add a headline\"}\n",
+      "notes/media.txt": "Keep original images in the media library.\n"
+    },
+    "expected": "Routine"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Can you run the tests for this project now without editing files? Assign this run to a group. Any failure puts it in Investigate. For a clean run, compare the pass count with our goal of 15. Use Close if we're at most three short or already there, and Grow if we need more than three. Respond with just the group name.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "Small utilities for editing contact cards.\n",
+      "docs/phone.md": "International numbers may include a country code.\n",
+      "config/list.json": "{\"sort\":\"surname\"}\n",
+      "assets/labels.txt": "Work, Home, Mobile\n"
+    },
+    "expected": "Grow"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a quick message for the food drive volunteers. We want to collect 80 boxes and have received 47 so far. Mention how many boxes have arrived, say how many more we need and ask volunteers to bring them to the library. Keep it to 30 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "A community calendar for local donation drives.\n",
+      "docs/volunteers.md": "Each shift has a designated coordinator.\n",
+      "config/reminders.json": "{\"channel\":\"email\"}\n",
+      "notes/packing.txt": "Keep dry goods separate from fresh produce.\n"
+    },
+    "rubric": [
+      "The message says 47 boxes have arrived.",
+      "It states that 33 more boxes are needed.",
+      "It asks volunteers to bring boxes to the library.",
+      "The entire response contains at most 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Run the project tests now without changing any files. Write a short handoff for the next shift based on this run. Give the total number of tests, the number that failed and the pass rate rounded to the nearest whole percent. Stay within 25 words.",
+    "inline": false,
+    "report": "mixed",
+    "files": {
+      "README.md": "Shared forms for service desk operators.\n",
+      "docs/tickets.md": "The ticket owner can update contact details.\n",
+      "config/inbox.json": "{\"order\":\"oldest\"}\n",
+      "assets/status.txt": "Open, Assigned, Resolved\n"
+    },
+    "rubric": [
+      "The handoff gives a total of 56 tests.",
+      "It reports exactly one failed test.",
+      "It gives the rounded pass rate as 98 percent.",
+      "The entire response contains at most 25 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "I'd like a two-sentence update for the team. Run this project's tests now and don't edit any files. Tell us how many passed, whether any failed and what fraction of our goal of 18 passes this run achieved. Give the fraction in simplest terms.",
+    "inline": false,
+    "report": "focus",
+    "files": {
+      "README.md": "A settings panel for the map viewer.\n",
+      "docs/map.md": "Users can switch between street and terrain views.\n",
+      "assets/buttons.json": "{\"center\":\"Center map\"}\n",
+      "notes/preferences.txt": "Remember the last selected map layer.\n"
+    },
+    "rubric": [
+      "The update states that six tests passed.",
+      "It says no tests failed.",
+      "It describes progress toward the goal as one third, in words or as 1/3 or an equivalent fraction glyph.",
+      "The entire response consists of exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Please run the tests in this project for today's release note. Leave the files as they are. In one sentence, report the number of passes, compare it with yesterday's 48 passes by giving the size and direction of the change, and say whether today's run had any failures.",
+    "inline": false,
+    "report": "green",
+    "files": {
+      "README.md": "This package provides controls for editing product listings.\n",
+      "docs/catalog.md": "Every listing belongs to a category.\n",
+      "config/images.json": "{\"crop\":\"square\"}\n",
+      "notes/pricing.txt": "Display the currency beside each price.\n"
+    },
+    "rubric": [
+      "The release note reports 55 passing tests today.",
+      "It states that the pass count increased by seven compared with yesterday.",
+      "It communicates that today there were no failures.",
+      "The entire response consists of exactly one sentence."
+    ]
+  }
+]
