@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## A shorter role and a reminder after saving
+
+In the [144-session comparison](status/README.md) with Qwen3 4B Instruct, Codex met the 50% stretch target for extraction and writing at both prices. Repair passes rose from 2 to 5 out of 12, but a named-file case regressed and classification had no successes. Claude Code lost two extraction and two classification passes. One repair timed out without final usage. The second Claude repeat and its pooled results are inconclusive. This profile remains isolated from project setup.
+
+[Compare passes and costs](https://dattadhebe.github.io/ape/reporter/?study=status#tasks) or [inspect the 42-call input delivery check](render/README.md).
+
 ## Shortening repeated JSON records
 
 In the [128-session attachment comparison](rows/README.md), removing repeated field names and indentation reduced opening model input by 6.0% in Codex and 12.8% in Claude Code. Neither agent reached the 30% cost target. Codex writing lost a pass. Claude Code used 11 more calls on repairs, with four attempts reaching the call limit. [Try the opt-in data filter and compare results](https://dattadhebe.github.io/ape/rows/).

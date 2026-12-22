@@ -1,23 +1,24 @@
 (() => {
   const get = id => document.getElementById('task-' + id);
   const study = typeof location !== 'undefined' && new URLSearchParams(location.search).get('study');
-  const early = study === 'early', paired = study === 'paired';
+  const early = study === 'early', paired = study === 'paired', status = study === 'status';
   get('picker').hidden = false;
-  if (early || paired) {
+  if (early || paired || status) {
     for (const id of ['suite-name', study + '-link', 'suite-intro', 'suite-plan']) get(id).hidden = true;
     get('suite-link').hidden = false;
     for (const part of ['name', 'intro', 'plan', 'method']) get(study + '-' + part).hidden = false;
     get('caption').textContent = 'Estimated cost per correct task with ' +
-      (paired ? 'paired checks and shorter reports' : 'early test results');
-    if (paired) get('reports-caption').textContent = 'Test activity and results received';
+      (status ? 'a shorter role and save reminders' : paired ? 'paired checks and shorter reports' : 'early test results');
+    if (paired || status) get('reports-caption').textContent = status ? 'Saves, reminders and test results' : 'Test activity and results received';
     for (const id of ['summary', 'reports', 'subsets', 'usage', 'rounds']) {
       const cells = get(id).tHead.rows[0].cells;
-      cells[1].textContent = 'On demand';
-      cells[2].textContent = paired ? 'Paired' : 'Early';
+      cells[1].textContent = status ? 'Standard' : 'On demand';
+      cells[2].textContent = status ? 'Reminders' : paired ? 'Paired' : 'Early';
     }
   }
   // Never substitute one study for another when a data file is missing.
-  const report = paired ? typeof pairedReport !== 'undefined' && pairedReport :
+  const report = status ? typeof statusReport !== 'undefined' && statusReport :
+    paired ? typeof pairedReport !== 'undefined' && pairedReport :
     early ? typeof earlyReport !== 'undefined' && earlyReport :
     typeof suiteReport !== 'undefined' && suiteReport;
   if (!report?.results) return;
@@ -51,6 +52,11 @@
 
   // Keep an incomplete download from displaying a partial comparison.
   function ready(row, code) {
+    if (status) {
+      const a = row?.baseline, b = row?.optimized;
+      if (!count(a?.only) || !count(b?.only) || a.only > a.first || b.only > b.first ||
+          a.first - a.only !== b.first - b.only || a.first + b.only > a.attempts || a.attempts !== b.attempts) return false;
+    }
     return typeof row?.inconclusive === 'boolean' && typeof row.meetsTarget === 'boolean' &&
       Array.isArray(row.reasons) && (row.savings === null || Number.isFinite(row.savings)) &&
       arms.every(arm => {
@@ -61,6 +67,9 @@
           r.first <= r.attempts && amount(r.variableCost) && count(r.statuses?.exit) && count(r.statuses.limit) &&
           (r.unknownCalls || !r.first ? r.costPerSuccess === null && row.savings === null : amount(r.costPerSuccess)) &&
           groups(code).every(k => count(r.split?.[k]?.first) && count(r.split[k].attempts)) &&
+          (!status || ((r.initialInput === null && r.unknownCalls || count(r.initialInput)) &&
+            count(r.writes) && count(r.notes) && count(r.reminded) && r.reminded <= r.attempts &&
+            r.reminded <= r.notes && r.notes <= r.writes && (code || !r.writes) && (arm === 'optimized' || !r.notes))) &&
           (!paired || pairedCounts(r, code && arm === 'optimized')) &&
           (!early || ['early', 'earlyRuns', 'manual', 'earlyOnly', 'repeated'].every(k => count(r[k])) &&
             r.early <= r.earlyRuns && r.earlyRuns <= (arm === 'optimized' ? eligible(r) : 0) &&
@@ -85,6 +94,9 @@
     if (early && !b.early) reasons.push('No session received early results, so this selection cannot show their effect.');
     if (paired && b.split.beforeAndAfter && groups[0].byRepeat.some(r => !r.optimized.seen)) {
       reasons.push('In at least one repeat the model received no automatic test results.');
+    }
+    if (status && b.split.beforeAndAfter && groups[0].byRepeat.some(r => !r.optimized.notes)) {
+      reasons.push('A repeat delivered no save reminders.');
     }
     if (b.first < a.first) reasons.push('First passes fell.');
     if (b.executable < a.executable) reasons.push('Fewer repairs passed all ten tests.');
@@ -182,6 +194,7 @@
       ['First passes', pair(passes), b.first < a.first],
       ...(paired && code ? [['Passes without automatic results', pair(r => r.strict + '/' + r.attempts),
         b.strict < a.strict]] : []),
+      ...(status ? [counts('Passed only in this setup', 'only')] : []),
       ['First-pass accuracy', pair(r => percent(r.first / r.attempts))],
       ['Failed tasks', pair(r => number(r.attempts - r.first))],
       ['Known spend', pair(r => dollars(r.variableCost))],
@@ -193,6 +206,10 @@
     ]);
     table('reports', [
       ['Requested reports seen', pair(r => r.requested + '/' + (r.attempts - (r.split.selfContained?.attempts ?? 0)))],
+      ...(status && code ? [
+        counts('Successful saves', 'writes'), counts('Save reminders received', 'notes'),
+        counts('Sessions with a reminder', 'reminded'),
+      ] : []),
       counts('Sessions with a report', paired ? 'ready' : 'sessions'),
       ...(paired ? [
         counts('Agent test calls', 'manual'),
@@ -228,10 +245,11 @@
         classification: 'Classification requires the exact label.',
         writing: 'Writing requires a majority of three blinded AI reviewers on each of four criteria.',
       }[workload];
-    if (paired && code) {
+    if ((paired || status) && code) {
       get('scoring').textContent += ' Before and after refer to when the tests ran. The agent could see both results together after saving.';
     }
     table('usage', [
+      ...(status ? [['Opening input tokens', pair(r => r.initialInput === null ? 'Unknown' : number(r.initialInput))]] : []),
       counts('Fresh input tokens', 'input'), counts('Cache read tokens', 'cacheRead'),
       counts('Cache write tokens', 'cacheWrite'), counts('Output tokens', 'output'),
       ...(paired && code ? [

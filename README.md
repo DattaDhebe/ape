@@ -4,13 +4,13 @@
 
 **Set up your coding agent once. Then describe the change in your own words.**
 
-**Testing costs?** The [192-session project comparison](https://dattadhebe.github.io/ape/agents/#workspace) missed the 30% goal. Both clients used more tokens on this local model. A separate [approved file experiment](https://dattadhebe.github.io/ape/agents/#sources) reduced calls but lost correct repairs, so it stays off. Keep your current setup for cost-sensitive work. You can try the rule on a [practice project](#try-it-on-a-tiny-project) first.
-
 ```sh
 npx --ignore-scripts DattaDhebe/ape setup
 ```
 
 Run this once at the root of a trusted project. It previews changes before writing. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
+
+**Check costs before switching.** Both clients used more tokens in the [192-session setup comparison](https://dattadhebe.github.io/ape/agents/#workspace). Try the [practice project](#try-it-on-a-tiny-project) first. APE has yet to meet the 30% target across workloads.
 
 > Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
@@ -99,6 +99,10 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 3. Run the same check after each fix. Record whether it passed on the first attempt and count all tokens, including failures and retries. [Compare cost per correct task](https://dattadhebe.github.io/ape/compare/) over repeated matched tasks. One example cannot establish typical savings.
 
 We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
+
+## What reduced cost per correct task?
+
+In [144 local sessions](https://dattadhebe.github.io/ape/reporter/?study=status#tasks), a shorter role, save reminders and compact test reports cut estimated cost per correct Codex extraction by 76.0% and writing by 62.3% at discounted cache rates. Codex lost a previously passing repair. Claude Code lost extraction and classification passes, and one call lacked a price. [This experiment](eval/agent/status/README.md) stays off. A separate [approved file experiment](https://dattadhebe.github.io/ape/agents/#sources) also lost correct repairs.
 
 ## Send shorter test reports to any coding agent
 
