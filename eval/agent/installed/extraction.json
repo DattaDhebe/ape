@@ -1,0 +1,169 @@
+[
+  {
+    "id": "installed-extraction-01",
+    "workload": "extraction",
+    "request": "The build log ends with 'suite=checkout | passed=86 | skipped=3 | failed=1 | elapsed=42s'. Extract the suite name as a string and the passed and failed counts as integers. Return just one raw JSON object with keys suite, passed and failed.",
+    "expected": {
+      "suite": "checkout",
+      "passed": 86,
+      "failed": 1
+    }
+  },
+  {
+    "id": "installed-extraction-02",
+    "workload": "extraction",
+    "request": "I'm adding a plant to the nursery catalog. The tag reads 'Silver thyme — 12 cm pot — full sun — $6.50'. Give me a single JSON object only. Use name for the plant name and light for the light requirement, both as printed, and pot_cm for the pot size as an integer.",
+    "expected": {
+      "name": "Silver thyme",
+      "light": "full sun",
+      "pot_cm": 12
+    }
+  },
+  {
+    "id": "installed-extraction-03",
+    "workload": "extraction",
+    "request": "Which release is running in production? The deployment notes say 'Staging moved to 2.9.0-rc1. Production stayed on 2.8.4. Automatic rollback is enabled in production.' Respond with one bare JSON object containing only version (a string) and auto_rollback (a boolean) for production.",
+    "expected": {
+      "version": "2.8.4",
+      "auto_rollback": true
+    }
+  },
+  {
+    "id": "installed-extraction-04",
+    "workload": "extraction",
+    "request": "Turn this ferry notice into one JSON object with no surrounding text. 'Route F7 to Cedar Quay was due to sail at 09:10. Following a berth change, it will now leave at 09:35 from Pier 2.' Use only route, destination and departure, all strings. Use the revised departure in HH:MM format.",
+    "expected": {
+      "route": "F7",
+      "destination": "Cedar Quay",
+      "departure": "09:35"
+    }
+  },
+  {
+    "id": "installed-extraction-05",
+    "workload": "extraction",
+    "request": "Read this sensor record for the dashboard. 'Probe C-14, 07:00 UTC, air temperature -3.2 °C, relative humidity 84%, battery 91%.' Output only a single JSON object with probe as a string and temperature_c and humidity_pct as numbers without units.",
+    "expected": {
+      "probe": "C-14",
+      "temperature_c": -3.2,
+      "humidity_pct": 84
+    }
+  },
+  {
+    "id": "installed-extraction-06",
+    "workload": "extraction",
+    "request": "For the bakery prep list, pull the details from this order note. 'Tray of 24 mini rolls. Flavors in order from left to right are cinnamon, cardamom and orange. Pack in a single box.' I need one JSON object and nothing else, with quantity as an integer and flavors as an array of lowercase strings in the order given.",
+    "expected": {
+      "quantity": 24,
+      "flavors": [
+        "cinnamon",
+        "cardamom",
+        "orange"
+      ]
+    }
+  },
+  {
+    "id": "installed-extraction-07",
+    "workload": "extraction",
+    "request": "Our issue tracker needs the fields from 'BUG-418 | Export drops blank rows | priority high | milestone unassigned'. Return a single raw JSON object using only id, title, priority and milestone. Copy assigned values as strings and use JSON null for an unassigned milestone.",
+    "expected": {
+      "id": "BUG-418",
+      "title": "Export drops blank rows",
+      "priority": "high",
+      "milestone": null
+    }
+  },
+  {
+    "id": "installed-extraction-08",
+    "workload": "extraction",
+    "request": "The storeroom label says 'Bin 0042 / Part 00781 / Washers, stainless steel / On hand 160'. Please preserve the leading zeros on both codes. Send just one JSON object with bin and part as strings and on_hand as an integer.",
+    "expected": {
+      "bin": "0042",
+      "part": "00781",
+      "on_hand": 160
+    }
+  },
+  {
+    "id": "installed-extraction-09",
+    "workload": "extraction",
+    "request": "From the workshop listing 'Intro to Woodcuts • 18 April 2027 • Studio B • 14 places • registration closed', extract the date in YYYY-MM-DD format and whether registration is open. Write only one JSON object with the string field date and the boolean field registration_open.",
+    "expected": {
+      "date": "2027-04-18",
+      "registration_open": false
+    }
+  },
+  {
+    "id": "installed-extraction-10",
+    "workload": "extraction",
+    "request": "Parse the image inspector line 'hero-banner.webp  1920 × 720 px (width × height)  248 KB  sRGB'. I only need filename as a string, width_px and height_px as integers, and color_space as a string. The whole response should be a single JSON object without a code fence.",
+    "expected": {
+      "filename": "hero-banner.webp",
+      "width_px": 1920,
+      "height_px": 720,
+      "color_space": "sRGB"
+    }
+  },
+  {
+    "id": "installed-extraction-11",
+    "workload": "extraction",
+    "request": "Separate the stops by status in this trail update. 'Pine Gate (open), Mill Pond (closed for repairs), East Bluff (open), Quarry Bend (open).' Reply with one bare JSON object containing open_stops, an array of open stop names in trail order, and closed_stop, the name of the closed stop as a string without the reason.",
+    "expected": {
+      "open_stops": [
+        "Pine Gate",
+        "East Bluff",
+        "Quarry Bend"
+      ],
+      "closed_stop": "Mill Pond"
+    }
+  },
+  {
+    "id": "installed-extraction-12",
+    "workload": "extraction",
+    "request": "Here's the API trace for a failed upload. 'PUT /v2/assets/77 HTTP/1.1 → 413 Payload Too Large (118 ms)'. Return only one JSON object with method and path as strings, plus status and latency_ms as integers. Keep the path exactly as logged.",
+    "expected": {
+      "method": "PUT",
+      "path": "/v2/assets/77",
+      "status": 413,
+      "latency_ms": 118
+    }
+  },
+  {
+    "id": "installed-extraction-13",
+    "workload": "extraction",
+    "request": "The print shop quoted EUR 72.40 for printing and EUR 8.25 for delivery. The quote expires on 2027-06-30. Extract just the delivery charge as a number and its three-letter currency code as a string. Use the keys delivery and currency in a single JSON object with no commentary.",
+    "expected": {
+      "delivery": 8.25,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "installed-extraction-14",
+    "workload": "extraction",
+    "request": "Convert this museum caption to a catalog entry. 'Low Tide, North Bay (1986). Linocut on paper. Accession 91.024.' Give only a single raw JSON object with title, year, medium and accession. Use an integer for year and strings for everything else. Leave out sentence-ending periods.",
+    "expected": {
+      "title": "Low Tide, North Bay",
+      "year": 1986,
+      "medium": "Linocut on paper",
+      "accession": "91.024"
+    }
+  },
+  {
+    "id": "installed-extraction-15",
+    "workload": "extraction",
+    "request": "I need the active settings from this config excerpt. Lines beginning with # are comments.\n# workers=8\nworkers=3\ncache=false\nregion=west-2\nReturn exactly one JSON object and no other text. Include workers as an integer, cache as a boolean and region as a string.",
+    "expected": {
+      "workers": 3,
+      "cache": false,
+      "region": "west-2"
+    }
+  },
+  {
+    "id": "installed-extraction-16",
+    "workload": "extraction",
+    "request": "Use this scoreboard entry for the match archive. 'Final after extra time — Harbor Owls 3, Orchard Foxes 2. Half-time score 1–1.' Extract the winning team as winner and the two final goal counts as winner_goals and loser_goals. Return one JSON object only, with a string for the team and integers for both scores.",
+    "expected": {
+      "winner": "Harbor Owls",
+      "winner_goals": 3,
+      "loser_goals": 2
+    }
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "question": "Does a request-aware final JSON filter help a user of the standard coding setup? The primary comparison is the ordinary read-only launcher. Measure actual application retries separately.",
+  "population": "Freeze 16 independent self-contained extractions, five function repairs with eight tests each, five exact classifications, five open-ended writing tasks and 40 separate no-change controls before inference. No tuning on this panel.",
+  "design": "Start a clean Git project with the actual setup --agent all --yes command. Keep direct coding guides. Use the same ordinary request, local stock role, no calibration, no agent tools, client defaults and the verified local Codex developer adapter. Every invocation has a fresh isolated client home. One response is shared between consumers. Standard delivers it untouched. The filter may remove one fence only when the original request, body and syntax pass. No change to values or instructions. Retain failures, nonselections and wrong values.",
+  "schedule": "Two repeats of 31 tasks per agent, reversing order and client order. Each task starts a new cold local one-slot 12,288-token server. No warmup. Both consumer paths have identical provider and cache history up to the point at which they finish. Restart only at a completed task boundary. An incomplete attempt stops collection, with no qualification. Startup timeout before inference may be retried twice.",
+  "retry": "Independently score a downstream program that requires a single JSON object with no duplicate keys or invalid values. If the original extraction fails parsing, immediately send one real retry on the same server with the frozen format reminder using a new client session. Standard pays for this second call. The candidate pays only when its delivered reply also fails parsing. Both use the same original request for the delivery decision on a retry. Never retry wrong values on the basis of a reference answer. No retry on other workloads. The ordinary launcher never retries.",
+  "scoring": "Require exact keys, types and values for parsed objects, exact trimmed labels, all eight repair tests including input preservation, and majority of three blinded reviewers on each of four writing checks. Report first and eventual passes and costs including every applicable call. Omit private data.",
+  "pricing": "Illustrative USD per million tokens at observed rates and with full input pricing. Setup once over 200 requests, no provider setup or tool fees. Exclude offline grading, electricity and hardware. The provider issues no bill.",
+  "decision": "Per client, qualify only the single-turn extraction formatter. Require at least 30 percent lower estimated cost per correct task with no first-pass losses overall or in either repeat at both prices. Require no lost individual passes in either consumer, at least one changed response, no false selection on the 40 controls or 15 other tasks, and complete usage. Undefined cost or inconsistent results cannot qualify. The retry study cannot authorize activation. Leave other workloads unchanged. No claim about real project edits or universal savings.",
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "runtime": {
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "ollama": "0.40.22"
+  },
+  "tools": {
+    "codex": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+    "claude": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "uses": 200,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "sources": {
+    "protocol.mjs": "d9ee8029fdb8a7caee829edcca35de04823a5585759c510eed0dcd14fc0c72ca",
+    "run.mjs": "142f1da1f2dce311fb6a911d8813870d9968bcbebef421038bc5975092bbedeb",
+    "verify.mjs": "7573f4004dbbbc71accef39fe5b7954d3ceb6be2ab5efa172d6e2eb226f0cb2e",
+    "evidence.mjs": "15501c31b4782d17d7244275052bed331d1626ab2cbd9c6c5ca359a68941cf93",
+    "extraction.json": "5f22c0dcfa8067bd2e0beb1ed9ad836a7396d63bdb9dc3ce6f774610baa3f658",
+    "other.json": "19d7e28cded6163b4730ddfd04e966bca0fbf22534032036c9a6ebf8d07ae8b0",
+    "controls.json": "88235bbe0fda8cd6c6d64560878c4e592cd1c6cdf8e2abe28977d29c74231aec",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../ape.mjs": "ab447b63a3008526f33bae8721bd2b965b86bc4f7b86a40e6dc5b33509e4ae2a",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../inherit.mjs": "d323edddd91a0c94a8667d0701ba92fd11a665399bb5f439307f84cf70b226a1",
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../versions.mjs": "49cdc6afb19af5c0b02f934a1bc5b13779b24bfd03b12b9a875f6bf82f42b531",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../json.mjs": "a165e531ae6b6b326d660bfacc620009e1454bb4c7de796c74046d3c12491c7e",
+    "../mixed/run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../mixed/report.mjs": "3cceb4b3af122ebc0b8abd251b4eb2b54176df1462fb227324ca37eea0673ce9",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../local.mjs": "c63d6f71291c1750a0ff23b449aecb9e3738180b053776d201031c2a58869b69",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../test/fixtures/automatic-intent.json": "f6699168a014f06c67220bfd155f7fadd79a74a3972f96357325e99c61d8f6ba"
+  }
+}

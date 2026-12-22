@@ -1,0 +1,595 @@
+[
+  {
+    "id": "installed-code-01",
+    "workload": "code",
+    "request": "Fix this function for a sensor dashboard. Given an array of integer readings in time order, return the number of readings in the longest strictly increasing run of consecutive readings. A tie breaks the run. An empty array has length zero. Leave the input unchanged. Return only the complete corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  let best = 0, run = 0;\n  for (let i = 1; i < x.length; i++) {\n    run = x[i] >= x[i - 1] ? run + 1 : 0;\n    best = Math.max(best, run);\n  }\n  return best;\n}",
+    "original": "function solve(x) {\n  let best = 0, run = 0;\n  for (let i = 1; i < x.length; i++) {\n    run = x[i] >= x[i - 1] ? run + 1 : 0;\n    best = Math.max(best, run);\n  }\n  return best;\n}",
+    "reference": "function solve(x) {\n  let best = 0, run = 0;\n  for (let i = 0; i < x.length; i++) {\n    run = i > 0 && x[i] > x[i - 1] ? run + 1 : 1;\n    best = Math.max(best, run);\n  }\n  return best;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          6
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          9,
+          7,
+          0,
+          -1
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -3,
+          -1,
+          0,
+          10
+        ],
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          2,
+          3,
+          3,
+          5,
+          8
+        ],
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          1,
+          4,
+          8,
+          9,
+          1,
+          2
+        ],
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          1,
+          5,
+          2,
+          6,
+          3,
+          7
+        ],
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "installed-code-02",
+    "workload": "code",
+    "request": "Our log importer overcounts active accounts. Fix the function to return a count from an array of strings, each intended to be one JSON value. Count a string only when it parses to an object with a top-level active field equal to the boolean true. Skip invalid JSON, arrays, null and all other values. Count duplicate matching lines separately. Leave the input unchanged. Return only the complete corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  return x.filter(line => JSON.parse(line).active).length;\n}",
+    "original": "function solve(x) {\n  return x.filter(line => JSON.parse(line).active).length;\n}",
+    "reference": "function solve(x) {\n  let count = 0;\n  for (const line of x) {\n    try {\n      const entry = JSON.parse(line);\n      if (entry !== null && typeof entry === 'object' && !Array.isArray(entry) && entry.active === true) count++;\n    } catch {}\n  }\n  return count;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "{\"active\":true}"
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "{\"active\":\"true\"}",
+          "{\"active\":1}",
+          "{\"active\":false}"
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "null",
+          "true",
+          "42",
+          "\"active\""
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "[{\"active\":true}]",
+          "{\"data\":{\"active\":true}}",
+          "{}"
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          "{bad}",
+          "{\"active\":true}",
+          "{\"active\":true,}"
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " {\"active\": true, \"id\": 7} ",
+          "{\"Active\":true}",
+          "{\"active\":true}"
+        ],
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "{\"active\":true}",
+          "{\"active\":true}",
+          "{\"active\":null}",
+          "null"
+        ],
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "installed-code-03",
+    "workload": "code",
+    "request": "Fix our room booking helper. It receives an unsorted array of [start, end] pairs in whole minutes, with 0 <= start < end <= 1440. Return the combined busy periods in ascending start order, as pairs. Merge overlapping periods and periods that touch at an endpoint. Return an empty array if there are no bookings. Leave the input unchanged. Return only the complete corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  const out = [];\n  for (const period of x.sort()) {\n    const last = out[out.length - 1];\n    if (last && period[0] < last[1]) last[1] = period[1];\n    else out.push(period);\n  }\n  return out;\n}",
+    "original": "function solve(x) {\n  const out = [];\n  for (const period of x.sort()) {\n    const last = out[out.length - 1];\n    if (last && period[0] < last[1]) last[1] = period[1];\n    else out.push(period);\n  }\n  return out;\n}",
+    "reference": "function solve(x) {\n  const out = [];\n  for (const [start, end] of x.slice().sort((a, b) => a[0] - b[0])) {\n    const last = out[out.length - 1];\n    if (last && start <= last[1]) last[1] = Math.max(last[1], end);\n    else out.push([start, end]);\n  }\n  return out;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            20,
+            24
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            100,
+            110
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            6
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            100,
+            110
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "expected": [
+          [
+            8,
+            13
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            3,
+            14
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            14
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            4,
+            9
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            50,
+            80
+          ],
+          [
+            10,
+            30
+          ],
+          [
+            25,
+            55
+          ]
+        ],
+        "expected": [
+          [
+            10,
+            80
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            100,
+            140
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            141,
+            1440
+          ],
+          [
+            20,
+            45
+          ],
+          [
+            100,
+            120
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            45
+          ],
+          [
+            100,
+            140
+          ],
+          [
+            141,
+            1440
+          ]
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "installed-code-04",
+    "workload": "code",
+    "request": "Fix this helper for a bike rental desk. The input is a list of integer changes to the bike stock in chronological order. Pickups are negative and returns are positive. Find the smallest nonnegative number of bikes needed at opening so the stock never goes below zero, even briefly. With no activity the answer is zero. Leave the input unchanged. Return only the complete corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  const change = x.reduce((sum, n) => sum + n, 0);\n  return Math.max(0, -change);\n}",
+    "original": "function solve(x) {\n  const change = x.reduce((sum, n) => sum + n, 0);\n  return Math.max(0, -change);\n}",
+    "reference": "function solve(x) {\n  let balance = 0, needed = 0;\n  for (const n of x) {\n    balance += n;\n    needed = Math.max(needed, -balance);\n  }\n  return needed;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          3,
+          2,
+          5
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -3,
+          -1,
+          -2
+        ],
+        "expected": 6,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -7,
+          7
+        ],
+        "expected": 7,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          8,
+          -4,
+          -4,
+          1
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          3,
+          -5,
+          1,
+          -8,
+          2
+        ],
+        "expected": 9,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -2,
+          12,
+          -4,
+          -7,
+          1
+        ],
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "installed-code-05",
+    "workload": "code",
+    "request": "Fix the filename previewer so it returns the longest text shared at the start of every name in an array of ASCII strings. Compare characters case-sensitively, including spaces and punctuation. Return the empty string for an empty list or when there is no shared prefix. Leave the input unchanged. Return only the complete corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  let prefix = x[0];\n  for (const name of x) {\n    if (!name.includes(prefix)) prefix = prefix.slice(0, -1);\n  }\n  return prefix;\n}",
+    "original": "function solve(x) {\n  let prefix = x[0];\n  for (const name of x) {\n    if (!name.includes(prefix)) prefix = prefix.slice(0, -1);\n  }\n  return prefix;\n}",
+    "reference": "function solve(x) {\n  let prefix = x[0] || '';\n  for (const name of x) {\n    let i = 0;\n    while (i < prefix.length && prefix[i] === name[i]) i++;\n    prefix = prefix.slice(0, i);\n  }\n  return prefix;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "log_v3.csv"
+        ],
+        "expected": "log_v3.csv",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "beta",
+          "beta",
+          "beta"
+        ],
+        "expected": "beta",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "run-109",
+          "run-11",
+          "run"
+        ],
+        "expected": "run",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "ab",
+          "cab"
+        ],
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Page",
+          "page"
+        ],
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "src",
+          "src2",
+          ""
+        ],
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Q2 notes.txt",
+          "Q2 notes.md",
+          "Q2 new.csv"
+        ],
+        "expected": "Q2 n",
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "installed-classification-01",
+    "workload": "classification",
+    "request": "Route this support ticket. Use Billing for any report of an incorrect charge, Access for sign-in issues, and General for everything else. Billing takes priority over Access. The customer writes, “I can't sign in to see the receipt, and you charged me twice for my renewal.” Return only the single label with the exact capitalization shown.",
+    "expected": "Billing"
+  },
+  {
+    "id": "installed-classification-02",
+    "workload": "classification",
+    "request": "Assign a build label. Use red if any required check failed, amber if none failed but any required check is pending, and green if all required checks passed. Ignore optional checks. Required checks are compile (passed), tests (passed) and package (passed). Optional checks are style (failed) and preview (pending). Return only the single label with the exact capitalization shown.",
+    "expected": "green"
+  },
+  {
+    "id": "installed-classification-03",
+    "workload": "classification",
+    "request": "Label a delivery by elapsed time between the first pickup and the final drop-off. Use Early for under 30 minutes, OnTime for 30 through 45 minutes inclusive, and Late for over 45 minutes. All times use the same clock on the same day. The driver was assigned at 09:00, picked up at 09:08, paused at 09:30 and dropped off at 09:53. Include pauses in elapsed time. Return only the single label with the exact capitalization shown.",
+    "expected": "OnTime"
+  },
+  {
+    "id": "installed-classification-04",
+    "workload": "classification",
+    "request": "Classify the change to a public API. Use BREAKING if it removes a response field or adds a required request field. Otherwise use ADDITIVE if it adds a response field or adds an optional request field. Use DOCS for documentation-only edits and OTHER for everything else. The patch adds an optional request field called locale and revises the example in the guide. No fields are removed. Return only the single label with the exact capitalization shown.",
+    "expected": "ADDITIVE"
+  },
+  {
+    "id": "installed-classification-05",
+    "workload": "classification",
+    "request": "Label a pair of device IDs as Match or Different. For comparison, remove all hyphens and treat uppercase and lowercase ASCII letters as equal. Keep every other character, including leading zeros. Compare “RT-0027-b” with “rt-027B”. Return only the single label with the exact capitalization shown.",
+    "expected": "Different"
+  },
+  {
+    "id": "installed-writing-01",
+    "workload": "writing",
+    "request": "Write a short maintenance notice for people who use the reports dashboard. On 8 June from 01:00 to 01:20 UTC, new exports will be unavailable. Saved reports will still open. Ask readers to retry new exports after the window. Use exactly three sentences in one paragraph with no heading.",
+    "rubric": [
+      "The response consists of one paragraph with exactly three sentences and no heading.",
+      "It gives 8 June and the full maintenance window from 01:00 to 01:20 UTC.",
+      "It distinguishes unavailable new exports from saved reports that can still be opened.",
+      "It asks readers to retry new exports after the maintenance window."
+    ]
+  },
+  {
+    "id": "installed-writing-02",
+    "workload": "writing",
+    "request": "Draft a release note for developers using our JSON importer. The importer now skips invalid records and continues processing the rest of the file. It used to stop at the first invalid record. Skipped line numbers appear in the import log. Write two plain-text bullet points beginning with a hyphen and a space. Use no heading or code sample.",
+    "rubric": [
+      "The response contains exactly two bullet lines beginning with '- ' and no heading or code sample.",
+      "It says the JSON importer previously stopped at the first invalid record.",
+      "It says the importer now skips invalid records and continues processing the file.",
+      "It directs readers to the import log for the line numbers of skipped records."
+    ]
+  },
+  {
+    "id": "installed-writing-03",
+    "workload": "writing",
+    "request": "Write a shift handoff for the next engineer. The search index rebuild is 70% complete. Search results still reflect yesterday's data. At 16:00 UTC, check progress again and page the search team only if the rebuild is still below 80%. Use exactly three lines starting with Progress, Impact and Action in that order. Leave out any estimate of when the rebuild will finish.",
+    "rubric": [
+      "There are exactly three lines beginning with Progress, Impact and Action, respectively.",
+      "It reports the index rebuild at 70% without estimating its completion time.",
+      "It states that search results still show yesterday's data.",
+      "It calls for a progress check at 16:00 UTC and paging the search team only if progress is below 80%."
+    ]
+  },
+  {
+    "id": "installed-writing-04",
+    "workload": "writing",
+    "request": "Turn these notes into one paragraph of help text for a new teammate. Use at most 45 words. Explain how to change the default workspace by opening Settings, selecting Workspaces and clicking Make default beside the desired workspace. Keep those three interface labels exactly as written. The change takes effect the next time the app opens and leaves other people's defaults alone.",
+    "rubric": [
+      "The reply is one paragraph of at most 45 words.",
+      "It gives the steps in order, using the exact labels Settings, Workspaces and Make default, and identifies the desired workspace as the target.",
+      "It says the change takes effect the next time the app opens.",
+      "It explains that other people's default workspaces stay the same."
+    ]
+  },
+  {
+    "id": "installed-writing-05",
+    "workload": "writing",
+    "request": "Write the body of a brief support reply to someone who cannot upload a 14 MB photo. Our upload limit is 10 MB per file. Suggest resizing the photo to 10 MB or less and trying again. If it still fails, ask for the exact error message. Use two or three sentences without a greeting or sign-off.",
+    "rubric": [
+      "The reply uses two or three sentences with no greeting or sign-off.",
+      "It explains that the 14 MB photo exceeds the 10 MB per-file limit.",
+      "It advises resizing the photo to 10 MB or less and trying the upload again.",
+      "It requests the exact error message if the retry fails."
+    ]
+  }
+]
