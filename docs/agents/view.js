@@ -1126,6 +1126,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   promptBox.addEventListener('input', preview);
   for (const [id, text] of [
     ['require-object', promptBox.defaultValue],
+    ['require-api', 'Fix the API so its response is only a JSON object with keys owner and deadline.'],
     ['require-fence', 'Return the owner and deadline as one JSON object in a Markdown code block. Maya owns the demo. No deadline was set.'],
     ['no-format', 'Maya owns the demo. No deadline was set. Who owns it and when is it due?'],
   ]) {

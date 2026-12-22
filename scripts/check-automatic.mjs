@@ -13,6 +13,7 @@ if (process.argv.length !== (small ? 3 : 2)) throw new Error('Use node scripts/c
 const raw = 'A shop sold 8 pears.\nReturn only a JSON object with keys item and count. Use the plural item name and a numeric count.';
 const cases = small ? [['4b', raw]] : [
   ['automatic', raw],
+  ['api', 'Fix the API so its response is only a JSON object with keys item and count.'],
   ['markdown', 'A shop sold 8 pears. Return a JSON object with keys item and count in a Markdown code block.'],
   ['lookup', 'For sku R18, return only the bin.\n[{"sku":"R81","bin":"002"},{"sku":"R18","bin":"007"}]'],
   ['full', raw],

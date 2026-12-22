@@ -5,7 +5,7 @@ import { protocol, verify } from './eval/agent/automatic/run.mjs';
 import { readText, sha256 } from './eval/run.mjs';
 import { enabledFor, projectGuide } from './profiles/verified.mjs';
 import { codexContext } from './profiles/ollama.mjs';
-import { automaticJSON, rawJSON } from './profiles/raw-json.mjs';
+import { deliverObject, replyRequested } from './profiles/reply-target.mjs';
 import { session } from './profiles/session.mjs';
 import { send } from './eval/agent/route/native.mjs';
 
@@ -16,7 +16,7 @@ const measurements = 'd0040d7dd82be34a9864c749fc8da44d39f2b70eed7f306807dd041ab7
 // project and qualification for each turn, including after interactive edits.
 export async function automaticPolicy({ agent, cwd, version, request }) {
   try {
-    if (!['codex', 'claude'].includes(agent) || !rawJSON(request)) return null;
+    if (!['codex', 'claude'].includes(agent) || !replyRequested(request)) return null;
     const frozen = await protocol();
     if (frozen.planSha256 !== planHash || frozen.plan.agents[agent] !== version ||
         await projectGuide(agent, cwd) !== frozen.guide) return null;
@@ -37,12 +37,12 @@ export async function automaticPolicy({ agent, cwd, version, request }) {
 }
 
 export function deliver(policy, request, result, models) {
-  if (!policy || typeof request !== 'string' || sha256(request) !== policy.requestHash ||
+  if (!policy || !replyRequested(request) || sha256(request) !== policy.requestHash ||
       !verifiedTurn(policy, result) || !Array.isArray(models) || models.length !== 1 ||
       models[0]?.digest !== policy.runtime.digest || models[0].context_length !== codexContext) {
     return { text: result.answer, eligible: false };
   }
-  return { text: automaticJSON(request, result.answer), eligible: true };
+  return { text: deliverObject(request, result.answer), eligible: true };
 }
 
 async function resident(endpoint) {

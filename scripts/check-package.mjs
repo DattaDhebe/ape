@@ -132,10 +132,15 @@ try {
   for (const [agent, version] of Object.entries(agents)) {
     const policy = await automaticPolicy({ agent, version, request, cwd });
     assert.ok(policy, 'Missing or unverifiable packaged evidence for ' + agent);
+    const software = 'Fix the API so its response is only a JSON object with keys city and country.';
+    assert.equal(await automaticPolicy({ agent, version, request: software, cwd }), null);
     const call = { topic: null, tools: policy.toolsHash, guide: policy.guide, developerParts: policy.developerParts };
     const result = { answer, call, runtime: policy.runtime, input: 5200, cacheRead: 0, output: 22, cacheWrite: 0, extraCost: 0 };
     assert.deepEqual(deliver(policy, request, result, [{ digest: policy.runtime.digest, context_length: 12288 }]),
       { text: '{"city":"Pune"}', eligible: true });
+    const duplicate = answer.replace('"Pune"', '"Pune","city":"Delhi"');
+    assert.equal(deliver(policy, request, { ...result, answer: duplicate },
+      [{ digest: policy.runtime.digest, context_length: 12288 }]).text, duplicate);
   }
   // Modify only a private copy, leaving both the checkout and input archive unchanged.
   await writeFile(join(root, 'eval/agent/automatic/results.json'), '{}\n');

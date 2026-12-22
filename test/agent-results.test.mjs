@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
+import { otherOutput } from '../profiles/reply-target.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
 import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
@@ -89,9 +90,9 @@ test('the browser and local launcher use the same automatic delivery rule on all
     .concat(JSON.parse(await read('eval/agent/automatic/tasks.json')));
   assert.equal(samples.length, 112);
   for (const { request } of samples) {
-    assert.equal(browser.rawJSON(request), rawJSON(request));
+    assert.equal(browser.rawJSON(request), !otherOutput(request) && rawJSON(request));
     for (const answer of ['```json\n{"ref":9007199254740993}\n```', 'original', '```\n[]\n```']) {
-      assert.equal(browser.automaticJSON(request, answer), automaticJSON(request, answer));
+      assert.equal(browser.automaticJSON(request, answer), otherOutput(request) ? answer : automaticJSON(request, answer));
     }
   }
 });

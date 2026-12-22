@@ -247,13 +247,15 @@ export async function browserLookups() {
     '\nreturn { records: recordValue, guarded: literalValue };\n})();\n';
 }
 
-// Inline the exact detector from the pinned study, scoped so its constants
-// cannot collide with another demo. The browser already has jsonObject().
+// Keep the original detector and both additional checks in one scope.
+// The browser already has jsonObject().
 export async function browserDetector() {
-  const code = await readText(new URL('../profiles/raw-json.mjs', import.meta.url));
-  const body = code.replace("import { jsonObject } from './json-object.mjs';", '')
-    .replaceAll('export function ', 'function ').trim();
-  return 'const detector = (() => {\n' + body + '\nreturn { rawJSON, automaticJSON };\n})();\n';
+  const module = async name => (await readText(new URL('../profiles/' + name + '.mjs', import.meta.url)))
+    .replace(/^import .*;$/gm, '').replaceAll('export function ', 'function ').trim();
+  const { oneObject } = await import('../profiles/installed-json.mjs');
+  return 'const detector = (() => {\n' + await module('raw-json') + '\n' +
+    oneObject.toString().replaceAll('\r\n', '\n') + '\n' + await module('reply-target') +
+    '\nreturn { rawJSON: replyRequested, automaticJSON: deliverObject };\n})();\n';
 }
 
 export async function browserRoles() {
