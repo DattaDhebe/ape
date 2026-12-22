@@ -77,7 +77,7 @@ We compared two possible times to intervene. **No gain** marks the first save wh
 
 The denominator is spending on **all automatic repairs for that client**. We counted only calls and test runs after the model response that proposed the edit. Both timings can cover the same session. None of the affected repairs finished correctly or passed all ten tests. The shares show how much later work occurred. They cannot tell us how an agent would respond or what a reminder would save.
 
-The [dashboard](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) shows each repeat and recalculates these shares at your prices. The [practice server](../../../examples/repair-host.md#try-a-recovery-reminder) can try the earlier reminder once. It never stops a retry. Measuring its effect on accuracy and cost requires new matched trials.
+The [dashboard](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) shows each repeat and recalculates these shares at your prices. The [practice server](../../../examples/repair-host.md#try-a-recovery-reminder) can try the earlier reminder once. It never stops a retry. A [follow-up with 18 new projects](../recovery/README.md) measured the full setup with one reminder. Its effect in isolation remains inconclusive.
 
 ### Test delivery
 

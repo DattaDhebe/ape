@@ -52,7 +52,7 @@ The first edit fixes the interval but accidentally changes the repeat count. One
 
 Use `--recover` in place of `--stdio` in the MCP configuration to try this with your agent. An eligible save can add the reminder once per practice session. A correct first save never gets one. The reminder adds no test run and cannot stop a retry. Switch back to `--stdio` for counts alone or `--manual` for agent-requested checks only.
 
-Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all three modes in six disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder.
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all three modes in six disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
 
 ## Add feedback to an existing tool host
 

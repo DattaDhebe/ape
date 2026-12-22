@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## One reminder after a failed edit
+
+In [216 local sessions](recovery/README.md), the APE guide with automatic tests and a recovery reminder reduced estimated Codex cost per correct repair by 48.0% and writing by 52.0%. It also lost two classification passes. Claude Code spent 21.0% more per verified repair. Three unmetered calls in the counts-only setup left the reminder’s individual effect inconclusive. [Compare all three setups at different prices](https://dattadhebe.github.io/ape/reporter/recovery.html).
+
 ## Testing on the first source read and after saves
 
 In the [455-call study](readback/README.md), Codex saved working code on 8 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 with either setup, gaining one pass in the first repeat and losing one in the second. None of the 11 automatic sessions with multiple saves finished correctly. [Inspect verification gaps, repeat results and test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks).
