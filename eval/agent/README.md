@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Including an approved file with the first listing
+
+In [216 local sessions](listing/README.md), Claude Code with the guide used 84 repair calls without a preview and 68 with one. Verified repairs rose from 2 to 4 of 12 and estimated cost per pass fell 58.7% with discounted cache reads. One project accounts for both gains. Extraction fell from 2 to 0 of 8. Five incomplete usage records prevent a comparison with the original project across all tasks for either client. [Try the same lookup and change the price per preview](https://dattadhebe.github.io/ape/listing/).
+
 ## Showing one failed public test
 
 In [216 fresh sessions](example/README.md), Claude Code passed the same six repairs with a generic reminder and a specific example. The example used eight fewer calls but cost 2.8% more per pass with discounted cache reads. Both setups lost five passes overall against the original project. Two unmetered calls prevent a pooled Codex cost comparison. [Try the practice edit and change prices](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example).

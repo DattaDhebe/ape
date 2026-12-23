@@ -1,0 +1,51 @@
+h3{margin:0;font-size:15px;letter-spacing:-.15px}
+.tag{font-size:12px;font-weight:650;background:#f1eeff;color:#5036ac;border-radius:30px;padding:4px 10px}
+#buttons,.outputs,.cards{display:grid;gap:12px;margin-top:16px}
+#buttons{display:flex;flex-wrap:wrap;gap:6px}
+#buttons button{font-size:14px;padding:8px 12px}
+#buttons button:hover{background:#e4defe}
+#buttons button[aria-pressed=true]{color:white;background:var(--purple)}
+#reset{background:transparent;color:var(--muted);margin-left:auto}
+#step{color:var(--ink);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.outputs{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.outputs>div{display:flex;flex-direction:column;gap:6px}
+pre{margin:0;font:14px/1.55 Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.outputs pre{flex:auto;color:#f6f5ff;background:#24243b;border-radius:10px;padding:14px;min-height:9em}
+.outputs #preview{background:#30285d}
+.command{display:block;user-select:all}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--purple);font-weight:650}
+#results{scroll-margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.filters{margin-top:18px}
+label{flex:1 1 140px}
+.filters input{border-radius:8px;width:100%;min-width:0;border:1px solid #c7cada;font:inherit;font-weight:400;padding:8px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:#f4f5fa;padding:16px;border-radius:12px}
+article:last-child{background:#f0edfe}
+article strong{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:-.65px}
+article span{color:#4b5063}
+progress{margin-top:10px}
+#bar1{--fill:#18856f}
+#bar2{--fill:var(--purple)}
+#finding{border-left:3px solid var(--purple);padding:4px 12px;color:var(--ink);margin-top:16px;font-size:15px}
+.scroll{overflow:auto;margin-top:20px}
+caption{font-size:16px}
+th,td{white-space:nowrap;padding:8px}
+th:first-child{padding-left:0}
+#invalid,#missing,.loss{color:#983124}
+@media(max-width:700px){
+  .wrap{max-width:600px}
+  .outputs,.cards{grid-template-columns:minmax(0,1fr);gap:10px}
+  .outputs pre{min-height:0}
+  #reset{margin-left:0}
+  .filters label{flex-basis:128px}
+  article{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  article strong{grid-column:2;grid-row:1/3;align-self:center}
+  article span{grid-row:2}
+  progress{grid-column:1/-1}
+}
+@media(max-width:395px){
+  article{display:block}
+  article strong{font-size:26px}
+  #buttons button{flex:1 1 auto}
+}

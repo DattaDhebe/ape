@@ -106,6 +106,12 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 
 We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
 
+### Try a file preview
+
+[List the files, change a setting and run the tests in your browser](https://dattadhebe.github.io/ape/listing/). Compare a normal listing with one that includes an approved file. The exercise runs in memory. To try the same example in your agent, [connect the local MCP practice server](examples/repair-host.md#try-a-file-preview).
+
+Regular setup leaves previews off. In [216 local sessions](eval/agent/listing/README.md), adding a preview to the guide raised Claude Code repair passes from 2 to 4 of 12 and lost both correct extractions. Estimated cost per correct repair fell 58.7% with discounted cache reads. Leaving out one project reduced that saving to 3.1%. Five interruptions left both agents’ comparisons against the original project inconclusive.
+
 ### Try automatic checks in memory
 
 ```sh

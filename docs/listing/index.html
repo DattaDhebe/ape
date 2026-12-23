@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>File previews and the cost of a correct answer · APE</title>
+  <meta name="description" content="Try a coding agent’s first file lookup and compare 216 local Codex and Claude Code sessions. Check repeat results, token use and estimated cost per correct task.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/listing/">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#results">Compare results</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/listing">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Can a file preview save a call?</h1>
+  <p class="lead">In 156 of 187 earlier repairs with recorded tool activity, the agent listed files and then asked to read the target. We tried returning one approved file with that first listing. The agent can still open any file it could read before.</p>
+  <section class="panel" id="practice" aria-labelledby="exercise">
+    <div class="bar"><h2 id="exercise">Try the first lookup</h2><span class="tag">In memory</span></div>
+    <p>Change the reminder interval to 15 minutes and keep the repeat count. Compare the same actions with and without a preview. The first listing is shown below.</p>
+    <div id="buttons" role="group" aria-label="Practice actions" hidden>
+      <button id="list_files" type="button">List files</button>
+      <button id="read_file" type="button">Open file</button>
+      <button id="write_file" type="button">Save 15 minutes</button>
+      <button id="check" type="button">Run tests</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="step"></p>
+      <div class="outputs" id="outputs" hidden>
+        <div><h3>Names only</h3><pre id="manual"></pre></div>
+        <div><h3>Preview enabled</h3><pre id="preview"></pre></div>
+      </div>
+      <p id="tip"></p>
+    </div>
+    <details>
+      <summary>Try it with a coding agent</summary>
+      <p>Run this preview with Node.js, Git and npm. It uses a synthetic settings file and never opens your project.</p>
+      <pre class="command">npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-listing</pre>
+      <p>For a client with local MCP support, <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#try-a-file-preview">connect the practice server</a>. Automatic previews stay off in normal project setup.</p>
+    </details>
+  </section>
+  <section id="results" class="panel" aria-labelledby="title">
+    <div class="bar"><h2 id="title">Cost per successful task</h2><span class="tag">216 local sessions</span></div>
+    <p id="conclusion">Adding a preview to the guide raised Claude Code repair passes from 2 to 4 of 12. Both extra passes came from one project. Extraction fell from 2 to 0 of 8. Five interrupted repairs left the comparison with the original project inconclusive for both agents. Previews stay off in regular setup.</p>
+    <p id="fallback" role="status">The interactive view needs JavaScript and the local study data. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/listing">Read the results on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Workload<select id="workload"><option value="all">All tasks</option><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+        <label>Sessions<select id="repeat"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+        <label>Input pricing<select id="price"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+        <label>USD per preview<input id="fee" inputmode="decimal" type="number" min="0" max="1000" step="any" value="0" required></label>
+      </div>
+      <p id="invalid" role="alert" hidden>Enter an extra fee between 0 and 1,000 USD.</p>
+      <div id="comparison">
+        <div class="cards" id="scores">
+          <article><h3>Original</h3><strong id="price0"></strong><span id="passes0"></span><progress id="bar0" aria-label="Original first passes"></progress></article>
+          <article><h3>Guide</h3><strong id="price1"></strong><span id="passes1"></span><progress id="bar1" aria-label="Guide first passes"></progress></article>
+          <article><h3>Guide + preview</h3><strong id="price2"></strong><span id="passes2"></span><progress id="bar2" aria-label="Preview first passes"></progress></article>
+        </div>
+        <p id="finding" role="status"></p>
+        <p id="missing" hidden></p>
+        <div class="scroll" role="region" aria-labelledby="paired" tabindex="0">
+          <table><caption id="paired">Matched first attempts</caption>
+            <thead><tr><th scope="col">Comparison</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Savings</th><th scope="col">30% goal</th></tr></thead>
+            <tbody id="pairs"></tbody>
+          </table>
+        </div>
+        <p>Gains and losses compare the same project in the same repeat. A negative saving means a higher cost per pass. The goal checks every workload separately at both original prices and zero preview fees. The filters leave that decision unchanged.</p>
+        <div class="scroll" role="region" aria-labelledby="activity" tabindex="0">
+          <table><caption id="activity">What the agent did</caption>
+            <thead><tr><th scope="col">Activity</th><th scope="col">Original</th><th scope="col">Guide</th><th scope="col">Guide + preview</th></tr></thead>
+            <tbody id="events"></tbody>
+          </table>
+        </div>
+        <p id="notes">A preview counts as received only after the full tool response reached a later metered call. Opening the source again counts a later read or search that returned target text, even if no further model call saw the result. Other first actions skip the preview.</p>
+        <details>
+          <summary>How much did one repair matter?</summary>
+          <p>Claude Code with the guide saved working code on repair 01 twice and ran out of calls before verifying the final edit. With a preview it finished in five calls both times. Estimated savings per correct repair were 58.7% with the cache discount and 60.9% at full input prices.</p>
+          <p>Omit that project from both repeats and both setups pass 2 of 10. Savings fall to 3.1% and 9.5%. The comparison uses the recorded calls at zero preview fees. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/listing#how-much-did-one-repair-matter">Check all six projects ↗</a></p>
+        </details>
+        <details>
+          <summary>Inspect tokens, spending and both repeats</summary>
+          <div class="scroll" role="region" aria-labelledby="billing" tabindex="0">
+            <table><caption id="billing">Usage across all attempts</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Guide</th><th scope="col">Guide + preview</th></tr></thead>
+              <tbody id="usage"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>How we measured it</h2>
+    <p>Both clients used the same local Qwen3 4B Instruct model. Each tried 18 projects twice per setup. Every session started fresh with the same user request, project rules and tools. The first attempt included up to eight model calls and any internal corrections. There were no external retries, so first and eventual accuracy are equal.</p>
+    <p>Repairs required working saved code and a received passing report after the last edit. Half also required a failed report before editing. Other tasks required exact JSON, an exact label or four writing criteria. Nine required evidence from a specific document.</p>
+    <p>Estimated prices per million tokens are $1 for fresh input and $4 for output. With the discount, cache reads cost $0.10 and writes $1.25. Full price uses $1 for all input. The optional fee applies to each extra preview read. Local installation costs $0 in provider fees over 200 uses. Hardware, energy and grading are excluded. Ollama issued no invoice.</p>
+    <p>A zero-pass setup or missing usage leaves its cost per pass undefined. Interrupted sessions count toward attempts and known usage. Tool counts and extra fees cover recorded actions only. The target requires at least 30% savings, no lost first passes and no decline in working repairs at both prices in both repeats and overall. Preview comparisons also require a received preview in each repeat of the workload. These small trials cannot establish savings for other models or agents.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/a8ccfa7cdb9c31e8dd4bf8324787f22dd27ef3e4/eval/agent/listing/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/listing">All results ↗</a> · <a href="../reporter/recovery.html?study=example">Previous experiment</a></p>
+  </section>
+</main>
+</body>
+</html>

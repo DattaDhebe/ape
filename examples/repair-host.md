@@ -72,7 +72,7 @@ Use `--example` in place of `--stdio` in the [practice server configuration](#co
 
 ## Try a file preview
 
-An agent often asks for the file list and opens the file on its next turn. This exercise lets the agent see the settings on the first listing. Run the offline example with
+An agent often asks for the file list and opens the file on its next turn. This exercise lets the agent see the settings on the first listing. [Try it in your browser](https://dattadhebe.github.io/ape/listing/) or run the offline example.
 
 ```sh
 npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-listing
@@ -83,6 +83,8 @@ The first `list_files` response includes the file name and the original settings
 To try it with your agent, replace `--stdio` in the [practice server configuration](#connect-a-coding-agent) with `--listing`. In a new connection, ask for the same interval change. If the first action is a listing, the agent gets the preview. If it opens the file directly, it gets the same contents through its usual read. No other action triggers a preview. The agent can still choose to read the file again and must request its own checks.
 
 For comparison, start a fresh connection with `--listing-manual`. Both modes offer the same four tools. All changes stay in memory. Remove the server entry to end the exercise.
+
+In the [three-way comparison](../eval/agent/listing/README.md), both agents sometimes opened the target again. Claude Code improved on repairs and lost two correct extractions. Project setup leaves this option off.
 
 ### Add a preview to a trusted tool host
 
