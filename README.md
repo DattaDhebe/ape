@@ -8,7 +8,7 @@
 npx --ignore-scripts DattaDhebe/ape setup
 ```
 
-Run this once at the root of a trusted project. It previews changes before writing. In a Git subfolder, choose `codex`, `claude` or `both` to reuse a verified rule from the project root. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
+Run this once at the root of a trusted project. It previews changes before writing. In a Git subfolder, choose `codex`, `claude` or `both` to reuse a verified rule from a parent folder. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
 
 **Check costs before switching.** Both clients used more tokens in the [192-session setup comparison](https://dattadhebe.github.io/ape/agents/#workspace). Try the [practice project](#try-it-on-a-tiny-project) first. APE has yet to meet the 30% target across workloads.
 
@@ -33,7 +33,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#50b4ea10529104fb3f164cd9cf9aea26daa4419a setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#24bd4d958c1a2910260e7db4a688a34c55cadd60 setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -44,7 +44,7 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#50b4ea10529104fb3f164cd9cf9aea26daa4419a setup
+npx --ignore-scripts github:DattaDhebe/ape#24bd4d958c1a2910260e7db4a688a34c55cadd60 setup
 ```
 
 | Agent | Setup option | Project file |
@@ -70,7 +70,9 @@ Start at the root. If you normally open a subfolder, run the following from ther
 npx --ignore-scripts DattaDhebe/ape setup --agent both --dry-run
 ```
 
-APE checks each selected client for a direct coding rule at the nearest ordinary Git root. When it finds the rule alone or verifies the paragraph appended by setup, it can skip the extra copy for that client. A fully inherited setup writes nothing. Otherwise review the preview, replace `--dry-run` with `--yes` to apply, then with `--check` to verify files. Only local changes get an undo record. Use `--local` with the same agent selection if the subfolder must work on its own.
+APE checks each selected client separately for one direct rule in a parent folder up to and including the nearest ordinary Git root. It can reuse a guide containing just that rule or verify the paragraph appended by setup. A fully inherited setup writes nothing. Otherwise review the preview, replace `--dry-run` with `--yes` to apply, then with `--check` to verify files. Only local changes get an undo record. Use `--local` with the same agent selection if the subfolder must work on its own.
+
+For example, if you set up `packages/shop` for Codex, running `setup --agent both` in `packages/shop/src` can reuse the Codex rule and add only the missing Claude Code rule. In [eight fresh sessions](scripts/check-ancestor.mjs), each client received the user request, coding tools and all three folders’ original instructions. Reusing an intermediate rule removed 431 bytes for each duplicate avoided. Run `node scripts/check-ancestor.mjs` to repeat this local activation check. It makes no inference calls.
 
 This check assumes ordinary client settings. Imports, overrides, custom settings, linked worktrees, complex guides and other clients can fall back to local setup. Check the active instructions in a fresh session where you work. Selecting `codex`, `claude` or `both` in the terminal menu runs the same check. The default `all` choice still prepares all four local guides. A local receipt covers only the files changed in that folder.
 

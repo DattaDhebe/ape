@@ -17,13 +17,15 @@ function codingSetupFor(agent) {
   const files = paths.length === 1 ? paths[0] : paths.slice(0, -1).join(', ') + ' and ' + paths.at(-1);
   // The browser saves a basename. Show the full project path alongside it.
   const downloads = paths.map(path => ({ path, name: path.split('/').pop(), content: rule + '\n' }));
-  const command = 'npx --ignore-scripts github:DattaDhebe/ape#50b4ea10529104fb3f164cd9cf9aea26daa4419a setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#24bd4d958c1a2910260e7db4a688a34c55cadd60 setup --agent ' + agent;
+  const canInherit = ['codex', 'claude', 'both'].includes(agent);
   const message = [
-    'Run this preview in the project root.',
+    canInherit ? 'Run this preview from the project folder I opened. Keep any verified parent rule.' :
+      'Run this preview in the project root.',
     command + ' --dry-run',
     'Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.',
   ].join('\n');
-  return { files, downloads, message, command, check: command + ' --check', undo: command + ' --undo' };
+  return { files, downloads, message, command, canInherit, check: command + ' --check', undo: command + ' --undo' };
 }
 
 // Mirror install.mjs includesRule in strict mode, retaining line numbers.

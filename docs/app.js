@@ -157,8 +157,9 @@ function renderStart() {
   const [preview, action, advice] = {
     Message: [item.message, 'Copy setup message',
       'Paste this into your agent in a trusted project. Review the proposed changes, approve them and start a fresh session.'],
-    Command: [item.command, 'Copy command',
-      'Run this at the root of a trusted project. Review the changes before confirming. Start a new agent session after setup.'],
+    Command: [item.command, 'Copy command', item.canInherit
+      ? 'Run in your trusted project or Git subfolder. Review the plan before confirming. Start a fresh session after setup.'
+      : 'Run this at the root of a trusted project. Review the changes before confirming. Start a new agent session after setup.'],
     Rule: [rule, 'Copy project rule', custom
       ? 'Add this once to your agent’s project instructions. If it cannot save rules, paste the rule with each request.'
       : 'Add this paragraph once to a file your agent reads. Keep the existing rules and imports, then start a fresh session.'],
@@ -169,6 +170,7 @@ function renderStart() {
   text('startAdvice', advice);
   text('startDestination', custom ? 'No installation required. Remove the paragraph to undo.'
     : mode === 'Rule' ? (item.downloads.length === 1 ? 'Use ' : 'Choose one active file from ') + item.files + '. Remove the paragraph to undo.'
+    : item.canInherit ? 'Requires Node.js 22 or 24 and Git. Setup can reuse a verified parent rule for ' + item.files + '. If all rules are inherited, no files change.'
     : 'Requires Node.js 22 or 24 and Git. Setup preserves existing instructions in ' + item.files + '. See More options for downloads, checks and undo.');
   text('practiceDifference', custom ? 'Apply project-rule.txt manually'
     : item.downloads.length === 1 ? 'Includes ' + item.files : 'Includes ' + item.downloads.length + ' instruction files');

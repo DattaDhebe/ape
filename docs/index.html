@@ -85,7 +85,7 @@
             </div>
             <p id="rulePrivacy" class="hint">Runs locally. No uploads or edits. Up to five UTF-8 files, 32 KiB each.</p>
             <div id="ruleFindings" role="status" aria-live="polite" aria-atomic="true"></div>
-            <p class="hint">Run <code>setup --check</code> in your Git subfolder to check for duplicate rules and the default 32 KiB Codex limit across folders. Choose <code>codex</code>, <code>claude</code> or <code>both</code> to <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">reuse verified root instructions</a>. Start a fresh session and check for one active copy. A parent import can be missing even if a direct rule works.</p>
+            <p class="hint">In a Git subfolder, choose <code>codex</code>, <code>claude</code> or <code>both</code> to <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">reuse a verified parent rule</a>. Setup checks each folder up to the Git root. Use <code>setup --agent both --check</code> for both clients to check for duplicate rules and the default 32 KiB Codex limit. Start a fresh session and confirm one active copy. A parent import can be missing even if a direct rule works.</p>
           </details>
       </div>
       <div class="practicePanel">
@@ -288,7 +288,7 @@
     <h3><span class="stepNumber" aria-hidden="true">2</span><span id="codingAction">Send one setup message</span></h3>
     <button class="btn primary" id="copyCodingMessage"><svg aria-hidden="true"><use href="#copy"/></svg><span id="codingCopyLabel">Copy message</span></button>
   </div>
-  <p class="hint" id="codingRequirements">Open a trusted project root in your agent with Node.js 22 or 24 and Git. Setup keeps existing rules and records changes in .agent-prompt-engineer.json for undo.</p>
+  <p class="hint" id="codingRequirements">Use Node.js 22 or 24 and Git in a trusted project root. Codex and Claude Code also support setup in a Git subfolder. Setup keeps existing rules and records local changes in .agent-prompt-engineer.json for undo.</p>
   <p id="codingMessage" tabindex="0"></p>
   <details id="codingManual">
     <summary>Set up offline without a terminal</summary>

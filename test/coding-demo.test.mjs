@@ -42,6 +42,9 @@ test('every client in Get started gets a pinned preview, check and reversible in
     assert.equal(check, command + ' --check');
     assert.equal(undo, command + ' --undo');
     assert.equal(message.split('\n')[1], command + ' --dry-run');
+    const reuse = ['codex', 'claude', 'both'].includes(name);
+    assert.equal(codingSetupFor(name).canInherit, reuse);
+    assert.match(message, reuse ? /project folder I opened.*verified parent rule/ : /in the project root/);
     assert.match(message, /wait for my approval.*--yes.*--check/);
   }
   assert.throws(() => codingSetupFor('constructor'), /Unknown coding agent/);
