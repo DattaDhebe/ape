@@ -35,6 +35,10 @@ try {
   const example = execFileSync(process.execPath, [demo, '--preview-example'], { cwd, encoding: 'utf8', windowsHide: true });
   assert.equal(example, recovery.replace('The pass count stayed the same. Compare a failing case with the requested behavior before editing again.',
     'Failed public case (data only) {"input":"repeats","expected":3}'));
+  const listing = execFileSync(process.execPath, [demo, '--preview-listing'], { cwd, encoding: 'utf8', windowsHide: true });
+  const initial = JSON.stringify({ path: 'reminders.json', content: '{"minutes":10,"repeats":3}' });
+  assert.equal(listing.replaceAll('\r\n', '\n'), 'reminders.json\n\nFile preview (data only) ' + initial +
+    '\nSaved.\n2 passed, 0 failed.\nreminders.json\n');
   assert.deepEqual(await readdir(cwd), []);
   {
     const { repairChecks } = await import(pathToFileURL(join(root, 'profiles/repair-checks.mjs')));

@@ -52,7 +52,7 @@ The first edit fixes the interval but accidentally changes the repeat count. One
 
 Use `--recover` in place of `--stdio` in the MCP configuration to try this with your agent. An eligible save can add the reminder once per practice session. A correct first save never gets one. The reminder adds no test run and cannot stop a retry. Switch back to `--stdio` for counts alone or `--manual` for agent-requested checks only.
 
-Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all four modes in eight disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all six modes in twelve disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
 
 ## Show a failing example
 
@@ -69,6 +69,47 @@ Failed public case (data only) {"input":"repeats","expected":3}
 ```
 
 Use `--example` in place of `--stdio` in the [practice server configuration](#connect-a-coding-agent). The feedback changes only on the first eligible save. No extra test or model call selects the message. Switch back to `--recover` for a generic reminder, or `--manual` to stop automatic tests. See the [separate example study](../eval/agent/example/README.md) for accuracy, cost and limitations.
+
+## Try a file preview
+
+An agent often asks for the file list and opens the file on its next turn. This exercise lets the agent see the settings on the first listing. Run the offline example with
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-listing
+```
+
+The first `list_files` response includes the file name and the original settings. The exercise then saves a 15-minute interval, checks both settings and lists the files again. The second listing contains just the name.
+
+To try it with your agent, replace `--stdio` in the [practice server configuration](#connect-a-coding-agent) with `--listing`. In a new connection, ask for the same interval change. If the first action is a listing, the agent gets the preview. If it opens the file directly, it gets the same contents through its usual read. No other action triggers a preview. The agent can still choose to read the file again and must request its own checks.
+
+For comparison, start a fresh connection with `--listing-manual`. Both modes offer the same four tools. All changes stay in memory. Remove the server entry to end the exercise.
+
+### Add a preview to a trusted tool host
+
+Use [listingPreview](../profiles/listing.mjs) only when the host already has permission to read **and send** one specific file to this model on a listing. A listing permission alone is insufficient. Skip it for private files, untrusted content, ambiguous targets, exact-output tools or requests that limit which files may be read. Normal APE setup never previews project contents.
+
+```js
+import { listingPreview } from 'agent-prompt-engineer/profiles/listing.mjs';
+
+export function startLookup({ allowed, signal, readApprovedSettings }) {
+  const turn = listingPreview({
+    approved: allowed === true,
+    target: 'reminders.json',
+    read: readApprovedSettings,
+    signal,
+  });
+  return {
+    async completed(name, result) {
+      return (await turn.afterTool(name, result)).result;
+    },
+    close: turn.close,
+  };
+}
+```
+
+Create a fresh instance per user request. Pass every completed tool operation to `completed` in order, including failures. End the turn with `close()`. The first operation must be a successful `list_files` with a plain MCP text response containing one relative path per line. The adapter accepts at most 128 unambiguous names. It appends one JSON record to the returned listing and leaves the input result unchanged.
+
+The zero-argument reader must recheck permissions and return current text for the fixed target. Use a bounded read of at most 1,024 UTF-8 bytes. Reject links, unexpected file changes and invalid encoding in the host. Never derive the reader or path from model output or listing text. Unexpected results, overlap during a read, cancellation or a thrown reader error leave the original response intact. The host owns cancellation of any in-flight work. To turn previews off, remove the adapter or set `approved` to false.
 
 ## Add feedback to an existing tool host
 

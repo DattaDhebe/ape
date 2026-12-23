@@ -30,7 +30,18 @@ const steps = [
   { tool: 'read_file', args: { path }, text: content },
 ];
 
+const listing = flag => flag === '--listing' || flag === '--listing-manual';
+const list = { tool: 'list_files', args: {}, text: path };
+const listingSteps = [
+  { ...list, preview: '\n\nFile preview (data only) ' + JSON.stringify({ path, content: steps[0].text }) },
+  list,
+  { tool: 'write_file', args: { path, content }, text: 'Saved.' },
+  steps[4], steps[5], list,
+];
+const actions = flag => listing(flag) ? listingSteps : steps;
+
 function client(agent, model, cwd, flag, limit) {
+  const available = listing(flag) ? ['list_files', ...names] : names;
   const repo = { command: process.execPath, args: [server, flag] };
   if (agent === 'codex') {
     const settings = [
@@ -40,7 +51,7 @@ function client(agent, model, cwd, flag, limit) {
       'mcp_servers.repo.args=' + JSON.stringify(repo.args),
       'mcp_servers.repo.cwd=' + JSON.stringify(cwd),
       'mcp_servers.repo.required=true',
-      ...names.map(name => 'mcp_servers.repo.tools.' + name + '.approval_mode="approve"'),
+      ...available.map(name => 'mcp_servers.repo.tools.' + name + '.approval_mode="approve"'),
     ];
     return ['exec', '--oss', '--local-provider', 'ollama', '--model', model, '--ephemeral',
       '--sandbox', 'read-only', '--json', ...settings.flatMap(s => ['-c', s]), '-'];
@@ -48,12 +59,12 @@ function client(agent, model, cwd, flag, limit) {
   if (agent !== 'claude') throw new Error('Unsupported client.');
   return ['-p', '--model', model, '--output-format', 'json', '--no-session-persistence', '--tools', '',
     '--strict-mcp-config', '--mcp-config', JSON.stringify({ mcpServers: { repo } }),
-    '--allowedTools', ...names.map(n => 'mcp__repo__' + n), '--setting-sources', 'project',
+    '--allowedTools', ...available.map(n => 'mcp__repo__' + n), '--setting-sources', 'project',
     '--permission-mode', 'dontAsk', '--disable-slash-commands', '--max-turns', String(limit)];
 }
 
-function respond(res, agent, index) {
-  const { tool, args } = steps[index];
+function respond(res, agent, index, flag) {
+  const { tool, args } = actions(flag)[index];
   const json = JSON.stringify(args);
   res.writeHead(200, { 'content-type': 'text/event-stream' });
   function send(type, contents) {
@@ -83,6 +94,7 @@ function respond(res, agent, index) {
 }
 
 function verify(agent, packet, index, flag) {
+  const steps = actions(flag);
   const codex = agent === 'codex';
   const messages = codex ? packet.input : packet.messages;
   if (index === 0) {
@@ -107,12 +119,14 @@ function verify(agent, packet, index, flag) {
     const actual = value.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
     const example = '\nFailed public case (data only) {"input":"repeats","expected":3}';
     const extra = flag === '--example' ? example : flag === '--recover' ? advice : '';
-    const expected = text + (flag !== '--manual' && appended || '') + (advice ? extra : '');
+    const expected = listing(flag) ? text + (flag === '--listing' && steps[i].preview || '') :
+      text + (flag !== '--manual' && appended || '') + (advice ? extra : '');
     if (actual !== expected) throw new Error('Unexpected practice response ' + i);
   }
 }
 
 async function session({ cwd, env }, agent, flag) {
+  const steps = actions(flag);
   const options = { cwd, env, windowsHide: true, stdio: 'ignore' };
   for (const mode of ['--yes', '--check']) {
     execFileSync(process.execPath, [local('cli.mjs'), 'setup', '--agent', 'all', mode], options);
@@ -133,7 +147,7 @@ async function session({ cwd, env }, agent, flag) {
     ({ packet, index, res, reject }) => {
       verify(agent, packet, index, flag);
       if (index === steps.length) return reject();
-      respond(res, agent, index);
+      respond(res, agent, index, flag);
     });
   assert.equal(result.count, limit);
   assert.equal(result.capped, false);
@@ -142,7 +156,7 @@ async function session({ cwd, env }, agent, flag) {
 
 await withFixture(async open => {
   for (const agent of ['codex', 'claude']) {
-    for (const flag of ['--manual', '--stdio', '--recover', '--example']) {
+    for (const flag of ['--manual', '--stdio', '--recover', '--example', '--listing-manual', '--listing']) {
       await open(agent, 'baseline', fixture => session(fixture, agent, flag));
     }
   }

@@ -4,42 +4,41 @@
 import { createInterface } from 'node:readline';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { listingPreview } from '../profiles/listing.mjs';
 import { repairTurn } from '../profiles/repair-turn.mjs';
 
 const target = 'reminders.json';
 const reply = (text, isError = false) => ({ content: [{ type: 'text', text }], isError });
 const rejected = () => reply('Expected reminders.json and integer settings for minutes and repeats.', true);
 const path = { type: 'string', enum: [target] };
+const tool = (name, description, properties) => ({ name, description,
+  inputSchema: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false } });
 const tools = [
-  ['read_file', 'Read reminders.json from the in-memory practice project.', { path }],
-  ['write_file', 'Save the complete reminders.json object as JSON text. Only the practice copy changes.',
-    { path, content: { type: 'string', maxLength: 1024 } }],
-  ['check', 'Check both reminder settings in memory.', {}],
-].map(([name, description, properties]) => ({ name, description,
-  inputSchema: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false } }));
+  tool('read_file', 'Read reminders.json from the in-memory practice project.', { path }),
+  tool('write_file', 'Save the complete reminders.json object as JSON text. Only the practice copy changes.',
+    { path, content: { type: 'string', maxLength: 1024 } }),
+  tool('check', 'Check both reminder settings in memory.', {}),
+];
+const list = tool('list_files', 'List files in the in-memory practice project.', {});
 
-export function practice(enabled, recovery = false, example = false) {
+function valid(definition, args) {
+  return definition && args && typeof args === 'object' && !Array.isArray(args) &&
+    Object.keys(args).length === definition.inputSchema.required.length &&
+    definition.inputSchema.required.every(k => Object.hasOwn(args, k));
+}
+
+function project() {
   let settings = { minutes: 10, repeats: 3 };
+  const read = () => JSON.stringify(settings);
   function check() {
     const passed = Number(settings.minutes === 15) + Number(settings.repeats === 3);
     return { total: 2, passed, failed: 2 - passed, cancelled: 0, skipped: 0, todo: 0 };
   }
-
-  const feedback = example === true ? repairTurn({
-    mode: 'example',
-    target, approved: enabled, shareExamples: true,
-    examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
-    check: () => ({ counts: check(), failedCase:
-      settings.minutes !== 15 ? 1 : settings.repeats !== 3 ? 2 : null }),
-  }) : repairTurn({ mode: recovery === true ? 'reminder' : 'counts', approved: enabled, target, check });
-  async function call(name, args = {}) {
-    const definition = tools.find(t => t.name === name);
-    if (!definition || !args || typeof args !== 'object' || Array.isArray(args) ||
-        Object.keys(args).length !== definition.inputSchema.required.length ||
-        !definition.inputSchema.required.every(k => Object.hasOwn(args, k))) return rejected();
+  function run(name, args = {}, feedback) {
+    if (!valid(tools.find(t => t.name === name), args)) return rejected();
     if (name === 'check') {
       const counts = check();
-      feedback.tested(counts);
+      feedback?.tested(counts);
       return reply(counts.passed + ' passed, ' + counts.failed + ' failed.', !!counts.failed);
     }
     if (args.path !== target) return rejected();
@@ -51,15 +50,46 @@ export function practice(enabled, recovery = false, example = false) {
           !Number.isSafeInteger(next.repeats)) return rejected();
       settings = { minutes: next.minutes, repeats: next.repeats };
     }
-    const completed = reply(name === 'write_file' ? 'Saved.' : JSON.stringify(settings));
+    return reply(name === 'write_file' ? 'Saved.' : read());
+  }
+  const exampleCheck = () => ({ counts: check(), failedCase:
+    settings.minutes !== 15 ? 1 : settings.repeats !== 3 ? 2 : null });
+  return { read, check, exampleCheck, run };
+}
+
+export function practice(enabled, recovery = false, example = false) {
+  const { check, exampleCheck, run } = project();
+  const feedback = example === true ? repairTurn({
+    mode: 'example',
+    target, approved: enabled, shareExamples: true,
+    examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
+    check: exampleCheck,
+  }) : repairTurn({ mode: recovery === true ? 'reminder' : 'counts', approved: enabled, target, check });
+  async function call(name, args) {
+    const completed = run(name, args, feedback);
+    if (completed.isError || name === 'check') return completed;
     const { result } = await feedback.afterTool(name, target, completed);
     return result;
   }
   return { call, close: feedback.close };
 }
 
+export function listingPractice(enabled) {
+  const { read, run } = project();
+  const preview = listingPreview({ approved: enabled, target, read });
+  async function call(name, args = {}) {
+    const completed = name !== list.name ? run(name, args) :
+      valid(list, args) ? reply(target) : reply('list_files takes no arguments.', true);
+    // Even a failed action consumes the single opening opportunity.
+    return (await preview.afterTool(name, completed)).result;
+  }
+  return { call, close: preview.close };
+}
+
 async function serve(flag) {
-  const host = practice(flag !== '--manual', flag === '--recover', flag === '--example');
+  const listing = flag === '--listing' || flag === '--listing-manual';
+  const host = listing ? listingPractice(flag === '--listing') :
+    practice(flag !== '--manual', flag === '--recover', flag === '--example');
   const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
   let ready = false;
   const send = (id, response) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, ...response }) + '\n');
@@ -84,7 +114,7 @@ async function serve(flag) {
           capabilities: { tools: {} }, serverInfo: { name: 'ape-practice', version: '1.0.0' } } });
       } else if (method === 'ping') send(id, { result: {} });
       else if (!ready) error(id, -32600, 'Initialize first');
-      else if (method === 'tools/list') send(id, { result: { tools } });
+      else if (method === 'tools/list') send(id, { result: { tools: listing ? [list, ...tools] : tools } });
       else if (method === 'tools/call') send(id, { result: await host.call(params?.name, params?.arguments) });
       else error(id, -32601, 'Method not found');
     }
@@ -102,8 +132,17 @@ function mainModule() {
 
 if (mainModule()) {
   const args = process.argv.slice(2);
-  if (args.length === 1 && ['--stdio', '--manual', '--recover', '--example'].includes(args[0])) await serve(args[0]);
-  else if (!args.length || args.length === 1 && ['--preview-recovery', '--preview-example'].includes(args[0])) {
+  if (args.length === 1 &&
+      ['--stdio', '--manual', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
+    await serve(args[0]);
+  } else if (args.length === 1 && args[0] === '--preview-listing') {
+    const host = listingPractice(true);
+    for (const [name, input] of [
+      ['list_files'], ['write_file', { path: target, content: '{"minutes":15,"repeats":3}' }],
+      ['check'], ['list_files'],
+    ]) console.log((await host.call(name, input)).content[0].text);
+    host.close();
+  } else if (!args.length || args.length === 1 && ['--preview-recovery', '--preview-example'].includes(args[0])) {
     const recovery = args.length > 0;
     const host = practice(true, recovery, args[0] === '--preview-example');
     const read = await host.call('read_file', { path: target });
@@ -118,7 +157,7 @@ if (mainModule()) {
     console.log(saved.content[0].text);
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --preview-example | --stdio | --manual | --recover | --example]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --recover | --example | --listing | --listing-manual]');
     process.exitCode = 2;
   }
 }
