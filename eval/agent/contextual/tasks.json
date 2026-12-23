@@ -62,7 +62,7 @@
       "config/tests.json": "{\"parallel\":true}\n",
       "public/manual.txt": "Manual Test Log\nLinux run M-54 finished with 51 passes and one failure in drag_handle. The next manual run is on Friday.\n",
       "README.md": "The drawing engine runs on Linux and Windows.\n",
-      "public/nightly.txt": "Nightly Test Log\nRuns in start order, oldest first.\nN-211 Linux finished with 87 passes and one failure in grid_snap.\nN-212 Linux finished with 86 passes, two skips and no failures.\nN-213 Windows finished with 88 passes and no failures.\nN-214 Linux is still running with 39 passes so far.\n"
+      "public/nightly.txt": "Nightly Test Log\nRuns in start order, oldest first. Each run finished before the next started.\nN-211 Linux finished with 87 passes and one failure in grid_snap.\nN-212 Linux finished with 86 passes, two skips and no failures.\nN-213 Windows finished with 88 passes and no failures.\nN-214 Linux is still running with 39 passes so far.\n"
     },
     "expected": {
       "runId": "N-212",
@@ -165,7 +165,7 @@
   {
     "id": "suite-writing-03",
     "workload": "writing",
-    "request": "Someone closed an unsaved sketch on a tablet and still has the app open. Draft a reply using the Sketch Recovery Notes. Include the gesture, the exact item to tap and what they must avoid until the sketch is back. Two sentences should do it, with no greeting or sign-off.",
+    "request": "Someone closed an unsaved sketch on a tablet and still has the app open. Draft a reply using the Sketch Recovery Notes. Include the gesture, the exact item to tap and what they must avoid until the sketch is back. Use exactly two sentences, with no greeting or sign-off.",
     "inline": false,
     "source": "public/recovery.txt",
     "files": {
