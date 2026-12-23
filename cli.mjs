@@ -28,11 +28,13 @@ async function choose(args) {
   }
 }
 
+let inherited = false;
 if (process.argv[2] === 'setup') {
   const agent = await choose(process.argv.slice(3));
   if (agent) process.argv.splice(3, 0, '--agent=' + agent);
-  const { setupFindings } = await import('./nested-setup.mjs');
-  for (const { message, block } of setupFindings(process.argv.slice(3))) {
+  const { setupPlan } = await import('./nested-setup.mjs');
+  const { findings, parent } = setupPlan(process.argv.slice(3));
+  for (const { message, block } of findings) {
     console.error(message);
     if (block) process.exitCode = 1;
   }
@@ -45,5 +47,14 @@ if (process.argv[2] === 'setup') {
       process.exitCode = 1;
     }
   }
+  if (parent && !process.exitCode) {
+    console.log('Reusing a verified parent folder rule for ' + parent.reused.join(' and ') + '.\n' +
+      'Check the active rules in a fresh agent session. Use --local for a separate setup.');
+    if (parent.args) process.argv = [...process.argv.slice(0, 3), ...parent.args];
+    else inherited = true;
+  }
 }
-if (!process.exitCode) await import('./ape.mjs');
+if (!process.exitCode && !inherited) await import('./ape.mjs');
+if (!process.exitCode && process.argv[2] === 'setup' && process.argv.slice(3).some(a => a === '--help' || a === '-h')) {
+  console.log('The same choices can reuse a direct rule in a parent folder below the Git root.');
+}

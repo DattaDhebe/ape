@@ -1,4 +1,5 @@
 import { isUtf8 } from 'node:buffer';
+import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, readSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -9,6 +10,7 @@ const limit = 32768;
 const rule = readFileSync(new URL('./profiles/coding.md', import.meta.url), 'utf8').trim();
 const inspect = path => lstatSync(path, { throwIfNoEntry: false });
 const override = 'AGENTS.override.md';
+const receipt = '.agent-prompt-engineer.json';
 
 // Use the same checkout boundary as inheritance. Restrict this advisory
 // scan to fixed names and never follow Git metadata files or imports.
@@ -27,10 +29,9 @@ function parents(target) {
 
 // Bounded reads even for a large ancestor. Do not inspect links, special
 // files, invalid text or files replaced while opening the guide.
-function read(dir, file) {
-  const path = join(dir, file);
+function readPrefix(path) {
   const before = inspect(path);
-  if (!before) return '';
+  if (!before) return { text: '', complete: true };
   if (!before.isFile() || before.nlink !== 1) throw new Error();
   const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
   try {
@@ -39,14 +40,93 @@ function read(dir, file) {
         after.ino !== before.ino || after.size !== before.size) throw new Error();
     const bytes = Buffer.alloc(Math.min(limit, after.size));
     if (readSync(fd, bytes) !== bytes.length || !isUtf8(bytes)) throw new Error();
-    return bytes.toString('utf8');
+    return { text: bytes.toString('utf8'), complete: bytes.length === after.size };
   } finally { closeSync(fd); }
+}
+
+// Share bounded reads and scans between inheritance and its warnings.
+// A fresh setup or --check always sees the current files.
+function guideReader() {
+  const cache = new Map();
+  return (dir, file, requireComplete = false) => {
+    const path = join(dir, file);
+    if (!cache.has(path)) {
+      const entry = readPrefix(path);
+      entry.scan = workbench.scanCodingGuide(file, entry.text);
+      cache.set(path, entry);
+    }
+    const entry = cache.get(path);
+    if (requireComplete && (!entry.complete || entry.scan.error)) throw new Error();
+    return entry;
+  };
+}
+
+// inherit.mjs is pinned by the installed-policy study. Match its proof for
+// an appended rule here without changing the bytes used by that study.
+function managed(dir, file, text, only = false) {
+  const { text: raw, complete } = readPrefix(join(dir, receipt));
+  if (!complete) return false;
+  const { version, madeGithub, files } = JSON.parse(raw);
+  const note = files?.[file];
+  if (!note || version !== 1 || typeof madeGithub !== 'boolean' ||
+      (only && (madeGithub || Object.keys(files).length !== 1)) ||
+      raw !== JSON.stringify({ version, madeGithub, files }, null, 2) + '\n') return false;
+  const n = note.bytes;
+  if (n !== null && (!Number.isSafeInteger(n) || n < 0 || n >= Buffer.byteLength(text))) return false;
+  const sha256 = createHash('sha256').update(text).digest('hex');
+  if (JSON.stringify(note) !== JSON.stringify({ bytes: n, sha256 })) return false;
+  const prefix = Buffer.from(text).subarray(0, n ?? 0).toString('utf8');
+  const eol = prefix.includes('\r\n') ? '\r\n' : '\n';
+  const gap = !prefix || prefix === '\uFEFF' ? '' : prefix.endsWith('\n') ? eol : eol + eol;
+  return prefix + gap + rule + eol === text;
+}
+
+// Require a single direct copy strictly between the target and Git root.
+// The budget and settings apply to the whole path, even above the copy.
+function intermediateRule(target, dirs, client, read) {
+  const codex = client === 'codex';
+  const file = codex ? 'AGENTS.md' : 'CLAUDE.md';
+  const blockers = codex ? [override, '.codex'] : ['.claude', 'CLAUDE.local.md'];
+  let found = false, bytes = 0;
+  try {
+    for (const dir of [target, ...dirs]) {
+      if (blockers.some(name => inspect(join(dir, name)))) return false;
+      const { text } = read(dir, file, true);
+      bytes += Buffer.byteLength(text);
+      if (bytes > limit || /<!--|-->|\x60{3}|~{3}|@/.test(text)) return false;
+      if (!text.includes(rule)) continue;
+      if (dir === target || dir === dirs.at(-1) || found || text.split(rule).length !== 2) return false;
+      const body = text.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').trimEnd();
+      if (body !== rule && !managed(dir, file, text)) return false;
+      found = true;
+    }
+    return found;
+  } catch { return false; }
+}
+
+function parentPlan(args, tokens, agent, target, dirs, rootClients, read) {
+  const clients = agent === 'both' ? ['codex', 'claude'] : [agent];
+  const reused = clients.filter(c => rootClients.includes(c) || intermediateRule(target, dirs, c, read));
+  if (reused.length === rootClients.length) return;
+  if (reused.length === clients.length) {
+    // Never skip a local receipt check, including a prior partial setup.
+    if (inspect(join(target, receipt))) {
+      const other = agent === 'codex' ? 'CLAUDE.md' : 'AGENTS.md';
+      if (agent === 'both' || !managed(target, other, read(target, other, true).text, true)) return;
+    }
+    return { reused, args: null };
+  }
+  const remaining = clients.find(c => !reused.includes(c));
+  const { index, inlineValue } = tokens.find(t => t.name === 'agent');
+  const local = [...args];
+  if (inlineValue) local[index] = '--agent=' + remaining;
+  else local[index + 1] = remaining;
+  return { reused, args: local };
 }
 
 // Preserve CRLF, BOM and UTF-8 byte offsets. The final line ending can
 // fall outside the budget without losing any part of the instruction.
-function endOfRule(text, check) {
-  const { copies } = workbench.scanCodingGuide('AGENTS.md', text);
+function endOfRule({ text, scan: { copies } }, check) {
   if (!copies) return;
   if (copies.length) return Buffer.byteLength(text.split('\n').slice(0, copies[0]).join('\n').trimEnd());
   if (check) return;
@@ -55,20 +135,21 @@ function endOfRule(text, check) {
   return Buffer.byteLength(text + gap + rule);
 }
 
-function ancestorInfo(dirs, codex) {
+function ancestorInfo(dirs, codex, read) {
   let bytes = 0, active = false;
   for (const dir of dirs) {
     const file = codex ? (inspect(join(dir, override)) ? override : 'AGENTS.md') : 'CLAUDE.md';
-    const text = read(dir, file);
+    const { text, scan } = read(dir, file);
     if (!text.trim() && !text.includes('\uFEFF')) continue;
     bytes += Buffer.byteLength(text);
-    if (workbench.scanCodingGuide(file, text).copies?.length) active = true;
+    if (scan.copies?.length) active = true;
   }
   return { bytes, active };
 }
 
-export function setupFindings(args) {
+export function setupPlan(args) {
   const findings = [];
+  const result = { findings };
   try {
     const { values: v, tokens } = parseArgs({ args, tokens: true, options: {
       target: { type: 'string', default: '.' }, agent: { type: 'string', default: 'all' },
@@ -77,21 +158,27 @@ export function setupFindings(args) {
     } });
     if (!v.target.trim() || !['all', 'codex', 'claude', 'both'].includes(v.agent) ||
         (v.agent === 'all' && v.local) || [v.check, v.yes, v['dry-run']].filter(Boolean).length > 1 ||
-        tokens.some(t => t.kind !== 'option') || tokens.length !== new Set(tokens.map(t => t.name)).size) return [];
+        tokens.some(t => t.kind !== 'option') || tokens.length !== new Set(tokens.map(t => t.name)).size) return result;
     const target = resolve(v.target);
     for (let dir = target; ; dir = dirname(dir)) {
-      if (!inspect(dir)?.isDirectory()) return [];
+      if (!inspect(dir)?.isDirectory()) return result;
       if (dir === dirname(dir)) break;
     }
     if (v.agent !== 'claude' && inspect(join(target, override))) {
-      return [{ block: true, message: 'Codex can skip AGENTS.md even when AGENTS.override.md is empty. Review the override before setup.' }];
+      findings.push({ block: true, message: 'Codex can skip AGENTS.md even when AGENTS.override.md is empty. Review the override before setup.' });
+      return result;
     }
     const dirs = parents(target);
-    if (!dirs.length) return [];
-    const reused = planSetup(args).reused ?? [];
+    if (!dirs.length) return result;
+    const read = guideReader();
+    const rootClients = planSetup(args).reused ?? [];
+    if (dirs.length > 1 && !v.local && v.agent !== 'all') {
+      result.parent = parentPlan(args, tokens, v.agent, target, dirs, rootClients, read);
+    }
+    const reused = result.parent?.reused ?? rootClients;
     const duplicates = [];
     if (v.agent !== 'claude' && !reused.includes('codex')) {
-      const { bytes, active } = ancestorInfo(dirs, true);
+      const { bytes, active } = ancestorInfo(dirs, true, read);
       if (active) duplicates.push('Codex');
       const end = endOfRule(read(target, 'AGENTS.md'), v.check);
       if (end && bytes + end > limit) {
@@ -102,7 +189,7 @@ export function setupFindings(args) {
             'For a separate setup use --agent codex or --agent both with --local.') });
       }
     }
-    if (v.agent !== 'codex' && !reused.includes('claude') && ancestorInfo(dirs, false).active) {
+    if (v.agent !== 'codex' && !reused.includes('claude') && ancestorInfo(dirs, false, read).active) {
       duplicates.push('Claude Code');
     }
     if (duplicates.length) findings.push({ message:
@@ -110,5 +197,7 @@ export function setupFindings(args) {
       (v.agent === 'all' ? 'If you only need Codex and Claude Code, preview setup --agent both --dry-run from this folder.' :
         'Check the active instructions in a fresh session.') });
   } catch { /* Leave unsupported options, ambiguous paths and file errors to the installer. */ }
-  return findings;
+  return result;
 }
+
+export const setupFindings = args => setupPlan(args).findings;

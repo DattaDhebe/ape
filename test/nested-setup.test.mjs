@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { setupFindings } from '../nested-setup.mjs';
+import { setupFindings, setupPlan } from '../nested-setup.mjs';
 import { menu } from '../scripts/drive-menu.mjs';
 
 const cli = fileURLToPath(new URL('../cli.mjs', import.meta.url));
@@ -16,6 +16,8 @@ const rule = readFileSync(new URL('../profiles/coding.md', import.meta.url), 'ut
 const large = 'x'.repeat(32768);
 const budget = /default 32 KiB Codex project limit/;
 const duplicate = /ancestor already has an APE rule/;
+const receipt = '.agent-prompt-engineer.json';
+const reuse = /Reusing a verified parent folder rule for /;
 
 function project(t) {
   const temp = realpathSync(tmpdir());
@@ -59,6 +61,131 @@ test('warn in the default menu and checks while keeping all four guides and reve
   }
   assert.doesNotMatch(run(0, '--undo', '--yes'), duplicate);
   assert.deepEqual(readdirSync(child), []);
+});
+
+test('the menu, preview, install and check reuse managed guides below the root without touching any folder', async t => {
+  const { root, sub, child, put, run } = project(t);
+  const files = ['AGENTS.md', 'CLAUDE.md'];
+  for (const file of files) {
+    put(root, file, 'Keep the public API.\n');
+    put(sub, file, '\uFEFFPréserver les données.\r\n');
+    put(child, file, 'Retain this policy.\n');
+  }
+  run(0, '--target', sub, '--agent=both', '--yes');
+  const snapshot = () => [root, sub, child].map(dir => readdirSync(dir).sort().map(name =>
+    [name, files.includes(name) || name === receipt ? readFileSync(join(dir, name)) : null]));
+  const before = snapshot();
+  assert.match(await menu(cli, child, ['both']), reuse);
+  for (const action of ['--dry-run', '--yes', '--check']) {
+    const out = run(0, '--agent', 'both', action);
+    assert.match(out, /parent folder rule for codex and claude/);
+    assert.doesNotMatch(out, /ancestor already|Préserver|Retain this policy/);
+  }
+  assert.match(run(1, '--undo', '--yes'), /No recorded setup/);
+  assert.deepEqual(snapshot(), before);
+  assert.match(run(0, '--agent=all', '--dry-run'), duplicate);
+  assert.match(run(0, '--local', '--agent=both', '--yes'), duplicate);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(child, receipt))).files), files);
+  run(0, '--undo', '--yes');
+  assert.deepEqual(snapshot(), before);
+  run(0, '--target', sub, '--undo', '--yes');
+  assert.match(run(1, '--agent=both', '--check'), /Missing active/);
+});
+
+test('an intermediate import leaves Claude local and verifies every local receipt before reuse', t => {
+  const { sub, child, put, run } = project(t);
+  put(sub, 'AGENTS.md', rule);
+  put(sub, 'CLAUDE.md', '@AGENTS.md\n');
+  const output = run(0, '--agent', 'both', '--dry-run');
+  assert.match(output, /parent folder rule for codex\./);
+  assert.match(output, /Create CLAUDE.md/);
+  assert.deepEqual(readdirSync(child), []);
+  run(0, '--agent=both', '--yes');
+  assert.deepEqual(readdirSync(child).sort(), [receipt, 'CLAUDE.md']);
+  assert.match(run(0, '--agent=both', '--check'), reuse);
+  assert.match(run(0, '--agent=codex', '--check'), reuse);
+  put(child, 'CLAUDE.md', 'Edited locally\n');
+  for (const agent of ['codex', 'both']) assert.match(run(1, '--agent', agent, '--check'), /Setup changed/);
+  put(child, 'CLAUDE.md', rule + '\n');
+  run(0, '--undo', '--yes');
+  assert.deepEqual(readdirSync(child), []);
+});
+
+test('combine root and intermediate rules and only replace the agent argument in a partial plan', t => {
+  const { root, sub, child, put, run } = project(t);
+  put(root, 'AGENTS.md', rule);
+  put(sub, 'CLAUDE.md', rule);
+  assert.match(run(0, '--agent=both', '--yes'), /parent folder rule for codex and claude/);
+  assert.deepEqual(readdirSync(child), []);
+  unlinkSync(join(root, 'AGENTS.md'));
+  const target = join(child, 'both');
+  mkdirSync(target);
+  assert.match(run(0, '--target', 'both', '--agent', 'both', '--yes'), /parent folder rule for claude/);
+  assert.deepEqual(readdirSync(child), ['both']);
+  assert.deepEqual(readdirSync(target).sort(), [receipt, 'AGENTS.md']);
+  run(0, '--target=both', '--agent=both', '--check');
+  run(0, '--target=both', '--undo', '--yes');
+  assert.deepEqual(readdirSync(target), []);
+});
+
+test('require a single unambiguous intermediate rule, safe guides and complete path coverage', t => {
+  const { root, sub, child, put, git, run } = project(t);
+  const plan = (agent, ...args) => setupPlan(['--target', child, '--agent', agent, ...args]).parent;
+  for (const [agent, guide, blockers] of [
+    ['codex', 'AGENTS.md', ['.codex', 'AGENTS.override.md']],
+    ['claude', 'CLAUDE.md', ['.claude', 'CLAUDE.local.md']],
+  ]) {
+    put(sub, guide, rule);
+    assert.deepEqual(plan(agent), { reused: [agent], args: null });
+    for (const args of [['--local'], ['--undo'], ['--help'], ['--yes', '--check'], ['--check', '--check'], ['--']]) {
+      assert.equal(plan(agent, ...args), undefined);
+    }
+    for (const dir of [root, sub, child]) {
+      for (const blocker of blockers) {
+        put(dir, blocker, '');
+        assert.equal(plan(agent), undefined);
+        unlinkSync(join(dir, blocker));
+      }
+    }
+    for (const dir of [root, child]) {
+      for (const text of [rule, '~~~js', '<!--', '@elsewhere.md', '\0', Buffer.from([255])]) {
+        put(dir, guide, text);
+        assert.equal(plan(agent), undefined);
+      }
+      unlinkSync(join(dir, guide));
+    }
+    for (const text of ['Existing guide\n\n' + rule, '    ' + rule, rule + '\n\n' + rule]) {
+      put(sub, guide, text);
+      assert.equal(plan(agent), undefined);
+    }
+    put(sub, guide, 'Keep local policy.');
+    run(0, '--target', sub, '--agent', agent, '--yes');
+    assert.deepEqual(plan(agent)?.reused, [agent]);
+    const saved = readFileSync(join(sub, receipt));
+    put(sub, receipt, '{}');
+    assert.equal(plan(agent), undefined);
+    const wrongPrefix = JSON.parse(saved);
+    wrongPrefix.files[guide].bytes--; // Split inside the project text, before the separator.
+    put(sub, receipt, JSON.stringify(wrongPrefix, null, 2) + '\n');
+    assert.equal(plan(agent), undefined);
+    put(sub, receipt, saved);
+    const installed = readFileSync(join(sub, guide), 'utf8');
+    put(sub, guide, installed.replace('local', 'other'));
+    assert.equal(plan(agent), undefined);
+    put(sub, guide, installed);
+    linkSync(join(sub, guide), join(sub, 'extra'));
+    assert.equal(plan(agent), undefined);
+    unlinkSync(join(sub, 'extra'));
+    run(0, '--target', sub, '--undo', '--yes');
+    put(sub, guide, rule);
+  }
+  put(root, 'AGENTS.md', large.slice(rule.length + 2));
+  put(child, 'AGENTS.md', 'é');
+  assert.match(run(0, '--agent=codex', '--check'), reuse);
+  put(child, 'AGENTS.md', 'é!');
+  assert.match(run(1, '--agent=codex', '--yes'), budget);
+  git(child);
+  assert.equal(plan('claude'), undefined);
 });
 
 test('count UTF-8, CRLF, BOM, gaps and middle guides up to the last rule byte', t => {
