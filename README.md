@@ -33,7 +33,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#46ccda15a996ba1c0a2b06af73ac6b711309482b setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#50b4ea10529104fb3f164cd9cf9aea26daa4419a setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -44,7 +44,7 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#46ccda15a996ba1c0a2b06af73ac6b711309482b setup
+npx --ignore-scripts github:DattaDhebe/ape#50b4ea10529104fb3f164cd9cf9aea26daa4419a setup
 ```
 
 | Agent | Setup option | Project file |
@@ -86,7 +86,9 @@ Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs`
 
 </details>
 
-**Already have instructions?** Run `npx --ignore-scripts DattaDhebe/ape setup --agent both --check` in your project or replace `both` with the client you use. It flags duplicate active lines in the selected guides and their supported shared imports. It never deletes existing instructions. Check ancestor files separately.
+**Already have instructions?** Run `npx --ignore-scripts DattaDhebe/ape setup --agent both --check` in your project or replace `both` with the client you use. It flags duplicate active lines and supported shared imports. In an ordinary Git subfolder, setup also warns when a local rule could duplicate a Codex or Claude Code rule in a parent folder. It never deletes existing instructions. Other clients may use different files.
+
+**If Codex misses a rule**, check for an `AGENTS.override.md` in the same folder, even an empty one. Also check the combined size of the project guides from the Git root to your working folder. In [fresh native sessions](scripts/check-nested.mjs) the final rule fit at byte 32,768 and was cut off at 32,769. Setup checks this default budget before writing and during verification. An explicit `--local` gives a warning about the budget so you can prepare a standalone folder. Review custom settings, imports, linked worktrees and active instructions in the client itself.
 
 [Check for missing or duplicate rules](https://dattadhebe.github.io/ape/#rule-check). Select the guide your agent reads, plus `AGENTS.md` if the guide imports it. For a custom agent, select one Markdown or text file. The checker reports line numbers and reads files locally without uploading or editing them. It checks exact copies and standalone shared imports. An agent may still load different instructions because of overrides, nested directories or its settings.
 
@@ -370,7 +372,7 @@ We [checked native request assembly](scripts/check-merge.mjs) in fresh Codex and
 
 ### Single integrations and overrides
 
-**Codex overrides.** A nonempty `AGENTS.override.md` takes precedence over `AGENTS.md` in the same folder. The installer and preview warn if the override at the project root lacks the shared rule. They never edit the override. If the rules are compatible, merge the [shared line](AGENTS.md) into the override on its own line, run `--check` and start a fresh session.
+**Codex overrides.** Even a blank `AGENTS.override.md` can hide `AGENTS.md` in the same folder. The older standalone installer only checks nonempty overrides. Review any override before relying on its file check. If the rules are compatible, merge the [shared line](AGENTS.md) into the override on its own line and verify the active instructions in a fresh session. The coding setup above stops when it finds an override in the target folder.
 
 For a single integration, append one of these options to the command. Use the same option when checking.
 

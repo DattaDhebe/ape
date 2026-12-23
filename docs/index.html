@@ -77,7 +77,7 @@
         <p class="hint" id="startDestination"></p>
           <details id="rule-check">
             <summary>Check for missing or duplicate rules</summary>
-            <p id="ruleHelp" class="hint">Choose project instruction files together, including AGENTS.md if another file imports it. For a custom agent, choose one Markdown or text file.</p>
+            <p id="ruleHelp" class="hint">Select guides from the same folder together. Include AGENTS.md for imports and AGENTS.override.md for Codex, even if the override is blank. For a custom agent, choose one Markdown or text file.</p>
             <div class="ruleActions">
               <input hidden id="ruleFiles" type="file" accept=".md,.txt" multiple aria-label="Project instruction files">
               <button class="btn" type="button" id="chooseRules" aria-describedby="ruleHelp rulePrivacy">Choose files</button>
@@ -85,7 +85,7 @@
             </div>
             <p id="rulePrivacy" class="hint">Runs locally. No uploads or edits. Up to five UTF-8 files, 32 KiB each.</p>
             <div id="ruleFindings" role="status" aria-live="polite" aria-atomic="true"></div>
-            <p class="hint">The terminal’s <code>setup --check</code> also flags repeated rule lines. In a Git subfolder, choose <code>codex</code>, <code>claude</code> or <code>both</code> to <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">reuse verified root instructions</a>. Start a fresh session and check for one active copy. A parent import can be missing even if a direct rule works.</p>
+            <p class="hint">Run <code>setup --check</code> in your Git subfolder to check for duplicate rules and the default 32 KiB Codex limit across folders. Choose <code>codex</code>, <code>claude</code> or <code>both</code> to <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">reuse verified root instructions</a>. Start a fresh session and check for one active copy. A parent import can be missing even if a direct rule works.</p>
           </details>
       </div>
       <div class="practicePanel">

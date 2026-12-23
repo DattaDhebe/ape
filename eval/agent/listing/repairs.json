@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run all the project tests and confirm a failure before making any edits. Fix quilt/border.js so we can order the right number of border squares. Count each square along the outside of the rectangle once, even at the corners or when the quilt has just one row or column. Leave the dimensions unchanged. Save the fix and rerun the full project test suite.",
+    "files": {
+      "notes/pattern.md": "# Patchwork quilt\n\nThe dimensions are [rows, columns] in whole squares. Both numbers are positive. The quilt has no gaps.\n",
+      "cloth.json": "{\"color\":\"indigo\"}\n",
+      "studio.txt": "Patchwork club\n",
+      "quilt/border.js": "function solve(size) {\n  const [rows, columns] = size;\n  return 2 * rows + 2 * columns - 4;\n}\n"
+    },
+    "file": "quilt/border.js",
+    "publicTests": [
+      {"input":[1,5],"expected":5,"preserveInput":true},
+      {"input":[3,4],"expected":10,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[1,1],"expected":1,"preserveInput":true},
+      {"input":[2,1],"expected":2,"preserveInput":true},
+      {"input":[8,1],"expected":8,"preserveInput":true},
+      {"input":[1,2],"expected":2,"preserveInput":true},
+      {"input":[2,7],"expected":14,"preserveInput":true},
+      {"input":[4,2],"expected":8,"preserveInput":true},
+      {"input":[5,5],"expected":16,"preserveInput":true},
+      {"input":[12,9],"expected":38,"preserveInput":true}
+    ],
+    "reference": "function solve(size) {\n  const [rows, columns] = size;\n  if (rows === 1 || columns === 1) return rows * columns;\n  return 2 * rows + 2 * columns - 4;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please repair piano/transpose.js. Shifting the melody is turning rests into notes. Shift each note by the signed number of semitones and leave rests alone. If any shifted note goes outside the MIDI range, return an empty array for the entire melody. Keep the original input intact. Save the change and run all the project tests.",
+    "files": {
+      "guide/notes.md": "# Piano roll\n\nA melody is an array of MIDI note numbers from 0 through 127 with -1 for each rest. The shift is a whole number. Keep the notes and rests in playback order.\n",
+      "voice.json": "{\"instrument\":\"piano\"}\n",
+      "recording.txt": "Rehearsal track\n",
+      "piano/transpose.js": "function solve(part) {\n  const shifted = part.melody.map(note => note + part.shift);\n  if (shifted.some(note => note < 0 || note > 127)) return [];\n  return shifted;\n}\n"
+    },
+    "file": "piano/transpose.js",
+    "publicTests": [
+      {"input":{"melody":[60,-1,62],"shift":2},"expected":[62,-1,64],"preserveInput":true},
+      {"input":{"melody":[72,71],"shift":-3},"expected":[69,68],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"melody":[],"shift":3},"expected":[],"preserveInput":true},
+      {"input":{"melody":[-1,-1],"shift":-8},"expected":[-1,-1],"preserveInput":true},
+      {"input":{"melody":[0,2],"shift":-1},"expected":[],"preserveInput":true},
+      {"input":{"melody":[120,-1,126],"shift":2},"expected":[],"preserveInput":true},
+      {"input":{"melody":[-1,2,7],"shift":-2},"expected":[-1,0,5],"preserveInput":true},
+      {"input":{"melody":[125,-1],"shift":2},"expected":[127,-1],"preserveInput":true},
+      {"input":{"melody":[0,-1,127],"shift":0},"expected":[0,-1,127],"preserveInput":true},
+      {"input":{"melody":[-1,0],"shift":127},"expected":[-1,127],"preserveInput":true}
+    ],
+    "reference": "function solve(part) {\n  const shifted = [];\n  for (const note of part.melody) {\n    if (note === -1) {\n      shifted.push(-1);\n      continue;\n    }\n    const value = note + part.shift;\n    if (value < 0 || value > 127) return [];\n    shifted.push(value);\n  }\n  return shifted;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Run the full project test suite and check that it fails before editing. Fix referee/cards.js so it lists players sent off by either a red card or their second yellow. Return each player only once, in dismissal order. Ignore any further cards for that player. Keep the events unchanged. Save the repair and run the full test suite again.",
+    "files": {
+      "handbook/events.md": "# Match events\n\nEach pair records a positive player number and a card code, Y for yellow or R for red. Events are in chronological order for a single team in one match.\n",
+      "division.json": "{\"season\":5}\n",
+      "ground.txt": "South pitch\n",
+      "referee/cards.js": "function solve(events) {\n  const dismissed = [];\n  for (const [player, card] of events) {\n    if (card === 'R') dismissed.push(player);\n  }\n  return dismissed;\n}\n"
+    },
+    "file": "referee/cards.js",
+    "publicTests": [
+      {"input":[[7,"Y"],[2,"R"],[7,"Y"]],"expected":[2,7],"preserveInput":true},
+      {"input":[[6,"R"],[9,"Y"]],"expected":[6],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[3,"Y"],[5,"Y"]],"expected":[],"preserveInput":true},
+      {"input":[[4,"Y"],[4,"R"],[4,"R"]],"expected":[4],"preserveInput":true},
+      {"input":[[8,"R"],[8,"Y"],[8,"Y"]],"expected":[8],"preserveInput":true},
+      {"input":[[12,"Y"],[1,"Y"],[1,"Y"],[12,"Y"]],"expected":[1,12],"preserveInput":true},
+      {"input":[[2,"Y"],[2,"Y"],[2,"Y"],[2,"R"]],"expected":[2],"preserveInput":true},
+      {"input":[[17,"R"],[3,"R"],[9,"R"]],"expected":[17,3,9],"preserveInput":true},
+      {"input":[[9,"Y"],[5,"Y"],[3,"R"],[9,"R"],[5,"Y"]],"expected":[3,9,5],"preserveInput":true}
+    ],
+    "reference": "function solve(events) {\n  const warned = new Set();\n  const dismissed = [];\n  for (const [player, card] of events) {\n    if (dismissed.includes(player)) continue;\n    if (card === 'R' || warned.has(player)) dismissed.push(player);\n    else warned.add(player);\n  }\n  return dismissed;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our cycling tracker counts climbs across gaps in GPS coverage. Fix it to return the total ascent in meters. Add only the positive increases between consecutive recorded elevations. A missing reading breaks the sequence, so the next reading starts a new segment. Keep the readings intact. Save the fix and run the full project test suite.",
+    "files": {
+      "guide/logger.md": "# GPS samples\n\nThe array contains whole meters above sea level in time order. Zero and negative elevations are valid measurements. A null entry means the receiver had no fix.\n",
+      "unit.json": "{\"distance\":\"meters\"}\n",
+      "club.txt": "Sunday riders\n",
+      "cycling/ascent.js": "function solve(samples) {\n  const heights = samples.filter(n => n !== null);\n  let ascent = 0;\n  for (let i = 1; i < heights.length; i++) {\n    ascent += Math.max(0, heights[i] - heights[i - 1]);\n  }\n  return ascent;\n}\n"
+    },
+    "file": "cycling/ascent.js",
+    "publicTests": [
+      {"input":[5,7,null,12,13],"expected":3,"preserveInput":true},
+      {"input":[5,8,2,7],"expected":8,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[null],"expected":0,"preserveInput":true},
+      {"input":[null,8,10,null],"expected":2,"preserveInput":true},
+      {"input":[3,null,null,15],"expected":0,"preserveInput":true},
+      {"input":[-7,-2,0,3],"expected":10,"preserveInput":true},
+      {"input":[-1,null,0,1],"expected":1,"preserveInput":true},
+      {"input":[8,8,2,-4],"expected":0,"preserveInput":true},
+      {"input":[7,12,null,20,13,19,null,45,47],"expected":13,"preserveInput":true}
+    ],
+    "reference": "function solve(samples) {\n  let ascent = 0;\n  for (let i = 1; i < samples.length; i++) {\n    if (samples[i] === null || samples[i - 1] === null) continue;\n    ascent += Math.max(0, samples[i] - samples[i - 1]);\n  }\n  return ascent;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run all project tests and verify a failure before you edit anything. Our chess puzzle checker allows queens to attack each other diagonally. Return true only when no two queens share a row, column or diagonal. An empty board or just one queen is fine. Keep the coordinates unchanged. Save the correction and rerun all project tests.",
+    "files": {
+      "rules/squares.md": "# Queens puzzle\n\nEach queen occupies a square [row, column] with whole numbers from 1 to 8. The board has no other pieces. Reject two queens placed on the same square.\n",
+      "board.json": "{\"material\":\"walnut\"}\n",
+      "club.txt": "Tuesday puzzles\n",
+      "chess/queens.js": "function solve(queens) {\n  const rows = new Set(queens.map(q => q[0]));\n  const columns = new Set(queens.map(q => q[1]));\n  return rows.size === queens.length && columns.size === queens.length;\n}\n"
+    },
+    "file": "chess/queens.js",
+    "publicTests": [
+      {"input":[[2,4],[5,7]],"expected":false,"preserveInput":true},
+      {"input":[[1,2],[2,4],[3,1],[4,3]],"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":true,"preserveInput":true},
+      {"input":[[3,5]],"expected":true,"preserveInput":true},
+      {"input":[[2,2],[2,8]],"expected":false,"preserveInput":true},
+      {"input":[[8,3],[3,3]],"expected":false,"preserveInput":true},
+      {"input":[[1,8],[8,1]],"expected":false,"preserveInput":true},
+      {"input":[[5,3],[5,3]],"expected":false,"preserveInput":true},
+      {"input":[[1,2],[2,4],[4,5]],"expected":false,"preserveInput":true},
+      {"input":[[1,1],[2,5],[3,8],[4,6],[5,3],[6,7],[7,2],[8,4]],"expected":true,"preserveInput":true}
+    ],
+    "reference": "function solve(queens) {\n  for (let i = 0; i < queens.length; i++) {\n    const [row, column] = queens[i];\n    for (let j = 0; j < i; j++) {\n      const [r, c] = queens[j];\n      if (row === r || column === c || Math.abs(row - r) === Math.abs(column - c)) return false;\n    }\n  }\n  return true;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our robot log reports a return to the dock only when the route ends there. Fix it to return the number of steps taken when the robot first gets back to its starting point, even if it leaves again. Return zero if it never gets back after moving. Keep the route unchanged. Save the fix and run the full project test suite.",
+    "files": {
+      "manual/moves.md": "# Test floor\n\nA route is a string of unit moves on an open square grid. N moves north, S south, E east and W west. The robot begins at its dock.\n",
+      "dock.json": "{\"zone\":\"blue\"}\n",
+      "shift.txt": "Morning run\n",
+      "robot/return.js": "function solve(route) {\n  let x = 0, y = 0;\n  for (const move of route) {\n    if (move === 'N') y++;\n    if (move === 'S') y--;\n    if (move === 'E') x++;\n    if (move === 'W') x--;\n  }\n  return x === 0 && y === 0 ? route.length : 0;\n}\n"
+    },
+    "file": "robot/return.js",
+    "publicTests": [
+      {"input":"NESWN","expected":4,"preserveInput":true},
+      {"input":"NNE","expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":0,"preserveInput":true},
+      {"input":"N","expected":0,"preserveInput":true},
+      {"input":"SN","expected":2,"preserveInput":true},
+      {"input":"WEEW","expected":2,"preserveInput":true},
+      {"input":"NNSSW","expected":4,"preserveInput":true},
+      {"input":"ENWSENWS","expected":4,"preserveInput":true},
+      {"input":"NEEWS","expected":0,"preserveInput":true},
+      {"input":"WWNSSEEN","expected":8,"preserveInput":true}
+    ],
+    "reference": "function solve(route) {\n  let x = 0, y = 0;\n  for (let i = 0; i < route.length; i++) {\n    const move = route[i];\n    if (move === 'N') y++;\n    if (move === 'S') y--;\n    if (move === 'E') x++;\n    if (move === 'W') x--;\n    if (x === 0 && y === 0) return i + 1;\n  }\n  return 0;\n}\n"
+  }
+]

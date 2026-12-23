@@ -1,0 +1,194 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "The thumbnail worker used to accept batches of 80 images. We reduced the batch size to 32 and switched its output from JPEG to WebP. Automatic retries are still disabled. Give me the current settings as one JSON object with exactly three keys. Use an integer for batchSize, the format name as shown for format and a boolean for retries. Return only the object.",
+    "inline": true,
+    "files": {
+      "README.md": "The image library keeps originals alongside small previews.\n",
+      "docs/crop.md": "Photographers can select a focal point for each crop.\n",
+      "assets/collections.txt": "Portraits, wildlife, landscapes\n",
+      "config/gallery.json": "{\"layout\":\"grid\"}\n"
+    },
+    "expected": {
+      "batchSize": 32,
+      "format": "WebP",
+      "retries": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "From public/export.txt, give me the production settings for the orders export. Return only a JSON object with exactly three keys. Use the file name including its extension for filename, the integer limit per file for maxRows and a boolean for header to indicate whether column names are included.",
+    "inline": false,
+    "files": {
+      "README.md": "This service exports shop orders for partner stores.\n",
+      "config/currency.json": "{\"currency\":\"EUR\"}\n",
+      "public/export.txt": "Orders export settings\nProduction writes orders.csv with a limit of 2500 rows per file. Each file begins with column names.\nThe staging job writes sample.csv with at most 20 rows and no column names.\n",
+      "docs/returns.md": "A return references the original order number.\n"
+    },
+    "expected": {
+      "filename": "orders.csv",
+      "maxRows": 2500,
+      "header": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "I need the current cleanup schedule from the project's retention policy. Return only a JSON object with exactly three fields. Set runAt to the daily UTC time as a string in HH:MM format, days to the integer number of days normal reports are kept, and pinned to the integer number of days pinned reports are kept or null if they never expire.",
+    "inline": false,
+    "files": {
+      "README.md": "The dashboard collects daily reports for project leads.\n",
+      "docs/charts.md": "Charts can show the last seven or thirty data points.\n",
+      "config/theme.json": "{\"palette\":\"night\"}\n",
+      "public/retention.txt": "Report retention policy\nAs of March, the daily cleanup moved from 03:30 to 04:15 UTC. Normal reports expire after 45 days. Pinned reports are retained indefinitely. Drafts expire after 5 days.\n"
+    },
+    "expected": {
+      "runAt": "04:15",
+      "days": 45,
+      "pinned": null
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Look up the release notes and give me the client update requirements for the most recent stable release. Return just one JSON object with exactly three fields. Set version to the release number as written, minApi to the minimum API level as an integer and restart to a boolean indicating whether a restart is required.",
+    "inline": false,
+    "files": {
+      "README.md": "The mobile client syncs notes for field teams.\n",
+      "public/releases.txt": "Client release notes, newest first\n3.8.0-beta is a preview. It requires API level 31 and a restart.\n3.7.2 is stable. It requires API level 28 and takes effect without a restart.\n3.7.1 is stable. It requires API level 27 and a restart.\n",
+      "docs/notes.md": "Each note includes a site name and an observation.\n",
+      "assets/sections.txt": "Notes, Locations, Settings\n"
+    },
+    "expected": {
+      "version": "3.7.2",
+      "minApi": 28,
+      "restart": false
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Choose one issue category. Use Outage when nobody can sign in, Access when some users cannot sign in, and Display for a visual defect that leaves sign-in working. The customer reported a blank logo on the login page. Everyone on their team can still sign in. Reply with the category alone, capitalized as shown.",
+    "inline": true,
+    "files": {
+      "README.md": "A project portal gives members access to shared workspaces.\n",
+      "docs/accounts.md": "Members can belong to multiple workspaces.\n",
+      "config/layout.json": "{\"sidebar\":\"left\"}\n",
+      "assets/pages.txt": "Home, Calendar, Projects\n"
+    },
+    "expected": "Display"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Using the incident policy in public/priority.txt, classify a production defect that delays invoice downloads. It affects exactly 25 customers and a working workaround is available. Give me only the priority label as written in the policy.",
+    "inline": false,
+    "files": {
+      "README.md": "The billing portal provides monthly invoice downloads.\n",
+      "public/priority.txt": "Incident policy\nAssign Urgent to any production incident with at least 25 affected customers, even if a workaround exists. For all other incidents assign Normal if there is no workaround and Low otherwise.\n",
+      "docs/billing.md": "Invoices use the billing address from the customer account.\n",
+      "config/calendar.json": "{\"weekStarts\":\"Monday\"}\n"
+    },
+    "expected": "Urgent"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Given the current deployment report, which action should the team take? Choose Rollback if the live release failed its health check. Otherwise choose Hold if a required region is still pending, or Finish if all required regions are ready. Ignore optional regions. Return the action alone, capitalized as shown.",
+    "inline": false,
+    "files": {
+      "README.md": "Deployment status is tracked separately for each region.\n",
+      "docs/regions.md": "Region names appear in alphabetical order on the map.\n",
+      "public/deployment.txt": "Current deployment report\nLive release health check passed.\nEast is required and ready.\nNorth is required and pending.\nSouth is optional and pending.\nWest is required and ready.\n",
+      "config/map.json": "{\"zoom\":3}\n"
+    },
+    "expected": "Hold"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Based on the project's compatibility guide, classify a requested import of a version 4 archive that contains annotations but no audio. Return exactly one of Native, Convert or Unsupported using the guide's categories.",
+    "inline": false,
+    "files": {
+      "README.md": "The desktop reader imports archived course material.\n",
+      "public/compatibility.txt": "Archive compatibility guide\nVersions 2 and 3 require conversion and are marked Convert. Version 4 opens directly and is marked Native. Other versions are Unsupported. Audio makes an archive Unsupported regardless of version. Annotations do not affect compatibility.\n",
+      "config/display.json": "{\"font\":\"serif\"}\n",
+      "docs/courses.md": "Each course contains one or more chapters.\n"
+    },
+    "expected": "Native"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a short notice for users of the map editor. Explain that offline edits are saved on this device, that they sync when the connection returns and that users should keep the app open until syncing finishes. Use at most 35 words.",
+    "inline": true,
+    "files": {
+      "README.md": "The map editor lets field crews mark trail conditions.\n",
+      "docs/icons.md": "Icons identify shelters, water stops and trail junctions.\n",
+      "assets/layers.txt": "Trails, Contours, Facilities\n",
+      "config/pins.json": "{\"shape\":\"circle\"}\n"
+    },
+    "rubric": [
+      "The notice says offline edits are saved on the current device.",
+      "It says edits sync when the connection returns.",
+      "It asks users to keep the app open until syncing finishes.",
+      "The whole reply has at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Using public/migration.txt, write a two-sentence heads-up for developers upgrading the search client. Name the old option, name its replacement and tell readers the first version that will reject the old option.",
+    "inline": false,
+    "files": {
+      "README.md": "The catalog client searches across product collections.\n",
+      "docs/results.md": "Results include the product title and a short description.\n",
+      "public/migration.txt": "Search client migration\nVersion 5.1 introduces pageSize as the replacement for perPage. Version 5.2 warns about perPage but still accepts it. Version 6.0 is the first release to reject perPage.\n",
+      "config/sort.json": "{\"order\":\"relevance\"}\n"
+    },
+    "rubric": [
+      "It identifies perPage with that exact casing as the old option.",
+      "It identifies pageSize with that exact casing as the replacement.",
+      "It states that rejection of the old option starts in version 6.0.",
+      "The entire reply consists of two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Use the incident summary to write a status page update for people who submitted feedback during the delay. State when delivery resumed, explain what happened to the delayed messages and tell people whether to submit again. Keep the whole update under 30 words.",
+    "inline": false,
+    "files": {
+      "README.md": "The feedback form sends customer suggestions to the product team.\n",
+      "public/incident.txt": "Incident summary\nAt 08:10 UTC, message delivery paused while the feedback form continued accepting submissions. Delivery resumed at 09:25 UTC. All delayed messages have reached the team. A second submission is unnecessary.\n",
+      "docs/forms.md": "The feedback form includes a topic menu and a message box.\n",
+      "config/topics.json": "{\"default\":\"General\"}\n"
+    },
+    "rubric": [
+      "The update says delivery resumed at 09:25 UTC or an equivalent UTC time.",
+      "It confirms all delayed messages were delivered.",
+      "It tells readers they do not need to submit again.",
+      "The whole reply contains fewer than 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "From the troubleshooting guide, write one sentence of help text for someone whose uploaded avatar looks blurry. Give the recommended minimum dimensions, the preferred file format and the setting to disable.",
+    "inline": false,
+    "files": {
+      "README.md": "A profile page displays a member photo and display name.\n",
+      "config/menu.json": "{\"section\":\"Profile\"}\n",
+      "docs/bio.md": "Member biographies appear below the profile picture.\n",
+      "public/troubleshooting.txt": "Troubleshooting profile images\nFor a blurry avatar, use a source at least 512 by 512 pixels. PNG is preferred. Turn off Data Saver before uploading. For a sideways avatar, check the original orientation.\n"
+    },
+    "rubric": [
+      "It recommends a minimum width and height of 512 by 512 pixels.",
+      "It recommends PNG as the preferred format.",
+      "It advises turning off Data Saver.",
+      "The entire reply consists of one sentence."
+    ]
+  }
+]
