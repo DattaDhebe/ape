@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run all project tests and confirm a failure before editing. Our contest certificates say 11st. Fix awards/place.js to format each place as a number with its English suffix. Endings of 11, 12 and 13 always take th. Otherwise use st for a final 1, nd for 2, rd for 3 and th for everything else. Leave the input unchanged. Save the fix and run all project tests again.",
+    "files": {
+      "README.md": "# Contest certificates\n\nThe printer passes one positive integer place at a time. The place label uses plain digits with the suffix attached directly.\n",
+      "public/ceremony.txt": "Awards Ceremony\n\nMedals will be presented in the main hall after the final round.\n",
+      "public/photos.txt": "Team Photos\n\nGroups can book a photo slot at the welcome desk.\n",
+      "awards/place.js": "function solve(place) {\n  const suffix = { 1: 'st', 2: 'nd', 3: 'rd' };\n  return place + (suffix[place % 10] || 'th');\n}\n"
+    },
+    "file": "awards/place.js",
+    "publicTests": [
+      {"input":11,"expected":"11th","preserveInput":true},
+      {"input":2,"expected":"2nd","preserveInput":true}
+    ],
+    "tests": [
+      {"input":1,"expected":"1st","preserveInput":true},
+      {"input":3,"expected":"3rd","preserveInput":true},
+      {"input":4,"expected":"4th","preserveInput":true},
+      {"input":20,"expected":"20th","preserveInput":true},
+      {"input":12,"expected":"12th","preserveInput":true},
+      {"input":113,"expected":"113th","preserveInput":true},
+      {"input":121,"expected":"121st","preserveInput":true},
+      {"input":1011,"expected":"1011th","preserveInput":true}
+    ],
+    "reference": "function solve(place) {\n  const ending = place % 100;\n  if (ending >= 11 && ending <= 13) return place + 'th';\n  const suffix = { 1: 'st', 2: 'nd', 3: 'rd' };\n  return place + (suffix[place % 10] || 'th');\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix display/aspect.js. Our video inspector shows the raw pixel dimensions where it should show the aspect ratio. Return the width and height as a pair of positive integers reduced to lowest terms, in that order. Keep the input pair intact. Save the change, then run all project tests.",
+    "files": {
+      "README.md": "# Video inspector\n\nEach clip supplies [width, height] in whole pixels. Both dimensions are between 1 and 16384. The player supports portrait and landscape clips.\n",
+      "public/studio.txt": "Studio Access\n\nThe editing booths are on the second floor opposite the sound desk.\n",
+      "public/screenings.txt": "Weekend Screenings\n\nThe Saturday program opens with a selection of short films.\n",
+      "display/aspect.js": "function solve(size) {\n  const [width, height] = size;\n  return [width, height];\n}\n"
+    },
+    "file": "display/aspect.js",
+    "publicTests": [
+      {"input":[1920,1080],"expected":[16,9],"preserveInput":true},
+      {"input":[5,3],"expected":[5,3],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[512,512],"expected":[1,1],"preserveInput":true},
+      {"input":[720,1280],"expected":[9,16],"preserveInput":true},
+      {"input":[800,600],"expected":[4,3],"preserveInput":true},
+      {"input":[1,7],"expected":[1,7],"preserveInput":true},
+      {"input":[360,60],"expected":[6,1],"preserveInput":true},
+      {"input":[63,105],"expected":[3,5],"preserveInput":true},
+      {"input":[1001,1000],"expected":[1001,1000],"preserveInput":true},
+      {"input":[4096,2160],"expected":[256,135],"preserveInput":true}
+    ],
+    "reference": "function solve(size) {\n  const [width, height] = size;\n  let a = width;\n  let b = height;\n  while (b) [a, b] = [b, a % b];\n  return [width / a, height / a];\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Before making any edits, run all project tests and confirm that a test fails. Fix proofs/pages.js so our print dialog shortens each run of two or more consecutive page numbers to a range like 2-4. Keep single pages as numbers in the same string. Separate entries with a comma and one space. An empty selection should give an empty string. Leave the sorted list unchanged. Save the fix and rerun the full project test suite.",
+    "files": {
+      "README.md": "# Proof copies\n\nThe page picker supplies a list of unique positive integers in increasing order. The summary appears on a single line above the print button.\n",
+      "public/samples.txt": "Paper Samples\n\nThe front counter has a swatch book of recycled and coated stock.\n",
+      "public/pickup.txt": "Order Collection\n\nFinished orders are held at the rear counter for seven days.\n",
+      "proofs/pages.js": "function solve(pages) {\n  return pages.join(', ');\n}\n"
+    },
+    "file": "proofs/pages.js",
+    "publicTests": [
+      {"input":[2,3,4,8],"expected":"2-4, 8","preserveInput":true},
+      {"input":[1,5],"expected":"1, 5","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":"","preserveInput":true},
+      {"input":[9],"expected":"9","preserveInput":true},
+      {"input":[6,7],"expected":"6-7","preserveInput":true},
+      {"input":[1,3,4,8,9],"expected":"1, 3-4, 8-9","preserveInput":true},
+      {"input":[8,9,10,11,12],"expected":"8-12","preserveInput":true},
+      {"input":[2,4,6,8],"expected":"2, 4, 6, 8","preserveInput":true},
+      {"input":[1,2,5,6,7,12],"expected":"1-2, 5-7, 12","preserveInput":true},
+      {"input":[97,99,100,101],"expected":"97, 99-101","preserveInput":true}
+    ],
+    "reference": "function solve(pages) {\n  const entries = [];\n  for (let i = 0; i < pages.length; i++) {\n    const first = pages[i];\n    while (pages[i + 1] === pages[i] + 1) i++;\n    entries.push(first === pages[i] ? String(first) : first + '-' + pages[i]);\n  }\n  return entries.join(', ');\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our thermostat simulator switches the heater off too soon. It starts off, turns on at 18 degrees or below and turns off at 21 degrees or above. Between those thresholds it should keep its previous state. Fix the simulator to return one boolean per reading in order, true when the heater is on after that reading. Preserve the readings. After saving the repair, run all project tests.",
+    "files": {
+      "README.md": "# Thermostat simulator\n\nEach run receives a list of whole temperatures in degrees Celsius, earliest first. The room can be below freezing at startup.\n",
+      "public/tour.txt": "Workshop Tours\n\nTours of the demonstration rooms start at the lift on the ground floor.\n",
+      "public/lockers.txt": "Visitor Lockers\n\nSmall lockers are available beside reception during opening hours.\n",
+      "climate/heater.js": "function solve(readings) {\n  return readings.map(value => value <= 18);\n}\n"
+    },
+    "file": "climate/heater.js",
+    "publicTests": [
+      {"input":[16,19,22],"expected":[true,true,false],"preserveInput":true},
+      {"input":[23,17,21],"expected":[false,true,false],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[19,20],"expected":[false,false],"preserveInput":true},
+      {"input":[18],"expected":[true],"preserveInput":true},
+      {"input":[18,20,19,21],"expected":[true,true,true,false],"preserveInput":true},
+      {"input":[17,21,20,18,19],"expected":[true,false,false,true,true],"preserveInput":true},
+      {"input":[21,21,18,18],"expected":[false,false,true,true],"preserveInput":true},
+      {"input":[-2,0,20,23],"expected":[true,true,true,false],"preserveInput":true},
+      {"input":[22,17,20,22,19,15,20],"expected":[false,true,true,false,false,true,true],"preserveInput":true}
+    ],
+    "reference": "function solve(readings) {\n  let on = false;\n  return readings.map(value => {\n    if (value <= 18) on = true;\n    if (value >= 21) on = false;\n    return on;\n  });\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run the full project test suite and confirm a failure before changing anything. Our three for two offer depends on the order we scan the books. Fix the discount calculation by grouping prices from highest to lowest in threes. Give the cheapest book in each complete group away free. Return the total discount in cents, with no discount for leftover books. Keep the original prices in scan order. Save the fix and run all project tests again.",
+    "files": {
+      "README.md": "# Bookshop till\n\nPrices are nonnegative whole cents. The input contains one price per book, including multiple copies of a title. Every book qualifies for the offer.\n",
+      "public/readings.txt": "Evening Readings\n\nLocal authors read from new releases in the upstairs lounge on Fridays.\n",
+      "public/returns.txt": "Book Returns\n\nBring your receipt to the service desk for an exchange.\n",
+      "books/discount.js": "function solve(prices) {\n  let discount = 0;\n  for (let i = 2; i < prices.length; i += 3) {\n    discount += prices[i];\n  }\n  return discount;\n}\n"
+    },
+    "file": "books/discount.js",
+    "publicTests": [
+      {"input":[300,500,800,200],"expected":300,"preserveInput":true},
+      {"input":[900,600,400],"expected":400,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[1200,1100],"expected":0,"preserveInput":true},
+      {"input":[900,900,900,900,900],"expected":900,"preserveInput":true},
+      {"input":[0,950,1200],"expected":0,"preserveInput":true},
+      {"input":[1000,99,950,200,500,750],"expected":849,"preserveInput":true},
+      {"input":[300,600,100,400,200,500,50],"expected":500,"preserveInput":true},
+      {"input":[1200,300,200,1200,100,800,800,300,600],"expected":1200,"preserveInput":true},
+      {"input":[450,500,450,450,450,450],"expected":900,"preserveInput":true}
+    ],
+    "reference": "function solve(prices) {\n  const sorted = [...prices].sort((a, b) => b - a);\n  let discount = 0;\n  for (let i = 2; i < sorted.length; i += 3) {\n    discount += sorted[i];\n  }\n  return discount;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The motion editor freezes between keyframes. Please fix the position preview so that each gap of nulls is filled with evenly spaced steps from the preceding known position to the next known position. Keep every known value in its original frame. Return the completed array without changing the input. Save the repair, then run all project tests.",
+    "files": {
+      "README.md": "# Motion preview\n\nThe array gives the position at each frame. A number marks a keyframe and null marks a gap. Every nonempty clip starts and ends with a keyframe. Fractional positions are valid.\n",
+      "public/showcase.txt": "Student Showcase\n\nSelected clips play in a loop on the lobby screen throughout the exhibition.\n",
+      "public/credits.txt": "Production Credits\n\nThe media club recorded the music at the campus studio.\n",
+      "motion/positions.js": "function solve(frames) {\n  const result = [...frames];\n  for (let i = 1; i < frames.length; i++) {\n    if (frames[i] === null) result[i] = result[i - 1];\n  }\n  return result;\n}\n"
+    },
+    "file": "motion/positions.js",
+    "publicTests": [
+      {"input":[2,null,6],"expected":[2,4,6],"preserveInput":true},
+      {"input":[1,3,4],"expected":[1,3,4],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[0],"preserveInput":true},
+      {"input":[10,null,null,1],"expected":[10,7,4,1],"preserveInput":true},
+      {"input":[-2,null,0,null,4],"expected":[-2,-1,0,2,4],"preserveInput":true},
+      {"input":[0,null,3],"expected":[0,1.5,3],"preserveInput":true},
+      {"input":[5,null,null,5],"expected":[5,5,5,5],"preserveInput":true},
+      {"input":[1,4,null,0,2,null,null,8],"expected":[1,4,2,0,2,4,6,8],"preserveInput":true},
+      {"input":[-1,null,null,null,0],"expected":[-1,-0.75,-0.5,-0.25,0],"preserveInput":true}
+    ],
+    "reference": "function solve(frames) {\n  const result = [...frames];\n  let start = 0;\n  for (let end = 1; end < frames.length; end++) {\n    if (frames[end] === null) continue;\n    const step = (frames[end] - frames[start]) / (end - start);\n    for (let i = start + 1; i < end; i++) {\n      result[i] = frames[start] + step * (i - start);\n    }\n    start = end;\n  }\n  return result;\n}\n"
+  }
+]

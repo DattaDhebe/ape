@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "The streetlight crew changed two bulbs on Mimosa Drive and left the pole in place. They also fitted a new pole and one bulb on Flint Street. I need the Mimosa Drive record alone as plain JSON. The object should contain just street (full street name as a string), bulbs (integer count replaced) and newPole (boolean indicating whether they replaced the pole).",
+    "inline": true,
+    "files": {
+      "README.md": "The street lighting office keeps a record of completed work on each street.\n",
+      "public/lamp-inspections.txt": "Lamp inspection rounds\nOn Tuesday the crew checked nine lamps on Mimosa Drive and six on Flint Street.\n",
+      "docs/crews.md": "The day crew handles work that requires a lift.\n",
+      "public/lamp-requests.txt": "Lamp inspection requests\nResidents flagged three flickering lights on Mimosa Drive. One resident also asked for a taller pole.\n"
+    },
+    "expected": {
+      "street": "Mimosa Drive",
+      "bulbs": 2,
+      "newPole": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "Can you turn the result for lot 81 in public/auction-evening.txt into a JSON record for the auctioneer? Use paddle for the winning paddle number as a string including any leading zeros, hammer for the sale price in whole dollars before fees and remote for a boolean indicating a winning bid by phone or online. Send just that three-field object.",
+    "inline": false,
+    "source": "public/auction-evening.txt",
+    "files": {
+      "public/auction-morning.txt": "Morning auction results\nLot 81, brass compass. Online paddle 014 bid $320. Floor paddle 038 won at $340 before fees.\n",
+      "README.md": "The auction house numbers lots separately for each session.\n",
+      "public/auction-evening.txt": "Evening auction results\nLot 80, brooch. Floor paddle 067 won at $680.\nLot 81, silver tray. Floor paddle 109 stopped at $700. The hammer fell at $740 for phone bidder 052. The buyer paid $814 with fees.\n",
+      "docs/seating.md": "Bidders in the room raise a numbered paddle.\n"
+    },
+    "expected": {
+      "paddle": "052",
+      "hammer": 740,
+      "remote": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "I'm filling in the round three draw for Oakridge. According to Junior Debate Pairings, who are they facing, in which room, and who's the reserve judge? Reply in JSON alone with these three keys only. Put the other school's name in opponent as text, the room number in room as an integer and the reserve judge's name in reserve as text or null if unassigned.",
+    "inline": false,
+    "source": "public/debate-junior.txt",
+    "files": {
+      "docs/scoring.md": "The presiding judge collects the ballots after each debate.\n",
+      "public/debate-senior.txt": "Senior Debate Pairings\nRound three. Oakridge faces Brentwood in room 203. Jo Mills presides and Sasha Quinn is the reserve judge.\n",
+      "README.md": "Each school may enter a junior and a senior team.\n",
+      "public/debate-junior.txt": "Junior Debate Pairings\nRound two. Oakridge faced Eastmere in room 106 with reserve judge Ren Cole.\nRound three. Oakridge faces Fellbrook in room 112. Imran Gill presides. The reserve judge slot is vacant for this match.\n"
+    },
+    "expected": {
+      "opponent": "Fellbrook",
+      "room": 112,
+      "reserve": null
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "What goes on the work order for a west window on the mezzanine? Take the blind details from Atrium Blinds Specification. My form accepts a single JSON object and nothing else. Its only fields are fabric (shade name as printed, string), dropCm (finished drop in centimetres, integer) and motorized (boolean).",
+    "inline": false,
+    "source": "public/blinds-atrium.txt",
+    "files": {
+      "public/blinds-atrium.txt": "Atrium Blinds Specification\nWest windows take motorized blinds in Pebble Grey with a finished drop of 260 cm. East windows take manual blinds in Soft White with a drop of 225 cm.\nOn the mezzanine, shorten the finished drop to 185 cm on both sides. Keep the fabric and controls for that side.\n",
+      "docs/swatches.md": "The installer keeps fabric samples in the site office.\n",
+      "public/blinds-annex.txt": "Annex Blinds Specification\nUse manual blinds in Sandstone for all west windows. The finished drop is 210 cm on the mezzanine and 250 cm elsewhere.\n",
+      "README.md": "The renovation covers the atrium and the annex.\n"
+    },
+    "expected": {
+      "fabric": "Pebble Grey",
+      "dropCm": 185,
+      "motorized": true
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Our treasure hunt scores each clue as Gold for a correct answer without hints, Silver for a correct answer after a hint, or Miss for a wrong answer. Only hints opened before submission count. Team Finch submitted the correct answer to the last clue before opening its only hint. Which score goes on the board? Just the score name, with the same capitalization.",
+    "inline": true,
+    "files": {
+      "public/hunt-practice.txt": "Treasure hunt practice\nTeams can rehearse on three sample clues. Practice hints open automatically after one minute.\n",
+      "README.md": "Each team uses one shared answer sheet.\n",
+      "docs/maps.md": "The map covers both sides of the river.\n",
+      "public/hunt-finals.txt": "Treasure hunt finals\nThe finals use eight clues. Teams may tackle them in any order and compare solutions after submitting.\n"
+    },
+    "expected": "Gold"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Two bowling teams just finished a tied game on lanes 7 and 8. It's their second game against each other tonight. What should I mark on the rotation card according to public/lanes-league.txt? Give me the exact action word alone.",
+    "inline": false,
+    "source": "public/lanes-league.txt",
+    "files": {
+      "README.md": "The bowling hall runs both league and social evenings.\n",
+      "public/lanes-league.txt": "League lane rotation\nFor a tie in the first game between two teams, mark Stay. After any second game between the same teams, mark Redraw, even for a tie. For all other results mark Swap.\n",
+      "public/lanes-social.txt": "Social lane rotation\nMark Stay after any tie, regardless of game number. Mark Swap after a win. Mark Redraw when new players join.\n",
+      "docs/shoes.md": "The front desk issues rental shoes in exchange for a token.\n"
+    },
+    "expected": "Redraw"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "A client wants a shampoo and a trim of just her fringe. She'll let her hair dry naturally. Which service from the Weekday Salon Menu covers that visit? Answer with the service name only, exactly as it appears.",
+    "inline": false,
+    "source": "public/salon-weekday.txt",
+    "files": {
+      "public/salon-weekend.txt": "Weekend Salon Menu\nFringe covers any fringe trim, including a shampoo on request. All other cuts come under Restyle. A blowout alone counts as Finish.\n",
+      "docs/products.md": "Guests can choose a scented or unscented shampoo.\n",
+      "README.md": "The salon groups appointments by the services requested.\n",
+      "public/salon-weekday.txt": "Weekday Salon Menu\nFringe covers a dry fringe trim only. Use Refresh for a shampoo with any trim, including a fringe trim. Upgrade to Complete if the client adds a blowout. A shampoo alone is Wash.\n"
+    },
+    "expected": "Refresh"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "We're placing a bonded pair of rabbits together for six nights. One is an adult and one is a juvenile. Based on Rabbit Foster Homes, which household can take them? Respond with one surname and no other text.",
+    "inline": false,
+    "source": "public/foster-rabbits.txt",
+    "files": {
+      "docs/bedding.md": "The coordinator supplies bedding for each placement.\n",
+      "public/foster-rabbits.txt": "Rabbit Foster Homes\nThe Bell household takes single rabbits of any age. The Nair household takes bonded adult pairs only, for up to ten nights. The Voss household accepts bonded pairs of any age mix for at most six nights. The Khan household accepts mixed-age pairs for stays of seven nights or more.\n",
+      "README.md": "The foster network tracks available homes separately for each species.\n",
+      "public/foster-guinea-pigs.txt": "Guinea Pig Foster Homes\nBell accepts pairs of any age for up to a week. Nair takes single adults. Voss and Khan have no space for guinea pigs this month.\n"
+    },
+    "expected": "Voss"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "I need a sign for the office thermostat while the wall is being painted. Ask colleagues to leave the dial alone, explain that reception can adjust the temperature and say the dial will be back in use on Thursday morning. I have space for 24 words at most.",
+    "inline": true,
+    "files": {
+      "README.md": "Staff share the main office and two meeting rooms.\n",
+      "public/painting-hall.txt": "Hall painting schedule\nThe painters will finish the stairwell on Tuesday. The handrails will dry overnight.\n",
+      "public/painting-lobby.txt": "Lobby painting schedule\nThe painters will work behind the reception desk on Friday afternoon. Staff will move the chairs before lunch.\n",
+      "docs/finish.md": "The decorators chose a washable finish for the walls.\n"
+    },
+    "rubric": [
+      "The sign asks colleagues to leave the thermostat dial untouched.",
+      "It identifies reception as able to adjust the temperature.",
+      "It says the dial can be used again on Thursday morning.",
+      "Counting words separated by whitespace, the response has 24 words or fewer."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Our trophy engraver needs a reply from a doubles champion. Draft the text message we should send the champion using public/trophy-doubles.txt. Ask for the names in the required order, specify how to separate them and give the deadline. Make it two sentences.",
+    "inline": false,
+    "source": "public/trophy-doubles.txt",
+    "files": {
+      "public/trophy-singles.txt": "Singles trophy engraving\nThe winner should send a full name and club name separated by a comma. Replies are due by noon on Wednesday.\n",
+      "docs/display.md": "The club displays the trophies above the honours board.\n",
+      "public/trophy-doubles.txt": "Doubles trophy engraving\nFor the plate, request both players' full names with the captain first. Separate the names with a slash. The engraver needs the reply by 4 pm on Tuesday. Winners can collect their trophies on Friday.\n",
+      "README.md": "The racquet club awards separate trophies for singles and doubles.\n"
+    },
+    "rubric": [
+      "It asks for both players' full names with the captain's name first.",
+      "It requests a slash (/) between the names.",
+      "It gives Tuesday at 4 pm as the deadline for replying.",
+      "The message contains exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Parents have asked what will be different at the planetarium's quiet show. Turn the Quiet Show Notes into three bullets for families, one each on lighting, sound and leaving early. Leave out any introduction or closing.",
+    "inline": false,
+    "source": "public/show-quiet.txt",
+    "files": {
+      "public/show-quiet.txt": "Quiet Show Notes\nDuring the star tour the aisle lights stay on. We play the soundtrack at half the usual volume. Families may leave at any time through the blue door. The red door is for staff.\n",
+      "README.md": "The planetarium offers several versions of its star tour.\n",
+      "docs/seats.md": "Rows follow the curve of the dome.\n",
+      "public/show-standard.txt": "Standard Show Notes\nThe aisle lights dim after the introduction. We play the soundtrack at full volume. For an early exit, ask the usher by the silver door.\n"
+    },
+    "rubric": [
+      "One bullet says the aisle lights stay on during the show.",
+      "One bullet says the soundtrack plays at half its usual volume.",
+      "One bullet tells families they may leave at any time through the blue door.",
+      "The response consists solely of three bullet points."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "What should I text the party host who's taking down our rented balloon arch? Cover what to do with the balloons, which parts we need back and who handles the return trip, as laid out in Balloon Arch Returns. Keep the message under 32 words.",
+    "inline": false,
+    "source": "public/returns-arch.txt",
+    "files": {
+      "README.md": "The party shop rents reusable supports for balloon displays.\n",
+      "public/returns-tower.txt": "Balloon Tower Returns\nKeep the balloons attached. The host brings the complete tower and its base to the shop the following day.\n",
+      "docs/colours.md": "Customers can choose up to four colours for each display.\n",
+      "public/returns-arch.txt": "Balloon Arch Returns\nHosts remove and discard the balloons. We need the metal frame and both weights back. The shop driver collects those parts from the host. Fabric ribbons are a gift.\n"
+    },
+    "rubric": [
+      "It tells the host to remove and discard the balloons.",
+      "It names the metal frame and both weights as the parts to return.",
+      "It says the shop driver will collect the parts from the host.",
+      "The text contains at most 31 words when split on whitespace."
+    ]
+  }
+]
