@@ -22,6 +22,8 @@
     "profiles/sample-reporter.mjs",
     "profiles/repair-checks.mjs",
     "profiles/repair-feedback.mjs",
+    "profiles/repair-example.mjs",
+    "profiles/repair-turn.mjs",
     "profiles/test-request.mjs",
     "profiles/verified-save.mjs",
     "reporter-setup.mjs",

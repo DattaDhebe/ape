@@ -120,9 +120,19 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-recov
 
 The preview shows one reminder when a save fails to increase the number of tests passing. [Try it in an MCP client](examples/repair-host.md#try-a-recovery-reminder). It leaves retries available and runs no additional tests. In the original study, 52 model calls followed this pattern across 12 unsuccessful repairs. [See the cost of those calls](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). In a [new study on 18 different projects](eval/agent/recovery/README.md), both agents received reminders. Three incomplete usage records in the counts-only setup keep the reminder’s separate effect inconclusive.
 
+To see the same edit with one approved failing input and its expected result, run
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-example
+```
+
+[Compare the two messages in your browser](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example#practice) or [try the exercise with an MCP client](examples/repair-host.md#show-a-failing-example). This adds no model call and shares only a case the host approved in advance.
+
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](eval/agent/readback/README.md).
 
 ## What reduced cost per correct task?
+
+**Fewer calls can still cost more.** In [216 sessions on new projects](eval/agent/example/README.md), Claude Code passed the same six repairs with a generic reminder and a failing example. The example cut calls from 68 to 60. Estimated cost per pass rose 2.8% with discounted cache reads and fell 7.1% at full input prices. Both setups passed fewer tasks than the original project. Two incomplete Codex calls leave its overall savings unknown. [Change the prices and check the results](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example).
 
 **More verified repairs, more tokens.** In [216 local sessions](https://dattadhebe.github.io/ape/reporter/recovery.html), the APE guide with automatic checks and a recovery reminder raised Codex repair passes from 4 to 8 of 12. Estimated cost per correct repair fell 48.0% even as total repair spending rose 4.0%. Claude Code stayed at 4 of 12 and cost 21.0% more per pass. Codex lost two classification passes. [See the repeat results and failures](eval/agent/recovery/README.md). Ordinary setup leaves this experiment off.
 

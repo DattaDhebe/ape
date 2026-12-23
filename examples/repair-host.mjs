@@ -4,7 +4,7 @@
 import { createInterface } from 'node:readline';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { repairFeedback } from '../profiles/repair-feedback.mjs';
+import { repairTurn } from '../profiles/repair-turn.mjs';
 
 const target = 'reminders.json';
 const reply = (text, isError = false) => ({ content: [{ type: 'text', text }], isError });
@@ -18,14 +18,20 @@ const tools = [
 ].map(([name, description, properties]) => ({ name, description,
   inputSchema: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false } }));
 
-export function practice(enabled, recovery = false) {
+export function practice(enabled, recovery = false, example = false) {
   let settings = { minutes: 10, repeats: 3 };
   function check() {
     const passed = Number(settings.minutes === 15) + Number(settings.repeats === 3);
     return { total: 2, passed, failed: 2 - passed, cancelled: 0, skipped: 0, todo: 0 };
   }
 
-  const feedback = repairFeedback({ approved: enabled, target, check, recovery });
+  const feedback = example === true ? repairTurn({
+    mode: 'example',
+    target, approved: enabled, shareExamples: true,
+    examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
+    check: () => ({ counts: check(), failedCase:
+      settings.minutes !== 15 ? 1 : settings.repeats !== 3 ? 2 : null }),
+  }) : repairTurn({ mode: recovery === true ? 'reminder' : 'counts', approved: enabled, target, check });
   async function call(name, args = {}) {
     const definition = tools.find(t => t.name === name);
     if (!definition || !args || typeof args !== 'object' || Array.isArray(args) ||
@@ -53,7 +59,7 @@ export function practice(enabled, recovery = false) {
 }
 
 async function serve(flag) {
-  const host = practice(flag !== '--manual', flag === '--recover');
+  const host = practice(flag !== '--manual', flag === '--recover', flag === '--example');
   const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
   let ready = false;
   const send = (id, response) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, ...response }) + '\n');
@@ -96,10 +102,10 @@ function mainModule() {
 
 if (mainModule()) {
   const args = process.argv.slice(2);
-  if (args.length === 1 && ['--stdio', '--manual', '--recover'].includes(args[0])) await serve(args[0]);
-  else if (!args.length || args.length === 1 && args[0] === '--preview-recovery') {
+  if (args.length === 1 && ['--stdio', '--manual', '--recover', '--example'].includes(args[0])) await serve(args[0]);
+  else if (!args.length || args.length === 1 && ['--preview-recovery', '--preview-example'].includes(args[0])) {
     const recovery = args.length > 0;
-    const host = practice(true, recovery);
+    const host = practice(true, recovery, args[0] === '--preview-example');
     const read = await host.call('read_file', { path: target });
     console.log(read.content[0].text);
     if (recovery) {
@@ -112,7 +118,7 @@ if (mainModule()) {
     console.log(saved.content[0].text);
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --stdio | --manual | --recover]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --preview-example | --stdio | --manual | --recover | --example]');
     process.exitCode = 2;
   }
 }

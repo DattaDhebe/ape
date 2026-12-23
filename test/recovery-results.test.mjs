@@ -3,6 +3,8 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { published } from '../eval/agent/recovery/evidence.mjs';
 import { source } from '../eval/agent/recovery/run.mjs';
+import { published as examples } from '../eval/agent/example/evidence.mjs';
+import { exampleScript } from '../scripts/export-example.mjs';
 import { recoveryScript } from '../scripts/export-recovery.mjs';
 
 const script = await source('../../../docs/reporter/recovery-data.js');
@@ -11,9 +13,11 @@ const page = await source('../../../docs/reporter/recovery.html');
 const report = await published();
 const dashboard = JSON.parse(script.match(/^const recoveryStudy = (.+);$/m)[1]);
 
-function open(recoveryStudy) {
+function open(recoveryStudy, other) {
   const element = () => ({
     children: [],
+    setAttribute(key, value) { this[key] = value; },
+    removeAttribute(key) { delete this[key]; },
     addEventListener(name, render) { this[name] = render; },
     append(child) { this.children.push(child); },
     replaceChildren() { this.children = []; },
@@ -24,17 +28,41 @@ function open(recoveryStudy) {
     ui[id].value = value;
   }
   ui.dashboard.hidden = true;
-  const document = { getElementById: id => ui[id], createElement: element };
-  runInNewContext(view, { recoveryStudy, document });
+  const document = { querySelectorAll: () => [], getElementById: id => ui[id], createElement: element };
+  const location = { search: other ? '?study=example' : '' };
+  runInNewContext(view, { recoveryStudy, document, location, URLSearchParams, ...other });
   return ui;
 }
 
 const dollars = n => n === null ? 'Undefined' : '$' + n.toFixed(6);
 test('the three-way view reproduces all frozen prices, matched losses and recovery receipts', async () => {
   assert.equal(await recoveryScript(), script);
-  assert.match(page, /src="recovery-data\.js"[\s\S]*src="recovery\.js"/);
+  assert.match(page, /src="recovery-data\.js"[\s\S]*src="recovery\.js[^"]*"/);
   assert.doesNotMatch(script, /answer|prompt|request|review|trials|digest|\.local/i);
-  const ui = open(dashboard);
+  checkView(open(dashboard), report);
+});
+
+test('the public example uses its own measurements and the practice responses from the host', async () => {
+  const script = await source('../../../docs/reporter/example-data.js');
+  assert.equal(script, await exampleScript());
+  assert.match(page, /src="example-data\.js"[\s\S]*src="recovery\.js/);
+  const other = JSON.parse(runInNewContext(script + '\nJSON.stringify({ exampleStudy, practiceSteps })'));
+  const ui = open(dashboard, other);
+  assert.match(ui.interrupted.textContent, /^Across both repeats, Reminder had 1 interrupted repair\. Example had 1 interrupted repair\./);
+  checkView(ui, await examples());
+  assert.equal(ui.specific['aria-current'], 'page');
+  assert.equal(ui.pairs.rows()[2][0], 'Reminder → Example');
+  ui.step.value = '1';
+  ui.mode.value = '0';
+  ui.step.change();
+  assert.match(ui.sample.textContent, /Compare a failing case/);
+  ui.mode.value = '1';
+  ui.mode.change();
+  assert.match(ui.sample.textContent, /Failed public case/);
+  assert.ok(open(dashboard, {}).dashboard.hidden);
+});
+
+function checkView(ui, report) {
   for (const cache of ['observed', 'cold']) {
     for (const agent of ['codex', 'claude']) {
       for (const workload of ['code', 'extraction', 'classification', 'writing']) {
@@ -65,7 +93,7 @@ test('the three-way view reproduces all frozen prices, matched losses and recove
       }
     }
   }
-});
+}
 
 test('fees bill every suite request once and leave the original study verdict intact', () => {
   const ui = open(dashboard);

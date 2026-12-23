@@ -2,7 +2,30 @@
   const get = id => document.getElementById(id);
   const controls = ['agent', 'workload', 'repeat', 'cache', 'fee'];
   const pairs = [[0, 2], [0, 1], [1, 2]];
-  const names = ['Original', 'Counts', 'Recovery'];
+  const example = typeof location !== 'undefined' && new URLSearchParams(location.search).get('study') === 'example';
+  const names = example ? ['Original', 'Reminder', 'Example'] : ['Original', 'Counts', 'Recovery'];
+  const study = example ? typeof exampleStudy !== 'undefined' && exampleStudy :
+    typeof recoveryStudy !== 'undefined' && recoveryStudy;
+
+  if (example) {
+    document.title = 'Showing a failing test case · APE';
+    get('question').textContent = 'Does showing the failed test help?';
+    get('generic').removeAttribute('aria-current');
+    get('specific').setAttribute('aria-current', 'page');
+    for (const el of document.querySelectorAll('[data-generic]')) el.hidden = true;
+    for (const el of document.querySelectorAll('[data-specific]')) el.hidden = false;
+    for (const el of document.querySelectorAll('[data-source]')) el.href = el.href.replace('/agent/recovery', '/agent/example');
+    for (const el of document.querySelectorAll('[data-arm]')) el.textContent = names[el.dataset.arm];
+    for (const i of [1, 2]) get('bar-' + i).setAttribute('aria-label', names[i] + ' first passes');
+    if (typeof practiceSteps !== 'undefined' && Array.isArray(practiceSteps) && practiceSteps.length === 2 &&
+        practiceSteps.every(steps => Array.isArray(steps) && steps.length === 4 && steps.every(s => typeof s === 'string'))) {
+      const preview = () => {
+        get('sample').textContent = practiceSteps[get('mode').value]?.[get('step').value] ?? '';
+      };
+      for (const id of ['mode', 'step']) get(id).addEventListener('change', preview);
+      preview();
+    } else get('practice').hidden = true;
+  }
   const verdicts = { met: 'Met', missed: 'Missed', inconclusive: 'Inconclusive' };
   const units = ['attempts', 'first', 'input', 'output', 'cacheRead', 'cacheWrite', 'calls',
     'unknownCalls', 'checks', 'manual', 'attached', 'seen', 'extra', 'repeated', 'executable',
@@ -25,7 +48,7 @@
         r.attempts === (code ? 6 : 4) * (n ? 1 : 2) && r.first + r.unknownCalls <= r.attempts &&
         r.calls + r.unknownCalls <= 8 * r.attempts && r.calls + r.unknownCalls >= r.attempts &&
         r.manual + r.attached === r.checks && r.seen <= r.attached && r.strict <= r.first &&
-        r.eligible <= (code && i ? r.attempts : 0) && r.notes === (i === 2 ? r.eligible : 0) &&
+        r.eligible <= (code && i ? r.attempts : 0) && r.notes === (i === 2 || example && i === 1 ? r.eligible : 0) &&
         r.noteReceived <= Math.min(r.notes, r.seen) && r.laterCalls <= r.calls &&
         r.postSuccess <= Math.min(r.first, r.eligible) && r.receivedSuccess <= Math.min(r.postSuccess, r.noteReceived) &&
         r.executable <= (code ? r.attempts : 0) && (code || !r.attached)) &&
@@ -66,7 +89,7 @@
 
   function show() {
     const [agent, workload, repeat, cache, fee] = controls.map(id => get(id).value);
-    const group = recoveryStudy[agent]?.[workload];
+    const group = study[agent]?.[workload];
     const code = workload === 'code';
     const ok = valid(group, code) && ['0', '1', '2'].includes(repeat) && ['observed', 'cold'].includes(cache);
     get('fallback').hidden = ok;
@@ -84,10 +107,18 @@
       (minimum(r) * 200 / r.attempts) / (200 * r.first / r.attempts);
     const row = group.rounds[Number(repeat)];
     const { arms } = row;
-    const missing = recoveryStudy[agent].code?.rounds?.[0]?.arms?.[1]?.unknownCalls;
-    get('interrupted').hidden = !missing;
-    get('interrupted').textContent = 'Counts had ' + missing + (missing === 1 ? ' interrupted repair.' : ' interrupted repairs.') +
-      ' Each counts as a failure with partial usage. Restarts changed cache conditions for later tasks in that setup.';
+    const warnings = [];
+    for (const [kind, group] of Object.entries(study[agent])) {
+      for (const [i, name] of names.entries()) {
+        const missing = group?.rounds?.[0]?.arms?.[i]?.unknownCalls;
+        const label = kind === 'code' ? 'repair' : kind + ' attempt';
+        if (count(missing) && missing) warnings.push(name + ' had ' + missing + ' interrupted ' +
+          label + (missing === 1 ? '.' : 's.'));
+      }
+    }
+    get('interrupted').hidden = !warnings.length;
+    get('interrupted').textContent = 'Across both repeats, ' + warnings.join(' ') +
+      ' Each counts as a failure with partial usage. Restarts can change cache conditions for later tasks in that setup.';
     arms.forEach((r, i) => {
       get('price-' + i).textContent = money(cost(r));
       get('bar-' + i).max = r.attempts;
@@ -101,7 +132,7 @@
     }));
     const { lost, gained } = matched(row, 0);
     const delta = savings(cost(arms[0]), cost(arms[2]));
-    get('finding').textContent = 'Recovery gained ' + gained + ' and lost ' + lost +
+    get('finding').textContent = names[2] + ' gained ' + gained + ' and lost ' + lost +
       ' first passes compared with Original. ' + (delta === 'Undefined' ?
         'Savings are undefined for this comparison.' :
         delta === '0.0%' ? 'Estimated cost per pass was unchanged.' :
@@ -111,10 +142,11 @@
     const counts = (label, key) => [label, ...arms.map(r => number(r[key]))];
     if (code) table('events', [
       counts('Eligible failed saves, first per session', 'eligible'),
-      counts('Reminders attached', 'notes'), counts('Reminders seen', 'noteReceived'),
+      counts(example ? 'Extra messages attached' : 'Reminders attached', 'notes'),
+      counts(example ? 'Extra messages seen' : 'Reminders seen', 'noteReceived'),
       counts('Model calls after the eligible save', 'laterCalls'),
       counts('Passes after an eligible save', 'postSuccess'),
-      counts('Passes with a seen reminder', 'receivedSuccess'),
+      counts(example ? 'Passes with a seen message' : 'Passes with a seen reminder', 'receivedSuccess'),
     ]);
     table('rounds', group.rounds.slice(1).map(({ arms }, i) => ['Repeat ' + (i + 1),
       ...arms.map(r => money(cost(r)) + ' · ' + passes(r))]));
@@ -129,7 +161,7 @@
         counts('Sessions with a manual run after a save check', 'repeated')] : []),
     ]);
   }
-  if (typeof recoveryStudy === 'undefined' || !recoveryStudy) return;
+  if (!study) return;
   for (const [button, fee] of Object.entries({ free: '0', low: '0.001', high: '0.005' })) {
     get(button).addEventListener('click', () => {
       get('fee').value = fee;

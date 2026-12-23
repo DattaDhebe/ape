@@ -70,6 +70,8 @@ The 30% threshold held for Codex repairs and writing in both repeats at both pri
 
 All 11 reminders reached a later metered call. Two Codex sessions with reminders passed, both on the same tab expansion task. No Claude Code session with a reminder passed. Eligibility depends on what the agent did before the reminder, and the eligible projects differ by setup. Comparing only these sessions cannot establish a causal effect.
 
+We then tested a [specific failing example in place of the reminder](../example/README.md) on 18 new projects. Claude Code passed the same six repairs in both setups. Two incomplete Codex calls prevent an overall cost comparison in that study.
+
 The manual-only row rescored the same saved work with automatic reports excluded. It shows that every successful repair with APE relied on automatic evidence to meet the requested verification steps. It cannot predict what an agent would have done without automatic checks. For example, two Claude Code repairs in Recovery passed the executable tests but hit the call limit.
 
 **Test fees matter.** Each request ran a suite once. Codex used 11 → 31 runs and Claude Code 15 → 40 in the primary repair comparison. At $0.001 per run, estimated savings with the cache discount became 39.8% for Codex and −40.6% for Claude Code. At $0.005 they became 18.0% and −84.7%. [Reprice the same calls](https://dattadhebe.github.io/ape/reporter/recovery.html) to see the sensitivity to test fees.

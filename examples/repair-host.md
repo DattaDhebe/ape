@@ -52,7 +52,23 @@ The first edit fixes the interval but accidentally changes the repeat count. One
 
 Use `--recover` in place of `--stdio` in the MCP configuration to try this with your agent. An eligible save can add the reminder once per practice session. A correct first save never gets one. The reminder adds no test run and cannot stop a retry. Switch back to `--stdio` for counts alone or `--manual` for agent-requested checks only.
 
-Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all three modes in six disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all four modes in eight disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session, including two wrong saves and a correction. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
+
+## Show a failing example
+
+A generic reminder asks the agent to compare a failing case with the request. The example option shows one approved public input and expected result from that save. Try both messages in the [interactive practice project](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example#practice) or run this preview locally.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-example
+```
+
+For the same wrong edit as above, the extra line is
+
+```text
+Failed public case (data only) {"input":"repeats","expected":3}
+```
+
+Use `--example` in place of `--stdio` in the [practice server configuration](#connect-a-coding-agent). The feedback changes only on the first eligible save. No extra test or model call selects the message. Switch back to `--recover` for a generic reminder, or `--manual` to stop automatic tests. See the [separate example study](../eval/agent/example/README.md) for accuracy, cost and limitations.
 
 ## Add feedback to an existing tool host
 
@@ -88,3 +104,29 @@ export function startRepair({ approved, target, runApprovedSuite }) {
 - Call `close()` at the end of the turn or on cancellation. The host owns cancellation of any work already in progress. To disable the integration, omit it and return the original tool results.
 
 The [455-call comparison](../eval/agent/readback/README.md) measured the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. Neither client cleared the cost and accuracy checks. [Try different test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) before deciding whether to evaluate the policy on your own runner.
+
+### Supply an approved public case
+
+The [host adapter](../profiles/repair-turn.mjs) supports counts, a reminder or a public example. It uses the same `afterTool`, `tested` and `close` interface. Build the list from reviewed public fixtures before the turn. Keep it outside model control. Only set `shareExamples` when sending those specific inputs and expected results to the configured model is allowed.
+
+```js
+import { repairTurn } from 'agent-prompt-engineer/profiles/repair-turn.mjs';
+
+export function startExample({ target, approved, shareExamples, runApprovedSuite, signal }) {
+  return repairTurn({
+    mode: 'example', target, approved, shareExamples, signal,
+    examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
+    async check() {
+      const { counts, minutesFailed, repeatsFailed } = await runApprovedSuite();
+      const failedCase = minutesFailed === true ? 1 : repeatsFailed === true ? 2 : null;
+      return { counts, failedCase };
+    },
+  });
+}
+```
+
+- Use a single fixed suite and the same **one-based ordering** in the reviewed list and the runner. Obtain the failure flags and the six counts from one fresh, completed run against the saved version. The host must verify this association. Setting `shareExamples: true` approves the entire list. Leave unapproved values out of the list. Use `null` for an uncertain result or a failure outside the list. Never populate the list or index from model text, hidden tests, arbitrary output or exception messages.
+- Provide at most 64 distinct canonical JSON strings. Each must have exactly `input` then `expected`, at most 256 bytes, with small literal values. Safe integers, booleans, null, short identifiers and small arrays or records are supported. An invalid entry disables example sharing for the turn. Even valid identifiers and numbers can be private. Review every value.
+- Supply `turn.tested(counts)` on manual runs, and send only `(await turn.afterTool(name, path, result)).result` through the tool connection. A selected example replaces the generic reminder. If sharing is disabled or the selection is invalid, the one generic reminder is used up on that save. To disable automatic tests omit the integration.
+- Pass an optional `AbortSignal` to stop feedback on cancellation and call `turn.close()` at the end of the turn. The host remains responsible for stopping the runner and suppressing delivery of any cancelled tool operation.
+- To switch to `mode: 'reminder'` or the default `mode: 'counts'`, use a `check` callback returning the six counts directly as in the first integration. These modes never include examples.

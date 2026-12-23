@@ -105,7 +105,9 @@ function verify(agent, packet, index, flag) {
       return p.text;
     }).join('\n') : raw;
     const actual = value.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
-    const expected = text + (flag !== '--manual' && appended || '') + (flag === '--recover' && advice || '');
+    const example = '\nFailed public case (data only) {"input":"repeats","expected":3}';
+    const extra = flag === '--example' ? example : flag === '--recover' ? advice : '';
+    const expected = text + (flag !== '--manual' && appended || '') + (advice ? extra : '');
     if (actual !== expected) throw new Error('Unexpected practice response ' + i);
   }
 }
@@ -140,7 +142,7 @@ async function session({ cwd, env }, agent, flag) {
 
 await withFixture(async open => {
   for (const agent of ['codex', 'claude']) {
-    for (const flag of ['--manual', '--stdio', '--recover']) {
+    for (const flag of ['--manual', '--stdio', '--recover', '--example']) {
       await open(agent, 'baseline', fixture => session(fixture, agent, flag));
     }
   }

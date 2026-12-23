@@ -32,6 +32,9 @@ try {
   assert.match(preview, /current files\) FAIL[\s\S]+after save\) PASS/);
   const recovery = execFileSync(process.execPath, [demo, '--preview-recovery'], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(recovery, /after save\) FAIL[\s\S]+Compare a failing case[\s\S]+after save\) PASS/);
+  const example = execFileSync(process.execPath, [demo, '--preview-example'], { cwd, encoding: 'utf8', windowsHide: true });
+  assert.equal(example, recovery.replace('The pass count stayed the same. Compare a failing case with the requested behavior before editing again.',
+    'Failed public case (data only) {"input":"repeats","expected":3}'));
   assert.deepEqual(await readdir(cwd), []);
   {
     const { repairChecks } = await import(pathToFileURL(join(root, 'profiles/repair-checks.mjs')));

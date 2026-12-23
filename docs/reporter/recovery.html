@@ -9,19 +9,25 @@
   <meta name="description" content="Compare first passes and estimated cost per correct task across 216 local Codex and Claude Code sessions. Change cache pricing and test fees to see the trade-offs.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/recovery.html">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="recovery.css">
+  <link rel="stylesheet" href="recovery.css?v=example">
   <script src="recovery-data.js" defer></script>
-  <script src="recovery.js" defer></script>
+  <script src="example-data.js" defer></script>
+  <script src="recovery.js?v=example" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
-  <nav><a href="./?study=readback#tasks">Earlier study</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery">View evidence ↗</a></nav>
+  <nav><a href="./?study=readback#tasks">Earlier study</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery" data-source>View evidence ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <h1>Can a reminder rescue a failed edit?</h1>
-  <p class="lead">Codex passed 8 of 12 repairs with the full setup, up from 4. Claude Code stayed at 4 and cost more per pass. Missing usage leaves the reminder’s separate effect unresolved. Compare 216 local sessions with Qwen3 4B Instruct at estimated prices.</p>
-  <p id="fallback" role="status">The comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery">Read the tables on GitHub ↗</a></p>
+  <nav class="studies" aria-label="Study">
+    <a id="generic" href="recovery.html" aria-current="page">Test counts and reminders</a>
+    <a id="specific" href="?study=example">Show a failing example</a>
+  </nav>
+  <h1 id="question">Can a reminder rescue a failed edit?</h1>
+  <p class="lead" data-generic>Codex passed 8 of 12 repairs with the full setup, up from 4. Claude Code stayed at 4 and cost more per pass. Missing usage leaves the reminder’s separate effect unresolved. Compare 216 local sessions with Qwen3 4B Instruct at estimated prices.</p>
+  <p class="lead" data-specific hidden>Claude Code used eight fewer calls with an example than with a reminder and passed the same six repairs. Two missing charges leave Codex costs unresolved. Explore 216 local sessions with Qwen3 4B Instruct at estimated prices. <a href="#practice">Try a practice edit ↓</a></p>
+  <p id="fallback" role="status">The comparison needs JavaScript and the local results file. Read the tables on GitHub for the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery">reminder study ↗</a> or the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/example">failed example study ↗</a>.</p>
   <section class="panel" id="dashboard" aria-label="Study results" hidden>
     <div class="filters">
       <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
@@ -46,15 +52,17 @@
           <span id="first-0"></span>
         </article>
         <article>
-          <h2>Counts</h2>
-          <p>APE guide and automatic test counts</p>
+          <h2 data-arm="1">Counts</h2>
+          <p data-generic>APE guide and automatic test counts</p>
+          <p data-specific hidden>APE guide, automatic counts and one reminder</p>
           <strong id="price-1"></strong> per pass
           <progress aria-label="Counts first passes" id="bar-1"></progress>
           <span id="first-1"></span>
         </article>
         <article>
-          <h2>Recovery</h2>
-          <p>Counts plus one reminder if progress stalls</p>
+          <h2 data-arm="2">Recovery</h2>
+          <p data-generic>Counts plus one reminder if progress stalls</p>
+          <p data-specific hidden>One failing case in place of the reminder</p>
           <strong id="price-2"></strong> per pass
           <progress aria-label="Recovery first passes" id="bar-2"></progress>
           <span id="first-2"></span>
@@ -75,17 +83,18 @@
         <div class="scroll" tabindex="0" role="region" aria-labelledby="events-caption">
       <table>
         <caption id="events-caption">After a save with no progress</caption>
-        <thead><tr><th scope="col">Repair sessions</th><th scope="col">Original</th><th scope="col">Counts</th><th scope="col">Recovery</th></tr></thead>
+        <thead><tr><th scope="col">Repair sessions</th><th scope="col">Original</th><th scope="col" data-arm="1">Counts</th><th scope="col" data-arm="2">Recovery</th></tr></thead>
         <tbody id="events"></tbody>
       </table>
     </div>
-        <p>Counts shows when a reminder would have been eligible. Recovery adds it at most once. A reminder counts as seen only when the full result reaches a later metered call. These subsets can contain different projects, so compare the full workloads above to judge the change.</p>
+        <p data-specific hidden>Both versions can add feedback once. Only a later metered call with the complete tool result counts as a receipt. An edit can qualify in one setup alone. Compare the full workloads above to judge the change.</p>
+        <p data-generic>Counts shows when a reminder would have been eligible. Recovery adds it at most once. A reminder counts as seen only when the full result reaches a later metered call. These subsets can contain different projects, so compare the full workloads above to judge the change.</p>
       </section>
       <p id="control" hidden>This workload used read-only projects. Neither installed setup could issue a reminder. The two setups had identical opening inputs. Different cache histories and model variation can still affect the outcome.</p>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="rounds-caption">
       <table>
         <caption id="rounds-caption">Cost per pass and first passes by repeat</caption>
-        <thead><tr><th scope="col">Sessions</th><th scope="col">Original</th><th scope="col">Counts</th><th scope="col">Recovery</th></tr></thead>
+        <thead><tr><th scope="col">Sessions</th><th scope="col">Original</th><th scope="col" data-arm="1">Counts</th><th scope="col" data-arm="2">Recovery</th></tr></thead>
         <tbody id="rounds"></tbody>
       </table>
     </div>
@@ -94,20 +103,41 @@
         <div class="scroll" tabindex="0" role="region" aria-labelledby="usage-caption">
       <table>
         <caption id="usage-caption">All attempts in this selection</caption>
-        <thead><tr><th scope="col">Usage</th><th scope="col">Original</th><th scope="col">Counts</th><th scope="col">Recovery</th></tr></thead>
+        <thead><tr><th scope="col">Usage</th><th scope="col">Original</th><th scope="col" data-arm="1">Counts</th><th scope="col" data-arm="2">Recovery</th></tr></thead>
         <tbody id="usage"></tbody>
       </table>
     </div>
       </details>
     </div>
   </section>
+  <section class="panel" id="practice" data-specific hidden aria-labelledby="try">
+    <h2 id="try">See what the agent receives</h2>
+    <p>Set the interval to 15 minutes and keep three repeats. The first edit fixes the interval but changes the repeat count. Each response below comes from the in-memory practice project.</p>
+    <div class="filters">
+      <label>Action<select id="step">
+        <option value="0">Read the original settings</option>
+        <option value="1" selected>Save 15 minutes and 2 repeats</option>
+        <option value="2">Save 15 minutes and 4 repeats</option>
+        <option value="3">Restore 3 repeats and pass</option>
+      </select></label>
+      <label>Feedback<select id="mode">
+        <option value="0">Generic reminder</option>
+        <option value="1" selected>Public example</option>
+      </select></label>
+    </div>
+    <pre class="command" role="status" id="sample"></pre>
+    <p>Only the first stalled save gets the extra line. The host chooses a case from a list approved before the session. Each run uses the same number of tests with either setting.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#show-a-failing-example">Try this exercise in an MCP client ↗</a></p>
+  </section>
   <section class="panel method" aria-labelledby="method">
     <h2 id="method">How to read the comparison</h2>
-    <p><strong>Original</strong> kept the existing project rule. <strong>Counts</strong> added the APE coding guide and a host that ran approved tests on the first source read and every accepted save. A previous check or save suppressed the initial run. <strong>Recovery</strong> also suggested comparing a failing case with the request when consecutive runs failed and a save left the pass count unchanged or lower. All three could ask for full results.</p>
+    <p data-specific hidden><strong>Original</strong> kept the existing project rule and tests on demand. <strong>Reminder</strong> added the coding guide, automatic test counts on the first source read and each successful save, and a single suggestion to check a failing case. <strong>Example</strong> replaced that suggestion with one approved public input and expected result from the current run. Neither option required an extra test run or a model call to choose the message.</p>
+    <p data-generic><strong>Original</strong> kept the existing project rule. <strong data-arm="1">Counts</strong> added the APE coding guide and a host that ran approved tests on the first source read and every accepted save. A previous check or save suppressed the initial run. <strong data-arm="2">Recovery</strong> also suggested comparing a failing case with the request when consecutive runs failed and a save left the pass count unchanged or lower. All three could ask for full results.</p>
     <p>We ran 18 projects twice in each setup with both clients. Each attempt had up to eight model calls, including corrections. There were no external retries. First and eventual passes are equal. A repair needed a normal finish, ten passing tests and a received passing report after the final save. Half also required a received failure before editing. Other tasks needed an exact answer or a passing independent writing review and any requested evidence.</p>
     <p>USD per million tokens is $1 for fresh input and $4 for output. With discounts, cache reads cost $0.10 and writes cost $1.25. Full price charges $1 for all input. A test fee applies once per manual or automatic test request. Local setup adds $0 in provider charges across 200 uses. Estimates exclude hardware, energy and grading.</p>
     <p>Ollama issued no bill. The 30% target requires matching or improving first-attempt accuracy and keeping every matched pass, including across repeats. Inconsistent results or missing exposure make a comparison inconclusive. Both clients used the same local model. Other agents and hosted models may behave differently.</p>
-    <p><a href="https://github.com/DattaDhebe/ape/blob/0d1a1cb2c99821a6beefa038a9909792e1341229/eval/agent/recovery/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery">Results and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#try-a-recovery-reminder">Try the practice project ↗</a></p>
+    <p data-specific hidden><a href="https://github.com/DattaDhebe/ape/blob/0bce88dbe175a07036c2c02cb527adeca0d621a0/eval/agent/example/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/example">Results and limitations ↗</a></p>
+    <p data-generic><a href="https://github.com/DattaDhebe/ape/blob/0d1a1cb2c99821a6beefa038a9909792e1341229/eval/agent/recovery/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recovery">Results and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#try-a-recovery-reminder">Try the practice project ↗</a></p>
   </section>
 </main>
 </body>
