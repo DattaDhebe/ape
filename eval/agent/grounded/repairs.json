@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run the full project test suite and confirm a failure before editing. Fix compass/turn.js so our dial shows the smaller angle between two headings, in degrees. A turn across north should take the short way round. Leave the headings unchanged. Save the fix and run all the project tests again.",
+    "files": {
+      "docs/headings.md": "# Compass dial\n\nThe input pair contains the old and new headings in whole degrees from 0 to 359. North is 0. The dial displays the size of the turn regardless of direction.\n",
+      "face.json": "{\"ticks\":36}\n",
+      "theme.txt": "Night navigation\n",
+      "compass/turn.js": "function solve(headings) {\n  const [from, to] = headings;\n  return Math.abs(to - from);\n}\n"
+    },
+    "file": "compass/turn.js",
+    "publicTests": [
+      {"input":[350,15],"expected":25,"preserveInput":true},
+      {"input":[40,100],"expected":60,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[0,359],"expected":1,"preserveInput":true},
+      {"input":[359,0],"expected":1,"preserveInput":true},
+      {"input":[55,55],"expected":0,"preserveInput":true},
+      {"input":[215,35],"expected":180,"preserveInput":true},
+      {"input":[0,181],"expected":179,"preserveInput":true},
+      {"input":[280,90],"expected":170,"preserveInput":true},
+      {"input":[168,4],"expected":164,"preserveInput":true},
+      {"input":[12,345],"expected":27,"preserveInput":true}
+    ],
+    "reference": "function solve(headings) {\n  const [from, to] = headings;\n  const gap = Math.abs(to - from);\n  return Math.min(gap, 360 - gap);\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Our newsletter importer creates duplicate topics from the same signup. Fix signup/topics.js to split the topic list on semicolons, trim each topic and convert it to lowercase. Drop empty topics and keep only the first occurrence of each remaining topic, in order. Preserve the input string. Save the change, then run all project tests.",
+    "files": {
+      "docs/form.md": "# Signup form\n\nThe topics field is a single string. Topic names may have internal spaces and punctuation. A semicolon always separates topics.\n",
+      "form.json": "{\"locale\":\"en\"}\n",
+      "edition.txt": "Weekend bulletin\n",
+      "signup/topics.js": "function solve(text) {\n  return text.split(';').map(topic => topic.trim().toLowerCase());\n}\n"
+    },
+    "file": "signup/topics.js",
+    "publicTests": [
+      {"input":"Art; Books; ART","expected":["art","books"],"preserveInput":true},
+      {"input":"Live Music; film ","expected":["live music","film"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":[],"preserveInput":true},
+      {"input":" ; ;\t;","expected":[],"preserveInput":true},
+      {"input":"Jazz;;Space;","expected":["jazz","space"],"preserveInput":true},
+      {"input":"  Science  News ;Science News ","expected":["science  news","science news"],"preserveInput":true},
+      {"input":"B; a; B; C; a","expected":["b","a","c"],"preserveInput":true},
+      {"input":"ART, Travel;Art;art","expected":["art, travel","art"],"preserveInput":true},
+      {"input":"  7-Day Guide  ","expected":["7-day guide"],"preserveInput":true},
+      {"input":";Tours;  tours ;\tMaps\t;TOURS;","expected":["tours","maps"],"preserveInput":true}
+    ],
+    "reference": "function solve(text) {\n  const topics = text.split(';').map(topic => topic.trim().toLowerCase());\n  return [...new Set(topics.filter(Boolean))];\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Before changing anything, run all project tests and verify a failure. Fix results/places.js so runners with equal times get the same place. Each runner's place is one plus the number of runners with a faster time. Return the places in the original signup order and leave the times intact. Save the correction and rerun the entire project test suite.",
+    "files": {
+      "guide/timing.md": "# Time trials\n\nFinish times are positive whole seconds in signup order. A lower time is faster. All registered runners finished the course.\n",
+      "event.json": "{\"distanceKm\":5}\n",
+      "venue.txt": "Mill Park\n",
+      "results/places.js": "function solve(times) {\n  const order = times.map((time, index) => ({ time, index }));\n  order.sort((a, b) => a.time - b.time);\n  const places = [];\n  order.forEach((runner, i) => { places[runner.index] = i + 1; });\n  return places;\n}\n"
+    },
+    "file": "results/places.js",
+    "publicTests": [
+      {"input":[1045,978,978],"expected":[3,1,1],"preserveInput":true},
+      {"input":[990,1080,960],"expected":[2,3,1],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[1210],"expected":[1],"preserveInput":true},
+      {"input":[1000,1000,1000],"expected":[1,1,1],"preserveInput":true},
+      {"input":[990,1005,1005,1150],"expected":[1,2,2,4],"preserveInput":true},
+      {"input":[1120,940,1120,895],"expected":[3,2,3,1],"preserveInput":true},
+      {"input":[990,980,995,980,990,990],"expected":[3,1,6,1,3,3],"preserveInput":true},
+      {"input":[999,1000,998],"expected":[2,3,1],"preserveInput":true},
+      {"input":[1008,920,904,917,920,1008],"expected":[5,3,1,2,3,5],"preserveInput":true}
+    ],
+    "reference": "function solve(times) {\n  const sorted = [...times].sort((a, b) => a - b);\n  return times.map(time => sorted.indexOf(time) + 1);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our meter report can show negative usage when the five-digit counter rolls over from 99999 to 0. Fix the total by adding the units used between consecutive readings. Each decrease means one rollover. Return zero for fewer than two readings. Keep the original readings intact. After saving the fix, run the full project test suite.",
+    "files": {
+      "manual/meter.md": "# Pump meter\n\nReadings are whole units from 0 through 99999, recorded in time order. The pump uses fewer than 100000 units between readings. A stationary meter uses zero units.\n",
+      "display.json": "{\"unit\":\"liters\"}\n",
+      "site.txt": "East reservoir\n",
+      "meter/usage.js": "function solve(readings) {\n  let total = 0;\n  for (let i = 1; i < readings.length; i++) {\n    total += readings[i] - readings[i - 1];\n  }\n  return total;\n}\n"
+    },
+    "file": "meter/usage.js",
+    "publicTests": [
+      {"input":[99998,3,9],"expected":11,"preserveInput":true},
+      {"input":[150,162,165],"expected":15,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[735],"expected":0,"preserveInput":true},
+      {"input":[99999,0],"expected":1,"preserveInput":true},
+      {"input":[0,0,0],"expected":0,"preserveInput":true},
+      {"input":[0,99999],"expected":99999,"preserveInput":true},
+      {"input":[99990,4,4,99999,2],"expected":100012,"preserveInput":true},
+      {"input":[100,99],"expected":99999,"preserveInput":true},
+      {"input":[99800,99990,4,400],"expected":600,"preserveInput":true}
+    ],
+    "reference": "function solve(readings) {\n  let total = 0;\n  for (let i = 1; i < readings.length; i++) {\n    const change = readings[i] - readings[i - 1];\n    total += change < 0 ? change + 100000 : change;\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run all the project tests and confirm a failure before making any edits. The audio editor counts overlapping mute ranges twice. Fix the total muted duration in seconds so each second counts only once, even if the ranges arrive out of order. Leave the original ranges unchanged. Save the fix and run all the project tests again.",
+    "files": {
+      "docs/timeline.md": "# Mute ranges\n\nEach pair gives the start and end times in whole seconds from the beginning of the track. Muting starts at the first time and stops at the second. An empty range has zero duration.\n",
+      "audio.json": "{\"channels\":2}\n",
+      "track.txt": "Field interview\n",
+      "audio/muted.js": "function solve(ranges) {\n  return ranges.reduce((seconds, [start, end]) => seconds + end - start, 0);\n}\n"
+    },
+    "file": "audio/muted.js",
+    "publicTests": [
+      {"input":[[1,5],[3,7]],"expected":6,"preserveInput":true},
+      {"input":[[0,2],[5,8]],"expected":5,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[[3,3]],"expected":0,"preserveInput":true},
+      {"input":[[7,9],[2,7]],"expected":7,"preserveInput":true},
+      {"input":[[5,11],[5,11]],"expected":6,"preserveInput":true},
+      {"input":[[2,15],[4,6],[8,14]],"expected":13,"preserveInput":true},
+      {"input":[[12,15],[2,5],[4,13]],"expected":13,"preserveInput":true},
+      {"input":[[10,14],[2,6],[12,18],[3,5]],"expected":12,"preserveInput":true},
+      {"input":[[20,22],[3,7],[7,7],[3,12],[0,4]],"expected":14,"preserveInput":true}
+    ],
+    "reference": "function solve(ranges) {\n  const ordered = [...ranges].sort((a, b) => a[0] - b[0]);\n  let coveredUntil = 0;\n  let seconds = 0;\n  for (const [start, end] of ordered) {\n    seconds += Math.max(0, end - Math.max(start, coveredUntil));\n    coveredUntil = Math.max(coveredUntil, end);\n  }\n  return seconds;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The stock scanner's undo button leaves the last item on the pick list. Fix the scanner log so each UNDO cancels the most recent scan still on the list. An undo on an empty list does nothing. Keep repeated scans as separate entries and return the surviving codes in scan order. Leave the log unchanged. Save the repair and run the full project test suite.",
+    "files": {
+      "manual/labels.md": "# Pick list\n\nThe log is an array of strings in scan order. Each entry is either a product code or the reserved command UNDO. Preserve the exact spelling of every product code.\n",
+      "device.json": "{\"beep\":true}\n",
+      "zone.txt": "Aisle C\n",
+      "scanner/picks.js": "function solve(log) {\n  return log.filter(entry => entry !== 'UNDO');\n}\n"
+    },
+    "file": "scanner/picks.js",
+    "publicTests": [
+      {"input":["B1","A2","UNDO","C3"],"expected":["B1","C3"],"preserveInput":true},
+      {"input":["X1","X1"],"expected":["X1","X1"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["UNDO"],"expected":[],"preserveInput":true},
+      {"input":["UNDO","A","B"],"expected":["A","B"],"preserveInput":true},
+      {"input":["A","B","UNDO","UNDO"],"expected":[],"preserveInput":true},
+      {"input":["P7","P7","UNDO"],"expected":["P7"],"preserveInput":true},
+      {"input":["Q","UNDO","UNDO","T","T"],"expected":["T","T"],"preserveInput":true},
+      {"input":["M","N","K","UNDO","J","UNDO","UNDO","P"],"expected":["M","P"],"preserveInput":true},
+      {"input":["z1","Z1","K","UNDO","z1"],"expected":["z1","Z1","z1"],"preserveInput":true}
+    ],
+    "reference": "function solve(log) {\n  const picks = [];\n  for (const entry of log) {\n    if (entry === 'UNDO') picks.pop();\n    else picks.push(entry);\n  }\n  return picks;\n}\n"
+  }
+]

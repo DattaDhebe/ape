@@ -1,0 +1,194 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "We moved our Saturday photo walk from the West Gate to the Rose Garden. The group limit is still 14, but a reservation is now required. Return the current details as a JSON object with exactly three keys. Use the meeting place as written for meetingPoint, an integer for capacity and a boolean for bookingRequired. Reply only with the object.",
+    "inline": true,
+    "files": {
+      "README.md": "The camera club organizes guided walks for its members.\n",
+      "docs/lenses.md": "A wide lens helps with group shots.\n",
+      "assets/gallery.txt": "City lights, Reflections, Street portraits\n",
+      "config/site.json": "{\"language\":\"en\"}\n"
+    },
+    "expected": {
+      "meetingPoint": "Rose Garden",
+      "capacity": 14,
+      "bookingRequired": true
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "From public/print-run.txt, extract the details of the paperback reprint. Return only one JSON object with exactly three fields. Keep the job code as a string in job, put the integer number of copies in copies and use a boolean for colorInterior to show whether the inside pages use color.",
+    "inline": false,
+    "files": {
+      "README.md": "The press prints local history books in several bindings.\n",
+      "public/print-run.txt": "Harbor Tales print order\nHardcover first edition, job 0068. Print 400 copies with full color throughout.\nPaperback reprint, job 0093. Print 1250 copies with a color cover and black and white interior pages.\n",
+      "docs/proofs.md": "The editor approves the page proofs before the print run.\n",
+      "config/paper.json": "{\"finish\":\"matte\"}\n"
+    },
+    "expected": {
+      "job": "0093",
+      "copies": 1250,
+      "colorInterior": false
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Check the podcast production sheet for the final cut of episode 8. Return only a JSON object with exactly three keys. Set title to the episode title as written, minutes to its runtime in whole minutes and guest to the guest's name or null for a solo episode.",
+    "inline": false,
+    "files": {
+      "README.md": "The Sound Walks podcast explores city neighborhoods.\n",
+      "config/feed.json": "{\"category\":\"Travel\"}\n",
+      "docs/credits.md": "The host reads the production credits at the end of each episode.\n",
+      "public/production.txt": "Podcast production sheet\nEpisode 7, Market Day. Final cut runs 21 minutes with guest Noor Ali.\nEpisode 8, First Ferry. The 28 minute rough cut included an interview with Ben Ortiz. The final cut is a solo episode lasting 19 minutes.\n"
+    },
+    "expected": {
+      "title": "First Ferry",
+      "minutes": 19,
+      "guest": null
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "I need the effective upload settings for the field recorders. Look up the project's device profiles and return only a JSON object with exactly three fields. Use the destination folder as written for folder, the integer transfer interval in minutes for interval and a boolean for wifiOnly. Include any defaults the field profile inherits.",
+    "inline": false,
+    "files": {
+      "README.md": "Audio recorders transfer completed takes to a shared library.\n",
+      "docs/playback.md": "The review screen can loop a selected take.\n",
+      "public/profiles.txt": "Device profiles\nDefault settings send takes to /incoming every 15 minutes over Wi-Fi only. Profiles inherit any setting they leave unspecified.\nStudio recorders send to /studio every 5 minutes and allow wired transfers.\nField recorders send to /field-audio every 30 minutes.\n",
+      "config/recorder.json": "{\"channels\":2}\n"
+    },
+    "expected": {
+      "folder": "/field-audio",
+      "interval": 30,
+      "wifiOnly": true
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Route this museum catalog request to one team. Choose Images for missing photos, Metadata for incorrect catalog facts or Loans for questions about borrowing an object. A curator says the photo shows the correct vase but the catalog lists the wrong maker. Reply with only the team name, capitalized as shown.",
+    "inline": true,
+    "files": {
+      "README.md": "The collection catalog includes ceramics and textiles.\n",
+      "docs/rooms.md": "The main gallery opens onto the sculpture court.\n",
+      "assets/exhibits.txt": "Woven patterns, Glazed vessels\n",
+      "config/view.json": "{\"layout\":\"grid\"}\n"
+    },
+    "expected": "Metadata"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Apply the parcel guide in public/packing.txt to a rolled poster that is 60 cm long and weighs 300 grams. Return only the packing label exactly as written.",
+    "inline": false,
+    "files": {
+      "README.md": "The art shop ships posters and framed prints.\n",
+      "config/shop.json": "{\"currency\":\"GBP\"}\n",
+      "public/packing.txt": "Parcel guide\nUse Freight for any item over 60 cm long or heavier than 2000 grams. For everything else, use Tube for rolled items and Box for flat items.\n",
+      "docs/prints.md": "Limited prints are numbered by the artist.\n"
+    },
+    "expected": "Tube"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Use the latest subtitle review report to choose the next step for the French track. Choose Retiming if any timing errors remain, Editing if only spelling errors remain, or Publish if neither kind remains. Give only the action, capitalized as shown.",
+    "inline": false,
+    "files": {
+      "README.md": "The screening room keeps a separate subtitle track for each language.\n",
+      "docs/captions.md": "Caption text appears at the bottom of the preview.\n",
+      "config/player.json": "{\"volume\":40}\n",
+      "public/review.txt": "Subtitle review report\nRound 1. French had three timing errors and one spelling error.\nRound 2, latest. All French timing errors were corrected. One French spelling error remains. The German track has two outstanding timing errors.\n"
+    },
+    "expected": "Editing"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "According to the project's preview policy, which build should a contributor get for a change that edits the handbook and its navigation menu? The change leaves application code alone. Return exactly one of Full, Pages or Skip.",
+    "inline": false,
+    "files": {
+      "README.md": "The handbook and application live in the same repository.\n",
+      "public/preview.txt": "Preview policy\nA change to application code or to a navigation menu triggers Full, even if the change includes handbook text. Other changes to handbook text trigger Pages. Use Skip for all remaining changes.\n",
+      "docs/images.md": "Every screenshot has a short caption.\n",
+      "config/editor.json": "{\"indent\":2}\n"
+    },
+    "expected": "Full"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a reminder for people coming to the seed swap. Ask them to bring no more than five packets, label each packet with the plant name and include the harvest year on each label. Use at most 30 words.",
+    "inline": true,
+    "files": {
+      "README.md": "The community garden hosts a spring seed swap.\n",
+      "docs/sowing.md": "The garden has a separate bed for herbs.\n",
+      "config/plots.json": "{\"layout\":\"rows\"}\n",
+      "assets/areas.txt": "Courtyard, Orchard, Greenhouse\n"
+    },
+    "rubric": [
+      "It asks participants to bring at most five packets of seeds.",
+      "It asks for the plant name on each packet.",
+      "It asks for the harvest year on each label.",
+      "The whole reply contains at most 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Use public/collection.txt to write two sentences for a library member collecting a hold after hours. Tell them where to go, what to enter to open the locker and how long the hold stays there.",
+    "inline": false,
+    "files": {
+      "README.md": "Members can reserve books through the library catalog.\n",
+      "public/collection.txt": "Hold collection guide\nDuring opening hours, collect holds from the main desk with a library card. After hours, use the lockers beside the east entrance. Enter the six-digit code from the pickup email to open the locker. The locker holds each order for 48 hours after the email is sent.\n",
+      "config/branch.json": "{\"name\":\"Cedar Library\"}\n",
+      "docs/books.md": "Search the catalog by author or title.\n"
+    },
+    "rubric": [
+      "It directs the member to the lockers beside the east entrance.",
+      "It tells the member to enter the six-digit code from the pickup email.",
+      "It states that the hold stays in the locker for 48 hours from when the email is sent.",
+      "The entire reply consists of two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Read the release checklist and write a short note for maintainers about publishing a translation pack. Give the command to validate it, name the file to attach to the release and say what to do if validation fails. Keep the reply under 35 words.",
+    "inline": false,
+    "files": {
+      "README.md": "Contributors translate the editor into several languages.\n",
+      "docs/strings.md": "Each string has a key and a short description.\n",
+      "public/checklist.txt": "Release checklist\nFor a translation pack, run npm run lint:locales to validate all languages. If validation fails, fix the errors and rerun validation before publishing. Once validation passes, attach locales.zip to the release. Theme packs use themes.zip.\n",
+      "config/locale.json": "{\"fallback\":\"en\"}\n"
+    },
+    "rubric": [
+      "It gives the exact validation command npm run lint:locales.",
+      "It names locales.zip as the file to attach to the release.",
+      "It tells maintainers to fix errors and rerun validation before publishing if validation fails.",
+      "The whole reply contains fewer than 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Using the calendar sharing guide, write one sentence of help text for a team member who wants to share availability while keeping appointment titles private. Name the menu to open, the option to choose and the button to press.",
+    "inline": false,
+    "files": {
+      "README.md": "Teams can share their calendars with colleagues.\n",
+      "config/calendar.json": "{\"firstDay\":\"Monday\"}\n",
+      "docs/colors.md": "Event colors distinguish calendars in the combined view.\n",
+      "public/sharing.txt": "Calendar sharing guide\nOpen the Sharing menu. Choose Busy times to show availability while hiding appointment titles. Choose Full details to include appointment titles and locations. Press Apply to save the selection.\n"
+    },
+    "rubric": [
+      "It directs the reader to open the Sharing menu.",
+      "It identifies Busy times as the option to choose.",
+      "It tells the reader to press Apply.",
+      "The entire reply consists of one sentence."
+    ]
+  }
+]
