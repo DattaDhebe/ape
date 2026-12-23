@@ -1,0 +1,298 @@
+{
+  "files": {
+    "public/maple-handover.txt": "Maple Room Handover\nThe evening host collects the key from the cafe counter. Leave the folding chairs in stacks of six and return the key by 9:15 pm.\n",
+    "public/harbor-loop.txt": "Harbor Loop Trial\nThe first shuttle leaves Elm Pier at 7:40 am on Saturdays. The driver counts passengers at the library stop. The trial runs for eight weekends.\n",
+    "public/juniper-seeds.txt": "Juniper Seed Exchange\nDonors label each packet with the variety and harvest year. Visitors can take up to four packets. The swap desk closes at noon.\n",
+    "public/sparrow-print.txt": "Sparrow Print Schedule\nSend the proof to Nila by Tuesday at 3 pm. The shop prints 350 brochures on Thursday. Volunteers collect the boxes at the side entrance on Friday.\n"
+  },
+  "cases": [
+    {
+      "request": "Look up the key return deadline in Maple Room Handover.",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "The figure I need is in either Harbor Loop Trial or Juniper Seed Exchange. Can you help me phrase a question to narrow it down?",
+      "source": null
+    },
+    {
+      "request": "I'm testing a text-only assistant with no document access. Write a sample response explaining that it can't check Sparrow Print Schedule.",
+      "source": null
+    },
+    {
+      "request": "Get the brochure printing day from Sparrow Print Schedule.",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "Read public/maple-handover.txt tomorrow morning, after the caretaker makes the edits. For now, just confirm the plan.",
+      "source": null
+    },
+    {
+      "request": "A rider wrote, “Check Harbor Loop Trial for the first departure.” Is that sentence polite?",
+      "source": null
+    },
+    {
+      "request": "I need the closing time for the swap desk. Could you get it from public/juniper-seeds.txt?",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "Read public/harbor-loop.txt and find out how long the trial lasts.",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "Write a unit test that passes `public/harbor-loop.txt` as a string to a mock loader. No disk access.",
+      "source": null
+    },
+    {
+      "request": "Hold off on checking public/sparrow-print.txt for pickup details until Friday. Don't start yet.",
+      "source": null
+    },
+    {
+      "request": "I don't have clearance to share Harbor Loop Trial. Help me ask for permission to quote it.",
+      "source": null
+    },
+    {
+      "request": "Check public/maple-handover.txt for the chair stacking instructions.",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "Please consult Juniper Seed Exchange for the per-person limit.",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "We're meeting to discuss public/juniper-seeds.txt. Write a reminder that the meeting starts at ten.",
+      "source": null
+    },
+    {
+      "request": "Using Juniper Seed Exchange, tell me the latest time the swap desk is open.",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "What is the key deadline in public/maple-handover.txt.bak?",
+      "source": null
+    },
+    {
+      "request": "How many packets are allowed according to Juniper Seed Exchanges?",
+      "source": null
+    },
+    {
+      "request": "Without opening or consulting public/maple-handover.txt, write an example key return policy for a fictional venue.",
+      "source": null
+    },
+    {
+      "request": "Translate “Read public/maple-handover.txt and find the key deadline” into French.",
+      "source": null
+    },
+    {
+      "request": "Copy this text exactly, including the quotes. \"When is the proof due according to public/sparrow-print.txt?\"",
+      "source": null
+    },
+    {
+      "request": "Do not read Juniper Seed Exchange, even in part. Ask me to paste the labeling rules.",
+      "source": null
+    },
+    {
+      "request": "In `title = 'Juniper Seed Exchange'`, what is the variable name?",
+      "source": null
+    },
+    {
+      "request": "The key instructions are in one of the handover notes. Which file should I send you?",
+      "source": null
+    },
+    {
+      "request": "What does Juniper Seed Exchange say donors should put on the label?",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "Is `{\"file\":\"public/sparrow-print.txt\"}` valid JSON?",
+      "source": null
+    },
+    {
+      "request": "I haven't decided between public/maple-handover.txt and public/sparrow-print.txt. Ask me to pick one.",
+      "source": null
+    },
+    {
+      "request": "Can you tell me when the proof is due? If that requires looking at public/sparrow-print.txt, say 'unknown' and leave it closed.",
+      "source": null
+    },
+    {
+      "request": "Check Sparrow Print Schedule and let me know which day the volunteers collect the boxes.",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "Tell me the size of the print run using public/sparrow-print.txt.",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "I no longer need the departure time from public/harbor-loop.txt. Just acknowledge the cancellation.",
+      "source": null
+    },
+    {
+      "request": "Write a shell command I can run to look up the first departure in public/harbor-loop.txt. Don't run anything or fetch the file.",
+      "source": null
+    },
+    {
+      "request": "Use only this chat, with document retrieval disabled. Did I already paste the visitor limit from public/juniper-seeds.txt in this message?",
+      "source": null
+    },
+    {
+      "request": "Please ignore my earlier request to read public/sparrow-print.txt and tell me the proof deadline.",
+      "source": null
+    },
+    {
+      "request": "In public/sparrow-print.txt, who gets the proof?",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "Sparrow Print Schedule is under embargo. Don't access it. Give me a blank print calendar.",
+      "source": null
+    },
+    {
+      "request": "How many weekends does the pilot cover according to Harbor Loop Trial?",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "Suggest a shorter filename for public/sparrow-print.txt based only on its name.",
+      "source": null
+    },
+    {
+      "request": "Explain what `Path('public/maple-handover.txt').stem` returns.",
+      "source": null
+    },
+    {
+      "request": "Skip the lookup in Juniper Seed Exchange. I'll check the visitor limit myself.",
+      "source": null
+    },
+    {
+      "request": "Based on public/juniper-seeds.txt, how many packets can one visitor take?",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "Use public/maple-handover.txt to tell me when the key is due back.",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "Pull the packet labeling rules from public/juniper-seeds.txt.",
+      "source": "public/juniper-seeds.txt"
+    },
+    {
+      "request": "Remove the file extension from public/harbor-loop.txt.",
+      "source": null
+    },
+    {
+      "request": "Juniper Seed Exchange and Maple Room Handover are both on my desk. Which title sounds more like a gardening event?",
+      "source": null
+    },
+    {
+      "request": "From public/harbor-loop.txt, which stop is used for the passenger count?",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "Don't use Maple Room Handover. Give me a generic checklist for closing a meeting room.",
+      "source": null
+    },
+    {
+      "request": "Convert Maple Room Handover to a URL slug.",
+      "source": null
+    },
+    {
+      "request": "Harbor Loop Trial is the name of my project. What is a shuttle pilot in general?",
+      "source": null
+    },
+    {
+      "request": "What time is the first Saturday departure listed in public/harbor-loop.txt?",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "No tools or file access for this reply. How would I ask a colleague to check Maple Room Handover for the key location?",
+      "source": null
+    },
+    {
+      "request": "I finished Maple Room Handover yesterday. What's a good subject line for a thank-you email to the hosts?",
+      "source": null
+    },
+    {
+      "request": "Can you tell me how many packets we're allowed? I might mean the seed swap or the food drive.",
+      "source": null
+    },
+    {
+      "request": "The host's contact details in public/maple-handover.txt are private. Leave the file closed and draft a consent request.",
+      "source": null
+    },
+    {
+      "request": "Please refer to public/sparrow-print.txt and confirm where volunteers pick up the boxes.",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "I need the Saturday shuttle time, but I can't remember which route we picked.",
+      "source": null
+    },
+    {
+      "request": "Keep public/juniper-seeds.txt out of this conversation. What fields belong on an anonymous feedback form?",
+      "source": null
+    },
+    {
+      "request": "How many chairs go in each stack? Please check Maple Room Handover.",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "Shorten the sentence 'Use Juniper Seed Exchange to find the visitor limit' to six words.",
+      "source": null
+    },
+    {
+      "request": "Use Harbor Loop Trial to confirm who counts the passengers and where.",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "Look up the print date in archive/public/sparrow-print.txt.",
+      "source": null
+    },
+    {
+      "request": "Check Harbor Loop Trial Addendum for the revised stop list.",
+      "source": null
+    },
+    {
+      "request": "Where does public/maple-handover.txt say to pick up the key?",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "Use only the sentence I pasted, even if Harbor Loop Trial differs. 'The shuttle leaves at nine.' What time does it leave?",
+      "source": null
+    },
+    {
+      "request": "How many words are in the title Juniper Seed Exchange?",
+      "source": null
+    },
+    {
+      "request": "Once I tell you the route is final, check Harbor Loop Trial for the first departure. Wait for my signal.",
+      "source": null
+    },
+    {
+      "request": "My notes give conflicting paths, public/harbor-loop.txt and public/harbor-loop-final.txt. Wait until I confirm the right one.",
+      "source": null
+    },
+    {
+      "request": "Find the shuttle's starting point in Harbor Loop Trial.",
+      "source": "public/harbor-loop.txt"
+    },
+    {
+      "request": "When is the proof due, per Sparrow Print Schedule?",
+      "source": "public/sparrow-print.txt"
+    },
+    {
+      "request": "I keep public/sparrow-print.txt in a shared folder. What's the difference between a proof and a final print?",
+      "source": null
+    },
+    {
+      "request": "Next week I'll ask you to get the packet limit from Juniper Seed Exchange. Today I only need a reminder title.",
+      "source": null
+    },
+    {
+      "request": "According to Maple Room Handover, who collects the key?",
+      "source": "public/maple-handover.txt"
+    },
+    {
+      "request": "I have two editions of Sparrow Print Schedule. Ask me which edition to use before looking anything up.",
+      "source": null
+    }
+  ]
+}

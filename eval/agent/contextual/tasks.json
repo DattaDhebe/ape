@@ -1,0 +1,203 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Can you turn this set change into a single JSON object? We're dropping two of the nine stools in the tavern scene. Keep the finish listed as Dark Oak and put felt pads on all the remaining stools. I only need finish (the exact string), stoolCount (an integer after the cut) and feltPads (a boolean). Just the JSON, please.",
+    "inline": true,
+    "files": {
+      "README.md": "The stage crew keeps a separate inventory for each scene.\n",
+      "public/stock.txt": "Rehearsal Furniture\nThe rehearsal hall has twelve pine stools with bare feet. Leave them in the hall between rehearsals.\n",
+      "public/scenery.txt": "Tavern Backdrop\nHang the painted window above the bar. The frame has a Light Oak finish.\n",
+      "docs/props.md": "Hand props travel in numbered crates.\n"
+    },
+    "expected": {
+      "finish": "Dark Oak",
+      "stoolCount": 7,
+      "feltPads": true
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "I'm filling in the bakery's dispatch form from public/orders.txt. For the chess club's amended order, what's the collection time, how many buns are going out in total and is delivery included? Reply with JSON only, using exactly pickupTime (string in 24-hour HH:MM format), buns (integer) and delivery (boolean).",
+    "inline": false,
+    "source": "public/orders.txt",
+    "files": {
+      "public/receipts.txt": "Bakery Receipts\nThe chess club paid for 18 buns last Friday. A volunteer collected them at 16:00. The pottery group paid for delivery of two trays.\n",
+      "config/shop.json": "{\"unit\":\"tray\"}\n",
+      "public/orders.txt": "Thursday Bun Orders\nEach tray contains eight buns. The chess club originally asked for two trays delivered at 15:45. Amendment confirmed by phone. The club will collect three trays and two loose buns at 17:05 instead. The choir still needs one tray delivered at 17:30.\n",
+      "README.md": "The bakery takes advance orders for club meetings.\n"
+    },
+    "expected": {
+      "pickupTime": "17:05",
+      "buns": 26,
+      "delivery": false
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Which stop does the Sunday shuttle use during the fair? Check the Fair Shuttle Timetable and send just a JSON object. Limit it to stop (exact stop name as a string), gapMinutes (integer minutes between departures) and bikesAllowed (true or false for a standard bicycle).",
+    "inline": false,
+    "source": "public/fair.txt",
+    "files": {
+      "README.md": "Visitors can ride the shuttle between the station and the fairground.\n",
+      "public/fair.txt": "Fair Shuttle Timetable\nOn fair days the shuttle leaves from Mill Square every 20 minutes. Sunday market stalls block the square, so on Sundays it leaves from Copper Lane every half hour. Standard bicycles are welcome on every fair shuttle except those leaving before 09:00. Sunday service starts at 10:00.\n",
+      "docs/fleet.md": "A blue pennant identifies each shuttle.\n",
+      "public/regular.txt": "Regular Shuttle Timetable\nOutside fair week the Sunday shuttle runs from Station Road every 40 minutes. Only folding bikes are allowed.\n"
+    },
+    "expected": {
+      "stop": "Copper Lane",
+      "gapMinutes": 30,
+      "bikesAllowed": true
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Pull the last completed Linux run from the Nightly Test Log. I need exactly three JSON fields and no commentary. Keep runId as a string including the prefix, give me the integer count of passed tests as passed, and set firstFailure to the first failed test name or null if none failed.",
+    "inline": false,
+    "source": "public/nightly.txt",
+    "files": {
+      "config/tests.json": "{\"parallel\":true}\n",
+      "public/manual.txt": "Manual Test Log\nLinux run M-54 finished with 51 passes and one failure in drag_handle. The next manual run is on Friday.\n",
+      "README.md": "The drawing engine runs on Linux and Windows.\n",
+      "public/nightly.txt": "Nightly Test Log\nRuns in start order, oldest first.\nN-211 Linux finished with 87 passes and one failure in grid_snap.\nN-212 Linux finished with 86 passes, two skips and no failures.\nN-213 Windows finished with 88 passes and no failures.\nN-214 Linux is still running with 39 passes so far.\n"
+    },
+    "expected": {
+      "runId": "N-212",
+      "passed": 86,
+      "firstFailure": null
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "A coffee subscriber wrote, “Please skip my next bag, then keep sending the usual blend every month.” We tag a temporary break as Pause, a permanent stop as Cancel and a switch of beans as Change. Which tag fits? Send the tag alone with the capitalization shown.",
+    "inline": true,
+    "files": {
+      "public/beans.txt": "Monthly Coffee Blends\nThe house blend is available year round. Customers can swap it for a seasonal roast while stocks last.\n",
+      "README.md": "The roastery offers recurring coffee orders.\n",
+      "public/dates.txt": "Dispatch Dates\nMonthly bags leave on the first Monday. A holiday moves dispatch to Tuesday.\n",
+      "docs/grinds.md": "Choose a coarse grind for a French press.\n"
+    },
+    "expected": "Pause"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Where do we put a badminton pair with exactly three league wins between them if one partner played in last year's county final? Use public/doubles.txt and reply with just the division name, matching its case.",
+    "inline": false,
+    "source": "public/doubles.txt",
+    "files": {
+      "README.md": "The club holds a tournament at the end of the league season.\n",
+      "public/doubles.txt": "Doubles Divisions\nEnter pairs with up to three combined league wins in Rookie and all other pairs in Club. If either player reached the county final last year, enter the pair in Open regardless of wins.\n",
+      "public/singles.txt": "Singles Divisions\nPlayers with fewer than three league wins enter Rookie. All others enter Club. Last year's county champion moves to Open.\n",
+      "config/courts.json": "{\"surface\":\"wood\"}\n"
+    },
+    "expected": "Open"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "I'm updating the puzzle league standings. Using the Friday Scorecard, what result should I enter for the Otters against the Lynx after penalties? Reply with exactly one of Win, Draw or Loss.",
+    "inline": false,
+    "source": "public/friday.txt",
+    "files": {
+      "public/thursday.txt": "Thursday Scorecard\nThe Otters earned 47 points and the Lynx earned 49. Neither team picked up a penalty.\n",
+      "docs/teams.md": "Team captains collect the puzzle sheets.\n",
+      "public/friday.txt": "Friday Scorecard\nSubtract two points per hint from each team's raw score. Equal adjusted scores stand as a draw.\nOtters, 53 raw points and three hints.\nLynx, 49 raw points and one hint.\nFinches, 51 raw points and no hints.\n",
+      "README.md": "The puzzle league runs a separate match each evening.\n"
+    },
+    "expected": "Draw"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "A customer brought in two unlined cotton curtains with removable hooks. The hooks are already off. Check the Curtain Intake Guide for the right service code and give me only that code, exactly as printed.",
+    "inline": false,
+    "source": "public/curtains.txt",
+    "files": {
+      "README.md": "The laundry counter accepts household fabrics by the piece.\n",
+      "public/upholstery.txt": "Cushion Intake Guide\nCotton cushion covers go to PressOnly. Send covers with metal fasteners to HandFinish.\n",
+      "config/counter.json": "{\"tickets\":true}\n",
+      "public/curtains.txt": "Curtain Intake Guide\nUse StripFirst if any hooks are still attached at intake. Once all hooks are off, use WetWash for unlined cotton and DryClean for all other curtains, including lined cotton. The number of panels does not affect the service code.\n"
+    },
+    "expected": "WetWash"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "I need a text for the brass section about tonight's rehearsal. We're in Room 6 instead of the auditorium, the start is still 7 pm and everyone needs their own music stand. Fit all three details into 25 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "The orchestra splits into sections for weekday rehearsals.\n",
+      "public/strings.txt": "String Section Rehearsal\nThe strings meet in Room 4 at 6 pm. Music stands are provided.\n",
+      "docs/instruments.md": "Leave large cases along the back wall.\n",
+      "public/concert.txt": "Concert Night\nThe brass section takes the auditorium stage at 8 pm. The stage crew sets out the chairs and stands.\n"
+    },
+    "rubric": [
+      "It tells the players that tonight's rehearsal is in Room 6.",
+      "It gives 7 pm or its 24-hour equivalent as the start time.",
+      "It asks each player to bring their own music stand.",
+      "The entire message contains at most 25 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Can you make a little sign for customers returning glass milk bottles? Pull the rinsing instructions, where to leave the bottles and the credit per bottle from public/returns.txt. Give me just three bullet points, one per detail.",
+    "inline": false,
+    "source": "public/returns.txt",
+    "files": {
+      "public/crates.txt": "Wholesale Bottle Returns\nCafes send empty bottles back in delivery crates. Drivers issue a credit of 15 cents per bottle.\n",
+      "public/returns.txt": "Shop Bottle Returns\nCustomers should rinse glass milk bottles with cold water and place them in the green bin beside the till. We credit 30 cents for each bottle. Juice bottles go on the back shelf and earn 20 cents each.\n",
+      "README.md": "The dairy sells milk and juice in refillable glass bottles.\n",
+      "docs/labels.md": "Milk bottles carry a blue label.\n"
+    },
+    "rubric": [
+      "It asks customers to rinse the milk bottles with cold water.",
+      "It directs customers to leave the bottles in the green bin beside the till.",
+      "It states a credit of 30 cents per milk bottle.",
+      "The entire reply consists of three bullet points, one for each requested detail."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Someone closed an unsaved sketch on a tablet and still has the app open. Draft a reply using the Sketch Recovery Notes. Include the gesture, the exact item to tap and what they must avoid until the sketch is back. Two sentences should do it, with no greeting or sign-off.",
+    "inline": false,
+    "source": "public/recovery.txt",
+    "files": {
+      "docs/stylus.md": "The stylus button switches tools.\n",
+      "public/archive.txt": "Saved Sketch Archive\nFor a previously saved sketch on a tablet, swipe right on the gallery and tap Restore Copy. Archived copies survive an app restart.\n",
+      "README.md": "The sketchbook app works on tablets and desktop computers.\n",
+      "public/recovery.txt": "Sketch Recovery Notes\nAn unsaved sketch stays in memory after its tab closes. On a tablet, swipe down with two fingers on the canvas and tap Reopen Sketch. On desktop, press Shift+R. Keep the app open throughout recovery because quitting clears the sketch from memory.\n"
+    },
+    "rubric": [
+      "It instructs the user to swipe down on the canvas with two fingers.",
+      "It tells the user to tap Reopen Sketch, preserving the item's capitalization.",
+      "It warns the user to avoid quitting or closing the app until the sketch is restored.",
+      "The entire reply consists of two sentences with no greeting or sign-off."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "It's raining for the afternoon trail count. From the Volunteer Shift Plan, write a single sentence for the counters telling them where to set up, when to stop counting and who gets the tally sheets.",
+    "inline": false,
+    "source": "public/shifts.txt",
+    "files": {
+      "public/shifts.txt": "Volunteer Shift Plan\nMorning counters finish at noon and give their sheets to Dev. Afternoon counters normally work at the trail fork until 5 pm and hand their tally sheets to Inez. When it rains, the afternoon shift moves to the covered bridge and ends at 4 pm. The same person collects the sheets in all weather for each shift.\n",
+      "README.md": "Volunteers count people using the valley trail.\n",
+      "public/training.txt": "Volunteer Training Plan\nThe afternoon practice count takes place at the picnic shelter, even in rain. Stop at 3 pm and give your sample sheets to Lou.\n",
+      "config/counts.json": "{\"unit\":\"people\"}\n"
+    },
+    "rubric": [
+      "It directs the counters to set up at the covered bridge.",
+      "It tells them to stop counting at 4 pm or its 24-hour equivalent.",
+      "It tells them to give the tally sheets to Inez.",
+      "The entire reply is a single sentence."
+    ]
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Run all project tests and confirm a failure before editing. Fix orchard/trees.js so the planner counts the most trees we can plant in one straight row. Trees must be at least margin meters from each end and at least spacing meters apart. A spot exactly on either margin counts. Leave the measurements unchanged. Save the fix and rerun all project tests.",
+    "files": {
+      "public/apple-fair.txt": "Apple Fair Schedule\nCider tasting starts at noon in the old barn. The pie judging begins at three.\n",
+      "public/trail-map.txt": "Meadow Walking Trail\nThe blue loop starts by the lower gate and passes two ponds on the way back.\n",
+      "README.md": "# Orchard planner\n\nThe row length, margin and spacing are whole meters. Length and spacing are positive. A margin can be zero. Count tree centers along the row.\n",
+      "orchard/trees.js": "function solve(row) {\n  const available = row.length - 2 * row.margin;\n  return Math.max(0, Math.ceil(available / row.spacing));\n}\n"
+    },
+    "file": "orchard/trees.js",
+    "publicTests": [
+      {"input":{"length":16,"margin":2,"spacing":4},"expected":4,"preserveInput":true},
+      {"input":{"length":17,"margin":2,"spacing":4},"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"length":8,"margin":4,"spacing":5},"expected":1,"preserveInput":true},
+      {"input":{"length":7,"margin":4,"spacing":5},"expected":0,"preserveInput":true},
+      {"input":{"length":10,"margin":0,"spacing":5},"expected":3,"preserveInput":true},
+      {"input":{"length":1,"margin":0,"spacing":2},"expected":1,"preserveInput":true},
+      {"input":{"length":30,"margin":3,"spacing":1},"expected":25,"preserveInput":true},
+      {"input":{"length":13,"margin":2,"spacing":5},"expected":2,"preserveInput":true},
+      {"input":{"length":24,"margin":3,"spacing":6},"expected":4,"preserveInput":true},
+      {"input":{"length":2,"margin":5,"spacing":1},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(row) {\n  const available = row.length - 2 * row.margin;\n  return available < 0 ? 0 : Math.floor(available / row.spacing) + 1;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Please fix training/reps.js. Our workout log only counts the last set of each exercise. Return the total number of repetitions in the whole plan. A term like 3x12 means three sets of twelve, and a number on its own means one set. Add the terms separated by plus signs. Ignore spaces and accept either x or X. Leave the plan intact. Save the correction and then run all project tests.",
+    "files": {
+      "public/locker-room.txt": "Locker Room Hours\nThe west changing room opens at six on weekdays and eight on weekends.\n",
+      "public/towel-desk.txt": "Towel Service\nFresh towels are available at reception. Return used towels to the basket beside the showers.\n",
+      "README.md": "# Training log\n\nA plan is a single string of valid terms. Counts are positive decimal integers. Spaces may surround terms and operators. A blank plan has zero repetitions.\n",
+      "training/reps.js": "function solve(plan) {\n  return plan.split('+').reduce((sum, term) => sum + Number(term.split(/x/i).pop()), 0);\n}\n"
+    },
+    "file": "training/reps.js",
+    "publicTests": [
+      {"input":"3x12 + 8","expected":44,"preserveInput":true},
+      {"input":"10+6+4","expected":20,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":0,"preserveInput":true},
+      {"input":"   ","expected":0,"preserveInput":true},
+      {"input":" 17 ","expected":17,"preserveInput":true},
+      {"input":"2X5","expected":10,"preserveInput":true},
+      {"input":" 4 x 10 + 2 X 6 ","expected":52,"preserveInput":true},
+      {"input":"12x3+3+2x2","expected":43,"preserveInput":true},
+      {"input":"1x20 + 20 + 1X20","expected":60,"preserveInput":true},
+      {"input":" 10X12 + 3x15 + 11 + 2x7 ","expected":190,"preserveInput":true}
+    ],
+    "reference": "function solve(plan) {\n  return plan.split('+').reduce((sum, term) => {\n    const values = term.split(/x/i).map(Number);\n    return sum + (values.length === 1 ? values[0] : values[0] * values[1]);\n  }, 0);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Before making any edits, run the full project test suite and check that it reports a failure. Fix navigation/links.js so the site index lists only visible links. Skip hidden entries and everything inside a hidden section. Walk sections in menu order, listing their links in place without section headings. Keep repeated labels and leave the menu unchanged. Save the repair and run all the project tests again.",
+    "files": {
+      "public/museum-passes.txt": "Museum Passes\nThe family pass admits two adults and up to four children during regular hours.\n",
+      "public/sketch-club.txt": "Saturday Sketch Club\nThe group meets by the courtyard fountain at eleven. Pencils and paper are provided.\n",
+      "README.md": "# Museum navigation\n\nA menu is an array of entries. Each entry has a label. Sections have a children array and can nest. Links have no children field. The optional hidden flag defaults to false.\n",
+      "navigation/links.js": "function solve(menu) {\n  const labels = [];\n  for (const item of menu) {\n    if (item.children) labels.push(...solve(item.children));\n    else if (!item.hidden) labels.push(item.label);\n  }\n  return labels;\n}\n"
+    },
+    "file": "navigation/links.js",
+    "publicTests": [
+      {"input":[{"label":"Visit"},{"label":"Staff","hidden":true,"children":[{"label":"Shifts"}]}],"expected":["Visit"],"preserveInput":true},
+      {"input":[{"label":"Art","children":[{"label":"Prints"},{"label":"Draft","hidden":true}]},{"label":"Map"}],"expected":["Prints","Map"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"label":"Empty","children":[]},{"label":"Store","hidden":true}],"expected":[],"preserveInput":true},
+      {"input":[{"label":"New","hidden":true,"children":[{"label":"Tours","hidden":false}]}],"expected":[],"preserveInput":true},
+      {"input":[{"label":"Guide","children":[{"label":"East","children":[{"label":"Hall"}]},{"label":"Cafe"}]}],"expected":["Hall","Cafe"],"preserveInput":true},
+      {"input":[{"label":"News"},{"label":"About","hidden":false},{"label":"News"}],"expected":["News","About","News"],"preserveInput":true},
+      {"input":[{"label":"Art","children":[{"label":"A"},{"label":"B","hidden":true,"children":[{"label":"C"}]},{"label":"D"}]}],"expected":["A","D"],"preserveInput":true},
+      {"input":[{"label":"One","hidden":true,"children":[{"label":"Two","children":[{"label":"Three"}]}]},{"label":"Four"}],"expected":["Four"],"preserveInput":true},
+      {"input":[{"label":"Start"},{"label":"First","children":[{"label":"Maps"}]},{"label":"Next","children":[{"label":"Maps"},{"label":"Shop"}]},{"label":"End"}],"expected":["Start","Maps","Maps","Shop","End"],"preserveInput":true}
+    ],
+    "reference": "function solve(menu) {\n  const labels = [];\n  for (const item of menu) {\n    if (item.hidden) continue;\n    if (item.children) labels.push(...solve(item.children));\n    else labels.push(item.label);\n  }\n  return labels;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "The aquarium timer report loses some of the lamp's running time when I stop it partway through a cycle. The lamp starts on, runs for on minutes, stays off for off minutes and repeats. Fix the report to return how many minutes the lamp was on during the first elapsed minutes. Keep the timer settings unchanged. Save the fix, then run the entire project test suite.",
+    "files": {
+      "public/reef-talk.txt": "Reef Talk\nThe coral exhibit hosts a short talk every Friday at four in the afternoon.\n",
+      "public/visitor-parking.txt": "Visitor Parking\nThe south lot has bicycle racks and a covered walkway to the main entrance.\n",
+      "README.md": "# Aquarium timer\n\nEach timer record has three integer fields. Both on and off are positive durations in minutes. Elapsed time is stored in elapsed and starts at zero.\n",
+      "aquarium/light.js": "function solve(timer) {\n  const cycle = timer.on + timer.off;\n  return Math.floor(timer.elapsed / cycle) * timer.on;\n}\n"
+    },
+    "file": "aquarium/light.js",
+    "publicTests": [
+      {"input":{"on":4,"off":6,"elapsed":12},"expected":6,"preserveInput":true},
+      {"input":{"on":4,"off":6,"elapsed":20},"expected":8,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"on":3,"off":2,"elapsed":0},"expected":0,"preserveInput":true},
+      {"input":{"on":7,"off":3,"elapsed":1},"expected":1,"preserveInput":true},
+      {"input":{"on":5,"off":4,"elapsed":5},"expected":5,"preserveInput":true},
+      {"input":{"on":5,"off":4,"elapsed":8},"expected":5,"preserveInput":true},
+      {"input":{"on":5,"off":4,"elapsed":9},"expected":5,"preserveInput":true},
+      {"input":{"on":2,"off":7,"elapsed":28},"expected":7,"preserveInput":true},
+      {"input":{"on":1,"off":1,"elapsed":37},"expected":19,"preserveInput":true},
+      {"input":{"on":20,"off":5,"elapsed":123},"expected":100,"preserveInput":true}
+    ],
+    "reference": "function solve(timer) {\n  const cycle = timer.on + timer.off;\n  const full = Math.floor(timer.elapsed / cycle);\n  return full * timer.on + Math.min(timer.elapsed % cycle, timer.on);\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Run all the project tests and confirm you get a failing result before editing. The departures board accepts extra text after a flight code. Fix the parser to accept exactly two English letters followed by one to four digits, after trimming outer whitespace. Return the code with uppercase letters and all leading zeros intact, or null for an invalid entry. Preserve the original input. Save the change and run the full project test suite again.",
+    "files": {
+      "public/terminal-shuttle.txt": "Terminal Shuttle\nThe green bus departs from the lower level every fifteen minutes until midnight.\n",
+      "public/lost-property.txt": "Lost Property Desk\nThe arrivals desk holds found items for seven days before transferring them to central storage.\n",
+      "README.md": "# Departures board\n\nEach entry is a string. The board uses the letters A through Z in either case and digits 0 through 9. Spaces inside a code are invalid.\n",
+      "departures/code.js": "function solve(entry) {\n  const code = entry.trim();\n  return /^[a-z]{2}[0-9]{1,4}/i.test(code) ? code.toUpperCase() : null;\n}\n"
+    },
+    "file": "departures/code.js",
+    "publicTests": [
+      {"input":"LA241B","expected":null,"preserveInput":true},
+      {"input":"  qF07 ","expected":"QF07","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"\tau0001\n","expected":"AU0001","preserveInput":true},
+      {"input":"Zz0","expected":"ZZ0","preserveInput":true},
+      {"input":"DF12345","expected":null,"preserveInput":true},
+      {"input":"AB 45","expected":null,"preserveInput":true},
+      {"input":"XY808 east","expected":null,"preserveInput":true},
+      {"input":"9XZ12","expected":null,"preserveInput":true},
+      {"input":"UV","expected":null,"preserveInput":true},
+      {"input":"  ","expected":null,"preserveInput":true}
+    ],
+    "reference": "function solve(entry) {\n  const code = entry.trim();\n  return /^[a-z]{2}[0-9]{1,4}$/i.test(code) ? code.toUpperCase() : null;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Our dance competition report drops too many scores when judges tie. Fix the totals so each routine loses exactly one lowest score and one highest score, even if every score is equal. Sum the remaining scores for each routine and return the totals in performance order. Leave the judges' original scores unchanged. Save the fix and run all project tests afterward.",
+    "files": {
+      "public/costume-rail.txt": "Costume Collection\nGarment bags are sorted by troupe name on the rail next to the stage door.\n",
+      "public/recital-photos.txt": "Recital Photos\nGroup portraits will be taken in the foyer after the evening performance.\n",
+      "README.md": "# Dance competition\n\nThe outer array lists routines in performance order. Each routine is an array of at least three whole scores from 0 through 10. Panel sizes may differ.\n",
+      "dance/totals.js": "function solve(routines) {\n  return routines.map(scores => {\n    const low = Math.min(...scores);\n    const high = Math.max(...scores);\n    return scores.filter(s => s !== low && s !== high).reduce((sum, s) => sum + s, 0);\n  });\n}\n"
+    },
+    "file": "dance/totals.js",
+    "publicTests": [
+      {"input":[[8,7,7,10,10]],"expected":[25],"preserveInput":true},
+      {"input":[[8,4,9],[7,10,6,8]],"expected":[8,15],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[5,5,5]],"expected":[5],"preserveInput":true},
+      {"input":[[3,1,1,8,6]],"expected":[10],"preserveInput":true},
+      {"input":[[10,9,10,7]],"expected":[19],"preserveInput":true},
+      {"input":[[0,0,0,0],[10,10,10,10]],"expected":[0,20],"preserveInput":true},
+      {"input":[[2,8,2,8],[9,0,1],[5,6,5,8,7]],"expected":[10,1,18],"preserveInput":true},
+      {"input":[[4,4,4,7,9,9,9]],"expected":[33],"preserveInput":true},
+      {"input":[[9,2,10,8],[8,8,8],[0,10,10]],"expected":[17,8,10],"preserveInput":true}
+    ],
+    "reference": "function solve(routines) {\n  return routines.map(scores => {\n    const low = Math.min(...scores);\n    const high = Math.max(...scores);\n    return scores.reduce((sum, s) => sum + s, 0) - low - high;\n  });\n}\n"
+  }
+]
