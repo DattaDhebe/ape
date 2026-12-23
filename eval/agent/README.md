@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Asking the agent to read the source first
+
+In [216 matched sessions](grounded/README.md) a shorter project rule raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code held at 3. Each lost a previously passing repair. Across all four workloads, estimated cost per success rose 0.1% for Codex and fell 5.9% for Claude Code at discounted cache prices. No setup passed a document-dependent task. [Inspect the source checks and all three setups](https://dattadhebe.github.io/ape/grounded/).
+
 ## Including an approved file with the first listing
 
 In [216 local sessions](listing/README.md), Claude Code with the guide used 84 repair calls without a preview and 68 with one. Verified repairs rose from 2 to 4 of 12 and estimated cost per pass fell 58.7% with discounted cache reads. One project accounts for both gains. Extraction fell from 2 to 0 of 8. Five incomplete usage records prevent a comparison with the original project across all tasks for either client. [Try the same lookup and change the price per preview](https://dattadhebe.github.io/ape/listing/).

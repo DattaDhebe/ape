@@ -1,0 +1,12 @@
+#rules pre{background:#f5f4fb;color:var(--ink);font-family:inherit;font-size:15px}
+#rules a{font-size:14px}
+#outcomes th{text-align:left}
+#outcomes .pass{color:#166353;font-weight:650}
+#outcomes td:not(:first-of-type){white-space:normal;min-width:120px}
+#usage tr:nth-child(2),#usage tr:last-child{font-weight:600}
+#results{scroll-margin-top:16px}
+@media(max-width:540px){
+  .panel{padding:16px}
+  .bar nav{gap:14px}
+  .scroll{background:linear-gradient(to left,#f2f0fb,white 12px)}
+}

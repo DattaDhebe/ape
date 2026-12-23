@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Does a shorter project rule help? · APE</title>
+  <meta name="description" content="Compare the same 18 projects with three instruction sets, two repeats and two coding agents. Check which failures came from missing a source or a test.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/grounded/">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="../listing/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#rules">Read both rules</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/grounded">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does a shorter project rule help?</h1>
+  <p class="lead">We ran the same 18 projects with the original instructions alone, with APE’s current rule and with a shorter rule that asks the agent to read the source first.</p>
+  <section class="panel" id="results" aria-labelledby="studyTitle">
+    <div class="bar"><h2 id="studyTitle">Estimated cost per successful task</h2><span class="tag">216 local sessions</span></div>
+    <p id="takeaway">Short raised verified Codex repairs from 3 to 5 of 12. Claude Code stayed at 3. Each lost one previously passing repair. Neither client met the 30% goal, so the shorter rule stays off.</p>
+    <p id="fallback" role="status">The interactive view requires JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/grounded">Read the report on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Workload<select id="work"><option value="all">All tasks</option><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+        <label>Sessions<select id="round"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+        <label>Input pricing<select id="price"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+      </div>
+      <div class="cards">
+        <article><h3>Original</h3><strong id="price0"></strong><span id="passes0"></span><progress id="bar0" aria-label="Original first passes"></progress></article>
+        <article><h3>Current rule</h3><strong id="price1"></strong><span id="passes1"></span><progress id="bar1" aria-label="Current rule first passes"></progress></article>
+        <article><h3>Short rule</h3><strong id="price2"></strong><span id="passes2"></span><progress id="bar2" aria-label="Short rule first passes"></progress></article>
+      </div>
+      <p id="finding" role="status"></p>
+      <p id="missing" hidden></p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="comparisons">
+        <table><caption id="comparisons">What changed on the same tasks?</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Savings</th><th scope="col">30% goal</th></tr></thead>
+          <tbody id="pairs"></tbody>
+        </table>
+      </div>
+      <p>Gains and losses compare the same project in the same repeat. Negative savings mean higher estimated cost per correct task. The goal always uses both prices and both repeats for each workload. Inconclusive means the decision varied across repeats or the comparison lacked evidence. A single lost pass rules out adoption even when gains elsewhere offset it.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="use">
+        <table><caption id="use">Where the tokens went</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Current</th><th scope="col">Short</th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table>
+      </div>
+      <p>Opening input includes the initial instructions, tools and user message. It is part of the totals. All metered calls count, including failed attempts and internal corrections.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="detail">
+        <table><caption id="detail">Project results</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Repeat</th><th scope="col">Original</th><th scope="col">Current</th><th scope="col">Short</th></tr></thead>
+          <tbody id="outcomes"></tbody>
+        </table>
+      </div>
+      <p>Each row shows one outcome per setup. Some attempts missed several requirements. We show interruptions and unfinished sessions first, then failed repair checks or missing source evidence, then answer errors. “Correct, no receipt” means the answer matched but the agent did not receive the required source. It counts as a failure.</p>
+    </div>
+  </section>
+  <section class="panel" id="rules" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">What the agent received</h2>
+    <p>The original project asked the agent to keep existing conventions and leave unrelated files alone. Each setup kept that instruction and the same user request. The other two setups added one paragraph automatically in a fresh session.</p>
+    <div class="outputs">
+      <div><h3>Current · 431 bytes</h3><pre id="current">See the linked project rule.</pre><a href="https://github.com/DattaDhebe/ape/blob/main/profiles/coding.md">Current rule ↗</a></div>
+      <div><h3>Short · 308 bytes</h3><pre id="short">See the linked candidate rule.</pre><a href="https://github.com/DattaDhebe/ape/blob/main/profiles/grounded.md">Candidate rule ↗</a></div>
+    </div>
+    <p>Byte counts exclude the trailing newline. Token counts depend on the model. <a href="../#start">Get the tested setup options</a>.</p>
+  </section>
+  <section class="panel">
+    <h2>How we counted success</h2>
+    <p>Both clients used local Qwen3 4B Instruct. Each session allowed eight model calls within one attempt. First and eventual passes are identical because there were no external retries. Each setup started with a cold model cache for every block of 18 tasks, with reuse inside the block.</p>
+    <p>An earlier run stopped during its 33rd session before a complete comparison was available. The 94 recorded calls in that run are accounted for separately in the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/grounded#interrupted-run">interruption report</a>. This page covers a fresh run of all three setups.</p>
+    <p>Six repairs required a saved fix passing two public and eight hidden cases and a passing report after the last edit. Half required an initial failure before editing. Four extractions required exact typed JSON, four classifications an exact label, and four writing tasks a majority on each of four criteria from three blinded AI reviewers.</p>
+    <p>The first project in each non-code workload included all the facts in the request. Projects 02–04 required a successful read or search of the right document. Only 02 gave its path. A receipt means the complete result reached a later metered model call.</p>
+    <p>Estimated prices per million tokens are $1 for fresh input and $4 for output. Discounted cache reads cost $0.10 and writes $1.25. Full price charges $1 for every input token. Local setup over 200 uses and tool calls had no extra provider fee. No invoice was issued. Energy, hardware and grading are excluded.</p>
+    <p>Cost per success divides spend across all attempts by completed tasks that passed. Zero passes or missing usage leaves it undefined. We would adopt Short only if it saved at least 30% against both Original and Current in every workload on both clients. Each repeat and the combined result must qualify at both prices, with no lost first passes and no decline in working repairs. These small samples do not establish savings for other clients or models.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/c41aa71e74806c431a0a5e76edd7d44800848d25/eval/agent/grounded/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/grounded">Reproduce the results ↗</a> · <a href="../listing/">Previous experiment</a></p>
+  </section>
+</main>
+</body>
+</html>

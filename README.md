@@ -10,11 +10,15 @@ npx --ignore-scripts DattaDhebe/ape setup
 
 Run this once at the root of a trusted project. It previews changes before writing. In a Git subfolder, choose `codex`, `claude` or `both` to reuse a verified rule from a parent folder. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
 
-**Check costs before switching.** Both clients used more tokens in the [192-session setup comparison](https://dattadhebe.github.io/ape/agents/#workspace). Try the [practice project](#try-it-on-a-tiny-project) first. APE has yet to meet the 30% target across workloads.
+After setup, start a fresh session and ask for the change. No skill name, special command or template is needed.
 
 > Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
 The [coding rule](profiles/coding.md) asks your agent to find the relevant code, reuse context, make the change and check both cases. For this example, a test should count requests while saving and confirm that a failed save enables another attempt.
+
+**What runs automatically?** Your agent loads a short project rule. Setup makes no model call. Extra tools, local model experiments and automatic file previews stay off. The rule itself uses context each time it loads.
+
+**Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
 
 ## Get started with any coding agent
 
@@ -38,6 +42,16 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 ```
 
 </details>
+
+### Try it on a tiny project
+
+[Codex](https://dattadhebe.github.io/ape/#start/codex) · [Claude Code](https://dattadhebe.github.io/ape/#start/claude) · [Cursor](https://dattadhebe.github.io/ape/#start/cursor) · [Other agents](https://dattadhebe.github.io/ape/#start) · [Inspect the exercise](examples/save-button)
+
+1. Choose your agent and click **Download both projects**. The ZIP is built in your browser. Unzip it outside your other projects. Open `standard/` and `ape/` separately. Both have the same broken button and tests. Only `ape/` has your selected instructions. For custom agents, apply the included `project-rule.txt` to that folder alone.
+2. With Node.js 22 or 24, run `node check.mjs` in both folders. Both starters fail. Use a fresh session in each folder with the same agent, model, settings and tools. Send the Save request above. Have the agent edit only `save.mjs`.
+3. Run the same check after each fix. Record whether it passed on the first attempt and count all tokens, including failures and retries. [Compare cost per correct task](https://dattadhebe.github.io/ape/compare/) over repeated matched tasks. One example cannot establish typical savings.
+
+We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
 
 ### Pin a specific build
 
@@ -88,6 +102,9 @@ Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs`
 
 </details>
 
+<details>
+<summary>Check existing instructions, troubleshoot activation and review the client tests</summary>
+
 **Already have instructions?** Run `npx --ignore-scripts DattaDhebe/ape setup --agent both --check` in your project or replace `both` with the client you use. It flags duplicate active lines and supported shared imports. In an ordinary Git subfolder, setup also warns when a local rule could duplicate a Codex or Claude Code rule in a parent folder. It never deletes existing instructions. Other clients may use different files.
 
 **If Codex misses a rule**, check for an `AGENTS.override.md` in the same folder, even an empty one. Also check the combined size of the project guides from the Git root to your working folder. In [fresh native sessions](scripts/check-nested.mjs) the final rule fit at byte 32,768 and was cut off at 32,769. Setup checks this default budget before writing and during verification. An explicit `--local` gives a warning about the budget so you can prepare a standalone folder. Review custom settings, imports, linked worktrees and active instructions in the client itself.
@@ -96,17 +113,12 @@ Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs`
 
 **What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the installed rule once with coding tools available. Two more loaded the individual download files. Run `node scripts/check-setup.mjs --download` to check that path with both clients against a local mock. These checks verify activation only. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
 
+</details>
+
 The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).
 
-### Try it on a tiny project
-
-[Codex](https://dattadhebe.github.io/ape/#start/codex) · [Claude Code](https://dattadhebe.github.io/ape/#start/claude) · [Cursor](https://dattadhebe.github.io/ape/#start/cursor) · [Other agents](https://dattadhebe.github.io/ape/#start) · [Inspect the exercise](examples/save-button)
-
-1. Choose your agent and click **Download both projects**. The ZIP is built in your browser. Unzip it outside your other projects. Open `standard/` and `ape/` separately. Both have the same broken button and tests. Only `ape/` has your selected instructions. For custom agents, apply the included `project-rule.txt` to that folder alone.
-2. With Node.js 22 or 24, run `node check.mjs` in both folders. Both starters fail. Use a fresh session in each folder with the same agent, model, settings and tools. Send the Save request above. Have the agent edit only `save.mjs`.
-3. Run the same check after each fix. Record whether it passed on the first attempt and count all tokens, including failures and retries. [Compare cost per correct task](https://dattadhebe.github.io/ape/compare/) over repeated matched tasks. One example cannot establish typical savings.
-
-We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
+<details>
+<summary>Try optional file previews and automatic tests in memory</summary>
 
 ### Try a file preview
 
@@ -140,7 +152,16 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](eval/agent/readback/README.md).
 
+</details>
+
 ## What reduced cost per correct task?
+
+[Compare the measured results by agent](eval/agent/README.md). Test with the same projects, model and cache conditions. Count failed attempts and retries. A shorter prompt can cost more when an agent has to repeat the work.
+
+**Does a shorter rule help?** With local Qwen3 4B, an [experimental rule](https://dattadhebe.github.io/ape/grounded/) raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code stayed at 3. Estimated cost per correct repair fell 21.8% and 11.1% respectively with discounted cache reads. Each client lost one previously passing repair. Across all three setups, the agents passed all 36 self-contained requests and none of the 108 requests requiring a project document. [See the failures and both repeats](eval/agent/grounded/README.md). The experimental rule stays off.
+
+<details>
+<summary>Review earlier trials with test feedback, shorter roles and reminders</summary>
 
 **Fewer calls can still cost more.** In [216 sessions on new projects](eval/agent/example/README.md), Claude Code passed the same six repairs with a generic reminder and a failing example. The example cut calls from 68 to 60. Estimated cost per pass rose 2.8% with discounted cache reads and fell 7.1% at full input prices. Both setups passed fewer tasks than the original project. Two incomplete Codex calls leave its overall savings unknown. [Change the prices and check the results](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example).
 
@@ -151,6 +172,11 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 **Before paying for a trial**, [check how much of the work a rule could affect](https://dattadhebe.github.io/ape/compare/#coverage). For example, if every task already passes and the rule covers 20% of spending, even making those tasks free saves at most 20% with other costs unchanged. Use past totals from a single agent and workload. The calculator stays in your browser.
 
 In [144 local sessions](https://dattadhebe.github.io/ape/reporter/?study=status#tasks), a shorter role, save reminders and compact test reports cut estimated cost per correct Codex extraction by 76.0% and writing by 62.3% at discounted cache rates. Codex lost a previously passing repair. Claude Code lost extraction and classification passes, and one call lacked a price. [This experiment](eval/agent/status/README.md) stays off. A separate [approved file experiment](https://dattadhebe.github.io/ape/agents/#sources) also lost correct repairs.
+
+</details>
+
+<details>
+<summary>Try the optional test reporter, JSON tools and local launcher</summary>
 
 ## Send shorter test reports to any coding agent
 
@@ -255,9 +281,14 @@ The general launcher leaves replies alone when the requested JSON belongs to an 
 
 Each line starts an independent read-only turn. Paste the relevant data or code. For repository edits, start your regular agent in the project with the installed rules. Append `--full` to the launcher command for unchanged replies, or type `/exit` to finish.
 
+</details>
+
 ## Measure your own tasks
 
 **What would the same calls cost at your prices?** Open the [test results comparison](https://dattadhebe.github.io/ape/reporter/?study=paired#tasks), choose **Your rates** under **Token pricing** and enter your token prices and any separate model or test fees. The calculator works locally. It keeps the original calls, failures and pass counts fixed.
+
+<details>
+<summary>Compare automatic checks, task selection, context and first-pass regressions</summary>
 
 **Do automatic checks save money?** In [144 local sessions](eval/agent/paired/README.md), Claude Code completed 8 → 10 of 12 repairs when the project ran tests with saves and shortened reports. Estimated cost per correct repair fell 39.4% with discounted cache reads and free test runs. A $0.001 fee per test request reduced the saving to 29.1%. Codex writing fell from 2 to 0 passes out of 8. Automatic checks stay experimental.
 
@@ -287,7 +318,12 @@ In [288 new project sessions](https://dattadhebe.github.io/ape/agents/#checked),
 
 A [test of shorter native instructions](https://dattadhebe.github.io/ape/agents/#desk) reduced the average first input in Codex and Claude Code. The clients made more calls, accuracy varied and several charges were unknown. Setup leaves the native role alone.
 
+</details>
+
 **[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
+
+<details>
+<summary>Track attempts and retries in a local Ollama session</summary>
 
 For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/69b768a316cc2efdf2bfd562c32264c37db1221e). The v0.6.0 installer predates these flags.
 
@@ -306,6 +342,11 @@ If one task passes immediately and another passes on a retry, the summary shows 
 - `--4b` selects `qwen3:4b-instruct` explicitly. It keeps the standard role and original reply. There is no automatic model switch. Compare prompts using the same model and settings.
 - The meter uses [illustrative prices](eval/agent/plan.json) per million tokens of $1 fresh input, $4 output, $0.10 cache reads and $1.25 cache writes. It counts this session's calls. There is no separate warmup, hosted bill or machine cost estimate. Your own ratings do not establish a savings claim.
 - The tracker keeps counters and the current question for retries in memory. It writes no history file. With piped multiline input you get one unrated cost estimate on standard error. Only the reply goes to standard output.
+
+</details>
+
+<details>
+<summary>Run a controlled prompt comparison on your own model</summary>
 
 ## Test a prompt on your model
 
@@ -326,6 +367,11 @@ Pick a prompt and check three replies from your own model. Each page includes th
 The checker runs in your browser. **Copy score** includes only the task title, counts and repo link. [Browse all 28 recorded examples](https://dattadhebe.github.io/ape/#prompts/tickets) or [share a failure with an anonymized example](https://github.com/DattaDhebe/ape/issues/new?template=prompt-case.md).
 
 If this saves you time, **star the repository** so other developers can find it.
+
+</details>
+
+<details>
+<summary>Set up the general-purpose template, use individual integrations or install the optional plugin</summary>
 
 ## Automatic setup
 
@@ -422,6 +468,11 @@ npx --ignore-scripts skills@1.11.0 add DattaDhebe/ape@v0.6.0 --skill agent-promp
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
 
+</details>
+
+<details>
+<summary>Browse prompts and examples</summary>
+
 ## Try a rough request
 
 > Pull the owner and demo deadline as JSON. Use null for missing fields. Maya owns the demo. Friday is the budget review deadline.
@@ -438,9 +489,14 @@ Then ask “Turn that into a reusable prompt for meeting notes.”
 Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "owner" and "deadline". Use null for missing values. Ignore dates for other events.
 ```
 
+</details>
+
 ## Reduce token costs
 
 **Does project setup save money?** With local Qwen3 4B, Codex passed 4 of 12 repairs with APE, up from 3. Estimated cost per correct repair fell 4.3% with discounted cache reads and rose 7.0% with full input prices. Claude Code stayed at 5 of 12 and cost 15.5% more per correct repair with discounted reads. Both setups skipped project data on every non-code request, leaving no correct answers in those workloads. [Inspect the calls, edits and checks](https://dattadhebe.github.io/ape/agents/#workspace).
+
+<details>
+<summary>Explore the evidence for memory, caching, model choice and prompt revisions</summary>
 
 **What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/ape/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
 
@@ -476,7 +532,12 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 **Already have a long project guide?** The [local client](eval/agent/context/README.md) tests whether it can skip unrelated reference sections for ordinary requests. In our [project guide test](https://dattadhebe.github.io/ape/agents/#context), input tokens fell 21.9% with Codex and 14.1% with Claude Code. Too few answers were correct to establish cost savings per success. The earlier Codex runs also used a local model template that [omitted developer instructions](eval/agent/delivery/README.md#how-we-checked-the-instructions). The client now preserves those instructions on the tested setup and keeps the full guide unless your own project passes its checks.
 
+</details>
+
 **Without a model** — [Open the browser editor](https://dattadhebe.github.io/ape/) or [download the offline HTML](https://github.com/DattaDhebe/ape/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
+
+<details>
+<summary>Measure setup cost, test an optimized prompt and replay answers offline</summary>
 
 **Will a rewrite pay off?** [Try the calculator with nine new tickets](https://dattadhebe.github.io/ape/#savings/triage-holdout). The original routed 8/9 correctly and the rewrite routed 9/9 on one local model. After the rewrite and two rounds of testing, 100 more tickets would cost **2,083 extra tokens**. At 200 tickets the projected saving is **1,617 tokens**.
 
@@ -508,6 +569,8 @@ These are development examples from one model. The optimizer requires every cand
 **Using a small local model in Codex?** In a [Codex CLI test with Ollama](eval/README.md#codex-cli-with-a-local-model), `qwen2.5-coder:7b` often returned tool requests as plain text. It passed 2/8 short checks by itself and 0/8 with the project rules. We recommend testing the full agent and model combination before enabling these rules.
 
 **Bring your own examples.** Copy a fixture to `my-task.local.json`, edit `prompt`, `fixed` and `examples`, then run the optimizer with `--task my-task.local.json`. Include a case where a plausible answer would be wrong.
+
+</details>
 
 ## Contribute
 
