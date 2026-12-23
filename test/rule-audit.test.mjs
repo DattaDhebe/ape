@@ -94,13 +94,15 @@ test('extra literal text can use input without counting as another active rule',
   assert.match(check('review', override(example)), /lacks an active APE rule.*Rule text on lines 2, 4/);
 });
 
-test('a nonempty Codex override can hide the shared rule without affecting other imports', () => {
+test('a Codex override can hide the shared rule even when blank, without affecting other imports', () => {
   const output = check('review', override('Keep tests fast.'), shared(), claude('@AGENTS.md'));
   assert.match(output, /AGENTS\.override\.md.*precedence.*Codex/);
   assert.doesNotMatch(output, /duplicate|Select AGENTS/);
-  check('ok', shared(), override(' \r\n\t'));
+  for (const text of ['', ' \r\n\t', '\uFEFF']) {
+    assert.match(check('review', shared(), override(text)), /Codex can skip AGENTS.md/);
+    assert.match(check('review', override(text)), /blank override/);
+  }
   check('ok', shared(), override());
-  check('missing', override(''));
   check('review', override('<!--\n' + rule + '\n-->'));
 });
 

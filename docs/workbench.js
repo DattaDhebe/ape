@@ -110,13 +110,10 @@ function inspectCodingRules(files) {
     const note = other.length ? ' Rule text on ' + at(other) +
       ' does not count as an active rule. It may still use input tokens.' : '';
     if (name === 'AGENTS.override.md' && !copies.length) {
-      if (empty) {
-        lines.push('AGENTS.override.md is empty. ' + (shared ? 'Codex can use AGENTS.md.' : 'Select AGENTS.md to check the shared rule.'));
-        if (!shared) missing = true;
-      } else {
-        lines.push('AGENTS.override.md takes precedence in Codex and lacks an active APE rule.' + note);
-        review = true;
-      }
+      lines.push(empty
+        ? 'AGENTS.override.md is blank. Codex can skip AGENTS.md in this folder even with a blank override. Review the active instructions.'
+        : 'AGENTS.override.md takes precedence in Codex and lacks an active APE rule.' + note);
+      review = true;
       continue;
     }
     const facts = [];

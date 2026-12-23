@@ -12,6 +12,7 @@
   },
   "files": [
     "cli.mjs",
+    "nested-setup.mjs",
     "audit-setup.mjs",
     "docs/workbench.js",
     "ape.mjs",

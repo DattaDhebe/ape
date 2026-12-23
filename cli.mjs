@@ -31,6 +31,11 @@ async function choose(args) {
 if (process.argv[2] === 'setup') {
   const agent = await choose(process.argv.slice(3));
   if (agent) process.argv.splice(3, 0, '--agent=' + agent);
+  const { setupFindings } = await import('./nested-setup.mjs');
+  for (const { message, block } of setupFindings(process.argv.slice(3))) {
+    console.error(message);
+    if (block) process.exitCode = 1;
+  }
   if (process.argv.includes('--check')) {
     const { duplicateRules } = await import('./audit-setup.mjs');
     const duplicates = duplicateRules(process.argv.slice(3));
