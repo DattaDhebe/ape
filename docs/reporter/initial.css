@@ -1,0 +1,13 @@
+@media(min-width:761px){#scores{grid-template-columns:repeat(2,minmax(0,1fr))}article p{min-height:0}}
+article span{display:block}
+article strong{font-size:clamp(16px,2.5vw,26px)}
+article strong small{display:block;font-weight:500;font-size:14px;letter-spacing:0}
+#cases .pass{color:#176651;font-weight:650}
+#cases .loss{font-weight:650}
+#cases td,#cases th{white-space:normal}
+#cases tr.next{border-top:2px solid #b5b8ca}
+@media(max-width:480px){
+  table{table-layout:fixed}
+  td,th{white-space:normal;overflow-wrap:anywhere}
+  th:first-child{width:39%}
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Does one early test save work? · APE</title>
+  <meta name="description" content="Compare the same repair with on-demand tests or one automatic check on first read. Inspect individual passes, missed checks, extra test runs and costs.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/initial.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="recovery.css?v=example">
+  <link rel="stylesheet" href="initial.css">
+  <script src="initial-data.js" defer></script>
+  <script src="initial.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="./?study=readback#tasks">Read and save checks</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/initial" data-source>View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does one early test save work?</h1>
+  <p class="lead">Claude Code verified the same repair twice with the early check. Codex saved three working fixes with it and missed the final check on all three. Neither client established savings. Explore 144 local sessions with Qwen3 4B Instruct.</p>
+  <p id="fallback" role="status">This comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/initial">Read the results on GitHub ↗</a></p>
+  <section class="panel" id="dashboard" aria-label="Study results" hidden>
+    <div class="filters">
+      <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload"><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+      <label>Sessions<select id="repeat"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+      <label>Input pricing<select id="cache"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+      <label>USD per test run<input id="fee" inputmode="decimal" type="number" min="0" max="1000" step="any" value="0" required></label>
+    </div>
+    <div class="fees" aria-label="Example test fees" role="group">Try a test fee
+      <button type="button" id="free">Free</button>
+      <button type="button" id="low">$0.001</button>
+      <button type="button" id="high">$0.005</button>
+    </div>
+    <p role="alert" id="invalid" hidden>Enter a test fee between 0 and 1,000 USD.</p>
+    <div id="comparison">
+      <div id="scores">
+        <article>
+          <h2>On demand</h2>
+          <p>Run tests when the agent asks</p>
+          <strong id="first-0"></strong>
+          <progress aria-label="On-demand first passes" id="bar-0"></progress>
+          <span id="cost-0"></span>
+          <span id="price-0"></span>
+        </article>
+        <article>
+          <h2>First read</h2>
+          <p id="mode">Also check the starting file once</p>
+          <strong id="first-1"></strong>
+          <progress aria-label="First-read first passes" id="bar-1"></progress>
+          <span id="cost-1"></span>
+          <span id="price-1"></span>
+        </article>
+      </div>
+      <p id="finding" role="status"></p>
+      <p id="decision"></p>
+      <p id="interrupted" hidden></p>
+      <p id="control" hidden>These projects were read-only. The first-read check could never run. Differences can reflect cache history or model variation. Each workload has one self-contained case and three that require test results.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="cases-caption">
+        <table>
+          <caption id="cases-caption">First attempt on each project</caption>
+          <thead><tr><th scope="col">Repeat · project</th><th scope="col">On demand</th><th scope="col">First read</th></tr></thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </div>
+      <p id="repairs">Two public tests and eight hidden tests checked each fix. “Missed” means all ten passed but the model missed required evidence. Cases 01, 03 and 05 require a failed check before editing. All six require a passing check after the last save. “Pass via read” needs the automatic result for credit. “Fixed at limit” means the code worked but the session ran out of calls.</p>
+      <section id="trigger" aria-label="Check timing">
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="checks-caption">
+          <table>
+            <caption id="checks-caption">When the agent ran tests</caption>
+            <thead><tr><th scope="col">Repair activity</th><th scope="col">On demand</th><th scope="col">First read</th></tr></thead>
+            <tbody id="checks"></tbody>
+          </table>
+        </div>
+        <p>Manual evidence alone shows how many passes would still count if we ignored attached results and kept every action fixed. An early result only counts if it reached the model by the call proposing the first save.</p>
+      </section>
+      <details>
+        <summary>Inspect tokens, test fees and total costs</summary>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="usage-caption">
+          <table>
+            <caption id="usage-caption">All attempts in this selection</caption>
+            <thead><tr><th scope="col">Usage</th><th scope="col">On demand</th><th scope="col">First read</th></tr></thead>
+            <tbody id="usage"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="panel method" aria-labelledby="method">
+    <h2 id="method">How to read the comparison</h2>
+    <p>Both setups used the same prompts, rules and tools. First read added test counts to the first successful read of the editable file unless the agent had already tested or saved it. Every check after an edit stayed manual.</p>
+    <p>We ran each of 18 synthetic projects twice in both setups with each client. Each attempt could use eight model calls, including corrections. There were no external retries, so first and eventual passes are equal. Every pass required a normal finish. Extraction used exact JSON values and types, classification used exact labels and writing needed majority agreement from three blinded reviewers on each of four criteria.</p>
+    <p>Cost per pass includes failures. A zero pass count or missing usage makes that price undefined. Ollama issued no bill. The estimate uses $1 per million fresh input tokens and $4 for output. Discounted cache reads cost $0.10 and writes cost $1.25. Full price charges $1 for all input. Each actual manual or automatic test run adds your selected fee. Local setup adds $0 in provider charges over 200 uses. Estimates exclude hardware, energy and grading.</p>
+    <p>The 30% target must hold in both repeats and overall at both original prices with free tests. We also require timely delivery, no lost first passes and no decline in working repairs or task groups. The decision stays fixed as you change prices. The experiment is optional and leaves normal APE setup unchanged.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/7975d072faf19dd12d0047d305a596e5182208bf/eval/agent/initial/plan.json">Frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/initial">Results and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#check-the-starting-settings-once">Try the practice project ↗</a></p>
+  </section>
+</main>
+</body>
+</html>
