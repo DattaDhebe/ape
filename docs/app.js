@@ -133,8 +133,11 @@ function showCodingSetup() {
   text('codingCommand', item[operation]);
   text('codingAdvice', {
     command: 'Review the file plan in your terminal and confirm to apply.',
-    check: 'Verify the project files without changing them.',
-    undo: 'Undo covers the entire setup and stops if you’ve edited a managed file.',
+    check: item.canInherit
+      ? 'Check for repeated rules from parent folders. If the check suggests an undo, choose Preview undo here.'
+      : 'Verify the project files without changing them.',
+    previewUndo: 'Run in the same folder to see every file that would change. This preview writes nothing. Check which other agents use those files.',
+    undo: 'Preview the changes first. Undo restores the entire recorded setup in this folder and stops if a managed file has changed.',
   }[operation]);
 }
 // Keep one registry of clients and pinned setup commands for the start
@@ -170,7 +173,7 @@ function renderStart() {
   text('startAdvice', advice);
   text('startDestination', custom ? 'No installation required. Remove the paragraph to undo.'
     : mode === 'Rule' ? (item.downloads.length === 1 ? 'Use ' : 'Choose one active file from ') + item.files + '. Remove the paragraph to undo.'
-    : item.canInherit ? 'Requires Node.js 22 or 24 and Git. Setup can reuse a verified parent rule for ' + item.files + '. If all rules are inherited, no files change.'
+    : item.canInherit ? 'Requires Node.js 22 or 24 and Git. Setup can reuse a verified parent rule for ' + item.files + ' even with project skills. If all rules are inherited, no files change.'
     : 'Requires Node.js 22 or 24 and Git. Setup preserves existing instructions in ' + item.files + '. See More options for downloads, checks and undo.');
   text('practiceDifference', custom ? 'Apply project-rule.txt manually'
     : item.downloads.length === 1 ? 'Includes ' + item.files : 'Includes ' + item.downloads.length + ' instruction files');

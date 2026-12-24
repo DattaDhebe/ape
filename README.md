@@ -37,7 +37,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#24bd4d958c1a2910260e7db4a688a34c55cadd60 setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#86d169c6ce2b5674b579505519f0881caae8d629 setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -58,7 +58,7 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#24bd4d958c1a2910260e7db4a688a34c55cadd60 setup
+npx --ignore-scripts github:DattaDhebe/ape#86d169c6ce2b5674b579505519f0881caae8d629 setup
 ```
 
 | Agent | Setup option | Project file |
@@ -84,21 +84,23 @@ Start at the root. If you normally open a subfolder, run the following from ther
 npx --ignore-scripts DattaDhebe/ape setup --agent both --dry-run
 ```
 
-APE checks each selected client separately for one direct rule in a parent folder up to and including the nearest ordinary Git root. It can reuse a guide containing just that rule or verify the paragraph appended by setup. A fully inherited setup writes nothing. Otherwise review the preview, replace `--dry-run` with `--yes` to apply, then with `--check` to verify files. Only local changes get an undo record. Use `--local` with the same agent selection if the subfolder must work on its own.
+APE checks each client separately up to the nearest ordinary Git root. If `packages/shop` already has a verified Codex rule, setup in `packages/shop/src` can add only the missing Claude Code rule. If both rules are inherited, setup writes nothing. To apply changes, replace `--dry-run` with `--yes`, then with `--check` to verify the files.
 
-For example, if you set up `packages/shop` for Codex, running `setup --agent both` in `packages/shop/src` can reuse the Codex rule and add only the missing Claude Code rule. In [eight fresh sessions](scripts/check-ancestor.mjs), each client received the user request, coding tools and all three folders’ original instructions. Reusing an intermediate rule removed 431 bytes for each duplicate avoided. Run `node scripts/check-ancestor.mjs` to repeat this local activation check. It makes no inference calls.
+**Already set up in both folders?** Run `setup --agent both --check` from the child folder using the command above. APE can suggest a preview if the receipt verifies every local copy and the selected clients would still inherit after undo. Replace `--check` with `--undo --dry-run` to review the full local restoration. The [browser setup](https://dattadhebe.github.io/ape/#start/both) also offers **More options → Terminal setup, check or undo → Preview undo**. Check other agents and folders that depend on those files before applying. To keep the folder independent, use `--local`.
 
-This check assumes ordinary client settings. Imports, overrides, custom settings, linked worktrees, complex guides and other clients can fall back to local setup. Check the active instructions in a fresh session where you work. Selecting `codex`, `claude` or `both` in the terminal menu runs the same check. The default `all` choice still prepares all four local guides. A local receipt covers only the files changed in that folder.
+**What about project skills?** A `.codex` or `.claude` directory containing only an ordinary `skills/` directory allows reuse. Setup checks the folder names without opening any skills. Other entries, links, overrides, imports or complex instructions can prevent reuse. The default `all` choice prepares all four guides locally. Confirm the active rules in a new session.
 
-In [eight fresh sessions comparing the previous and current menus](scripts/check-menu.mjs), choosing `both` under direct root guides reduced the coding rule from two copies to one in each client. With a parent Claude import, Codex also went from two copies to one and Claude Code kept one local copy. Each avoided copy removed 431 bytes of repeated rule text. Both clients kept the original request, tools and instructions from both folders. The mock stopped before inference, so these counts cannot establish accuracy or cost per success. Run `node scripts/check-menu.mjs` with both clients installed to repeat the check.
+**What the clients received** in disposable projects with Codex CLI 0.177.4 and Claude Code 2.1.351
 
-**What we observed** in [fresh native sessions](scripts/check-inheritance.mjs) with Codex CLI 0.177.4 and Claude Code 2.1.351
+| Reproduce with Node.js and both clients | Finding |
+| --- | --- |
+| [`node scripts/check-skill-folders.mjs`](scripts/check-skill-folders.mjs) | In eight sessions, the same six Codex and three Claude Code skill names remained visible. Both clients received all three guides, coding tools and the unchanged request. Automatic setup loaded one 431-byte rule. Separate local setup loaded two. |
+| [`node scripts/check-ancestor.mjs`](scripts/check-ancestor.mjs) | Eight sessions covered full and partial setup in an intermediate folder. Each client received one copy after reuse. |
+| [`node scripts/check-menu.mjs`](scripts/check-menu.mjs) | In eight sessions, choosing `both` in the updated menu avoided duplicate root rules and kept a local Claude rule when a parent import was missing from the request. |
+| [`node scripts/check-inheritance.mjs`](scripts/check-inheritance.mjs) | Claude Code omitted the parent’s `@AGENTS.md` and `@./AGENTS.md` imports when launched in a child. Both clients loaded direct parent rules. |
+| [`node scripts/check-duplicates.mjs`](scripts/check-duplicates.mjs) | Claude Code loaded repeated imports once within a folder. An import plus a separate direct rule counted twice. |
 
-- Both clients received one direct root rule alongside their existing parent and child instructions. A [separate check](scripts/check-duplicates.mjs) found two copies when both folders contained the rule.
-- Claude Code omitted the parent’s `@AGENTS.md` and `@./AGENTS.md` imports when launched in a child. Setup supplied the missing Claude rule locally and kept Codex at one copy.
-- In a single folder Claude Code loaded the same import once even when repeated. A separate direct rule plus the import counted twice.
-
-Run `node scripts/check-inheritance.mjs` and `node scripts/check-duplicates.mjs` with both clients installed to inspect the inputs. The local mock stops before inference. These counts establish which text reached the client request. They do not measure cost per successful task.
+These local checks stop before inference. They show which instructions reached each agent. Accuracy and cost per successful task require separate measurements.
 
 </details>
 

@@ -36,11 +36,12 @@ test('every client in Get started gets a pinned preview, check and reversible in
   const base = readme.match(/npx --ignore-scripts github:DattaDhebe\/ape#[a-f0-9]{40} setup\n/)[0].trim();
   assert.ok(readme.includes(codingSetupFor('all').message));
   for (const [name, expected] of Object.entries(files)) {
-    const { command, check, undo, message, files: actual } = codingSetupFor(name);
+    const { command, check, previewUndo, undo, message, files: actual } = codingSetupFor(name);
     assert.equal(actual, expected);
     assert.equal(command, base + ' --agent ' + name);
     assert.equal(check, command + ' --check');
     assert.equal(undo, command + ' --undo');
+    assert.equal(previewUndo, command + ' --undo --dry-run');
     assert.equal(message.split('\n')[1], command + ' --dry-run');
     const reuse = ['codex', 'claude', 'both'].includes(name);
     assert.equal(codingSetupFor(name).canInherit, reuse);
@@ -48,6 +49,16 @@ test('every client in Get started gets a pinned preview, check and reversible in
     assert.match(message, /wait for my approval.*--yes.*--check/);
   }
   assert.throws(() => codingSetupFor('constructor'), /Unknown coding agent/);
+});
+
+test('the setup dialog offers a read-only undo preview before a confirmed restore', () => {
+  const options = html.split('id="codingOperation">')[1].split('</select>')[0];
+  const operations = Array.from(options.matchAll(/<option value="([^"]+)"/g), m => m[1]);
+  assert.deepEqual(operations, ['command', 'check', 'previewUndo', 'undo']);
+  assert.equal(codingSetupFor('custom').previewUndo, undefined);
+  for (const operation of operations) {
+    assert.equal(typeof codingSetupFor('both')[operation], 'string');
+  }
 });
 
 test('offline setup offers each native instruction file independently, including the Copilot folder', () => {
