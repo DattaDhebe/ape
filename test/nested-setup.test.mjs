@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync,
   unlinkSync, writeFileSync,
@@ -252,6 +253,169 @@ test('an empty local override can hide even a complete Codex guide', t => {
   }
   run(0, '--undo', '--yes');
   assert.deepEqual(readdirSync(child), ['AGENTS.override.md']);
+});
+
+test('a skills directory alone leaves a root or intermediate rule active, including a direct child', async t => {
+  const { root, sub, child, put, run } = project(t);
+  const skills = [];
+  for (const dir of [root, sub, child]) for (const name of ['.claude', '.codex', '.agents']) {
+    const folder = join(dir, name, 'skills', 'sample');
+    mkdirSync(folder, { recursive: true });
+    put(folder, 'SKILL.md', 'Private example.\n');
+    skills.push(join(folder, 'SKILL.md'));
+  }
+  for (const source of [root, sub]) {
+    for (const file of ['AGENTS.md', 'CLAUDE.md']) put(source, file, '\uFEFFKeep café prices.\r\n');
+    run(0, '--target', source, '--agent=both', '--yes');
+    const both = /parent folder rule for codex and claude/;
+    if (source === root) assert.match(run(0, '--target', sub, '--agent=both', '--check'), both);
+    for (const flag of ['--dry-run', '--yes', '--check']) {
+      const out = run(0, '--agent', 'both', flag);
+      assert.match(out, both);
+      assert.doesNotMatch(out, /Private example|café|duplicate|--undo/);
+    }
+    assert.match(await menu(cli, child, ['both']), both);
+    assert.match(run(0, '--agent=all', '--dry-run'), duplicate);
+    assert.deepEqual(readdirSync(child).sort(), ['.agents', '.claude', '.codex']);
+    assert.deepEqual(skills.map(p => readFileSync(p, 'utf8')), skills.map(() => 'Private example.\n'));
+    run(0, '--target', source, '--undo', '--yes');
+  }
+});
+
+test('only reuse a client across an ordinary skills folder with no sibling at any level', t => {
+  const { root, sub, child, put, run } = project(t);
+  const plan = agent => setupPlan(['--agent', agent, '--target', child, '--check']).parent;
+  for (const [agent, file, extras] of [
+    ['codex', 'AGENTS.md', ['config.toml', 'hooks.json', 'unknown']],
+    ['claude', 'CLAUDE.md', ['CLAUDE.md', 'settings.json', 'settings.local.json', 'unknown']],
+  ]) {
+    put(root, file, rule);
+    for (const dir of [root, sub, child]) {
+      const container = join(dir, '.' + agent);
+      mkdirSync(container);
+      assert.equal(plan(agent), undefined);
+      const skills = join(container, 'skills');
+      put(container, 'skills', 'not a directory');
+      assert.equal(plan(agent), undefined);
+      unlinkSync(skills);
+      mkdirSync(skills);
+      assert.deepEqual(plan(agent), { reused: [agent], args: null });
+      for (const extra of extras) {
+        put(container, extra, 'private');
+        assert.equal(plan(agent), undefined);
+        unlinkSync(join(container, extra));
+      }
+      mkdirSync(join(container, 'rules'));
+      assert.equal(plan(agent), undefined);
+      rmSync(join(container, 'rules'), { recursive: true });
+    }
+  }
+  put(sub, '.claude/settings.local.json', '{}');
+  assert.deepEqual(plan('both'), { reused: ['codex'], args: ['--agent', 'claude', '--target', child, '--check'] });
+  assert.match(run(1, '--agent=both', '--check'), /Missing active/);
+  run(0, '--agent=both', '--yes');
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(child, receipt))).files), ['CLAUDE.md']);
+  assert.match(run(0, '--agent=both', '--check'), /parent folder rule for codex\./);
+  put(child, 'CLAUDE.md', 'Edited');
+  assert.match(run(1, '--agent=codex', '--check'), /Setup changed/);
+  put(child, 'CLAUDE.md', rule + '\n');
+  run(0, '--undo', '--yes');
+  unlinkSync(join(sub, '.claude/settings.local.json'));
+  assert.match(run(0, '--agent=both', '--check'), /parent folder rule for codex and claude/);
+});
+
+test('links, project limits, overrides and imports still prevent skill-folder reuse', t => {
+  const { root, sub, child, put } = project(t);
+  const plan = agent => setupPlan(['--agent', agent, '--target', child, '--check']).parent;
+  const fixture = join(root, 'fixture');
+  mkdirSync(join(fixture, 'skills'), { recursive: true });
+  for (const [agent, file, blocker] of [
+    ['codex', 'AGENTS.md', 'AGENTS.override.md'], ['claude', 'CLAUDE.md', 'CLAUDE.local.md'],
+  ]) {
+    put(root, file, rule);
+    const config = join(root, '.' + agent);
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    symlinkSync(fixture, config, linkType);
+    assert.equal(plan(agent), undefined);
+    unlinkSync(config);
+    mkdirSync(config);
+    symlinkSync(fixture, join(config, 'skills'), linkType);
+    assert.equal(plan(agent), undefined);
+    unlinkSync(join(config, 'skills'));
+    mkdirSync(join(config, 'skills'));
+    put(child, file, large.slice(Buffer.byteLength(rule)));
+    assert.deepEqual(plan(agent)?.reused, [agent]);
+    put(child, file, large.slice(Buffer.byteLength(rule) - 1));
+    assert.equal(plan(agent), undefined);
+    put(child, file, 'Local policy.\n');
+    for (const text of ['@AGENTS.md', rule, '\x00', '<!-- example -->']) {
+      put(sub, file, text);
+      assert.equal(plan(agent), undefined);
+    }
+    unlinkSync(join(sub, file));
+    put(sub, blocker, '');
+    assert.equal(plan(agent), undefined);
+    unlinkSync(join(sub, blocker));
+    assert.deepEqual(plan(agent)?.reused, [agent]);
+  }
+});
+
+test('only recommend an undo preview if all recorded guides will still inherit after restoration', t => {
+  const { root, sub, child, put, run } = project(t);
+  const hint = /replace --check with --undo --dry-run/;
+  const check = (agent = 'both', status = 0) => run(status, '--agent', agent, '--check');
+  put(root, 'AGENTS.md', rule);
+  put(sub, 'CLAUDE.md', rule);
+  put(child, 'AGENTS.md', '\uFEFFKeep café prices.\r\n');
+  run(0, '--agent=both', '--local', '--yes');
+  const installed = readFileSync(join(child, 'AGENTS.md'));
+  assert.match(check(), hint);
+  for (const agent of ['codex', 'claude']) assert.doesNotMatch(check(agent), hint);
+  assert.doesNotMatch(run(0, '--agent=both', '--local', '--check'), hint);
+  assert.doesNotMatch(run(0, '--agent=both', '--dry-run'), hint);
+  assert.match(run(0, '--agent=both', '--undo', '--dry-run'), /Restore AGENTS\.md/);
+  assert.deepEqual(readFileSync(join(child, 'AGENTS.md')), installed);
+  put(child, 'GEMINI.md', '@AGENTS.md');
+  assert.doesNotMatch(check(), hint);
+  unlinkSync(join(child, 'GEMINI.md'));
+  put(child, 'CLAUDE.md', 'Changed\n');
+  assert.doesNotMatch(check('both', 1), hint);
+  put(child, 'CLAUDE.md', rule + '\n');
+  put(sub, 'CLAUDE.md', '@AGENTS.md');
+  assert.doesNotMatch(check(), hint);
+  put(sub, 'CLAUDE.md', rule);
+  run(0, '--agent=both', '--undo', '--yes');
+  assert.deepEqual(readFileSync(join(child, 'AGENTS.md'), 'utf8'), '\uFEFFKeep café prices.\r\n');
+  assert.match(check(), reuse);
+  run(0, '--agent=codex', '--local', '--yes');
+  assert.match(check('codex'), hint);
+  mkdirSync(join(child, '.claude/skills'), { recursive: true });
+  assert.match(check('codex'), hint);
+  for (const [file, ref] of [['CLAUDE.md', '@AGENTS.md'], ['CLAUDE.local.md', '@AGENTS.md'],
+    ['.claude/CLAUDE.md', '@../AGENTS.md']]) {
+    put(child, file, ref);
+    assert.doesNotMatch(check('codex'), hint);
+    unlinkSync(join(child, file));
+  }
+  run(0, '--agent=all', '--yes');
+  assert.doesNotMatch(check(), hint);
+  assert.doesNotMatch(check('all'), hint);
+  run(0, '--undo', '--yes');
+  put(child, 'AGENTS.md', rule);
+  assert.doesNotMatch(check('codex'), hint);
+});
+
+test('a receipt that would split CRLF cannot establish a valid guide after undo', t => {
+  const { root, child, put } = project(t);
+  put(root, 'AGENTS.md', rule);
+  const text = 'odd\r\n\n' + rule + '\n';
+  put(child, 'AGENTS.md', text);
+  const sha256 = createHash('sha256').update(text).digest('hex');
+  const files = { 'AGENTS.md': { bytes: 4, sha256 } };
+  put(child, receipt, JSON.stringify({ version: 1, madeGithub: false, files }, null, 2) + '\n');
+  const findings = setupFindings(['--target', child, '--agent=codex', '--check']);
+  assert.equal(findings.length, 1);
+  assert.doesNotMatch(findings[0].message, /--undo/);
 });
 
 test('preview does not follow linked paths, imports, unsupported options or inactive examples', t => {

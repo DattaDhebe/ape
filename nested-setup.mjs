@@ -1,6 +1,6 @@
 import { isUtf8 } from 'node:buffer';
 import { createHash } from 'node:crypto';
-import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, readSync } from 'node:fs';
+import { closeSync, constants, fstatSync, lstatSync, opendirSync, openSync, readFileSync, readSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import workbench from './docs/workbench.js';
@@ -76,37 +76,83 @@ function managed(dir, file, text, only = false) {
   const sha256 = createHash('sha256').update(text).digest('hex');
   if (JSON.stringify(note) !== JSON.stringify({ bytes: n, sha256 })) return false;
   const prefix = Buffer.from(text).subarray(0, n ?? 0).toString('utf8');
+  if (prefix.endsWith('\r')) return false;
   const eol = prefix.includes('\r\n') ? '\r\n' : '\n';
   const gap = !prefix || prefix === '\uFEFF' ? '' : prefix.endsWith('\n') ? eol : eol + eol;
-  return prefix + gap + rule + eol === text;
+  return prefix + gap + rule + eol === text && { prefix, files, madeGithub };
 }
 
-// Require a single direct copy strictly between the target and Git root.
+// Inspect at most two entries in the settings directory. Never enter
+// skills/ or read any skill. Unknown entries or links keep setup local.
+function skillsOnly(path, before) {
+  if (!before.isDirectory()) return false;
+  const dir = opendirSync(path, { bufferSize: 1 });
+  try {
+    const entry = dir.readSync();
+    if (entry?.name !== 'skills' || !entry.isDirectory() || dir.readSync()) return false;
+    const skills = inspect(join(path, 'skills'));
+    const after = inspect(path);
+    return skills?.isDirectory() && after?.isDirectory() &&
+      before.dev === after.dev && before.ino === after.ino && before.ctimeMs === after.ctimeMs;
+  } finally { dir.closeSync(); }
+}
+
+// The pinned installer already covers ordinary root inheritance. Extend
+// it only for a skill-only directory or a direct rule below the Git root.
 // The budget and settings apply to the whole path, even above the copy.
-function intermediateRule(target, dirs, client, read) {
+function parentRule(target, dirs, client, read, previewUndo = false) {
   const codex = client === 'codex';
   const file = codex ? 'AGENTS.md' : 'CLAUDE.md';
-  const blockers = codex ? [override, '.codex'] : ['.claude', 'CLAUDE.local.md'];
-  let found = false, bytes = 0;
+  const blocker = codex ? override : 'CLAUDE.local.md';
+  let source, skills = false, bytes = 0;
   try {
     for (const dir of [target, ...dirs]) {
-      if (blockers.some(name => inspect(join(dir, name)))) return false;
+      if (inspect(join(dir, blocker))) return false;
+      const settings = join(dir, codex ? '.codex' : '.claude');
+      const entry = inspect(settings);
+      if (entry) {
+        if (!skillsOnly(settings, entry)) return false;
+        skills = true;
+      }
       const { text } = read(dir, file, true);
       bytes += Buffer.byteLength(text);
       if (bytes > limit || /<!--|-->|\x60{3}|~{3}|@/.test(text)) return false;
       if (!text.includes(rule)) continue;
-      if (dir === target || dir === dirs.at(-1) || found || text.split(rule).length !== 2) return false;
+      if (dir === target || source || text.split(rule).length !== 2) return false;
       const body = text.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').trimEnd();
       if (body !== rule && !managed(dir, file, text)) return false;
-      found = true;
+      source = dir;
     }
-    return found;
+    return !!source && (previewUndo || source !== dirs.at(-1) || skills);
+  } catch { return false; }
+}
+
+// An undo affects the entire receipt. Suggest only a preview, and only
+// when every selected guide is managed and would inherit after restoring
+// its exact prefix. Do not suggest removing a shared guide used by imports.
+function canPreviewUndo(target, dirs, agent, read) {
+  const clients = agent === 'both' ? ['codex', 'claude'] : [agent];
+  try {
+    if (!inspect(join(target, receipt)) || inspect(join(target, 'GEMINI.md'))) return false;
+    if (agent === 'codex') {
+      if (inspect(join(target, 'CLAUDE.md')) || inspect(join(target, 'CLAUDE.local.md'))) return false;
+      const path = join(target, '.claude');
+      const entry = inspect(path);
+      if (entry && !skillsOnly(path, entry)) return false;
+    }
+    return clients.every(client => {
+      const file = client === 'codex' ? 'AGENTS.md' : 'CLAUDE.md';
+      const saved = managed(target, file, read(target, file, true).text);
+      if (!saved || saved.madeGithub || Object.keys(saved.files).length !== clients.length) return false;
+      const restored = (dir, name) => dir === target ? { text: saved.prefix } : read(dir, name, true);
+      return parentRule(target, dirs, client, restored, true);
+    });
   } catch { return false; }
 }
 
 function parentPlan(args, tokens, agent, target, dirs, rootClients, read) {
   const clients = agent === 'both' ? ['codex', 'claude'] : [agent];
-  const reused = clients.filter(c => rootClients.includes(c) || intermediateRule(target, dirs, c, read));
+  const reused = clients.filter(c => rootClients.includes(c) || parentRule(target, dirs, c, read));
   if (reused.length === rootClients.length) return;
   if (reused.length === clients.length) {
     // Never skip a local receipt check, including a prior partial setup.
@@ -172,7 +218,7 @@ export function setupPlan(args) {
     if (!dirs.length) return result;
     const read = guideReader();
     const rootClients = planSetup(args).reused ?? [];
-    if (dirs.length > 1 && !v.local && v.agent !== 'all') {
+    if (!v.local && v.agent !== 'all') {
       result.parent = parentPlan(args, tokens, v.agent, target, dirs, rootClients, read);
     }
     const reused = result.parent?.reused ?? rootClients;
@@ -192,10 +238,16 @@ export function setupPlan(args) {
     if (v.agent !== 'codex' && !reused.includes('claude') && ancestorInfo(dirs, false, read).active) {
       duplicates.push('Claude Code');
     }
-    if (duplicates.length) findings.push({ message:
-      'An ancestor already has an APE rule for ' + duplicates.join(' and ') + '. Local setup may duplicate it. ' +
-      (v.agent === 'all' ? 'If you only need Codex and Claude Code, preview setup --agent both --dry-run from this folder.' :
-        'Check the active instructions in a fresh session.') });
+    if (duplicates.length) {
+      const preview = v.check && !v.local && v.agent !== 'all' && canPreviewUndo(target, dirs, v.agent, read);
+      const next = preview ?
+        'The recorded local rules duplicate verified parent rules. To preview restoring the original guides, ' +
+        'replace --check with --undo --dry-run. Check other clients before applying.' :
+        v.agent === 'all' ? 'If you only need Codex and Claude Code, preview setup --agent both --dry-run from this folder.' :
+          'Check the active instructions in a fresh session.';
+      findings.push({ message: 'An ancestor already has an APE rule for ' + duplicates.join(' and ') +
+        '. ' + (preview ? '' : 'Local setup may duplicate it. ') + next });
+    }
   } catch { /* Leave unsupported options, ambiguous paths and file errors to the installer. */ }
   return result;
 }

@@ -113,6 +113,13 @@ try {
   assert.match(run('setup', '--target', child, '--agent', 'both', '--yes'), /Reusing the Git root/);
   run('setup', '--target', child, '--agent', 'both', '--check');
   assert.deepEqual(await readdir(child), []);
+  for (const client of ['.codex', '.claude']) {
+    await mkdir(join(nested, client, 'skills'), { recursive: true });
+  }
+  const scopedSetup = ['setup', '--target', child, '--agent', 'both'];
+  assert.match(run(...scopedSetup, '--yes'), /parent folder rule for codex and claude/);
+  run(...scopedSetup, '--check');
+  assert.deepEqual(await readdir(child), []);
   await writeFile(join(child, 'AGENTS.md'), coding + '\n\n' + coding);
   const duplicate = spawnSync(process.execPath, [cli, 'setup', '--target', child, '--agent', 'codex', '--check'],
     { cwd, encoding: 'utf8', windowsHide: true });
