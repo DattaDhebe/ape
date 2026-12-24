@@ -10,6 +10,49 @@ const result = { isError: false, content: [{ type: 'text', text: 'Saved.' }] };
 const save = turn => turn.afterTool('write_file', target, result);
 const modes = ['counts', 'reminder', 'example'];
 
+test('initial mode runs once on the first successful target read and leaves saves alone', async () => {
+  const source = { isError: false, content: [{ type: 'text', text: 'Source text.' }] };
+  const error = { ...source, isError: true };
+  let calls = 0;
+  const host = repairTurn({ target, mode: 'initial', approved: true,
+    check(...args) { assert.deepEqual(args, []); calls++; return counts; } });
+  assert.equal((await host.afterTool('read_file', 'other.js', source)).result, source);
+  assert.equal((await host.afterTool('read_file', target, error)).result, error);
+  assert.equal(calls, 0);
+  const first = await host.afterTool('read_file', target, source);
+  assert.ok(first.attached);
+  assert.match(first.result.content[0].text, /^Source text\.\nProject tests \(current files\) FAIL/);
+  assert.equal((await host.afterTool('read_file', target, source)).result, source);
+  assert.equal((await save(host)).result, result);
+  assert.equal((await host.afterTool('read_file', target, source)).result, source);
+  assert.equal(calls, 1);
+});
+
+test('initial mode keeps manual checks, uncertain writes, cancellation and missing authorization intact', async () => {
+  let calls = 0;
+  const make = extra => repairTurn({ mode: 'initial', target, approved: true, check: () => { calls++; return counts; }, ...extra });
+  const read = host => host.afterTool('read_file', target, result);
+  for (const stop of [save, h => h.tested(counts), h => h.close(), h => h.afterTool('check', '', result),
+    h => h.afterTool('write_file', target, {}), h => h.afterTool('write_file', 'other.js', result)]) {
+    const host = make();
+    await stop(host);
+    assert.equal((await read(host)).result, result);
+  }
+  for (const opts of [{ approved: false }, { target: '../tax.js' }, { signal: AbortSignal.abort() }]) {
+    assert.equal((await read(make(opts))).result, result);
+  }
+  assert.equal(calls, 0);
+  const cancellation = new AbortController();
+  const host = make({ signal: cancellation.signal });
+  const first = read(host);
+  cancellation.abort();
+  assert.equal((await first).result, result);
+  assert.equal(calls, 1);
+  for (const check of [() => ({ ...counts, raw: 'private' }), () => { throw new Error('private'); }]) {
+    assert.equal((await read(make({ check }))).result, result);
+  }
+});
+
 function start(mode, extra) {
   const check = () => mode === 'example' ? { counts, failedCase: 1 } : counts;
   const turn = repairTurn({ target, mode, check, approved: true, shareExamples: true, examples, ...extra });

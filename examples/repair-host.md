@@ -40,6 +40,24 @@ Use the three practice tools in an empty workspace. Disable unrelated tools for 
 
 Look for two passes on the save. A successful save can still have failing tests. If your agent runs the tests before opening the file, that run replaces the automatic check on first read. For a comparison, start another fresh session with `--manual` in place of `--stdio`. The agent can still run `check` and gets the same manual result. Stop the server and remove the entry to undo the exercise.
 
+## Check the starting settings once
+
+Use `--initial` in place of `--stdio` in the [practice server configuration](#connect-a-coding-agent). Ask the agent to confirm a failing test before changing the interval, then check the saved settings. To see the sequence without an agent, run `node examples/repair-host.mjs --preview-initial` or use the GitHub package.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-initial
+```
+
+```text
+{"minutes":10,"repeats":3}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Saved.
+Manual check
+2 passed, 0 failed.
+```
+
+The first successful read of `reminders.json` includes the starting test counts. An earlier save or manual test suppresses that automatic check. Later reads return just the settings. A save returns only `Saved.` even if the new settings would fail. The preview calls `check` explicitly after the save. In a connected session, the agent must request that check itself. Switch to `--manual` to leave every check to the agent.
+
 ## Try a recovery reminder
 
 Run this local preview with Git and npm. It makes a deliberately incorrect edit, shows the reminder and then corrects the edit. It never opens your project files.
@@ -52,7 +70,7 @@ The first edit fixes the interval but accidentally changes the repeat count. One
 
 Use `--recover` in place of `--stdio` in the MCP configuration to try this with your agent. An eligible save can add the reminder once per practice session. A correct first save never gets one. The reminder adds no test run and cannot stop a retry. Switch back to `--stdio` for counts alone or `--manual` for agent-requested checks only.
 
-Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to verify all six modes in twelve disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
+Run `node scripts/check-repair-host.mjs` with Codex and Claude Code installed to check tool delivery in disposable sessions. Set `APE_CLAUDE_BIN` if needed. This scripted loopback check installs the coding rule and verifies six actual tool responses per session. It measures delivery only. [Review past failures and estimated costs](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks). No session in that cost study used a reminder. A [follow-up experiment](../eval/agent/recovery/README.md) ran all three setups on new projects. [Compare first passes and test fees](https://dattadhebe.github.io/ape/reporter/recovery.html).
 
 ## Show a failing example
 
@@ -148,9 +166,21 @@ export function startRepair({ approved, target, runApprovedSuite }) {
 
 The [455-call comparison](../eval/agent/readback/README.md) measured the underlying [check policy](../profiles/repair-checks.mjs) in synthetic projects. Neither client cleared the cost and accuracy checks. [Try different test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) before deciding whether to evaluate the policy on your own runner.
 
+### Limit automatic feedback to the starting state
+
+For the [first-read exercise](#check-the-starting-settings-once), use [repairTurn](../profiles/repair-turn.mjs) in place of `repairFeedback` in the integration above. Choose this mode only when the host authorizes running the fixed suite once on the starting files and sharing the counts.
+
+```js
+import { repairTurn } from 'agent-prompt-engineer/profiles/repair-turn.mjs';
+
+const turn = repairTurn({ mode: 'initial', approved, target, check: runApprovedSuite });
+```
+
+Send completed operations in order. Call `turn.tested()` after a manual run even if tests failed. A write or manual check ends automatic feedback. Close the turn if another operation could have changed the files. When a failure must be confirmed before editing, wait for the agent to receive the read result before permitting a save. Use a fresh check on the final version to verify the fix.
+
 ### Supply an approved public case
 
-The [host adapter](../profiles/repair-turn.mjs) supports counts, a reminder or a public example. It uses the same `afterTool`, `tested` and `close` interface. Build the list from reviewed public fixtures before the turn. Keep it outside model control. Only set `shareExamples` when sending those specific inputs and expected results to the configured model is allowed.
+The [host adapter](../profiles/repair-turn.mjs) also supports a public example. It uses the same `afterTool`, `tested` and `close` interface. Build the list from reviewed public fixtures before the turn. Keep it outside model control. Only set `shareExamples` when sending those specific inputs and expected results to the configured model is allowed.
 
 ```js
 import { repairTurn } from 'agent-prompt-engineer/profiles/repair-turn.mjs';

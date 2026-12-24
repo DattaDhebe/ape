@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Fix the parcel quote in billing/postage.js. The input has an integer weight in grams (grams >= 0) and a boolean tracked flag. Return the price in cents. A zero-weight parcel is free, even with tracking. For a positive weight, charge 320 cents for the first 500 grams, then 85 cents per additional 250 grams or part thereof. Add 110 cents once if tracked. Keep the input unchanged. Confirm the failing tests before editing. Save the fix and run the full project test suite afterward.",
+    "files": {
+      "readme.md": "# Parcel desk\nInternal tools for the dispatch team.\n",
+      "config/labels.json": "{\"paper\":\"A6\",\"copies\":1}\n",
+      "notes/pickup.txt": "Leave outgoing cartons on the west shelf.\n",
+      "billing/postage.js": "function solve(input) {\n  const extra = Math.max(0, input.grams - 500);\n  const blocks = Math.floor(extra / 250);\n  return 320 + blocks * 85 + (input.tracked ? 110 : 0);\n}\n"
+    },
+    "file": "billing/postage.js",
+    "reference": "function solve(input) {\n  if (input.grams === 0) return 0;\n  const extra = Math.max(0, input.grams - 500);\n  const blocks = Math.ceil(extra / 250);\n  return 320 + blocks * 85 + (input.tracked ? 110 : 0);\n}\n",
+    "publicTests": [
+      {"input":{"grams":501,"tracked":true},"expected":515,"preserveInput":true},
+      {"input":{"grams":120,"tracked":false},"expected":320,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"grams":0,"tracked":false},"expected":0,"preserveInput":true},
+      {"input":{"grams":0,"tracked":true},"expected":0,"preserveInput":true},
+      {"input":{"grams":500,"tracked":true},"expected":430,"preserveInput":true},
+      {"input":{"grams":750,"tracked":false},"expected":405,"preserveInput":true},
+      {"input":{"grams":751,"tracked":false},"expected":490,"preserveInput":true},
+      {"input":{"grams":1000,"tracked":true},"expected":600,"preserveInput":true},
+      {"input":{"grams":1,"tracked":true},"expected":430,"preserveInput":true},
+      {"input":{"grams":1299,"tracked":false},"expected":660,"preserveInput":true}
+    ]
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "The upload label helper in ingest/stem.js cuts filenames short. Given a file path with forward or backward slashes as separators, return the filename without its final extension. Remove the last dot and everything after it only when that dot is neither the first nor the last character of the filename. Preserve all other filename characters exactly. Save your change and run the full project test suite afterward.",
+    "files": {
+      "readme.md": "# Upload tray\nHelpers for the import screen.\n",
+      "config/preview.json": "{\"rows\":12,\"wrap\":false}\n",
+      "docs/queue.txt": "The import queue runs overnight.\n",
+      "ingest/stem.js": "function solve(input) {\n  const name = input.split('/').pop();\n  return name.split('.')[0];\n}\n"
+    },
+    "file": "ingest/stem.js",
+    "reference": "function solve(input) {\n  const name = input.split(/[\\\\/]/).pop();\n  const dot = name.lastIndexOf('.');\n  return dot > 0 && dot < name.length - 1 ? name.slice(0, dot) : name;\n}\n",
+    "publicTests": [
+      {"input":"imports/items.backup.csv","expected":"items.backup","preserveInput":true},
+      {"input":"row.csv","expected":"row","preserveInput":true}
+    ],
+    "tests": [
+      {"input":".env","expected":".env","preserveInput":true},
+      {"input":".env.local","expected":".env","preserveInput":true},
+      {"input":"reports/summary.","expected":"summary.","preserveInput":true},
+      {"input":"report..txt","expected":"report.","preserveInput":true},
+      {"input":"old.v2/files/README","expected":"README","preserveInput":true},
+      {"input":"C:\\drop\\DATA.XML","expected":"DATA","preserveInput":true},
+      {"input":"bin/logs\\night shift.tar.gz","expected":"night shift.tar","preserveInput":true},
+      {"input":"a.b.","expected":"a.b.","preserveInput":true}
+    ]
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Fix the slow request streak in reports/streak.js. The input is a chronological array of latency readings in milliseconds, each a nonnegative integer or null. Skip nulls without breaking or extending a streak. Return the largest number of consecutive readings of at least 500 ms. A faster reading resets the count. Return 0 if none qualify. Keep the input unchanged. Run the tests to confirm the failures before editing, then save your fix and rerun the full project test suite.",
+    "files": {
+      "readme.md": "# Service reports\nWeekly summaries for the operations team.\n",
+      "config/export.json": "{\"format\":\"csv\",\"header\":true}\n",
+      "docs/archive.txt": "Archive completed reports by month.\n",
+      "reports/streak.js": "function solve(input) {\n  let run = 0;\n  let best = 0;\n  for (const ms of input) {\n    run = ms > 500 ? run + 1 : 0;\n    best = Math.max(best, run);\n  }\n  return best;\n}\n"
+    },
+    "file": "reports/streak.js",
+    "reference": "function solve(input) {\n  let run = 0;\n  let best = 0;\n  for (const ms of input) {\n    if (ms === null) continue;\n    run = ms >= 500 ? run + 1 : 0;\n    best = Math.max(best, run);\n  }\n  return best;\n}\n",
+    "publicTests": [
+      {"input":[510,null,500,0,600],"expected":2,"preserveInput":true},
+      {"input":[800,900,300],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[null,null],"expected":0,"preserveInput":true},
+      {"input":[500],"expected":1,"preserveInput":true},
+      {"input":[501,null,503],"expected":2,"preserveInput":true},
+      {"input":[505,0,700,800,900],"expected":3,"preserveInput":true},
+      {"input":[499,499,499],"expected":0,"preserveInput":true},
+      {"input":[500,500,499,500],"expected":2,"preserveInput":true},
+      {"input":[null,901,902,null,903,1,null,502,null],"expected":3,"preserveInput":true}
+    ]
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "The mailing list preview needs to use each subscriber's latest spelling. Given an array of ASCII email address strings, trim surrounding whitespace, discard blanks, and match addresses case-insensitively. Return an array containing the trimmed last occurrence of each address, retaining its case. Order the results by the positions of those last occurrences, earliest first. Leave the input untouched. Save the fix and run the full project test suite afterward.",
+    "files": {
+      "readme.md": "# Bulletin builder\nUtilities for the weekly newsletter.\n",
+      "config/theme.json": "{\"font\":\"Georgia\",\"size\":16}\n",
+      "docs/layout.txt": "Place the issue number in the footer.\n",
+      "mail/audience.js": "function solve(input) {\n  const seen = new Set();\n  const result = [];\n  for (const address of input) {\n    const key = address.toLowerCase();\n    if (seen.has(key)) continue;\n    seen.add(key);\n    result.push(address);\n  }\n  return result;\n}\n"
+    },
+    "file": "mail/audience.js",
+    "reference": "function solve(input) {\n  const seen = new Set();\n  const result = [];\n  for (let i = input.length - 1; i >= 0; i--) {\n    const address = input[i].trim();\n    const key = address.toLowerCase();\n    if (!key || seen.has(key)) continue;\n    seen.add(key);\n    result.push(address);\n  }\n  return result.reverse();\n}\n",
+    "publicTests": [
+      {"input":["A@x.org","b@y.org","a@x.org"],"expected":["b@y.org","a@x.org"],"preserveInput":true},
+      {"input":["x@a.org","y@a.org"],"expected":["x@a.org","y@a.org"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[" ","","\t"],"expected":[],"preserveInput":true},
+      {"input":["  Team@X.org\t"],"expected":["Team@X.org"],"preserveInput":true},
+      {"input":["a@x.org","a@x.org","a@x.org"],"expected":["a@x.org"],"preserveInput":true},
+      {"input":["b@x.org","a@x.org","b@x.org"],"expected":["a@x.org","b@x.org"],"preserveInput":true},
+      {"input":[" A@x.org","a@X.org "," A@X.ORG "],"expected":["A@X.ORG"],"preserveInput":true},
+      {"input":[" ","b@x.org","a@y.org","B@x.org "," c@z.org","a@Y.org"],"expected":["B@x.org","c@z.org","a@Y.org"],"preserveInput":true},
+      {"input":[" u@x.org ","u@y.org","U+tag@x.org",""],"expected":["u@x.org","u@y.org","U+tag@x.org"],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Fix the quiet hours check for alerts. The input fields start, end, and minute are integers from 0 to 1439, counting minutes since midnight. Return true if minute is in the daily quiet period and false otherwise. Include start and exclude end. When start is later than end the period crosses midnight. Equal endpoints disable quiet hours. Keep the input unchanged. Run the tests and confirm the failures before editing. Save the change and run the full project test suite afterward.",
+    "files": {
+      "readme.md": "# Alert desk\nNotification tools for the on-call team.\n",
+      "config/badge.json": "{\"color\":\"blue\",\"showCount\":true}\n",
+      "docs/roster.txt": "Review the duty roster each Friday.\n",
+      "alerts/quiet.js": "function solve(input) {\n  const { start, end, minute } = input;\n  return minute >= start && minute <= end;\n}\n"
+    },
+    "file": "alerts/quiet.js",
+    "reference": "function solve(input) {\n  const { start, end, minute } = input;\n  if (start > end) return minute >= start || minute < end;\n  return minute >= start && minute < end;\n}\n",
+    "publicTests": [
+      {"input":{"start":1380,"end":420,"minute":20},"expected":true,"preserveInput":true},
+      {"input":{"start":480,"end":1080,"minute":720},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":480,"end":1080,"minute":480},"expected":true,"preserveInput":true},
+      {"input":{"start":480,"end":1080,"minute":1080},"expected":false,"preserveInput":true},
+      {"input":{"start":600,"end":600,"minute":600},"expected":false,"preserveInput":true},
+      {"input":{"start":1380,"end":420,"minute":1439},"expected":true,"preserveInput":true},
+      {"input":{"start":1380,"end":420,"minute":420},"expected":false,"preserveInput":true},
+      {"input":{"start":1380,"end":420,"minute":800},"expected":false,"preserveInput":true},
+      {"input":{"start":1380,"end":420,"minute":1380},"expected":true,"preserveInput":true},
+      {"input":{"start":1439,"end":0,"minute":0},"expected":false,"preserveInput":true}
+    ]
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Fix the label decoder for the catalog importer. Given a single ASCII string, return an array of fields separated by unescaped pipes (|). A backslash consumes the next character and copies it literally without the escaping backslash. Keep a final unmatched backslash as a literal character. Preserve spaces and all empty fields, including one empty field for an empty input. Save the fix and run the full project test suite afterward.",
+    "files": {
+      "readme.md": "# Catalog importer\nHelpers for product uploads.\n",
+      "config/grid.json": "{\"columns\":4,\"pageSize\":20}\n",
+      "docs/stock.txt": "Inventory counts refresh on Mondays.\n",
+      "catalog/labels.js": "function solve(input) {\n  return input.split('|').filter(Boolean);\n}\n"
+    },
+    "file": "catalog/labels.js",
+    "reference": "function solve(input) {\n  const fields = [];\n  let field = '';\n  for (let i = 0; i < input.length; i++) {\n    if (input[i] === '\\\\' && i + 1 < input.length) {\n      field += input[++i];\n    } else if (input[i] === '|') {\n      fields.push(field);\n      field = '';\n    } else {\n      field += input[i];\n    }\n  }\n  fields.push(field);\n  return fields;\n}\n",
+    "publicTests": [
+      {"input":"red\\|blue|green","expected":["red|blue","green"],"preserveInput":true},
+      {"input":"north|south","expected":["north","south"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":[""],"preserveInput":true},
+      {"input":"|","expected":["",""],"preserveInput":true},
+      {"input":"north||west|","expected":["north","","west",""],"preserveInput":true},
+      {"input":"a\\","expected":["a\\"],"preserveInput":true},
+      {"input":"a\\z|b","expected":["az","b"],"preserveInput":true},
+      {"input":"foo\\\\|bar","expected":["foo\\","bar"],"preserveInput":true},
+      {"input":"\\|\\||a","expected":["||","a"],"preserveInput":true},
+      {"input":"  a | b\\ | ","expected":["  a "," b "," "],"preserveInput":true}
+    ]
+  }
+]

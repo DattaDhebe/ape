@@ -58,13 +58,17 @@ function project() {
 }
 
 export function practice(enabled, recovery = false, example = false) {
+  return practiceMode(example === true ? 'example' : recovery === true ? 'reminder' : 'counts', enabled);
+}
+
+function practiceMode(mode, enabled) {
   const { check, exampleCheck, run } = project();
-  const feedback = example === true ? repairTurn({
-    mode: 'example',
+  const feedback = mode === 'example' ? repairTurn({
+    mode,
     target, approved: enabled, shareExamples: true,
     examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
     check: exampleCheck,
-  }) : repairTurn({ mode: recovery === true ? 'reminder' : 'counts', approved: enabled, target, check });
+  }) : repairTurn({ mode, approved: enabled, target, check });
   async function call(name, args) {
     const completed = run(name, args, feedback);
     if (completed.isError || name === 'check') return completed;
@@ -89,6 +93,7 @@ export function listingPractice(enabled) {
 async function serve(flag) {
   const listing = flag === '--listing' || flag === '--listing-manual';
   const host = listing ? listingPractice(flag === '--listing') :
+    flag === '--initial' ? practiceMode('initial', true) :
     practice(flag !== '--manual', flag === '--recover', flag === '--example');
   const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
   let ready = false;
@@ -133,7 +138,7 @@ function mainModule() {
 if (mainModule()) {
   const args = process.argv.slice(2);
   if (args.length === 1 &&
-      ['--stdio', '--manual', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
+      ['--stdio', '--manual', '--initial', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
     await serve(args[0]);
   } else if (args.length === 1 && args[0] === '--preview-listing') {
     const host = listingPractice(true);
@@ -142,9 +147,11 @@ if (mainModule()) {
       ['check'], ['list_files'],
     ]) console.log((await host.call(name, input)).content[0].text);
     host.close();
-  } else if (!args.length || args.length === 1 && ['--preview-recovery', '--preview-example'].includes(args[0])) {
-    const recovery = args.length > 0;
-    const host = practice(true, recovery, args[0] === '--preview-example');
+  } else if (!args.length || args.length === 1 &&
+      ['--preview-initial', '--preview-recovery', '--preview-example'].includes(args[0])) {
+    const initial = args[0] === '--preview-initial';
+    const recovery = args[0] === '--preview-recovery' || args[0] === '--preview-example';
+    const host = initial ? practiceMode('initial', true) : practice(true, recovery, args[0] === '--preview-example');
     const read = await host.call('read_file', { path: target });
     console.log(read.content[0].text);
     if (recovery) {
@@ -155,9 +162,13 @@ if (mainModule()) {
     }
     const saved = await host.call('write_file', { path: target, content: '{"minutes":15,"repeats":3}' });
     console.log(saved.content[0].text);
+    if (initial) {
+      console.log('Manual check');
+      console.log((await host.call('check')).content[0].text);
+    }
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --recover | --example | --listing | --listing-manual]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --recover | --example | --listing | --listing-manual]');
     process.exitCode = 2;
   }
 }
