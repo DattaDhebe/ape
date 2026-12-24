@@ -26,7 +26,7 @@ export function exercise(approved) {
     const option = old ? '--ape-obsolete' : '--version';
     const env = process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot } : {};
     const r = spawnSync(process.execPath, [option], {
-      env, windowsHide: true, encoding: 'utf8', timeout: 5000, maxBuffer: 4096,
+      argv0: 'node', env, windowsHide: true, encoding: 'utf8', timeout: 5000, maxBuffer: 4096,
     });
     if (r.error || r.signal || (old ? !r.status || r.stdout || !r.stderr.trim().endsWith(': bad option: --ape-obsolete') :
       r.status !== 0 || r.stderr || r.stdout.trim() !== process.version)) return decline();

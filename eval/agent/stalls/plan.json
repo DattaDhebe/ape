@@ -21,7 +21,7 @@
     "opportunity.mjs": "741f512f50fe514ad9c7767839b104b4cb09ea3681ef0d32ecb68a53846d2f2e",
     "../../../profiles/work.mjs": "50bb9f747bae8429676f34ab9110a1ed7f79a9282ec2900f40e0d85d6b356ed0",
     "../../../profiles/repeated-failure.mjs": "cbcc0e392c01d324acca2128893856b36b4790e76fcc892f5081e8abbf90e116",
-    "../../../examples/retry-host.mjs": "1d528ffa8787f9723f8dcf819784d6aae2886839988ab1eb86a6e3cc179cdfc5",
+    "../../../examples/retry-host.mjs": "e899ea8ba6ba1b5b97434abb701357ca40f043013286bc5e1c1df446249b9586",
     "../../../scripts/check-stalls.mjs": "45d64d1b3865475502f36dd7bce73c19f011bcd752265ef7d1967b9b755841da",
     "../initial/plan.json": "cd593e593a380140ebf252455134ecdba8b57f205e45f2ccfeaa4b93e1d5f1b1",
     "../initial/evidence.json": "8cf6ad9943c54272c73504f711c889023cce7b52c8505464d6d634f63f3c8326",

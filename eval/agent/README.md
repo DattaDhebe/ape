@@ -176,6 +176,8 @@ In a [separate 192-attempt follow-up](confirm/README.md), Claude Code improved o
 
 ## Project commands and repeated failures
 
+[Compare the first failure with the third](https://dattadhebe.github.io/ape/reporter/stalls.html) across 504 original project sessions. In a [new independent test](stalls/README.md), the candidate detected 4 of 24 stalls and warned on 1 of 36 controls. Both clients received the advisory in a scripted practice session. Neither the offline test nor the delivery check establishes savings.
+
 [Try the memory and retry preview](https://dattadhebe.github.io/ape/agents/#work). Across [144 command attempts](work/README.md), Codex improved from 0 to 4 exact command-only answers in 36 attempts. Claude Code improved from 0 to 1. Both baseline costs per success are undefined. Neither result supports a savings claim.
 
 A separate diagnostic recognized 8 of 20 stalls with no false alarms on 28 controls. Claude Code received the warning on its third repeated failure in a scripted native session. The isolated Codex session rejected the commands before execution. Both helpers remain experimental.

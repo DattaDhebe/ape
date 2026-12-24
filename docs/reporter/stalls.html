@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>How much can a retry warning save? · APE</title>
+  <meta name="description" content="Explore what a retry warning could change in 504 real local agent sessions. Compare the first failure with repeated failures and inspect false alarms.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/stalls.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="recovery.css?v=example">
+  <link rel="stylesheet" href="stalls.css">
+  <script src="stalls-data.js" defer></script>
+  <script src="stalls.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="initial.html">First-read results</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/stalls" data-source>View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>How much can a retry warning save?</h1>
+  <p class="lead">Of 504 original sessions, 497 had complete records. We found 16 with a model call after three tool failures. Four had patterns consistent with a repeated error. Explore how much work a warning could affect.</p>
+  <p id="fallback">This comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/stalls">Read the study ↗</a></p>
+  <section class="panel" id="dashboard" aria-label="Cost opportunity" hidden>
+    <div class="choices" role="group" aria-label="When to intervene">
+      <button type="button" id="first" aria-pressed="false">First failure</button>
+      <button type="button" id="third" aria-pressed="true">Third failure</button>
+      <button type="button" id="cycle" aria-pressed="false">Possible loop</button>
+    </div>
+    <p id="definition"></p>
+    <div class="filters">
+      <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload"><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+      <label>Sessions<select id="repeat"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+      <label>Input pricing<select id="cache"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+    </div>
+    <p id="finding" role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="table-title">
+      <table>
+        <caption id="table-title">What could still change in each study?</caption>
+        <thead><tr><th scope="col">Study</th><th scope="col">Original passes</th><th scope="col">Reached</th><th scope="col">Of those, failed</th><th scope="col">Later spend</th><th scope="col">Best case</th></tr></thead>
+        <tbody id="outcomes"></tbody>
+      </table>
+    </div>
+    <p id="missing" hidden>† Missing usage interrupted the cache history. Counts exclude unrecorded actions. When this workload has missing charges, its cost percentages are undefined.</p>
+    <p><strong>Later spend</strong> is the share of all costs in model calls after the selected event. <strong>Best case</strong> is the largest possible reduction in cost per success if every reached attempt succeeds for free from that point on. It keeps all earlier charges and leaves all other attempts unchanged. Zero original passes make the comparison undefined.</p>
+    <p>These are optimistic limits on these recorded tasks. No session actually used the warning. A failed tool can be a useful test result. Seven sessions lacked a complete usage record.</p>
+  </section>
+  <section class="panel" aria-labelledby="false-alarm">
+    <h2 id="false-alarm">When a warning gets in the way</h2>
+    <p>The new rule caught 4 of 24 stalls and warned on 1 of 36 controls. The earlier rule caught 2 and made the same mistake. Replay this synthetic control to see why progress can be hard to recognize.</p>
+    <div id="practice" hidden>
+      <ol id="trace" aria-live="polite"></ol>
+      <button type="button" id="step">Show next check</button>
+      <button type="button" id="reset">Start over</button>
+    </div>
+    <p>In the fourth check the generated file became available. The agent had seen the same error three times. Nothing in that history told it whether another attempt would work.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/stalls#try-it-locally">Try a local practice tool ↗</a></p>
+  </section>
+  <section class="panel method" aria-labelledby="method">
+    <h2 id="method">How we estimated the limit</h2>
+    <p>Each study contributed two repeats with both Codex and Claude Code on local Qwen3 4B Instruct. We used the original project sessions. The two repeats in each study cover the same six repairs and four tasks per other workload. No setup or tool charges applied over 200 expected uses.</p>
+    <p>These estimates use $1 per million fresh input tokens and $4 for output. Cache reads cost $0.10 and writes $1.25 with the discount. Full pricing values every input at $1 per million. The local provider issued no bill. Hardware, power and review time are excluded.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/stalls">Study, controls and limitations ↗</a> · <a href="../compare/#coverage">Check your own coverage</a></p>
+  </section>
+</main>
+</body>
+</html>

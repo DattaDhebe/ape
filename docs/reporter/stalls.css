@@ -1,0 +1,16 @@
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.choices [aria-pressed=true]{background:var(--purple);color:white}
+.choices button{border:1px solid #dcd7f5}
+#definition{margin-bottom:18px}
+#trace{padding-left:24px;line-height:1.7;font-size:15px}
+#trace li{margin:8px 0}
+#trace strong{display:block;color:#983124}
+#trace li:last-child:nth-child(4){color:#176651;font-weight:600}
+#step:disabled{opacity:.6;cursor:default}
+#reset{background:none}
+#outcomes td:last-child{font-weight:650}
+@media(max-width:620px){
+  .choices button{padding:7px 10px}
+  .scroll{margin-right:-6px}
+  th:first-child{position:sticky;left:0;background:white}
+}
