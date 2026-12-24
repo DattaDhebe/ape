@@ -4,13 +4,24 @@
   const el = id => document.getElementById(id);
   const spec = el('spec');
   const reply = el('reply');
-  const example = 'name:string,count:integer';
+  const order = 'name:string,count:integer';
+  const ticket = 'start:time,queue:enum/billing/login/other';
   const plain = '{"name":"pears","count":8}';
+  const fence = text => '```json\n' + text + '\n```';
   const samples = {
-    fenced: '```json\n' + plain + '\n```',
-    plain,
-    'wrong-type': '{"name":"pears","count":"8"}',
-    'wrong-count': '{"name":"pears","count":18}',
+    fenced: [order, fence(plain)],
+    plain: [order, plain],
+    'wrong-type': [order, '{"name":"pears","count":"8"}'],
+    'wrong-count': [order, '{"name":"pears","count":18}'],
+    'fenced-ticket': [ticket, fence('{"start":"09:15","queue":"billing"}')],
+    'invalid-time': [ticket, fence('{"start":"24:15","queue":"billing"}')],
+    'unknown-label': [ticket, '{"start":"09:15","queue":"sales"}'],
+    'wrong-queue': [ticket, '{"start":"09:15","queue":"login"}'],
+  };
+  const declines = {
+    'wrong-type': 'The quoted “8” is a string. The count field needs an integer. APE leaves the value alone.',
+    'invalid-time': 'Removing the fence still leaves “24:15”. The start time must be between 00:00 and 23:59.',
+    'unknown-label': 'The queue “sales” is outside the allowed list. This ticket accepts only billing, login or other.',
   };
 
   function show(state, title, reason, output = '') {
@@ -25,18 +36,21 @@
   function check() {
     const text = reply.value;
     const fields = spec.value;
-    for (const [id, sample] of Object.entries(samples)) {
-      el(id).setAttribute('aria-pressed', String(fields === example && text === sample));
+    let selected;
+    for (const [id, [shape, sample]] of Object.entries(samples)) {
+      const matches = fields === shape && text === sample;
+      if (matches) selected = id;
+      el(id).setAttribute('aria-pressed', String(matches));
     }
     const size = text.length > 65536 ? null : new TextEncoder().encode(text).length;
     el('bytes').textContent = size === null ? 'Over 65,536 bytes' : size.toLocaleString('en-US') + ' / 65,536 bytes';
     let validate;
     try {
-      validate = window.apeAccept.objectShape(fields);
+      validate = window.apeAccept.checkedShape(fields);
     } catch {
       spec.setAttribute('aria-invalid', 'true');
       return show('declined', 'Check the field list',
-        'Use comma-separated pairs like name:string,count:integer without spaces. Check names and types below.');
+        'Use comma-separated pairs like start:time,queue:enum/billing/login without spaces. Check names and types below.');
     }
     spec.setAttribute('aria-invalid', 'false');
     if (size === null || size > 65536) {
@@ -46,14 +60,17 @@
 
     const result = window.apeAccept.acceptJSON(text, validate);
     if (!result.accepted) {
-      const reason = fields === example && text === samples['wrong-type']
-        ? 'The quoted “8” is a string. The count field needs an integer. APE leaves the value alone.'
-        : 'Keep the original for your fallback. Check for extra text, malformed JSON, missing or repeated keys and incorrect types.';
+      const reason = declines[selected] ??
+        'Keep the original for your fallback. Check the JSON, keys, types, 24-hour times and exact label spelling.';
       return show('declined', 'Use your fallback', reason);
     }
-    if (fields === example && text === samples['wrong-count']) {
+    if (selected === 'wrong-count') {
       return show('accepted', 'Format passed, count is wrong',
         'The order contains 8 pears. The reply says 18. Both values are integers, so the checker accepts the reply unchanged.', result.text);
+    }
+    if (selected === 'wrong-queue') {
+      return show('accepted', 'Allowed label, wrong queue',
+        'The ticket says billing. The reply says login. Both are allowed labels, so the checker accepts the reply unchanged.', result.text);
     }
     if (result.changed) {
       return show('accepted', 'One Markdown fence removed',
@@ -62,10 +79,10 @@
     show('accepted', 'Accepted unchanged', 'The original object already has the required fields and types.', result.text);
   }
 
-  if (!window.apeAccept) return;
-  for (const [id, sample] of Object.entries(samples)) {
+  if (typeof window.apeAccept?.checkedShape !== 'function' || typeof window.apeAccept?.acceptJSON !== 'function') return;
+  for (const [id, [shape, sample]] of Object.entries(samples)) {
     el(id).addEventListener('click', () => {
-      spec.value = example;
+      spec.value = shape;
       reply.value = sample;
       check();
     });

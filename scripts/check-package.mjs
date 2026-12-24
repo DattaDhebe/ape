@@ -77,6 +77,14 @@ try {
   const accepted = accept('city:string', '\x60\x60\x60json\n{"city":"Pune"}\n\x60\x60\x60');
   assert.equal(accepted.status, 0);
   assert.equal(accepted.stdout, '{"city":"Pune"}');
+  const ticket = 'start:time,queue:enum/billing/login/other';
+  const correct = '{"start":"09:15","queue":"billing"}';
+  assert.equal(accept(ticket, '\x60\x60\x60json\n' + correct + '\n\x60\x60\x60').stdout, correct);
+  for (const invalid of [correct.replace('09:15', '24:15'), correct.replace('billing', 'sales')]) {
+    const failed = accept(ticket, invalid);
+    assert.equal(failed.status, 1);
+    assert.equal(failed.stdout, '');
+  }
   for (const [spec, status] of [['city:integer', 1], ['city:unknown', 2]]) {
     const result = accept(spec, '{"city":"Pune"}');
     assert.equal(result.status, status);

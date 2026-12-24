@@ -62,3 +62,59 @@ test('edits are checked locally, preserve text and clear stale output on errors'
   assert.equal(el('spec')['aria-invalid'], 'true');
   assert.equal(el('output').textContent, '');
 });
+
+test('the ticket examples show fence recovery, two declines and an allowed but incorrect label', () => {
+  const el = open();
+  el('fenced-ticket').click();
+  assert.equal(el('fenced')['aria-pressed'], 'false');
+  assert.equal(el('fenced-ticket')['aria-pressed'], 'true');
+  assert.equal(el('spec').value, 'start:time,queue:enum/billing/login/other');
+  assert.ok(page.includes('npx --ignore-scripts DattaDhebe/ape accept --json "' + el('spec').value + '"'));
+  assert.match(el('decision').textContent, /fence removed/);
+  assert.equal(el('output').textContent, '{"start":"09:15","queue":"billing"}');
+  el('invalid-time').click();
+  assert.match(el('reason').textContent, /24:15/);
+  assert.equal(el('result').dataset.state, 'declined');
+  assert.equal(el('output').textContent, '');
+  assert.equal(el('output').hidden, true);
+  assert.equal(el('empty').hidden, false);
+  el('wrong-queue').click();
+  assert.match(el('decision').textContent, /wrong queue/);
+  assert.equal(el('output').textContent, '{"start":"09:15","queue":"login"}');
+  assert.equal(el('output').hidden, false);
+  el('unknown-label').click();
+  assert.match(el('reason').textContent, /sales/);
+  assert.equal(el('result').dataset.state, 'declined');
+  assert.equal(el('output').textContent, '');
+  el('plain').click();
+  assert.equal(el('unknown-label')['aria-pressed'], 'false');
+  assert.equal(el('spec').value, 'name:string,count:integer');
+  assert.equal(el('output').textContent, '{"name":"pears","count":8}');
+});
+
+test('manual time, label and field edits revalidate without retaining an earlier accepted reply', () => {
+  const el = open();
+  el('fenced-ticket').click();
+  const good = '{"start":"23:59", "queue":"other"}';
+  for (const invalid of ['{"start":"9:15","queue":"billing"}', '{"start":"00:00","queue":"Billing"}']) {
+    el('reply').value = good;
+    el('reply').input();
+    assert.equal(el('output').textContent, good);
+    assert.equal(el('fenced-ticket')['aria-pressed'], 'false');
+    el('reply').value = invalid;
+    el('reply').input();
+    assert.equal(el('spec')['aria-invalid'], 'false');
+    assert.equal(el('output').textContent, '');
+    assert.equal(el('result').dataset.state, 'declined');
+  }
+  el('fenced-ticket').click();
+  el('spec').value = 'start:time,queue:enum/billing/billing';
+  el('spec').input();
+  assert.equal(el('fenced-ticket')['aria-pressed'], 'false');
+  assert.equal(el('spec')['aria-invalid'], 'true');
+  assert.equal(el('output').textContent, '');
+  el('spec').value = 'start:time,queue:enum/billing/support-team';
+  el('spec').input();
+  assert.equal(el('spec')['aria-invalid'], 'false');
+  assert.equal(el('output').textContent, '{"start":"09:15","queue":"billing"}');
+});

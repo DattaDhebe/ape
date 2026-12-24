@@ -25,7 +25,7 @@
   <h1>Check JSON before retrying</h1>
   <p class="lead">Try the final reply from any coding agent. APE can remove one Markdown fence and check the object again without another model call. Your data stays in this tab.</p>
   <noscript>This check needs JavaScript. It works offline from a local copy of this folder.</noscript>
-  <div class="samples" role="group" aria-label="Load an example reply">
+  <div class="samples" role="group" aria-label="Load an order example">
     <span>Example order <strong>8 pears</strong></span>
     <div class="options">
       <button type="button" id="fenced">Markdown fence</button>
@@ -34,12 +34,21 @@
       <button type="button" id="wrong-count">Wrong count</button>
     </div>
   </div>
+  <div class="samples" role="group" aria-label="Load a support ticket example">
+    <span>Support ticket <strong>09:15 · billing</strong></span>
+    <div class="options">
+      <button type="button" id="fenced-ticket">Fenced ticket</button>
+      <button type="button" id="invalid-time">Invalid time</button>
+      <button type="button" id="unknown-label">Unknown label</button>
+      <button type="button" id="wrong-queue">Wrong queue</button>
+    </div>
+  </div>
   <div class="demo">
     <section class="panel" aria-labelledby="input-title">
       <h2 id="input-title">Your requirements</h2>
       <label for="spec">Required fields</label>
       <input id="spec" type="text" value="name:string,count:integer" aria-describedby="types" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <p class="hint" id="types">Use 1–16 unique fields in one flat object. Types can be <code>string</code>, <code>integer</code> or <code>boolean</code>. Extra keys fail the check.</p>
+      <p class="hint" id="types">Use 1–16 unique fields in one flat object. Extra keys fail. Choose <code>string</code>, <code>integer</code>, <code>boolean</code>, <code>time</code> (00:00–23:59) or a list of exact labels such as <code>enum/billing/login/other</code>.</p>
       <div class="row"><label for="reply">Final reply</label><span class="hint" id="bytes"></span></div>
       <textarea id="reply" rows="5" aria-describedby="bytes" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">```json
 {"name":"pears","count":8}
@@ -54,11 +63,12 @@
       <h3>Output to your program</h3>
       <pre id="output" tabindex="0" aria-label="Accepted JSON" hidden></pre>
       <p id="empty" class="hint">No output</p>
-      <p id="caution" class="hint">Check the values against the source. Try <strong>Wrong count</strong> to see how a mistake can pass the format check.</p>
+      <p id="caution" class="hint">Check the values against the source. Try <strong>Wrong count</strong> or <strong>Wrong queue</strong> to see a factual mistake pass validation.</p>
     </section>
   </div>
   <section id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">Did checking locally save a retry?</h2>
+    <p class="hint">The studies below did not use the new time or label checks to decide whether to retry.</p>
     <p class="hint">Each local model ran 288 tasks. Both setups could try once more after a format failure. We checked the actual values after the retry decision. Select a comparison to see the costs and mistakes.</p>
     <p class="hint"><a href="#installed">See the separate coding setup study with and without retries ↓</a></p>
     <div class="filters">
@@ -184,6 +194,9 @@
     <h2 id="cli-title">Use it with your coding agent</h2>
     <p>When your program expects a fixed set of JSON fields, pipe only the agent’s final text reply to this command. Replace the example fields with yours.</p>
     <pre tabindex="0"><code>npx --ignore-scripts DattaDhebe/ape accept --json "name:string,count:integer"</code></pre>
+    <p>For a support ticket, require a 24-hour time and one of three queue names.</p>
+    <pre tabindex="0"><code>npx --ignore-scripts DattaDhebe/ape accept --json "start:time,queue:enum/billing/login/other"</code></pre>
+    <p>Use a string in <code>HH:MM</code> format for <code>time</code>. For <code>enum</code>, list 2–32 distinct, case-sensitive labels separated by <code>/</code>. Start each label with an English letter and use up to 64 ASCII letters, digits, underscores or hyphens. Keep the entire field list within 1,200 characters, without spaces.</p>
     <p>Keep the original reply for your fallback. Exit code <strong>0</strong> sends accepted JSON to standard output. Code <strong>1</strong> means the reply failed validation and produced no output. Code <strong>2</strong> signals a usage or processing error.</p>
     <p>Start each field name with an English letter and use up to 64 ASCII letters, digits or underscores. The names <code>constructor</code> and <code>prototype</code> are reserved. Write integers without decimals or exponents, between −9,007,199,254,740,991 and 9,007,199,254,740,991.</p>
     <p>Use UTF-8 up to 65,536 bytes. The checker runs locally. The first use of npx downloads APE from GitHub.</p>

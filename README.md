@@ -248,7 +248,18 @@ npx --ignore-scripts DattaDhebe/ape accept --json "name:string,count:integer"
 
 Exit code 0 writes only the accepted object. Check its values against your source before using it. For example, both `{"name":"pears","count":8}` and `{"name":"pears","count":18}` pass this check. Exit 1 means the reply was declined. Exit 2 indicates a usage or processing error. On either, use your original fallback. Keep tool logs, streaming events and surrounding chat out of the input.
 
-The CLI takes up to 64 KiB of UTF-8 and requires one flat object with 1–16 unique fields of type `string`, `boolean` or `integer`. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node ape.mjs`. Remove the filter to undo it. Project setup never enables this check on ordinary chat.
+**Can the program catch a bad time or an unknown label?** Declare those requirements once in the receiving program.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape accept --json "start:time,queue:enum/billing/login/other"
+```
+
+Here `"09:15"` and `"billing"` pass. APE declines `"24:15"` or `"sales"` even inside a Markdown fence. A permitted label can still be the wrong queue. The earlier cost study did not use these extra checks.
+
+- `time` requires a string from `00:00` to `23:59`. For timestamps with seconds or a timezone, use a validator that understands that format.
+- `enum/...` allows 2–32 distinct, case-sensitive labels. Start each with an English letter and use up to 64 ASCII letters, digits, underscores or hyphens. Keep the field list quoted so the shell passes it as one argument.
+
+The CLI accepts up to 64 KiB of UTF-8, one flat object and 1–16 fields. Combine the checks above with `string`, `boolean` and `integer` in a list of up to 1,200 characters. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node cli.mjs`. Remove the filter to undo it. Project setup leaves ordinary chat alone.
 
 ## Optional local launcher
 

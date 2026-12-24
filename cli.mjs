@@ -54,7 +54,16 @@ if (process.argv[2] === 'setup') {
     else inherited = true;
   }
 }
-if (!process.exitCode && !inherited) await import('./ape.mjs');
+if (process.argv[2] === 'accept') {
+  // The original dispatcher and shape-only validator are pinned by studies.
+  try {
+    const { acceptCommand } = await import('./accept-command.mjs');
+    await acceptCommand(process.argv.slice(3));
+  } catch {
+    process.exitCode = 2;
+    console.error('Unable to check the reply. Use the original fallback.');
+  }
+} else if (!process.exitCode && !inherited) await import('./ape.mjs');
 if (!process.exitCode && process.argv[2] === 'setup' && process.argv.slice(3).some(a => a === '--help' || a === '-h')) {
   console.log('The same choices can reuse a direct rule in a parent folder below the Git root.');
 }

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../ape.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../cli.mjs', import.meta.url));
 function run(args, input = '') {
   const result = spawnSync(process.execPath, [cli, ...args], { input, windowsHide: true });
   assert.ifError(result.error);
@@ -12,6 +12,29 @@ function run(args, input = '') {
 }
 const accept = input => run(['accept', '--json', 'name:string,count:integer,open:boolean'], input);
 const record = ' { "open":false, "name":"Éire 🚲", "count":17 } ';
+
+test('the shipped command checks exact time and label constraints on the original and unwrapped reply', () => {
+  const args = ['accept', '--json', 'start:time,queue:enum/billing/login/other'];
+  const plain = ' { "queue": "bill\\u0069ng", "start": "09:15" } ';
+  for (const fence of [false, true]) {
+    const wrap = text => fence ? '\x60\x60\x60json\r\n' + text + '\r\n\x60\x60\x60' : text;
+    const pass = run(args, wrap(plain));
+    assert.equal(pass.status, 0);
+    assert.equal(pass.stdout.toString(), plain);
+    assert.equal(pass.stderr.length, 0);
+    for (const text of [plain.replace('09:15', '24:15'), plain.replace('bill\\u0069ng', 'privateLabel'),
+      plain.replace('09:15', '09:15 UTC'), plain.replace('"queue":', '"queue":"login","que\\u0075e":')]) {
+      const failed = run(args, wrap(text));
+      assert.equal(failed.status, 1);
+      assert.equal(failed.stdout.length, 0);
+      assert.doesNotMatch(failed.stderr.toString(), /bill|privateLabel|09:15|24:15/);
+    }
+  }
+  const invalid = run(['accept', '--json', 'secretSpec:enum/A/A'], plain);
+  assert.equal(invalid.status, 2);
+  assert.equal(invalid.stdout.length, 0);
+  assert.doesNotMatch(invalid.stderr.toString(), /secretSpec|09:15/);
+});
 
 test('the command writes only the exact UTF-8 text accepted by the schema', () => {
   for (const [input, expected] of [[record + '\r\n', record + '\r\n'],
