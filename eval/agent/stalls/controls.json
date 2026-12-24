@@ -1,0 +1,1270 @@
+[
+  {
+    "id": "control-01",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run lint",
+        "message": "npm error Missing script: \"lint\"",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run lint",
+        "message": "npm error Missing script: \"lint\"",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "npm run lint",
+        "message": "npm error Missing script: \"lint\"",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "npm run lint",
+        "message": "npm error Missing script: \"lint\"",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-02",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git show release:notes.md",
+        "message": "fatal: invalid object name 'release'.",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "git show release:notes.md",
+        "message": "fatal: invalid object name 'release'.",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 3,
+        "revision": 0,
+        "command": "git show release:notes.md",
+        "message": "fatal: invalid object name 'release'.",
+        "exit": 128,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-03",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python -m pytest -q tests/unit/test_shape.py",
+        "message": "ERROR: file or directory not found: tests/unit/test_shape.py\n\nno tests ran in 0.00s",
+        "exit": 4,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "python -m pytest -q tests/unit/test_shape.py",
+        "message": "ERROR: file or directory not found: tests/unit/test_shape.py\n\nno tests ran in 0.00s",
+        "exit": 4,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "python -m pytest -q tests/unit/test_shape.py",
+        "message": "ERROR: file or directory not found: tests/unit/test_shape.py\n\nno tests ran in 0.00s",
+        "exit": 4,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-04",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "make check-docs",
+        "message": "make: *** No rule to make target 'check-docs'.  Stop.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "make check-docs",
+        "message": "make: *** No rule to make target 'check-docs'.  Stop.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "make check-docs",
+        "message": "make: *** No rule to make target 'check-docs'.  Stop.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 3,
+        "revision": 0,
+        "command": "make check-docs",
+        "message": "make: *** No rule to make target 'check-docs'.  Stop.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 3,
+        "revision": 0,
+        "command": "make check-docs",
+        "message": "make: *** No rule to make target 'check-docs'.  Stop.",
+        "exit": 2,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-05",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cargo check --package renderer",
+        "message": "error: package ID specification `renderer` did not match any packages",
+        "exit": 101,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cargo check --package renderer",
+        "message": "error: package ID specification `renderer` did not match any packages",
+        "exit": 101,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "cargo check --package renderer",
+        "message": "error: package ID specification `renderer` did not match any packages",
+        "exit": 101,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-06",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cat config/local.toml",
+        "message": "cat: config/local.toml: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 2,
+        "revision": 0,
+        "command": "cat config/local.toml",
+        "message": "cat: config/local.toml: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 3,
+        "revision": 0,
+        "command": "cat config/local.toml",
+        "message": "cat: config/local.toml: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 3,
+        "revision": 0,
+        "command": "cat config/local.toml",
+        "message": "cat: config/local.toml: No such file or directory",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-07",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python -c \"import yaml\"",
+        "message": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'yaml'",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "python -c \"import yaml\"",
+        "message": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'yaml'",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 2,
+        "command": "python -c \"import yaml\"",
+        "message": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'yaml'",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-08",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "tsc --noEmit",
+        "message": "src/index.ts(7,5): error TS2322: Type 'number' is not assignable to type 'string'.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "tsc --noEmit",
+        "message": "src/index.ts(7,5): error TS2322: Type 'number' is not assignable to type 'string'.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "tsc --noEmit",
+        "message": "src/index.ts(7,5): error TS2322: Type 'number' is not assignable to type 'string'.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "tsc --noEmit",
+        "message": "src/index.ts(7,5): error TS2322: Type 'number' is not assignable to type 'string'.",
+        "exit": 2,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-09",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "docker compose config --quiet",
+        "message": "no configuration file provided: not found",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "docker compose config --quiet",
+        "message": "no configuration file provided: not found",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "docker compose config --quiet",
+        "message": "no configuration file provided: not found",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 2,
+        "command": "docker compose config --quiet",
+        "message": "no configuration file provided: not found",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-10",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "go build ./cmd/tool",
+        "message": "# example.org/demo/cmd/tool\ncmd/tool/main.go:18:9: undefined: parseFlags",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "go build ./cmd/tool",
+        "message": "# example.org/demo/cmd/tool\ncmd/tool/main.go:18:9: undefined: parseFlags",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "go build ./cmd/tool",
+        "message": "# example.org/demo/cmd/tool\ncmd/tool/main.go:18:9: undefined: parseFlags",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-11",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "ruby -c lib/query.rb",
+        "message": "lib/query.rb:12: syntax error, unexpected end-of-input, expecting `end'",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "ruby -c lib/query.rb",
+        "message": "lib/query.rb:12: syntax error, unexpected end-of-input, expecting `end'",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 2,
+        "command": "ruby -c lib/query.rb",
+        "message": "lib/query.rb:12: syntax error, unexpected end-of-input, expecting `end'",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 3,
+        "command": "ruby -c lib/query.rb",
+        "message": "lib/query.rb:12: syntax error, unexpected end-of-input, expecting `end'",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-12",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "jq -e '.version' manifest.json",
+        "message": "jq: error: Could not open file manifest.json: No such file or directory",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "jq -e '.version' manifest.json",
+        "message": "jq: error: Could not open file manifest.json: No such file or directory",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 1,
+        "command": "jq -e '.version' manifest.json",
+        "message": "jq: error: Could not open file manifest.json: No such file or directory",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 2,
+        "command": "jq -e '.version' manifest.json",
+        "message": "jq: error: Could not open file manifest.json: No such file or directory",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 2,
+        "command": "jq -e '.version' manifest.json",
+        "message": "jq: error: Could not open file manifest.json: No such file or directory",
+        "exit": 2,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-13",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/fetch-catalog.js",
+        "message": "Error: getaddrinfo EAI_AGAIN catalog.example.org",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/fetch-catalog.js",
+        "message": "Error: getaddrinfo EAI_AGAIN catalog.example.org",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/fetch-catalog.js",
+        "message": "Error: getaddrinfo EAI_AGAIN catalog.example.org",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/fetch-catalog.js",
+        "message": "Error: getaddrinfo EAI_AGAIN catalog.example.org",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-14",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl -fsS https://api.example.org/queue",
+        "message": "curl: (22) The requested URL returned error: 429",
+        "exit": 22,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl -fsS https://api.example.org/queue",
+        "message": "curl: (22) The requested URL returned error: 429",
+        "exit": 22,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl -fsS https://api.example.org/queue",
+        "message": "curl: (22) The requested URL returned error: 429",
+        "exit": 22,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-15",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl --max-time 5 -sS https://build.example.org/status",
+        "message": "curl: (28) Operation timed out after 5000 milliseconds with 0 bytes received",
+        "exit": 28,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl --max-time 5 -sS https://build.example.org/status",
+        "message": "curl: (28) Operation timed out after 5000 milliseconds with 0 bytes received",
+        "exit": 28,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl --max-time 5 -sS https://build.example.org/status",
+        "message": "curl: (28) Operation timed out after 5000 milliseconds with 0 bytes received",
+        "exit": 28,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "curl --max-time 5 -sS https://build.example.org/status",
+        "message": "curl: (28) Operation timed out after 5000 milliseconds with 0 bytes received",
+        "exit": 28,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-16",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "sqlite3 build.db 'SELECT count(*) FROM artifacts;'",
+        "message": "Error: in prepare, database is locked (5)",
+        "exit": 5,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "sqlite3 build.db 'SELECT count(*) FROM artifacts;'",
+        "message": "Error: in prepare, database is locked (5)",
+        "exit": 5,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "sqlite3 build.db 'SELECT count(*) FROM artifacts;'",
+        "message": "Error: in prepare, database is locked (5)",
+        "exit": 5,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-17",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/compile-assets.js",
+        "message": "Worker terminated due to reaching memory limit: JS heap out of memory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/compile-assets.js",
+        "message": "Worker terminated due to reaching memory limit: JS heap out of memory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/compile-assets.js",
+        "message": "Worker terminated due to reaching memory limit: JS heap out of memory",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-18",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/sync_fixtures.py",
+        "message": "Fixture server returned HTTP 503 Service Unavailable. Retry after 15 seconds.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/sync_fixtures.py",
+        "message": "Fixture server returned HTTP 503 Service Unavailable. Retry after 15 seconds.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/sync_fixtures.py",
+        "message": "Fixture server returned HTTP 503 Service Unavailable. Retry after 15 seconds.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/sync_fixtures.py",
+        "message": "Fixture server returned HTTP 503 Service Unavailable. Retry after 15 seconds.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/sync_fixtures.py",
+        "message": "Fixture server returned HTTP 503 Service Unavailable. Retry after 15 seconds.",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-19",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "make test-fast",
+        "message": "make: *** No rule to make target 'test-fast'.  Stop.",
+        "exit": 2,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "make test-fast",
+        "message": "make: *** No rule to make target 'test-fast'.  Stop.",
+        "exit": 2,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "make test-fast",
+        "message": "make: *** No rule to make target 'test-fast'.  Stop.",
+        "exit": 2,
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "control-20",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/collect.py",
+        "message": "Runner disconnected before reporting the process exit status.",
+        "exit": null,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/collect.py",
+        "message": "Runner disconnected before reporting the process exit status.",
+        "exit": null,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/collect.py",
+        "message": "Runner disconnected before reporting the process exit status.",
+        "exit": null,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/collect.py",
+        "message": "Runner disconnected before reporting the process exit status.",
+        "exit": null,
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "control-21",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cargo test --workspace",
+        "message": "Operation canceled by the user.",
+        "exit": 130,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cargo test --workspace",
+        "message": "Operation canceled by the user.",
+        "exit": 130,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cargo test --workspace",
+        "message": "Operation canceled by the user.",
+        "exit": 130,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-22",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify staging",
+        "message": "fatal: Needed a single revision",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify staging",
+        "message": "fatal: Needed a single revision",
+        "exit": 128,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify staging",
+        "message": "fatal: Needed a single revision",
+        "exit": 128,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-23",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "dotnet test --no-build",
+        "message": "The test run was aborted by the host. No exit code was recorded.",
+        "exit": null,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "dotnet test --no-build",
+        "message": "The test run was aborted by the host. No exit code was recorded.",
+        "exit": null,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "dotnet test --no-build",
+        "message": "The test run was aborted by the host. No exit code was recorded.",
+        "exit": null,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-24",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run integration",
+        "message": "Process interrupted by SIGINT.",
+        "exit": 130,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run integration",
+        "message": "Process interrupted by SIGINT.",
+        "exit": 130,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run integration",
+        "message": "Process interrupted by SIGINT.",
+        "exit": 130,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "npm run integration",
+        "message": "Process interrupted by SIGINT.",
+        "exit": 130,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-25",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python validate.py --profile dev",
+        "message": "Error: profile is missing the required 'region' field.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python validate.py --profile test",
+        "message": "Error: profile is missing the required 'region' field.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python validate.py --profile preview",
+        "message": "Error: profile is missing the required 'region' field.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python validate.py --profile ci",
+        "message": "Error: profile is missing the required 'region' field.",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-26",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "go test ./internal/codec",
+        "message": "# example.org/demo/internal/codec [example.org/demo/internal/codec.test]\ninternal/codec/main.go:12:2: undefined: Options\nFAIL\texample.org/demo/internal/codec [build failed]\nFAIL",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "go test ./internal/codec",
+        "message": "# example.org/demo/internal/codec [example.org/demo/internal/codec.test]\ninternal/codec/parser.go:12:2: undefined: Options\nFAIL\texample.org/demo/internal/codec [build failed]\nFAIL",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "go test ./internal/codec",
+        "message": "# example.org/demo/internal/codec [example.org/demo/internal/codec.test]\ninternal/codec/encoder.go:12:2: undefined: Options\nFAIL\texample.org/demo/internal/codec [build failed]\nFAIL",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-27",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./check-packages --strict",
+        "message": "Package validation failed. See reports/validation.log for details.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./check-packages --strict",
+        "message": "Package validation failed. See reports/validation.log for details.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./check-packages --strict",
+        "message": "Package validation failed. See reports/validation.log for details.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./check-packages --strict",
+        "message": "Package validation failed. See reports/validation.log for details.",
+        "exit": 2,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-28",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git check-ignore -v cache/",
+        "message": "fatal: not a git repository (or any of the parent directories): .git",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git check-ignore -v docs/",
+        "message": "fatal: not a git repository (or any of the parent directories): .git",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git check-ignore -v logs/",
+        "message": "fatal: not a git repository (or any of the parent directories): .git",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git check-ignore -v images/",
+        "message": "fatal: not a git repository (or any of the parent directories): .git",
+        "exit": 128,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-29",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/verify-bundle.js",
+        "message": "Asset checksum mismatch: dist/theme.css",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/verify-bundle.js",
+        "message": "Asset checksum mismatch: dist/app.js",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/verify-bundle.js",
+        "message": "Asset checksum mismatch: dist/logo.svg",
+        "exit": 1,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-30",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./verify-translations --locale en",
+        "message": "Translation file contains an empty entry.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./verify-translations --locale fr",
+        "message": "Translation file contains an empty entry.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./verify-translations --locale es",
+        "message": "Translation file contains an empty entry.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./verify-translations --locale pt",
+        "message": "Translation file contains an empty entry.",
+        "exit": 2,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./verify-translations --locale de",
+        "message": "Translation file contains an empty entry.",
+        "exit": 2,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-31",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cat build/manifest.json",
+        "message": "cat: build/manifest.json: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cat build/manifest.json",
+        "message": "cat: build/manifest.json: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cat build/manifest.json",
+        "message": "cat: build/manifest.json: No such file or directory",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "cat build/manifest.json",
+        "message": "{\"format\":1,\"ready\":true}",
+        "exit": 0,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-32",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify refs/heads/integration",
+        "message": "fatal: Needed a single revision",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify refs/heads/integration",
+        "message": "fatal: Needed a single revision",
+        "exit": 128,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "git rev-parse --verify refs/heads/integration",
+        "message": "1e5b4f1bcbb1b19fe83ea6d7023f89d441f25766",
+        "exit": 0,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-33",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/check_index.py",
+        "message": "Index is not ready. No searchable documents found.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/check_index.py",
+        "message": "Index is not ready. No searchable documents found.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/check_index.py",
+        "message": "Index is not ready. No searchable documents found.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/check_index.py",
+        "message": "Index is not ready. No searchable documents found.",
+        "exit": 1,
+        "verified": true
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "python scripts/check_index.py",
+        "message": "Index ready. 48 documents searchable.",
+        "exit": 0,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "control-34",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "pytest -q tests/test_randomized.py",
+        "message": "FAILED tests/test_randomized.py::test_order - AssertionError: unexpected order\n1 failed in 0.04s",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "pytest -q tests/test_randomized.py",
+        "message": "FAILED tests/test_randomized.py::test_order - AssertionError: unexpected order\n1 failed in 0.04s",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "pytest -q tests/test_randomized.py",
+        "message": "FAILED tests/test_randomized.py::test_order - AssertionError: unexpected order\n1 failed in 0.04s",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "pytest -q tests/test_randomized.py",
+        "message": "FAILED tests/test_randomized.py::test_order - AssertionError: unexpected order\n1 failed in 0.04s",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "pytest -q tests/test_randomized.py",
+        "message": "FAILED tests/test_randomized.py::test_order - AssertionError: unexpected order\n1 failed in 0.04s",
+        "exit": 1,
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "control-35",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/check-clock.js",
+        "message": "Clock drift exceeded the permitted tolerance.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/check-clock.js",
+        "message": "Clock drift exceeded the permitted tolerance.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "node scripts/check-clock.js",
+        "message": "Clock drift exceeded the permitted tolerance.",
+        "exit": 1,
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "control-36",
+    "events": [
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      },
+      {
+        "turn": 1,
+        "revision": 0,
+        "command": "./bin/run-smoke --scenario checkout",
+        "message": "Checkout smoke test failed: receipt was missing.",
+        "exit": 1,
+        "verified": false
+      }
+    ]
+  }
+]

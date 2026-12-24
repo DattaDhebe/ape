@@ -8,6 +8,7 @@
   "bin": {
     "ape": "cli.mjs",
     "ape-practice": "examples/repair-host.mjs",
+    "ape-retries": "examples/retry-host.mjs",
     "agent-prompt-engineer": "cli.mjs"
   },
   "files": [
@@ -18,6 +19,8 @@
     "ape.mjs",
     "accept-command.mjs",
     "examples/repair-host.mjs",
+    "examples/retry-host.mjs",
+    "profiles/repeated-failure.mjs",
     "rows.mjs",
     "docs/rows/codec.mjs",
     "reporter.mjs",

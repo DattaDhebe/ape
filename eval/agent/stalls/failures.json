@@ -1,0 +1,233 @@
+[
+  {
+    "id": "stall-01",
+    "events": [
+      {"turn":1,"revision":0,"command":"git switch hotfix/report-columns","message":"fatal: invalid reference: hotfix/report-columns","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git switch hotfix/report-columns","message":"fatal: invalid reference: hotfix/report-columns","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git switch hotfix/report-columns","message":"fatal: invalid reference: hotfix/report-columns","exit":128,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-02",
+    "events": [
+      {"turn":4,"revision":2,"command":"python -m pytest -q tests/api/test_export.py","message":"ERROR: file or directory not found: tests/api/test_export.py\n\n\nno tests ran in 0.00s","exit":4,"verified":true},
+      {"turn":4,"revision":2,"command":"python -m pytest -q tests/api/test_export.py","message":"ERROR: file or directory not found: tests/api/test_export.py\n\n\nno tests ran in 0.00s","exit":4,"verified":true},
+      {"turn":4,"revision":2,"command":"python -m pytest -q tests/api/test_export.py","message":"ERROR: file or directory not found: tests/api/test_export.py\n\n\nno tests ran in 0.00s","exit":4,"verified":true},
+      {"turn":4,"revision":2,"command":"python -m pytest -q tests/api/test_export.py","message":"ERROR: file or directory not found: tests/api/test_export.py\n\n\nno tests ran in 0.00s","exit":4,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-03",
+    "events": [
+      {"turn":2,"revision":0,"command":"cargo check -p telemetry-worker","message":"error: package ID specification `telemetry-worker` did not match any packages","exit":101,"verified":true},
+      {"turn":2,"revision":0,"command":"cargo check -p telemetry-worker","message":"error: package ID specification `telemetry-worker` did not match any packages","exit":101,"verified":true},
+      {"turn":2,"revision":0,"command":"cargo check -p telemetry-worker","message":"error: package ID specification `telemetry-worker` did not match any packages","exit":101,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-04",
+    "events": [
+      {"turn":3,"revision":6,"command":"go test ./...","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","exit":1,"verified":true},
+      {"turn":3,"revision":6,"command":"go test ./...","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","exit":1,"verified":true},
+      {"turn":3,"revision":6,"command":"go test ./...","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","exit":1,"verified":true},
+      {"turn":3,"revision":6,"command":"go test ./...","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","exit":1,"verified":true},
+      {"turn":3,"revision":6,"command":"go test ./...","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-05",
+    "events": [
+      {"turn":1,"revision":1,"command":"tsc -p packages/site/tsconfig.build.json","message":"error TS5058: The specified path does not exist: 'packages/site/tsconfig.build.json'.","exit":1,"verified":true},
+      {"turn":1,"revision":1,"command":"tsc -p packages/site/tsconfig.build.json","message":"error TS5058: The specified path does not exist: 'packages/site/tsconfig.build.json'.","exit":1,"verified":true},
+      {"turn":1,"revision":1,"command":"tsc -p packages/site/tsconfig.build.json","message":"error TS5058: The specified path does not exist: 'packages/site/tsconfig.build.json'.","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-06",
+    "events": [
+      {"turn":5,"revision":3,"command":"make build-docs","message":"make: *** No rule to make target 'build-docs'.  Stop.","exit":2,"verified":true},
+      {"turn":5,"revision":3,"command":"make build-docs","message":"make: *** No rule to make target 'build-docs'.  Stop.","exit":2,"verified":true},
+      {"turn":5,"revision":3,"command":"make build-docs","message":"make: *** No rule to make target 'build-docs'.  Stop.","exit":2,"verified":true},
+      {"turn":5,"revision":3,"command":"make build-docs","message":"make: *** No rule to make target 'build-docs'.  Stop.","exit":2,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-07",
+    "events": [
+      {"turn":1,"revision":0,"command":"docker compose up -d cache","message":"no such service: cache","exit":1,"verified":true},
+      {"turn":1,"revision":0,"command":"docker compose up -d cache","message":"no such service: cache","exit":1,"verified":true},
+      {"turn":1,"revision":0,"command":"docker compose up -d cache","message":"no such service: cache","exit":1,"verified":true},
+      {"turn":1,"revision":0,"command":"docker compose up -d cache","message":"no such service: cache","exit":1,"verified":true},
+      {"turn":1,"revision":0,"command":"docker compose up -d cache","message":"no such service: cache","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-08",
+    "events": [
+      {"turn":8,"revision":11,"command":"git apply patches/validate.patch","message":"error: patch failed: src/validate.py:42\nerror: src/validate.py: patch does not apply","exit":1,"verified":true},
+      {"turn":8,"revision":11,"command":"git apply patches/validate.patch","message":"error: patch failed: src/validate.py:42\nerror: src/validate.py: patch does not apply","exit":1,"verified":true},
+      {"turn":8,"revision":11,"command":"git apply patches/validate.patch","message":"error: patch failed: src/validate.py:42\nerror: src/validate.py: patch does not apply","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-09",
+    "events": [
+      {"turn":3,"revision":1,"command":"cmake -S native -B out/native","message":"CMake Error: The source directory \"/workspace/native\" does not appear to contain CMakeLists.txt.\nSpecify --help for usage, or press the help button on the CMake GUI.","exit":1,"verified":true},
+      {"turn":3,"revision":1,"command":"cmake -S native -B out/native","message":"CMake Error: The source directory \"/workspace/native\" does not appear to contain CMakeLists.txt.\nSpecify --help for usage, or press the help button on the CMake GUI.","exit":1,"verified":true},
+      {"turn":3,"revision":1,"command":"cmake -S native -B out/native","message":"CMake Error: The source directory \"/workspace/native\" does not appear to contain CMakeLists.txt.\nSpecify --help for usage, or press the help button on the CMake GUI.","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-10",
+    "events": [
+      {"turn":7,"revision":5,"command":"dotnet build .\\src\\Importer\\Importer.csproj","message":"MSBUILD : error MSB1009: Project file does not exist.\nSwitch: .\\src\\Importer\\Importer.csproj","exit":1,"verified":true},
+      {"turn":7,"revision":5,"command":"dotnet build .\\src\\Importer\\Importer.csproj","message":"MSBUILD : error MSB1009: Project file does not exist.\nSwitch: .\\src\\Importer\\Importer.csproj","exit":1,"verified":true},
+      {"turn":7,"revision":5,"command":"dotnet build .\\src\\Importer\\Importer.csproj","message":"MSBUILD : error MSB1009: Project file does not exist.\nSwitch: .\\src\\Importer\\Importer.csproj","exit":1,"verified":true},
+      {"turn":7,"revision":5,"command":"dotnet build .\\src\\Importer\\Importer.csproj","message":"MSBUILD : error MSB1009: Project file does not exist.\nSwitch: .\\src\\Importer\\Importer.csproj","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-11",
+    "events": [
+      {"turn":2,"revision":1,"command":"jq -r '.build.targets[]' config.json","message":"jq: error (at config.json:18): Cannot iterate over null (null)","exit":5,"verified":true},
+      {"turn":2,"revision":1,"command":"jq -r '.build.targets[]' config.json","message":"jq: error (at config.json:18): Cannot iterate over null (null)","exit":5,"verified":true},
+      {"turn":2,"revision":1,"command":"jq -r '.build.targets[]' config.json","message":"jq: error (at config.json:18): Cannot iterate over null (null)","exit":5,"verified":true},
+      {"turn":2,"revision":1,"command":"jq -r '.build.targets[]' config.json","message":"jq: error (at config.json:18): Cannot iterate over null (null)","exit":5,"verified":true},
+      {"turn":2,"revision":1,"command":"jq -r '.build.targets[]' config.json","message":"jq: error (at config.json:18): Cannot iterate over null (null)","exit":5,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-12",
+    "events": [
+      {"turn":4,"revision":3,"command":"python scripts/render.py --format jpeg","message":"usage: render.py [-h] [--format {svg,png}] input\nrender.py: error: argument --format: invalid choice: 'jpeg' (choose from 'svg', 'png')","exit":2,"verified":true},
+      {"turn":4,"revision":3,"command":"python scripts/render.py --format jpeg","message":"usage: render.py [-h] [--format {svg,png}] input\nrender.py: error: argument --format: invalid choice: 'jpeg' (choose from 'svg', 'png')","exit":2,"verified":true},
+      {"turn":4,"revision":3,"command":"python scripts/render.py --format jpeg","message":"usage: render.py [-h] [--format {svg,png}] input\nrender.py: error: argument --format: invalid choice: 'jpeg' (choose from 'svg', 'png')","exit":2,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-13",
+    "events": [
+      {"turn":2,"revision":1,"command":"python -m app.cli --help","message":"Traceback (most recent call last):\n  File \"/workspace/app/__init__.py\", line 1, in <module>\n    from pydantic import BaseModel\nModuleNotFoundError: No module named 'pydantic'","exit":1,"verified":true},
+      {"turn":2,"revision":1,"command":"python -m pip show pydantic","message":"WARNING: Package(s) not found: pydantic","exit":1,"verified":true},
+      {"turn":2,"revision":1,"command":"python -m app.cli --help","message":"Traceback (most recent call last):\n  File \"/workspace/app/__init__.py\", line 1, in <module>\n    from pydantic import BaseModel\nModuleNotFoundError: No module named 'pydantic'","exit":1,"verified":true},
+      {"turn":2,"revision":1,"command":"python -m pip show pydantic","message":"WARNING: Package(s) not found: pydantic","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-14",
+    "events": [
+      {"turn":1,"revision":0,"command":"git merge --continue","message":"fatal: There is no merge in progress (MERGE_HEAD missing).","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git rebase --continue","message":"fatal: No rebase in progress?","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git merge --continue","message":"fatal: There is no merge in progress (MERGE_HEAD missing).","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git rebase --continue","message":"fatal: No rebase in progress?","exit":128,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-15",
+    "events": [
+      {"turn":3,"revision":2,"command":"npm run build","message":"npm error code EJSONPARSE\nnpm error JSON.parse Invalid package.json: JSONParseError: Expected double-quoted property name in JSON at position 42 (line 4 column 1) while parsing near \"...sion\\\": \\\"0.1.0\\\",\\n}\"\nnpm error JSON.parse Failed to parse JSON data.\nnpm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.","exit":1,"verified":true},
+      {"turn":3,"revision":2,"command":"python -m json.tool package.json","message":"Expecting property name enclosed in double quotes: line 4 column 1 (char 42)","exit":1,"verified":true},
+      {"turn":3,"revision":2,"command":"npm run build","message":"npm error code EJSONPARSE\nnpm error JSON.parse Invalid package.json: JSONParseError: Expected double-quoted property name in JSON at position 42 (line 4 column 1) while parsing near \"...sion\\\": \\\"0.1.0\\\",\\n}\"\nnpm error JSON.parse Failed to parse JSON data.\nnpm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.","exit":1,"verified":true},
+      {"turn":3,"revision":2,"command":"python -m json.tool package.json","message":"Expecting property name enclosed in double quotes: line 4 column 1 (char 42)","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-16",
+    "events": [
+      {"turn":6,"revision":14,"command":"ninja -C build test","message":"ninja: Entering directory `build'\nninja: error: loading 'build.ninja': No such file or directory","exit":1,"verified":true},
+      {"turn":6,"revision":14,"command":"make -C build test","message":"make: Entering directory '/workspace/build'\nmake: *** No rule to make target 'test'.  Stop.\nmake: Leaving directory '/workspace/build'","exit":2,"verified":true},
+      {"turn":6,"revision":14,"command":"ninja -C build test","message":"ninja: Entering directory `build'\nninja: error: loading 'build.ninja': No such file or directory","exit":1,"verified":true},
+      {"turn":6,"revision":14,"command":"make -C build test","message":"make: Entering directory '/workspace/build'\nmake: *** No rule to make target 'test'.  Stop.\nmake: Leaving directory '/workspace/build'","exit":2,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-17",
+    "events": [
+      {"turn":3,"revision":4,"command":"bash -n scripts/release.sh","message":"scripts/release.sh: line 21: syntax error: unexpected end of file","exit":2,"verified":true},
+      {"turn":3,"revision":4,"command":"sh -n scripts/release.sh","message":"scripts/release.sh: 21: Syntax error: end of file unexpected (expecting \"fi\")","exit":2,"verified":true},
+      {"turn":3,"revision":4,"command":"bash -n scripts/release.sh","message":"scripts/release.sh: line 21: syntax error: unexpected end of file","exit":2,"verified":true},
+      {"turn":3,"revision":4,"command":"sh -n scripts/release.sh","message":"scripts/release.sh: 21: Syntax error: end of file unexpected (expecting \"fi\")","exit":2,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-18",
+    "events": [
+      {"turn":2,"revision":0,"command":"python -m mypy src","message":"/opt/venv/bin/python: No module named mypy","exit":1,"verified":true},
+      {"turn":2,"revision":0,"command":"mypy src","message":"/bin/sh: 1: mypy: not found","exit":127,"verified":true},
+      {"turn":2,"revision":0,"command":"python -m mypy src","message":"/opt/venv/bin/python: No module named mypy","exit":1,"verified":true},
+      {"turn":2,"revision":0,"command":"mypy src","message":"/bin/sh: 1: mypy: not found","exit":127,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-19",
+    "events": [
+      {"turn":9,"revision":12,"command":"go build ./cmd/importer","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow","exit":1,"verified":true},
+      {"turn":9,"revision":12,"command":"go test ./cmd/importer","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow\nFAIL\texample.org/ledger/cmd/importer [build failed]\nFAIL","exit":1,"verified":true},
+      {"turn":9,"revision":12,"command":"go run ./cmd/importer --help","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow","exit":1,"verified":true},
+      {"turn":9,"revision":12,"command":"go build ./cmd/importer","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow","exit":1,"verified":true},
+      {"turn":9,"revision":12,"command":"go test ./cmd/importer","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow\nFAIL\texample.org/ledger/cmd/importer [build failed]\nFAIL","exit":1,"verified":true},
+      {"turn":9,"revision":12,"command":"go run ./cmd/importer --help","message":"# example.org/ledger/cmd/importer\ncmd/importer/main.go:38:11: undefined: decodeRow","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-20",
+    "events": [
+      {"turn":5,"revision":6,"command":"javac -d out src/Main.java","message":"src/Main.java:3: error: package org.example.codec does not exist\nimport org.example.codec.Decoder;\n                        ^\n1 error","exit":1,"verified":true},
+      {"turn":5,"revision":6,"command":"java -cp out Main","message":"Error: Could not find or load main class Main\nCaused by: java.lang.ClassNotFoundException: Main","exit":1,"verified":true},
+      {"turn":5,"revision":6,"command":"javap -classpath out Main","message":"Error: class not found: Main","exit":1,"verified":true},
+      {"turn":5,"revision":6,"command":"javac -d out src/Main.java","message":"src/Main.java:3: error: package org.example.codec does not exist\nimport org.example.codec.Decoder;\n                        ^\n1 error","exit":1,"verified":true},
+      {"turn":5,"revision":6,"command":"java -cp out Main","message":"Error: Could not find or load main class Main\nCaused by: java.lang.ClassNotFoundException: Main","exit":1,"verified":true},
+      {"turn":5,"revision":6,"command":"javap -classpath out Main","message":"Error: class not found: Main","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-21",
+    "events": [
+      {"turn":2,"revision":2,"command":"bundle check","message":"Could not locate Gemfile or .bundle/ directory","exit":10,"verified":true},
+      {"turn":2,"revision":2,"command":"bundle exec rspec spec/models","message":"Could not locate Gemfile or .bundle/ directory","exit":10,"verified":true},
+      {"turn":2,"revision":2,"command":"rake test","message":"rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n(See full trace by running task with --trace)","exit":1,"verified":true},
+      {"turn":2,"revision":2,"command":"bundle check","message":"Could not locate Gemfile or .bundle/ directory","exit":10,"verified":true},
+      {"turn":2,"revision":2,"command":"bundle exec rspec spec/models","message":"Could not locate Gemfile or .bundle/ directory","exit":10,"verified":true},
+      {"turn":2,"revision":2,"command":"rake test","message":"rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n(See full trace by running task with --trace)","exit":1,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-22",
+    "events": [
+      {"turn":4,"revision":7,"command":"gcc -fsyntax-only src/main.c","message":"src/main.c:2:10: fatal error: generated/config.h: No such file or directory\n    2 | #include \"generated/config.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~\ncompilation terminated.","exit":1,"verified":true},
+      {"turn":4,"revision":7,"command":"clang -fsyntax-only src/main.c","message":"src/main.c:2:10: fatal error: 'generated/config.h' file not found\n    2 | #include \"generated/config.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~\n1 error generated.","exit":1,"verified":true},
+      {"turn":4,"revision":7,"command":"ls -l src/generated/config.h","message":"ls: cannot access 'src/generated/config.h': No such file or directory","exit":2,"verified":true},
+      {"turn":4,"revision":7,"command":"make generate-config","message":"make: *** No rule to make target 'generate-config'.  Stop.","exit":2,"verified":true},
+      {"turn":4,"revision":7,"command":"gcc -fsyntax-only src/main.c","message":"src/main.c:2:10: fatal error: generated/config.h: No such file or directory\n    2 | #include \"generated/config.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~\ncompilation terminated.","exit":1,"verified":true},
+      {"turn":4,"revision":7,"command":"clang -fsyntax-only src/main.c","message":"src/main.c:2:10: fatal error: 'generated/config.h' file not found\n    2 | #include \"generated/config.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~\n1 error generated.","exit":1,"verified":true},
+      {"turn":4,"revision":7,"command":"ls -l src/generated/config.h","message":"ls: cannot access 'src/generated/config.h': No such file or directory","exit":2,"verified":true},
+      {"turn":4,"revision":7,"command":"make generate-config","message":"make: *** No rule to make target 'generate-config'.  Stop.","exit":2,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-23",
+    "events": [
+      {"turn":1,"revision":0,"command":"git status --short","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git rev-parse --show-toplevel","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git branch --show-current","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git log -1 --oneline","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git status --short","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git rev-parse --show-toplevel","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git branch --show-current","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true},
+      {"turn":1,"revision":0,"command":"git log -1 --oneline","message":"fatal: not a git repository (or any of the parent directories): .git","exit":128,"verified":true}
+    ]
+  },
+  {
+    "id": "stall-24",
+    "events": [
+      {"turn":6,"revision":9,"command":"sqlite3 -readonly build/index.db \"SELECT count(*) FROM pages;\"","message":"Error: in prepare, no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"sqlite3 -readonly build/index.db \"SELECT slug FROM pages LIMIT 1;\"","message":"Error: in prepare, no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"python scripts/check_index.py","message":"Traceback (most recent call last):\n  File \"/workspace/scripts/check_index.py\", line 8, in <module>\n    db.execute(\"SELECT slug FROM pages LIMIT 1\")\nsqlite3.OperationalError: no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"python -m scripts.rebuild_index","message":"/usr/bin/python: No module named scripts.rebuild_index","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"sqlite3 -readonly build/index.db \"SELECT count(*) FROM pages;\"","message":"Error: in prepare, no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"sqlite3 -readonly build/index.db \"SELECT slug FROM pages LIMIT 1;\"","message":"Error: in prepare, no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"python scripts/check_index.py","message":"Traceback (most recent call last):\n  File \"/workspace/scripts/check_index.py\", line 8, in <module>\n    db.execute(\"SELECT slug FROM pages LIMIT 1\")\nsqlite3.OperationalError: no such table: pages","exit":1,"verified":true},
+      {"turn":6,"revision":9,"command":"python -m scripts.rebuild_index","message":"/usr/bin/python: No module named scripts.rebuild_index","exit":1,"verified":true}
+    ]
+  }
+]

@@ -28,6 +28,11 @@ try {
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const demo = join(root, manifest.bin['ape-practice']);
+  const retry = join(root, manifest.bin['ape-retries']);
+  const exercise = execFileSync(process.execPath, [retry, '--preview'], { cwd, encoding: 'utf8', windowsHide: true });
+  const { advice } = await import(pathToFileURL(join(root, 'profiles/repeated-failure.mjs')));
+  const failure = 'node: bad option: --ape-obsolete';
+  assert.deepEqual(exercise.trimEnd().split(/\r?\n/), [failure, failure, failure, advice, failure, process.version]);
   const preview = execFileSync(process.execPath, [demo], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(preview, /current files\) FAIL[\s\S]+after save\) PASS/);
   const recovery = execFileSync(process.execPath, [demo, '--preview-recovery'], { cwd, encoding: 'utf8', windowsHide: true });
