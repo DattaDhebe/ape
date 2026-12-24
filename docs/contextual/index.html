@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can an agent use the right document? · APE</title>
+  <meta name="description" content="Try automatic document selection offline. Compare cost per success, first passes and source use in 216 Codex and Claude Code sessions.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/contextual/">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="../listing/style.css">
+  <link rel="stylesheet" href="../grounded/style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#results">Compare results</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contextual">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Can an agent use the right document?</h1>
+  <p class="lead">A local selector can put one approved reference before your request. Try it with fictional files and see when it picked the wrong time to add one.</p>
+  <section class="panel" id="demo" aria-labelledby="demoTitle">
+    <div class="bar"><h2 id="demoTitle">Which reference would APE add?</h2><span class="tag">Experimental · Off by default</span></div>
+    <p>Try an example or edit the request. This preview runs in your browser with two fictional snapshots. It never opens your files, contacts a server or calls a model.</p>
+    <p id="demoFallback">Enable JavaScript to try the selector. It can add a file too early when a request mentions a future task.</p>
+    <div id="demoPanel" hidden>
+      <div id="buttons" role="group" aria-label="Example requests"></div>
+      <div class="outputs">
+        <div>
+          <label for="demoRequest">Your request</label>
+          <textarea id="demoRequest" rows="3" autocomplete="off" spellcheck="false" aria-describedby="demoHint"></textarea>
+          <h3>Approved examples</h3>
+          <dl id="demoFiles"></dl>
+        </div>
+        <div>
+          <div class="bar"><h3 id="demoInput">User message preview</h3><span id="demoBytes"></span></div>
+          <pre tabindex="0" aria-labelledby="demoInput"><span id="demoPrefix"></span><span id="demoOriginal"></span></pre>
+        </div>
+      </div>
+      <div id="demoDecision" role="status" aria-atomic="true">
+        <strong id="demoMatch"></strong>
+        <span id="demoReason"></span>
+      </div>
+      <p id="demoHint">Your request stays intact. Any reference appears above it as labeled JSON data. Try a single line with one exact path or full title.</p>
+    </div>
+  </section>
+  <section class="panel" id="results" aria-labelledby="studyTitle">
+    <div class="bar"><h2 id="studyTitle">Estimated cost per successful task</h2><span class="tag">216 local sessions</span></div>
+    <p id="takeaway">Of 18 requests requiring a document, Codex passed 4 and Claude Code passed 1 with the selector. Neither passed any with the original project or with APE alone. One unwanted selection in a separate check ruled out deployment.</p>
+    <p id="fallback" role="status">The interactive view requires JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contextual">Read the report on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Workload<select id="work"><option value="all">All tasks</option><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option><option value="docs">All document tasks</option><option value="selected">Matched documents</option><option value="miss">Missed documents</option><option value="inline">Self-contained tasks</option></select></label>
+        <label>Sessions<select id="round"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+        <label>Input pricing<select id="price"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+      </div>
+      <div class="cards">
+        <article><h3>Original</h3><strong id="price0"></strong><span id="passes0"></span><progress id="bar0" aria-label="Original first passes"></progress></article>
+        <article><h3>APE</h3><strong id="price1"></strong><span id="passes1"></span><progress id="bar1" aria-label="APE first passes"></progress></article>
+        <article><h3>APE + file</h3><strong id="price2"></strong><span id="passes2"></span><progress id="bar2" aria-label="APE + file first passes"></progress></article>
+      </div>
+      <p id="finding" role="status"></p>
+      <p id="missing" role="status" hidden></p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="comparisons">
+        <table><caption id="comparisons">What changed on the same tasks?</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Savings</th></tr></thead>
+          <tbody id="pairs"></tbody>
+        </table>
+      </div>
+      <p>Gains and losses compare the same project in the same repeat. Negative savings mean higher estimated cost per correct task. Savings are descriptive. A separate selection check ruled out deployment before inference.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="use">
+        <table><caption id="use">Spend, tokens and source access</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">APE</th><th scope="col">APE + file</th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table>
+      </div>
+      <p>Source counts are sessions. A document may reach the model once with the initial request and again after the agent makes a tool call. Spend includes failed attempts and corrections.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="detail">
+        <table><caption id="detail">Project results</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Repeat</th><th scope="col">Selector</th><th scope="col">Original</th><th scope="col">APE</th><th scope="col">APE + file</th></tr></thead>
+          <tbody id="outcomes"></tbody>
+        </table>
+      </div>
+      <p>Each row shows one outcome per setup. Some attempts missed several requirements. We show interruptions and unfinished sessions first, then failed repair checks or missing source evidence, then answer errors. “Correct, no receipt” means the answer matched but the agent did not receive the required source. It counts as a failure.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Why this stays experimental</h2>
+    <p>In an independent check, the selector matched 16 of 24 requested documents. It also supplied an unwanted file on one of 48 controls. The user wanted a reminder today and planned to ask about the document next week. You can reproduce this kind of mistake above.</p>
+    <p>On the 18 projects the selector chose three of nine required documents, one for extraction and two for classification. It added nothing on the other projects, including all writing tasks and repairs. Those requests still counted. Each project had two host-approved text files in memory. A path or title in a user request does not grant access.</p>
+    <h2>How to read the results</h2>
+    <p>Each native Codex and Claude Code session ran Qwen3 4B Instruct locally. Every project ran twice per setup and client. Each 18-project block started cold and reused a single model slot. One attempt allowed eight model calls. There were no external retries, so eventual and first-attempt results coincide.</p>
+    <p>Repairs required working saved code and the requested tests. Extraction needed exact typed JSON, classification an exact label and writing a majority of three blinded reviewers on each of four criteria. Document tasks needed the correct source in a metered opening input or through a read or search seen on a later call.</p>
+    <p>Estimates use $1 per million fresh input tokens and $4 for output. Cache reads cost $0.10 and writes $1.25 at discounted prices. Full price charges $1 for all input. The local installer and tools had no additional fee over 200 uses. Energy, hardware and offline grading are excluded. There was no provider bill.</p>
+    <p>Cost per success divides total spend by passing tasks. Missing usage or zero successes leaves it undefined. An interruption can invalidate a comparison even when the remaining usage is known. The goal requires 30% savings across repeats and both prices with no lost first passes or fewer working fixes in each workload.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/contextual">Read the evidence ↗</a> · <a href="../grounded/">Compare project instructions</a> · <a href="../#start">Set up APE</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+#demo{scroll-margin-top:16px}
+#demo .outputs{margin-top:16px;gap:18px}
+#demo label{flex:none;font-size:15px}
+#demoRequest{display:block;width:100%;resize:vertical;min-height:5em;border:1px solid #b8bdcf;border-radius:10px;padding:10px 12px;color:inherit;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+#demoRequest+h3{margin-top:6px}
+#demoFiles{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:0;font-size:14px}
+#demoFiles dd{margin:0;color:var(--muted);font-family:Consolas,"Liberation Mono",monospace}
+#demoBytes{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+#demo pre{max-height:22em;min-height:14em;overflow:auto}
+#demoPrefix{color:#c1bcf4}
+#demoOriginal{color:white;font-weight:650}
+#demoDecision{margin-top:14px;background:#f0edfe;color:#392689;font-size:14px;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}
+#demoDecision.loss{background:#fff0e8;color:#8f301c}
+@media(max-width:700px){
+  #demo .outputs{gap:14px}
+  #demo pre{min-height:5em}
+}
+@media(max-width:410px){
+  #demoFiles{grid-template-columns:1fr;gap:0}
+  #demoFiles dd{overflow-wrap:anywhere;margin-bottom:4px}
+}

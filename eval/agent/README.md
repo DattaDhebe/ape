@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Adding a requested reference to the initial message
+
+The [first screen](inline/README.md) stopped before inference. A [second selector on fresh projects](contextual/README.md) provided the right document in six of 18 document-dependent attempts per client. Codex passed four and Claude Code one, up from zero in both comparison setups. Two interrupted repairs leave overall Codex savings undefined. Claude Code cost 40.3% more per success than the original project at discounted prices. [Try the selector](https://dattadhebe.github.io/ape/contextual/) to see why an unwanted file on a separate control ruled out deployment.
+
 ## Asking the agent to read the source first
 
 In [216 matched sessions](grounded/README.md) a shorter project rule raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code held at 3. Each lost a previously passing repair. Across all four workloads, estimated cost per success rose 0.1% for Codex and fell 5.9% for Claude Code at discounted cache prices. No setup passed a document-dependent task. [Inspect the source checks and all three setups](https://dattadhebe.github.io/ape/grounded/).
