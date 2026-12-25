@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## One short role for single-call requests
+
+In [128 local sessions with no tools or retries](concise/README.md), shorter instructions reduced token use but failed the accuracy checks. Codex went from 0 to 4 of 32 correct answers and had no baseline cost per success. Claude Code went from 4 to 3 of 32. Neither agent delivered a fully correct repair or extraction with either setup. [Explore the individual requests and change token prices](https://dattadhebe.github.io/ape/concise/).
+
+A separate [verified command lookup](commands/README.md) recognized 7 of 40 eligible requests and left all 60 controls untouched. This was an offline screen. Neither feature is enabled in normal setup.
+
 ## One revision after a word-count miss
 
 In [144 sessions using the same local model](length/README.md), one optional revision recovered six correct answers across ten extra calls. First-attempt accuracy held for both clients. With discounted cache reads, estimated cost per successful writing task fell 43.1% for Claude Code and 4.9% for Codex. The two clients passed the same controls with both settings. At full input prices, the complete mix cost 4.2% less per success for Claude Code and 1.3% more for Codex. The selector misread a request that required earlier context. [Preview the check and compare the two repeats](https://dattadhebe.github.io/ape/length/). It stays off in normal setup.

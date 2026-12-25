@@ -1,0 +1,6 @@
+{
+  "originalCommit": "669bb1bc8d77169c497e01d8f110af62f8bbeed4",
+  "before": "5456190ccada426213a9a50d0e8b3972e601592b33a5a40e1fa47a9b8a205802",
+  "after": "bfb1d48aa5afb40f2ae6ea52cab38e338cf1669b0f34509a58abee35d6c7b713",
+  "change": "Reuse the study loaded by the verify CLI. The original reporting command tried to reimport its own module during initialization. The trial plan, collection, evidence and scoring did not change."
+}

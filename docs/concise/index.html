@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Cost per success with shorter instructions · Agent Prompt Engineer</title>
+  <meta name="description" content="Compare default and concise roles in Codex and Claude Code. Explore first passes, paired outcomes and projected costs with your own token rates.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/concise/">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study"><a href="../compare/">Compare studies</a><a href="#instructions">Tested instructions</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/concise">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Do shorter instructions lower cost per success?</h1>
+  <p class="lead">Both clients used fewer tokens with shorter instructions. Neither passed a code repair or extraction with either setup. This local Qwen3 4B study used no tools or retries. APE’s default setup stays unchanged.</p>
+  <p id="results-fallback">The comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/concise">Read the study on GitHub ↗</a></p>
+  <section class="panel" id="study" aria-labelledby="study-title" hidden>
+    <div class="row">
+      <div>
+        <h2 id="study-title">Estimated cost per success</h2>
+        <p id="selection"></p>
+      </div>
+      <div class="filters" role="group" aria-label="Compare the same tasks in both clients">
+        <label>Workload
+          <select id="workload">
+            <option value="all">All workloads</option>
+            <option value="code">Code repair</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </select>
+        </label>
+        <label>Runs
+          <select id="repeat"><option value="all">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="columns" id="comparison">
+      <section id="codex" aria-labelledby="codex-name">
+        <div class="outcome">
+          <h3 id="codex-name">Codex</h3>
+          <strong id="codex-change"></strong>
+          <p id="codex-full"></p>
+        </div>
+        <p class="warning" id="codex-warning" hidden></p>
+        <table aria-label="Codex results">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Default</th><th scope="col">Concise</th></tr></thead>
+          <tbody id="codex-scores"></tbody>
+        </table>
+        <p class="pairs" id="codex-pairs"></p>
+      </section>
+      <section id="claude" aria-labelledby="claude-name">
+        <div class="outcome">
+          <h3 id="claude-name">Claude Code</h3>
+          <strong id="claude-change"></strong>
+          <p id="claude-full"></p>
+        </div>
+        <p class="warning" id="claude-warning" hidden></p>
+        <table aria-label="Claude Code results">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Default</th><th scope="col">Concise</th></tr></thead>
+          <tbody id="claude-scores"></tbody>
+        </table>
+        <p class="pairs" id="claude-pairs"></p>
+      </section>
+    </div>
+    <p id="summary" class="sr-only" role="status" aria-atomic="true"></p>
+    <p>A gain means only the concise role passed the matched task. A loss means only the default role passed. Cost per success includes the cost of failed attempts.</p>
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="row">
+        <h3 id="pricing-title">Rates in USD per million tokens</h3>
+        <div class="buttons">
+          <button type="button" id="full">Use full input price for cache</button>
+          <button type="button" id="reset">Reset rates</button>
+        </div>
+      </div>
+      <div class="rates">
+        <label>Fresh input<input type="number" id="input" min="0" step="any" inputmode="decimal" required></label>
+        <label>Cache read<input type="number" id="cacheRead" min="0" step="any" inputmode="decimal" required></label>
+        <label>Cache write<input type="number" id="cacheWrite" min="0" step="any" inputmode="decimal" required></label>
+        <label>Output<input type="number" id="output" min="0" step="any" inputmode="decimal" required></label>
+      </div>
+      <p class="warning" id="price-error" role="alert" hidden>Enter a valid price of zero or more in each field.</p>
+      <p>Prices are illustrative. The full-price comparison charges cache reads and writes at your fresh input rate. Edits stay in this tab and recalculate estimates offline using the same recorded calls.</p>
+    </section>
+    <details>
+      <summary>Show measured calls and token counts</summary>
+      <div class="columns">
+        <table>
+          <caption>Codex</caption>
+          <thead><tr><th scope="col">Usage</th><th scope="col">Default</th><th scope="col">Concise</th></tr></thead>
+          <tbody id="codex-usage"></tbody>
+        </table>
+        <table>
+          <caption>Claude Code</caption>
+          <thead><tr><th scope="col">Usage</th><th scope="col">Default</th><th scope="col">Concise</th></tr></thead>
+          <tbody id="claude-usage"></tbody>
+        </table>
+      </div>
+      <p>The four token categories are separate. Usage totals include every measured call in the selection, even when its answer failed.</p>
+    </details>
+    <details>
+      <summary>See each request and the outcomes of both setups</summary>
+      <p>Choose a synthetic request to see each matched pair. The workload and repeat filters above apply here too.</p>
+      <label>Request<select id="task"></select></label>
+      <pre id="request"></pre>
+      <table aria-label="Matched outcomes by task">
+        <thead><tr><th scope="col">Client and run</th><th scope="col">Default</th><th scope="col">Concise</th></tr></thead>
+        <tbody id="pairs"></tbody>
+      </table>
+    </details>
+    <details>
+      <summary>How we estimated costs and checked the study target</summary>
+      <p>Multiply each token count by its rate and divide the sum by one million. Divide that cost by the number of successful answers to get the effective cost per success. The 200-task projection multiplies the average cost per attempt by 200 and assumes the same task mix and no setup cost.</p>
+      <p>Missing usage prevents a complete estimate. Zero passes leave cost per success undefined. A zero baseline cost or unmatched cache history prevents a percentage comparison.</p>
+      <p>The study required at least 30% lower cost per success with both the original rates and full input pricing, without losing a single matched pass. Combined results must also meet the target in each included workload and repeat.</p>
+      <h3>Selected tasks at the original study rates</h3>
+      <p id="codex-target"></p>
+      <p id="claude-target"></p>
+      <p>Changing the calculator rates leaves these study decisions unchanged.</p>
+    </details>
+  </section>
+  <section class="panel" id="instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">What changed between runs?</h2>
+    <p>Each client ran 16 tasks twice with its default system instructions and twice with the concise role in their place. That makes 128 attempts, with one model call per attempt. The user request and the project rule in <code>AGENTS.md</code> and <code>CLAUDE.md</code> stayed the same.</p>
+    <blockquote>Keep the existing project conventions. Leave unrelated files alone.</blockquote>
+    <div id="role-block" hidden>
+      <h3>Exact experimental role</h3>
+      <pre id="role"></pre>
+    </div>
+    <h3>What counted as a pass?</h3>
+    <p>Each workload had four tasks. JavaScript repairs had to return the bare function and pass its tests. Extraction and classification used answer checks. Writing required both the requested word range and a passing review on all four criteria.</p>
+    <h3>Why leave Markdown fences alone?</h3>
+    <p>A separate check tried to strip one pair of Markdown fences when the user explicitly requested raw JavaScript or JSON. It selected only 8 of 20 eligible replies and incorrectly changed 1 of 40 replies that should have stayed intact. We left the edit off for all 128 attempts and scored the original replies.</p>
+  </section>
+</main>
+</body>
+</html>

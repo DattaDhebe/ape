@@ -172,6 +172,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 [Compare the measured results by agent](eval/agent/README.md). Test with the same projects, model and cache conditions. Count failed attempts and retries. A shorter prompt can cost more when an agent has to repeat the work.
 
+**What if you shorten the first call?** [Try your own token prices](https://dattadhebe.github.io/ape/concise/) on [128 local sessions](eval/agent/concise/README.md). A shorter role cut total tokens by 69.6% in Codex and 58.5% in Claude Code. Neither setup passed a code repair or extraction. Claude Code lost a classification pass. This experiment stays off.
+
 **Can one retry fix a missed word count?** [Check a draft offline](https://dattadhebe.github.io/ape/length/) and copy a revision request for any text-only agent. In [144 local sessions](eval/agent/length/README.md), Claude Code’s writing passes rose from 4 to 8 of 24. Its estimated cost per successful writing task fell 43.1% with discounted cache reads. Across all tasks, savings were 14.8% for Claude Code and 0.7% for Codex. Neither improved first attempts. The check misread a request that needed prior context, so automatic retries stay off.
 
 **Could a retry warning help?** [Explore 504 baseline sessions](https://dattadhebe.github.io/ape/reporter/stalls.html). Four of 497 complete records showed a possible loop with a model call left. In a [separate test](eval/agent/stalls/README.md), a warning came just before a fourth attempt succeeded. Normal setup leaves retries alone.
