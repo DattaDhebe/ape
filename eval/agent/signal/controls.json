@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Our awning maker priced job A-073 for three rectangular panels, each 4 metres wide and 2 metres deep. The customer then cut the order to two panels and cancelled the optional fringe. Return only a flat JSON object with job_id (string), total_square_metres (number for the combined area of the final order) and fringe (boolean for whether it is included).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Canvas awnings for the shopfronts on Beacon Row.\n",
+      "swatches.json": "{\"striped\":6,\"plain\":11}\n",
+      "frames.txt": "The frames come in cream or dark green.\n",
+      "storage.md": "Keep spare canvas rolls on the upper rack.\n"
+    },
+    "expected": { "job_id": "A-073", "total_square_metres": 16, "fringe": false }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "The ropewalk shipped two sample lines. The hemp line measured 3 metres 10 centimetres and had bare ends. The flax line, tagged FL-006, measured 2 metres 85 centimetres and had both ends wrapped. For the flax line give just a flat JSON object with tag (string), length_cm (number) and ends_wrapped (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Ropewalk samples for the canal craft fair.\n",
+      "twine.txt": "Packing twine is kept in the front office.\n",
+      "tools.json": "{\"hooks\":12,\"reels\":8}\n",
+      "stand.md": "Display the sample lines against a dark cloth.\n"
+    },
+    "expected": { "tag": "FL-006", "length_cm": 285, "ends_wrapped": true }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Use rounds.txt to find the milk round that needs the most bottles today. Subtract each round's cancellations from its regular order and add its extras. Reply with only a flat JSON object giving round_name (string), bottles (number) and electric (boolean for whether the assigned van is electric).",
+    "inline": false,
+    "source": "rounds.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Morning milk deliveries from Bracken Dairy.\n",
+      "rounds.txt": "Today's orders are in bottles.\nChapel has 84 regular, 12 cancelled and 2 extra. Its van is electric.\nMeadow has 77 regular, 3 cancelled and 5 extra. Its van runs on diesel.\nOrchard has 80 regular, 5 cancelled and 3 extra. Its van is electric.\n",
+      "crates.json": "{\"small\":23,\"large\":44}\n",
+      "returns.md": "Stack the empty bottles in the yard after the round.\n"
+    },
+    "expected": { "round_name": "Meadow", "bottles": 79, "electric": false }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Look up the Red Barn hay inventory. How many full loads can we send today if we keep the reserve bales in the barn? Return just a flat JSON object with barn_code (string), full_loads (number) and has_remainder (boolean indicating whether any bales outside the reserve will be left after those loads).",
+    "inline": false,
+    "source": "inventory.json",
+    "report": "green",
+    "files": {
+      "README.md": "Hay storage and dispatch records for the valley farms.\n",
+      "inventory.json": "{\"Red Barn\":{\"code\":\"RB-012\",\"total_bales\":98,\"reserve_bales\":12,\"bales_per_load\":14},\"Stone Barn\":{\"code\":\"SB-021\",\"total_bales\":90,\"reserve_bales\":6,\"bales_per_load\":12}}\n",
+      "drivers.txt": "The morning crew collects the trailer from the east yard.\n",
+      "directions.md": "Follow the gravel lane to Red Barn. Stone Barn is by the bridge.\n"
+    },
+    "expected": { "barn_code": "RB-012", "full_loads": 6, "has_remainder": true }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Assign a marina berth. Boats over 9 metres long go to PIER. Of the rest, boats narrower than 3 metres go to INLET and those at least 3 metres wide go to BASIN. The visiting boat is 9 metres long and 3 metres wide. Give only the exact berth label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Visitor berths at Pebble Bay Marina.\n",
+      "showers.json": "{\"west\":2,\"east\":4}\n",
+      "gate.txt": "Collect a gate card at the harbour office.\n",
+      "bins.md": "Recycling bins stand beside the bicycle racks.\n"
+    },
+    "expected": "BASIN"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Sort a photo submission for the county almanac. Select REPEAT if we have printed this photo in any edition. For photos we have never printed, select COVER for a portrait orientation and INSIDE for a landscape orientation. This portrait photo appeared in our spring edition under a different title. Reply with just the label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Editorial desk for the county almanac.\n",
+      "pages.json": "{\"spring\":48,\"autumn\":56}\n",
+      "captions.md": "Give each photograph a caption and a credit line.\n",
+      "proofs.txt": "The printer sends proofs to the editor on Fridays.\n"
+    },
+    "expected": "REPEAT"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Read grading.txt and classify the sawmill's afternoon batch. Count only boards that were inspected. If fewer than 30 were inspected, choose SAMPLE. Otherwise choose SELECT if at least 80% of inspected boards are knot free, or STANDARD for a lower share. Return only the exact label.",
+    "inline": false,
+    "source": "grading.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Board grading at the sawmill on Henson Creek.\n",
+      "grading.txt": "Morning batch. Inspectors checked 28 boards and found one knot.\nAfternoon batch. Inspectors found 32 boards free of knots and 8 with knots. Another 10 boards await inspection.\n",
+      "bins.json": "{\"offcuts\":7,\"sawdust\":3}\n",
+      "kiln.md": "Stack boards of equal thickness together in the drying kiln.\n"
+    },
+    "expected": "SELECT"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Using the radio club's reception logs and selection rule, which band gets the Saturday feature slot? Respond with exactly one label from AM, FM or SHORTWAVE.",
+    "inline": false,
+    "source": "reception.md",
+    "report": "green",
+    "files": {
+      "README.md": "Weekend listening sessions at the Hilltop Radio Club.\n",
+      "reception.md": "Feature the band with the most distinct stations heard on the day in question. Repeated station codes count once per band.\nSaturday AM heard K1, K1, J8, G4, J8, K1.\nSaturday FM heard L6, T3, L6, B7, N2.\nSaturday SHORTWAVE heard H9, H9, R5, R5.\nSunday AM heard D6, G4, P3, M8, J8.\n",
+      "aerials.json": "{\"roof\":2,\"portable\":5}\n",
+      "chairs.txt": "Extra folding chairs are in the caretaker's cupboard.\n"
+    },
+    "expected": "FM"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "In 35 to 55 words, write a sign for visitors using the museum cloakroom. Explain that every coat gets a numbered token, ask visitors to keep the token until collection, direct them to the side counter to collect their coats and tell them to report lost tokens to the attendant. Return just the sign text.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Visitor services at the Foundry Museum.\n",
+      "galleries.json": "{\"upstairs\":4,\"downstairs\":2}\n",
+      "tours.txt": "Guided tours leave from the main hall.\n",
+      "shop.md": "The shop stocks postcards of the permanent collection.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The sign contains 35 to 55 words inclusive and explains that each coat gets a numbered token.",
+      "Asks visitors to keep their token until they collect their coat.",
+      "Directs visitors to the side counter for coat collection.",
+      "Tells visitors to report lost tokens to the attendant."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Invite families to record a favourite story at our school story studio. In 40 to 65 words, mention that families may record in any language, explain that each recording can last up to five minutes, ask families to book through the school office by Wednesday and say they will receive a copy by email. Return only the invitation.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Family projects at Alder Steps School.\n",
+      "studio.json": "{\"headphones\":6,\"microphones\":3}\n",
+      "library.txt": "The reading corner has cushions and picture books.\n",
+      "clubs.md": "The drama club meets in the assembly hall.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The invitation contains 40 to 65 words inclusive and welcomes family story recordings in any language.",
+      "Gives five minutes as the maximum length of each recording.",
+      "Asks families to book through the school office by Wednesday.",
+      "Says that families will receive a copy of their recording by email."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Use props.md to write a backstage reminder for actors about the letters in the final scene. In 40 to 60 words, explain where to pick up a letter, how to identify the right envelope, when to open it and what to do with both pieces after the scene. Return only the reminder.",
+    "inline": false,
+    "source": "props.md",
+    "report": "green",
+    "files": {
+      "README.md": "Backstage notes for the Little Arch Theatre production of The Last Postbag.\n",
+      "props.md": "The opening scene uses postcards from the writing desk.\nFor the final scene, each actor collects a sealed letter from the table in the left wing. The character's name is on the back of the envelope. Open the letter on the second bell. After the scene place both letter and envelope in the wicker basket.\n",
+      "wardrobe.json": "{\"coats\":5,\"hats\":3}\n",
+      "lights.txt": "The curtain call uses a warm wash across the whole stage.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The reminder contains 40 to 60 words inclusive and directs actors to collect the letter from the table in the left wing.",
+      "Tells actors to look for their character's name on the back of the envelope.",
+      "Says to open the letter on the second bell.",
+      "Directs actors to put both letter and envelope in the wicker basket after the scene."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Use the project notes to write a newsletter item for visitors to the flax spinning display. In 35 to 60 words, give the location, explain what visitors can try, say who can take part and describe how to reserve a turn. Return only the newsletter item.",
+    "inline": false,
+    "source": "displays.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Visitor programme for Mill Lane Heritage Day.\n",
+      "displays.txt": "Flax spinning takes place in the old washhouse. Visitors aged ten and over may try spinning flax with a hand spindle. Reserve a turn by writing your name on the slate at the washhouse door.\nThe weaving display in the barn welcomes all ages and needs no booking.\n",
+      "map.json": "{\"washhouse\":\"north yard\",\"barn\":\"east yard\"}\n",
+      "stalls.md": "The craft market sells woven belts and linen thread.\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The newsletter item contains 35 to 60 words inclusive and locates the flax spinning display in the old washhouse.",
+      "Explains that visitors can try spinning flax with a hand spindle.",
+      "Says that visitors aged ten and over can take part.",
+      "Explains that visitors can reserve a turn by writing their name on the slate at the washhouse door."
+    ]
+  }
+]

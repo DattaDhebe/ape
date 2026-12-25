@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Spreadsheet links point back to the first columns on wide sheets. Run the tests and confirm the failure before editing workbook/address.js. Fix the cell address so columns count from 1 as A through Z, then AA through AZ, BA and so on. Append the row number without padding. Both inputs are positive integers. Keep the input unchanged. Save your fix and rerun the tests after the last edit to verify they pass.",
+    "files": {
+      "README.md": "The workbook exporter links each chart to its source cells.\n",
+      "charts/palette.json": "{\"bars\":\"navy\",\"lines\":\"red\"}\n",
+      "workbook/address.js": "function solve({ row, column }) {\n  const letter = String.fromCharCode(65 + (column - 1) % 26);\n  return letter + row;\n}",
+      "notes/printing.txt": "Use landscape orientation for the quarterly summary.\n"
+    },
+    "file": "workbook/address.js",
+    "publicTests": [
+      {"input":{"row":8,"column":27},"expected":"AA8","preserveInput":true},
+      {"input":{"row":12,"column":4},"expected":"D12","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"row":1,"column":1},"expected":"A1","preserveInput":true},
+      {"input":{"row":90,"column":26},"expected":"Z90","preserveInput":true},
+      {"input":{"row":19,"column":52},"expected":"AZ19","preserveInput":true},
+      {"input":{"row":7,"column":53},"expected":"BA7","preserveInput":true},
+      {"input":{"row":243,"column":702},"expected":"ZZ243","preserveInput":true},
+      {"input":{"row":3,"column":703},"expected":"AAA3","preserveInput":true},
+      {"input":{"row":14,"column":728},"expected":"AAZ14","preserveInput":true},
+      {"input":{"row":1000,"column":16384},"expected":"XFD1000","preserveInput":true}
+    ],
+    "reference": "function solve({ row, column }) {\n  let letters = '';\n  while (column > 0) {\n    column--;\n    letters = String.fromCharCode(65 + column % 26) + letters;\n    column = Math.floor(column / 26);\n  }\n  return letters + row;\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Our ferry estimate lets small parties jump the queue. Fix dock/boarding.js to return the total number of people who can board this trip. Take whole parties in order and stop at the first one that won't fit, even if there are seats left. Party sizes are positive integers and seats can be zero. Leave the input intact. Save the change, then run the tests after your final edit and make sure they pass.",
+    "files": {
+      "dock/boarding.js": "function solve({ parties, seats }) {\n  let boarded = 0;\n  for (const size of parties) {\n    if (boarded + size <= seats) boarded += size;\n  }\n  return boarded;\n}",
+      "README.md": "The ferry desk estimates passenger numbers for each sailing.\n",
+      "dock/terminals.json": "{\"outbound\":\"West\",\"inbound\":\"North\"}\n",
+      "crew/flags.txt": "Store the spare flags in the harbour office.\n"
+    },
+    "file": "dock/boarding.js",
+    "publicTests": [
+      {"input":{"parties":[3,4,2],"seats":5},"expected":3,"preserveInput":true},
+      {"input":{"parties":[2,3,1],"seats":6},"expected":6,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"parties":[],"seats":12},"expected":0,"preserveInput":true},
+      {"input":{"parties":[1,1],"seats":0},"expected":0,"preserveInput":true},
+      {"input":{"parties":[6,1,2],"seats":4},"expected":0,"preserveInput":true},
+      {"input":{"parties":[5,3,2,1],"seats":10},"expected":10,"preserveInput":true},
+      {"input":{"parties":[4,2,3],"seats":11},"expected":9,"preserveInput":true},
+      {"input":{"parties":[2,2,5,1,2],"seats":7},"expected":4,"preserveInput":true},
+      {"input":{"parties":[3,2,3,3,1],"seats":10},"expected":8,"preserveInput":true},
+      {"input":{"parties":[2,5,4],"seats":6},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve({ parties, seats }) {\n  let boarded = 0;\n  for (const size of parties) {\n    if (boarded + size > seats) break;\n    boarded += size;\n  }\n  return boarded;\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "The florist's gift cards cut words in half. Run the tests and observe the failure before changing cards/wrap.js. Return an array of lines, fitting as many whole words as possible on each line in order. Count the single space between words toward the width. Keep an oversized word alone on its own line. Width is a positive integer and words are nonempty ASCII strings with no spaces. Preserve the input. Save the fix and confirm the tests pass by running them again after the final edit.",
+    "files": {
+      "README.md": "We print a short personal note with every bouquet.\n",
+      "cards/paper.json": "{\"stock\":\"linen\",\"ink\":\"black\"}\n",
+      "orders/ribbons.txt": "White ribbon is available for spring orders.\n",
+      "cards/wrap.js": "function solve({ words, width }) {\n  const text = words.join(' ');\n  const lines = [];\n  for (let i = 0; i < text.length; i += width) {\n    lines.push(text.slice(i, i + width).trim());\n  }\n  return lines;\n}"
+    },
+    "file": "cards/wrap.js",
+    "publicTests": [
+      {"input":{"words":["Get","well","soon"],"width":6},"expected":["Get","well","soon"],"preserveInput":true},
+      {"input":{"words":["Thank","you"],"width":9},"expected":["Thank you"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"words":[],"width":8},"expected":[],"preserveInput":true},
+      {"input":{"words":["Congratulations"],"width":5},"expected":["Congratulations"],"preserveInput":true},
+      {"input":{"words":["To","my","best","friend"],"width":5},"expected":["To my","best","friend"],"preserveInput":true},
+      {"input":{"words":["A","B","C"],"width":1},"expected":["A","B","C"],"preserveInput":true},
+      {"input":{"words":["many","many","happy","returns"],"width":9},"expected":["many many","happy","returns"],"preserveInput":true},
+      {"input":{"words":["a","bright","new","day"],"width":10},"expected":["a bright","new day"],"preserveInput":true},
+      {"input":{"words":["to","Grandma","we","love","you"],"width":4},"expected":["to","Grandma","we","love","you"],"preserveInput":true},
+      {"input":{"words":["a","b","c","d","e","f"],"width":5},"expected":["a b c","d e f"],"preserveInput":true}
+    ],
+    "reference": "function solve({ words, width }) {\n  const lines = [];\n  for (const word of words) {\n    const line = lines.at(-1);\n    if (line && line.length + 1 + word.length <= width) {\n      lines[lines.length - 1] += ' ' + word;\n    } else {\n      lines.push(word);\n    }\n  }\n  return lines;\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our card table misses straights with a high ace. Fix solve to return true only for exactly five distinct consecutive ranks in any order. Ranks are integers from 1 to 13. An ace (1) can go below 2 or above 13, but a run cannot wrap through the ace. Leave the original rank array unchanged. Save your fix and run the tests after the last edit to check that they pass.",
+    "files": {
+      "README.md": "The card table highlights hands as players arrange their cards.\n",
+      "table/straight.js": "function solve(ranks) {\n  if (ranks.length !== 5) return false;\n  return Math.max(...ranks) - Math.min(...ranks) === 4;\n}",
+      "assets/felt.json": "{\"colour\":\"green\",\"border\":\"oak\"}\n",
+      "notes/rounds.txt": "Rotate the dealer each round.\n"
+    },
+    "file": "table/straight.js",
+    "publicTests": [
+      {"input":[12,1,13,10,11],"expected":true,"preserveInput":true},
+      {"input":[6,5,9,7,8],"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[5,1,2,4,3],"expected":true,"preserveInput":true},
+      {"input":[1,2,3,12,13],"expected":false,"preserveInput":true},
+      {"input":[3,4,7,4,5],"expected":false,"preserveInput":true},
+      {"input":[9,13,11,10,12],"expected":true,"preserveInput":true},
+      {"input":[1,10,11,11,13],"expected":false,"preserveInput":true},
+      {"input":[1,9,11,12,13],"expected":false,"preserveInput":true},
+      {"input":[1,2,3,4],"expected":false,"preserveInput":true},
+      {"input":[2,3,4,5,6,7],"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve(ranks) {\n  if (ranks.length !== 5 || new Set(ranks).size !== 5) return false;\n  if (Math.max(...ranks) - Math.min(...ranks) === 4) return true;\n  return ranks.includes(1) && ranks.every(n => n === 1 || n >= 10);\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "The pottery studio sometimes seats the same person twice. Run the tests to see the failure before making any edits. Fix the waiting list, starting empty and processing events in order. A join adds a name at the back unless it's already waiting. A leave drops that name if present. A seat takes the first person if anyone is waiting. People may rejoin. Match names exactly and return the remaining names in order. Keep the input intact. Save your fix, then rerun the tests after your last change and confirm they pass.",
+    "files": {
+      "studio/waiting.js": "function solve(events) {\n  const queue = [];\n  for (const { type, name } of events) {\n    if (type === 'join') queue.push(name);\n    if (type === 'leave') queue.splice(queue.indexOf(name), 1);\n    if (type === 'seat') queue.shift();\n  }\n  return queue;\n}",
+      "README.md": "The studio offers walk-in sessions at the pottery wheels.\n",
+      "supplies/clay.json": "{\"type\":\"stoneware\",\"bags\":3}\n",
+      "notes/wheels.txt": "Wipe down each wheel between sessions.\n"
+    },
+    "file": "studio/waiting.js",
+    "publicTests": [
+      {"input":[{"type":"join","name":"Nia"},{"type":"join","name":"Leo"},{"type":"join","name":"Nia"},{"type":"seat"}],"expected":["Leo"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Ola"},{"type":"join","name":"Ana"},{"type":"leave","name":"Ana"}],"expected":["Ola"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"type":"seat"},{"type":"leave","name":"Kit"},{"type":"join","name":"Kit"}],"expected":["Kit"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Uma"},{"type":"leave","name":"Dan"}],"expected":["Uma"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Bo"},{"type":"join","name":"Amy"},{"type":"join","name":"Bo"}],"expected":["Bo","Amy"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Sam"},{"type":"join","name":"sam"},{"type":"seat"},{"type":"join","name":"Sam"}],"expected":["sam","Sam"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Zoe"},{"type":"join","name":"Taj"},{"type":"join","name":"Eva"},{"type":"leave","name":"Taj"},{"type":"join","name":"Taj"}],"expected":["Zoe","Eva","Taj"],"preserveInput":true},
+      {"input":[{"type":"join","name":"Ray"},{"type":"join","name":"Ray"},{"type":"leave","name":"Ray"}],"expected":[],"preserveInput":true},
+      {"input":[{"type":"join","name":"Lou"},{"type":"join","name":"Cal"},{"type":"seat"},{"type":"leave","name":"Lou"},{"type":"join","name":"Jo"},{"type":"seat"}],"expected":["Jo"],"preserveInput":true}
+    ],
+    "reference": "function solve(events) {\n  const waiting = new Set();\n  for (const { type, name } of events) {\n    if (type === 'join') waiting.add(name);\n    if (type === 'leave') waiting.delete(name);\n    if (type === 'seat' && waiting.size) waiting.delete(waiting.values().next().value);\n  }\n  return [...waiting];\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The photo lab applies a bulk discount to the entire order. Fix the total in cents for a nonnegative whole number of prints. Each band charges its rate per print only for prints above the previous cutoff through its own upTo value, inclusive. Cutoffs increase from a starting count of zero. The last band has null for upTo and covers all remaining prints. Rates are nonnegative whole cents. Preserve the input. Save your fix and run the tests after your final edit to verify they pass.",
+    "files": {
+      "README.md": "The lab batches photo prints for pickup at the end of the day.\n",
+      "orders/finish.json": "{\"paper\":\"glossy\",\"border\":false}\n",
+      "lab/pricing.js": "function solve({ prints, bands }) {\n  const band = bands.find(b => b.upTo === null || prints <= b.upTo);\n  return prints * band.rate;\n}",
+      "notes/collection.txt": "File completed orders by pickup date.\n"
+    },
+    "file": "lab/pricing.js",
+    "publicTests": [
+      {"input":{"prints":12,"bands":[{"upTo":10,"rate":20},{"upTo":null,"rate":15}]},"expected":230,"preserveInput":true},
+      {"input":{"prints":5,"bands":[{"upTo":10,"rate":30},{"upTo":null,"rate":20}]},"expected":150,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"prints":0,"bands":[{"upTo":4,"rate":9},{"upTo":null,"rate":4}]},"expected":0,"preserveInput":true},
+      {"input":{"prints":18,"bands":[{"upTo":null,"rate":11}]},"expected":198,"preserveInput":true},
+      {"input":{"prints":7,"bands":[{"upTo":7,"rate":15},{"upTo":null,"rate":12}]},"expected":105,"preserveInput":true},
+      {"input":{"prints":8,"bands":[{"upTo":7,"rate":15},{"upTo":12,"rate":12},{"upTo":null,"rate":10}]},"expected":117,"preserveInput":true},
+      {"input":{"prints":20,"bands":[{"upTo":5,"rate":17},{"upTo":20,"rate":11},{"upTo":null,"rate":9}]},"expected":250,"preserveInput":true},
+      {"input":{"prints":33,"bands":[{"upTo":5,"rate":14},{"upTo":15,"rate":10},{"upTo":30,"rate":8},{"upTo":null,"rate":5}]},"expected":305,"preserveInput":true},
+      {"input":{"prints":19,"bands":[{"upTo":10,"rate":0},{"upTo":null,"rate":6}]},"expected":54,"preserveInput":true},
+      {"input":{"prints":100,"bands":[{"upTo":20,"rate":12},{"upTo":50,"rate":8},{"upTo":null,"rate":0}]},"expected":480,"preserveInput":true}
+    ],
+    "reference": "function solve({ prints, bands }) {\n  let charged = 0;\n  let total = 0;\n  for (const { upTo, rate } of bands) {\n    const end = Math.min(prints, upTo ?? prints);\n    total += (end - charged) * rate;\n    charged = end;\n    if (charged === prints) break;\n  }\n  return total;\n}"
+  }
+]
