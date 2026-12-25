@@ -1,0 +1,70 @@
+[
+  {
+    "id": "extraction-01",
+    "expected": { "purchase_id": "P-0047", "cartons": 6, "total_cents": 8450, "prepaid": true }
+  },
+  {
+    "id": "extraction-02",
+    "expected": { "order_number": "00831", "quantity": 2, "colour": "green", "pickup": true }
+  },
+  {
+    "id": "extraction-03",
+    "expected": { "ticket": "IN-602", "replies": 5, "assignee": null, "callback_requested": true }
+  },
+  {
+    "id": "extraction-04",
+    "expected": { "date": "2027-05-10", "start": "09:30", "duration_minutes": 90, "capacity": 14 }
+  },
+  {
+    "id": "classification-01",
+    "expected": "PAY"
+  },
+  {
+    "id": "classification-02",
+    "expected": "HOLD"
+  },
+  {
+    "id": "classification-03",
+    "expected": "CREDIT"
+  },
+  {
+    "id": "classification-04",
+    "expected": "LOW"
+  },
+  {
+    "id": "writing-01",
+    "rubric": [
+      "Tells the opening team that the front till is offline until 10 am and directs payments to the side counter.",
+      "Locates the paper receipt rolls in the bottom drawer at the side counter.",
+      "Asks for a count of unused rolls for the shift lead by noon.",
+      "Gives only a calm, direct handover with no invented operational details. Requires 45–65 words inclusive. Count each whitespace-separated token containing a letter or digit once. Contractions, hyphenated words and 10am each count as one, 10 am as two."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "rubric": [
+      "Says the replacement left the workshop on Tuesday.",
+      "Gives Friday as the expected delivery day without guaranteeing it and says the courier will leave the replacement at reception.",
+      "Asks the customer to reply if the replacement has not arrived by 6 pm on Friday.",
+      "Gives only a friendly email body without a subject, signature or invented delivery details. Requires 55–75 words inclusive. Count each whitespace-separated token containing a letter or digit once. Contractions, hyphenated words and 6pm each count as one, 6 pm as two."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "rubric": [
+      "Explains that rain moved the garden market indoors to North Hall.",
+      "Confirms that doors still open at 10 am and existing tickets remain valid.",
+      "Identifies the east entrance for step-free access.",
+      "Gives only a clear notice for ticket holders that is easy to scan on a phone, without invented arrangements. Requires 35–50 words inclusive. Count each whitespace-separated token containing a letter or digit once. Contractions, hyphenated words and 10am each count as one, 10 am as two."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "rubric": [
+      "Asks students to arrive ten minutes early and wear closed-toe shoes.",
+      "Tells students that aprons are supplied.",
+      "Says their finished pieces will be ready for collection two weeks after class.",
+      "Gives only a welcoming booking app reminder suitable for first-time pottery students, without invented requirements. Requires 50–70 words inclusive. Count each whitespace-separated token containing a letter or digit once. Contractions, hyphenated words and 10am each count as one, 10 am as two."
+    ]
+  }
+]

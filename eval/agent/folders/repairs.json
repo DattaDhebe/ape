@@ -1,0 +1,159 @@
+[
+  {
+    "id": "code-01",
+    "file": "invoice.js",
+    "original": "function amountDue(lines, creditCents) {\n  const total = lines.reduce((sum, line) => sum + line.unitCents * line.quantity, 0);\n  return total - creditCents;\n}\n",
+    "reference": "function amountDue(lines, creditCents) {\n  const total = lines.reduce((sum, line) => sum + line.unitCents * line.quantity, 0);\n  return Math.max(0, total - creditCents);\n}\n",
+    "publicTests": [
+      {"args":[[{"unitCents":245,"quantity":2}],500],"expected":0},
+      {"args":[[{"unitCents":125,"quantity":3},{"unitCents":400,"quantity":1}],50],"expected":725}
+    ],
+    "hiddenTests": [
+      {"args":[[],15],"expected":0},
+      {"args":[[],0],"expected":0},
+      {"args":[[{"unitCents":199,"quantity":3},{"unitCents":3,"quantity":1}],600],"expected":0},
+      {"args":[[{"unitCents":199,"quantity":3},{"unitCents":3,"quantity":1}],599],"expected":1},
+      {"args":[[{"unitCents":100001,"quantity":10},{"unitCents":1,"quantity":2}],7],"expected":1000005},
+      {"args":[[{"unitCents":330,"quantity":0}],400],"expected":0},
+      {"args":[[{"unitCents":70,"quantity":3},{"unitCents":160,"quantity":4},{"unitCents":100,"quantity":2}],0],"expected":1050},
+      {"args":[[{"unitCents":209,"quantity":8},{"unitCents":6,"quantity":3}],1700],"expected":0}
+    ],
+    "examples": [
+      {"args":[[{"unitCents":120,"quantity":2},{"unitCents":170,"quantity":3}],30],"expected":720},
+      {"args":[[],0],"expected":0},
+      {"args":[[{"unitCents":125,"quantity":4}],500],"expected":0},
+      {"args":[[{"unitCents":60,"quantity":1}],61],"expected":0}
+    ]
+  },
+  {
+    "id": "code-02",
+    "file": "shipping.js",
+    "original": "function shippingCents(items, discountCents) {\n  const physical = items.filter(item => item.physical);\n  const subtotal = physical.reduce((sum, item) => sum + item.totalCents, 0);\n  return !physical.length || subtotal - discountCents > 5000 ? 0 : 650;\n}\n",
+    "reference": "function shippingCents(items, discountCents) {\n  const physical = items.filter(item => item.physical);\n  const subtotal = physical.reduce((sum, item) => sum + item.totalCents, 0);\n  return !physical.length || subtotal - discountCents >= 5000 ? 0 : 650;\n}\n",
+    "publicTests": [
+      {"args":[[{"totalCents":3200,"physical":true},{"totalCents":1800,"physical":true}],0],"expected":0},
+      {"args":[[{"totalCents":2200,"physical":true},{"totalCents":4200,"physical":false}],100],"expected":650}
+    ],
+    "hiddenTests": [
+      {"args":[[{"totalCents":75,"physical":false},{"totalCents":7450,"physical":false}],120],"expected":0},
+      {"args":[[],0],"expected":0},
+      {"args":[[{"totalCents":5800,"physical":true}],801],"expected":650},
+      {"args":[[{"totalCents":2500,"physical":true},{"totalCents":600,"physical":false},{"totalCents":2800,"physical":true}],300],"expected":0},
+      {"args":[[{"totalCents":4600,"physical":true},{"totalCents":500,"physical":true}],99],"expected":0},
+      {"args":[[{"totalCents":0,"physical":true}],0],"expected":650},
+      {"args":[[{"totalCents":2350,"physical":true},{"totalCents":2650,"physical":true},{"totalCents":5000,"physical":false}],1],"expected":650},
+      {"args":[[{"totalCents":1400,"physical":true},{"totalCents":2600,"physical":true},{"totalCents":1400,"physical":true}],300],"expected":0}
+    ],
+    "examples": [
+      {"args":[[{"totalCents":5000,"physical":true}],0],"expected":0},
+      {"args":[[{"totalCents":5300,"physical":true}],301],"expected":650},
+      {"args":[[{"totalCents":3500,"physical":true},{"totalCents":2600,"physical":false}],0],"expected":650},
+      {"args":[[{"totalCents":2000,"physical":false}],0],"expected":0}
+    ]
+  },
+  {
+    "id": "code-03",
+    "file": "badge.js",
+    "original": "function unreadCount(messages) {\n  return messages.filter(message => message.direction === \"inbound\" && !message.read).length;\n}\n",
+    "reference": "function unreadCount(messages) {\n  const latest = new Map();\n  for (const message of messages) {\n    const previous = latest.get(message.threadId);\n    if (!previous || message.sentAt >= previous.sentAt) latest.set(message.threadId, message);\n  }\n  return [...latest.values()].filter(message => message.direction === \"inbound\" && message.read === false).length;\n}\n",
+    "publicTests": [
+      {"args":[[{"threadId":"a","sentAt":1,"direction":"inbound","read":false},{"threadId":"a","sentAt":2,"direction":"outbound","read":true}]],"expected":0},
+      {"args":[[{"threadId":"a","sentAt":3,"direction":"inbound","read":false},{"threadId":"b","sentAt":7,"direction":"inbound","read":true}]],"expected":1}
+    ],
+    "hiddenTests": [
+      {"args":[[]],"expected":0},
+      {"args":[[{"threadId":"x","sentAt":5,"direction":"inbound","read":false},{"threadId":"x","sentAt":10,"direction":"inbound","read":false}]],"expected":1},
+      {"args":[[{"threadId":"r","sentAt":10,"direction":"inbound","read":true},{"threadId":"r","sentAt":9,"direction":"inbound","read":false}]],"expected":0},
+      {"args":[[{"threadId":"v","sentAt":10,"direction":"inbound","read":false},{"threadId":"v","sentAt":9,"direction":"outbound","read":true}]],"expected":1},
+      {"args":[[{"threadId":"t","sentAt":0,"direction":"inbound","read":false},{"threadId":"t","sentAt":0,"direction":"inbound","read":true}]],"expected":0},
+      {"args":[[{"threadId":"t","sentAt":2,"direction":"outbound","read":true},{"threadId":"t","sentAt":2,"direction":"inbound","read":false}]],"expected":1},
+      {"args":[[{"threadId":"k","sentAt":1,"direction":"inbound","read":false},{"threadId":"s","sentAt":2,"direction":"inbound","read":true},{"threadId":"k","sentAt":3,"direction":"inbound","read":false},{"threadId":"z","sentAt":3,"direction":"inbound","read":false},{"threadId":"s","sentAt":1,"direction":"inbound","read":false}]],"expected":2},
+      {"args":[[{"threadId":"__proto__","sentAt":5,"direction":"inbound","read":false},{"threadId":"key","sentAt":80,"direction":"outbound","read":false}]],"expected":1}
+    ],
+    "examples": [
+      {"args":[[{"threadId":"A","sentAt":8,"direction":"inbound","read":true},{"threadId":"A","sentAt":7,"direction":"inbound","read":false}]],"expected":0},
+      {"args":[[{"threadId":"B","sentAt":1,"direction":"inbound","read":false},{"threadId":"B","sentAt":4,"direction":"outbound","read":true}]],"expected":0},
+      {"args":[[{"threadId":"C","sentAt":3,"direction":"inbound","read":true},{"threadId":"C","sentAt":3,"direction":"inbound","read":false}]],"expected":1},
+      {"args":[[]],"expected":0}
+    ]
+  },
+  {
+    "id": "code-04",
+    "file": "capacity.js",
+    "original": "function seatsLeft(limit, bookings, nowMs) {\n  const used = bookings.reduce((n, booking) => {\n    if (booking.status === \"confirmed\" || booking.status === \"held\") return n + booking.seats;\n    return n;\n  }, 0);\n  return Math.max(0, limit - used);\n}\n",
+    "reference": "function seatsLeft(limit, bookings, nowMs) {\n  const used = bookings.reduce((n, booking) => {\n    if (booking.status === \"confirmed\" || (booking.status === \"held\" && booking.expiresAtMs > nowMs)) return n + booking.seats;\n    return n;\n  }, 0);\n  return Math.max(0, limit - used);\n}\n",
+    "publicTests": [
+      {"args":[8,[{"status":"held","seats":3,"expiresAtMs":500}],500],"expected":8},
+      {"args":[12,[{"status":"confirmed","seats":5}],500],"expected":7}
+    ],
+    "hiddenTests": [
+      {"args":[7,[],0],"expected":7},
+      {"args":[12,[{"status":"held","seats":3,"expiresAtMs":99}],100],"expected":12},
+      {"args":[8,[{"status":"held","seats":4,"expiresAtMs":101},{"status":"cancelled","seats":9},{"status":"confirmed","seats":2}],100],"expected":2},
+      {"args":[4,[{"status":"confirmed","seats":3},{"status":"held","seats":2,"expiresAtMs":1}],0],"expected":0},
+      {"args":[0,[{"status":"confirmed","seats":3}],500],"expected":0},
+      {"args":[10,[{"status":"pending","seats":7,"expiresAtMs":99},{"status":"confirmed","seats":2,"expiresAtMs":1},{"status":"held","seats":6,"expiresAtMs":15}],20],"expected":8},
+      {"args":[10,[{"status":"held","seats":3,"expiresAtMs":9000},{"status":"held","seats":3,"expiresAtMs":9100},{"status":"held","seats":6,"expiresAtMs":8950}],8950],"expected":4},
+      {"args":[5,[{"status":"held","seats":2,"expiresAtMs":1734567890001}],1734567890000],"expected":3}
+    ],
+    "examples": [
+      {"args":[9,[{"status":"held","seats":3,"expiresAtMs":70}],70],"expected":9},
+      {"args":[7,[{"status":"cancelled","seats":2},{"status":"held","seats":2,"expiresAtMs":71}],70],"expected":5},
+      {"args":[8,[{"status":"confirmed","seats":6}],70],"expected":2},
+      {"args":[4,[{"status":"confirmed","seats":5}],70],"expected":0}
+    ]
+  },
+  {
+    "id": "code-05",
+    "file": "loads.js",
+    "original": "function groupLoads(parcels, maxGrams) {\n  const loads = [];\n  let weight = 0;\n  for (const parcel of parcels) {\n    if (!loads.length || weight + parcel.weightGrams >= maxGrams) {\n      loads.push([]);\n      weight = 0;\n    }\n    loads.at(-1).push(parcel);\n    weight += parcel.weightGrams;\n  }\n  return loads;\n}\n",
+    "reference": "function groupLoads(parcels, maxGrams) {\n  const loads = [];\n  let weight = 0;\n  for (const parcel of parcels) {\n    if (!loads.length || weight + parcel.weightGrams > maxGrams) {\n      loads.push([]);\n      weight = 0;\n    }\n    loads.at(-1).push(parcel);\n    weight += parcel.weightGrams;\n  }\n  return loads;\n}\n",
+    "publicTests": [
+      {"args":[[{"id":"P1","weightGrams":300},{"id":"P2","weightGrams":200}],500],"expected":[[{"id":"P1","weightGrams":300},{"id":"P2","weightGrams":200}]]},
+      {"args":[[{"id":"P1","weightGrams":300},{"id":"P2","weightGrams":150},{"id":"P3","weightGrams":50}],400],"expected":[[{"id":"P1","weightGrams":300}],[{"id":"P2","weightGrams":150},{"id":"P3","weightGrams":50}]]}
+    ],
+    "hiddenTests": [
+      {"args":[[],50],"expected":[]},
+      {"args":[[{"id":"P1","weightGrams":150}],150],"expected":[[{"id":"P1","weightGrams":150}]]},
+      {"args":[[{"id":"P1","weightGrams":51},{"id":"P2","weightGrams":62},{"id":"P3","weightGrams":4},{"id":"P4","weightGrams":40}],50],"expected":[[{"id":"P1","weightGrams":51}],[{"id":"P2","weightGrams":62}],[{"id":"P3","weightGrams":4},{"id":"P4","weightGrams":40}]]},
+      {"args":[[{"id":"P1","weightGrams":6},{"id":"P2","weightGrams":6},{"id":"P3","weightGrams":4},{"id":"P4","weightGrams":4}],10],"expected":[[{"id":"P1","weightGrams":6}],[{"id":"P2","weightGrams":6},{"id":"P3","weightGrams":4}],[{"id":"P4","weightGrams":4}]]},
+      {"args":[[{"id":"P1","weightGrams":8},{"id":"P2","weightGrams":20},{"id":"P3","weightGrams":2},{"id":"P4","weightGrams":8}],10],"expected":[[{"id":"P1","weightGrams":8}],[{"id":"P2","weightGrams":20}],[{"id":"P3","weightGrams":2},{"id":"P4","weightGrams":8}]]},
+      {"args":[[{"id":"P1","weightGrams":2},{"id":"P2","weightGrams":1},{"id":"P3","weightGrams":3},{"id":"P4","weightGrams":4},{"id":"P5","weightGrams":5},{"id":"P6","weightGrams":4},{"id":"P7","weightGrams":12},{"id":"P8","weightGrams":1}],17],"expected":[[{"id":"P1","weightGrams":2},{"id":"P2","weightGrams":1},{"id":"P3","weightGrams":3},{"id":"P4","weightGrams":4},{"id":"P5","weightGrams":5}],[{"id":"P6","weightGrams":4},{"id":"P7","weightGrams":12},{"id":"P8","weightGrams":1}]]},
+      {"args":[[{"id":"P1","weightGrams":3},{"id":"P2","weightGrams":2},{"id":"P3","weightGrams":3},{"id":"P4","weightGrams":2},{"id":"P5","weightGrams":3},{"id":"P6","weightGrams":2}],5],"expected":[[{"id":"P1","weightGrams":3},{"id":"P2","weightGrams":2}],[{"id":"P3","weightGrams":3},{"id":"P4","weightGrams":2}],[{"id":"P5","weightGrams":3},{"id":"P6","weightGrams":2}]]},
+      {"args":[[{"id":"P1","weightGrams":10},{"id":"P2","weightGrams":15},{"id":"P3","weightGrams":25},{"id":"P4","weightGrams":10},{"id":"P5","weightGrams":55}],30],"expected":[[{"id":"P1","weightGrams":10},{"id":"P2","weightGrams":15}],[{"id":"P3","weightGrams":25}],[{"id":"P4","weightGrams":10}],[{"id":"P5","weightGrams":55}]]}
+    ],
+    "examples": [
+      {"args":[[{"id":"P1","weightGrams":7},{"id":"P2","weightGrams":13}],20],"expected":[[{"id":"P1","weightGrams":7},{"id":"P2","weightGrams":13}]]},
+      {"args":[[{"id":"P1","weightGrams":5},{"id":"P2","weightGrams":42},{"id":"P3","weightGrams":9}],30],"expected":[[{"id":"P1","weightGrams":5}],[{"id":"P2","weightGrams":42}],[{"id":"P3","weightGrams":9}]]},
+      {"args":[[{"id":"P1","weightGrams":12},{"id":"P2","weightGrams":14},{"id":"P3","weightGrams":6},{"id":"P4","weightGrams":8}],20],"expected":[[{"id":"P1","weightGrams":12}],[{"id":"P2","weightGrams":14},{"id":"P3","weightGrams":6}],[{"id":"P4","weightGrams":8}]]},
+      {"args":[[],12],"expected":[]}
+    ]
+  },
+  {
+    "id": "code-06",
+    "file": "schedule.js",
+    "original": "function hasConflict(candidate, rentals) {\n  return rentals.some(rental => rental.roomId === candidate.roomId && !rental.cancelled &&\n    rental.id !== candidate.id && rental.startMs <= candidate.endMs && candidate.startMs <= rental.endMs);\n}\n",
+    "reference": "function hasConflict(candidate, rentals) {\n  return rentals.some(rental => rental.roomId === candidate.roomId && !rental.cancelled &&\n    rental.id !== candidate.id && rental.startMs < candidate.endMs && candidate.startMs < rental.endMs);\n}\n",
+    "publicTests": [
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":20,"endMs":29,"roomId":"A","cancelled":false}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":12,"endMs":17,"roomId":"A","cancelled":false}]],"expected":true}
+    ],
+    "hiddenTests": [
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":1,"endMs":10,"roomId":"A","cancelled":false}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":8,"startMs":5,"endMs":11,"roomId":"A","cancelled":false}]],"expected":true},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":3,"startMs":19,"endMs":21,"roomId":"A","cancelled":false}]],"expected":true},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":5,"startMs":1,"endMs":50,"roomId":"A","cancelled":false}]],"expected":true},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":2,"startMs":8,"endMs":16,"roomId":"A","cancelled":false},{"id":1,"startMs":9,"endMs":20,"roomId":"B","cancelled":false},{"id":4,"startMs":12,"endMs":14,"roomId":"A","cancelled":true}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":9,"startMs":20,"endMs":30,"roomId":"A","cancelled":false},{"id":2,"startMs":11,"endMs":20,"roomId":"A","cancelled":false},{"id":3,"startMs":10,"endMs":20,"roomId":"A","cancelled":false}]],"expected":true},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false}]],"expected":false}
+    ],
+    "examples": [
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":0,"endMs":10,"roomId":"A","cancelled":false}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":8,"endMs":25,"roomId":"A","cancelled":false}]],"expected":true},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":9,"endMs":13,"roomId":"B","cancelled":false}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":1,"startMs":9,"endMs":13,"roomId":"A","cancelled":true}]],"expected":false},
+      {"args":[{"id":2,"startMs":10,"endMs":20,"roomId":"A","cancelled":false},[{"id":2,"startMs":9,"endMs":13,"roomId":"A","cancelled":false}]],"expected":false}
+    ]
+  }
+]

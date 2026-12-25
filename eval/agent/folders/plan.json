@@ -1,0 +1,87 @@
+{
+  "question": "Does moving five optional handbook references to package guides with the released APE scope command lower cost per success without losing correct first attempts?",
+  "projects": "Use all 18 synthetic requests and starting folders from the opening-only comparison unchanged. These have never been used for model answer tuning. Six distinct Javascript repairs and four each of extraction, classification and writing. Each workload has one root start, one request mentioning another package and local tasks. Grade against fixed keys. No prompt revisions, routing, early tests, fallback or tuning.",
+  "arms": "Identical AGENTS.md and CLAUDE.md handbooks at the Git root with the same short project conventions. Baseline has the original full text with no APE rule. Optimized runs ape scope --agent both --yes and --check. All root and local guide text, lookups, filenames and the coding rule are priced. No setup inference. Reconstruction per trial isolates state. One logical installation at 200 uses.",
+  "matching": "Start each task in a fresh CLI home with a clean, single-commit disposable Git tree, five MCP tools and the same fixed calendar day. Tools may read all guides, including sibling references. Only the requested source and tests.json can be modified. No external tools, network model, credentials or shell. Compare the model inputs before inference across paired openings after verifying all guides, masking only verified guide blocks, the generated child wrapper, session metadata and the clean initial commit hash on an audit copy. Keep real tool schema, reasoning settings and all other content matched and meter the full request. Require a separate paired development probe twice in each arm per client with a real repair, rejected guide edit and added test.",
+  "schedule": "144 attempts. Interleave workloads in each 18-task block in the order in run.mjs. One local server per block with an empty cache at launch and a single model slot for reuse. Reverse task and agent order in repeat two. Each agent runs each arm first once. Resume only after a complete matched pair. Retry a cold server startup timeout only before a segment starts. No warmup calls.",
+  "delivery": "One fresh-session attempt per condition, up to eight metered calls of up to 2048 generated tokens each. All tool turns, failed edits, checks, retries and reasoning in the session count. The first and eventual results are equal because there are no external retries. A client error, limit or incomplete delivery fails. Reject duplicate or overlapping calls. If a provider stream lacks verified usage or times out at 600 seconds, keep every preceding charge, record one unknown charge, fail the attempt and run only remaining tasks in a new cold segment. Mark the affected agent repeat and pooled comparisons inconclusive. Halt on pairing errors or other infrastructure failures.",
+  "repairs": "A delivered repair must save the named function and tests.json. Pass two public plus eight hidden executable cases with unchanged input and original parcel identity. Require nonempty added tests with correct expected answers against the independent reference, covering each of the four or five user-requested scenarios. Require the submitted implementation also passes every added test. Tool check is available but never mandatory. Invalid tests or missing coverage fail. Count separately correct code that misses the rest of the request.",
+  "content": "Exact flat JSON with required types and integer literals, no extras or duplicate keys. Exact case-sensitive route or stock label after outer whitespace. For each distinct delivered writing answer three independent blinded AI reviewers judge the four frozen criteria. Require majority per criterion and also enforce the inclusive word range mechanically. No answers, project paths or logs in public results.",
+  "price": "Illustrative USD rates per million on disjoint counts of fresh inputs, cache reads, writes and outputs. Full-price sensitivity charges cache tokens as fresh. No provider bill, no fixed project tool fees, no optimizer calls, zero setup fees. Exclude energy, hardware, independent grading and review. Divide all attempt charges by successful tasks. Missing charges or zero successes make the affected cost per success undefined. Savings equal one minus the optimized over baseline ratio of defined costs.",
+  "decision": "Require at least 30% savings at both prices with no lost paired first passes, for each client and workload in both repeats and pooled. Also show the 50% stretch gate. A cache interruption or undefined comparison precludes a positive result. Do not promote to default without all gates. This small, synthetic panel cannot establish the result for other projects or models.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "6c677d5ab7837bbabf90758094ee1f468a44b412c7fe02d95690fa4d613c5e92",
+    "claude": "a5117a2b29cebaa6354f9a6d3ad98c5596498b97565f5a561e4e5d5e32681c26"
+  },
+  "context": 24576,
+  "limit": 8,
+  "output": 2048,
+  "temperature": 0,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "setup": {
+    "baseline": 0,
+    "optimized": 0
+  },
+  "sources": {
+    "../scoped/requests.json": "de28f4ad5ced05548b4eb7ece87a74b705d70eba1f654573bde0795c1dd6c51c",
+    "../scoped/handbook.md": "1d15fe671830795fe7eaae530dfe4f905de2781dc6c477c67e9a4fda978d591a",
+    "answers.json": "b93ddd1bb3c20d13d4fb5df808c2744c9855c5a623ba5bf6c5ea71a7ce074a1e",
+    "repairs.json": "bccc602e718354428560dd1e5993750d2813d3e34985b6311a51030db7cb9b28",
+    "layout.mjs": "83f10df4445daa63e425fd8af429284d5985596833e6ae542ec20883f4bd6bdd",
+    "content.mjs": "c291df287ae8a0a137eb1c2bf17315aa401dd0334800bafd3c1b2745e17fb62f",
+    "scoring.mjs": "df9f5a97209ca25459c0b3eba6c50f269b8f0d93042cf15072cd53fd557c698f",
+    "grade.mjs": "e6a1ddab5aae18beba80d757ce80ce7e0ea43fa306974bd070fb2aa0059c6ac2",
+    "report.mjs": "6a48217a251526dc0d35e60e69249824110a87c6f24ba58fb09554345e202d57",
+    "tools.mjs": "f523e09ab056d89b7fef6a233fd149489cf96dd9e5e52cc397b8dfca43f5562a",
+    "client.mjs": "4aa9a5bf83c94abb5fb215a06589f85435e03a6d9cd5d914d0ddad90eabe2e9b",
+    "probe.mjs": "76087a50c27c85005f18319a6c02083c1404061b1c09aedea29fa1532ec9bd1c",
+    "transport.mjs": "5a305585604342c9b7f8f5ecf4c5f65cd730f45f94e7d62274d9d7e572f94e7d",
+    "run.mjs": "da8cb4fc6b3bfd601a3a89c05ea65f82cd4f7aae7d440c900600bfe6afe996f5",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../checked/run.mjs": "49a4dc2e0490556cd15f79b1f30f90a6e0a2f5ef993fbfeb99f76738c3f2d218",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../readback/receipt.mjs": "b2c83d7c906333eea1117dbe484494672fa84720feab87a5c96c261e0439b9e6",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/snippet.mjs": "67c75ec4330ee6e0179c5a18cb07cfe4773ff84073ab492836fb26dfa195705d",
+    "../../../profiles/folder-guide.mjs": "5b782c20f5520113e174ecfee4a77fc4ae5ab3723ddc59077e262c3985be0c98",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../scope.mjs": "e81a61f06871849d3654e7625d478e6ac982d763bd570c82add0058468e87f8b",
+    "../../../cli.mjs": "7e5b69fd8dd19a83c4889d9c01b0ecbd8947558dbe3a2677576859137e2343ec"
+  }
+}
