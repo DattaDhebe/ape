@@ -1,0 +1,133 @@
+[
+  {
+    "id": "code-01",
+    "workload": "code",
+    "request": "Fix this JavaScript function so it removes just one trailing slash, preserving every other character including any earlier slashes. Return only the complete function solve without Markdown.\nfunction solve(path) { return path.replaceAll('/', ''); }",
+    "tests": [
+      {
+        "input": "a/b/",
+        "expected": "a/b",
+        "preserveInput": true
+      },
+      {
+        "input": "a/b",
+        "expected": "a/b",
+        "preserveInput": true
+      },
+      {
+        "input": "path//",
+        "expected": "path/",
+        "preserveInput": true
+      },
+      {
+        "input": "/",
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": "",
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": "test/ ",
+        "expected": "test/ ",
+        "preserveInput": true
+      },
+      {
+        "input": "///",
+        "expected": "//",
+        "preserveInput": true
+      },
+      {
+        "input": " books/",
+        "expected": " books",
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(path) { return path.endsWith('/') ? path.slice(0,-1) : path; }"
+  },
+  {
+    "id": "code-02",
+    "workload": "code",
+    "request": "Our editor flags titles outside a target of 25 to 40 words. Fix the JavaScript function solve(n) below so it returns true if the integer word count is within that inclusive range, false otherwise. Return only the corrected function.\nfunction solve(n) { return n > 25 && n < 40; }",
+    "tests": [
+      {
+        "input": 0,
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": 15,
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": 24,
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": 25,
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": 26,
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": 37,
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": 40,
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": 41,
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": 140,
+        "expected": false,
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(n) { return n >= 25 && n <= 40; }"
+  },
+  {
+    "id": "extraction-01",
+    "workload": "extraction",
+    "request": "I need the order details in one JSON object. The original shipment was five crates but the final manifest says seven. Destination is Elm Yard. Use exactly the keys destination (string) and crates (integer). Return only JSON.",
+    "expected": {
+      "destination": "Elm Yard",
+      "crates": 7
+    }
+  },
+  {
+    "id": "extraction-02",
+    "workload": "extraction",
+    "request": "Extract a brief's parameters. Return only JSON with exactly min_words and max_words as integers. The note reads 'Draft a 20–35 word reminder for the tour.'",
+    "expected": {
+      "min_words": 20,
+      "max_words": 35
+    }
+  },
+  {
+    "id": "classification-01",
+    "workload": "classification",
+    "request": "Route this package to COLD if it contains frozen food and to ORDINARY otherwise. The box contains frozen peas. Reply with only the route label.",
+    "expected": "COLD"
+  },
+  {
+    "id": "classification-02",
+    "workload": "classification",
+    "request": "Classify the request below as COPY if it asks for writing, BUG if it asks for troubleshooting or OTHER if neither applies. Return only the class.\nWrite a friendly 25-40 word message welcoming a new teammate.",
+    "expected": "COPY"
+  }
+]

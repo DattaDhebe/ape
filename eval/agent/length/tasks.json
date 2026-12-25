@@ -1,0 +1,122 @@
+[
+  {
+    "id": "writing-01",
+    "request": "Write a short notice for the library door in 18 to 28 words. The reading room is closed until noon today for carpet cleaning. Visitors can still return books at the front desk. Plain text, no heading.",
+    "lo": 18,
+    "hi": 28,
+    "rubric": [
+      "Identifies the reading room as closed until noon today.",
+      "Mentions carpet cleaning and tells visitors they can still return books at the front desk.",
+      "Uses clear public notice language without a heading.",
+      "Makes no unsupported claims about other services or closures."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "request": "A customer named Jules paid twice for one order. We refunded the duplicate payment today to the original card. It usually takes 3 to 5 business days to show up. If it's still missing after that, Jules should reply with the order number. Write a warm support reply of 40–60 words in total. Greet Jules by name, apologize for the trouble and leave off the signature.",
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "Confirms the duplicate payment was refunded today to the original card.",
+      "Gives the usual 3 to 5 business day window and asks for a reply with the order number if the refund is still missing afterward.",
+      "Addresses Jules warmly, apologizes and omits a signature.",
+      "Avoids guarantees, invented causes and unsupported requests for personal details."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "request": "Turn these notes into a single release note for people who use our recipe app. Use between 28 and 42 words, with no title. On Android, you can now pin up to three recipes to the top of your collection. Open a recipe and tap the star to pin it. Keep the language simple.",
+    "lo": 28,
+    "hi": 42,
+    "rubric": [
+      "Identifies Android and the limit of three pinned recipes.",
+      "Explains where pinned recipes appear and how to pin one by opening it and tapping the star.",
+      "Uses simple user-facing prose in a single untitled note.",
+      "Adds no unsupported features, platforms or availability claims."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "request": "Please draft one practical handover paragraph for the evening crew at our print shop. Keep it to 55 to 75 words. The 80 menus for Elm Cafe are printed but still need trimming. The approved sample is on the cutting table. Match its edges, then pack the menus in two equal bundles. The courier is due at 6 pm. If the courier hasn't arrived by 6:15 pm, call Priya. Skip greetings.",
+    "lo": 55,
+    "hi": 75,
+    "rubric": [
+      "Identifies the 80 Elm Cafe menus as printed and awaiting trimming.",
+      "Directs the crew to match the approved sample on the cutting table and pack two equal bundles.",
+      "Gives the 6 pm pickup and the instruction to call Priya if the courier is absent at 6:15 pm.",
+      "Uses a direct, greeting-free paragraph with no invented instructions."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "request": "I need a spoken welcome for the opening of our neighborhood repair day. Write 65–90 words total, in a friendly voice, without stage directions. Thank the volunteer fixers. First, visitors should get a numbered ticket at the blue tent, then wait in the courtyard until their number is called. Each visitor can bring one item to the workbench. Repairs are free, but we can't promise that every item can be fixed. Close by inviting people to watch and learn.",
+    "lo": 65,
+    "hi": 90,
+    "rubric": [
+      "Welcomes repair day visitors and thanks the volunteer fixers.",
+      "Explains the numbered ticket at the blue tent, the courtyard wait until called and the one-item limit.",
+      "Says repairs are free without guaranteeing success or inventing other terms.",
+      "Sounds friendly when spoken, omits stage directions and ends by inviting people to watch and learn."
+    ]
+  },
+  {
+    "id": "writing-06",
+    "request": "Summarize our pilot survey for the product team in one neutral paragraph of 45 to 65 words. We invited 50 shop owners and 32 responded. Of the respondents, 24 found setup easy and 11 asked for a way to import an existing catalog. Include the counts and mention that owners could give both answers. Leave out recommendations.",
+    "lo": 45,
+    "hi": 65,
+    "rubric": [
+      "Reports 50 shop owners invited and 32 responses.",
+      "Attributes the 24 easy setups and 11 catalog import requests to respondents.",
+      "Mentions that owners could give both answers without claiming a specific number did.",
+      "Uses one neutral paragraph without advice or unsupported conclusions."
+    ]
+  },
+  {
+    "id": "writing-07",
+    "request": "Help me text my neighbor Sam back in 22–35 words. Thank Sam for inviting me to dinner on Friday. I can't come because I'm working late, but I'd love to meet for coffee on Sunday morning. Ask if that works. Keep it casual.",
+    "lo": 22,
+    "hi": 35,
+    "rubric": [
+      "Thanks Sam for the Friday dinner invitation.",
+      "Declines because the sender is working late.",
+      "Casually asks whether Sunday morning coffee would work.",
+      "Does not invent a venue, exact time or confirmed plan."
+    ]
+  },
+  {
+    "id": "writing-08",
+    "request": "Write a museum label for families in 75 to 100 words. Use one paragraph, with no separate title. Introduce River at Dawn, a paper collage made by artist Lena Ortiz in 1984. Ortiz tore strips from old bus maps and layered them to form the river. The thin black lines are printed routes from those maps. Seen from across the room, the strips look like ripples. Explain what a collage is in everyday language and finish with a question that encourages children to look closely.",
+    "lo": 75,
+    "hi": 100,
+    "rubric": [
+      "Names River at Dawn, Lena Ortiz and 1984 and explains paper collage simply.",
+      "Describes torn, layered bus maps forming the river and identifies the black lines as printed routes.",
+      "Relates the distant ripple effect to the strips without inventing facts or artistic motives.",
+      "Uses one untitled family-friendly paragraph ending in a close-looking question for children."
+    ]
+  },
+  {
+    "id": "writing-09",
+    "request": "Draft a 30–45 word reminder for our community garden group chat. Saturday's seed swap has moved from the greenhouse to the tool shed because the greenhouse roof is being repaired. The start time is still 10 am. People without seeds are welcome too. Make it cheerful and skip emojis.",
+    "lo": 30,
+    "hi": 45,
+    "rubric": [
+      "Announces Saturday's seed swap move from the greenhouse to the tool shed due to greenhouse roof repairs.",
+      "Confirms the unchanged 10 am start.",
+      "Welcomes people without seeds in a cheerful group message with no emojis.",
+      "Adds no unsupported event details or requirements."
+    ]
+  },
+  {
+    "id": "writing-10",
+    "request": "Write a brief update to my manager about the staff directory project. Aim for a calm, direct tone and keep the entire message between 50 and 70 words. Lead with the decision I need by Thursday noon: should we publish on Monday with two profiles missing or wait for a complete directory? We have 18 of 20 profiles ready. The final two are awaiting photo approvals, and we don't know when those will come through. Present both options without taking sides.",
+    "lo": 50,
+    "hi": 70,
+    "rubric": [
+      "Opens with the decision needed by Thursday noon.",
+      "Presents Monday publication without two profiles and waiting for a complete directory as alternatives.",
+      "Reports 18 of 20 ready and explains the two pending photo approvals with uncertain timing.",
+      "Uses a calm, direct, neutral tone without adding recommendations or unsupported predictions."
+    ]
+  }
+]
