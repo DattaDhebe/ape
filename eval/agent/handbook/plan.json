@@ -1,0 +1,36 @@
+{
+  "question": "Can a local host attach one approved document to an immediate read-only request without attaching one to a control?",
+  "tasks": "36 matching requests, 12 each for extraction, classification and writing. 72 controls in six equal groups, including code changes. Two independent authors supplied the synthetic prompts without seeing the selector. All three short synthetic documents are available at once. Use exact lowercase paths. Do not tune on the screen.",
+  "screen": "At least six correct matches in each eligible workload, no wrong document and no unwanted match on any control. Report every miss and false selection. Only a passing screen and confirmed delivery can advance to a separate end-to-end study. Leave the application and standard installation unchanged.",
+  "delivery": "Test all 108 messages once in each fresh client after the standard setup in a disposable project. Use isolated homes. Local host binds a one-turn reviewed inventory to fixed bytes. Capture the exact user message, tool inventory and project rule before inference, then reject the request. Require a single matching source, if selected, and the intact original message once. Verify setup and undo. All test files are synthetic. The hook and developer channels must not contain documents.",
+  "tokens": "Use o200k_base to compare the final user text before and after local preparation. Count the original request once. Exclude message framing and client context. This measures the size of the extra user input only. No answer, usage, fee or cost per success can be observed with the rejecting server.",
+  "node": "v24.22.3",
+  "clients": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "tokenizer": {
+    "version": "1.0.21",
+    "encoding": "o200k_base"
+  },
+  "sources": {
+    "activation.mjs": "593a85b48282c7c3faff5e8cfabe278a577917f2ec1c7d946b9ed3d6a58c4923",
+    "documents.json": "f509e44453c3d25e1f138524cba4c4dc6219f8efcc420a1dd8457c7006099012",
+    "negative.json": "c74d8cda6edfea7bcdeffb96d59be65e9f79a2e4c2611986b7b2a7a90c886dc3",
+    "positive.json": "e17acb8b5b7eaaade1dea663f43581a56bbadbbbbeebdcfe3606598fdca8637e",
+    "screen.mjs": "63b544fd4dde48f453cc87b8cd770b730813ce8b6271d7a86090452b66e599d6",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/handbook.mjs": "85e71ee2a34ca55a7b4308eb9d002f58a46571c688b1be7597e984fe087a82d6",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "../../../cli.mjs": "7e5b69fd8dd19a83c4889d9c01b0ecbd8947558dbe3a2677576859137e2343ec",
+    "../../../ape.mjs": "ab447b63a3008526f33bae8721bd2b965b86bc4f7b86a40e6dc5b33509e4ae2a",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../nested-setup.mjs": "d0c8c767b0444a2c6d5c5e3555822e4864438b4b7c5609ef3b7ef6d92d17f846",
+    "../../../scope.mjs": "e81a61f06871849d3654e7625d478e6ac982d763bd570c82add0058468e87f8b",
+    "../../../install.mjs": "629712e8dc5565bfb2802f2b49a95dd886f9450be8ecf287fed54beca62d3eaf",
+    "../../../inherit.mjs": "d323edddd91a0c94a8667d0701ba92fd11a665399bb5f439307f84cf70b226a1"
+  }
+}

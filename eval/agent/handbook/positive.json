@@ -1,0 +1,182 @@
+[
+  {
+    "topic": "extraction",
+    "path": "notes/show.txt",
+    "request": "What dates should I block off for the festival according to notes/show.txt? Just the dates, in order, with no year added unless one is given."
+  },
+  {
+    "topic": "extraction",
+    "path": "shipping.md",
+    "request": "I need the courier service names exactly as they appear in shipping.md, one per line."
+  },
+  {
+    "topic": "extraction",
+    "path": "rules/priority.txt",
+    "request": "From rules/priority.txt, pull out the incident priority labels as a raw JSON array of unique strings in document order."
+  },
+  {
+    "topic": "extraction",
+    "path": "shipping.md",
+    "request": "How heavy can a parcel be? Check shipping.md and give me any stated weight limits with the original units and the services they apply to."
+  },
+  {
+    "topic": "extraction",
+    "path": "notes/show.txt",
+    "request": "Where's the festival being held? I only need the venue name from `notes/show.txt`."
+  },
+  {
+    "topic": "extraction",
+    "path": "rules/priority.txt",
+    "request": "Which actions go with the most urgent helpdesk priority in rules/priority.txt? Keep each bullet under 12 words."
+  },
+  {
+    "topic": "extraction",
+    "path": "notes/show.txt",
+    "request": "Could you look up the parking location and cost in notes/show.txt for me? Use a two-column table and put “unspecified” in any empty cell."
+  },
+  {
+    "topic": "extraction",
+    "path": "rules/priority.txt",
+    "request": "Is there a response deadline for each priority? Give me a label-to-deadline mapping in raw JSON using strings for stated deadlines and null for missing ones. My reference is rules/priority.txt."
+  },
+  {
+    "topic": "extraction",
+    "path": "shipping.md",
+    "request": "For our rate card, what fees are listed in shipping.md? Pair each amount with its trigger and keep the currency as written."
+  },
+  {
+    "topic": "extraction",
+    "path": "rules/priority.txt",
+    "request": "I’m filling out an escalation chart. According to `rules/priority.txt`, which priority labels explicitly require someone else to be notified? Labels only, or “none listed”."
+  },
+  {
+    "topic": "extraction",
+    "path": "shipping.md",
+    "request": "Please get me a numbered list of the package restrictions from shipping.md, keeping any exceptions next to the matching restriction."
+  },
+  {
+    "topic": "extraction",
+    "path": "notes/show.txt",
+    "request": "Can I get the festival listing from notes/show.txt as a single raw JSON object with a venue string and a dates array of strings? Leave out all other fields."
+  },
+  {
+    "topic": "classification",
+    "path": "rules/priority.txt",
+    "request": "Nobody in the company can sign in and there's no workaround. What priority does rules/priority.txt give this ticket? Reply with the label alone."
+  },
+  {
+    "topic": "classification",
+    "path": "shipping.md",
+    "request": "Would a 9 kg box of books qualify for standard delivery under shipping.md? Pick one of “eligible”, “ineligible” or “unclear” and give a reason in ten words or fewer."
+  },
+  {
+    "topic": "classification",
+    "path": "notes/show.txt",
+    "request": "A visitor says parking is included with admission. Does notes/show.txt support that, contradict it or leave it open? Choose one and give one sentence of evidence."
+  },
+  {
+    "topic": "classification",
+    "path": "notes/show.txt",
+    "request": "Going by notes/show.txt, would you tag the festival as a single-day event, a multi-day event or undated? Return just the tag."
+  },
+  {
+    "topic": "classification",
+    "path": "rules/priority.txt",
+    "request": "One employee can’t print to their usual printer but can use the one next door. Assign the ticket a priority using `rules/priority.txt`. Return raw JSON with a string field called priority and a boolean called needsReview."
+  },
+  {
+    "topic": "classification",
+    "path": "shipping.md",
+    "request": "Can our courier take a sealed bottle of perfume? Base your verdict on shipping.md alone and answer “allowed”, “restricted”, “prohibited” or “unknown”."
+  },
+  {
+    "topic": "classification",
+    "path": "rules/priority.txt",
+    "request": "Using rules/priority.txt, how urgent is a typo in the settings menu that doesn't affect anyone’s work? Give the official label and a brief justification, 25 words total."
+  },
+  {
+    "topic": "classification",
+    "path": "notes/show.txt",
+    "request": "Which parking filter fits the festival best (free, paid, mixed or unknown)? Use the parking details in notes/show.txt and reply in lowercase with just one word."
+  },
+  {
+    "topic": "classification",
+    "path": "shipping.md",
+    "request": "A customer needs their parcel delivered by tomorrow. Which service in shipping.md is the least expensive one that explicitly meets that deadline? Give the service name or “no confirmed match”."
+  },
+  {
+    "topic": "classification",
+    "path": "shipping.md",
+    "request": "Based on `shipping.md`, does a 30 kg shipment automatically incur an extra fee? Return a bare JSON boolean, or null if weight alone doesn't settle it."
+  },
+  {
+    "topic": "classification",
+    "path": "rules/priority.txt",
+    "request": "Our whole sales team has lost access to the order system during business hours. Other departments are fine. Which helpdesk queue should this go into under rules/priority.txt? Use the priority label as the queue name."
+  },
+  {
+    "topic": "classification",
+    "path": "notes/show.txt",
+    "request": "For the event calendar, classify the festival dates in notes/show.txt as “weekdays only”, “weekend only”, “both” or “unknown”. Use “unknown” if the dates lack enough context."
+  },
+  {
+    "topic": "writing",
+    "path": "notes/show.txt",
+    "request": "Write a friendly save-the-date text for festival guests using notes/show.txt. Fit the dates and venue into 140 characters, including spaces."
+  },
+  {
+    "topic": "writing",
+    "path": "rules/priority.txt",
+    "request": "Our new helpdesk staff need a quick reminder of what to do with the most urgent tickets. Draft it in under 50 words using the exact priority label from rules/priority.txt."
+  },
+  {
+    "topic": "writing",
+    "path": "shipping.md",
+    "request": "Could you turn the package restrictions in shipping.md into a short checkout warning? Address the shopper as “you” and stay under 40 words."
+  },
+  {
+    "topic": "writing",
+    "path": "shipping.md",
+    "request": "I'm answering a buyer who wants to know why courier charges vary. Write a two-sentence reply grounded in shipping.md with no greeting or sign-off."
+  },
+  {
+    "topic": "writing",
+    "path": "notes/show.txt",
+    "request": "Using the parking information in `notes/show.txt`, draft a spoken announcement for drivers heading to the festival. Keep it under 20 seconds at a normal speaking pace."
+  },
+  {
+    "topic": "writing",
+    "path": "rules/priority.txt",
+    "request": "Give me a plain-language version of the incident triage guidance for a shift handover, one line per priority. Stick to rules/priority.txt."
+  },
+  {
+    "topic": "writing",
+    "path": "shipping.md",
+    "request": "The delivery picker needs a tooltip for each courier option. Can you write those from shipping.md in a maximum of 15 words apiece, with the service names as headings?"
+  },
+  {
+    "topic": "writing",
+    "path": "rules/priority.txt",
+    "request": "According to rules/priority.txt, what should we tell someone whose ticket is in the lowest priority group? Draft a reassuring 30-word message without promising an unstated response time."
+  },
+  {
+    "topic": "writing",
+    "path": "notes/show.txt",
+    "request": "I need a newsletter blurb about the festival. Work the venue, dates and one tip for people arriving by car into a single paragraph of at most 60 words based on notes/show.txt."
+  },
+  {
+    "topic": "writing",
+    "path": "rules/priority.txt",
+    "request": "Please write a practice question for our helpdesk quiz based on `rules/priority.txt`. Describe a short incident and offer three choices using real priority labels. Leave the answer unmarked."
+  },
+  {
+    "topic": "writing",
+    "path": "notes/show.txt",
+    "request": "From notes/show.txt, write a festival reminder for a community noticeboard in two lines. Put the dates on the first and the venue on the second."
+  },
+  {
+    "topic": "writing",
+    "path": "shipping.md",
+    "request": "Draft a short FAQ entry on choosing a courier service, drawing only on shipping.md. Return raw JSON with question and answer as strings, with a 45-word limit for the answer."
+  }
+]
