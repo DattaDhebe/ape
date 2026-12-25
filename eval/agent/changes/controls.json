@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "At the curling club we took 6 stones out of service from set C-039, which originally held 32. Two of those 6 have since passed inspection and gone back into use. The set was on loan but now belongs to the club. Return only a flat JSON object with set_id (string), stones_in_use (number) and on_loan (boolean for the current arrangement).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Curling club equipment inventory for the winter league.\n",
+      "brushes.json": "{\"junior\":9,\"adult\":24}\n",
+      "lockers.txt": "Store spare handles in the grey cabinet beside the lockers.\n",
+      "league.md": "The mixed league plays on Tuesday evenings.\n"
+    },
+    "expected": { "set_id": "C-039", "stones_in_use": 28, "on_loan": false }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "The lapidary bench log for pendant Fern Drop lists a rough cut lasting 26 minutes with no lamp and a final polish lasting 1 hour 14 minutes with the lamp on. For the polishing stage, give me only a flat JSON object with pendant (string), minutes (number) and lamp_on (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Lapidary workshop records for the spring pendant collection.\n",
+      "stones.txt": "Blue agate from Alder Creek. Jasper from Moss Hill.\n",
+      "rings.json": "{\"silver\":12,\"copper\":8}\n",
+      "display.md": "Show finished pendants on the velvet tray in the front window.\n"
+    },
+    "expected": { "pendant": "Fern Drop", "minutes": 74, "lamp_on": true }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Use runs.txt to find the dog agility winner. Add the time penalties to each recorded time and pick the lowest total. Return only a flat JSON object with dog (string), adjusted_seconds (number) and debut (boolean for whether this was the dog's first trial).",
+    "inline": false,
+    "source": "runs.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Willow Field dog agility trial. Each dog completed one timed run.\n",
+      "runs.txt": "Bramble ran in 38 seconds with a 10 second penalty. This was Bramble's first trial.\nOtter ran in 41 seconds with a 5 second penalty. Otter competed last season.\nMochi ran in 47 seconds with no penalty. This was Mochi's first trial.\n",
+      "course.json": "{\"jumps\":8,\"tunnels\":3,\"ramps\":1}\n",
+      "awards.md": "Present the winner with the green rosette after the last run.\n"
+    },
+    "expected": { "dog": "Otter", "adjusted_seconds": 46, "debut": false }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Look up the Ash Wheel batch in our cheese cave records. How many more days of aging does it need before release? Return just a flat JSON object with batch_code (string), days_left (number, never below zero) and ready (boolean). Use completed days only.",
+    "inline": false,
+    "source": "aging.json",
+    "report": "green",
+    "files": {
+      "README.md": "Cheese cave inventory. A batch is ready for release as soon as it reaches its minimum aging period.\n",
+      "aging.json": "{\"Ash Wheel\":{\"batch\":\"AW-008\",\"minimum_days\":45,\"completed_days\":48,\"planned_extra_days\":4},\"Clover Round\":{\"batch\":\"CR-011\",\"minimum_days\":60,\"completed_days\":52,\"planned_extra_days\":8}}\n",
+      "shelves.txt": "Ash Wheel rests on the oak racks. Clover Round occupies the pine racks.\n",
+      "labels.md": "Print the batch code under the cheese name on every label.\n"
+    },
+    "expected": { "batch_code": "AW-008", "days_left": 0, "ready": true }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Choose a tee for a disc golf player. First timers always start on WHITE. Returning players use GOLD if their last round took fewer than 60 throws and they had no penalties. All other returning players use BLUE. This player has competed twice and finished the last round in exactly 60 throws with zero penalties. Reply with just the exact label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Disc golf series at Juniper Park.\n",
+      "holes.json": "{\"north\":9,\"south\":9}\n",
+      "parking.txt": "Use the lower car park on league days.\n",
+      "cards.md": "Return signed scorecards to the pavilion after the round.\n"
+    },
+    "expected": "BLUE"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Route a vinyl pressing order. If the artist has yet to approve the test pressing, select WAIT regardless of quantity. Approved orders of 500 records or more go to MAIN and smaller ones to PILOT. For this order of 620 records the artist approved the sleeve design only. The test pressing still awaits approval. Give only the exact label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Production desk for a vinyl pressing plant.\n",
+      "stock.json": "{\"black\":1400,\"amber\":300}\n",
+      "artwork.md": "Use the supplied template for the centre label.\n",
+      "shifts.txt": "The morning shift handles colour changes.\n"
+    },
+    "expected": "WAIT"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Read inspection.txt and classify the model railway fleet using the final inspection. Choose SIDING if fewer than 20 engines run. Otherwise choose EXHIBIT if at least 75% of the running engines have working lights, and WORKSHOP if the share is lower. Return only the exact label.",
+    "inline": false,
+    "source": "inspection.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Model railway club preparations for the winter exhibition.\n",
+      "inspection.txt": "A preliminary check found 16 running engines.\nFinal inspection counted 18 running engines with working lights, 6 running engines with broken lights and 5 engines that would not run.\n",
+      "layouts.json": "{\"valley\":3,\"summit\":2}\n",
+      "scenery.md": "The valley layout has a meadow and a stone bridge.\n"
+    },
+    "expected": "EXHIBIT"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Using the project's orienteering scoring rules and the results for Pine Loop, which award did team Badger earn? Respond with exactly one label from BRONZE, SILVER or GOLD.",
+    "inline": false,
+    "source": "awards.md",
+    "report": "green",
+    "files": {
+      "README.md": "Orienteering results for the two woodland courses.\n",
+      "awards.md": "Each distinct checkpoint visited earns 3 points. Repeat visits earn nothing. Subtract 1 point for each minute late. Award BRONZE below 15 points, SILVER from 15 through 20 and GOLD above 20.\nOn Pine Loop, Badger visited 7 distinct checkpoints, revisited 2 of them and finished 3 minutes late. On Oak Loop, Badger visited 8 distinct checkpoints and finished on time.\n",
+      "courses.json": "{\"Pine Loop\":{\"km\":4},\"Oak Loop\":{\"km\":6}}\n",
+      "teams.txt": "Badger and Kestrel entered both courses. Fox entered only Oak Loop.\n"
+    },
+    "expected": "SILVER"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a notice for diners in 35 to 55 words announcing our new braille menus. Explain that they are available from Monday, tell diners to ask the host for a copy, mention that there is no charge and ask diners to leave the menu on their table when they finish. Return just the notice.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Guest information for Larch Street Cafe.\n",
+      "tables.json": "{\"inside\":14,\"terrace\":6}\n",
+      "specials.txt": "The soup changes daily. The cake selection changes weekly.\n",
+      "bookings.md": "The window tables can be booked for afternoon tea.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The notice contains 35 to 55 words inclusive and announces that braille menus will be available from Monday.",
+      "Directs diners to ask the host for a copy.",
+      "Makes clear that the braille menu is free to use.",
+      "Asks diners to leave the menu on their table when they finish."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "In 40 to 65 words, write an email to parents about the junior fencing tournament. A timing system fault has pushed the first bout back to 11 am. Explain the reason for the delay, give the new start time, confirm that registration still closes at 9 am and ask parents to keep the original entry passes. Send me only the email body.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Junior fencing tournament at Westbank Sports Centre.\n",
+      "categories.json": "{\"foil\":3,\"sabre\":2}\n",
+      "equipment.txt": "Spare masks are available from the club stand.\n",
+      "results.md": "Pool scores appear on the board by the entrance.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The email body contains 40 to 65 words inclusive and explains that a fault in the timing system caused the delay.",
+      "Gives 11 am as the new start time for the first bout.",
+      "Confirms registration still closes at 9 am.",
+      "Asks parents to keep the original entry passes."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Use survey.md to brief the volunteers checking the bee hotels. In 40 to 60 words, say which hotels to visit, what to count, what must stay untouched and where to leave the completed forms. Return only the briefing.",
+    "inline": false,
+    "source": "survey.md",
+    "report": "green",
+    "files": {
+      "README.md": "Volunteer monitoring at the Riverside Pollinator Garden.\n",
+      "survey.md": "The bee hotel survey covers only the hotels beside the herb beds. Count sealed tubes at each hotel. Leave all tubes untouched. Completed forms go in the blue box inside the tool shed.\nThe pond hotels are part of a separate study.\n",
+      "paths.json": "{\"herb_beds\":\"north\",\"pond\":\"west\"}\n",
+      "arrival.txt": "Volunteers meet at the garden entrance. Name badges are on the bench.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The briefing contains 40 to 60 words inclusive and limits the survey to bee hotels beside the herb beds.",
+      "Asks volunteers to count sealed tubes at each hotel.",
+      "Says to leave all tubes untouched.",
+      "Directs volunteers to put completed forms in the blue box inside the tool shed."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "From the project notes, write an announcement for visitors to Sunday's street organ demonstration in 35 to 60 words. Include the new venue, why it changed, the start time and how visitors can request a tune. Return only the announcement.",
+    "inline": false,
+    "source": "weekend.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Street organ weekend at Linden Square. Saturday is a tuning session and Sunday is the public demonstration.\n",
+      "weekend.txt": "Saturday tuning begins at noon in the workshop. Sunday's demonstration moved from the square to the covered arcade because rain is forecast. The demonstration starts at 2:30 pm. To request a tune, visitors can hand a note to the organ grinder.\n",
+      "instruments.md": "The visiting collection includes two barrel organs and a hand cart.\n",
+      "layout.json": "{\"workshop\":\"west wing\",\"arcade\":\"south wing\"}\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The announcement contains 35 to 60 words inclusive and identifies the covered arcade as the new venue for Sunday's demonstration.",
+      "Explains that the forecast of rain prompted the move.",
+      "Gives 2:30 pm as the start time of the demonstration.",
+      "Tells visitors they can request a tune by handing a note to the organ grinder."
+    ]
+  }
+]

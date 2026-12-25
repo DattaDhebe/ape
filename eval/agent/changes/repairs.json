@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Fix subtitle timestamps in captions/cue-time.js. Run the tests and confirm the failure before editing. Apply the signed offset to the cue's start, both in whole milliseconds. Clamp negative results to zero. Return HH:MM:SS.mmm with hours padded to at least two digits and no wrap after 24 hours. Don't change the input. Save the fix and rerun the tests after your last edit.",
+    "files": {
+      "README.md": "The caption desk exports a separate subtitle track for each language.\n",
+      "export/style.json": "{\"align\":\"center\",\"maxLines\":2}\n",
+      "notes/preview.txt": "The web player shows each caption in the lower third.\n",
+      "captions/cue-time.js": "function solve({ start, offset }) {\n  return new Date(start + offset).toISOString().slice(11, 23);\n}"
+    },
+    "file": "captions/cue-time.js",
+    "publicTests": [
+      {"input":{"start":700,"offset":-950},"expected":"00:00:00.000","preserveInput":true},
+      {"input":{"start":65520,"offset":-300},"expected":"00:01:05.220","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":0,"offset":0},"expected":"00:00:00.000","preserveInput":true},
+      {"input":{"start":999,"offset":2},"expected":"00:00:01.001","preserveInput":true},
+      {"input":{"start":3599980,"offset":23},"expected":"01:00:00.003","preserveInput":true},
+      {"input":{"start":86400000,"offset":0},"expected":"24:00:00.000","preserveInput":true},
+      {"input":{"start":86400009,"offset":-10},"expected":"23:59:59.999","preserveInput":true},
+      {"input":{"start":25,"offset":-25},"expected":"00:00:00.000","preserveInput":true},
+      {"input":{"start":360062007,"offset":40},"expected":"100:01:02.047","preserveInput":true},
+      {"input":{"start":45550,"offset":-50000},"expected":"00:00:00.000","preserveInput":true}
+    ],
+    "reference": "function solve({ start, offset }) {\n  const ms = Math.max(0, start + offset);\n  const hours = String(Math.floor(ms / 3600000)).padStart(2, '0');\n  return hours + new Date(ms % 3600000).toISOString().slice(13, 23);\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "We're buying too many bags of potting mix. Fix nursery/mix.js so we pool all the planters' volumes in litres, use loose mix on hand first, then buy the smallest whole number of bags that covers the rest. The volumes and loose amount are nonnegative integers and bagSize is a positive integer in litres. Keep the input unchanged. Save the correction and run the tests after your final edit.",
+    "files": {
+      "README.md": "The nursery uses the same blend for all patio planters.\n",
+      "nursery/mix.js": "function solve({ volumes, loose, bagSize }) {\n  return volumes.reduce((bags, litres) => bags + Math.ceil(litres / bagSize), 0);\n}",
+      "nursery/signs.json": "{\"priceTags\":true,\"colour\":\"green\"}\n",
+      "visits/pickup.txt": "Collect planters at the garden entrance.\n"
+    },
+    "file": "nursery/mix.js",
+    "publicTests": [
+      {"input":{"volumes":[6,7],"loose":3,"bagSize":10},"expected":1,"preserveInput":true},
+      {"input":{"volumes":[10,30],"loose":0,"bagSize":10},"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"volumes":[],"loose":7,"bagSize":5},"expected":0,"preserveInput":true},
+      {"input":{"volumes":[9],"loose":9,"bagSize":4},"expected":0,"preserveInput":true},
+      {"input":{"volumes":[3,5],"loose":11,"bagSize":2},"expected":0,"preserveInput":true},
+      {"input":{"volumes":[3,3,4],"loose":0,"bagSize":5},"expected":2,"preserveInput":true},
+      {"input":{"volumes":[0,10,0,12],"loose":1,"bagSize":10},"expected":3,"preserveInput":true},
+      {"input":{"volumes":[4,17],"loose":5,"bagSize":1},"expected":16,"preserveInput":true},
+      {"input":{"volumes":[17],"loose":0,"bagSize":8},"expected":3,"preserveInput":true},
+      {"input":{"volumes":[28,0,6,2],"loose":35,"bagSize":25},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve({ volumes, loose, bagSize }) {\n  const litres = volumes.reduce((sum, amount) => sum + amount, 0);\n  return Math.ceil(Math.max(0, litres - loose) / bagSize);\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "The bracelet maker merges separated blocks of the same colour. Run the tests to see the failure before editing patterns/beads.js. Return one {colour, count} for each consecutive group of identical bead colours, including single beads. Keep the order, compare the colour names exactly and return an empty array for no beads. Leave the input intact. Save your fix and run the tests again after the last change.",
+    "files": {
+      "README.md": "Each pattern lists beads from the clasp to the loose end of the strand.\n",
+      "patterns/cord.json": "{\"lengthCm\":22,\"material\":\"linen\"}\n",
+      "patterns/beads.js": "function solve(beads) {\n  const counts = new Map();\n  for (const colour of beads) counts.set(colour, (counts.get(colour) || 0) + 1);\n  return [...counts].map(([colour, count]) => ({ colour, count }));\n}",
+      "notes/tools.txt": "Round pliers are stored in the workbench drawer.\n"
+    },
+    "file": "patterns/beads.js",
+    "publicTests": [
+      {"input":["red","red","blue","red"],"expected":[{"colour":"red","count":2},{"colour":"blue","count":1},{"colour":"red","count":1}],"preserveInput":true},
+      {"input":["gold","gold","ink"],"expected":[{"colour":"gold","count":2},{"colour":"ink","count":1}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["opal"],"expected":[{"colour":"opal","count":1}],"preserveInput":true},
+      {"input":["tan","tan","tan"],"expected":[{"colour":"tan","count":3}],"preserveInput":true},
+      {"input":["Teal","teal","Teal"],"expected":[{"colour":"Teal","count":1},{"colour":"teal","count":1},{"colour":"Teal","count":1}],"preserveInput":true},
+      {"input":["a","b","a","b"],"expected":[{"colour":"a","count":1},{"colour":"b","count":1},{"colour":"a","count":1},{"colour":"b","count":1}],"preserveInput":true},
+      {"input":["ice blue","ice blue","ice","ice blue","ice blue"],"expected":[{"colour":"ice blue","count":2},{"colour":"ice","count":1},{"colour":"ice blue","count":2}],"preserveInput":true},
+      {"input":["pink","amber","amber","amber","pink","pink"],"expected":[{"colour":"pink","count":1},{"colour":"amber","count":3},{"colour":"pink","count":2}],"preserveInput":true},
+      {"input":["lilac","lime","blue","blue"],"expected":[{"colour":"lilac","count":1},{"colour":"lime","count":1},{"colour":"blue","count":2}],"preserveInput":true}
+    ],
+    "reference": "function solve(beads) {\n  const groups = [];\n  for (const colour of beads) {\n    const previous = groups.at(-1);\n    if (previous && previous.colour === colour) previous.count++;\n    else groups.push({ colour, count: 1 });\n  }\n  return groups;\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our stencil planner rejects designs that fit sideways. Fix solve to return whether a rectangular design fits on a sheet after reserving the same margin along all four edges. A quarter turn is allowed, scaling is not. An exact fit is fine. Sizes are positive whole millimetres and the margin can be zero. Keep the input unchanged. Save the fix and run the tests after your final change.",
+    "files": {
+      "README.md": "The studio uses reusable plastic stencils for window lettering.\n",
+      "designs/ink.json": "{\"finish\":\"matte\",\"colour\":\"navy\"}\n",
+      "notes/cleaning.txt": "Return washed stencils to the drying rack.\n",
+      "stencils/fit.js": "function solve({ width, height, sheetWidth, sheetHeight, margin }) {\n  return width + margin <= sheetWidth && height + margin <= sheetHeight;\n}"
+    },
+    "file": "stencils/fit.js",
+    "publicTests": [
+      {"input":{"width":9,"height":4,"sheetWidth":6,"sheetHeight":11,"margin":1},"expected":true,"preserveInput":true},
+      {"input":{"width":5,"height":4,"sheetWidth":10,"sheetHeight":8,"margin":1},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"width":10,"height":8,"sheetWidth":10,"sheetHeight":8,"margin":0},"expected":true,"preserveInput":true},
+      {"input":{"width":9,"height":9,"sheetWidth":10,"sheetHeight":10,"margin":1},"expected":false,"preserveInput":true},
+      {"input":{"width":1,"height":1,"sheetWidth":4,"sheetHeight":8,"margin":2},"expected":false,"preserveInput":true},
+      {"input":{"width":7,"height":13,"sheetWidth":13,"sheetHeight":7,"margin":0},"expected":true,"preserveInput":true},
+      {"input":{"width":12,"height":3,"sheetWidth":8,"sheetHeight":13,"margin":1},"expected":false,"preserveInput":true},
+      {"input":{"width":4,"height":9,"sheetWidth":10,"sheetHeight":16,"margin":3},"expected":true,"preserveInput":true},
+      {"input":{"width":7,"height":6,"sheetWidth":10,"sheetHeight":11,"margin":2},"expected":true,"preserveInput":true},
+      {"input":{"width":5,"height":5,"sheetWidth":3,"sheetHeight":20,"margin":0},"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve({ width, height, sheetWidth, sheetHeight, margin }) {\n  const w = sheetWidth - 2 * margin;\n  const h = sheetHeight - 2 * margin;\n  return (width <= w && height <= h) || (width <= h && height <= w);\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "The sound desk shows a cable on two sockets after we move it. Run the tests to confirm the failure before changing anything. Start with an empty panel and process the connections in order. Each connection frees that cable's old socket and unplugs any cable already on the new socket. Return the final cable names by socket number from 1 to size, with null for empty sockets. Keep the input intact. Save the fix and rerun the tests after your final edit.",
+    "files": {
+      "sound/panel.js": "function solve({ size, connections }) {\n  const panel = Array(size).fill(null);\n  for (const { cable, socket } of connections) panel[socket - 1] = cable;\n  return panel;\n}",
+      "README.md": "The stage crew connects labelled cables to numbered sockets during the sound check.\n",
+      "config/monitor.json": "{\"mix\":\"stereo\",\"level\":4}\n",
+      "notes/stage.txt": "Set out two microphone stands beside the keyboard.\n"
+    },
+    "file": "sound/panel.js",
+    "publicTests": [
+      {"input":{"size":3,"connections":[{"cable":"A","socket":1},{"cable":"B","socket":2},{"cable":"A","socket":3}]},"expected":[null,"B","A"],"preserveInput":true},
+      {"input":{"size":2,"connections":[{"cable":"C","socket":2},{"cable":"D","socket":2}]},"expected":[null,"D"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"size":3,"connections":[]},"expected":[null,null,null],"preserveInput":true},
+      {"input":{"size":1,"connections":[{"cable":"E","socket":1},{"cable":"E","socket":1}]},"expected":["E"],"preserveInput":true},
+      {"input":{"size":4,"connections":[{"cable":"R","socket":4},{"cable":"R","socket":2},{"cable":"R","socket":1}]},"expected":["R",null,null,null],"preserveInput":true},
+      {"input":{"size":3,"connections":[{"cable":"A","socket":1},{"cable":"B","socket":2},{"cable":"B","socket":1},{"cable":"A","socket":3}]},"expected":["B",null,"A"],"preserveInput":true},
+      {"input":{"size":2,"connections":[{"cable":"Red","socket":1},{"cable":"red","socket":2},{"cable":"Red","socket":2}]},"expected":[null,"Red"],"preserveInput":true},
+      {"input":{"size":3,"connections":[{"cable":"X","socket":2},{"cable":"Y","socket":2},{"cable":"X","socket":1},{"cable":"X","socket":3}]},"expected":[null,"Y","X"],"preserveInput":true},
+      {"input":{"size":4,"connections":[{"cable":"A","socket":3},{"cable":"B","socket":1},{"cable":"C","socket":4},{"cable":"B","socket":4},{"cable":"C","socket":3},{"cable":"A","socket":1}]},"expected":["A",null,"C","B"],"preserveInput":true},
+      {"input":{"size":3,"connections":[{"cable":"Q","socket":1},{"cable":"Q","socket":2},{"cable":"Q","socket":3},{"cable":"Q","socket":2},{"cable":"Q","socket":2}]},"expected":[null,"Q",null],"preserveInput":true}
+    ],
+    "reference": "function solve({ size, connections }) {\n  const panel = Array(size).fill(null);\n  for (const { cable, socket } of connections) {\n    const old = panel.indexOf(cable);\n    if (old !== -1) panel[old] = null;\n    panel[socket - 1] = cable;\n  }\n  return panel;\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Fix the star club's telescope shortlist. Drop cloudy observations, then keep just the highest numeric score for each target. Keep the earlier observation in the input for a tie. Return up to limit observation IDs ranked by descending score, breaking ties by the input order of the chosen observations. Limit can be zero. Leave the original data alone. Save the fix and run the tests after your last edit.",
+    "files": {
+      "README.md": "The star club selects telescope images to show at its weekly open house.\n",
+      "sky/shortlist.js": "function solve({ observations, limit }) {\n  return observations.filter(row => !row.cloudy)\n    .sort((a, b) => b.score - a.score)\n    .slice(0, limit)\n    .map(row => row.id);\n}",
+      "sky/camera.json": "{\"exposureSeconds\":15,\"filter\":\"blue\"}\n",
+      "visits/notice.txt": "The viewing terrace opens at dusk.\n"
+    },
+    "file": "sky/shortlist.js",
+    "publicTests": [
+      {"input":{"observations":[{"id":"p1","target":"M5","score":8,"cloudy":false},{"id":"p2","target":"M5","score":9,"cloudy":false},{"id":"p3","target":"M3","score":5,"cloudy":false}],"limit":2},"expected":["p2","p3"],"preserveInput":true},
+      {"input":{"observations":[{"id":"q1","target":"M2","score":7,"cloudy":true},{"id":"q2","target":"M6","score":3,"cloudy":false}],"limit":1},"expected":["q2"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"observations":[],"limit":3},"expected":[],"preserveInput":true},
+      {"input":{"observations":[{"id":"d1","target":"M5","score":3,"cloudy":false}],"limit":0},"expected":[],"preserveInput":true},
+      {"input":{"observations":[{"id":"e1","target":"M5","score":5,"cloudy":true},{"id":"e2","target":"M5","score":7,"cloudy":true}],"limit":3},"expected":[],"preserveInput":true},
+      {"input":{"observations":[{"id":"z9","target":"M4","score":8,"cloudy":false},{"id":"a1","target":"M4","score":8,"cloudy":false},{"id":"b2","target":"M3","score":8,"cloudy":false}],"limit":4},"expected":["z9","b2"],"preserveInput":true},
+      {"input":{"observations":[{"id":"x1","target":"M1","score":2,"cloudy":false},{"id":"x2","target":"M2","score":9,"cloudy":false},{"id":"x3","target":"M1","score":9,"cloudy":false},{"id":"x4","target":"M3","score":9,"cloudy":false}],"limit":3},"expected":["x2","x3","x4"],"preserveInput":true},
+      {"input":{"observations":[{"id":"v1","target":"M3","score":9,"cloudy":false},{"id":"v2","target":"M8","score":10,"cloudy":false},{"id":"v3","target":"M8","score":6,"cloudy":false}],"limit":1},"expected":["v2"],"preserveInput":true},
+      {"input":{"observations":[{"id":"n1","target":"M9","score":10,"cloudy":true},{"id":"n2","target":"M9","score":0,"cloudy":false},{"id":"n3","target":"M1","score":1,"cloudy":false}],"limit":4},"expected":["n3","n2"],"preserveInput":true},
+      {"input":{"observations":[{"id":"r1","target":"M2","score":7,"cloudy":false},{"id":"r2","target":"M2","score":8,"cloudy":false},{"id":"r3","target":"M7","score":8,"cloudy":true},{"id":"r4","target":"M7","score":5,"cloudy":false},{"id":"r5","target":"M3","score":9,"cloudy":false},{"id":"r6","target":"M3","score":9,"cloudy":false}],"limit":3},"expected":["r5","r2","r4"],"preserveInput":true}
+    ],
+    "reference": "function solve({ observations, limit }) {\n  const ranked = observations.filter(row => !row.cloudy).sort((a, b) => b.score - a.score);\n  const best = new Map();\n  for (const row of ranked) {\n    if (!best.has(row.target)) best.set(row.target, row.id);\n  }\n  return [...best.values()].slice(0, limit);\n}"
+  }
+]

@@ -6,6 +6,7 @@ import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { listingPreview } from '../profiles/listing.mjs';
 import { pairedChecks } from '../profiles/paired-checks.mjs';
+import { checkChanges } from '../profiles/check-changes.mjs';
 import { repairTurn } from '../profiles/repair-turn.mjs';
 
 const target = 'reminders.json';
@@ -55,7 +56,9 @@ function project() {
   }
   const exampleCheck = () => ({ counts: check(), failedCase:
     settings.minutes !== 15 ? 1 : settings.repeats !== 3 ? 2 : null });
-  return { read, check, exampleCheck, run };
+  const observations = (counts = check()) => ({ counts,
+    publicPasses: String(Number(settings.minutes === 15)) + Number(settings.repeats === 3) });
+  return { read, check, exampleCheck, observations, run };
 }
 
 export function practice(enabled, recovery = false, example = false) {
@@ -63,8 +66,13 @@ export function practice(enabled, recovery = false, example = false) {
 }
 
 function practiceMode(mode, enabled) {
-  const { check, exampleCheck, run } = project();
-  const feedback = mode === 'pair' ? pairedChecks({ approved: enabled, target, check }) :
+  const { check, exampleCheck, observations, run } = project();
+  const changes = mode === 'changes' && checkChanges({
+    approved: enabled, target, check: observations, shareExamples: true,
+    publicCases: '[{"input":"minutes","expected":15},{"input":"repeats","expected":3}]',
+  });
+  const feedback = changes ? { ...changes, tested: counts => changes.tested(observations(counts)) } :
+    mode === 'pair' ? pairedChecks({ approved: enabled, target, check }) :
     mode === 'example' ? repairTurn({
     mode,
     target, approved: enabled, shareExamples: true,
@@ -95,6 +103,7 @@ export function listingPractice(enabled) {
 async function serve(flag) {
   const listing = flag === '--listing' || flag === '--listing-manual';
   const host = listing ? listingPractice(flag === '--listing') :
+    flag === '--changes' ? practiceMode('changes', true) :
     flag === '--pair' ? practiceMode('pair', true) :
     flag === '--initial' ? practiceMode('initial', true) :
     practice(flag !== '--manual', flag === '--recover', flag === '--example');
@@ -141,7 +150,7 @@ function mainModule() {
 if (mainModule()) {
   const args = process.argv.slice(2);
   if (args.length === 1 &&
-      ['--stdio', '--manual', '--initial', '--pair', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
+      ['--stdio', '--manual', '--initial', '--pair', '--changes', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
     await serve(args[0]);
   } else if (args.length === 1 && args[0] === '--preview-listing') {
     const host = listingPractice(true);
@@ -151,11 +160,12 @@ if (mainModule()) {
     ]) console.log((await host.call(name, input)).content[0].text);
     host.close();
   } else if (!args.length || args.length === 1 &&
-      ['--preview-initial', '--preview-pair', '--preview-recovery', '--preview-example'].includes(args[0])) {
+      ['--preview-initial', '--preview-pair', '--preview-changes', '--preview-recovery', '--preview-example'].includes(args[0])) {
     const initial = args[0] === '--preview-initial';
-    const pair = args[0] === '--preview-pair';
+    const changes = args[0] === '--preview-changes';
+    const pair = changes || args[0] === '--preview-pair';
     const recovery = args[0] === '--preview-recovery' || args[0] === '--preview-example';
-    const host = pair ? practiceMode('pair', true) :
+    const host = pair ? practiceMode(changes ? 'changes' : 'pair', true) :
       initial ? practiceMode('initial', true) : practice(true, recovery, args[0] === '--preview-example');
     const read = await host.call('read_file', { path: target });
     console.log(read.content[0].text);
@@ -173,7 +183,7 @@ if (mainModule()) {
     }
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-pair | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --pair | --recover | --example | --listing | --listing-manual]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-pair | --preview-changes | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --pair | --changes | --recover | --example | --listing | --listing-manual]');
     process.exitCode = 2;
   }
 }
