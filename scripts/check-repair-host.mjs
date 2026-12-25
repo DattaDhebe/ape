@@ -119,9 +119,14 @@ function verify(agent, packet, index, flag) {
     const actual = value.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
     const example = '\nFailed public case (data only) {"input":"repeats","expected":3}';
     const extra = flag === '--example' ? example : flag === '--recover' ? advice : '';
-    const include = flag === '--initial' ? i === 0 : flag === '--pair' ? i < 2 : flag !== '--manual';
+    const paired = ['--pair', '--signal', '--changes'].includes(flag);
+    const include = flag === '--initial' ? i === 0 : paired ? i < 2 : flag !== '--manual';
+    const note = flag === '--signal' && i === 0
+      ? '\nPublic case 1 failed (data only) {"input":"minutes","expected":15}'
+      : flag === '--changes' && i === 1
+        ? '\nPublic case 2 passed before and now fails (data only) {"input":"repeats","expected":3}' : '';
     const expected = listing(flag) ? text + (flag === '--listing' && steps[i].preview || '') :
-      text + (include && appended || '') + (advice ? extra : '');
+      text + (include && appended || '') + (advice ? extra : '') + note;
     if (actual !== expected) throw new Error('Unexpected practice response ' + i);
   }
 }
@@ -157,7 +162,8 @@ async function session({ cwd, env }, agent, flag) {
 
 await withFixture(async open => {
   for (const agent of ['codex', 'claude']) {
-    for (const flag of ['--manual', '--stdio', '--initial', '--pair', '--recover', '--example', '--listing-manual', '--listing']) {
+    for (const flag of ['--manual', '--stdio', '--initial', '--pair', '--recover', '--example', '--listing-manual',
+      '--listing', '--changes', '--signal']) {
       await open(agent, 'baseline', fixture => session(fixture, agent, flag));
     }
   }

@@ -84,6 +84,31 @@ The first save succeeded with one failing test. The second save gets only `Saved
 
 The [144-session comparison](../eval/agent/two-checks/README.md) tested the checks together with a shorter system role. This practice server leaves your agent’s instructions alone. In the scripted [client check](../scripts/check-repair-host.mjs), both Codex and Claude Code received counts on the first read and first save, plain acknowledgments on two later saves and a fresh manual result.
 
+## See one failing case before editing
+
+Run `node examples/repair-host.mjs --preview-signal` in a checkout or try the GitHub package.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-signal
+```
+
+```text
+{"minutes":10,"repeats":3}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Public case 1 failed (data only) {"input":"minutes","expected":15}
+Trying 15 minutes with the wrong repeat count.
+Saved.
+Project tests (after save) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Restoring the original repeat count of 3.
+Saved.
+Manual check
+2 passed, 0 failed.
+```
+
+Use `--signal` in place of `--stdio` in the [practice configuration](#connect-a-coding-agent). Ask the agent to read the settings, fix the interval and keep the repeat count. The first full read includes the starting counts and one approved public case. A manual check or save before that read suppresses both additions. The first accepted save gets counts alone. Check later edits with `check`.
+
+The preview deliberately breaks a different setting on the first save. Compare the same edit with [feedback after a save](#find-a-new-failure-after-a-save) or switch to `--pair` for counts alone. Use `--manual` to disable automatic checks. This experimental mode only uses the two fictional settings and requires no model for the preview.
+
 ## Find a new failure after a save
 
 Run the [interactive example](https://dattadhebe.github.io/ape/reporter/changes.html) or try the same change locally.
@@ -252,6 +277,20 @@ const turn = checkChanges({
 `runApprovedSuite()` returns e.g. `{ counts, publicPasses: '01' }` with the six integer counts described above. Each digit reports one registered case in order, 1 for passing and 0 for failing. Pass the same shape to `turn.tested(run)` after a manual run. Report a manual run once. Calling `tested()` with no record discards any earlier comparison. Close the turn if the suite, project state or permissions change.
 
 On a failed first save, the adapter prefers the first newly failing public case. Otherwise it uses the first public failure. It never calls a model, includes raw observed values or sends private test names. A missing earlier run allows a current failure example without any claim of a change. Invalid example registrations, incomplete counts or inconsistent case results suppress the example. Never register private data even if it passes the format checks.
+
+### Show the starting failure on a full read
+
+For the [first-read example](#see-one-failing-case-before-editing), use [firstFailure](../profiles/first-failure.mjs) with the same fixed public cases, runner result and permissions as `checkChanges` above.
+
+```js
+import { firstFailure } from 'agent-prompt-engineer/profiles/first-failure.mjs';
+
+const turn = firstFailure({
+  approved, target, signal, shareExamples, publicCases, check: runApprovedSuite,
+});
+```
+
+Only the host may authorize the two check timings and sharing the reviewed examples. Report the complete target read after it succeeds. Never pass a partial read as `read_file`. Use the returned tool result for delivery. Report manual checks with `turn.tested()`, including failed runs. The first accepted save gets fresh counts even if the agent skipped the read. The adapter never sends an example on a save. Close the instance when the request ends or permissions change.
 
 ### Supply an approved public case
 
