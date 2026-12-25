@@ -43,6 +43,18 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 
 </details>
 
+### Reduce the size of long project guides
+
+If your root guide includes optional background for several packages, [preview folder guides](https://dattadhebe.github.io/ape/scope/). This experimental setup for Codex and Claude Code replaces ordinary setup. Keep all required rules at the root. Mark only optional sections with the [example headings](eval/agent/scoped/README.md#try-it-in-a-trusted-project), then preview from the Git root.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape scope --agent both
+```
+
+Choose `codex` or `claude` for one guide. Review the moves and add `--yes` to apply. Start a fresh session in the package you are changing. Other packages have lookup paths in the root guide. Naming another folder in a request did not load its reference at startup.
+
+Across [144 fresh openings](eval/agent/scoped/README.md), the combined message and tool text used 10.66% fewer tokens in Codex and 27.25% fewer in Claude Code under a common reference tokenizer. The test stopped before the model answered. Accuracy and cost per completed task remain unmeasured for this feature.
+
 ### Try it on a tiny project
 
 [Codex](https://dattadhebe.github.io/ape/#start/codex) · [Claude Code](https://dattadhebe.github.io/ape/#start/claude) · [Cursor](https://dattadhebe.github.io/ape/#start/cursor) · [Other agents](https://dattadhebe.github.io/ape/#start) · [Inspect the exercise](examples/save-button)

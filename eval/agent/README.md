@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Loading optional references by starting folder
+
+In [144 native openings](scoped/README.md) with a five-package handbook, both clients kept the shared policy and original request. Each received 28 optional reference copies across 36 scoped launches, down from 180. A common tokenizer counted 10.66% less opening text including tool definitions in Codex and 27.25% less in Claude Code. The local endpoint rejected each request before generation. Costs and first-attempt accuracy are unknown. [Explore the guide layout](https://dattadhebe.github.io/ape/scope/).
+
 ## Running one check on the first source read
 
 In [144 matched sessions](initial/README.md), both clients received all six required starting failures with one automatic check per repair. Codex stayed at 0 of 12 verified repairs. Claude Code rose from 0 to 2 of 12, both on the same project. Both baselines had zero passes and Claude Code also had two unmetered calls. Repair savings are undefined. [Explore the individual outcomes, repeat results and test fees](https://dattadhebe.github.io/ape/reporter/initial.html).

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Project guides by folder · Agent Prompt Engineer</title>
+  <meta name="description" content="Explore which project rules and optional references load when Codex or Claude Code starts in a folder. Compare guide sizes and preview APE’s optional setup.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#setup">Preview setup</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/scoped">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Which guides load at startup?</h1>
+  <p class="lead">Choose a starting folder in Juniper Yard, a fictional project. APE keeps shared rules at the root and moves each optional reference you mark into its own folder.</p>
+  <p id="fallback">Enable JavaScript to explore the example. The preview runs offline and leaves your files untouched.</p>
+  <section class="panel" id="demo" aria-labelledby="example" hidden>
+    <div class="row">
+      <h2 id="example">New session</h2>
+      <div class="filters">
+        <label>Client
+          <select id="client">
+            <option value="codex">Codex</option>
+            <option value="claude">Claude Code</option>
+          </select>
+        </label>
+        <label>Starting folder
+          <select id="folder"><option value="">Git root</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="comparison">
+      <div class="sizes">
+        <h3>Guide size at startup</h3>
+        <div role="status" aria-atomic="true">
+          <div class="row"><span>Original guide</span><strong id="before"></strong></div>
+          <progress id="full" aria-hidden="true"></progress>
+          <div class="row"><span>Scoped guides</span><strong id="after"></strong></div>
+          <progress id="scoped" aria-hidden="true"></progress>
+          <p id="breakdown"></p>
+        </div>
+        <p>The original includes all five references. The scoped root includes the shared rules, five lookup lines and APE’s coding rule.</p>
+        <p>These are UTF-8 file sizes. They exclude other session input and later reads. They cannot establish token usage, cost or accuracy.</p>
+      </div>
+      <div>
+        <h3>Files after setup</h3>
+        <ul id="files"></ul>
+      </div>
+    </div>
+    <p class="notice"><strong>Working across packages?</strong> Naming another package in a request leaves the startup guides unchanged. Ask the agent to read <code id="other"></code> from the Git root if it needs that reference.</p>
+    <details>
+      <summary>Read shared rules, lookup lines and the coding rule in <span id="root-file"></span></summary>
+      <pre id="root-text"></pre>
+    </details>
+    <details id="local">
+      <summary>Read the optional reference in <span id="local-file"></span></summary>
+      <pre id="local-text"></pre>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="results">
+    <h2 id="results">How much smaller was the opening request?</h2>
+    <p>Across 144 fresh sessions, each client received all shared rules and the original request. We counted message text and tool definitions with the same reference tokenizer (<code>o200k_base</code>) on both clients.</p>
+    <div class="results">
+      <p><strong>Codex · 10.66% less</strong><br>359,022 → 320,746 reference tokens</p>
+      <p><strong>Claude Code · 27.25% less</strong><br>135,264 → 98,406 reference tokens</p>
+    </div>
+    <p>Each total covers 18 requests repeated twice. These are fixed results for this handbook. A local endpoint stopped before generation. Actual billing, extra reads and answer accuracy remain unknown. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/scoped">Review the trial results ↗</a></p>
+  </section>
+  <section class="panel" id="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Preview folder guides in your project</h2>
+    <p>This experimental setup is opt-in. Start in a trusted Git root without an existing APE installation. Keep mandatory instructions and anything needed across packages in the root guide.</p>
+    <ol>
+      <li><strong>Mark only optional background.</strong> In your existing <code id="guide">AGENTS.md</code>, wrap a self-contained reference like this. The folder must exist and have no guide for that client.
+        <pre id="marker">## Optional reference (./packages/shop)
+The shop catalog lists prices in minor currency units.
+## End optional reference</pre>
+      </li>
+      <li><strong>Preview the moves.</strong> This command lists the files and sizes without changing your guides.
+        <code class="command" id="preview">npx --ignore-scripts DattaDhebe/ape scope --agent codex</code>
+      </li>
+      <li><strong>Review every move.</strong> Append <code>--yes</code> to apply, then replace it with <code>--check</code> to verify the files. Start a fresh session in the relevant folder and check which guides the client loaded. Keep the guides and <code>.ape-scope.json</code> together.</li>
+    </ol>
+    <details>
+      <summary>Undo the setup</summary>
+      <p>Preview the restore from the Git root before switching to ordinary setup. Append <code>--yes</code> to restore the original guide and remove the generated files. Later edits block automatic undo.</p>
+      <code class="command">npx --ignore-scripts DattaDhebe/ape scope --undo</code>
+    </details>
+  </section>
+</main>
+</body>
+</html>

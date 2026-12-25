@@ -118,6 +118,21 @@ try {
   }
   run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
+  {
+    const project = await mkdtemp(join(dir, 'scope-'));
+    execFileSync('git', ['init', '--quiet', '--template=', '--initial-branch=main'], { cwd: project, windowsHide: true });
+    const guide = 'Keep every ID.\n\n## Optional reference (./shop)\nSample cat collar.\n## End optional reference';
+    await mkdir(join(project, 'shop'));
+    await writeFile(join(project, 'AGENTS.md'), guide);
+    const scope = (...args) => run('scope', '--target', project, '--agent', 'codex', ...args);
+    assert.match(scope(), /Preview only/);
+    scope('--yes');
+    scope('--check');
+    assert.equal(await readFile(join(project, 'shop', 'AGENTS.md'), 'utf8'), guide.slice(guide.indexOf('##')) + '\n');
+    scope('--undo', '--yes');
+    assert.equal(await readFile(join(project, 'AGENTS.md'), 'utf8'), guide);
+    assert.deepEqual(await readdir(join(project, 'shop')), []);
+  }
   const nested = await mkdtemp(join(dir, 'nested-'));
   await mkdir(join(nested, '.git', 'objects'), { recursive: true });
   await writeFile(join(nested, '.git', 'HEAD'), 'ref: refs/heads/main\n');
