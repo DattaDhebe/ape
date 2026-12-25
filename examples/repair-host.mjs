@@ -5,6 +5,7 @@ import { createInterface } from 'node:readline';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { listingPreview } from '../profiles/listing.mjs';
+import { pairedChecks } from '../profiles/paired-checks.mjs';
 import { repairTurn } from '../profiles/repair-turn.mjs';
 
 const target = 'reminders.json';
@@ -63,7 +64,8 @@ export function practice(enabled, recovery = false, example = false) {
 
 function practiceMode(mode, enabled) {
   const { check, exampleCheck, run } = project();
-  const feedback = mode === 'example' ? repairTurn({
+  const feedback = mode === 'pair' ? pairedChecks({ approved: enabled, target, check }) :
+    mode === 'example' ? repairTurn({
     mode,
     target, approved: enabled, shareExamples: true,
     examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
@@ -93,6 +95,7 @@ export function listingPractice(enabled) {
 async function serve(flag) {
   const listing = flag === '--listing' || flag === '--listing-manual';
   const host = listing ? listingPractice(flag === '--listing') :
+    flag === '--pair' ? practiceMode('pair', true) :
     flag === '--initial' ? practiceMode('initial', true) :
     practice(flag !== '--manual', flag === '--recover', flag === '--example');
   const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
@@ -138,7 +141,7 @@ function mainModule() {
 if (mainModule()) {
   const args = process.argv.slice(2);
   if (args.length === 1 &&
-      ['--stdio', '--manual', '--initial', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
+      ['--stdio', '--manual', '--initial', '--pair', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
     await serve(args[0]);
   } else if (args.length === 1 && args[0] === '--preview-listing') {
     const host = listingPractice(true);
@@ -148,13 +151,15 @@ if (mainModule()) {
     ]) console.log((await host.call(name, input)).content[0].text);
     host.close();
   } else if (!args.length || args.length === 1 &&
-      ['--preview-initial', '--preview-recovery', '--preview-example'].includes(args[0])) {
+      ['--preview-initial', '--preview-pair', '--preview-recovery', '--preview-example'].includes(args[0])) {
     const initial = args[0] === '--preview-initial';
+    const pair = args[0] === '--preview-pair';
     const recovery = args[0] === '--preview-recovery' || args[0] === '--preview-example';
-    const host = initial ? practiceMode('initial', true) : practice(true, recovery, args[0] === '--preview-example');
+    const host = pair ? practiceMode('pair', true) :
+      initial ? practiceMode('initial', true) : practice(true, recovery, args[0] === '--preview-example');
     const read = await host.call('read_file', { path: target });
     console.log(read.content[0].text);
-    if (recovery) {
+    if (recovery || pair) {
       console.log('Trying 15 minutes with the wrong repeat count.');
       const wrong = await host.call('write_file', { path: target, content: '{"minutes":15,"repeats":2}' });
       console.log(wrong.content[0].text);
@@ -162,13 +167,13 @@ if (mainModule()) {
     }
     const saved = await host.call('write_file', { path: target, content: '{"minutes":15,"repeats":3}' });
     console.log(saved.content[0].text);
-    if (initial) {
+    if (initial || pair) {
       console.log('Manual check');
       console.log((await host.call('check')).content[0].text);
     }
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --recover | --example | --listing | --listing-manual]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-pair | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --pair | --recover | --example | --listing | --listing-manual]');
     process.exitCode = 2;
   }
 }

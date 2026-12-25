@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "Fix the CSV export in src/manifest-row.js. Run the tests and confirm the failure before editing. Turn the array of strings, numbers, booleans and nulls into one comma-separated row with no line ending. Use an empty field for null. Quote only fields containing a comma, double quote, CR or LF, and double any embedded quotes. Keep whitespace and the original array intact. Save the fix and rerun the tests after your last edit.",
+    "files": {
+      "README.md": "The shipping desk exports one manifest per pickup. Labels use a separate printer queue.\n",
+      "config/manifest.json": "{\"columns\":[\"parcel\",\"destination\",\"instructions\",\"weight\",\"signed\"]}\n",
+      "notes/carrier.txt": "The afternoon van collects from the west gate.\n",
+      "src/manifest-row.js": "function solve(fields) {\n  return fields.map(value => {\n    const text = String(value || '');\n    return text.includes(',') ? '\"' + text + '\"' : text;\n  }).join(',');\n}"
+    },
+    "file": "src/manifest-row.js",
+    "publicTests": [
+      {"input":["M42","Pier 3","Use \"East\" gate",0,false],"expected":"M42,Pier 3,\"Use \"\"East\"\" gate\",0,false","preserveInput":true},
+      {"input":["K60","York, PA",null,4,true],"expected":"K60,\"York, PA\",,4,true","preserveInput":true}
+    ],
+    "tests": [
+      {"input":["first\nsecond","A\rB","C\r\nD"],"expected":"\"first\nsecond\",\"A\rB\",\"C\r\nD\"","preserveInput":true},
+      {"input":[null,"",null],"expected":",,","preserveInput":true},
+      {"input":[false,true,0,-1,0.375],"expected":"false,true,0,-1,0.375","preserveInput":true},
+      {"input":["\"","12\" by 6\"","Hold, \"urgent\""],"expected":"\"\"\"\",\"12\"\" by 6\"\"\",\"Hold, \"\"urgent\"\"\"","preserveInput":true},
+      {"input":["  Camden ","  ","\tDock\t","A;B"],"expected":"  Camden ,  ,\tDock\t,A;B","preserveInput":true},
+      {"input":["5, Quai Nord","Dock,\nBay 2",""],"expected":"\"5, Quai Nord\",\"Dock,\nBay 2\",","preserveInput":true},
+      {"input":["","Café Azul",null,"false"],"expected":",Café Azul,,false","preserveInput":true},
+      {"input":[],"expected":"","preserveInput":true}
+    ],
+    "reference": "function solve(fields) {\n  return fields.map(value => {\n    const text = String(value ?? '');\n    return /[,\"\\r\\n]/.test(text) ? '\"' + text.replaceAll('\"', '\"\"') + '\"' : text;\n  }).join(',');\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Our billing date slips into the next month on short months. In billing/charge-date.js, have solve take a month (YYYY-MM) and a customer's usual day (1–31) and return the charge date as YYYY-MM-DD. Use the month's last day when that day doesn't exist. Keep the input unchanged. Save the correction and run the tests after your final edit.",
+    "files": {
+      "README.md": "Subscriptions have one charge per billing month. Receipts are generated overnight.\n",
+      "billing/charge-date.js": "function solve({ month, day }) {\n  const date = new Date(month + '-01T00:00:00Z');\n  date.setUTCDate(day);\n  return date.toISOString().slice(0, 10);\n}",
+      "billing/receipt.json": "{\"currency\":\"EUR\",\"showBalance\":true}\n",
+      "docs/reminders.txt": "Use the account email for the renewal reminder.\n"
+    },
+    "file": "billing/charge-date.js",
+    "publicTests": [
+      {"input":{"month":"2025-04","day":31},"expected":"2025-04-30","preserveInput":true},
+      {"input":{"month":"2025-03","day":15},"expected":"2025-03-15","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"month":"2024-02","day":31},"expected":"2024-02-29","preserveInput":true},
+      {"input":{"month":"2025-02","day":29},"expected":"2025-02-28","preserveInput":true},
+      {"input":{"month":"2026-09","day":31},"expected":"2026-09-30","preserveInput":true},
+      {"input":{"month":"2027-01","day":1},"expected":"2027-01-01","preserveInput":true},
+      {"input":{"month":"2028-02","day":29},"expected":"2028-02-29","preserveInput":true},
+      {"input":{"month":"2029-12","day":31},"expected":"2029-12-31","preserveInput":true},
+      {"input":{"month":"2030-11","day":30},"expected":"2030-11-30","preserveInput":true},
+      {"input":{"month":"2031-07","day":7},"expected":"2031-07-07","preserveInput":true}
+    ],
+    "reference": "function solve({ month, day }) {\n  const date = new Date(month + '-01T00:00:00Z');\n  date.setUTCMonth(date.getUTCMonth() + 1, 0);\n  date.setUTCDate(Math.min(day, date.getUTCDate()));\n  return date.toISOString().slice(0, 10);\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "The print dialog shows repeated pages and puts page 12 ahead of 3. Confirm the failure by running the tests before editing ui/page-list.js. Format the positive page numbers in ascending order, removing duplicates and collapsing each consecutive run of two or more, like 2-3,6,10-12. Return an empty string for no pages. Leave the input untouched. Save your fix and run the tests again after the last change.",
+    "files": {
+      "README.md": "The print preview uses the document's page numbers. Cover sheets are added by the printer.\n",
+      "ui/toolbar.json": "{\"actions\":[\"print\",\"download\",\"close\"]}\n",
+      "ui/page-list.js": "function solve(pages) {\n  return pages.sort().join(',');\n}",
+      "printer/defaults.txt": "Duplex on long edge\nPaper size A4\n"
+    },
+    "file": "ui/page-list.js",
+    "publicTests": [
+      {"input":[12,3,4,3,6],"expected":"3-4,6,12","preserveInput":true},
+      {"input":[1,6,9],"expected":"1,6,9","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":"","preserveInput":true},
+      {"input":[44],"expected":"44","preserveInput":true},
+      {"input":[8,8,8],"expected":"8","preserveInput":true},
+      {"input":[10,9],"expected":"9-10","preserveInput":true},
+      {"input":[14,15,12,9,13,11,10],"expected":"9-15","preserveInput":true},
+      {"input":[3,4,4,5,12,11,20,21],"expected":"3-5,11-12,20-21","preserveInput":true},
+      {"input":[201,20,2,100,10],"expected":"2,10,20,100,201","preserveInput":true},
+      {"input":[2,4,6,8,9,9,10,12,6],"expected":"2,4,6,8-10,12","preserveInput":true}
+    ],
+    "reference": "function solve(pages) {\n  const sorted = [...new Set(pages)].sort((a, b) => a - b);\n  const labels = [];\n  for (let i = 0; i < sorted.length; i++) {\n    const start = sorted[i];\n    while (sorted[i + 1] === sorted[i] + 1) i++;\n    labels.push(start === sorted[i] ? String(start) : start + '-' + sorted[i]);\n  }\n  return labels.join(',');\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Quiet hours stop working when they cross midnight. Fix solve to return whether notifications are muted at now. All three times are local minutes since midnight, from 0 to 1439. Include start, exclude end, and treat equal times as quiet hours turned off. Keep the settings unchanged. Save the fix and run the tests after your final change.",
+    "files": {
+      "README.md": "Members can mute mobile notifications on a daily schedule. Email summaries are separate.\n",
+      "channels/push.json": "{\"enabled\":true,\"sound\":\"soft\"}\n",
+      "notes/inbox.txt": "Archived conversations stay in search results.\n",
+      "notifications/quiet-hours.js": "function solve({ now, start, end }) {\n  return now >= start && now < end;\n}"
+    },
+    "file": "notifications/quiet-hours.js",
+    "publicTests": [
+      {"input":{"now":60,"start":1320,"end":420},"expected":true,"preserveInput":true},
+      {"input":{"now":800,"start":720,"end":850},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"now":1320,"start":1320,"end":420},"expected":true,"preserveInput":true},
+      {"input":{"now":420,"start":1320,"end":420},"expected":false,"preserveInput":true},
+      {"input":{"now":900,"start":1320,"end":420},"expected":false,"preserveInput":true},
+      {"input":{"now":1439,"start":1380,"end":0},"expected":true,"preserveInput":true},
+      {"input":{"now":0,"start":0,"end":60},"expected":true,"preserveInput":true},
+      {"input":{"now":120,"start":60,"end":120},"expected":false,"preserveInput":true},
+      {"input":{"now":600,"start":600,"end":600},"expected":false,"preserveInput":true},
+      {"input":{"now":11,"start":480,"end":480},"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve({ now, start, end }) {\n  return start > end ? now >= start || now < end : now >= start && now < end;\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "We're overcounting seats when guests change their RSVP. Run the tests to see the failure before making any edits. Fix solve to total seats using only the highest revision for each guest, even if updates arrive out of order. Revisions are unique per guest. A cancelled RSVP counts as zero even if it still lists seats. Don't mutate the updates. Save the fix and rerun the tests after your final edit.",
+    "files": {
+      "events/rsvp-count.js": "function solve(updates) {\n  return updates.reduce((sum, row) => row.cancelled ? sum : sum + row.seats, 0);\n}",
+      "README.md": "The box office imports replies from both the guest portal and the venue desk.\n",
+      "config/venue.json": "{\"room\":\"Studio 2\",\"capacity\":96}\n",
+      "notes/doors.txt": "Check-in starts 30 minutes before each performance.\n"
+    },
+    "file": "events/rsvp-count.js",
+    "publicTests": [
+      {"input":[{"guest":"Kim","revision":1,"seats":2,"cancelled":false},{"guest":"Noor","revision":1,"seats":3,"cancelled":false},{"guest":"Kim","revision":2,"seats":1,"cancelled":false}],"expected":4,"preserveInput":true},
+      {"input":[{"guest":"Rex","revision":1,"seats":2,"cancelled":false},{"guest":"Sam","revision":1,"seats":1,"cancelled":true}],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[{"guest":"Ana","revision":1,"seats":3,"cancelled":false},{"guest":"Ana","revision":2,"seats":3,"cancelled":true}],"expected":0,"preserveInput":true},
+      {"input":[{"guest":"Ana","revision":4,"seats":1,"cancelled":false},{"guest":"Ana","revision":2,"seats":3,"cancelled":false}],"expected":1,"preserveInput":true},
+      {"input":[{"guest":"Lee","revision":3,"seats":2,"cancelled":true},{"guest":"Max","revision":4,"seats":3,"cancelled":false},{"guest":"Lee","revision":2,"seats":2,"cancelled":false}],"expected":3,"preserveInput":true},
+      {"input":[{"guest":"Zoe","revision":2,"seats":2,"cancelled":true},{"guest":"Zoe","revision":1,"seats":2,"cancelled":false},{"guest":"Zoe","revision":3,"seats":4,"cancelled":false}],"expected":4,"preserveInput":true},
+      {"input":[{"guest":"Uma","revision":10,"seats":1,"cancelled":false},{"guest":"Uma","revision":9,"seats":2,"cancelled":false},{"guest":"Eric","revision":10,"seats":4,"cancelled":false}],"expected":5,"preserveInput":true},
+      {"input":[{"guest":"Ian","revision":1,"seats":2,"cancelled":false},{"guest":"Ali","revision":2,"seats":2,"cancelled":false},{"guest":"Ian","revision":3,"seats":3,"cancelled":false},{"guest":"Ali","revision":1,"seats":1,"cancelled":false},{"guest":"Ian","revision":2,"seats":4,"cancelled":false}],"expected":5,"preserveInput":true},
+      {"input":[{"guest":"Pia","revision":5,"seats":3,"cancelled":false},{"guest":"Ari","revision":1,"seats":1,"cancelled":false},{"guest":"Ron","revision":1,"seats":2,"cancelled":true},{"guest":"Pia","revision":6,"seats":1,"cancelled":true},{"guest":"Ari","revision":2,"seats":2,"cancelled":false}],"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(updates) {\n  const latest = new Map();\n  for (const row of updates) {\n    const previous = latest.get(row.guest);\n    if (!previous || row.revision > previous.revision) latest.set(row.guest, row);\n  }\n  let total = 0;\n  for (const row of latest.values()) {\n    if (!row.cancelled) total += row.seats;\n  }\n  return total;\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "Fix the warehouse pick list for a single item. Fill the requested quantity from lots in earliest expiry order, keeping input order for ties. Dates are YYYY-MM-DD and stock is usable through its expiry date. Return an array of {id, qty} for lots used, taking only what's needed or as much as available if short. Skip empty lots and leave the input alone. Save the fix and run the tests after your last edit.",
+    "files": {
+      "README.md": "Staff scan a lot barcode for each pick. One lot may supply several orders.\n",
+      "warehouse/pick-list.js": "function solve({ today, requested, lots }) {\n  let remaining = requested;\n  const picks = [];\n  for (const lot of lots) {\n    if (!remaining) break;\n    if (lot.expiry <= today || !lot.qty) continue;\n    const qty = Math.min(lot.qty, remaining);\n    picks.push({ id: lot.id, qty });\n    remaining -= qty;\n  }\n  return picks;\n}",
+      "warehouse/labels.json": "{\"widthMm\":80,\"showLot\":true}\n",
+      "packing/dispatch.txt": "Place chilled items in the blue crates for the morning run.\n"
+    },
+    "file": "warehouse/pick-list.js",
+    "publicTests": [
+      {"input":{"today":"2026-03-10","requested":6,"lots":[{"id":"F3","expiry":"2026-03-20","qty":9},{"id":"C9","expiry":"2026-03-12","qty":4}]},"expected":[{"id":"C9","qty":4},{"id":"F3","qty":2}],"preserveInput":true},
+      {"input":{"today":"2026-03-10","requested":2,"lots":[{"id":"D2","expiry":"2026-03-18","qty":5}]},"expected":[{"id":"D2","qty":2}],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"today":"2026-05-07","requested":8,"lots":[{"id":"F4","expiry":"2026-05-07","qty":3},{"id":"C7","expiry":"2026-05-06","qty":7},{"id":"A4","expiry":"2026-05-12","qty":1}]},"expected":[{"id":"F4","qty":3},{"id":"A4","qty":1}],"preserveInput":true},
+      {"input":{"today":"2026-07-11","requested":5,"lots":[{"id":"Z4","expiry":"2026-07-18","qty":3},{"id":"B1","expiry":"2026-07-18","qty":4},{"id":"A2","expiry":"2026-07-18","qty":3}]},"expected":[{"id":"Z4","qty":3},{"id":"B1","qty":2}],"preserveInput":true},
+      {"input":{"today":"2026-11-10","requested":12,"lots":[{"id":"C2","expiry":"2026-11-11","qty":0},{"id":"D3","expiry":"2026-11-12","qty":2}]},"expected":[{"id":"D3","qty":2}],"preserveInput":true},
+      {"input":{"today":"2026-10-01","requested":1,"lots":[{"id":"B8","expiry":"2026-09-30","qty":6}]},"expected":[],"preserveInput":true},
+      {"input":{"today":"2026-08-01","requested":0,"lots":[{"id":"A1","expiry":"2026-08-22","qty":6}]},"expected":[],"preserveInput":true},
+      {"input":{"today":"2026-09-20","requested":11,"lots":[]},"expected":[],"preserveInput":true},
+      {"input":{"today":"2026-12-29","requested":6,"lots":[{"id":"D7","expiry":"2027-01-01","qty":3},{"id":"Z1","expiry":"2026-12-31","qty":2},{"id":"K3","expiry":"2026-12-31","qty":2},{"id":"M4","expiry":"2026-12-30","qty":1}]},"expected":[{"id":"M4","qty":1},{"id":"Z1","qty":2},{"id":"K3","qty":2},{"id":"D7","qty":1}],"preserveInput":true},
+      {"input":{"today":"2026-02-04","requested":4,"lots":[{"id":"Y9","expiry":"2026-02-04","qty":4},{"id":"D1","expiry":"2026-02-05","qty":9}]},"expected":[{"id":"Y9","qty":4}],"preserveInput":true}
+    ],
+    "reference": "function solve({ today, requested, lots }) {\n  let remaining = requested;\n  const picks = [];\n  const usable = lots.filter(lot => lot.expiry >= today && lot.qty > 0);\n  usable.sort((a, b) => a.expiry.localeCompare(b.expiry));\n  for (const lot of usable) {\n    if (!remaining) break;\n    const qty = Math.min(lot.qty, remaining);\n    picks.push({ id: lot.id, qty });\n    remaining -= qty;\n  }\n  return picks;\n}"
+  }
+]

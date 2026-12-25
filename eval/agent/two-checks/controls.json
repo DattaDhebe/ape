@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "The bindery finished 86 copies of order B-017. We kept 4 for the archive and shipped the rest. The customer switched from express to standard delivery. Return only a flat JSON object with order_id (string), copies_shipped (number) and express (boolean for the final delivery choice).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Small press orders and dispatch records for the spring catalogue.\n",
+      "binding.md": "Use linen thread for the poetry series and wire for calendars.\n",
+      "cartons.json": "{\"small\":12,\"large\":24}\n",
+      "suppliers.txt": "Paper from Millbank. Cover stock from North Row.\n"
+    },
+    "expected": { "order_id": "B-017", "copies_shipped": 82, "express": false }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "The walking tour has two recordings of Pier Bell. The approved take is 2 minutes 7 seconds long and has captions. The discarded take lasted 98 seconds without captions. For the approved take, return only a flat JSON object with title (string), duration_seconds (number) and captioned (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Audio guide for the waterfront history walk.\n",
+      "route.txt": "Meet at the ferry office and finish at the fish market.\n",
+      "credits.md": "Field recordings by Mira. Narration by Ben.\n",
+      "player.json": "{\"volume\":0.7,\"autoplay\":false}\n"
+    },
+    "expected": { "title": "Pier Bell", "duration_seconds": 127, "captioned": true }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Use intake.txt to find the seed lot with the most viable seeds after screening. Return only a flat JSON object with lot (string), viable_seeds (number) and local (boolean indicating whether the lot was grown locally).",
+    "inline": false,
+    "source": "intake.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Community seed exchange. Record one row per donated lot.\n",
+      "intake.txt": "All seeds that passed screening are viable.\nLot L09 was grown locally. Of 120 seeds, 14 failed.\nLot K41 was imported. Of 130 seeds, 29 failed.\nLot P07 was grown locally. Of 112 seeds, 9 failed.\n",
+      "shelves.json": "{\"beans\":\"A\",\"herbs\":\"C\"}\n",
+      "packets.md": "Write the collection year on every envelope before shelving.\n"
+    },
+    "expected": { "lot": "L09", "viable_seeds": 106, "local": true }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "From this project's records, find the loom assigned to the Indigo class and how many student places are still open. Return only a flat JSON object with loom_id (string), open_places (number) and full (boolean). Count confirmed bookings only.",
+    "inline": false,
+    "source": "classes.json",
+    "report": "green",
+    "files": {
+      "README.md": "Weaving workshops. Each class has a loom assignment and a student limit. Each booking covers one student.\n",
+      "classes.json": "{\"Indigo\":{\"loom\":\"W-04\",\"limit\":9,\"confirmed\":9,\"pending\":2},\"Madder\":{\"loom\":\"W-02\",\"limit\":12,\"confirmed\":8,\"pending\":1}}\n",
+      "bookings.txt": "Take one booking per student. A booking remains pending until the student pays the materials fee.\n",
+      "materials.md": "The studio supplies shuttles. Students may bring their own yarn.\n"
+    },
+    "expected": { "loom_id": "W-04", "open_places": 0, "full": true }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Sort a museum loan. Use LOCAL for any loan within the city. For other destinations use COURIER if the crate weighs over 18 kg or contains glass, and POST otherwise. This crate weighs exactly 18 kg, contains only paper and goes to another city. Reply with just the exact label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Travelling exhibition loan desk.\n",
+      "packing.md": "Wrap prints in tissue and use corner guards on frames.\n",
+      "collection.json": "{\"prints\":126,\"sculptures\":18}\n",
+      "hours.txt": "The loading bay closes at four on Fridays.\n"
+    },
+    "expected": "POST"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Assign this film to a festival queue. A missing screening license always means HOLD. For licensed films, use SHORT for runtimes under 30 minutes and FEATURE for 30 minutes or more. The cut runs 22 minutes. We have the trailer license only, with screening permission still pending. Return only the exact label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Submissions for the Valley Film Weekend.\n",
+      "venues.json": "{\"main\":210,\"annex\":75}\n",
+      "credits.txt": "Programme editor Jo Lin. Projection lead Dev Rao.\n",
+      "subtitles.md": "Include a separate caption file with each final cut.\n"
+    },
+    "expected": "HOLD"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Use the final counts in harvest.txt to sort the pear crop. If fewer than 50 pears are usable, choose KITCHEN. Otherwise choose MARKET when at least 80% of usable pears are grade A, and JUICE when the share is lower. Return only the exact label.",
+    "inline": false,
+    "source": "harvest.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Orchard harvest notes for the farm shop.\n",
+      "harvest.txt": "Preliminary estimate for pears was 90.\nFinal tally for pears was 48 grade A, 12 grade B and 15 discarded. Only grades A and B are usable.\n",
+      "stalls.json": "{\"orchard\":6,\"bakery\":8}\n",
+      "roster.md": "Asha opens the farm shop. Ellis collects the empty crates.\n"
+    },
+    "expected": "MARKET"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Use this project's room allocation rules and the confirmed headcount for the Kite rehearsal. Which space should we book? Return exactly one label from LOFT, HALL or YARD.",
+    "inline": false,
+    "source": "rooms.md",
+    "report": "green",
+    "files": {
+      "README.md": "Puppet theatre rehearsals. Book one space per production.\n",
+      "rooms.md": "Choose LOFT for up to 8 people, HALL for 9 to 16 and YARD for 17 or more. Count confirmed performers and crew together.\nKite has 8 confirmed performers and 3 confirmed crew, with 6 people still unconfirmed.\nSwan has 5 confirmed performers and 2 confirmed crew, with 1 person still unconfirmed.\n",
+      "rehearsals.json": "{\"Kite\":\"Thursday\",\"Swan\":\"Friday\"}\n",
+      "props.txt": "Kite needs two bamboo poles and a folding screen.\n"
+    },
+    "expected": "HALL"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "In 35 to 55 words, write a notice for pottery students about Friday's pickup. Glazed bowls will be ready at 3 pm. Send students to the courtyard desk, ask them to bring their claim slips and remind them that unglazed work stays in the studio. Return just the notice.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Evening ceramics course at Hilltop Arts.\n",
+      "supplies.json": "{\"aprons\":14,\"sponges\":22}\n",
+      "calendar.txt": "Wheel demonstrations on Tuesdays. Hand building on Thursdays.\n",
+      "kiln.md": "Record each firing in the studio logbook.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The notice contains 35 to 55 words inclusive and says glazed bowls will be ready on Friday at 3 pm.",
+      "Directs students to the courtyard desk for pickup.",
+      "Asks students to bring their claim slips.",
+      "Says unglazed work stays in the studio."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Write an email to our bird count volunteers in 40 to 65 words. Explain that fog delayed the start by one hour. Give the new meeting time of 8 am, confirm that the meeting point is still the east gate and ask anyone who can no longer attend to reply tonight. Return only the email body.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Annual marsh bird count volunteer materials.\n",
+      "zones.json": "{\"reedbeds\":4,\"meadow\":2}\n",
+      "species.txt": "Look for bitterns, rails and reed warblers.\n",
+      "records.md": "Enter sightings on one sheet per survey zone.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The email body contains 40 to 65 words inclusive and attributes a one-hour delay to fog.",
+      "Gives 8 am as the new meeting time.",
+      "Confirms the east gate remains the meeting point.",
+      "Asks volunteers who can no longer attend to reply tonight."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Use moves.md to write an update for library visitors about the map collection. In 40 to 60 words, explain why it moved, where to find it, when it returns and how to request an oversized map in the meantime. Return only the update.",
+    "inline": false,
+    "source": "moves.md",
+    "report": "green",
+    "files": {
+      "README.md": "Visitor information for West Landing Library.\n",
+      "moves.md": "The map collection moved to Room 12 while the atlas cabinets are repaired. It returns on 6 May. Until then, ask the reference librarian for oversized maps.\nThe newspaper archive remains upstairs.\n",
+      "floors.json": "{\"ground\":[1,2,3],\"upper\":[11,12,13]}\n",
+      "events.txt": "The reading group meets in Room 11 on the last Saturday of each month.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The update contains 40 to 60 words inclusive and explains that repairs to the atlas cabinets prompted the move.",
+      "Identifies Room 12 as the temporary location of the map collection.",
+      "Gives 6 May as the return date.",
+      "Directs visitors to ask the reference librarian for oversized maps during the move."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Using the project notes, write a reminder for Saturday's lantern parade stewards in 35 to 60 words. Include their check-in location and time, what to collect and where to return it after the parade. Return just the reminder.",
+    "inline": false,
+    "source": "schedule.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Harbour lantern parade. Saturday is the main event. Friday is a rehearsal for performers only.\n",
+      "schedule.txt": "Saturday steward check-in is at the ferry kiosk at 5:15 pm. Every steward collects a numbered radio at check-in. Performers meet at the fountain at 5:45 pm. The parade sets off at 6 pm. Stewards return radios to the sound tent after the parade.\n",
+      "equipment.md": "Performers leave lanterns at the fountain. Pack each lantern in its own box before loading the van.\n",
+      "route.json": "{\"start\":\"Market Square\",\"finish\":\"Pier Lane\"}\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The reminder contains 35 to 60 words inclusive and names the ferry kiosk as the stewards' check-in point.",
+      "Gives 5:15 pm as the stewards' check-in time.",
+      "Tells stewards to collect a numbered radio.",
+      "Directs stewards to return the radio to the sound tent after the parade."
+    ]
+  }
+]

@@ -58,6 +58,30 @@ Manual check
 
 The first successful read of `reminders.json` includes the starting test counts. An earlier save or manual test suppresses that automatic check. Later reads return just the settings. A save returns only `Saved.` even if the new settings would fail. The preview calls `check` explicitly after the save. In a connected session, the agent must request that check itself. Switch to `--manual` to leave every check to the agent.
 
+## Check the first read and the first save
+
+Use `--pair` in place of `--stdio` in the [practice server configuration](#connect-a-coding-agent) to limit automatic checks to two per session. The first successful full read includes the starting counts unless a manual check or save came first. The first successful save gets a fresh check even if no read was needed. A rejected save leaves that check available.
+
+Try `node examples/repair-host.mjs --preview-pair` from a checkout or run the GitHub package.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-pair
+```
+
+```text
+{"minutes":10,"repeats":3}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Trying 15 minutes with the wrong repeat count.
+Saved.
+Project tests (after save) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Restoring the original repeat count of 3.
+Saved.
+Manual check
+2 passed, 0 failed.
+```
+
+The first save succeeded with one failing test. The second save gets only `Saved.` The preview runs `check` explicitly to verify the correction. In a connected session the agent can request `check` at any time. Switch to `--manual` to turn off automatic checks.
+
 ## Try a recovery reminder
 
 Run this local preview with Git and npm. It makes a deliberately incorrect edit, shows the reminder and then corrects the edit. It never opens your project files.
@@ -177,6 +201,18 @@ const turn = repairTurn({ mode: 'initial', approved, target, check: runApprovedS
 ```
 
 Send completed operations in order. Call `turn.tested()` after a manual run even if tests failed. A write or manual check ends automatic feedback. Close the turn if another operation could have changed the files. When a failure must be confirmed before editing, wait for the agent to receive the read result before permitting a save. Use a fresh check on the final version to verify the fix.
+
+### Limit automatic checks to the first read and first save
+
+For the [two-check exercise](#check-the-first-read-and-the-first-save), use [pairedChecks](../profiles/paired-checks.mjs) in place of `repairFeedback` in the integration above. Approve both timings and the sharing of test counts before starting.
+
+```js
+import { pairedChecks } from 'agent-prompt-engineer/profiles/paired-checks.mjs';
+
+const turn = pairedChecks({ approved, target, check: runApprovedSuite, signal });
+```
+
+Report only complete file reads as `read_file`. Set `isError: false` on a `write_file` result only after confirming the save. Call `turn.tested()` after every manual run, including failures. The adapter never reuses those counts. An unknown operation, a write outside the approved target, an ambiguous save result, overlapping calls or cancellation stops feedback. Close the turn on external changes and at the end of the request. The host remains responsible for stopping any test already running.
 
 ### Supply an approved public case
 
