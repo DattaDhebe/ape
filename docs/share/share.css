@@ -1,0 +1,52 @@
+:root { color-scheme:light; --ink:#182343; --muted:#506080; --accent:#503ac7; --line:#dce0ed }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:#f7f8fc; color:var(--ink); font:16px/1.55 system-ui,-apple-system,sans-serif }
+.wrap { width:min(996px,92%); margin:auto }
+header { background:white; border-bottom:1px solid var(--line) }
+.bar, nav, .brand, .actions, .download { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem }
+.bar { padding:1rem 0; justify-content:space-between }
+a { color:var(--accent); text-decoration:none; font-weight:600 }
+a:hover { text-decoration:underline; text-underline-offset:3px }
+:focus-visible { outline:3px solid #856dfa; outline-offset:4px }
+.brand { gap:.7rem; color:var(--ink); font-size:1.13rem; font-weight:750; letter-spacing:-.03em }
+.brand svg { color:var(--accent); width:2.15rem }
+nav, .actions, .hint, .card span, .download { font-size:.9rem }
+main { padding:clamp(1.7rem,4vw,3rem) 0 }
+h1, h2, p { margin:0 }
+h1, h2 { line-height:1.2; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,5vw,2.7rem) }
+h2 { font-size:1.26rem }
+.lead, .hint, .card p, .card span { color:var(--muted) }
+.lead { margin:.6rem 0 1.5rem; font-size:1.08rem }
+.posts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+article, .card { padding:clamp(1rem,2.5vw,1.6rem); background:white; border:1px solid var(--line); border-radius:16px }
+article { display:flex; flex-direction:column }
+.post { flex:1; margin:1.1rem 0 1.35rem; white-space:pre-line; overflow-wrap:anywhere }
+.post a { font-size:.89rem; font-weight:500 }
+.actions { gap:.3rem 1.15rem; padding-top:1rem; border-top:1px solid var(--line) }
+.actions a { padding:.55rem 0 }
+button, .download { border-radius:9px; padding:.72rem 1rem; cursor:pointer; font:inherit; font-weight:650 }
+button { border:none; background:var(--accent); color:white }
+button:hover { background:#38239d }
+.status { font-size:.88rem; color:#3b2a93 }
+.status:not(:empty) { margin-top:.6rem }
+.hint { margin:.9rem 0 1.5rem }
+.card { display:grid; grid-template-columns:36% 1fr; align-items:center; gap:clamp(1rem,3vw,2rem) }
+.card img { display:block; width:100%; height:auto; border-radius:10px }
+.card p { margin:.45rem 0 1rem }
+.download { display:inline-flex; gap:.45rem; border:1px solid #d5cdfb; background:#f4f1ff; margin-right:.65rem; font-size:.91rem }
+.download svg { width:1.1rem; height:1.1rem; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.card span { white-space:nowrap; display:inline-block }
+@media (max-width:850px) {
+  .posts { grid-template-columns:1fr }
+  .actions { gap:.25rem 1rem }
+}
+@media (max-width:620px) {
+  .bar { gap:.65rem }
+  .brand { font-size:1rem }
+  .card { grid-template-columns:1fr }
+  .actions button { width:100%; margin-bottom:.2rem }
+  .actions { justify-content:space-around }
+  .card span { margin-top:.45rem }
+}

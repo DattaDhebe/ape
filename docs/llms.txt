@@ -1,0 +1,21 @@
+# APE · Agent Prompt Engineer
+
+> A free MIT-licensed project for coding agents. Set up a short project rule once, give the agent an ordinary request and compare the cost of a correct result.
+
+The rule guides the agent to find relevant code, make a focused change and test it. Each client decides how it loads project instructions. Setup makes no model call. The project has no proven general percentage saving. Experimental role changes and automatic checks stay off by default.
+
+## Get started
+
+- [Project setup, verification and undo](https://raw.githubusercontent.com/DattaDhebe/ape/main/README.md)
+- [Choose your client and try the paired Save button exercise](https://dattadhebe.github.io/ape/#start)
+- [Portable coding rule for project instructions](https://raw.githubusercontent.com/DattaDhebe/ape/main/profiles/coding.md)
+- [Optional skill for writing and evaluating reusable prompts](https://raw.githubusercontent.com/DattaDhebe/ape/main/skills/agent-prompt-engineer/SKILL.md)
+- [Source repository](https://github.com/DattaDhebe/ape)
+- [MIT license](https://raw.githubusercontent.com/DattaDhebe/ape/main/LICENSE)
+
+## Measure results
+
+- [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
+- [Goal, first-attempt accuracy and cost per success](https://raw.githubusercontent.com/DattaDhebe/ape/main/GOAL.md)
+- [Coding agent studies and limitations](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/README.md)
+- [Shorter instructions and two automatic checks in 144 local sessions](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/two-checks/README.md)

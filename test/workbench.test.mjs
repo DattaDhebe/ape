@@ -18,7 +18,11 @@ test('setup uses the current Git tag and published instruction assets for the ch
   })) {
     const { command, url } = context.setupFor(mode, version);
     assert.equal(command, mode === 'project' ? base : base + ' --mode ' + mode);
-    assert.equal(url, 'https://github.com/DattaDhebe/ape/releases/download/v0.4.1/' + file);
+    assert.equal(url, 'https://github.com/DattaDhebe/ape/releases/download/v' + version + '/' + file);
+    for (const older of ['0.5.0', '0.6.0']) {
+      assert.equal(context.setupFor(mode, older).url,
+        'https://github.com/DattaDhebe/ape/releases/download/v0.4.1/' + file);
+    }
   }
   for (const agent of ['codex', 'claude']) {
     const item = context.setupFor('local-' + agent, version);

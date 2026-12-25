@@ -20,6 +20,8 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 **Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
 
+**Want someone else to try the same fix?** [Share the exercise or the 144-session study](https://dattadhebe.github.io/ape/share/). The share page uses only public project links.
+
 ## Get started with any coding agent
 
 **[Choose your agent and copy the setup message →](https://dattadhebe.github.io/ape/#start)**
@@ -37,7 +39,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#86d169c6ce2b5674b579505519f0881caae8d629 setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
@@ -70,7 +72,7 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#86d169c6ce2b5674b579505519f0881caae8d629 setup
+npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup
 ```
 
 | Agent | Setup option | Project file |

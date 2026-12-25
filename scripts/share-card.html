@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>APE · Share card</title>
+<!-- Render this local page at 1200 by 630 CSS pixels, scale 1, to docs/ape-card.png. -->
+<style>
+* { box-sizing:border-box }
+body { margin:0; width:1200px; height:630px; overflow:hidden; font:24px "Segoe UI",Arial,sans-serif;
+  color:#10173a; background:linear-gradient(110deg,#fafaff 35%,#efefff); padding:64px 68px; position:relative }
+header, footer, .bar, .result { display:flex; align-items:center }
+header { gap:18px; font-size:31px; font-weight:650; letter-spacing:-1px }
+header svg { width:56px }
+h1 { font:700 78px/1.06 "Segoe UI",Arial,sans-serif; letter-spacing:-4px; margin:70px 0 24px }
+h1 span { color:#5138cf }
+p { margin:0; font-size:32px; color:#3a4466; max-width:510px; line-height:1.32 }
+footer { position:absolute; bottom:62px; left:68px; gap:30px; font-size:23px; font-weight:600 }
+footer span { color:#5138cf; font:600 25px Consolas,monospace }
+aside { position:absolute; right:0; top:0; height:630px; width:532px; overflow:hidden;
+  background:radial-gradient(#6852d43d 1.6px,transparent 1.6px) 0 0/21px 21px;
+  mask-image:linear-gradient(90deg,transparent,black 16%); }
+article { position:absolute; top:104px; right:70px; width:400px; height:422px; padding:28px;
+  border-radius:27px; background:#181d44; color:white; box-shadow:0 22px 45px #201b732f }
+.bar { gap:8px; color:#c1c5e8; font:20px Consolas,monospace }
+i { width:11px; height:11px; background:#858ba8; border-radius:50% }
+.bar span { margin-left:auto }
+blockquote { margin:37px 0 25px; font:600 29px/1.22 "Segoe UI",Arial,sans-serif; letter-spacing:-.5px }
+.result { font:22px Consolas,monospace; padding:14px 0; border-top:1px solid #404669; gap:12px }
+b { color:#64edd1 }
+.result:last-child { color:#b7bbdf; font-size:20px; margin-top:9px; padding-top:23px }
+</style>
+</head>
+<body>
+<header>
+  <svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#5640cd"/><path stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round" d="m8 10 8 8-8 8m20-16-8 8 8 8"/></svg>
+  APE · Agent Prompt Engineer
+</header>
+<h1>One coding task.<br><span>Two setups.</span></h1>
+<p>Compare the cost of a correct fix.</p>
+<footer><span>github.com/DattaDhebe/ape</span> Free · MIT</footer>
+<aside></aside>
+<article>
+  <div class="bar"><i></i><i></i><i></i><span>save.mjs</span></div>
+  <blockquote>Fix the Save button so a double-click sends just one request.</blockquote>
+  <div class="result"><b>✓</b> Prevent duplicates</div>
+  <div class="result"><b>✓</b> Retry after failure</div>
+  <div class="result">Compare tokens + retries</div>
+</article>
+</body>
+</html>

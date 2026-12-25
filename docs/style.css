@@ -119,7 +119,7 @@ progress::-moz-progress-bar{background:var(--bar)}
 .guides a:hover{text-decoration:underline}
 footer{margin:19px 0 30px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;font-size:13px;flex-wrap:wrap}
 footer span{gap:7px}
-footer div{gap:22px}
+footer div{gap:12px 22px;flex-wrap:wrap}
 footer a{color:var(--primary);font-weight:550}
 footer a svg{vertical-align:-3px;width:16px}
 dialog{--inset:clamp(16px,4vw,26px);border:1px solid var(--line);border-radius:16px;padding:0 var(--inset) var(--inset);width:min(620px,94%);color:var(--ink);font-size:15px;overflow-wrap:anywhere;overscroll-behavior:contain}

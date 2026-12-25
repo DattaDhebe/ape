@@ -17,7 +17,7 @@ function codingSetupFor(agent) {
   const files = paths.length === 1 ? paths[0] : paths.slice(0, -1).join(', ') + ' and ' + paths.at(-1);
   // The browser saves a basename. Show the full project path alongside it.
   const downloads = paths.map(path => ({ path, name: path.split('/').pop(), content: rule + '\n' }));
-  const command = 'npx --ignore-scripts github:DattaDhebe/ape#86d169c6ce2b5674b579505519f0881caae8d629 setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup --agent ' + agent;
   const canInherit = ['codex', 'claude', 'both'].includes(agent);
   const message = [
     canInherit ? 'Run this preview from the project folder I opened. Keep any verified parent rule.' :
