@@ -94,6 +94,8 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 
 In a [two-client setup example](eval/agent/setup-cost.md), the preview and approved installation took two commands instead of three. Terminal output fell from 282 to 137 reference tokens. Both paths wrote identical instructions and undo records. This measures one-time setup output only.
 
+**Using [OpenCode](https://dattadhebe.github.io/ape/#start/opencode)?** Choose `--agent opencode` at the project root. In [16 fresh OpenCode 2.6.7 starts](eval/agent/opencode/README.md), the coding request carried one APE rule after setup and none after undo. For scripted `opencode run` sessions, specifying `--title "Cart repair"` skipped a separate title request in all eight comparisons. This is an optional OpenCode flag. APE leaves your session titles alone.
+
 <details>
 <summary>Working in a subfolder or monorepo?</summary>
 

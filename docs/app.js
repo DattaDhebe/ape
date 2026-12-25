@@ -149,6 +149,7 @@ function renderStart() {
   const agent = el('codingAgent').value;
   const item = codingSetupFor(agent);
   const custom = !item.command;
+  el('opencode-tip').hidden = agent !== 'opencode';
   el('startAgent').value = agent;
   if (custom) mode = 'Rule';
   for (const name of modes) {

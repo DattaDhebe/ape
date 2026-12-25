@@ -78,6 +78,12 @@
           <button class="quiet" id="startMore" aria-haspopup="dialog" aria-controls="setup">More options</button>
         </div>
         <p class="hint" id="startDestination"></p>
+        <details id="opencode-tip" hidden>
+          <summary>Skip a separate title request in OpenCode</summary>
+          <p class="hint">For scripted runs, give the session a short title. APE does not set it for you. Here is an example for a project with a cart.</p>
+          <pre><code>opencode run --standalone --title "Cart repair" "Fix the cart total so that an empty cart returns zero. Keep the existing export."</code></pre>
+          <p class="hint">In eight paired checks with OpenCode 2.6.7 this removed the title request and kept the coding request. We stopped before inference. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/opencode">See what the client sent ↗</a></p>
+        </details>
           <details id="rule-check">
             <summary>Check for missing or duplicate rules</summary>
             <p id="ruleHelp" class="hint">Select guides from the same folder together. Include AGENTS.md for imports and AGENTS.override.md for Codex, even if the override is blank. For a custom agent, choose one Markdown or text file.</p>
