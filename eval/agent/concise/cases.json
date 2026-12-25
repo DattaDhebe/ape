@@ -1,0 +1,895 @@
+[
+  {
+    "id": "code-01",
+    "workload": "code",
+    "request": "Our fabric sample drawer labels are coming through wrong. Fix this so it returns an array of cleaned labels. Trim each string, then accept it only if the whole thing is one or two ASCII letters, a hyphen, and one to four digits (0-9). Capitalize the letters and remove leading zeros from the number, keeping a single 0 for zero. Skip everything else, including nonstrings. Keep the original order and all repeats. Leave the input untouched. Give me only the complete corrected JavaScript function, without Markdown.\n\nfunction solve(labels) {\n  return labels.map(label => String(label).trim().toUpperCase())\n    .filter(label => /[A-Z]+-\\d+/.test(label))\n    .map(label => label.replace(/-0+/, '-'));\n}",
+    "reference": "function solve(labels) {\n  const out = [];\n  for (const label of labels) {\n    if (typeof label !== 'string') continue;\n    const match = /^([A-Za-z]{1,2})-([0-9]{1,4})$/.exec(label.trim());\n    if (match) out.push(match[1].toUpperCase() + '-' + Number(match[2]));\n  }\n  return out;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "a-01",
+          "aB-8034",
+          "z-9"
+        ],
+        "expected": [
+          "A-1",
+          "AB-8034",
+          "Z-9"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Q-0000",
+          "cc-0",
+          "q-0"
+        ],
+        "expected": [
+          "Q-0",
+          "CC-0",
+          "Q-0"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "AA-00001",
+          "ABC-33",
+          "Z-",
+          "-222",
+          ""
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "  y-002   ",
+          "\tKL-099\n",
+          "A -0",
+          "l- 0"
+        ],
+        "expected": [
+          "Y-2",
+          "KL-99"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "!f-45",
+          "u-23x",
+          "x-4.2",
+          "p--003",
+          "X-2-3"
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "ä-5",
+          "ß-1",
+          "àZ-4",
+          "s-４",
+          "c-0030"
+        ],
+        "expected": [
+          "C-30"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          null,
+          12,
+          true,
+          {},
+          [
+            "O-1"
+          ],
+          "O-1"
+        ],
+        "expected": [
+          "O-1"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "z-02",
+          "B-1",
+          "Z-2",
+          "B-01"
+        ],
+        "expected": [
+          "Z-2",
+          "B-1",
+          "Z-2",
+          "B-1"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "A-1000",
+          "X-0100",
+          "cC-0090",
+          "d-0001"
+        ],
+        "expected": [
+          "A-1000",
+          "X-100",
+          "CC-90",
+          "D-1"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-02",
+    "workload": "code",
+    "request": "Can you repair this booklet printing helper? It takes a page count n, an integer from 0 through 200. Number the pages 1 to n, then append blank pages to reach a multiple of four. Each sheet gets four pages. Starting with the outer sheet, take the last remaining page, then the first, then the new first, then the new last. Repeat until no pages remain. Return an array of these four-slot arrays, using null for any blank. Zero pages means no sheets. Keep the input unchanged and reply with the complete corrected JavaScript function only, no Markdown.\n\nfunction solve(n) {\n  const sheets = [];\n  for (let p = 1; p < n; p += 2) {\n    sheets.push([n - p + 1, p, p + 1, n - p]);\n  }\n  return sheets;\n}",
+    "reference": "function solve(n) {\n  const sheets = [];\n  const page = k => k > n ? null : k;\n  let left = 1, right = Math.ceil(n / 4) * 4;\n  while (left < right) {\n    sheets.push([page(right--), page(left++), page(left++), page(right--)]);\n  }\n  return sheets;\n}",
+    "tests": [
+      {
+        "input": 0,
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": 1,
+        "expected": [
+          [
+            null,
+            1,
+            null,
+            null
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 2,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            null
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 3,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            3
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 4,
+        "expected": [
+          [
+            4,
+            1,
+            2,
+            3
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 5,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            null
+          ],
+          [
+            null,
+            3,
+            4,
+            5
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 6,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            null
+          ],
+          [
+            6,
+            3,
+            4,
+            5
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 7,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            7
+          ],
+          [
+            6,
+            3,
+            4,
+            5
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 8,
+        "expected": [
+          [
+            8,
+            1,
+            2,
+            7
+          ],
+          [
+            6,
+            3,
+            4,
+            5
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 9,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            null
+          ],
+          [
+            null,
+            3,
+            4,
+            9
+          ],
+          [
+            8,
+            5,
+            6,
+            7
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 15,
+        "expected": [
+          [
+            null,
+            1,
+            2,
+            15
+          ],
+          [
+            14,
+            3,
+            4,
+            13
+          ],
+          [
+            12,
+            5,
+            6,
+            11
+          ],
+          [
+            10,
+            7,
+            8,
+            9
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": 16,
+        "expected": [
+          [
+            16,
+            1,
+            2,
+            15
+          ],
+          [
+            14,
+            3,
+            4,
+            13
+          ],
+          [
+            12,
+            5,
+            6,
+            11
+          ],
+          [
+            10,
+            7,
+            8,
+            9
+          ]
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-03",
+    "workload": "code",
+    "request": "This cook-off scoreboard double counts edits. Please fix it. The rows are in entry order, each [dish, judge, points]. Dish and judge names are nonempty, case-sensitive ASCII strings. A judge's latest entry for a dish replaces their previous score for that dish. Points are integers from 0 to 10 or null to withdraw that score. A judge can score again after withdrawing. Omit dishes with no scores left. Return an array of {dish, total} objects by descending total, breaking ties by ascending ASCII dish name. Don't change the rows or their contents. Send only the complete corrected JavaScript function without Markdown.\n\nfunction solve(rows) {\n  const totals = new Map();\n  for (const [dish, judge, points] of rows) {\n    if (points) totals.set(dish, (totals.get(dish) || 0) + points);\n  }\n  return Array.from(totals, ([dish, total]) => ({dish, total})).sort((a, b) => b.total - a.total);\n}",
+    "reference": "function solve(rows) {\n  const marks = new Map();\n  for (const [dish, judge, points] of rows) {\n    if (!marks.has(dish)) marks.set(dish, new Map());\n    const scores = marks.get(dish);\n    if (points === null) scores.delete(judge);\n    else scores.set(judge, points);\n  }\n  const result = [];\n  for (const [dish, scores] of marks) {\n    if (!scores.size) continue;\n    let total = 0;\n    for (const value of scores.values()) total += value;\n    result.push({dish, total});\n  }\n  return result.sort((a, b) => b.total - a.total || (a.dish < b.dish ? -1 : a.dish > b.dish ? 1 : 0));\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "pie",
+            "Jo",
+            0
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "pie",
+            "total": 0
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "pie",
+            "Jo",
+            9
+          ],
+          [
+            "pie",
+            "Jo",
+            4
+          ],
+          [
+            "pie",
+            "Jo",
+            4
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "pie",
+            "total": 4
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "tart",
+            "M",
+            9
+          ],
+          [
+            "pie",
+            "M",
+            3
+          ],
+          [
+            "pie",
+            "D",
+            10
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "pie",
+            "total": 13
+          },
+          {
+            "dish": "tart",
+            "total": 9
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "soup",
+            "Cal",
+            null
+          ],
+          [
+            "pie",
+            "Jo",
+            7
+          ],
+          [
+            "pie",
+            "Jo",
+            null
+          ],
+          [
+            "pie",
+            "Jo",
+            null
+          ]
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "salad",
+            "J",
+            10
+          ],
+          [
+            "salad",
+            "K",
+            0
+          ],
+          [
+            "salad",
+            "J",
+            null
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "salad",
+            "total": 0
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "stew",
+            "X",
+            3
+          ],
+          [
+            "stew",
+            "X",
+            null
+          ],
+          [
+            "stew",
+            "X",
+            8
+          ],
+          [
+            "stew",
+            "x",
+            6
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "stew",
+            "total": 14
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "a",
+            "X",
+            6
+          ],
+          [
+            "Z",
+            "X",
+            6
+          ],
+          [
+            "Z2",
+            "Y",
+            6
+          ],
+          [
+            "Apples",
+            "X",
+            6
+          ],
+          [
+            "Jam",
+            "X",
+            7
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "Jam",
+            "total": 7
+          },
+          {
+            "dish": "Apples",
+            "total": 6
+          },
+          {
+            "dish": "Z",
+            "total": 6
+          },
+          {
+            "dish": "Z2",
+            "total": 6
+          },
+          {
+            "dish": "a",
+            "total": 6
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "A:B",
+            "C",
+            3
+          ],
+          [
+            "A",
+            "B:C",
+            4
+          ],
+          [
+            "A:B",
+            "C",
+            5
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "A:B",
+            "total": 5
+          },
+          {
+            "dish": "A",
+            "total": 4
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "toString",
+            "constructor",
+            5
+          ],
+          [
+            "constructor",
+            "__proto__",
+            8
+          ],
+          [
+            "toString",
+            "constructor",
+            0
+          ]
+        ],
+        "expected": [
+          {
+            "dish": "constructor",
+            "total": 8
+          },
+          {
+            "dish": "toString",
+            "total": 0
+          }
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-04",
+    "workload": "code",
+    "request": "Our caption reader sometimes splits one caption in two. Repair this parser. Treat the array of string chunks as one continuous stream with no added separator. A vertical bar | starts a new caption unless escaped. A backslash quotes exactly the next character, whatever it is, so drop the backslash and keep that character literally. Two consecutive backslashes therefore give one literal backslash. Keep an unmatched final backslash. Return the captions as strings, preserving whitespace and empty captions, including one empty string for an empty stream. Leave chunks unchanged. Return only the complete corrected JavaScript function, no Markdown.\n\nfunction solve(chunks) {\n  return chunks.flatMap(chunk => chunk.split('|')).filter(Boolean);\n}",
+    "reference": "function solve(chunks) {\n  const captions = [];\n  let current = '', quoted = false;\n  for (const ch of chunks.join('')) {\n    if (quoted) {\n      current += ch;\n      quoted = false;\n    } else if (ch === '\\\\') {\n      quoted = true;\n    } else if (ch === '|') {\n      captions.push(current);\n      current = '';\n    } else current += ch;\n  }\n  if (quoted) current += '\\\\';\n  captions.push(current);\n  return captions;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [
+          ""
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          ""
+        ],
+        "expected": [
+          ""
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "ab",
+          "c|d",
+          "ef"
+        ],
+        "expected": [
+          "abc",
+          "def"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "|a||b|"
+        ],
+        "expected": [
+          "",
+          "a",
+          "",
+          "b",
+          ""
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " turn ",
+          "|",
+          "  \t\n"
+        ],
+        "expected": [
+          " turn ",
+          "  \t\n"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "lo\\|hi|done"
+        ],
+        "expected": [
+          "lo|hi",
+          "done"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "go\\",
+          "",
+          "|now",
+          "|"
+        ],
+        "expected": [
+          "go|now",
+          ""
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "A\\",
+          "\\|B"
+        ],
+        "expected": [
+          "A\\",
+          "B"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "x\\\\\\|",
+          "!"
+        ],
+        "expected": [
+          "x\\|!"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "hi\\"
+        ],
+        "expected": [
+          "hi\\"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "a\\b|\\z",
+          "\\"
+        ],
+        "expected": [
+          "ab",
+          "z\\"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "\\",
+          "\\",
+          "\\",
+          "\\"
+        ],
+        "expected": [
+          "\\\\"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "extraction-01",
+    "workload": "extraction",
+    "request": "I need the final details for a prop loan in one JSON object and nothing else. Use exactly these keys. loan_id and borrower are strings, return_date is a YYYY-MM-DD string, pieces is an integer counting individual props, and van_needed is a boolean.\n\nLoan 0074-B to The Wren Players was due back 3 May 2027. We sent two brass horns and a pair of candlesticks in one case. The case is packing material. On 29 April we extended the return to 10 May 2027. The company will bring everything back themselves, so we cancelled our van booking. Loan 0074-C still needs a van.",
+    "expected": {
+      "loan_id": "0074-B",
+      "borrower": "The Wren Players",
+      "return_date": "2027-05-10",
+      "pieces": 4,
+      "van_needed": false
+    }
+  },
+  {
+    "id": "extraction-02",
+    "workload": "extraction",
+    "request": "Turn the sound check log below into a single JSON object for the first take the engineer accepted. Output nothing else. The only keys should be take (integer), mic (string, including any leading zero), room (string), seconds (integer, full duration) and stereo (boolean).\n\nAll takes were made in Blue Loft with mic 08 except where noted. Durations use minutes and seconds.\nTake 1, 0:59, stereo. Rejected for wind noise.\nTake 2, 1:07, mono. Engineer approved it despite a small click.\nTake 3, 1:11, stereo, mic 11. Approved and picked for the album.",
+    "expected": {
+      "take": 2,
+      "mic": "08",
+      "room": "Blue Loft",
+      "seconds": 67,
+      "stereo": false
+    }
+  },
+  {
+    "id": "extraction-03",
+    "workload": "extraction",
+    "request": "We're checking a press run against the order. Extract exactly one JSON object, no extra text or keys. Use strings for job and stock, integers for ordered, usable and shortfall, and a boolean for reprint_authorized. Count usable finished cards only. Shortfall is how many more usable cards the order needs, or 0 if it's covered.\n\nJob M-216 ordered 900 cards. The proof used Mist Grey but the entire run used Snow White. We printed 120 sheets of eight cards each. Six whole sheets were ruined. Of the cards cut from the remaining sheets, 19 failed inspection. The manager requested a quote for a reprint and hasn't approved one yet.",
+    "expected": {
+      "job": "M-216",
+      "stock": "Snow White",
+      "ordered": 900,
+      "usable": 893,
+      "shortfall": 7,
+      "reprint_authorized": false
+    }
+  },
+  {
+    "id": "extraction-04",
+    "workload": "extraction",
+    "request": "Please pull the confirmed inbound train details from these messages. Reply only with one JSON object. Include exactly service, arrival, station and platform as strings and bikes as an integer. Keep the platform suffix, use local 24-hour HH:MM for arrival, and count only bikes booked on that train.\n\n08:10 — Three of us are taking service NR 41 into East Quay at 6:35 pm. Platform 4. Each of us has a bike space.\n09:00 — Lin switched to the coach and cancelled her bike space. Nobody else changed plans.\n10:15 — Rail desk confirms NR 41 now arrives at 7:05 pm on platform 4A. The 7:40 pm return from East Quay still leaves from 4.",
+    "expected": {
+      "service": "NR 41",
+      "arrival": "19:05",
+      "station": "East Quay",
+      "platform": "4A",
+      "bikes": 2
+    }
+  },
+  {
+    "id": "classification-01",
+    "workload": "classification",
+    "request": "Which bench should handle this instrument? Answer only with one label from HOLD, FRAME, ACTION, TUNE. An instrument without an intake tag goes to HOLD unless the serial number matches a signed work order. Then apply the usual bench rules. A cracked frame takes priority and goes to FRAME. Sticking keys go to ACTION except when the only cause is a loose cover touching them. Everything else goes to TUNE.\n\nThis piano has lost its tag. We found its serial number on a signed work order. Its frame is sound. Two keys stuck until we secured the loose cover, after which every key moved freely.",
+    "expected": "TUNE"
+  },
+  {
+    "id": "classification-02",
+    "workload": "classification",
+    "request": "Give just the correct tournament result label, one of FORFEIT, REPLAY, WIN or LOSS. An absent team forfeits, even if the equipment fails. Otherwise equipment failure forces a replay unless both captains sign off on the recorded result. For a valid result, deduct two points from each team that took a late substitution. Higher adjusted score wins, ties go to replay. Classify from Amber's perspective.\n\nBoth teams played. A scoreboard fault interrupted the match but both captains signed the score sheet. Amber scored 21, Slate 20. Only Amber made a late substitution.",
+    "expected": "LOSS"
+  },
+  {
+    "id": "classification-03",
+    "workload": "classification",
+    "request": "Pick the archive queue for this reel and reply with the label alone. Use RIGHTS for an unsigned release unless the reel is marked public domain. Next, send a reel to RESCAN if at least three frames are unreadable, excluding frames in the opening leader. Of the rest, a reel already indexed goes to SHELVE and any other reel goes to INDEX.\n\nThe release is unsigned. The reel is marked public domain and already has an index entry. Of five unreadable frames, two are in the opening leader and the others occur halfway through.",
+    "expected": "RESCAN"
+  },
+  {
+    "id": "classification-04",
+    "workload": "classification",
+    "request": "I need a single route code for a replacement part, with nothing else in the response. Apply the first matching rule. A custom finish goes to SPEC unless it is a listed house color. An order of at least 50 units goes to BULK, except that a split delivery only qualifies when every drop has at least 25 units. After that, next-day orders go to RUSH and all others go to STD.\n\nA customer needs 60 handles by tomorrow, 25 for one site and 35 for another. They requested a custom finish in Flint, which appears on the house color list.",
+    "expected": "BULK"
+  },
+  {
+    "id": "writing-01",
+    "workload": "writing",
+    "request": "Write a short sign for the entrance to our pottery studio, 24 to 38 words inclusive. Ask visitors to leave wet umbrellas in the blue bin. Mention that the floor was just waxed and direct visitors to the side door for step-free access. End with the exact sentence “Thanks for helping.”",
+    "lo": 24,
+    "hi": 38,
+    "rubric": [
+      "Asks visitors to leave wet umbrellas in the blue bin.",
+      "States that the floor was recently waxed.",
+      "Directs visitors to the side door for step-free access.",
+      "Ends with the exact sentence “Thanks for helping.”"
+    ]
+  },
+  {
+    "id": "writing-02",
+    "workload": "writing",
+    "request": "Draft a message for our neighborhood group chat inviting people to a dawn bird count at Heron Pond. Use 42–60 words, inclusive. We meet at the north gate at 6 am on Sunday. Let people know binoculars are optional. Ask anyone joining to reply with their first name.",
+    "lo": 42,
+    "hi": 60,
+    "rubric": [
+      "Invites readers to a bird count at Heron Pond.",
+      "Gives the meeting location as the north gate and time as Sunday at 6 am.",
+      "Explicitly says participants can attend without binoculars.",
+      "Asks people joining to reply with their first name."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "workload": "writing",
+    "request": "Please write the body of a customer email in 58 to 80 words inclusive. A shipment of handmade notebooks arrived with plain covers because our team skipped the embossing step. Apologize for the missing embossing and take responsibility. Offer to send replacements at no charge. Tell the customer they can keep the plain notebooks and ask them to confirm the initials they want on the new covers.",
+    "lo": 58,
+    "hi": 80,
+    "rubric": [
+      "Apologizes for the missing embossing and acknowledges the team skipped that step.",
+      "Offers to send replacement notebooks at no charge.",
+      "States that the customer may keep the plain notebooks.",
+      "Asks the customer to confirm the initials to emboss on the new covers."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "workload": "writing",
+    "request": "I'm recording a 75 to 100 word audio guide stop for a historic mill. Both word limits are inclusive. Write the spoken script. Begin with a question about the worn stone threshold. Explain that generations of workers wore the hollow by walking over it. Point out the brass bell above the door and explain how it once marked the start of each shift. Close by directing listeners through the arch into the weaving room.",
+    "lo": 75,
+    "hi": 100,
+    "rubric": [
+      "Opens with a question about the worn stone threshold.",
+      "Attributes the hollow in the stone to generations of workers walking over it.",
+      "Identifies the brass bell above the door and says it signaled the start of each shift.",
+      "Ends by directing listeners through the arch into the weaving room."
+    ]
+  }
+]
