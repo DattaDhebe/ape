@@ -1,0 +1,102 @@
+{
+  "question": "Can one short, stable role for read-only coding and text requests reduce cost per successful first answer in both native clients?",
+  "selection": "The separate reply cleanup failed one negative control on missing input. Disable it entirely, including on apparently eligible requests. Neither condition gets cleanup, a second model call, or precomputed answers.",
+  "screen": {
+    "positives": 20,
+    "negatives": 40,
+    "misses": [
+      "screen-001",
+      "screen-005",
+      "screen-007",
+      "screen-009",
+      "screen-011",
+      "screen-012",
+      "screen-013",
+      "screen-015",
+      "screen-016",
+      "screen-017",
+      "screen-018",
+      "screen-019"
+    ],
+    "extra": [
+      "screen-035"
+    ]
+  },
+  "unwrap": false,
+  "arms": "Fresh agent homes with identical project instructions, fixed Git identity, fixed initial project and clean status. Normal native instructions in baseline. Opt into the same concise local role for the full isolated workload in optimized, using the native role-file options. Check the literal guide, role, unmodified request, client tool fingerprint, reasoning settings and opening input outside role and clean status on each matched pair. No user project or host access. Tools disabled at provider in both arms.",
+  "schedule": "128 sessions. 16 previously unused requests per block. Interleave and rotate starting workloads. Reverse order of clients, arms per client, and requests in repeat two. New cold private local server with one slot per block, allow reuse within a block. No warmup inferences. Retry local startup timeouts only before any attempt, resume only at complete matched pair boundaries.",
+  "delivery": "One single-call local session per request. No retries. First and eventual accuracy are identical. Meter the raw call before delivery and charge every failed session. A missing usage report or 600 second provider timeout ends that segment with one unknown charge. Mark failed, run remaining requests from cold and suppress savings for that repeat and affected pooled results. Other infrastructure errors halt collection.",
+  "criteria": "Grade four complete bare JavaScript function repairs with executable boundary and regression tests, four exact typed JSON objects and four labels. For four writing tasks grade four distinct explicit rubric criteria by independent blinded majority from three AI reviewers. Also require inclusive word range with a letter or number per whitespace token. Blank answers fail.",
+  "price": "Illustrative USD rates per million on disjoint counts of fresh inputs, cache reads, writes and outputs. Full-price sensitivity charges cache tokens as fresh. No provider bill, no fixed project tool fees, no optimizer calls, zero setup fees. Exclude energy, hardware, independent grading and review. Divide all attempt charges by successful tasks. Missing charges or zero successes make the affected cost per success undefined. Savings equal one minus the optimized over baseline ratio of defined costs.",
+  "decision": "Only consider a role where each client and workload preserves every matched first pass, reaches 30% savings with and without cache discount for both repeats and pooled and all calls are metered. Treat 50% as a stretch. Any changed delivery disqualifies the trial. Findings apply only to tool-free local work. Keep ordinary setup unchanged.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "a7536e87cb7bf6fd2486dd5f5cb6e5e7401d0610ab1cdb16cd3d18caa21abfe2",
+    "claude": "edda758ea6542707d6f9ca543a2b44f4769128a7cdced1896bad72443c21b6b7"
+  },
+  "context": 12288,
+  "limit": 1,
+  "output": 768,
+  "temperature": 0,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "setup": {
+    "baseline": 0,
+    "optimized": 0
+  },
+  "sources": {
+    "cases.json": "557f3cdb6151c7c85dcefb19342847798a0957c78a13b05114ead9a6cc8a022a",
+    "screen.json": "bc69c1fbdaa90fcd00abd3fcdcf2021ed7dc0c28500b4b552bdfdcd75d737a12",
+    "score.mjs": "0972647ec1edd895b40ff054d2e63fa78ac54e3e22be3c966e9b9dd492fe3cff",
+    "client.mjs": "64c4b26eeacee07ec18df093fbb2a3b27123beeb344fae4df2ecd523b39f8cd5",
+    "probe.mjs": "d65e05f4be1bf2443113bcf52c054bad6498f180d3a4b684d15a6903deda2f22",
+    "transport.mjs": "641d2d3934a7b9cb3d042947a5f85c1b288837f32dfecd4fc0695c2b98bad2c1",
+    "run.mjs": "5456190ccada426213a9a50d0e8b3972e601592b33a5a40e1fa47a9b8a205802",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../status/policy.mjs": "f741c389fd98f48b4ca64914079135ceddb1a89ee6ed009cb0178d94a177654b",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../folders/content.mjs": "c291df287ae8a0a137eb1c2bf17315aa401dd0334800bafd3c1b2745e17fb62f",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/concise.mjs": "4f6d53e86e95c8bc7bebe3997e586844bea3c810b183ae16f7f76fdb397ad972",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/word-range.mjs": "afd1a2f6b4656a869290618243da2769b69f602eb5a973321ce22d888bbb1f0e"
+  }
+}
