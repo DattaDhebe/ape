@@ -101,7 +101,10 @@ try {
   assert.equal(coding, (await readFile(join(root, 'profiles/coding.md'), 'utf8')).trim());
   run('setup', '--agent', 'all', '--dry-run');
   assert.deepEqual(await readdir(cwd), []);
-  run('setup', '--agent', 'all', '--yes');
+  assert.match(run('setup', '--help'), /--yes --verify/);
+  const verified = run('setup', '--agent', 'all', '--yes', '--verify');
+  assert.match(verified, /^Project files verified for all in /);
+  assert.ok(!verified.includes(coding));
   run('setup', '--check');
   for (const name of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md']) {
     assert.equal((await readFile(join(cwd, name), 'utf8')).trim(), coding);
@@ -153,6 +156,12 @@ try {
     { cwd, encoding: 'utf8', windowsHide: true });
   assert.equal(duplicate.status, 1);
   assert.match(duplicate.stderr, /2 active APE rules on lines 1, 3/);
+  const failed = spawnSync(process.execPath, [cli, 'setup', '--target', child, '--agent', 'codex', '--yes', '--verify'],
+    { cwd, encoding: 'utf8', windowsHide: true });
+  assert.equal(failed.status, 1);
+  assert.equal(failed.stdout, '');
+  assert.match(failed.stderr, /2 active APE rules on lines 1, 3/);
+  assert.match(failed.stderr, /verification failed.*files may have changed/);
   const packageFile = join(cwd, 'package.json');
   const plain = '{"scripts":{"test":"node --test"}}\n';
   await writeFile(packageFile, plain);
