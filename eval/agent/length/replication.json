@@ -1,0 +1,146 @@
+[
+  {
+    "id": "writing-01",
+    "request": "Write a friendly, one-sentence sign of 15 to 20 words asking library visitors to leave books they’ve used on the blue cart so staff can reshelve them.",
+    "lo": 15,
+    "hi": 20,
+    "rubric": [
+      "Asks visitors to put the books they used on the blue cart.",
+      "Explains that staff will return the books to the shelves.",
+      "Uses a friendly tone suitable for library visitors.",
+      "Gives only the sign text in one sentence."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "request": "We moved the Export button from the toolbar to the File menu. Existing keyboard shortcuts still work. Write a matter-of-fact release note for desktop users in 21–28 words. Give me just the paragraph.",
+    "lo": 21,
+    "hi": 28,
+    "rubric": [
+      "Accurately describes the move of Export from the toolbar to the File menu.",
+      "Confirms that existing keyboard shortcuts still work.",
+      "Uses a factual tone suited to desktop users.",
+      "Returns a single release note paragraph with no extra material."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "request": "A customer named Jo sent a kind review of our coffee shop and singled out Maya’s latte art. Write a warm public reply in two sentences. Keep it between 23 and 35 words and don’t invite them to buy anything.",
+    "lo": 23,
+    "hi": 35,
+    "rubric": [
+      "Thanks Jo by name for the review.",
+      "Acknowledges the compliment about Maya’s latte art.",
+      "Keeps the reply warm and free of sales pitches.",
+      "Provides just the public reply in two sentences."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "request": "Write the error message for a note-taking app. The note is safe on this device, but syncing is paused because the user is offline. The app will resume syncing automatically when the connection returns. Use a reassuring tone and plain text with no heading. Minimum 29 words, maximum 39.",
+    "lo": 29,
+    "hi": 39,
+    "rubric": [
+      "Reassures the user that the note is safe on this device.",
+      "Explains that being offline has paused syncing.",
+      "Makes clear that syncing resumes automatically when the connection returns.",
+      "Supplies only the plain text of the message without a heading."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "request": "I run a neighborhood sewing circle. Draft a casual group chat message of 40 to 52 words telling members that Thursday’s meeting has moved from the café to the upstairs room at Willow Hall. The start time is unchanged. Ask who can bring an extra pair of fabric scissors. Use one paragraph.",
+    "lo": 40,
+    "hi": 52,
+    "rubric": [
+      "Identifies the change from the café to the upstairs room at Willow Hall for Thursday’s meeting.",
+      "Says the start time is unchanged without inventing a time.",
+      "Asks for someone to bring an extra pair of fabric scissors.",
+      "Reads as one casual group chat paragraph."
+    ]
+  },
+  {
+    "id": "writing-06",
+    "request": "A user filed a bug report saying the search field loses focus after every keystroke. We haven’t been able to reproduce it. Write a courteous reply for the public issue thread. Ask which browser and operating system they use and whether this also happens with extensions disabled. Use 49–64 words in a single paragraph.",
+    "lo": 49,
+    "hi": 64,
+    "rubric": [
+      "Acknowledges that the team has yet to reproduce the reported loss of search focus.",
+      "Requests the user’s browser and operating system.",
+      "Asks whether the issue persists with extensions disabled.",
+      "Presents one courteous paragraph suitable for a public issue thread."
+    ]
+  },
+  {
+    "id": "writing-07",
+    "request": "Write a 55–70 word wall label for visitors to our town museum, in plain, welcoming language. Give me one paragraph without a title. This oak stool came from the ticket office at East Quay station. Its seat has a hollow worn smooth by use. Invite visitors to notice that detail. We don’t know who made it, so make that uncertainty clear.",
+    "lo": 55,
+    "hi": 70,
+    "rubric": [
+      "Identifies the oak stool as coming from the ticket office at East Quay station.",
+      "Invites visitors to notice the hollow worn smooth by use in the seat.",
+      "States that the maker is unknown without speculating about their identity.",
+      "Uses one untitled paragraph in welcoming, accessible language."
+    ]
+  },
+  {
+    "id": "writing-08",
+    "request": "Please draft the body of an email to volunteers who signed up for Saturday’s beach cleanup. The cleanup is postponed because the equipment delivery is late. We’ll send a new date by Friday. Ask them to keep their gloves until then, and apologize for the change. Sound appreciative. Use two short paragraphs totaling at least 62 and at most 82 words.",
+    "lo": 62,
+    "hi": 82,
+    "rubric": [
+      "Explains why the late equipment delivery has postponed Saturday’s beach cleanup.",
+      "Asks volunteers to keep their gloves until the new date is sent by Friday.",
+      "Apologizes for the change in a way that conveys appreciation for the volunteers.",
+      "Provides only the email body in two paragraphs."
+    ]
+  },
+  {
+    "id": "writing-09",
+    "request": "Our web editor’s Preview button creates a private link that only signed-in teammates can open. The link shows a snapshot, so you need to generate a new one after editing. Previewing never changes the live page. Write a beginner-friendly help article for people sharing a draft for the first time. Use two paragraphs, no title, and keep the whole thing in the 75 to 95 word range.",
+    "lo": 75,
+    "hi": 95,
+    "rubric": [
+      "Shows how to use Preview to share a private link accessible only to signed-in teammates.",
+      "Explains why sharing later edits requires a new snapshot link.",
+      "Makes clear that previewing leaves the live page unchanged.",
+      "Uses two untitled paragraphs that a first-time user can follow."
+    ]
+  },
+  {
+    "id": "writing-10",
+    "request": "Write a fictional first-person recollection for a neighborhood history booklet in the voice of Lena, a retired cinema usher. She remembers guiding late arrivals with a tiny torch, the smell of rain on coats, and the audience applauding when the projector restarted after a breakdown. Give it a fond, understated tone and end on the applause. One paragraph of between 88 and 110 words, please.",
+    "lo": 88,
+    "hi": 110,
+    "rubric": [
+      "Recalls using a tiny torch to guide late arrivals.",
+      "Includes the smell of rain on coats.",
+      "Ends with the audience applauding as the projector starts again after a breakdown.",
+      "Sustains the retired usher’s fond, understated first-person voice in a single paragraph."
+    ]
+  },
+  {
+    "id": "writing-11",
+    "request": "I need a short update for the staff newsletter about our aquarium’s trial of a quiet hour on Tuesday mornings. Visitors liked the lower lights and the absence of announcements, but some found the service desk hard to locate. Starting next week, we’ll put a freestanding sign at the entrance. The trial continues through March, and we want staff to send observations to Priya. Write in an even-handed, collegial voice. Use two paragraphs without a headline and stay within 97–125 words.",
+    "lo": 97,
+    "hi": 125,
+    "rubric": [
+      "Accurately reports visitor feedback about the lighting, announcements and service desk during Tuesday morning quiet hour.",
+      "Describes the plan for a freestanding sign at the entrance starting next week.",
+      "Invites staff to send observations to Priya as the trial continues through March.",
+      "Uses two headline-free paragraphs with a balanced, collegial tone."
+    ]
+  },
+  {
+    "id": "writing-12",
+    "request": "Draft a recommendation for our engineering manager in 105 to 140 words, using three short paragraphs and no headings. We have one sprint to improve our build process. Recommend caching dependencies before splitting the test suite across machines. Our logs show that repeat downloads account for most of the wait, while test times vary widely across folders. Caching could let us reuse downloads, but stale dependencies are a risk. Explain why we should key the cache on the lockfile and compare build times before and after. Use a direct, measured voice and don’t promise a specific speedup.",
+    "lo": 105,
+    "hi": 140,
+    "rubric": [
+      "Uses the download bottleneck and uneven test times to justify prioritizing dependency caching this sprint.",
+      "Explains how a lockfile-based cache key reduces the risk of reusing stale dependencies.",
+      "Proposes measuring the effect by comparing build times before and after the change without guaranteeing a specific gain.",
+      "Gives a direct, measured recommendation in three paragraphs without headings."
+    ]
+  }
+]
