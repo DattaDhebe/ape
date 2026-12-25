@@ -1,0 +1,13 @@
+{
+  "question": "Could a command-only client answer directly from verified history without misrouting other requests?",
+  "protocol": "20 test and 20 build command questions plus 60 controls. Same requests with npm, pnpm and Yarn observations. Test a temporary npm fixture after two successful sessions. Score missed lookups and incorrect answers separately. No agent or savings claim.",
+  "gate": "Require 10 correct per topic and zero incorrect to proceed to an agent trial. Do not deploy on the basis of the screen.",
+  "sources": {
+    "questions.json": "c7fdef54d2f9d3c0598590bcef714e0eeb165fafc86eadff6e8b0f62c35e9c15",
+    "audit.mjs": "dc47dc5ea09390b6ba183c852222d434490d8cc552acf81fea2fd3dd55d29f69",
+    "../work/project.mjs": "442acc1667cc60593e248237938c00507fa4f083022aae829eadf10381055446",
+    "../../../profiles/command-answer.mjs": "1bfb989fca46d211b11e8954c12db851aa768c361c734b106862bbd28f98c003",
+    "../../../profiles/work.mjs": "50bb9f747bae8429676f34ab9110a1ed7f79a9282ec2900f40e0d85d6b356ed0",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}
