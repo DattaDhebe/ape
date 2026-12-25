@@ -13,6 +13,8 @@
   },
   "files": [
     "cli.mjs",
+    "scope.mjs",
+    "profiles/folder-guide.mjs",
     "nested-setup.mjs",
     "audit-setup.mjs",
     "docs/workbench.js",

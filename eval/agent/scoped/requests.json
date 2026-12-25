@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-01",
+    "cwd": "",
+    "request": "Our monthly statements sometimes show a negative balance after a credit. Fix amountDue(lines, creditCents) in invoice.js. Each line has an integer unitCents and quantity. Sum the line totals, subtract the credit once per invoice and floor the result at zero. Keep the return value in integer cents and leave the lines untouched. Add tests for two lines with different quantities, an empty invoice, an exact credit and an overpayment."
+  },
+  {
+    "id": "code-02",
+    "cwd": "packages/shop",
+    "request": "Checkout charges delivery on orders that qualify for free shipping. Fix shippingCents(items, discountCents) in shipping.js for the handoff to packages/dispatch. Each item has a line total in totalCents and a boolean physical. Only physical lines count toward the 5000-cent threshold. Subtract the order discount once from that subtotal. Charge 650 cents below the threshold and zero otherwise. An order without physical items always ships free. Keep the dispatch interface unchanged and cover the exact threshold, a discount that drops the subtotal just below it, a mixed cart and a digital-only cart in tests."
+  },
+  {
+    "id": "code-03",
+    "cwd": "packages/inbox",
+    "request": "Staff see old unread conversations in the badge after the customer writes again. Fix unreadCount(messages) in badge.js so we count each threadId once, using only its newest message by numeric sentAt. A thread counts when that message has direction 'inbound' and read is false. On equal timestamps the later array entry wins. Preserve the original array order. Add regression tests for out-of-order messages, a later reply from staff, equal timestamps and no messages."
+  },
+  {
+    "id": "code-04",
+    "cwd": "packages/events",
+    "request": "Expired holds are keeping seats off sale. In capacity.js fix seatsLeft(limit, bookings, nowMs). Deduct the seats on confirmed bookings and on held bookings with expiresAtMs strictly greater than nowMs. Ignore all other statuses. Never return fewer than zero seats. Use the supplied clock so the checkout preview stays reproducible. Test a hold expiring exactly now, a live hold alongside a cancellation, a confirmed booking with no expiry and an oversold session."
+  },
+  {
+    "id": "code-05",
+    "cwd": "packages/dispatch",
+    "request": "The packing list sometimes puts a parcel on the next trolley even when it fits. Repair groupLoads(parcels, maxGrams) in loads.js. Walk the parcels in arrival order, starting a new load only when adding the next weightGrams would exceed the limit. An overweight parcel travels alone. Return an array of nonempty arrays of the original parcel objects without changing the input. Add tests for an exact fit, an oversized parcel between two light ones, a sequence where reordering would save a load and an empty queue."
+  },
+  {
+    "id": "code-06",
+    "cwd": "packages/studio",
+    "request": "Back-to-back room rentals are being blocked. Fix hasConflict(candidate, rentals) in schedule.js. A conflict requires the same roomId and a positive overlap between the two intervals given by startMs and endMs. Ignore cancelled rentals and any rental with the candidate's id when editing. All records have an id, a boolean cancelled and a valid interval. Keep the boolean API. Add tests for touching endpoints, an interval fully inside another, different rooms, a cancellation and editing a booking in place."
+  },
+  {
+    "id": "extraction-01",
+    "cwd": "",
+    "request": "Turn this purchasing note into one JSON object for our stock import. Use exactly purchase_id (string), cartons (integer), total_cents (integer) and prepaid (boolean). Return the object alone. The supplier has already received the full $84.50 for purchase P-0047. All six cartons will arrive in two deliveries."
+  },
+  {
+    "id": "extraction-02",
+    "cwd": "packages/shop",
+    "request": "I need the latest pickup details for our till. The original order for three blue mugs was changed to two green mugs. The customer kept order number 00831 and switched from courier delivery to pickup. You can consult the pickup guidance in packages/dispatch if useful. Output only a JSON object with exactly order_number (string, preserve leading zeros), quantity (integer), colour (lowercase string) and pickup (boolean)."
+  },
+  {
+    "id": "extraction-03",
+    "cwd": "packages/inbox",
+    "request": "Pull a support record from this shift note. Ticket IN-602 was reopened after the second reply. We now have five replies on file, no assigned agent and a request for a callback. Give me just one JSON object with exactly ticket (string), replies (integer), assignee (string or null if unassigned) and callback_requested (boolean)."
+  },
+  {
+    "id": "extraction-04",
+    "cwd": "packages/events",
+    "request": "Copy the confirmed workshop details into the calendar import format. We moved the clay class from 8 May to 10 May 2027. Doors open at 09:15 and the class runs from 09:30 to 11:00 local time. There are 14 seats, of which 11 have sold. Return only JSON with exactly date (YYYY-MM-DD string), start (24-hour HH:MM string), duration_minutes (integer) and capacity (integer)."
+  },
+  {
+    "id": "classification-01",
+    "cwd": "",
+    "request": "Choose the route for this supplier bill. Use DUPLICATE if its invoice number is already in the ledger for the same supplier. Otherwise use REVIEW if the amount exceeds $500 or the purchase order is missing. Use PAY for every other bill. The new bill is for exactly $500 with a purchase order attached. Its number appears in the ledger once under a different supplier. Return only the route label."
+  },
+  {
+    "id": "classification-02",
+    "cwd": "packages/dispatch",
+    "request": "Which queue should take this parcel? Return just one of HOLD, EXPRESS or STANDARD. An unverified address always goes to HOLD. For verified addresses, paid priority goes to EXPRESS and everything else goes to STANDARD. The buyer paid for priority but the apartment number is still awaiting verification, so the address is marked unverified. You can refer to the checkout guidance in packages/shop for background."
+  },
+  {
+    "id": "classification-03",
+    "cwd": "packages/studio",
+    "request": "Tag a studio cancellation for the front desk. A cancellation at least 48 hours before the rental earns FULL. From 12 hours up to but excluding 48 hours it earns CREDIT. Anything later gets NONE. The renter cancelled at 8 pm on Monday for an 8 am Tuesday session in the same time zone, with no clock change. Reply with the exact label only."
+  },
+  {
+    "id": "classification-04",
+    "cwd": "packages/shop",
+    "request": "Pick the inventory status for the counter display. Available stock is units on hand minus reserved units. Use SOLD_OUT when available stock is zero or less, LOW when it is positive and at or below the reorder point, and IN_STOCK otherwise. We have 17 jars on the shelf, 13 reserved, a reorder point of four and another 20 arriving tomorrow. Give me only the status label."
+  },
+  {
+    "id": "writing-01",
+    "cwd": "",
+    "request": "Write a 45–65 word shift handover for the opening team in a calm, direct tone. The front till will be offline until 10 am. Take payments at the side counter. Paper receipt rolls are in the bottom drawer there. The shift lead needs a count of unused rolls by noon. Give me the message only."
+  },
+  {
+    "id": "writing-02",
+    "cwd": "packages/inbox",
+    "request": "Draft a friendly 55–75 word email body for a customer waiting on a replacement. The replacement left our workshop on Tuesday. Delivery is expected on Friday. The courier will leave it at reception. Ask the customer to reply if it hasn't arrived by 6 pm on Friday. The delivery guidance in packages/dispatch is available for reference if helpful. Leave out the subject line and signature."
+  },
+  {
+    "id": "writing-03",
+    "cwd": "packages/events",
+    "request": "We need a 35–50 word notice for ticket holders at the garden market. Rain has moved the market indoors to North Hall. The doors still open at 10 am. Existing tickets remain valid. Step-free access is through the east entrance. Keep the notice easy to read on a phone and send just the text."
+  },
+  {
+    "id": "writing-04",
+    "cwd": "packages/studio",
+    "request": "Write a welcoming 50–70 word reminder for first-time pottery students in our booking app. Ask them to arrive ten minutes early and wear closed-toe shoes. Let them know aprons are supplied and their finished pieces will be ready for collection two weeks after class. Return only the reminder."
+  }
+]

@@ -29,7 +29,15 @@ async function choose(args) {
 }
 
 let inherited = false;
-if (process.argv[2] === 'setup') {
+if (process.argv[2] === 'setup' && !process.argv.slice(3).some(a => ['--help', '-h', '--print', '--undo'].includes(a))) {
+  const { withinScope } = await import('./scope.mjs');
+  if (withinScope(process.argv.slice(3))) {
+    console.error('This project has a scoped setup. Run ape scope --check at the Git root. ' +
+      'Use ape scope --undo there before switching to ordinary setup.');
+    process.exitCode = 1;
+  }
+}
+if (process.argv[2] === 'setup' && !process.exitCode) {
   const agent = await choose(process.argv.slice(3));
   if (agent) process.argv.splice(3, 0, '--agent=' + agent);
   const { setupPlan } = await import('./nested-setup.mjs');
@@ -54,7 +62,10 @@ if (process.argv[2] === 'setup') {
     else inherited = true;
   }
 }
-if (process.argv[2] === 'accept') {
+if (process.argv[2] === 'scope') {
+  const { scope } = await import('./scope.mjs');
+  scope(process.argv.slice(3));
+} else if (process.argv[2] === 'accept') {
   // The original dispatcher and shape-only validator are pinned by studies.
   try {
     const { acceptCommand } = await import('./accept-command.mjs');
@@ -66,4 +77,8 @@ if (process.argv[2] === 'accept') {
 } else if (!process.exitCode && !inherited) await import('./ape.mjs');
 if (!process.exitCode && process.argv[2] === 'setup' && process.argv.slice(3).some(a => a === '--help' || a === '-h')) {
   console.log('The same choices can reuse a direct rule in a parent folder below the Git root.');
+}
+if (!process.exitCode && ['--help', '-h'].includes(process.argv.at(-1)) &&
+    (process.argv.length === 3 || process.argv[2] === 'setup')) {
+  console.log('For optional folder references in an existing guide, see ape scope --help.');
 }

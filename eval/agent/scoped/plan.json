@@ -1,0 +1,41 @@
+{
+  "stage": "Opening context only. Every attempt stops at a rejecting loopback endpoint. No inference or accuracy claim.",
+  "clients": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "tokenizer": {
+    "name": "js-tiktoken",
+    "version": "1.0.21",
+    "encoding": "o200k_base"
+  },
+  "sessions": 144,
+  "trials": 2,
+  "expectedUses": 200,
+  "cross": [
+    "code-02",
+    "extraction-02",
+    "classification-02",
+    "writing-02"
+  ],
+  "order": "Both clients on each request. Original then scoped in trial one. Reverse request order and arm order in trial two. Fresh homes and clean disposable Git status throughout.",
+  "arms": [
+    "Identical full root handbooks for both clients, without APE",
+    "Both handbooks transformed once with ape scope, including the standard coding rule. Restore originals at the end."
+  ],
+  "checks": [
+    "Original prompt and shared policy present exactly once, developer or system role present, same named tools throughout per client.",
+    "Full root guide once. All five references in original. Scoped must include all five lookups, one coding rule, every local paragraph exactly once and zero other reference paragraphs.",
+    "Stop on any mismatch, record the reason, do not publish a partial panel as complete."
+  ],
+  "metric": "Sum ordinary o200k_base token counts on normalized system, instructions and message text joined by LF and on compact JSON tool definitions, tokenized separately. Exclude transport, role framing and metadata. Report each agent and workload by trial and pooled. No spend or success estimate.",
+  "inputs": {
+    "requests.json": "de28f4ad5ced05548b4eb7ece87a74b705d70eba1f654573bde0795c1dd6c51c",
+    "handbook.md": "1d15fe671830795fe7eaae530dfe4f905de2781dc6c477c67e9a4fda978d591a",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/folder-guide.mjs": "5b782c20f5520113e174ecfee4a77fc4ae5ab3723ddc59077e262c3985be0c98",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "../../../scope.mjs": "e81a61f06871849d3654e7625d478e6ac982d763bd570c82add0058468e87f8b",
+    "run.mjs": "5b9f139a36592de6a321c6ae236fcd1c9cc2f045a16c4c340486d3171b77e4de"
+  }
+}
