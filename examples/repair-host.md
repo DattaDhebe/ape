@@ -82,6 +82,8 @@ Manual check
 
 The first save succeeded with one failing test. The second save gets only `Saved.` The preview runs `check` explicitly to verify the correction. In a connected session the agent can request `check` at any time. Switch to `--manual` to turn off automatic checks.
 
+The [144-session comparison](../eval/agent/two-checks/README.md) tested the checks together with a shorter system role. This practice server leaves your agent’s instructions alone. In the scripted [client check](../scripts/check-repair-host.mjs), both Codex and Claude Code received counts on the first read and first save, plain acknowledgments on two later saves and a fresh manual result.
+
 ## Try a recovery reminder
 
 Run this local preview with Git and npm. It makes a deliberately incorrect edit, shows the reminder and then corrects the edit. It never opens your project files.

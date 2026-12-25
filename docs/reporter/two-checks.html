@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>A shorter role and two checks · APE</title>
+  <meta name="description" content="Compare first-attempt accuracy, token use and estimated cost per successful task for Codex and Claude Code with a shorter role and up to two automatic checks.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/two-checks.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="two-checks.css">
+  <script src="two-checks-data.js" defer></script>
+  <script src="two-checks.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Related studies"><a href="initial.html">First read only</a><a href="index.html#tasks">All studies</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/two-checks">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="eyebrow">Local study <span>·</span> Qwen3 4B Instruct</p>
+  <h1>Can a shorter role and two checks cut costs?</h1>
+  <p class="lead">Compare each agent’s standard instructions with a shorter role. On repairs, the host can also check the first full read and first save. Both setups keep manual tests.</p>
+  <p id="fallback" role="status">This comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/two-checks">Read the study on GitHub ↗</a></p>
+  <div id="dashboard" hidden>
+    <section class="panel" aria-label="Compare setups">
+      <div class="filters">
+        <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Workload<select id="workload"><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+        <label>Sessions<select id="repeat"><option value="0">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select></label>
+        <label>Input pricing<select id="cache"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+      </div>
+      <div class="outcome" role="status" aria-atomic="true">
+        <div class="bar"><h2 id="change"></h2><span id="verdict"></span></div>
+        <p id="matched"></p>
+        <p id="reasons"></p>
+      </div>
+      <div class="scores">
+        <article>
+          <h2>Standard role</h2>
+          <p>Tests on request</p>
+          <div class="accuracy"><strong id="first-0"></strong><span id="accuracy-0"></span></div>
+          <progress id="bar-0" aria-label="Standard role first-attempt passes"></progress>
+          <dl>
+            <div><dt>Estimated USD per pass</dt><dd id="price-0"></dd></div>
+            <div><dt>Total tokens</dt><dd id="tokens-0"></dd></div>
+            <div><dt>Test runs</dt><dd id="runs-0"></dd></div>
+          </dl>
+        </article>
+        <article class="short">
+          <h2>Short role</h2>
+          <p id="mode"></p>
+          <div class="accuracy"><strong id="first-1"></strong><span id="accuracy-1"></span></div>
+          <progress id="bar-1" aria-label="Short role first-attempt passes"></progress>
+          <dl>
+            <div><dt>Estimated USD per pass</dt><dd id="price-1"></dd></div>
+            <div><dt>Total tokens</dt><dd id="tokens-1"></dd></div>
+            <div><dt>Test runs</dt><dd id="runs-1"></dd></div>
+          </dl>
+        </article>
+      </div>
+      <p id="token-change" hidden></p>
+      <p id="basis"></p>
+      <p id="pricing"></p>
+      <section aria-labelledby="variation">
+        <h2 id="variation">Did the result repeat?</h2>
+        <table class="rounds">
+          <caption>First passes and estimated cost per pass at the selected prices</caption>
+          <thead><tr><th scope="col">Sessions</th><th scope="col">Standard role</th><th scope="col">Short role</th><th scope="col">Cost change</th></tr></thead>
+          <tbody id="rounds"></tbody>
+        </table>
+        <p id="overall"></p>
+      </section>
+    </section>
+    <section class="panel" aria-labelledby="actions-title">
+      <h2 id="actions-title">Behind the first passes</h2>
+      <p id="activity-note"></p>
+      <table>
+        <caption>Activity in the selected sessions</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Standard role</th><th scope="col">Short role</th></tr></thead>
+        <tbody id="activity"></tbody>
+      </table>
+      <p id="manual-note">Manual evidence alone counts passes that still qualify when we remove attached reports and hold all agent actions fixed. The agent might have acted differently without those reports.</p>
+      <details>
+        <summary>Inspect token use, failures and total costs</summary>
+        <table>
+          <caption>All attempts, including failures</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Standard role</th><th scope="col">Short role</th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table>
+      </details>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">How to read the results</h2>
+    <p><strong>What changed?</strong> We tested a shorter native role and up to two automatic checks together. An earlier manual test or save skips the first-read check. Only the first confirmed save gets automatic feedback. The repair comparison cannot isolate either change. Read-only tasks receive the role change alone.</p>
+    <p><strong>What counts as a pass?</strong> We scheduled two repeats of 18 synthetic projects per agent and setup. Each session allowed one attempt with up to eight model calls, including corrections. There were no external retries, so first and eventual success are equal. A pass requires normal completion. Repairs also require working code and evidence of the requested checks.</p>
+    <p><strong>How is cost estimated?</strong> We divide spending across all attempts by successful tasks. Each attempt includes fresh input, cache reads and writes, output and tool turns. Tests and local setup over 200 uses add no provider charge. Ollama issued no bill. Estimates exclude hardware, energy and grading. Zero passes or missing usage leave cost per pass undefined. A missing charge makes known totals lower bounds and interrupts that repeat’s cache history.</p>
+    <p><strong>What would qualify?</strong> Each agent needs at least 30% savings per workload in both repeats and overall under both prices. The stretch goal is 50%. No matched first pass can be lost, and working fixes cannot decline. Each repair repeat also needs timely delivery of a required first-read result and receipt of a first-save report. This experiment leaves default setup unchanged.</p>
+    <p class="links"><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/two-checks">Results and limitations ↗</a><a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#check-the-first-read-and-the-first-save">Try the two checks ↗</a><a href="index.html?study=readback#tasks">Compare checks on every save</a></p>
+  </section>
+</main>
+</body>
+</html>

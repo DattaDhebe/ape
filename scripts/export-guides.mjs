@@ -150,7 +150,7 @@ function render(task) {
 export function guideFiles() {
   const files = new Map();
   const urls = [site, ...['accept', 'agents', 'compare', 'scope', 'length', 'concise', 'reporter', 'rows'].map(path => site + path + '/')];
-  urls.push(site + 'scope/study.html');
+  urls.push(site + 'scope/study.html', site + 'reporter/two-checks.html');
   for (const task of reviewedPrompts()) {
     const directory = 'prompts/' + guides[task.id].path + '/';
     urls.push(site + directory);

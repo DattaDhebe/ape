@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## A short role and two automatic checks
+
+In [144 native sessions](two-checks/README.md), Codex rose from 4 to 11 first passes out of 36, including three verified repairs. One unpriced call left the cost comparison inconclusive. Claude Code fell from 8 to 6 first passes and lost all four classification successes. It used 26.3% fewer tokens while estimated cost per success rose 4.7% on this mix. [Compare every workload, repeat and price](https://dattadhebe.github.io/ape/reporter/two-checks.html). The [practice server](../../examples/repair-host.md#check-the-first-read-and-the-first-save) lets you try the checks without changing your agent's role.
+
 ## One short role for single-call requests
 
 In [128 local sessions with no tools or retries](concise/README.md), shorter instructions reduced token use but failed the accuracy checks. Codex went from 0 to 4 of 32 correct answers and had no baseline cost per success. Claude Code went from 4 to 3 of 32. Neither agent delivered a fully correct repair or extraction with either setup. [Explore the individual requests and change token prices](https://dattadhebe.github.io/ape/concise/).
