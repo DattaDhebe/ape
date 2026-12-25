@@ -1,0 +1,362 @@
+[
+  {
+    "id": "screen-01",
+    "request": "Set a timer for ten minutes so I can write a paragraph of 55 to 75 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-02",
+    "request": "Give me a short welcome speech for a family reunion at Oak Lake. Keep it to 95–115 words and thank the cousins who organized the picnic.",
+    "expected": [
+      95,
+      115
+    ]
+  },
+  {
+    "id": "screen-03",
+    "request": "List the integers that span the interval from 15 to 23 words, one per line.",
+    "expected": null
+  },
+  {
+    "id": "screen-04",
+    "request": "Draft a letter in 115–140 words inviting the Maple Lane residents to a street party on Sunday at noon. Ask them to bring a chair.",
+    "expected": [
+      115,
+      140
+    ]
+  },
+  {
+    "id": "screen-05",
+    "request": "Write a 75–90 word profile of a gardener, but keep the entire profile under 50 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-06",
+    "request": "Write a blog post of about 120 words on birdwatching.",
+    "expected": null
+  },
+  {
+    "id": "screen-07",
+    "request": "Summarize the latest message from my landlord in 35 to 50 words after checking my inbox.",
+    "expected": null
+  },
+  {
+    "id": "screen-08",
+    "request": "Write exactly 85 words about the sound of rain on a roof.",
+    "expected": null
+  },
+  {
+    "id": "screen-09",
+    "request": "Write a fictional diary entry in 170 to 200 words from the perspective of a lighthouse keeper on a foggy night.",
+    "expected": [
+      170,
+      200
+    ]
+  },
+  {
+    "id": "screen-10",
+    "request": "Write an email to our book group suggesting we meet outdoors if the weather is good. Use a total of 54 to 70 words.",
+    "expected": [
+      54,
+      70
+    ]
+  },
+  {
+    "id": "screen-11",
+    "request": "Could the phrase ‘in 30 to 40 words’ refer to the whole piece or just the opening?",
+    "expected": null
+  },
+  {
+    "id": "screen-12",
+    "request": "Write a story about a cat. The first paragraph must be 40–55 words, but the rest can be any length.",
+    "expected": null
+  },
+  {
+    "id": "screen-13",
+    "request": "Write a story of 95–110 words in exactly two sentences of 20 words each.",
+    "expected": null
+  },
+  {
+    "id": "screen-14",
+    "request": "Write a space camp invitation in 63-82 words. It runs from 9 am to noon on June 8 at Cedar School. Mention that lunch is provided.",
+    "expected": [
+      63,
+      82
+    ]
+  },
+  {
+    "id": "screen-15",
+    "request": "How would you check whether a synopsis is between 50 and 65 words? Describe the process.",
+    "expected": null
+  },
+  {
+    "id": "screen-16",
+    "request": "Write a caption of 35 to 45 characters about a balloon.",
+    "expected": null
+  },
+  {
+    "id": "screen-17",
+    "request": "Write a talk that lasts 60–80 seconds about making jam.",
+    "expected": null
+  },
+  {
+    "id": "screen-18",
+    "request": "Write a personal introduction of at least 45 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-19",
+    "request": "Count the vowels in this quote: “Compose a toast of 30 to 45 words.”",
+    "expected": null
+  },
+  {
+    "id": "screen-20",
+    "request": "Write a sign for our laundromat asking customers to empty their pockets before washing. Use 16 to 23 words.",
+    "expected": [
+      16,
+      23
+    ]
+  },
+  {
+    "id": "screen-21",
+    "request": "Generate a Python function that checks whether a string contains 40–50 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-22",
+    "request": "Write a restaurant menu description for pumpkin soup topped with toasted seeds and chives in 20–29 words.",
+    "expected": [
+      20,
+      29
+    ]
+  },
+  {
+    "id": "screen-23",
+    "request": "I need a 40–55 word message to a neighbor asking to borrow a ladder on Sunday. Please keep it friendly.",
+    "expected": [
+      40,
+      55
+    ]
+  },
+  {
+    "id": "screen-24",
+    "request": "Please draft a thank-you note of 34–46 words to Eli for watering my plants while I was away.",
+    "expected": [
+      34,
+      46
+    ]
+  },
+  {
+    "id": "screen-25",
+    "request": "Draft a 50–60 word memo and a separate 20–30 word reminder about the office move.",
+    "expected": null
+  },
+  {
+    "id": "screen-26",
+    "request": "Write a note asking hikers to close the gate behind them so the sheep stay inside. Use 15–21 words.",
+    "expected": [
+      15,
+      21
+    ]
+  },
+  {
+    "id": "screen-27",
+    "request": "Is a 60–75 word reply enough for this situation? Answer yes or no.",
+    "expected": null
+  },
+  {
+    "id": "screen-28",
+    "request": "Use the figures in our sales spreadsheet to write a 70–85 word update.",
+    "expected": null
+  },
+  {
+    "id": "screen-29",
+    "request": "Write a release announcement of 90 to 105 words based on the commits in this repository.",
+    "expected": null
+  },
+  {
+    "id": "screen-30",
+    "request": "Read the current homepage at example.org and draft a review of 80–95 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-31",
+    "request": "Create a bedtime story about a pebble that wants to float. The story must be between 155 and 178 words.",
+    "expected": [
+      155,
+      178
+    ]
+  },
+  {
+    "id": "screen-32",
+    "request": "Draft a news item in 72 to 94 words about the opening of a free chess club at Dale Park on Friday. Mention that beginners are welcome.",
+    "expected": [
+      72,
+      94
+    ]
+  },
+  {
+    "id": "screen-33",
+    "request": "Is the instruction “Draft a letter in 45–60 words” grammatically correct? Answer with yes or no.",
+    "expected": null
+  },
+  {
+    "id": "screen-34",
+    "request": "Look up today's rail cancellations and write a notice in 55 to 70 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-35",
+    "request": "My teacher told me to write a paragraph in 45 to 60 words. Explain what the teacher means by a paragraph.",
+    "expected": null
+  },
+  {
+    "id": "screen-36",
+    "request": "Try 45–60 words for the new version.",
+    "expected": null
+  },
+  {
+    "id": "screen-37",
+    "request": "Write a description of a tiny garden. Use 30–45 words as a rough guide, but go longer if you like.",
+    "expected": null
+  },
+  {
+    "id": "screen-38",
+    "request": "Draft a farewell in 30 to 40 words. Make sure it is exactly 55 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-39",
+    "request": "Calculate the midpoint of the range 60 to 84 words. Return just the number.",
+    "expected": null
+  },
+  {
+    "id": "screen-40",
+    "request": "Write it in 32–44 words, using the same tone as before.",
+    "expected": null
+  },
+  {
+    "id": "screen-41",
+    "request": "Write three separate postcards about Rome, each between 30 and 45 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-42",
+    "request": "Proofread the sentence “Write a note in 40–55 words.” Only flag typos.",
+    "expected": null
+  },
+  {
+    "id": "screen-43",
+    "request": "The editor wants 80–100 words on winter travel. What should I ask her before I start? Give me a list of questions.",
+    "expected": null
+  },
+  {
+    "id": "screen-44",
+    "request": "Write a welcome message in no more than 60 words.",
+    "expected": null
+  },
+  {
+    "id": "screen-45",
+    "request": "Format the limits of 75–100 words as a JSON object with min and max keys.",
+    "expected": null
+  },
+  {
+    "id": "screen-46",
+    "request": "Write a short scene in prose about a florist closing up shop during a thunderstorm. Stay within 122–146 words.",
+    "expected": [
+      122,
+      146
+    ]
+  },
+  {
+    "id": "screen-47",
+    "request": "The document contains the line “Write a bio in 50 to 65 words.” Return that line verbatim.",
+    "expected": null
+  },
+  {
+    "id": "screen-48",
+    "request": "Something about the new membership plan in 70 to 90 words, maybe?",
+    "expected": null
+  },
+  {
+    "id": "screen-49",
+    "request": "Write a brief introduction for our new treasurer, Alia. Mention her experience running the annual bake sale. Minimum 36 words, maximum 52 words.",
+    "expected": [
+      36,
+      52
+    ]
+  },
+  {
+    "id": "screen-50",
+    "request": "Compose a farewell message for a retiring bus driver named Kim. The message should be 38 to 50 words long and mention the morning route.",
+    "expected": [
+      38,
+      50
+    ]
+  },
+  {
+    "id": "screen-51",
+    "request": "Draft a polite reply to a customer whose gift wrap arrived torn. Offer a replacement at no charge. Keep your reply between 44 and 60 words.",
+    "expected": [
+      44,
+      60
+    ]
+  },
+  {
+    "id": "screen-52",
+    "request": "Compose a paragraph between 65 and 80 words about a child's first visit to a planetarium. Use the past tense.",
+    "expected": [
+      65,
+      80
+    ]
+  },
+  {
+    "id": "screen-53",
+    "request": "Write an update in 25 to 35 words if the event is canceled, or 75 to 90 words if it goes ahead. We’re still waiting on the decision.",
+    "expected": null
+  },
+  {
+    "id": "screen-54",
+    "request": "Only write a 45–65 word welcome note if there is room in the booklet. Otherwise send me the title alone.",
+    "expected": null
+  },
+  {
+    "id": "screen-55",
+    "request": "Write a description of a fictional seaside cottage with a green door and a leaking roof. Keep the description between 48 and 61 words.",
+    "expected": [
+      48,
+      61
+    ]
+  },
+  {
+    "id": "screen-56",
+    "request": "If I approve the outline, write a 60–75 word introduction. For now, just acknowledge the plan.",
+    "expected": null
+  },
+  {
+    "id": "screen-57",
+    "request": "Write a report of 100–120 words based on the PDF I uploaded.",
+    "expected": null
+  },
+  {
+    "id": "screen-58",
+    "request": "Please write one paragraph on why I enjoy taking the slow train home. Mention the river views and the quiet carriage. Use at least 75 and at most 88 words.",
+    "expected": [
+      75,
+      88
+    ]
+  },
+  {
+    "id": "screen-59",
+    "request": "In 25 to 35 words, write a reminder to our soccer team to bring both jerseys to Saturday’s match.",
+    "expected": [
+      25,
+      35
+    ]
+  },
+  {
+    "id": "screen-60",
+    "request": "Translate “Write a report in 80 to 95 words” into Spanish.",
+    "expected": null
+  }
+]

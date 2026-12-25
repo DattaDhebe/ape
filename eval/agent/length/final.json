@@ -1,0 +1,146 @@
+[
+  {
+    "id": "writing-01",
+    "request": "Write a one-sentence sign for the pottery studio in 15 to 22 words. Ask students to put glazed bowls on the top shelf and leave space between them so they don’t stick together.",
+    "lo": 15,
+    "hi": 22,
+    "rubric": [
+      "Asks students to place glazed bowls on the top shelf.",
+      "Directs readers to leave gaps between the bowls.",
+      "Explains that the gaps prevent the bowls from sticking together.",
+      "Consists of a single sentence of sign text."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "request": "Draft a ferry terminal announcement of 20–29 words. Tell passengers that the Elm Island ferry now leaves from Pier C instead of Pier A. The departure time is unchanged. End by thanking passengers.",
+    "lo": 20,
+    "hi": 29,
+    "rubric": [
+      "Identifies the ferry as the one to Elm Island.",
+      "Announces the move from Pier A to Pier C.",
+      "Confirms that the departure time stays the same.",
+      "Closes the announcement with thanks to passengers."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "request": "I need a birthday card message for my brother Ravi. Start with “Happy birthday, Ravi!” Mention our rainy camping trip and promise to pack a better tent next time. Use exactly three sentences and keep the card between 24 and 34 words.",
+    "lo": 24,
+    "hi": 34,
+    "rubric": [
+      "Opens with the exact greeting “Happy birthday, Ravi!”",
+      "Recalls a rainy camping trip shared by the writer and Ravi.",
+      "Promises to pack a better tent on the next trip.",
+      "Contains exactly three sentences."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "request": "Give me a photo caption in the present tense, 30 to 42 words long. The photo shows two cyclists crossing a red footbridge over the River Lark at sunrise. A heron stands on the bank. Don’t use hashtags.",
+    "lo": 30,
+    "hi": 42,
+    "rubric": [
+      "Places two cyclists on a red footbridge over the River Lark.",
+      "Sets the scene at sunrise.",
+      "Describes a heron standing on the riverbank.",
+      "Uses present tense throughout a caption free of hashtags."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "request": "Draft just the body of an email to our choir in 45–58 words. Tell singers that Monday’s rehearsal starts half an hour early for a sound check. Ask them to bring the new score for Autumn Air and to reply if they’ll be late. Use one paragraph.",
+    "lo": 45,
+    "hi": 58,
+    "rubric": [
+      "Connects the half-hour early start on Monday to the sound check.",
+      "Requests the new score for Autumn Air.",
+      "Asks singers who expect to be late to reply.",
+      "Provides only a single paragraph of email body text."
+    ]
+  },
+  {
+    "id": "writing-06",
+    "request": "Write a product description for the Drift travel bag. It folds into its own front pocket and has a removable shoulder strap. The fabric can handle light rain but isn’t waterproof. Keep it to one paragraph of 52 to 68 words. Mention the product by name.",
+    "lo": 52,
+    "hi": 68,
+    "rubric": [
+      "Names the Drift travel bag in a single paragraph.",
+      "Describes folding the bag into its own front pocket.",
+      "Mentions that the shoulder strap is removable.",
+      "Distinguishes light rain resistance from waterproofing."
+    ]
+  },
+  {
+    "id": "writing-07",
+    "request": "Turn these board game rules into a single paragraph for new players. Write directly to the player using “you”. On your turn draw a tile, then place it beside a tile of the same color. If there’s no match, return it to the bag and end your turn. A successful placement earns a coin. Stay within 60–76 words.",
+    "lo": 60,
+    "hi": 76,
+    "rubric": [
+      "Explains drawing a tile before placing it next to a matching color.",
+      "Says that a player without a match returns the tile to the bag and ends the turn.",
+      "Awards one coin for a successful placement.",
+      "Addresses the player as “you” in a single paragraph."
+    ]
+  },
+  {
+    "id": "writing-08",
+    "request": "Please write a short third-person biography of translator Imani Bell for a festival program. She translates poetry from Portuguese into English, grew up in Recife and now lives in Bristol. Her debut translation, Salt Windows, is a collection by Ana Vale. Use two paragraphs, opening with her full name. The total length must be between 68 and 88 words.",
+    "lo": 68,
+    "hi": 88,
+    "rubric": [
+      "Opens with Imani Bell’s full name and uses third person in two paragraphs.",
+      "Specifies that she translates poetry from Portuguese into English.",
+      "Distinguishes her childhood in Recife from her current home in Bristol.",
+      "Identifies Salt Windows by Ana Vale as Bell’s debut translation."
+    ]
+  },
+  {
+    "id": "writing-09",
+    "request": "Write a local radio news brief in 90 to 112 words about the return of the Brookfield farmers market this Sunday. Roof repairs kept it closed for a month. The fruit and vegetable stalls will reopen inside the market hall, but the flower sellers will stay in the courtyard until painting is finished. Entry is free. Use two paragraphs without a headline and put the reopening news first.",
+    "lo": 90,
+    "hi": 112,
+    "rubric": [
+      "Leads with the Brookfield farmers market reopening this Sunday.",
+      "Attributes the month-long closure to roof repairs.",
+      "Correctly locates both groups of sellers while painting continues.",
+      "Mentions free entry in a two-paragraph brief with no headline."
+    ]
+  },
+  {
+    "id": "writing-10",
+    "request": "Write a welcome note for new members of our community woodshop. Explain that members reserve a bench online, check in with the desk volunteer on arrival and return borrowed tools to the marked rack before leaving. If their plans change, ask them to cancel online so someone else can use the bench. Use three short paragraphs, without a greeting or signature, totaling 105–130 words.",
+    "lo": 105,
+    "hi": 130,
+    "rubric": [
+      "Explains the online bench reservation process and why members should cancel online if plans change.",
+      "Directs arrivals to check in with the desk volunteer.",
+      "Directs members to return borrowed tools to the marked rack before leaving.",
+      "Uses three paragraphs without a greeting or signature."
+    ]
+  },
+  {
+    "id": "writing-11",
+    "request": "I’m accepting the Cedar Relay trophy on behalf of the Hilltown Runners. Write my speech in 130–155 words with no title. Open by naming the team and trophy. Thank the volunteers who marked the route in the rain and our coach Dev for teaching us to pace ourselves. Tell the story of our first practice, when we dropped the baton and ended up laughing together. Finish by dedicating the win to our injured teammate Rosa.",
+    "lo": 130,
+    "hi": 155,
+    "rubric": [
+      "Opens the untitled speech by naming the Hilltown Runners and the Cedar Relay trophy.",
+      "Thanks both the volunteers who marked the route in the rain and Dev for pacing advice.",
+      "Recounts dropping the baton and laughing together at the first practice.",
+      "Ends by dedicating the win to injured teammate Rosa."
+    ]
+  },
+  {
+    "id": "writing-12",
+    "request": "Our food rescue group, Table Loop, is applying to the West Ward Fund. Draft the application narrative in three paragraphs with no headings, using 165 to 195 words in total. First name Table Loop and explain how our volunteers collect unsold bread from local bakeries at closing time and deliver it to neighborhood shelters. Then ask the West Ward Fund for funding for reusable crates and explain how stacking them would protect loaves that currently get crushed in bags. Finally describe our plan to compare the share of damaged loaves in the month before and the month after the switch. Don’t invent figures or claim results.",
+    "lo": 165,
+    "hi": 195,
+    "rubric": [
+      "Opens the three-paragraph, heading-free narrative with Table Loop’s volunteer route from local bakeries at closing time to neighborhood shelters.",
+      "Uses the middle paragraph to ask the West Ward Fund for reusable crates and explain how stacking them would prevent crushing in bags.",
+      "Uses the last paragraph to propose comparing the share of damaged loaves in the month before the switch with the month after it.",
+      "Avoids invented figures and claims of observed results."
+    ]
+  }
+]
