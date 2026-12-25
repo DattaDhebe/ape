@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Which requests got the right file? · APE</title>
+  <meta name="description" content="Explore 108 synthetic requests and see which approved files reached Codex and Claude Code, what the selector missed and how many tokens it added.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/contextual/handbook.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="../grounded/style.css">
+  <link rel="stylesheet" href="handbook.css">
+  <script src="handbook-data.js" defer></script>
+  <script src="handbook.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="index.html">Earlier file study</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handbook">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Which requests got the right file?</h1>
+  <p class="lead">An experimental selector attached the right document to 3 of 36 requests and missed 33. It left all 72 requests that needed no attachment unchanged.</p>
+  <section class="panel" aria-labelledby="summary">
+    <div class="bar"><h2 id="summary">Correct attachments by task</h2><span class="tag">Experiment · Off by default</span></div>
+    <div class="scores">
+      <div><div class="bar"><label for="extract">Extraction</label><strong>3 / 12</strong></div><progress id="extract" value="3" max="12"></progress></div>
+      <div><div class="bar"><label for="classify">Classification</label><strong>0 / 12</strong></div><progress id="classify" value="0" max="12"></progress></div>
+      <div><div class="bar"><label for="write">Writing</label><strong>0 / 12</strong></div><progress id="write" value="0" max="12"></progress></div>
+    </div>
+    <p>Each group needed at least 6 correct matches and the selector had to avoid all wrong or unwanted attachments. It fell short in all three groups.</p>
+  </section>
+  <section class="panel" aria-labelledby="explore">
+    <h2 id="explore">Explore the 108 requests</h2>
+    <p id="fallback" role="status">The interactive view needs JavaScript and the local data file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handbook">Read the study on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Group
+          <select id="group">
+            <option value="all">All groups</option>
+            <optgroup label="File required">
+              <option value="extraction">Extraction</option>
+              <option value="classification">Classification</option>
+              <option value="writing">Writing</option>
+            </optgroup>
+            <optgroup label="Controls">
+              <option value="deferred">Deferred</option>
+              <option value="ambiguous">Ambiguous</option>
+              <option value="writing-code">Code changes</option>
+              <option value="indirect">Indirect</option>
+              <option value="restricted">Restricted</option>
+              <option value="unrelated">Unrelated</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Outcome
+          <select id="outcome">
+            <option value="all">All outcomes</option>
+            <option value="match">Correct attachment</option>
+            <option value="miss">Missed file</option>
+            <option value="control">Unchanged control</option>
+          </select>
+        </label>
+        <label>Request<select id="case"></select></label>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <p id="empty" hidden role="status">No requests match both filters. Try another group or reset the filters.</p>
+      <div id="detail">
+        <div id="browse" class="bar browse" role="group" aria-label="Browse requests with the left and right arrow keys">
+          <button type="button" id="prev" aria-label="Previous request">← Previous</button>
+          <span id="position" role="status" aria-atomic="true"></span>
+          <button type="button" id="next" aria-label="Next request">Next →</button>
+        </div>
+        <blockquote id="request"></blockquote>
+        <div class="bar result">
+          <h3>File selection</h3>
+          <strong id="verdict"></strong>
+        </div>
+        <dl>
+          <div><dt>Expected file</dt><dd><code id="expected"></code></dd></div>
+          <div><dt>Attached in both clients</dt><dd><code id="selected"></code></dd></div>
+          <div><dt>User tokens before</dt><dd id="plain"></dd></div>
+          <div><dt>User tokens after</dt><dd><span id="supplied"></span> <span id="added"></span></dd></div>
+        </dl>
+        <details id="reference">
+          <summary>Read the expected document</summary>
+          <pre id="source"></pre>
+        </details>
+      </div>
+      <p>Token counts cover the user message alone, measured with <code>o200k_base</code>. An attachment includes a short label and the document as JSON. Both clients received the same user text.</p>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">What the check measured</h2>
+    <p>A local host could attach one of three preapproved fictional files to a read-only request. The file had to match the exact copy reviewed in advance. Standard APE setup does not attach documents.</p>
+    <p>Each request went to a fresh Codex session and a fresh Claude Code session. A local server checked all 216 opening messages and stopped them before inference. No model ran and there was no model bill. Answer accuracy and cost per successful task remain unknown for this selector.</p>
+    <p>This viewer works offline with the recorded examples. It never opens your project files.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/handbook">Reproduce the check ↗</a> · <a href="index.html">Compare the earlier selector</a> · <a href="../index.html#start">Set up APE</a></p>
+  </section>
+</main>
+</body>
+</html>

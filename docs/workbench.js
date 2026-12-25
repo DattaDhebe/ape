@@ -17,13 +17,13 @@ function codingSetupFor(agent) {
   const files = paths.length === 1 ? paths[0] : paths.slice(0, -1).join(', ') + ' and ' + paths.at(-1);
   // The browser saves a basename. Show the full project path alongside it.
   const downloads = paths.map(path => ({ path, name: path.split('/').pop(), content: rule + '\n' }));
-  const command = 'npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#11933e67313cde6976c5b2a959bcee8ac689cf0f setup --agent ' + agent;
   const canInherit = ['codex', 'claude', 'both'].includes(agent);
   const message = [
     canInherit ? 'Run this preview from the project folder I opened. Keep any verified parent rule.' :
       'Run this preview in the project root.',
     command + ' --dry-run',
-    'Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.',
+    'Show me the planned file changes and wait for my approval. Only after I approve, replace --dry-run with --yes --verify and report the result.',
   ].join('\n');
   const undo = command + ' --undo';
   return { files, downloads, message, command, canInherit, check: command + ' --check', previewUndo: undo + ' --dry-run', undo };

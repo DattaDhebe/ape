@@ -29,7 +29,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 **[Choose your agent and copy the setup message →](https://dattadhebe.github.io/ape/#start)**
 
 1. Open the project you want to change. Paste the setup message into your coding agent. It needs terminal access, Node.js 22 or 24 and Git for this route.
-2. Review the proposed files and approve the changes. The agent runs a file check.
+2. Review the proposed files and approve the changes. The agent applies the plan and checks the files in one command.
 3. Start a new session in the same project with project instructions enabled. Ask for a change as usual. Review the diff and the test results.
 
 **No terminal?** [Choose your agent](https://dattadhebe.github.io/ape/#start) and select **Project rule**. For a file download, open **More options → Set up offline without a terminal**. For a new project, place it at the path shown. If you already have instructions, copy [the rule](profiles/coding.md) into the active file once. Keep existing rules and imports. To undo a manual setup, remove just the file or paragraph you added.
@@ -41,8 +41,8 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup --agent all --dry-run
-Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
+npx --ignore-scripts github:DattaDhebe/ape#11933e67313cde6976c5b2a959bcee8ac689cf0f setup --agent all --dry-run
+Show me the planned file changes and wait for my approval. Only after I approve, replace --dry-run with --yes --verify and report the result.
 ```
 
 </details>
@@ -74,7 +74,7 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9e62 setup
+npx --ignore-scripts github:DattaDhebe/ape#11933e67313cde6976c5b2a959bcee8ac689cf0f setup
 ```
 
 | Agent | Setup option | Project file |
@@ -88,8 +88,11 @@ npx --ignore-scripts github:DattaDhebe/ape#55c77239d6dab06b26a1f7022843a063326e9
 Prefer a single file if your agent reads several formats. Setup preserves existing rules and records file names, byte counts and hashes in `.agent-prompt-engineer.json`. Keep the receipt for undo. Append these flags to the same pinned command.
 
 - `--agent cursor --dry-run` previews a single client. Change `cursor` to your choice.
+- After you approve a preview, replace `--dry-run` with `--yes --verify`. APE applies the plan and runs a separate file check internally. If that check fails, inspect the changes before retrying. A failed check leaves the applied files in place.
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
+
+In a [two-client setup example](eval/agent/setup-cost.md), the preview and approved installation took two commands instead of three. Terminal output fell from 282 to 137 reference tokens. Both paths wrote identical instructions and undo records. This measures one-time setup output only.
 
 <details>
 <summary>Working in a subfolder or monorepo?</summary>
@@ -100,7 +103,7 @@ Start at the root. If you normally open a subfolder, run the following from ther
 npx --ignore-scripts DattaDhebe/ape setup --agent both --dry-run
 ```
 
-APE checks each client separately up to the nearest ordinary Git root. If `packages/shop` already has a verified Codex rule, setup in `packages/shop/src` can add only the missing Claude Code rule. If both rules are inherited, setup writes nothing. To apply changes, replace `--dry-run` with `--yes`, then with `--check` to verify the files.
+APE checks each client separately up to the nearest ordinary Git root. If `packages/shop` already has a verified Codex rule, setup in `packages/shop/src` can add only the missing Claude Code rule. If both rules are inherited, setup writes nothing. To apply and verify an approved plan, replace `--dry-run` with `--yes --verify`.
 
 **Already set up in both folders?** Run `setup --agent both --check` from the child folder using the command above. APE can suggest a preview if the receipt verifies every local copy and the selected clients would still inherit after undo. Replace `--check` with `--undo --dry-run` to review the full local restoration. The [browser setup](https://dattadhebe.github.io/ape/#start/both) also offers **More options → Terminal setup, check or undo → Preview undo**. Check other agents and folders that depend on those files before applying. To keep the folder independent, use `--local`.
 
@@ -187,6 +190,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 **Does one early test help?** In [144 local sessions](eval/agent/initial/README.md), Claude Code verified the same repair twice with an automatic check on the first read, up from 0 of 12 attempts. Codex saved three working fixes with it but missed the final check on all three. Neither client established savings. [Compare individual attempts and test fees](https://dattadhebe.github.io/ape/reporter/initial.html). Automatic checks stay off in normal setup.
 
 **Can the agent find the right document?** [Try the local selector](https://dattadhebe.github.io/ape/contextual/) with two fictional files. On [18 requests per client](eval/agent/contextual/README.md) that required project information, supplying a reference automatically raised Codex passes from 0 to 4 and Claude Code from 0 to 1. In a separate check, the selector added a file intended for a future task. It stays off.
+
+[Explore 108 new requests](https://dattadhebe.github.io/ape/contextual/handbook.html) with a stricter selector. It avoided unwanted files in all 72 controls but missed 33 of 36 needed documents. It [failed the selection check](eval/agent/handbook/README.md) before any model ran.
 
 **Does a shorter rule help?** With local Qwen3 4B, an [experimental rule](https://dattadhebe.github.io/ape/grounded/) raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code stayed at 3. Estimated cost per correct repair fell 21.8% and 11.1% respectively with discounted cache reads. Each client lost one previously passing repair. Across all three setups, the agents passed all 36 self-contained requests and none of the 108 requests requiring a project document. [See the failures and both repeats](eval/agent/grounded/README.md). The experimental rule stays off.
 
