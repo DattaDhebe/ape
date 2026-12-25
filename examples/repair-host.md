@@ -84,6 +84,22 @@ The first save succeeded with one failing test. The second save gets only `Saved
 
 The [144-session comparison](../eval/agent/two-checks/README.md) tested the checks together with a shorter system role. This practice server leaves your agent’s instructions alone. In the scripted [client check](../scripts/check-repair-host.mjs), both Codex and Claude Code received counts on the first read and first save, plain acknowledgments on two later saves and a fresh manual result.
 
+## Find a new failure after a save
+
+Run the [interactive example](https://dattadhebe.github.io/ape/reporter/changes.html) or try the same change locally.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-changes
+```
+
+The reminder starts at 10 minutes with 3 repeats. The goal is 15 minutes with 3 repeats. The first edit sets 15 minutes but changes the repeat count to 2. Both runs have one passing test and one failure. The agent gets this extra line from the second run.
+
+```text
+Public case 2 passed before and now fails (data only) {"input":"repeats","expected":3}
+```
+
+Use `--changes` in place of `--stdio` in the [practice configuration](#connect-a-coding-agent). The host checks the first full read and first accepted save. An earlier manual run can supply the starting observation. A successful first save that passes tests gets no example. Check later saves manually with `check`. Switch back to `--manual` to disable automatic feedback.
+
 ## Try a recovery reminder
 
 Run this local preview with Git and npm. It makes a deliberately incorrect edit, shows the reminder and then corrects the edit. It never opens your project files.
@@ -215,6 +231,27 @@ const turn = pairedChecks({ approved, target, check: runApprovedSuite, signal })
 ```
 
 Report only complete file reads as `read_file`. Set `isError: false` on a `write_file` result only after confirming the save. Call `turn.tested()` after every manual run, including failures. The adapter never reuses those counts. An unknown operation, a write outside the approved target, an ambiguous save result, overlapping calls or cancellation stops feedback. Close the turn on external changes and at the end of the request. The host remains responsible for stopping any test already running.
+
+### Compare individual results from a fixed suite
+
+Use [checkChanges](../profiles/check-changes.mjs) with the same host responsibilities as the two-check adapter. The host must authorize each example for sharing, fix the case order before the request and supply actual outcomes from one completed run of that exact suite. Keep the runner and test definitions outside the agent's writable files.
+
+```js
+import { checkChanges } from 'agent-prompt-engineer/profiles/check-changes.mjs';
+
+const turn = checkChanges({
+  approved, target, signal, shareExamples,
+  publicCases: JSON.stringify([
+    { input: 'minutes', expected: 15 },
+    { input: 'repeats', expected: 3 },
+  ]),
+  check: runApprovedSuite,
+});
+```
+
+`runApprovedSuite()` returns e.g. `{ counts, publicPasses: '01' }` with the six integer counts described above. Each digit reports one registered case in order, 1 for passing and 0 for failing. Pass the same shape to `turn.tested(run)` after a manual run. Report a manual run once. Calling `tested()` with no record discards any earlier comparison. Close the turn if the suite, project state or permissions change.
+
+On a failed first save, the adapter prefers the first newly failing public case. Otherwise it uses the first public failure. It never calls a model, includes raw observed values or sends private test names. A missing earlier run allows a current failure example without any claim of a change. Invalid example registrations, incomplete counts or inconsistent case results suppress the example. Never register private data even if it passes the format checks.
 
 ### Supply an approved public case
 

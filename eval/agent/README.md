@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Finding a regression after the first edit
+
+In [144 local sessions with standard agent instructions](changes/README.md), automatic test feedback took verified repairs from zero to three of 12 in Codex and zero to four in Claude Code. All seven passed public tests on the first save. None of the six attempts that received a failure example completed a verified repair. Across all tasks, Claude Code used 8.1% more tokens but cost 29.2% less per success at discounted rates. A missing charge prevents a pooled Codex comparison. Neither client met the full goal. [Try a first-save regression and compare both repeats](https://dattadhebe.github.io/ape/reporter/changes.html).
+
 ## A short role and two automatic checks
 
 In [144 native sessions](two-checks/README.md), Codex rose from 4 to 11 first passes out of 36, including three verified repairs. One unpriced call left the cost comparison inconclusive. Claude Code fell from 8 to 6 first passes and lost all four classification successes. It used 26.3% fewer tokens while estimated cost per success rose 4.7% on this mix. [Compare every workload, repeat and price](https://dattadhebe.github.io/ape/reporter/two-checks.html). The [practice server](../../examples/repair-host.md#check-the-first-read-and-the-first-save) lets you try the checks without changing your agent's role.

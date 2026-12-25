@@ -2,7 +2,7 @@
 
 // Display the verified estimates and decisions directly. Never average
 // repeat percentages or infer a saving from partially metered attempts.
-function showTwoChecks({ results, qualifies }) {
+function showTwoChecks({ results, qualifies }, compareCases = false) {
   const el = id => document.getElementById(id);
   const agents = { codex: 'Codex', claude: 'Claude Code' };
   const notes = {
@@ -25,6 +25,7 @@ function showTwoChecks({ results, qualifies }) {
     'Cost comparison undefined in at least one repeat.': 'At least one repeat lacks a cost comparison.',
     'Target decision varies across repeats.': 'A repeat and the combined result disagree on the target.',
     'Missing timely starting or first save receipts in a repeat.': 'A repeat lacked a timely first-read report or a confirmed first-save report.',
+    'No receipt for a failed public case in a repeat.': 'In at least one repeat, the agent received no example of a failed public test.',
     'An unverified provider charge leaves only a minimum known spend.': 'Some usage is missing. We can only estimate the minimum spend.'
   };
   function change(savings) {
@@ -67,11 +68,13 @@ function showTwoChecks({ results, qualifies }) {
     el('change').textContent = savings === null ? 'Cost comparison unavailable' :
       'Estimated cost per pass ' + change(savings).toLowerCase();
     el('verdict').textContent = decision(selected);
-    el('matched').textContent = 'On matched projects, the short role gained ' + gained +
+    const candidate = compareCases ? 'the second setup' : 'the short role';
+    el('matched').textContent = 'On matched projects, ' + candidate + ' gained ' + gained +
       (gained === 1 ? ' first pass' : ' first passes') + ' and lost ' + lost + '.';
     el('reasons').textContent = reasons.map(reason => explanations[reason] ?? reason).join(' ');
     el('reasons').hidden = !reasons.length;
-    el('mode').textContent = code ? 'Up to two automatic checks, plus manual tests' : 'Tests on request';
+    el('mode').textContent = code ? (compareCases ? 'Up to two automatic checks and one example' :
+      'Up to two automatic checks, plus manual tests') : 'Tests on request';
     sides.forEach((s, i) => {
       el('first-' + i).textContent = passes(s);
       el('accuracy-' + i).textContent = percent(s.firstAccuracy) + ' first passes';
@@ -85,9 +88,12 @@ function showTwoChecks({ results, qualifies }) {
     el('token-change').hidden = !before || after === null;
     el('token-change').textContent = el('token-change').hidden ? '' :
       'Tokens per pass ' + change(1 - after / before).toLowerCase() + ', including cache reads and writes.';
-    el('basis').textContent = (code ? 'This comparison includes both the shorter role and automatic checks.' :
-      'Read-only projects receive the shorter role alone. Automatic checks cannot run.') +
-      (partial ? ' Missing usage makes totals marked ≥ lower bounds.' : '');
+    const basis = compareCases ? (code ?
+      'Both setups keep the agent’s usual instructions. We tested the automatic checks and the example together.' :
+      'These read-only projects have the same setup on both sides. Automatic checks and examples are unavailable.') :
+      (code ? 'This comparison includes both the shorter role and automatic checks.' :
+        'Read-only projects receive the shorter role alone. Automatic checks cannot run.');
+    el('basis').textContent = basis + (partial ? ' Missing usage makes totals marked ≥ lower bounds.' : '');
     const rate = group.rates;
     const price = key => '$' + rate[key].toFixed(2);
     el('pricing').textContent = 'Per million tokens, fresh input costs ' + price('input') +
@@ -101,6 +107,24 @@ function showTwoChecks({ results, qualifies }) {
     }
     el('overall').textContent = 'Across all four workloads and both prices, ' + agents[agent] +
       (qualifies[agent] ? ' met the 30% target.' : ' did not establish the 30% target.');
+    if (compareCases) {
+      const groups = Object.values(results[el('cache').value][agent]);
+      const mix = arm => {
+        const rows = groups.map(g => (repeat ? g.byRepeat.find(r => r.repeat === repeat) : g)[arm]);
+        const sum = k => rows.reduce((n, r) => n + r[k], 0);
+        const cost = sum('variableCost') + sum('setup');
+        const success = sum('success');
+        return { first: sum('first'), attempts: sum('attempts'), cost, unknownCalls: sum('unknownCalls'),
+          perPass: success && !sum('unknownCalls') ? cost / success : null };
+      };
+      const original = mix('baseline'), feedback = mix('optimized');
+      const show = s => passes(s) + ' correct at ' + minimum(s, money(s.cost)) + ' total';
+      el('mix').textContent = 'Manual checks gave ' + show(original) + '. Case feedback gave ' +
+        show(feedback) + '. ' + (original.perPass && feedback.perPass !== null ?
+          'Estimated cost per success was ' + change(1 - feedback.perPass / original.perPass) +
+            ' (' + money(original.perPass) + ' → ' + money(feedback.perPass) + ').' :
+          'Combined cost per success cannot be compared with missing charges or zero successes.');
+    }
 
     el('activity-note').textContent = notes[workload] + (code ? '' :
       ' Two projects include the source in the request. The other two require the agent to find and use it.');
@@ -116,6 +140,14 @@ function showTwoChecks({ results, qualifies }) {
       ['requestedEarly', 'Required failures seen via first read'],
       ['savedChecks', 'First-save checks run'],
       ['savedSeen', 'First-save results received'],
+      ...compareCases ? [
+        ['failedSave', 'First-save checks that failed'],
+        ['changed', 'Previously passing public tests that failed'],
+        ['sameTotal', 'New failures with an unchanged pass count'],
+        ['notes', 'Examples attached to failed checks'],
+        ['noticed', 'Examples received by the agent'],
+        ['extraBytes', 'Bytes added by examples']
+      ] : [],
       ['laterSaves', 'Saves after the first'],
       ['after', 'Passing reports received after the last save'],
       ['strict', 'Passes with manual evidence alone']
@@ -143,4 +175,5 @@ function showTwoChecks({ results, qualifies }) {
   el('dashboard').hidden = false;
 }
 
-if (globalThis.apeTwoChecks) showTwoChecks(globalThis.apeTwoChecks);
+if (globalThis.apeChanges) showTwoChecks(globalThis.apeChanges, true);
+else if (globalThis.apeTwoChecks) showTwoChecks(globalThis.apeTwoChecks);

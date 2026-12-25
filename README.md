@@ -20,7 +20,9 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 **Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
 
-**Want someone else to try the same fix?** [Share the exercise or the 144-session study](https://dattadhebe.github.io/ape/share/). The share page uses only public project links.
+**Which test broke?** [Try a fix where the pass count hides a regression](https://dattadhebe.github.io/ape/reporter/changes.html). In a separate experiment, automatic checks helped both agents verify more fixes. Neither established 30% savings. These checks are opt-in.
+
+**Want someone else to try the same fix?** [Share the exercise or the shorter-instructions study](https://dattadhebe.github.io/ape/share/). The share page uses only public project links.
 
 ## Get started with any coding agent
 
