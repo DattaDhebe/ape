@@ -172,6 +172,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 [Compare the measured results by agent](eval/agent/README.md). Test with the same projects, model and cache conditions. Count failed attempts and retries. A shorter prompt can cost more when an agent has to repeat the work.
 
+**Can one retry fix a missed word count?** [Check a draft offline](https://dattadhebe.github.io/ape/length/) and copy a revision request for any text-only agent. In [144 local sessions](eval/agent/length/README.md), Claude Code’s writing passes rose from 4 to 8 of 24. Its estimated cost per successful writing task fell 43.1% with discounted cache reads. Across all tasks, savings were 14.8% for Claude Code and 0.7% for Codex. Neither improved first attempts. The check misread a request that needed prior context, so automatic retries stay off.
+
 **Could a retry warning help?** [Explore 504 baseline sessions](https://dattadhebe.github.io/ape/reporter/stalls.html). Four of 497 complete records showed a possible loop with a model call left. In a [separate test](eval/agent/stalls/README.md), a warning came just before a fourth attempt succeeded. Normal setup leaves retries alone.
 
 **Does one early test help?** In [144 local sessions](eval/agent/initial/README.md), Claude Code verified the same repair twice with an automatic check on the first read, up from 0 of 12 attempts. Codex saved three working fixes with it but missed the final check on all three. Neither client established savings. [Compare individual attempts and test fees](https://dattadhebe.github.io/ape/reporter/initial.html). Automatic checks stay off in normal setup.

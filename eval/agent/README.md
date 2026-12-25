@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## One revision after a word-count miss
+
+In [144 sessions using the same local model](length/README.md), one optional revision recovered six correct answers across ten extra calls. First-attempt accuracy held for both clients. With discounted cache reads, estimated cost per successful writing task fell 43.1% for Claude Code and 4.9% for Codex. The two clients passed the same controls with both settings. At full input prices, the complete mix cost 4.2% less per success for Claude Code and 1.3% more for Codex. The selector misread a request that required earlier context. [Preview the check and compare the two repeats](https://dattadhebe.github.io/ape/length/). It stays off in normal setup.
+
 ## Loading optional references by starting folder
 
 In [144 end-to-end sessions](folders/README.md) with a five-package handbook, Claude Code passed 4 of 36 in each setup. Estimated cost per success fell 15.3% at discounted cache prices and 14.8% at full input prices. Codex passed 2 of 36 in each setup. One interrupted repair left a charge unknown. Neither client completed a repair with the requested regression tests. [Compare the costs, passes and limits](https://dattadhebe.github.io/ape/scope/study.html).

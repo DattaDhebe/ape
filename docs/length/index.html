@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Check a draft’s word count · Agent Prompt Engineer</title>
+  <meta name="description" content="Preview a single word-count retry offline. Compare first drafts, delivered answers and estimated costs in Codex and Claude Code experiments.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/length/">
+  <link rel="stylesheet" href="style.css">
+  <script src="policy.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Word count"><a href="#results">Compare results</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/length">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Would this draft get a retry?</h1>
+  <p class="lead">Edit the request or draft to see when a word count could trigger one revision. APE leaves this experimental check off in setup.</p>
+  <p id="demo-fallback">The preview needs JavaScript and the local policy file. Your text stays in this tab.</p>
+  <section class="panel" id="demo" aria-labelledby="try-title" hidden>
+    <div class="row">
+      <h2 id="try-title">Try the check</h2>
+      <div class="examples" role="group" aria-labelledby="examples-title">
+        <span id="examples-title">Load example</span>
+        <button type="button" id="short">Too short</button>
+        <button type="button" id="fits">In range</button>
+        <button type="button" id="long">Too long</button>
+        <button type="button" id="skip">Two notices</button>
+      </div>
+    </div>
+    <div class="columns editor">
+      <div>
+        <label for="request">Writing request</label>
+        <textarea id="request" rows="4" spellcheck="false" autocomplete="off">Write a friendly notice in 35–45 words for the library door. The reading room closes at 4 pm on Friday for repairs and reopens at 9 am on Monday.</textarea>
+        <label for="draft">First draft</label>
+        <textarea id="draft" rows="5" spellcheck="false" autocomplete="off">Our reading room closes at 4 pm on Friday for repairs and reopens at 9 am on Monday.</textarea>
+      </div>
+      <div class="preview">
+        <div role="status" aria-atomic="true">
+          <div class="row">
+            <div class="measure">Draft length<strong id="count"></strong></div>
+            <div class="goal">Requested range<strong id="range"></strong></div>
+          </div>
+          <svg id="scale" width="100%" height="24" aria-hidden="true">
+            <line x1="0" x2="100%" y1="12" y2="12" stroke="#d9dbe6" stroke-width="8"/>
+            <line id="band" y1="12" y2="12" stroke="#7357dc" stroke-width="8"/>
+            <line id="marker" y1="3" y2="21" stroke="#1d2034" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3 id="decision"></h3>
+        </div>
+        <p id="reason"></p>
+        <div id="revision" hidden>
+          <button type="button" id="copy">Copy revision request</button>
+          <p id="copied" role="status"></p>
+          <p>Check the range first. You can paste this into the same text-only chat once. Another reply uses tokens.</p>
+        </div>
+      </div>
+    </div>
+    <p class="privacy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your request and draft stay in this tab. The preview runs offline and sends no retry.</p>
+    <details>
+      <summary>How does the check work?</summary>
+      <p>Start with one self-contained writing request in English. Give one firm range between 15 and 200 words, with at least four words between the limits. The check recognizes a limited set of phrasings and may skip valid requests.</p>
+      <p>The check splits the draft at spaces, tabs and line breaks. It counts each piece that contains a letter or number. “Well-lit” counts as one word, “4 pm” counts as two, and punctuation by itself adds nothing.</p>
+      <p>The experiment assumes a text-only session with tools disabled and permission for one retry. The first request stays unchanged. If the check flags a draft, the agent gets one chance to revise it. The check cannot verify facts or writing quality.</p>
+    </details>
+  </section>
+  <section class="panel" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Did a retry help?</h2>
+    <p>Codex and Claude Code each ran 18 tasks twice with the check off and twice with it enabled. Both used the same local Qwen3 4B Instruct model. A retry adds tokens and <strong>doesn’t guarantee savings.</strong></p>
+    <p id="results-fallback">The comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/length">Read the study on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters" role="group" aria-label="Comparison settings">
+        <label>Agent
+          <select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select>
+        </label>
+        <label>Workload
+          <select id="workload">
+            <option value="writing">Writing</option><option value="code">Code</option>
+            <option value="extraction">Extraction</option><option value="classification">Classification</option>
+            <option value="all">All workloads</option>
+          </select>
+        </label>
+        <label>Runs
+          <select id="repeat"><option value="all">Both repeats</option><option value="1">Repeat 1</option><option value="2">Repeat 2</option></select>
+        </label>
+        <label>Input pricing
+          <select id="pricing"><option value="discounted">Cache discount</option><option value="full">Full price</option></select>
+        </label>
+      </div>
+      <div class="columns">
+        <table>
+          <caption id="selection"></caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Check off</th><th scope="col">Check on</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+        <div>
+          <div class="outcome" role="status" aria-atomic="true">
+            <span class="sr-only" id="summary"></span>
+            <h3>Estimated cost per success</h3>
+            <strong id="change"></strong>
+            <p id="outcome"></p>
+            <p id="pairs"></p>
+          </div>
+          <p id="caution" hidden></p>
+        </div>
+      </div>
+      <p id="grading"></p>
+      <details>
+        <summary>Show model calls and tokens</summary>
+        <table>
+          <caption id="usage-title">Recorded usage</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Check off</th><th scope="col">Check on</th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table>
+        <p>The four token categories are separate. Failed attempts and extra calls count toward the total. Prices change the estimate only.</p>
+      </details>
+      <details>
+        <summary>How we compared costs and accuracy</summary>
+        <p>First drafts and delivered answers are scored against the same task requirements. A retry counts as another model call on the same attempt. A gained pass succeeded only with the check. A lost pass succeeded only with it off.</p>
+        <p>Estimated cost per success divides the token cost of every attempt, including failures and retries, by the number of delivered passes. The 200-task projection multiplies the average cost per attempt by 200. Setup adds no charge. Both estimates use illustrative US dollar prices and the same recorded calls.</p>
+        <p>Per million tokens, we assumed $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full pricing charges cached tokens at the regular input rate. Missing usage makes the total projection unavailable. Missing usage or zero passes makes cost per success unavailable.</p>
+        <p>The study’s target requires savings of at least 30% at both prices, without losing any matched first or delivered passes or turning a passing draft into a failure. A combined result must also meet the target in each included repeat and workload.</p>
+      </details>
+      <div id="audit" hidden>
+        <h3>Which requests did the check recognize?</h3>
+        <p id="coverage"></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
