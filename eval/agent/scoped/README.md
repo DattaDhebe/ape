@@ -2,6 +2,8 @@
 
 [Try the offline demo](https://dattadhebe.github.io/ape/scope/) · [Inspect the handbook](handbook.md) · [Replay the observations](results.json)
 
+The [follow-up with real model calls](../folders/README.md) measures cost per success and accuracy on these same requests. [Compare both repeats](https://dattadhebe.github.io/ape/scope/study.html) to see what changed after the opening message.
+
 In 144 fresh Codex and Claude Code sessions, moving optional background into folder guides reduced opening input by **10.66% for Codex** and **27.25% for Claude Code** under one reference tokenizer. Each client received the shared policy and original user request exactly once on every launch. The test endpoint stopped each request before generation. These numbers cannot establish accuracy, billed usage or savings per successful task.
 
 ## Try it in a trusted project

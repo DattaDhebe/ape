@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Cost per successful task with folder guides · Agent Prompt Engineer</title>
+  <meta name="description" content="Compare accuracy, token use and estimated cost per successful task in 144 local Codex and Claude Code sessions with and without folder guides.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/study.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="study.css">
+  <script src="study-data.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="index.html">Try folder guides</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/folders">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Do folder guides lower cost per success?</h1>
+  <p class="lead">Compare the original handbook with APE’s scoped guides across 144 local sessions. These estimates include failed tasks and tool turns. The <a href="index.html#results">opening input study</a> measured only the first request.</p>
+  <p class="notice"><strong>Neither client reached the goal.</strong> Claude Code’s estimated cost per success fell 15.3% with discounted cache reads. It passed 4 of 36 tasks in each setup. Codex passed 2 of 36 each way, with one charge unknown.</p>
+  <p id="fallback">The interactive comparison needs JavaScript and the accompanying study data. You can also <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/folders">read the study on GitHub</a>.</p>
+  <div id="study" hidden>
+    <section class="panel" aria-labelledby="title">
+      <div class="row">
+        <h2 id="title">All workloads</h2>
+        <div class="filters">
+          <label>Client
+            <select id="client">
+              <option value="codex">Codex</option>
+              <option value="claude">Claude Code</option>
+            </select>
+          </label>
+          <label>Attempts
+            <select id="repeat">
+              <option value="all">Both repeats</option>
+              <option value="1">Repeat 1</option>
+              <option value="2">Repeat 2</option>
+            </select>
+          </label>
+          <label>Input pricing
+            <select id="pricing">
+              <option value="discounted">Cache discount</option>
+              <option value="full">Full price</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="comparison" role="status" aria-atomic="true">
+        <div>
+          <h3>Original</h3>
+          <strong id="original-cost"></strong> per success
+          <progress id="original-bar" aria-hidden="true"></progress>
+          <span id="original-passes"></span>
+        </div>
+        <div>
+          <h3>Scoped</h3>
+          <strong id="scoped-cost"></strong> per success
+          <progress id="scoped-bar" aria-hidden="true"></progress>
+          <span id="scoped-passes"></span>
+        </div>
+        <div class="outcome">
+          <h3>Estimated cost change</h3>
+          <strong id="change"></strong>
+          <span id="decision"></span>
+        </div>
+      </div>
+      <p id="pairs"></p>
+      <p id="caution" class="notice" hidden></p>
+      <p>Switching prices changes the estimate. The 30% target requires savings at both prices, no lost first passes and consistent results across repeats and workloads. <a href="#method">How we counted</a></p>
+      <details>
+        <summary>Inspect calls, tokens and estimated spend</summary>
+        <div id="totals"></div>
+      </details>
+    </section>
+    <h2 class="section-title">Results by workload</h2>
+    <p>First passes show correct tasks out of attempts. Missing usage or zero successes makes cost per success undefined.</p>
+    <div id="workloads"></div>
+  </div>
+  <section class="panel" aria-labelledby="failures">
+    <h2 id="failures">What failed?</h2>
+    <p>None of the 48 repair attempts delivered a working fix with all requested tests. Claude Code produced four working functions with the original guide and three with scoped guides. One otherwise complete fix hit the call limit. Thirty of 32 writing responses missed the word range.</p>
+    <p>Claude Code made six extra calls on scoped extraction. Its cost per success fell 1.5% at discounted rates and rose 49.5% at full price. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/folders#where-the-gains-went">Inspect the failure breakdown ↗</a></p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How we counted</h2>
+    <p><strong>Matched runs.</strong> Codex and Claude Code each ran 18 synthetic requests twice per setup on the same local <code>qwen3:4b-instruct</code> model. Each block started with an empty cache. We reversed task order on the second repeat. One fresh session was one attempt, with up to eight model calls. First and eventual passes coincide because no task received a second attempt within a repeat.</p>
+    <p><strong>What changed.</strong> The original project had five optional references in each root guide. Scoped setup moved each reference to its folder, kept shared instructions, and added lookup paths and APE’s coding rule. Both clients could read other folders. The results cover this handbook and model only.</p>
+    <p><strong>Cost per success.</strong> We divided total estimated spend on all attempts by correctly completed tasks. Savings equal one minus the ratio of scoped to original cost per success. Tool output counts when it enters model input. Local tools and one setup over 200 uses incurred no extra fees. Hardware, energy and independent grading costs are excluded.</p>
+    <p><strong>Illustrative USD per million tokens.</strong> Fresh input costs $1 and output costs $4. With the cache discount, reads cost $0.10 and writes cost $1.25. Full price counts both as $1. Both scenarios reprice the same calls. Ollama issued no bill.</p>
+    <details>
+      <summary>Passing criteria and limits</summary>
+      <p>Each repeat included six repairs and four requests each for extraction, classification and writing. Repairs had to pass executable tests and include correct new tests covering every requested case. Extraction required exact typed JSON and classification required an exact label. Writing required the word range and a majority from three blinded AI reviewers on every criterion.</p>
+      <p>A gained pass succeeded only with scoped guides. A lost pass succeeded only with the original guide on the same task and repeat. A single lost pass rules out the target. The stretch goal is 50% lower cost under both prices. A selected repeat can qualify on its own. The combined decision also requires both repeats to qualify separately.</p>
+      <p>Unknown charges leave only a lower bound on spend. An interruption breaks matched cache history for the affected client’s repeat and makes its pooled comparison inconclusive. A defined result on one workload can still be inconclusive if the repeats disagree. The small sample limits generalization.</p>
+    </details>
+    <p>All calculations shown here come from bundled aggregates. The page works offline and uploads nothing. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/folders/plan.json">Review the plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/folders/evidence.json">Inspect the evidence ↗</a> · <a href="index.html#setup">Preview setup</a></p>
+  </section>
+</main>
+</body>
+</html>

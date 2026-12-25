@@ -1,0 +1,48 @@
+#study{font-variant-numeric:tabular-nums}
+#comparison,#workloads{display:grid;gap:16px}
+#comparison{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 14px;color:var(--muted)}
+#comparison>div{padding:16px;border-radius:12px;background:#f5f6fa}
+#comparison h3{color:var(--ink);margin:0}
+#comparison strong{font-weight:700;color:var(--ink);font-size:22px;letter-spacing:-.6px}
+#comparison progress{margin:9px 0 6px;height:7px}
+#scoped-bar{--fill:var(--purple)}
+#comparison .outcome{background:#f0edfe}
+#comparison .outcome strong{display:block;color:#392689;margin-bottom:9px}
+.badge{display:inline-block;padding:4px 9px;border-radius:6px;font-size:13px;font-weight:600}
+.uncertain{color:#795012;background:#fff2cd}
+.missed{color:#963443;background:#ffebee}
+.met{color:#116747;background:#ddf5e9}
+#pairs{font-weight:600;color:var(--ink)}
+.section-title{margin-top:28px}
+#workloads{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+#workloads .panel{margin:0;display:flex;flex-direction:column}
+#workloads h3{font-size:18px;letter-spacing:-.3px;margin:0}
+#workloads details{margin-top:auto;border:0}
+.estimate{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin:0;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.estimate strong{font-size:16px;color:#392689}
+.note{font-size:13px}
+table{font-size:14px;width:100%;border-collapse:collapse;text-align:right;margin-top:12px}
+th,td{width:31%;font-weight:400;padding:8px 0 8px 4px;border-bottom:1px solid var(--line)}
+th:first-child{width:38%;text-align:left;padding-left:0}
+tr:first-child th{font-size:13px;color:var(--muted);font-weight:600}
+#method{scroll-margin-top:12px}
+@media(max-width:850px){
+  #comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #comparison .outcome{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+  #comparison .outcome strong{margin:0 auto 0 0}
+  #workloads{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:550px){
+  #comparison{gap:8px}
+  #comparison>div{padding:10px}
+  #comparison strong{display:block;font-size:18px}
+  #comparison{font-size:13px}
+  th:first-child{width:32%}
+  th,td{width:34%}
+  table{font-size:13px}
+}
+@media(max-width:365px){
+  #comparison strong{font-size:16px}
+  table{font-size:12px}
+  tr:first-child th{font-size:12px}
+}

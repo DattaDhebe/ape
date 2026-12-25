@@ -6,7 +6,9 @@
 
 ## Loading optional references by starting folder
 
-In [144 native openings](scoped/README.md) with a five-package handbook, both clients kept the shared policy and original request. Each received 28 optional reference copies across 36 scoped launches, down from 180. A common tokenizer counted 10.66% less opening text including tool definitions in Codex and 27.25% less in Claude Code. The local endpoint rejected each request before generation. Costs and first-attempt accuracy are unknown. [Explore the guide layout](https://dattadhebe.github.io/ape/scope/).
+In [144 end-to-end sessions](folders/README.md) with a five-package handbook, Claude Code passed 4 of 36 in each setup. Estimated cost per success fell 15.3% at discounted cache prices and 14.8% at full input prices. Codex passed 2 of 36 in each setup. One interrupted repair left a charge unknown. Neither client completed a repair with the requested regression tests. [Compare the costs, passes and limits](https://dattadhebe.github.io/ape/scope/study.html).
+
+The separate [144 native openings](scoped/README.md) check activation. Both clients kept the shared policy and original request. Each received 28 optional reference copies across 36 scoped launches, down from 180. A common tokenizer counted 10.66% less opening text including tool definitions in Codex and 27.25% less in Claude Code. [Explore the guide layout](https://dattadhebe.github.io/ape/scope/).
 
 ## Running one check on the first source read
 

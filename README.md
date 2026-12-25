@@ -53,7 +53,7 @@ npx --ignore-scripts DattaDhebe/ape scope --agent both
 
 Choose `codex` or `claude` for one guide. Review the moves and add `--yes` to apply. Start a fresh session in the package you are changing. Other packages have lookup paths in the root guide. Naming another folder in a request did not load its reference at startup.
 
-Across [144 fresh openings](eval/agent/scoped/README.md), the combined message and tool text used 10.66% fewer tokens in Codex and 27.25% fewer in Claude Code under a common reference tokenizer. The test stopped before the model answered. Accuracy and cost per completed task remain unmeasured for this feature.
+In [144 end-to-end sessions](eval/agent/folders/README.md), Claude Code’s estimated cost per success fell 15.3% with discounted cache reads. It passed just 4 of 36 tasks with each setup. Codex passed 2 of 36 in both setups, with one missing charge. Neither client completed a repair with all requested tests. Keep this feature opt-in. [Compare both repeats and prices](https://dattadhebe.github.io/ape/scope/study.html) or [inspect opening input alone](eval/agent/scoped/README.md).
 
 ### Try it on a tiny project
 
