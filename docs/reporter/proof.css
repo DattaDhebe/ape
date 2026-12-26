@@ -1,0 +1,48 @@
+body{overflow-wrap:anywhere}
+.panel{font-size:14px;scroll-margin-top:16px}
+h3,pre{margin:0}
+h3,caption{font-size:17px;letter-spacing:-.3px}
+#reset:hover{background:#e6e0ff}
+.actions,fieldset,fieldset label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.actions{gap:16px;margin:18px 0}
+fieldset{border:1px solid var(--line);padding:5px 12px 8px;border-radius:10px;margin:0;min-width:0}
+legend{font-weight:600}
+fieldset label{cursor:pointer;gap:6px;font-weight:400;min-height:30px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--purple)}
+.trace span{color:var(--purple);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Consolas,"Liberation Mono",monospace}
+#observed{background:#22243a;color:#fff;padding:14px 16px;border-radius:10px;margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;font-variant-numeric:tabular-nums}
+article{border-radius:12px;padding:16px;background:#f7f8fc;border-top:3px solid #7c839c}
+article+article{border-top-color:var(--purple)}
+article .bar{gap:4px 12px}
+article p{margin-top:6px}
+article strong,.outcome{display:block;font-size:16px;font-weight:650;margin-top:10px}
+.label{margin:12px 0 4px}
+.warning{color:#943c15}
+.success{color:#0b664c}
+details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+summary{font-weight:600;color:var(--purple);cursor:pointer}
+.filters{margin-top:18px}
+.filters label{flex:1 1 144px}
+.filters label:nth-child(3){flex-basis:195px}
+#fee{font:inherit;color:inherit;font-weight:400;border:1px solid #c7cada;background:#fff;padding:8px;border-radius:8px;min-width:0;width:100%}
+#scope{margin-top:16px;background:#f0edfe;color:#392689;padding:12px 14px;border-radius:10px}
+#tables table{table-layout:fixed}
+#tables th:first-child{width:44%}
+#tables tbody tr:last-child{color:#392689;font-weight:700}
+#tables tbody tr:last-child th{font-weight:700}
+@media(max-width:800px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .filters label,.filters label:nth-child(3){flex:1 1 calc(50% - 6px)}
+  #fee,select{font-size:16px}
+}
+@media(max-width:540px){
+  .filters label,.filters label:nth-child(3),.actions>label,fieldset{flex-basis:100%}
+  fieldset{gap:4px 14px}
+  fieldset label{flex-basis:100%}
+  article{padding:12px}
+  table{font-size:13px}
+  #tables th:first-child{width:36%}
+  #tables th,#tables td{padding:6px 1px}
+}

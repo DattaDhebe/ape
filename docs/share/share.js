@@ -6,7 +6,8 @@ const byId = id => document.getElementById(id);
 for (const [key, url] of [
   ['project', 'https://github.com/DattaDhebe/ape'],
   ['study', 'https://dattadhebe.github.io/ape/reporter/two-checks.html'],
-  ['guides', 'https://dattadhebe.github.io/ape/defer/']
+  ['guides', 'https://dattadhebe.github.io/ape/defer/'],
+  ['proof', 'https://dattadhebe.github.io/ape/reporter/proof.html']
 ]) {
   const text = byId(key + '-text').textContent;
   const post = text + '\n' + url;

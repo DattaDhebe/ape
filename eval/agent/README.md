@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## When a working fix is missing test results
+
+In [144 local sessions](boundary/README.md), Claude Code produced the same six working repairs with both setups. A trusted host supplied the missing pre-edit tests. First passes across all four workloads rose from 2 to 8 out of 36 with identical token counts. The estimated cost per success fell 75% on that mix. The manual setup had zero successful repair deliveries, so the repair-only percentage is undefined. Codex went from 5 to 6 first passes overall and lost two working fixes. [Compare what the model and user saw, then set a price per test run](https://dattadhebe.github.io/ape/reporter/proof.html). Ordinary setup leaves automatic tests off.
+
 ## Reading guide examples on demand
 
 In [64 local sessions](deferred/README.md), moving four examples from a long startup guide to individual files reduced first passes from 6 to 4 out of 16 for Codex and from 9 to 6 for Claude Code. Codex spent an estimated 40.3% more per correct task at discounted cache prices. An interrupted Claude Code repair left its total cost unknown. [Try the guide preview and compare both rounds](https://dattadhebe.github.io/ape/defer/#study). Keep the full guide by default.

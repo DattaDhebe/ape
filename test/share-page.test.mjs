@@ -10,6 +10,7 @@ const links = {
   project: 'https://github.com/DattaDhebe/ape',
   study: 'https://dattadhebe.github.io/ape/reporter/two-checks.html',
   guides: 'https://dattadhebe.github.io/ape/defer/',
+  proof: 'https://dattadhebe.github.io/ape/reporter/proof.html',
 };
 
 function render(clipboard, selection) {

@@ -28,6 +28,26 @@ try {
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const demo = join(root, manifest.bin['ape-practice']);
+  const proof = join(root, manifest.bin['ape-proof']);
+  const proofDemo = (...args) => execFileSync(process.execPath, [proof, ...args], { cwd, encoding: 'utf8', windowsHide: true });
+  assert.match(proofDemo(), /Host · Project tests \(before save\) FAIL[\s\S]+Host · Project tests \(after save\) PASS/);
+  assert.match(proofDemo('--manual'), /Manual · Project tests \(after save\) PASS/);
+  assert.match(proofDemo('run', '--help'), /--target .*--test .*--yes/);
+  const proofProject = await mkdtemp(join(dir, 'proof-'));
+  execFileSync('git', ['init', '--quiet'], { cwd: proofProject, windowsHide: true });
+  await writeFile(join(proofProject, 'item.txt'), 'before');
+  await writeFile(join(proofProject, 'checks.mjs'), [
+    "import test from 'node:test';",
+    "import assert from 'node:assert/strict';",
+    "import { readFileSync } from 'node:fs';",
+    "test('one edit', () => assert.equal(readFileSync('item.txt', 'utf8'), 'after'));",
+  ].join('\n'));
+  const tested = spawnSync(process.execPath, [proof, 'run', '--target', 'item.txt', '--test', 'checks.mjs',
+    '--before', '--yes', '--', process.execPath, '-e', "require('node:fs').writeFileSync('item.txt', 'after')"],
+    { cwd: proofProject, encoding: 'utf8', windowsHide: true });
+  assert.ifError(tested.error);
+  assert.equal(tested.status, 0, tested.stderr);
+  assert.match(tested.stderr, /before save\) FAIL\. 1 total[\s\S]+after save\) PASS\. 1 total/);
   const retry = join(root, manifest.bin['ape-retries']);
   const exercise = execFileSync(process.execPath, [retry, '--preview'], { cwd, encoding: 'utf8', windowsHide: true });
   const { advice } = await import(pathToFileURL(join(root, 'profiles/repeated-failure.mjs')));

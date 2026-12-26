@@ -17,6 +17,8 @@ The rule guides the agent to find relevant code, make a focused change and test 
 ## Measure results
 
 - [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
+- [Compare manual and host-run tests, working fixes and cost per verified delivery](https://dattadhebe.github.io/ape/reporter/proof.html)
+- [Preview one trusted foreground agent and Node test with ape-proof](https://raw.githubusercontent.com/DattaDhebe/ape/main/examples/proof.md)
 - [Compare repair costs and accuracy when the first file list includes approved code and a failing test](https://dattadhebe.github.io/ape/reporter/preview.html)
 - [Check a draft against a word range and compare accuracy with first-draft reminders](https://dattadhebe.github.io/ape/length/target.html)
 - [Estimated cost and repeated mistakes when reusing approved replies in local Codex and Claude Code sessions](https://dattadhebe.github.io/ape/repeat/)

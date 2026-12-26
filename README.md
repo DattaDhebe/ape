@@ -24,6 +24,8 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 **Can the agent skip a file read?** [Try a file preview with a failing test](https://dattadhebe.github.io/ape/reporter/preview.html). Both agents opened the target less often but produced fewer working fixes in a [separate 216-session study](eval/agent/preview/README.md). The [practice server](examples/repair-host.md#see-the-file-and-a-failing-test-on-the-first-listing) lets you try this with any local stdio MCP client using fictional settings.
 
+**Did the fix pass?** [Try a local check before and after an edit](https://dattadhebe.github.io/ape/reporter/proof.html). See which tests the model saw and which results came from the project. You can also [wrap a foreground agent](examples/proof.md#wrap-one-foreground-agent) in a trusted Git checkout.
+
 **Want someone else to try the same fix?** [Share the exercise or the shorter-instructions study](https://dattadhebe.github.io/ape/share/). The share page uses only public project links.
 
 ## Get started with any coding agent
@@ -231,6 +233,16 @@ In [144 local sessions](https://dattadhebe.github.io/ape/reporter/?study=status#
 
 <details>
 <summary>Try the optional test reporter, JSON tools and local launcher</summary>
+
+## Get test results alongside a repair
+
+Try a fix in memory with no model or project access. Add `--fail` to see a regression or `--manual` to let the simulated agent request both tests.
+
+```sh
+npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof
+```
+
+To check an actual edit, [preview a run with your own agent and one Node test](examples/proof.md). An authorized run executes the test and edited code with your permissions. Use a trusted checkout. Results print separately from the reply. The wrapper can repeat tests the agent ran itself. The [study host](eval/agent/boundary/README.md) sees the tool calls and can reuse those tests.
 
 ## Send shorter test reports to any coding agent
 

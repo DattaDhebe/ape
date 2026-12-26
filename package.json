@@ -8,6 +8,7 @@
   "bin": {
     "ape": "main.mjs",
     "ape-practice": "examples/repair-host.mjs",
+    "ape-proof": "proof.mjs",
     "ape-retries": "examples/retry-host.mjs",
     "agent-prompt-engineer": "main.mjs"
   },
@@ -43,6 +44,10 @@
     "profiles/listing.mjs",
     "profiles/test-request.mjs",
     "profiles/verified-save.mjs",
+    "profiles/repair-proof.mjs",
+    "proof.mjs",
+    "proof-run.mjs",
+    "examples/proof.mjs",
     "reporter-setup.mjs",
     "install.mjs",
     "inherit.mjs",

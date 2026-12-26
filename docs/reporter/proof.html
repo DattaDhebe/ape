@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Who checked the fix? · APE</title>
+  <meta name="description" content="Try a repair with manual and automatic tests. Compare working fixes, test results delivered to users and estimated cost per success in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/proof.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/boundary/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Who checked the fix?">
+  <meta property="og:description" content="Try a repair with manual and automatic tests. Compare evidence and cost per successful task in two coding agents.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/proof.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="proof.css">
+  <script src="proof-data.js" defer></script>
+  <script src="proof.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links"><a href="#comparison">Compare results</a><a href="../share/#proof">Share</a><a href="index.html#tasks">All studies</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/boundary">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Who checked the fix?</h1>
+  <p class="lead">An agent can fix a bug and still forget the tests you asked for. Try a local host that runs missing checks and attaches the results to your reply. Only tests the agent requests go back to the model.</p>
+
+  <section class="panel" aria-labelledby="exercise">
+    <div class="bar">
+      <h2 id="exercise">Fix the reminder schedule</h2>
+      <button id="reset" type="button" hidden>Reset exercise</button>
+    </div>
+    <p>Change the reminder interval from 10 to 15 minutes. Keep 3 repeats. Show a failure before the first save and a pass on the final version.</p>
+    <p id="exercise-fallback">Enable JavaScript to check the example in this tab. No project files, uploads or model calls are involved.</p>
+    <div id="exercise-view" hidden>
+      <div class="actions">
+        <label>Agent’s edits
+          <select id="edit">
+            <option value="fix">Save 15 minutes, 3 repeats</option>
+            <option value="break">Save 15 minutes, 2 repeats</option>
+            <option value="retry">Save 2 repeats, test, then fix to 3</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Tests the agent requests</legend>
+          <label><input id="before" type="checkbox">Before the first save</label>
+          <label><input id="after" type="checkbox">After the final save</label>
+        </fieldset>
+      </div>
+      <div class="trace" aria-live="polite" aria-atomic="true">
+        <div class="bar">
+          <h3>Test results the model sees in either setup</h3>
+          <span id="manual-count"></span>
+        </div>
+        <pre id="observed"></pre>
+        <p id="revision"></p>
+        <div class="pair">
+          <article>
+            <div class="bar"><h3>Manual only</h3><span>0 host runs</span></div>
+            <p class="outcome" id="manual-outcome"></p>
+            <p class="label">Test evidence for the user</p>
+            <pre id="manual-report"></pre>
+          </article>
+          <article>
+            <div class="bar"><h3>Host fills gaps</h3><span id="automatic-count"></span></div>
+            <p class="outcome" id="host-outcome"></p>
+            <p class="label">Test evidence for the user</p>
+            <pre id="host-report"></pre>
+          </article>
+        </div>
+      </div>
+      <p>Each change replays the same edits in both setups. The browser checks two fictional settings in memory. A host check can document a failed edit. It cannot repair the file or change the model’s reply.</p>
+    </div>
+    <details>
+      <summary>Run the local command-line exercise</summary>
+      <div class="command"><code>npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof</code></div>
+      <p>Append <code>--manual</code> to request both tests from the simulated agent or <code>--fail</code> to break the repeat count and see the failing report.</p>
+      <p>Automatic checks require a trusted host that approves the target file and test suite in advance. Ordinary APE setup leaves them off.</p>
+      <p>To try a real edit, <a href="https://github.com/DattaDhebe/ape/blob/main/examples/proof.md#wrap-one-foreground-agent">preview a foreground agent and a Node test</a>. The command runs local code with your permissions. Use a trusted checkout. This simpler wrapper can repeat manual tests because it only sees the program start and exit.</p>
+    </details>
+  </section>
+
+  <section class="panel" id="comparison" aria-labelledby="study-title">
+    <div class="bar">
+      <h2 id="study-title">Compare cost per successful task</h2>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/boundary">Read the study ↗</a>
+    </div>
+    <p>In 144 fresh sessions, Codex and Claude Code used the same local Qwen3 4B Instruct model. Each client ran 18 tasks twice per setup. Only the six repairs allowed automatic tests. These results are independent of the exercise.</p>
+    <p><strong>Claude Code fixed the same three bugs in both rounds and both setups.</strong> The host supplied a missing pre-edit result for all six working repairs. Across all tasks, that raised first passes from 2 to 8 out of 36 at identical token counts. Estimated cost per success fell 75% on this mix. The manual setup had zero successful repair deliveries, so a repair-only percentage is undefined.</p>
+    <p><strong>Codex lost two working fixes.</strong> Across all tasks, first passes rose from 5 to 6 out of 36 and estimated cost per success fell 22.8% with discounted cache reads. It missed the target. Automatic checks remain optional.</p>
+    <p id="fallback">The comparison requires JavaScript and the accompanying study data.</p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Workload
+          <select id="group">
+            <option value="code">Code repairs</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+            <option value="all">All tasks</option>
+          </select>
+        </label>
+        <label>Sessions
+          <select id="repeat">
+            <option value="0">Both rounds</option>
+            <option value="1">Round 1</option>
+            <option value="2">Round 2</option>
+          </select>
+        </label>
+        <label>Input pricing
+          <select id="pricing">
+            <option value="cost">Discounted cache reads</option>
+            <option value="full">Full price</option>
+          </select>
+        </label>
+        <label>USD per suite run
+          <input type="number" id="fee" min="0" max="1000000" step="any" value="0" aria-describedby="fee-hint" inputmode="decimal">
+        </label>
+      </div>
+      <p id="fee-hint">Try a local cost for running the entire project suite once. It applies to every manual and automatic run in both setups. The break-even price makes the two costs per success equal.</p>
+      <p id="scope"></p>
+      <div class="pair" id="tables" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <details>
+      <summary>What counts as success?</summary>
+      <p>A working fix is a saved edit that passes two public and eight hidden cases. A successful repair also needs a failing test before the first save, a passing test on the final version and an accurate reply. The model sees both checks only when it receives both manual results. Automatic results go to the user alone.</p>
+      <p>Extraction and classification require exact answers. Three blinded AI readers assess writing against four criteria, with a separate word count check. Required sources must reach the model. There are no retries, so first and eventual passes coincide.</p>
+      <p>A lost pass means the same request passed only in Manual. A gain means it passed only in Host. A lost working fix means a previously working edit failed the independent checks or was missing in Host.</p>
+    </details>
+    <details>
+      <summary>How to interpret the prices</summary>
+      <p>Estimated spend includes every attempt and up to eight model calls per attempt. Divide by successful deliveries to get cost per success. Missing usage or zero passes makes that comparison undefined.</p>
+      <p>Illustrative USD per million tokens are $1 for fresh input and $4 for output. Discounted pricing uses $0.10 for cache reads and $1.25 for writes. Full price counts all input at $1. Ollama issued no bill. Setup over 200 uses, local tests and grading had no provider fees. Estimates exclude hardware, energy and labor unless you add a local test cost above.</p>
+      <p>The target requires at least 30% lower cost per success at both prices in both rounds and together, complete usage, automatic checks in both rounds, and no lost first passes or working fixes. A single selection cannot establish that result.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
