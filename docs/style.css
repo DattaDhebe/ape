@@ -19,7 +19,8 @@ header{background:white;border-bottom:1px solid var(--line)}
 .bar,.intro,.row,.foot,footer{justify-content:space-between;gap:12px}
 .brand{font-weight:720;font-size:18px;letter-spacing:-.7px;gap:11px}
 .brand svg{width:34px;height:34px;color:var(--primary);stroke:none}
-nav{gap:28px;align-self:stretch}
+.brand .initials{display:none}
+nav{gap:16px;align-self:stretch}
 nav a{position:relative;padding:23px 2px;gap:8px;color:var(--muted);font-weight:550;font-size:14px}
 nav a:hover,nav a[aria-current]{color:var(--primary)}
 nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;left:0;height:3px;background:currentColor}
@@ -27,6 +28,8 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;le
 .btn:hover:not(:disabled),select:hover{border-color:#aca9ca;background-color:#f9f8ff}
 .tools,.pager,#thanks,#thanks a{display:flex;align-items:center;gap:10px}
 .github{padding:7px 13px}
+.sponsor{border-color:#edc4d8;background:#fff7fb;color:#9b235f}
+.sponsor:hover:not(:disabled){border-color:#ca75a0;background:#ffe9f4}
 .star{background:#22263a;color:white;border-color:#22263a}
 .star svg{color:#ffe18e}
 .star:hover:not(:disabled){background:#383653}
@@ -154,6 +157,11 @@ dialog p a{color:var(--primary);text-decoration:underline}
 .installActions{justify-content:flex-start;gap:18px;flex-wrap:wrap}
 #setupAdvice{font-size:14px}
 #notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:white;font-size:14px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 4px 15px #28215433;pointer-events:none}
+@media(min-width:1061px){
+  .github{padding-inline:9px}
+  .tools{gap:6px}
+}
+@media(min-width:1061px) and (max-width:1170px){nav svg{display:none}}
 @media(max-width:1060px){
   .bar{flex-wrap:wrap;padding-top:15px;gap:6px}
   nav{order:3;width:100%;gap:24px}
@@ -163,6 +171,7 @@ dialog p a{color:var(--primary);text-decoration:underline}
   .pane{padding:20px}
   .foot{flex-wrap:wrap}
 }
+@media(max-width:810px){.star span{display:none}}
 @media(max-width:720px){
   .split{grid-template-columns:100%}
   .preview{border:0;border-top:1px solid var(--line)}
@@ -174,7 +183,6 @@ dialog p a{color:var(--primary);text-decoration:underline}
   .brand svg{width:27px;height:27px}
   .github{font-size:13px;padding:5px 9px;gap:5px}
   .tools{gap:6px}
-  .star span{display:none}
   .star{padding:7px}
   #codingAgent,#copyCodingMessage,#copyCodingCommand,#copyCodingRule{width:100%;justify-content:center}
   #codingAgent{font-size:14px}
@@ -196,6 +204,10 @@ dialog p a{color:var(--primary);text-decoration:underline}
   nav svg{width:16px}
   .hint{line-height:1.55}
   footer{gap:15px}
+}
+@media(max-width:590px){
+  .brand span{display:none}
+  .brand .initials{display:inline}
 }
 @media(max-width:455px){nav svg,#openSetup svg{display:none}.preset{flex-wrap:wrap}.row{flex-wrap:wrap}h2{font-size:16px}}
 @media(max-width:370px){.bar .brand{font-size:14px}.brand svg{width:22px;height:22px}.github{font-size:12px;padding:5px}.pane{padding:14px}.tools{gap:4px}}
@@ -252,7 +264,7 @@ dialog p a{color:var(--primary);text-decoration:underline}
 .measure>a{flex:none;gap:6px;margin-left:auto;padding-left:20px}
 .measure a,.measure>svg{color:var(--primary);font-weight:600}
 .measure a:hover{text-decoration:underline}
-@media(max-width:1170px){nav{gap:16px}.brand{font-size:17px}}
+@media(max-width:1170px){.brand{font-size:17px}}
 @media(max-width:950px){
   .startChoice{align-items:stretch;flex-direction:column;gap:8px}
   .startChoice select{max-width:100%}
