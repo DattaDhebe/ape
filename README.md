@@ -195,6 +195,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 [Explore 108 new requests](https://dattadhebe.github.io/ape/contextual/handbook.html) with a stricter selector. It avoided unwanted files in all 72 controls but missed 33 of 36 needed documents. It [failed the selection check](eval/agent/handbook/README.md) before any model ran.
 
+In a [fresh comparison of two selectors](eval/agent/mentions/README.md), a more flexible rule found 8 of 36 needed documents. It also treated a sentence in a dictation as an instruction to open a file. [See what reached both clients](https://dattadhebe.github.io/ape/contextual/mentions.html#83). Automatic attachments stay off.
+
 **Does a shorter rule help?** With local Qwen3 4B, an [experimental rule](https://dattadhebe.github.io/ape/grounded/) raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code stayed at 3. Estimated cost per correct repair fell 21.8% and 11.1% respectively with discounted cache reads. Each client lost one previously passing repair. Across all three setups, the agents passed all 36 self-contained requests and none of the 108 requests requiring a project document. [See the failures and both repeats](eval/agent/grounded/README.md). The experimental rule stays off.
 
 <details>

@@ -42,6 +42,8 @@ The [first screen](inline/README.md) stopped before inference. A [second selecto
 
 A [stricter selector](handbook/README.md) picked the right file on 3 of 36 new requests. All 72 controls stayed unchanged. Both agents received the intended messages, but the selector missed every classification and writing task. It failed the threshold for running a model. [Inspect all 108 examples and their input overhead](https://dattadhebe.github.io/ape/contextual/handbook.html).
 
+On [another 108 requests](mentions/README.md), the same selector found no files. A more flexible rule found 8 of 36 and attached a document to [a request to punctuate a dictation](https://dattadhebe.github.io/ape/contextual/mentions.html#83). Each client received 897 extra reference tokens in user messages across 108 fresh openings. The selection error ruled out deployment.
+
 ## Asking the agent to read the source first
 
 In [216 matched sessions](grounded/README.md) a shorter project rule raised verified Codex repairs from 3 to 5 of 12 against the original project. Claude Code held at 3. Each lost a previously passing repair. Across all four workloads, estimated cost per success rose 0.1% for Codex and fell 5.9% for Claude Code at discounted cache prices. No setup passed a document-dependent task. [Inspect the source checks and all three setups](https://dattadhebe.github.io/ape/grounded/).

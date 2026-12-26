@@ -26,9 +26,15 @@ dd{margin:4px 0 0;font-weight:650}
 .filters label{flex:1}
 .result h3{margin:0}
 #empty{color:var(--ink);background:#f0edfe;border-radius:8px;padding:12px 14px}
+.comparison .panel{scroll-margin-top:16px}
+.comparison dl{grid-template-columns:repeat(3,minmax(0,1.2fr)) repeat(2,minmax(0,1fr))}
+#explanation{color:#81301d;background:#fff0e8;padding:12px 14px;border-radius:8px}
+@media(max-width:900px){
+  .comparison dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:750px){
   .scores{grid-template-columns:1fr;gap:10px}
-  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  dl,.comparison dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filters label,.filters #reset{flex:1 1 calc(50% - 6px)}
 }
 @media(max-width:480px){
@@ -43,5 +49,5 @@ dd{margin:4px 0 0;font-weight:650}
 @media(max-width:355px){
   .browse{display:grid;grid-template-columns:1fr 1fr}
   #position{grid-row:1;grid-column:1/-1;text-align:center}
-  dl{grid-template-columns:1fr}
+  dl,.comparison dl{grid-template-columns:1fr}
 }

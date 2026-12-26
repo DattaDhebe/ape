@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>When does a file mention need a lookup? · APE</title>
+  <meta name="description" content="Compare two ways to select an approved document from a request. Inspect eight correct selections, 28 misses and one unwanted attachment in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/contextual/mentions.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="../grounded/style.css">
+  <link rel="stylesheet" href="handbook.css">
+  <script src="mentions-data.js" defer></script>
+  <script src="handbook.js" defer></script>
+</head>
+<body class="comparison">
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="handbook.html">First document test</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/mentions">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>When does a file mention need a lookup?</h1>
+  <p class="lead">We tested two selectors on the same 108 new requests. The earlier version selected no files. The new one attached the right document to 8 of 36 requests that needed one. It missed 28 and attached one file to a request for punctuation.</p>
+  <section class="panel" aria-labelledby="summary">
+    <div class="bar"><h2 id="summary">Correct attachments with the new selector</h2><span class="tag">Experiment · Not enabled</span></div>
+    <div class="scores">
+      <div><div class="bar"><label for="extract">Extraction</label><strong>4 / 12</strong></div><progress id="extract" value="4" max="12"></progress></div>
+      <div><div class="bar"><label for="classify">Classification</label><strong>1 / 12</strong></div><progress id="classify" value="1" max="12"></progress></div>
+      <div><div class="bar"><label for="write">Writing</label><strong>3 / 12</strong></div><progress id="write" value="3" max="12"></progress></div>
+    </div>
+    <p>Each group needed at least 6 correct selections. Both selectors missed that threshold in every group. The test also required zero wrong or unwanted files.</p>
+    <p>The new selector left 71 of 72 controls unchanged. <a id="jump" href="#83">See why request 83 got an unwanted file →</a></p>
+  </section>
+  <section class="panel" aria-labelledby="explore" id="83">
+    <h2 id="explore">Explore the 108 requests</h2>
+    <p id="fallback" role="status">The interactive view needs JavaScript and the local data file. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/mentions">Read the study on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Group
+          <select id="group">
+            <option value="all">All groups</option>
+            <optgroup label="File required">
+              <option value="extraction">Extraction</option>
+              <option value="classification">Classification</option>
+              <option value="writing">Writing</option>
+            </optgroup>
+            <optgroup label="Controls">
+              <option value="deferred">Deferred</option>
+              <option value="ambiguous">Ambiguous</option>
+              <option value="writing-code">Code changes</option>
+              <option value="indirect">Indirect</option>
+              <option value="restricted">Restricted</option>
+              <option value="unrelated">Unrelated</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>New selector
+          <select id="outcome">
+            <option value="all">All outcomes</option>
+            <option value="match">Correct attachment</option>
+            <option value="miss">Missed file</option>
+            <option value="unwanted">Unwanted attachment</option>
+            <option value="control">Unchanged control</option>
+          </select>
+        </label>
+        <label>Request<select id="case"></select></label>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <p id="empty" hidden role="status">No requests match both filters. Try another group or reset the filters.</p>
+      <div id="detail">
+        <div id="browse" class="bar browse" role="group" aria-label="Browse requests with the left and right arrow keys">
+          <button type="button" id="prev" aria-label="Previous request">← Previous</button>
+          <span id="position" role="status" aria-atomic="true"></span>
+          <button type="button" id="next" aria-label="Next request">Next →</button>
+        </div>
+        <blockquote id="request"></blockquote>
+        <div class="bar result">
+          <h3>New selector</h3>
+          <strong id="verdict"></strong>
+        </div>
+        <dl>
+          <div><dt>Expected file</dt><dd><code id="expected"></code></dd></div>
+          <div><dt>Earlier selection</dt><dd><code id="prior"></code></dd></div>
+          <div><dt>New attachment</dt><dd><code id="selected"></code></dd></div>
+          <div><dt>User tokens before</dt><dd id="plain"></dd></div>
+          <div><dt>User tokens after</dt><dd><span id="supplied"></span> <span id="added"></span></dd></div>
+        </dl>
+        <p id="explanation" hidden>The user asked for punctuation. The words about opening a file were part of the dictation. The selector treated those words as a request to check a deposit and included the loan rules.</p>
+        <details id="reference">
+          <summary id="reference-title">Read the expected document</summary>
+          <pre id="source"></pre>
+        </details>
+      </div>
+      <p>The token counts measure the user message before and after the new selector ran, using <code>o200k_base</code>. An attachment adds a short label and the document as JSON. Both clients received the same text.</p>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">What the check measured</h2>
+    <p>The earlier selector checked the start of each request and rejected many ordinary phrases. The new selector looked for a connection between the requested answer and a file path. Both could choose from the same three preapproved fictional files. The earlier selection was checked locally.</p>
+    <p>For the new selector, a local host verified the contents of each selected file and prepared the user message. Codex and Claude Code each started 108 fresh sessions. A local server checked all 216 opening messages and rejected them before any model or tool ran. This test cannot establish answer accuracy or savings per successful task.</p>
+    <p>Standard APE setup leaves automatic attachments off.</p>
+    <p>This viewer works offline with the recorded examples. It never opens your project files.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/mentions">Reproduce the check ↗</a> · <a href="handbook.html">See the original 108 requests</a> · <a href="../index.html#start">Set up APE</a></p>
+  </section>
+</main>
+</body>
+</html>

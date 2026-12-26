@@ -5,22 +5,31 @@
     deferred: 'Deferred', ambiguous: 'Ambiguous', 'writing-code': 'Code changes',
     indirect: 'Indirect', restricted: 'Restricted', unrelated: 'Unrelated',
   };
-  const outcomes = { match: 'Correct attachment', miss: 'Missed file', control: 'Unchanged control' };
-  const outcome = row => row.selected ? 'match' : row.expected ? 'miss' : 'control';
-  const { documents, rows } = window.apeHandbook || {};
-  // Only display records consistent with this study and its static summary.
+  const outcomes = {
+    match: 'Correct attachment', miss: 'Missed file',
+    control: 'Unchanged control', unwanted: 'Unwanted attachment',
+  };
+  const outcome = row => row.selected ? (row.expected ? 'match' : 'unwanted') : row.expected ? 'miss' : 'control';
+  const comparison = !!get('prior');
+  const { documents, rows } = (comparison ? window.apeMentions : window.apeHandbook) || {};
+  const counts = comparison ? { extraction: 4, classification: 1, writing: 3, indirect: 1 } : { extraction: 3 };
+  const known = (r, path) => Object.hasOwn(documents, path) && typeof documents[path] === 'string' &&
+    documents[path].trim() && r.request.includes(path);
+  // Validate the published outcomes before revealing either viewer. The
+  // dictation request is the only control that received an attachment.
   if (!documents || !Array.isArray(rows) || rows.length !== 108 ||
       !Array.from(rows).every((r, i) => r?.id === i + 1 && typeof r.request === 'string' && r.request.trim() &&
+        (!comparison || r.prior === null) &&
         [r.plain, r.supplied, r.added].every(Number.isSafeInteger) && r.plain > 0 &&
         (r.selected === null ? r.added === 0 && r.plain === r.supplied :
-          r.selected === r.expected && r.supplied > r.plain && r.added > 0)) ||
+          known(r, r.selected) && r.supplied > r.plain && r.added > 0 &&
+          (r.selected === r.expected || comparison && r.id === 83 && r.group === 'indirect' &&
+            r.selected === 'operations/loans.md'))) ||
       !Object.keys(labels).every(group => {
         const required = ['extraction', 'classification', 'writing'].includes(group);
         const subset = rows.filter(r => r.group === group);
-        return subset.length === 12 && subset.filter(r => r.selected).length === (group === 'extraction' ? 3 : 0) &&
-          subset.every(r => required ? Object.hasOwn(documents, r.expected) &&
-            typeof documents[r.expected] === 'string' && documents[r.expected].trim() && r.request.includes(r.expected) :
-            r.expected === null);
+        return subset.length === 12 && subset.filter(r => r.selected).length === (counts[group] ?? 0) &&
+          subset.every(r => required ? known(r, r.expected) : r.expected === null);
       })) return;
 
   const picker = get('case');
@@ -32,15 +41,22 @@
     picker.value = String(row.id);
     get('position').textContent = (index + 1) + ' of ' + matches.length;
     get('request').textContent = row.request;
-    get('verdict').textContent = outcomes[outcome(row)];
-    get('verdict').className = outcome(row) === 'miss' ? 'loss' : '';
+    const result = outcome(row);
+    get('verdict').textContent = outcomes[result];
+    get('verdict').className = result === 'miss' || result === 'unwanted' ? 'loss' : '';
     get('expected').textContent = row.expected || 'None';
+    if (comparison) {
+      get('prior').textContent = row.prior || 'None';
+      get('reference-title').textContent = row.selected ? 'Read the attached document' : 'Read the expected document';
+      get('explanation').hidden = result !== 'unwanted';
+    }
     get('selected').textContent = row.selected || 'None';
     get('plain').textContent = String(row.plain);
     get('supplied').textContent = String(row.supplied);
     get('added').textContent = '(+' + (row.supplied - row.plain) + ')';
-    get('reference').hidden = !row.expected;
-    get('source').textContent = row.expected ? documents[row.expected] : '';
+    const path = row.selected || row.expected;
+    get('reference').hidden = !path;
+    get('source').textContent = path ? documents[path] : '';
   }
   function filter() {
     const group = get('group').value, choice = get('outcome').value;
@@ -67,11 +83,21 @@
     event.preventDefault();
     show(index + (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  get('reset').addEventListener('click', () => {
+  function reset() {
     get('group').value = get('outcome').value = 'all';
     filter();
-  });
+  }
+  get('reset').addEventListener('click', reset);
   filter();
   get('study').hidden = false;
   get('fallback').hidden = true;
+  if (comparison) {
+    const jump = () => {
+      reset();
+      show(82);
+    };
+    get('jump').addEventListener('click', jump);
+    window.addEventListener?.('hashchange', () => { if (window.location.hash === '#83') jump(); });
+    if (window.location?.hash === '#83') jump();
+  }
 })();
