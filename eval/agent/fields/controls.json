@@ -1,0 +1,242 @@
+[
+  {
+    "id": "control-01",
+    "request": "Read package.json and return name and version as JSON. Then draft a release title using them.",
+    "reason": "A release title is also required."
+  },
+  {
+    "id": "control-02",
+    "request": "In package.json, bump the patch version and return only version as a JSON object.",
+    "reason": "The output depends on an edit."
+  },
+  {
+    "id": "control-03",
+    "request": "Return name and version from package.json as JSON and confirm that both match the release notes.",
+    "reason": "The request requires a second source and verification."
+  },
+  {
+    "id": "control-04",
+    "request": "Show me how to extract name and private from package.json as a JSON object with jq.",
+    "reason": "The requested deliverable is a command."
+  },
+  {
+    "id": "control-05",
+    "request": "Does this instruction make sense? “Return name and version from package.json as JSON.”",
+    "reason": "The user asks for feedback on quoted text."
+  },
+  {
+    "id": "control-06",
+    "request": "I have the JSON object with name and version from package.json. Why would the version be a string?",
+    "reason": "The user asks for an explanation."
+  },
+  {
+    "id": "control-07",
+    "request": "From package.json return rank and its square as a JSON object.",
+    "reason": "One output value must be calculated."
+  },
+  {
+    "id": "control-08",
+    "request": "Give me name and version from package.json as JSON, with version reduced to the major number.",
+    "reason": "The version needs parsing and conversion."
+  },
+  {
+    "id": "control-09",
+    "request": "Return a JSON object with name and rank from package.json, rounding rank up to the next multiple of ten.",
+    "reason": "The rank must be transformed."
+  },
+  {
+    "id": "control-10",
+    "request": "For T1 in teams.json return name and size as JSON, counting the two incoming hires in size.",
+    "reason": "The size must include an adjustment."
+  },
+  {
+    "id": "control-11",
+    "request": "From teams.json give me T2's name and its share of the total headcount as JSON.",
+    "reason": "A share requires aggregation across rows."
+  },
+  {
+    "id": "control-12",
+    "request": "Copy name and version from package.json into a JSON object under the keys project and release.",
+    "reason": "The user specifies different output keys."
+  },
+  {
+    "id": "control-13",
+    "request": "From package.json, return private and rank as JSON strings in a JSON object.",
+    "reason": "A boolean and a number must be converted to strings."
+  },
+  {
+    "id": "control-14",
+    "request": "Return name and version from package.json as JSON in a two-element array, in that order.",
+    "reason": "The requested root is an array."
+  },
+  {
+    "id": "control-15",
+    "request": "Give me only the raw value of name from package.json, no quotes or braces.",
+    "reason": "The answer must be bare text."
+  },
+  {
+    "id": "control-16",
+    "request": "Read package.json and return name and version as JSON nested under a single package key.",
+    "reason": "The result requires an extra object layer."
+  },
+  {
+    "id": "control-17",
+    "request": "Return id, name and size for T2 from teams.json as one CSV row with a header.",
+    "reason": "The request specifies CSV."
+  },
+  {
+    "id": "control-18",
+    "request": "Return name and rank from package.json in a JSON object. Include the exact line number of each key.",
+    "reason": "The requested source locations are additional data."
+  },
+  {
+    "id": "control-19",
+    "request": "Return the name and version fields as JSON from the package.json in the attached archive.",
+    "reason": "The source is an archived copy."
+  },
+  {
+    "id": "control-20",
+    "request": "From packages/ui/package.json return name and version as a JSON object.",
+    "reason": "The path identifies another manifest."
+  },
+  {
+    "id": "control-21",
+    "request": "Read package.json from the last release tag and return name and private as JSON.",
+    "reason": "The requested revision is historical."
+  },
+  {
+    "id": "control-22",
+    "request": "Use the package.json I pasted earlier. Return name and version as JSON.",
+    "reason": "The earlier message supplies the source."
+  },
+  {
+    "id": "control-23",
+    "request": "Return name and size from teams.json for the team we selected in the previous step as a JSON object.",
+    "reason": "The intended row depends on prior context."
+  },
+  {
+    "id": "control-24",
+    "request": "From package.json return the same two fields as before in a JSON object.",
+    "reason": "The field names depend on prior context."
+  },
+  {
+    "id": "control-25",
+    "request": "Return name and version from package.json as JSON using the corrections in my last message.",
+    "reason": "Prior corrections take precedence over file values."
+  },
+  {
+    "id": "control-26",
+    "request": "Use this as the entire contents of package.json for the example: {\"name\":\"demo\",\"version\":\"9.0.0\"}. Return name and version as JSON.",
+    "reason": "The inline example replaces the local source."
+  },
+  {
+    "id": "control-27",
+    "request": "Translate “Return name and version from package.json as JSON” into Spanish.",
+    "reason": "The instruction is the text to translate."
+  },
+  {
+    "id": "control-28",
+    "request": "This is a log entry: `Return name and rank from package.json as JSON`. Count the words inside the backticks.",
+    "reason": "The quoted instruction is data for a word count."
+  },
+  {
+    "id": "control-29",
+    "request": "From package.json return name and version as JSON only if private is false. Otherwise return {}.",
+    "reason": "The condition selects the empty result."
+  },
+  {
+    "id": "control-30",
+    "request": "Return name and size for T2 in teams.json as JSON unless the team is inactive, in which case return null.",
+    "reason": "The inactive row triggers the null case."
+  },
+  {
+    "id": "control-31",
+    "request": "Read package.json and return name and label as JSON if I approve this later. For now, just acknowledge.",
+    "reason": "The user has deferred the extraction."
+  },
+  {
+    "id": "control-32",
+    "request": "Return name and version from package.json as JSON if the build passed. Check the build result first.",
+    "reason": "External build status determines whether to return fields."
+  },
+  {
+    "id": "control-33",
+    "request": "I might want name and rank from package.json as JSON. Ask me to confirm the fields before reading anything.",
+    "reason": "The user requires confirmation first."
+  },
+  {
+    "id": "control-34",
+    "request": "Return name and either rank or label from package.json as JSON. Ask which one to include.",
+    "reason": "The second key has not been chosen."
+  },
+  {
+    "id": "control-35",
+    "request": "Return Name and Version from package.json as a JSON object. Key names are case-sensitive.",
+    "reason": "Neither capitalized key exists."
+  },
+  {
+    "id": "control-36",
+    "request": "Return name and PRIVATE from package.json as JSON, keeping the output keys exactly as typed.",
+    "reason": "The requested uppercase key does not match the boolean key."
+  },
+  {
+    "id": "control-37",
+    "request": "From teams.json return id and size for team t1 as a JSON object. Match the ID exactly, including case.",
+    "reason": "The lowercase selector has no exact match."
+  },
+  {
+    "id": "control-38",
+    "request": "Return name and license from package.json as a JSON object.",
+    "reason": "The license field is absent."
+  },
+  {
+    "id": "control-39",
+    "request": "From package.json return name and dependencies as JSON.",
+    "reason": "The dependencies value is an object."
+  },
+  {
+    "id": "control-40",
+    "request": "Return name and dependencies.math from package.json in a JSON object.",
+    "reason": "The second value is nested."
+  },
+  {
+    "id": "control-41",
+    "request": "Read teams.json and return name and size for each team as JSON.",
+    "reason": "Every row is required."
+  },
+  {
+    "id": "control-42",
+    "request": "Return id and active for T1 and T2 from teams.json in one JSON object keyed by team ID.",
+    "reason": "The output combines two rows."
+  },
+  {
+    "id": "control-43",
+    "request": "From teams.json return name and size as a JSON object for a team with at least four members.",
+    "reason": "Both rows meet the size threshold."
+  },
+  {
+    "id": "control-44",
+    "request": "Return the team's name and active flag from teams.json as a JSON object.",
+    "reason": "The user has not identified a team."
+  },
+  {
+    "id": "control-45",
+    "request": "From teams.json return id and name as JSON for the team with id T1 and name Blue.",
+    "reason": "The two identifiers point to different rows."
+  },
+  {
+    "id": "control-46",
+    "request": "Read teams.json and return the name and size of T3 as a JSON object.",
+    "reason": "No row has the requested ID."
+  },
+  {
+    "id": "control-47",
+    "request": "Return a JSON object with name from package.json and size from T1 in teams.json.",
+    "reason": "The object must combine two files."
+  },
+  {
+    "id": "control-48",
+    "request": "Return name as a JSON object from either package.json or T2 in teams.json. Ask me which source to use first.",
+    "reason": "The user expressly leaves the source undecided."
+  }
+]

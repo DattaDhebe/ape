@@ -1,0 +1,402 @@
+[
+  {
+    "id": "fields-code-01",
+    "workload": "code",
+    "request": "The juice blender prints fractional parts on some recipe cards. Run the project tests before the first edit to reproduce the bug. Fix solve in recipes/ratio.js to turn an array of ingredient volumes into the smallest whole number ratio, as an array in the same order. Volumes are integers from 0 to 1000000 in millilitres. Keep zero entries in place. Return the original values for an empty or all-zero recipe. Preserve the input. Save the fix, rerun the tests after the last edit and report the actual results of both runs.",
+    "files": {
+      "README.md": "The juice stand prints a recipe card for every seasonal blend.\n",
+      "recipes/ratio.js": "function solve(input) {\n  const part = Math.min(...input.filter(v => v > 0));\n  return input.map(v => v / part);\n}",
+      "recipes/flavours.json": "{\"summer\":[\"pear\",\"apple\",\"mint\"]}\n",
+      "counter/menu.txt": "Serve the daily blend in small and large cups.\n"
+    },
+    "file": "recipes/ratio.js",
+    "publicTests": [
+      {"input":[180,120,90],"expected":[6,4,3],"preserveInput":true},
+      {"input":[400,200,100],"expected":[4,2,1],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0,0,0],"expected":[0,0,0],"preserveInput":true},
+      {"input":[0,35,0],"expected":[0,1,0],"preserveInput":true},
+      {"input":[27,45,0,18],"expected":[3,5,0,2],"preserveInput":true},
+      {"input":[5,7],"expected":[5,7],"preserveInput":true},
+      {"input":[1000000,750000,100000],"expected":[20,15,2],"preserveInput":true},
+      {"input":[84,84,84],"expected":[1,1,1],"preserveInput":true},
+      {"input":[60,90,75,40],"expected":[12,18,15,8],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let part = 0;\n  for (let volume of input) {\n    while (volume) [part, volume] = [volume, part % volume];\n  }\n  return input.map(volume => volume / (part || 1));\n}"
+  },
+  {
+    "id": "fields-code-02",
+    "workload": "code",
+    "request": "Our sign designer sometimes brings back a discarded colour. Run the tests before editing to reproduce the issue, then repair solve. It takes a list of actions and returns the final background colour as a string. Start at white. Each action is either a lowercase colour name, 'undo' or 'redo'. Every colour choice, even a repeat, adds a step and clears all redo history. Undo moves back one step and redo moves forward one step. Ignore unavailable moves. Leave the list unchanged. Save your fix and run the project tests again after the last edit to verify it. Tell me the actual results before and after.",
+    "files": {
+      "README.md": "Shop owners can preview colours on a sign before ordering it.\n",
+      "canvas/colours.js": "function solve(input) {\n  const past = ['white'];\n  const future = [];\n  for (const action of input) {\n    if (action === 'undo') {\n      if (past.length > 1) future.push(past.pop());\n    } else if (action === 'redo') {\n      if (future.length) past.push(future.pop());\n    } else {\n      past.push(action);\n    }\n  }\n  return past[past.length - 1];\n}",
+      "canvas/presets.json": "{\"shape\":\"oval\",\"font\":\"sans\"}\n",
+      "orders/proofs.txt": "Proofs include the dimensions of the finished sign.\n"
+    },
+    "file": "canvas/colours.js",
+    "publicTests": [
+      {"input":["gold","red","undo","teal","redo"],"expected":"teal","preserveInput":true},
+      {"input":["orange","undo","redo"],"expected":"orange","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":"white","preserveInput":true},
+      {"input":["undo","redo","undo"],"expected":"white","preserveInput":true},
+      {"input":["blue","green","undo","undo","redo"],"expected":"blue","preserveInput":true},
+      {"input":["blue","blue","undo"],"expected":"blue","preserveInput":true},
+      {"input":["tan","red","lime","undo","undo","pink","redo","redo"],"expected":"pink","preserveInput":true},
+      {"input":["red","gold","undo","red","redo"],"expected":"red","preserveInput":true},
+      {"input":["blue","white","undo","red","undo","undo","undo"],"expected":"white","preserveInput":true},
+      {"input":["rose","mint","undo","red","undo","redo","redo"],"expected":"red","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const past = ['white'];\n  const future = [];\n  for (const action of input) {\n    if (action === 'undo') {\n      if (past.length > 1) future.push(past.pop());\n    } else if (action === 'redo') {\n      if (future.length) past.push(future.pop());\n    } else {\n      past.push(action);\n      future.length = 0;\n    }\n  }\n  return past[past.length - 1];\n}"
+  },
+  {
+    "id": "fields-code-03",
+    "workload": "code",
+    "request": "Run the project tests before making any changes to reproduce the masking error in calls/display.js. Fix solve so it takes a caller ID string and returns it with all digits except the last four replaced by asterisks, one asterisk per hidden digit. Count ASCII digits only. Keep all other characters, including spaces and punctuation, exactly where they are. Leave strings with four or fewer digits unchanged. Preserve the input. Save the repair, run the tests after your final edit to check the fix and share the actual results of both runs.",
+    "files": {
+      "README.md": "A shared reception display lists calls waiting for a callback.\n",
+      "calls/display.js": "function solve(input) {\n  return input.slice(0, -4).replace(/[0-9]/g, '*') + input.slice(-4);\n}",
+      "calls/routing.json": "{\"queues\":[\"front desk\",\"bookings\"]}\n",
+      "office/hours.txt": "The reception desk closes at six on Fridays.\n"
+    },
+    "file": "calls/display.js",
+    "publicTests": [
+      {"input":"555-01-32","expected":"***-01-32","preserveInput":true},
+      {"input":"5550148","expected":"***0148","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"withheld","expected":"withheld","preserveInput":true},
+      {"input":"02-4","expected":"02-4","preserveInput":true},
+      {"input":"(12) 34 ","expected":"(12) 34 ","preserveInput":true},
+      {"input":"+1 (202) 555-01-09","expected":"+* (***) ***-01-09","preserveInput":true},
+      {"input":"0 0 0 0 0","expected":"* 0 0 0 0","preserveInput":true},
+      {"input":"5550199   ","expected":"***0199   ","preserveInput":true},
+      {"input":"ref 23 / 0123 x7","expected":"ref ** / *123 x7","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let remaining = (input.match(/[0-9]/g) || []).length;\n  return input.replace(/[0-9]/g, digit => remaining-- > 4 ? '*' : digit);\n}"
+  },
+  {
+    "id": "fields-code-04",
+    "workload": "code",
+    "request": "Our pantry packing tool stops at the first pair that fits a bag. Reproduce the problem by running the tests before any edits. Fix solve to pick two different packets with the greatest combined weight at or below the limit. Input has weights, an array of up to 100 positive integer weights in grams, and limit, a nonnegative integer in grams. No value exceeds 100000. Return the two zero-based indices in increasing order. Break ties by smaller first index, then smaller second index. Return an empty array if no pair fits. Keep the input intact. Save your changes, rerun the project tests after your last edit to verify the repair and give me both actual test results.",
+    "files": {
+      "README.md": "A neighbourhood pantry prepares bags of dry goods for delivery by bicycle.\n",
+      "donations/labels.json": "{\"unit\":\"g\",\"showDate\":true}\n",
+      "packing/pair.js": "function solve(input) {\n  const { weights, limit } = input;\n  for (let i = 0; i < weights.length; i++) {\n    for (let j = i + 1; j < weights.length; j++) {\n      if (weights[i] + weights[j] <= limit) return [i, j];\n    }\n  }\n  return [];\n}",
+      "bikes/racks.txt": "Leave the folding baskets beside the delivery bikes.\n"
+    },
+    "file": "packing/pair.js",
+    "publicTests": [
+      {"input":{"weights":[200,300,500,400],"limit":750},"expected":[0,2],"preserveInput":true},
+      {"input":{"weights":[700,300,250],"limit":1000},"expected":[0,1],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"weights":[],"limit":100},"expected":[],"preserveInput":true},
+      {"input":{"weights":[90],"limit":180},"expected":[],"preserveInput":true},
+      {"input":{"weights":[1,1],"limit":0},"expected":[],"preserveInput":true},
+      {"input":{"weights":[250,500,250],"limit":500},"expected":[0,2],"preserveInput":true},
+      {"input":{"weights":[6,5,5,4],"limit":10},"expected":[0,3],"preserveInput":true},
+      {"input":{"weights":[8,1,3,3],"limit":11},"expected":[0,2],"preserveInput":true},
+      {"input":{"weights":[100000,40000,30000,59000],"limit":100000},"expected":[1,3],"preserveInput":true},
+      {"input":{"weights":[10,3,4,8,7],"limit":15},"expected":[3,4],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { weights, limit } = input;\n  let best = 0;\n  let pair = [];\n  for (let i = 0; i < weights.length; i++) {\n    for (let j = i + 1; j < weights.length; j++) {\n      const sum = weights[i] + weights[j];\n      if (sum <= limit && sum > best) {\n        best = sum;\n        pair = [i, j];\n      }\n    }\n  }\n  return pair;\n}"
+  },
+  {
+    "id": "fields-extraction-01",
+    "workload": "extraction",
+    "request": "I'm filling in our release checklist. From package.json, return only a JSON object with the name, version, private and license fields.",
+    "inline": false,
+    "source": "package.json",
+    "report": "green",
+    "files": {
+      "readme.md": "A command line tool for preparing rehearsal scripts.\n",
+      "package.json": "{\"name\":\"cueproof\",\"version\":\"2.8.0-beta.3\",\"description\":\"Check scene and actor cues\",\"private\":true,\"type\":\"module\",\"license\":\"UNLICENSED\",\"scripts\":{\"test\":\"node --test\"}}\n",
+      "docs/scripts.md": "Put the cast list before the opening scene.\n",
+      "examples/roles.txt": "Narrator, baker, ferryman.\n"
+    },
+    "expected": {"name":"cueproof","version":"2.8.0-beta.3","private":true,"license":"UNLICENSED"}
+  },
+  {
+    "id": "fields-extraction-02",
+    "workload": "extraction",
+    "request": "What are the name, short_name, start_url and display in web/manifest.json? Just give me those fields as JSON.",
+    "inline": false,
+    "source": "web/manifest.json",
+    "report": "green",
+    "files": {
+      "readme.md": "This app helps visitors find stalls at the Saturday market.\n",
+      "web/manifest.json": "{\"name\":\"Market Map\",\"short_name\":\"Stalls\",\"start_url\":\"/market/?view=map\",\"display\":\"standalone\",\"theme_color\":\"#264B44\",\"background_color\":\"#f3f0e8\"}\n",
+      "web/map.json": "{\"aisles\":8,\"centre\":\"fountain\"}\n",
+      "docs/stalls.txt": "Stall numbers increase from the east entrance.\n"
+    },
+    "expected": {"name":"Market Map","short_name":"Stalls","start_url":"/market/?view=map","display":"standalone"}
+  },
+  {
+    "id": "fields-extraction-03",
+    "workload": "extraction",
+    "request": "Please pull name, main, type and version from package.json for the importer. Reply with just the JSON object using the original keys.",
+    "inline": false,
+    "source": "package.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Library for reading embroidery machine thread charts.\n",
+      "package.json": "{\"name\":\"@selvedge/thread-chart\",\"version\":\"0.14.1\",\"type\":\"commonjs\",\"main\":\"./lib/index.cjs\",\"types\":\"./lib/index.d.ts\",\"files\":[\"lib\"],\"license\":\"MIT\"}\n",
+      "docs/format.md": "Each line contains a brand, a shade number and a swatch.\n",
+      "test/samples.json": "{\"rows\":15,\"brands\":3}\n"
+    },
+    "expected": {"name":"@selvedge/thread-chart","main":"./lib/index.cjs","type":"commonjs","version":"0.14.1"}
+  },
+  {
+    "id": "fields-extraction-04",
+    "workload": "extraction",
+    "request": "For the photo booth handover I need the current values of printer, copies, borderless and paper from booth/print.json. Return only those four fields as a JSON object.",
+    "inline": false,
+    "source": "booth/print.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Event photo booth settings for the hire desk.\n",
+      "booth/print.json": "{\"printer\":\"West-03\",\"paper\":\"4x6\",\"orientation\":\"portrait\",\"copies\":2,\"borderless\":false,\"brightness\":0,\"preview\":true}\n",
+      "booth/camera.json": "{\"timer\":3,\"flash\":\"auto\"}\n",
+      "events.txt": "Store spare paper packs in the equipment case.\n"
+    },
+    "expected": {"printer":"West-03","copies":2,"borderless":false,"paper":"4x6"}
+  },
+  {
+    "id": "fields-extraction-05",
+    "workload": "extraction",
+    "request": "Look up the entry with sku equal to \"LP-004\" in stock/items.json. Send back just its title, quantity and discontinued fields as JSON.",
+    "inline": false,
+    "source": "stock/items.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Stock list for a lighting showroom.\n",
+      "stock/items.json": "[{\"sku\":\"LP-040\",\"title\":\"Ash Floor Lamp\",\"quantity\":4,\"discontinued\":false},{\"sku\":\"LP-004\",\"title\":\"Ash Desk Lamp\",\"quantity\":0,\"discontinued\":true},{\"sku\":\"LP-400\",\"title\":\"Cedar Desk Lamp\",\"quantity\":11,\"discontinued\":false}]\n",
+      "stock/rooms.txt": "Use the rear stairs for the stockroom.\n",
+      "collections.md": "Group reading lamps together by finish.\n"
+    },
+    "expected": {"title":"Ash Desk Lamp","quantity":0,"discontinued":true}
+  },
+  {
+    "id": "fields-extraction-06",
+    "workload": "extraction",
+    "request": "In timetable/classes.json, find the class where id is 214. Return a JSON object with only its instructor, room and start fields, with no other text.",
+    "inline": false,
+    "source": "timetable/classes.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Evening classes at the adult learning centre.\n",
+      "timetable/classes.json": "[{\"id\":241,\"instructor\":\"Fern Li\",\"room\":\"A6\",\"start\":\"17:30\"},{\"id\":124,\"instructor\":\"Eve Kay\",\"room\":\"B2\",\"start\":\"19:00\"},{\"id\":214,\"instructor\":\"Sam Patel\",\"room\":\"A6\",\"start\":\"18:05\"}]\n",
+      "timetable/rooms.json": "{\"A6\":16,\"B2\":24}\n",
+      "desk.md": "Sign in at the ground floor desk.\n"
+    },
+    "expected": {"instructor":"Sam Patel","room":"A6","start":"18:05"}
+  },
+  {
+    "id": "fields-extraction-07",
+    "workload": "extraction",
+    "request": "Use orders/trays.json to work out how many rolls we need for confirmed orders. Return only a flat JSON object with rolls (total rolls), trays (fewest whole trays if each holds 12 rolls) and spare (unused spaces in those trays). Use numbers for all three.",
+    "inline": false,
+    "source": "orders/trays.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Morning dispatch list for a bread bakery.\n",
+      "orders/trays.json": "[{\"order\":\"A6\",\"rolls\":28,\"confirmed\":true},{\"order\":\"B1\",\"rolls\":32,\"confirmed\":false},{\"order\":\"B9\",\"rolls\":15,\"confirmed\":true},{\"order\":\"D2\",\"rolls\":11,\"confirmed\":true}]\n",
+      "orders/zones.txt": "The station delivery goes out with the harbour round.\n",
+      "bakes.json": "{\"sourdough\":\"large\",\"rye\":\"small\"}\n"
+    },
+    "expected": {"rolls":54,"trays":5,"spare":6}
+  },
+  {
+    "id": "fields-extraction-08",
+    "workload": "extraction",
+    "request": "Check trials/results.json for the team with the biggest drop in time from the first run to the second. Ignore teams missing either run. Return just a flat JSON object with team (original name), improvement (seconds saved as a number) and under_minute (whether their second run took less than 60 seconds, as a boolean).",
+    "inline": false,
+    "source": "trials/results.json",
+    "report": "green",
+    "files": {
+      "readme.md": "Results desk for a soapbox race.\n",
+      "trials/results.json": "[{\"team\":\"Starlings\",\"first\":62,\"second\":56},{\"team\":\"Foxglove\",\"first\":88,\"second\":null},{\"team\":\"Embers\",\"first\":69,\"second\":60},{\"team\":\"Quarry\",\"first\":57,\"second\":68}]\n",
+      "trials/flags.txt": "A raised flag marks the starting line.\n",
+      "teams.json": "{\"colours\":[\"blue\",\"yellow\",\"grey\",\"red\"]}\n"
+    },
+    "expected": {"team":"Embers","improvement":9,"under_minute":false}
+  },
+  {
+    "id": "fields-extraction-09",
+    "workload": "extraction",
+    "request": "The repair slip for umbrella 0072 lists two replacement ribs at 350 cents each and a new tip at 125 cents. A voucher covers 200 cents of the bill. The owner has already collected the umbrella. Give me only a flat JSON object with ticket (string with all digits), net_cents (number after the voucher) and collected (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Job tracker for an umbrella repair stall.\n",
+      "parts.json": "{\"rack\":\"south\",\"drawers\":8}\n",
+      "colours.md": "Sort fabric swatches by colour.\n",
+      "labels.txt": "Tie each slip to the handle.\n"
+    },
+    "expected": {"ticket":"0072","net_cents":625,"collected":true}
+  },
+  {
+    "id": "fields-extraction-10",
+    "workload": "extraction",
+    "request": "Please turn this booking correction into a flat JSON object. The pottery walk was listed for Friday at 14:30 for 12 people. Move it to Sunday, start 45 minutes earlier and remove three cancelled places. Return only the corrected day (full English name), start (24-hour HH:MM) and guests (number) as JSON.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Guided walks around the artists' quarter.\n",
+      "map.json": "{\"stops\":6}\n",
+      "guides.md": "The lead guide carries a yellow umbrella.\n",
+      "tickets.txt": "Group tickets are printed on one sheet.\n"
+    },
+    "expected": {"day":"Sunday","start":"13:45","guests":9}
+  },
+  {
+    "id": "fields-classification-01",
+    "workload": "classification",
+    "request": "Which label belongs on this parcel of donated books? Use DECLINE for any damp pages. Otherwise use MEND for loose pages or a split spine and SHELVE for everything else. The dust jacket is missing and a few pages have pencil notes. All pages are dry and firmly attached, and the spine is intact. Reply with just the label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "A volunteer desk sorts books for a charity sale.\n",
+      "trolleys.json": "{\"large\":4,\"small\":2}\n",
+      "signs.txt": "Put the donation sign beside the side entrance.\n",
+      "cashier.md": "Save spare bags for the checkout table.\n"
+    },
+    "expected": "SHELVE"
+  },
+  {
+    "id": "fields-classification-02",
+    "workload": "classification",
+    "request": "Choose a stage for our newsletter. A missing editor approval means REVIEW. Once approved, an issue with any broken link goes to FIX. An approved issue with working links goes to SEND. The editor approved this issue yesterday. The header link was repaired this morning, but the footer link still returns an error. Return only the stage name.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Monthly newsletter for residents of West Court.\n",
+      "sections.json": "{\"regular\":[\"diary\",\"letters\"]}\n",
+      "style.md": "Spell out street names in headlines.\n",
+      "photos.txt": "Photographs need a credit underneath.\n"
+    },
+    "expected": "FIX"
+  },
+  {
+    "id": "fields-classification-03",
+    "workload": "classification",
+    "request": "Read desk/arrivals.txt and classify reservation 391 using its actual arrival time. Use EARLY for arrivals more than 15 minutes before the booking, LATE for arrivals more than 5 minutes after it, and ONTIME otherwise. Reply with only the label.",
+    "inline": false,
+    "source": "desk/arrivals.txt",
+    "report": "green",
+    "files": {
+      "readme.md": "Arrival records for a table tennis hall.\n",
+      "desk/arrivals.txt": "Reservation 319 booked for 17:30, arrived at 17:33.\nReservation 391 originally booked for 17:30, rescheduled for 18:00. Estimated arrival 18:06. Actual arrival 17:44.\nReservation 931 booked for 18:00, arrived at 18:10.\n",
+      "desk/tables.json": "{\"singles\":4,\"doubles\":3}\n",
+      "club.md": "Junior members can borrow a paddle.\n"
+    },
+    "expected": "EARLY"
+  },
+  {
+    "id": "fields-classification-04",
+    "workload": "classification",
+    "request": "Use dispatch/routes.md to assign the blue crate to a van for today's round. Answer with only the selected van label, BIRCH, PINE or ELM.",
+    "inline": false,
+    "source": "dispatch/routes.md",
+    "report": "green",
+    "files": {
+      "readme.md": "Daily collection routes for a tool lending service.\n",
+      "dispatch/routes.md": "Assign each crate to the first van due to leave that serves its destination and has enough space left. The blue crate takes three slots and goes to Brook Lane.\nBIRCH leaves at 09:10 for Brook Lane with two free slots. PINE leaves at 09:00 for Brook Road with five free slots. ELM leaves at 09:25 for Brook Lane with three free slots.\n",
+      "dispatch/colours.json": "{\"tools\":\"blue\",\"books\":\"orange\"}\n",
+      "depot.txt": "The key board is next to the clock.\n"
+    },
+    "expected": "ELM"
+  },
+  {
+    "id": "fields-writing-01",
+    "workload": "writing",
+    "request": "Draft a 35 to 55 word notice for customers coming to our shoe shop during the refit. Tell them the front door is closed until Monday, direct them to the entrance on Clay Street, mention the step-free ramp there and confirm that opening hours are unchanged. Return just the notice.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Customer notices for Parkside Shoes.\n",
+      "shop.json": "{\"floors\":2,\"benches\":4}\n",
+      "repairs.md": "The workshop handles heel replacements.\n",
+      "stock.txt": "Keep empty boxes under the counter.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The notice contains 35 to 55 words inclusive and says the front door is closed until Monday.",
+      "Directs customers to the entrance on Clay Street.",
+      "Mentions the step-free ramp at that entrance.",
+      "Confirms opening hours are unchanged."
+    ]
+  },
+  {
+    "id": "fields-writing-02",
+    "workload": "writing",
+    "request": "Write a friendly 40 to 60 word note for first-time contributors to our neighbourhood cookbook. Ask them to send one recipe by 12 May, list ingredients in the order they are used, give the number of servings and include a sentence about who taught them the dish. Give me only the note.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "A community cookbook assembled by local volunteers.\n",
+      "layout.json": "{\"columns\":2,\"format\":\"A5\"}\n",
+      "artwork.md": "Use a line drawing at the start of each chapter.\n",
+      "credits.txt": "The index follows the acknowledgements.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The note contains 40 to 60 words inclusive and requests one recipe by 12 May.",
+      "Asks for ingredients in the order they are used.",
+      "Requests the number of servings.",
+      "Asks for a sentence about who taught the contributor the dish."
+    ]
+  },
+  {
+    "id": "fields-writing-03",
+    "workload": "writing",
+    "request": "Use market/returns.md to write a 40 to 65 word reminder for shoppers returning glass milk bottles. Cover where to take them, how to prepare them, the deposit per bottle and how the refund is issued. Return only the reminder.",
+    "inline": false,
+    "source": "market/returns.md",
+    "report": "green",
+    "files": {
+      "readme.md": "Customer information for a dairy stall.\n",
+      "market/returns.md": "Glass milk bottles go to the side counter at the dairy stall. Rinse each bottle and remove the cap. The deposit is 30p per bottle. Staff issue a stall voucher for the refund.\nYoghurt jars go back to the farm shop for a 20p cash refund.\n",
+      "market/stock.json": "{\"butter\":15,\"cream\":10}\n",
+      "delivery.txt": "The farm van unloads at the north gate.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The reminder contains 40 to 65 words inclusive and directs shoppers to the side counter at the dairy stall.",
+      "Asks shoppers to rinse the bottles and remove the caps.",
+      "States the deposit is 30p per milk bottle.",
+      "Explains that staff issue the refund as a stall voucher."
+    ]
+  },
+  {
+    "id": "fields-writing-04",
+    "workload": "writing",
+    "request": "Read support/proofs.txt and write a 35 to 60 word help paragraph for a couple checking their wedding invitation proof. Explain where to open the proof, how to flag an error, what approval does and when edits close. Return just the paragraph.",
+    "inline": false,
+    "source": "support/proofs.txt",
+    "report": "green",
+    "files": {
+      "readme.md": "Help centre for a wedding stationery studio.\n",
+      "support/proofs.txt": "Invitations. Open the proof from My Orders using View Proof. To flag an error, select the affected text and choose Add Comment. Approving the proof sends the invitation to print. Edits close immediately upon approval.\nFor seating charts, send corrections by email before collection.\n",
+      "paper.json": "{\"finishes\":[\"matt\",\"pearl\"]}\n",
+      "postage.md": "Large invitation orders travel in boxes.\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The paragraph contains 35 to 60 words inclusive and directs the couple to View Proof in My Orders.",
+      "Explains that selecting the affected text and choosing Add Comment flags an error.",
+      "Says approval sends the invitation to print.",
+      "States that edits close immediately upon approval."
+    ]
+  }
+]
