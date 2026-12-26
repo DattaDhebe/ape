@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Check a first draft’s word count · Agent Prompt Engineer</title>
+  <meta name="description" content="Check a draft against a word range offline. Compare first-pass accuracy and estimated cost with and without word-count reminders in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/length/target.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/target/README.md" type="text/markdown">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Check a draft’s word count locally · APE">
+  <meta property="og:description" content="Check the length of an answer from any agent. See how reminders affected writing accuracy and estimated costs in Codex and Claude Code.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/length/target.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta property="og:image:alt" content="APE · Agent Prompt Engineer. One coding task, two setups. Compare the cost of a correct fix.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="target.css">
+  <script src="total.js" defer></script>
+  <script src="target-data.js" defer></script>
+  <script src="../repeat/math.js" defer></script>
+  <script src="target-math.js" defer></script>
+  <script src="target-view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Draft length"><a href="#results">Compare results</a><a href="index.html">Retry study</a><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/target/README.md">Evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does your draft fit the word limit?</h1>
+  <p class="lead">Paste a writing request and a draft. Check the detected range, or set your own limits. Everything runs locally without a model call.</p>
+  <p id="demo-fallback">The checker needs JavaScript and the local detector file.</p>
+  <section class="panel" id="demo" aria-labelledby="try-title" hidden>
+    <div class="row">
+      <h2 id="try-title">Check a draft</h2>
+      <div class="examples" role="group" aria-label="Load an example or clear both fields">
+        <button id="example" type="button">Short draft</button>
+        <button id="fits" type="button">In range</button>
+        <button id="mistake" type="button">False trigger</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="columns editor">
+      <div>
+        <label for="request">Writing request</label>
+        <textarea id="request" rows="4" spellcheck="false" autocorrect="off" autocomplete="off" placeholder="Write a 24–32 word welcome note…">Write a 24–32 word welcome note for new members of the Riverwalk Chess Club. Mention free practice on Friday at 6 pm in the hall.</textarea>
+        <label for="draft">Draft</label>
+        <textarea id="draft" rows="5" spellcheck="false" autocorrect="off" autocomplete="off" placeholder="Paste your draft here.">Welcome! Join our free Friday chess practice in the hall at 6 pm.</textarea>
+      </div>
+      <div class="preview" id="preview">
+        <div role="status" aria-atomic="true">
+          <div class="row">
+            <div class="measure">Draft length<strong id="count"></strong></div>
+            <div class="goal"><span id="source">Detected range</span><strong id="range"></strong></div>
+          </div>
+          <svg id="scale" width="100%" height="24" aria-hidden="true">
+            <line x1="0" x2="100%" y1="12" y2="12" stroke="#d9dbe6" stroke-width="8"/>
+            <line id="band" y1="12" y2="12" stroke="#7357dc" stroke-width="8" stroke-linecap="round"/>
+            <line id="marker" y1="3" y2="21" stroke="#1d2034" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3 id="decision"></h3>
+          <p id="reason"></p>
+          <p id="example-note" hidden></p>
+        </div>
+        <label class="toggle"><input id="manual" type="checkbox" aria-controls="limits" autocomplete="off">Set my own limits</label>
+        <div id="limits" hidden>
+          <label>Minimum words<input id="lo" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label>
+          <label>Maximum words<input id="hi" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <details id="hint" hidden>
+          <summary>Preview the experimental reminder</summary>
+          <p id="cue"></p>
+          <p>Check the range before using it. The reminder targets a point three quarters of the way from the minimum to the maximum. This page sends nothing to an agent.</p>
+        </details>
+      </div>
+    </div>
+    <p class="privacy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="13" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>This page doesn’t send or save your text. Editing the example leaves the recorded results below unchanged.</p>
+    <details>
+      <summary>How are words counted?</summary>
+      <p>Spaces, tabs and line breaks separate words. Each piece containing a letter or number counts once. “Well-lit” counts as one, “6 pm” as two and a standalone dash as zero. The checker can’t verify facts, tone or other instructions.</p>
+      <p>Automatic detection looks for a single firm range on the entire reply in an English request of 24–2,048 characters on one line. Limits must fall between 15 and 120 words and differ by at least four. Manual limits can be any positive whole numbers, including equal values for an exact count.</p>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="screen-title">
+    <h2 id="screen-title">Why automatic reminders stay off</h2>
+    <p>The detector recognized <strong>20 of 32</strong> eligible requests. It also triggered on <strong>3 of 64</strong> controls in a <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/target/blind.json">separate test</a>. It mistook a reminder to schedule, a question about current news and a request for two pieces of writing for single, self-contained drafts.</p>
+    <p>In the agent study, the detector recognized only <strong>2 of 9</strong> writing tasks with word ranges. The comparison keeps every missed task. Choose <strong>Detected requests</strong> to isolate the two matches.</p>
+  </section>
+  <section class="panel" id="results" aria-labelledby="study-title">
+    <h2 id="study-title">Did a reminder improve the first answer?</h2>
+    <p>Adding a numeric target to the short role left writing passes at <strong>4 of 24 in Codex</strong> and <strong>6 of 24 in Claude Code</strong>. A fixed reminder cut both to 2 of 24.</p>
+    <p>We ran 384 local sessions on Qwen3 4B Instruct. Both clients tried 24 tasks twice under four setups. Each request got one attempt, with no retries or edits to the answer.</p>
+    <p id="results-fallback">The comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/target/results.md">Read the results on GitHub ↗</a></p>
+    <div id="study" hidden>
+      <div class="filters" role="group" aria-label="Compare recorded sessions">
+        <label>Agent
+          <select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select>
+        </label>
+        <label>Comparison
+          <select id="comparison">
+            <option value="short-target">Short → Target</option>
+            <option value="short-fixed">Short → Fixed</option>
+            <option value="baseline-short">Baseline → Short</option>
+            <option value="baseline-fixed">Baseline → Fixed</option>
+            <option value="baseline-target">Baseline → Target</option>
+          </select>
+        </label>
+        <label>Workload
+          <select id="workload">
+            <option value="writing">Writing</option>
+            <option value="bounded">Writing with limits</option>
+            <option value="selected">Detected requests</option>
+            <option value="code">Code repair</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="all">All workloads</option>
+          </select>
+        </label>
+        <label>Round
+          <select id="repeat"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select>
+        </label>
+        <label>Input pricing
+          <select id="price"><option value="discount">Cache discount</option><option value="full">Full price</option></select>
+        </label>
+      </div>
+      <p id="contrast"></p>
+      <div class="columns">
+        <div>
+          <table>
+            <caption id="selection"></caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col" data-side="base"></th><th scope="col" data-side="arm"></th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+          <p id="grading"></p>
+        </div>
+        <div>
+          <div class="outcome" role="status" aria-atomic="true">
+            <span class="sr-only" id="summary"></span>
+            <h3>Estimated cost per correct answer</h3>
+            <strong id="change"></strong>
+            <p id="pairs"></p>
+            <p id="warning" hidden></p>
+          </div>
+          <p>A gain means only the second setup passed that request. A loss means only the first did. The same pass rate can hide both.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Model calls, tokens and prices</summary>
+        <table>
+          <caption id="usage-title"></caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" data-side="base"></th><th scope="col" data-side="arm"></th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table>
+        <p id="rates"></p>
+        <p>Total spend includes failures. Divide by correct answers for cost per success. A missing charge makes the cost unknown. With no correct answers the ratio is undefined. Local Ollama issued no bill. Provider fees for setup over 200 uses, tools and optimization were zero. These estimates exclude hardware, electricity and grading.</p>
+      </details>
+    </div>
+    <details>
+      <summary>Setups, grading and limits</summary>
+      <ul>
+        <li><strong>Baseline</strong> used the client’s own instructions.</li>
+        <li><strong>Short</strong> loaded APE’s concise role for read-only tasks.</li>
+        <li><strong>Fixed</strong> added the same conditional reminder to Short on every request.</li>
+        <li><strong>Target</strong> added a numeric reminder to Short on detected requests only.</li>
+      </ul>
+      <p>All setups preserved the project rule and original request. Each block started with a cold cache and allowed reuse within the block. Round two reversed task order. There were no tools available during generation. This test covers pasted code and text in isolated projects.</p>
+      <p>Code repairs had to pass eight executable cases each. Extraction and classification required exact answers. Three blinded AI reviewers graded the writing. Each criterion needed a majority, and a stated word limit also had to be met. Every setup used the same pass criteria.</p>
+      <p>Meeting the 30% goal requires savings for each client and workload at both prices in each round and overall, without losing a matched pass. A false trigger disqualifies the detector from automatic use. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/target/results.md">See all results ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/target/plan.json">Frozen plan ↗</a></p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

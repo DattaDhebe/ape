@@ -27,13 +27,21 @@ test('agent discovery file points to existing public documentation, rules and ex
   assert.match(guide, /^# APE · Agent Prompt Engineer/);
   const links = Array.from(guide.matchAll(/^- \[.*?\]\((.*?)\)/gm), m => m[1]);
   assert.ok(links.length >= 8);
+  assert.ok(links.includes(base + 'length/target.html'));
   for (const href of links) {
     if (href === 'https://github.com/DattaDhebe/ape') continue;
-    const path = href.startsWith(github) ? href.slice(github.length) :
-      href.startsWith(base) ? 'docs/' + href.slice(base.length).split('#')[0] + 'index.html' : null;
+    let path;
+    if (href.startsWith(github)) {
+      path = href.slice(github.length);
+    } else {
+      assert.ok(href.startsWith(base), href);
+      path = 'docs/' + href.slice(base.length).split('#')[0];
+      if (path.endsWith('/')) path += 'index.html';
+      assert.ok(path.endsWith('.html'), href);
+    }
     assert.ok(path && !path.includes('..') && existsSync(new URL(path, root)), href);
   }
-  for (const path of ['index.html', 'reporter/two-checks.html']) {
+  for (const path of ['index.html', 'reporter/two-checks.html', 'length/target.html']) {
     const page = read('docs/' + path);
     assert.match(page, /rel="describedby" href="[^"]*llms\.txt"/);
     assert.ok(page.includes('property="og:image" content="' + base + 'ape-card.png"'));

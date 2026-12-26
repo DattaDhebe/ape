@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Does a word target improve the first draft?
+
+In [384 local sessions](target/README.md), adding a numeric reminder to the concise role left writing passes unchanged at 4/24 for Codex and 6/24 for Claude Code. Estimated cost per correct draft rose 41.3% and 0.4% respectively with discounted cache reads. A fixed reminder reduced both clients to 2/24. Both reminders remain off. [Check a draft and compare the four setups](https://dattadhebe.github.io/ape/length/target.html).
+
 ## Reusing a checked answer
 
 Across [320 local deliveries](repeat/README.md), both clients skipped 16 of 40 model calls with reuse. The trial repeated 40% of requests and saved every eligible reply before grading. That replayed 9 wrong answers in Codex and 7 in Claude Code. Against the original project, estimated cost per correct answer with discounted cache reads fell 61.8% in Codex and 20.2% in Claude Code. Codex lost three correct extractions. Claude Code gained three correct repairs. Neither client met the full target. [Compare first occurrences, duplicates and the effect of keeping the client home path fixed](https://dattadhebe.github.io/ape/repeat/).

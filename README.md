@@ -269,6 +269,22 @@ The limit is 256 KiB. Use flat arrays with identical field names in the same ord
 
 </details>
 
+## Check a word limit without a model call
+
+[Check a draft in your browser](https://dattadhebe.github.io/ape/length/target.html). If the request contains two deliverables, check each separately. You can set the limits yourself when the detector misses a range or applies it to the wrong text.
+
+In [384 local sessions](eval/agent/target/README.md), adding a word target to the prompt produced no extra correct drafts. APE leaves the reminder off.
+
+If your program already knows the required length, pipe a copy of any agent’s final answer into the local check. For example, a release note must be 25 to 35 words long.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 accept --words 25-35 < draft.txt
+```
+
+Exit 0 returns the exact input, including line breaks. Exit 1 leaves standard output empty. For a measurable miss, standard error gives the count and how far it fell outside the range. Exit 2 indicates invalid usage or a processing error. Keep the original draft on any nonzero exit. The check never sends a retry or verifies facts.
+
+Use inclusive bounds from 1 to 10,000. For exactly 50 words use `50-50`. The check counts whitespace-separated pieces containing a letter or number. It takes up to 64 KiB of UTF-8 and rejects hidden formatting controls. After cloning, use `node entry.mjs accept --words 25-35` for offline use.
+
 ## Check a JSON reply before retrying
 
 If a program expects a fixed JSON object from any agent, [try the offline checker](https://dattadhebe.github.io/ape/accept/). It checks the original reply first. When one Markdown fence surrounds the object, APE removes the fence only if the same field check then passes. It never asks a model, fills in values or edits your project.
@@ -379,8 +395,8 @@ For a repeated calculation or extraction, you can approve an answer once with `/
 From the root of a trusted Git project with Node.js 22+, your chosen client and local Ollama with `qwen3:4b-instruct`, run one command in a terminal.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#c5b3522a281429fd6f3fc035b8601e2c2afbe32c ask codex --4b --track --reuse
-npx --ignore-scripts github:DattaDhebe/ape#c5b3522a281429fd6f3fc035b8601e2c2afbe32c ask claude --4b --track --reuse
+npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask codex --4b --track --reuse
+npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask claude --4b --track --reuse
 ```
 
 Try `Which number is larger, 14 or 19? Return only the number.` If the result is `19`, type `/keep` and repeat the same line. Rate every answer. Use `/pass` to accept without saving a new reply, `/retry` to remove a bad reply and ask again, or `/fail` to remove it and end the task.
@@ -390,14 +406,16 @@ Up to 16 approved replies stay in memory until `/forget` or `/exit`. This read-o
 <details>
 <summary>Track attempts and retries in a local Ollama session</summary>
 
-For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/69b768a316cc2efdf2bfd562c32264c37db1221e). The v0.6.0 installer predates these flags.
+For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [launcher with word counts](https://github.com/DattaDhebe/ape/commit/f985368fbc99183a64a090feb37f8a8f1d988a27). The v0.6.0 installer predates these flags.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask codex --track
-npx --ignore-scripts github:DattaDhebe/ape#69b768a316cc2efdf2bfd562c32264c37db1221e ask claude --4b --track
+npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask codex --track
+npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask claude --4b --track
 ```
 
 Ask one question per line. Check the answer against your acceptance criteria. Type `/pass` or `/fail` to finish that task. Use `/retry` to mark the current attempt as failed and repeat the same question in a fresh turn. `/exit` ends the session. You can omit `--track` to skip ratings.
+
+When a request mentions “word” or “words”, the tracker shows the word count of the entire reply on standard error. It leaves the answer alone and never decides whether a limit applies to part of it. Use [the local check](#check-a-word-limit-without-a-model-call) for a fixed requirement.
 
 If a retry exactly repeats the rejected answer, the tracker warns once per task. It keeps one in-memory fingerprint and leaves the decision to you. Add `--full` to turn the notice off. In the [local retry study](eval/agent/retry/README.md), three of 48 identical failed pairs recovered on a third attempt. The original run was interrupted, so [the comparison](https://dattadhebe.github.io/ape/agents/#retry) is inconclusive. Automatic role switching stays off.
 
