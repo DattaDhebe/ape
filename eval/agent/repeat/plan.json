@@ -1,0 +1,67 @@
+{
+  "question": "How do verified exact duplicates change total calls, correctness and estimated cost per success when a person elects to save a reply? What changes when only the clean client home path stays stable?",
+  "scope": "Single-turn, local, read-only answers via Codex and Claude Code. Same original user text, native roles, tools, default reasoning settings, project root and pre-existing rule in each matched group. Coding tasks repair supplied JavaScript functions and require executable tests. Other requests require typed JSON extraction, exact classification or rubric-graded writing. The 12 new public tasks were prepared independently of the implementation. Keep them separate from tuning. This stress test measures the effect of a deliberately high duplicate rate. It does not represent write-enabled agents, fresh work in general or real approval rates.",
+  "arms": "Original has only pre-existing project instructions. Installed adds the released rule. Both start with fresh temporary client home paths. Stable uses the same installed instructions with a new empty home at the same temporary path on each request. Reuse is Stable plus a fresh in-memory store of explicitly accepted answers per block. Original versus Reuse measures the whole change on this mix. Installed versus Reuse measures the new option. Stable versus Reuse isolates replay. Also report the path effect against Installed. No short role, model routing, silent 7B substitution or cross-project memory.",
+  "schedule": "Per repeat and client, interleave three distinct tasks per workload then repeat the first eight requests once each for 20 deliveries. Reverse the order of the twelve in repeat two. Alternate client order. The first client runs Original, Installed, Stable, Reuse. Reverse this order for the second client. Four matched blocks per client and repeat, 16 blocks and 320 total deliveries. Use an empty local model cache with one warm slot per block, no warmup, same 12288 context. Start with no saved answers. Use the same disposable project within each group of four. Omit changed guide and setup receipt paths from the Git status reminder in every arm. Preserve and check actual rule and tool delivery. Require equal native request fingerprints after stripping only volatile transport identifiers in matched Stable and Reuse sessions. Verify setup and undo. Only resume after matched groups.",
+  "approval": "Simulate a user keeping every eligible fresh answer in Reuse, before grading and without access to correct outputs. Require exact client request fingerprint, model, guide, version, root, tools and task for replay. Different inputs generate normally. Regrade every delivery, including replays of wrong answers. Report repeated mistakes and the subset of first occurrences separately. This intentionally permissive simulation is not a recommendation to keep unchecked replies. The user-facing option requires explicit /keep, remains off by default and must not be used for actions or time-sensitive facts.",
+  "delivery": "One initial delivery per request, with at most one model call. First and eventual pass rates coincide. No paid providers, extra model calls or external retries. Reject all fallback packets on a replay. Keep intercepted replays out of model usage totals. A generation without a measured result after opening fails with one unknown charge, no stored reply and undefined affected cost. Preserve all such attempts and disqualify comparisons in the affected repeat and combined. Stop on failed input checks, incomplete blocks or infrastructure errors before an opening.",
+  "grading": "Apply eight executable cases with input preservation to each corrected function. Require exact parsed JSON with correct value types and no extra text for extraction, or the exact case-sensitive label for classification, ignoring outer whitespace. Three blinded reviewers grade each distinct writing response against all four criteria, with a majority required per criterion. Count whitespace-separated pieces containing letters or digits and use inclusive word limits. Never send grades, tests or expected values to clients. Only sanitized observations and aggregate grades may be published.",
+  "price": "Report estimated USD at the rates below per million tokens and a sensitivity view pricing every input at the full fresh rate. Include fresh input, cached reads and writes, output, failed deliveries and extra charges exactly once. The client and optimizer have zero provider setup or tool fees over 200 uses. No local hardware, electricity, human approval or grading cost included. Ollama issues no bill. Do not project that every user will repeat requests or approve an answer.",
+  "decision": "Calculate total estimated cost divided by correct deliveries, then one minus the new to original ratio. A zero pass count or an unknown charge leaves the respective cost per success undefined. Report by client, workload, repeat and pooled, including gains and losses on the same requests. Require at least 30 percent savings (50 percent stretch) with no first-pass decline or lost matched pass per workload and across both repeats and prices. Flag unavailable costs or conflicting repeats as inconclusive. Do not activate on aggregate gains, repeat-heavy workloads alone or when the same checks fail for new requests. Retain the ordinary workflow.",
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "uses": 200,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "context": 12288,
+  "sources": {
+    "tasks.json": "24a177102fc17fd656cb322aa2b3ef26b930c6b02361b1bc9f54287b28588fab",
+    "run.mjs": "f1a796b2ff285932bd94c495b98395fc588673b8a57356a2f7269ae2947262a8",
+    "evidence.mjs": "f8ac68a37380c357f5d042088f86406196611d6f6d520991b9170781133eec48",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/remember.mjs": "1602e92a957c95e7e1e43a4e2565f5ccada0bae623952ca7ba66c47ca2c34228",
+    "../../../profiles/home.mjs": "a3fa2509d14d72b7edc5c08b73fb3c1c269a27fb895de334f31983d66903f7a9",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/tracker.mjs": "a8d33557cbe0ca04dec7c65750c0fc27debacc8fffe240e3759231b77e2f0eb1",
+    "../../../profiles/rejection.mjs": "e45a25bd8853790d77ce68ce8944bd83265999e2aae82050de6065e02a7113bb",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../scripts/mock-turn.mjs": "8bb90ab85a127ea7c9bee0e7658ab5c077c9cadddd32c423bc36dc739b83badc",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "../../../entry.mjs": "55c719ea892cf5bdd310706749cb9d4eb5ad26e112083a3f3464b2ea45e49b1a",
+    "../../../cli.mjs": "7e5b69fd8dd19a83c4889d9c01b0ecbd8947558dbe3a2677576859137e2343ec",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../install.mjs": "629712e8dc5565bfb2802f2b49a95dd886f9450be8ecf287fed54beca62d3eaf",
+    "../../../ape.mjs": "ab447b63a3008526f33bae8721bd2b965b86bc4f7b86a40e6dc5b33509e4ae2a",
+    "../../../inherit.mjs": "d323edddd91a0c94a8667d0701ba92fd11a665399bb5f439307f84cf70b226a1",
+    "../../../scope.mjs": "e81a61f06871849d3654e7625d478e6ac982d763bd570c82add0058468e87f8b",
+    "../../../nested-setup.mjs": "d0c8c767b0444a2c6d5c5e3555822e4864438b4b7c5609ef3b7ef6d92d17f846",
+    "../../../audit-setup.mjs": "d479a8420f0b7f596fb896cc79508939073179711f8f0a3628e0c2cb66bf0dd3"
+  }
+}

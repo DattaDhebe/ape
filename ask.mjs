@@ -88,17 +88,24 @@ export async function standard4B({ agent, request, cwd, endpoint }) {
 export async function runAsk(args, command = 'node ask.mjs') {
   const [agent, ...flags] = args;
   const help = 'Usage: ' + command + ' codex|claude [--full] [--4b] [--track]\n' +
+    '       ' + command + ' codex|claude --4b --track --reuse\n' +
     'From a trusted Git project root, enter independent read-only tasks or pipe one multiline request.\n' +
     'Requires local Ollama and the chosen native CLI. The default model is qwen2.5-coder:7b.\n' +
     'Paste the relevant code or data. This read-only session cannot inspect source files or make edits.\n' +
     'Verified project rules apply automatically. --full keeps all references and the original reply.\n' +
     '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
     '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.\n' +
+    '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.';
   if (agent === '--help' || agent === '-h') return console.log(help);
   if (!['codex', 'claude'].includes(agent) || new Set(flags).size !== flags.length ||
-      flags.some(flag => !['--full', '--4b', '--track'].includes(flag))) {
+      flags.some(flag => !['--full', '--4b', '--track', '--reuse'].includes(flag))) {
     throw new Error(help);
+  }
+  if (flags.includes('--reuse')) {
+    if (flags.includes('--full') || !flags.includes('--track') || !flags.includes('--4b')) throw new Error(help);
+    const { rememberSession } = await import('./profiles/remember-session.mjs');
+    return rememberSession(agent);
   }
   const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
   await session(agent, 'Independent read-only local requests, one per line.', handle,

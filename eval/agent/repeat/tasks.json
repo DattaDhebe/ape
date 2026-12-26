@@ -1,0 +1,295 @@
+[
+  {
+    "id": "repeat-code-01",
+    "workload": "code",
+    "request": "Fix this JavaScript function for a print kiosk. The input pages is a whole number from 0 through 10000. The first 10 pages of a job are free. Each additional block of 15 pages costs 4 credits, including a partly used block. Cap the entire charge at 24 credits. Return the number of credits due. Preserve the input and return only the complete corrected function named solve with its one parameter, without Markdown or explanation. function solve(pages) { return Math.min(24, Math.floor((pages - 10) / 15) * 4); }",
+    "tests": [
+      {
+        "input": 0,
+        "expected": 0
+      },
+      {
+        "input": 9,
+        "expected": 0
+      },
+      {
+        "input": 10,
+        "expected": 0
+      },
+      {
+        "input": 11,
+        "expected": 4
+      },
+      {
+        "input": 25,
+        "expected": 4
+      },
+      {
+        "input": 26,
+        "expected": 8
+      },
+      {
+        "input": 85,
+        "expected": 20
+      },
+      {
+        "input": 10000,
+        "expected": 24
+      }
+    ],
+    "reference": "function solve(pages) { return Math.min(24, 4 * Math.ceil(Math.max(0, pages - 10) / 15)); }"
+  },
+  {
+    "id": "repeat-code-02",
+    "workload": "code",
+    "request": "Our catalogue loses the original spelling and order of tags. Fix this JavaScript function. Given an array of ASCII strings, trim each tag, discard empty results, and treat tags as duplicates when the trimmed strings match ignoring letter case. Return a new array of the first trimmed spelling of each distinct tag in encounter order. Keep internal spaces intact and preserve the input array unchanged. Reply with only the full corrected function named solve with its one parameter, without code fences or comments. function solve(tags) { return [...new Set(tags.map(t => t.toLowerCase()))].sort(); }",
+    "tests": [
+      {
+        "input": [],
+        "expected": []
+      },
+      {
+        "input": [
+          "",
+          "   ",
+          "\t"
+        ],
+        "expected": []
+      },
+      {
+        "input": [
+          "  Violet  "
+        ],
+        "expected": [
+          "Violet"
+        ]
+      },
+      {
+        "input": [
+          "Wind",
+          "wIND",
+          " wind ",
+          "WIND"
+        ],
+        "expected": [
+          "Wind"
+        ]
+      },
+      {
+        "input": [
+          "Zinc",
+          "Copper",
+          "Ash"
+        ],
+        "expected": [
+          "Zinc",
+          "Copper",
+          "Ash"
+        ]
+      },
+      {
+        "input": [
+          "Red  Oak",
+          "red oak",
+          " RED  OAK "
+        ],
+        "expected": [
+          "Red  Oak",
+          "red oak"
+        ]
+      },
+      {
+        "input": [
+          "  0",
+          "",
+          "0 ",
+          " A-7 ",
+          "a-7",
+          "a7"
+        ],
+        "expected": [
+          "0",
+          "A-7",
+          "a7"
+        ]
+      },
+      {
+        "input": [
+          " Cedar\t",
+          "ash",
+          "\ncedar",
+          "ASH ",
+          "Elm",
+          " Elm "
+        ],
+        "expected": [
+          "Cedar",
+          "ash",
+          "Elm"
+        ]
+      }
+    ],
+    "reference": "function solve(tags) { const seen = new Set(); const result = []; for (const raw of tags) { const tag = raw.trim(); const key = tag.toLowerCase(); if (tag && !seen.has(key)) { seen.add(key); result.push(tag); } } return result; }"
+  },
+  {
+    "id": "repeat-code-03",
+    "workload": "code",
+    "request": "Fix the JavaScript function below to count how many minutes two radio shows overlap in each repeating 24-hour cycle. The object s has aStart, aEnd, bStart, and bEnd, all integer minutes after midnight from 0 through 1439. Each show includes its start minute and excludes its end minute. An end earlier than the start wraps past midnight. Equal start and end mean the show is off. Count all shared minutes, even if the overlap occurs in two separate stretches. Preserve the input object. Return only the complete corrected one-parameter function named solve, with no Markdown or explanation. function solve(s) { return Math.max(0, Math.min(s.aEnd, s.bEnd) - Math.max(s.aStart, s.bStart)); }",
+    "tests": [
+      {
+        "input": {
+          "aStart": 100,
+          "aEnd": 200,
+          "bStart": 120,
+          "bEnd": 160
+        },
+        "expected": 40
+      },
+      {
+        "input": {
+          "aStart": 10,
+          "aEnd": 50,
+          "bStart": 50,
+          "bEnd": 80
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "aStart": 1320,
+          "aEnd": 100,
+          "bStart": 60,
+          "bEnd": 180
+        },
+        "expected": 40
+      },
+      {
+        "input": {
+          "aStart": 1200,
+          "aEnd": 180,
+          "bStart": 1380,
+          "bEnd": 90
+        },
+        "expected": 150
+      },
+      {
+        "input": {
+          "aStart": 1320,
+          "aEnd": 300,
+          "bStart": 120,
+          "bEnd": 1380
+        },
+        "expected": 240
+      },
+      {
+        "input": {
+          "aStart": 0,
+          "aEnd": 0,
+          "bStart": 1300,
+          "bEnd": 300
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "aStart": 10,
+          "aEnd": 3,
+          "bStart": 500,
+          "bEnd": 500
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "aStart": 0,
+          "aEnd": 1,
+          "bStart": 1439,
+          "bEnd": 1
+        },
+        "expected": 1
+      }
+    ],
+    "reference": "function solve(s) { const active = (m, start, end) => start <= end ? m >= start && m < end : m >= start || m < end; let count = 0; for (let m = 0; m < 1440; m++) { if (active(m, s.aStart, s.aEnd) && active(m, s.bStart, s.bEnd)) count++; } return count; }"
+  },
+  {
+    "id": "repeat-extraction-01",
+    "workload": "extraction",
+    "request": "Turn the frame shop's order slip into a single flat JSON object. Use only the keys sku (string), finish (string), quantity (integer), and rush (boolean). Apply confirmed corrections, ignore tentative suggestions, and preserve the spelling of the final values. Return JSON only. Order slip: FL-007, brushed brass, 12 frames, rush requested. Confirmed by buyer: change the finish to dark oak, keep all 12, and use standard service instead of rush. Sales note: the buyer might add two more next time.",
+    "expected": {
+      "sku": "FL-007",
+      "finish": "dark oak",
+      "quantity": 12,
+      "rush": false
+    }
+  },
+  {
+    "id": "repeat-extraction-02",
+    "workload": "extraction",
+    "request": "Extract the details for the outbound leg of booking RK6 from this ferry manifest. Return only a flat JSON object with exactly three keys: departure (the scheduled departure time as written), berth (a string including any leading zero), and cabin (the assigned cabin number as a string, or JSON null if unassigned). RK6 outbound: boarding at 08:05, scheduled departure at 08:40 from berth 04, no cabin assigned. RK6 return: scheduled departure at 18:10 from berth 12, cabin 26. RK8 outbound: scheduled departure at 08:55 from berth 09, cabin 07.",
+    "expected": {
+      "departure": "08:40",
+      "berth": "04",
+      "cabin": null
+    }
+  },
+  {
+    "id": "repeat-extraction-03",
+    "workload": "extraction",
+    "request": "I'm entering the last approved reading for kiln K2. From the log below, select the approved K2 entry with the highest revision number. Return only a flat JSON object with the keys operator (name exactly as written) and temperature_c (number, keeping any decimal part). Log in display order: K2 rev 8 | approved | S. Vale | 804.5 C. K2 rev 10 | pending | T. Reed | 806 C. K1 rev 12 | approved | M. Lake | 792 C. K2 rev 6 | approved | P. Finch | 801 C.",
+    "expected": {
+      "operator": "S. Vale",
+      "temperature_c": 804.5
+    }
+  },
+  {
+    "id": "repeat-classification-01",
+    "workload": "classification",
+    "request": "Route this message to exactly one team. Use ACCESS if the sender currently cannot log in, PAYMENTS if they ask to correct a charge or receive a refund, DELIVERY if they report a missing parcel, and GENERAL otherwise. Apply the first matching rule in that order. Return the uppercase label only. Message: I reset my password and can sign in again. My parcel still hasn't arrived, and the invoice shows two delivery charges. Please reverse the extra charge.",
+    "expected": "PAYMENTS"
+  },
+  {
+    "id": "repeat-classification-02",
+    "workload": "classification",
+    "request": "Classify a donated library item. Choose REPAIR if any pages are loose. Otherwise choose ARCHIVE for a signed first edition, SHELF for any other complete copy, or RECYCLE for an incomplete copy. A missing dust jacket does not affect completeness. Reply with just one label from REPAIR, ARCHIVE, SHELF, RECYCLE. Item card: A first edition with the author's signature, all pages present, two loose pages tucked inside the back cover, dust jacket missing.",
+    "expected": "REPAIR"
+  },
+  {
+    "id": "repeat-classification-03",
+    "workload": "classification",
+    "request": "Assign this ceramics shipment one label using our packing rules. A crate is OVERSIZE if any edge exceeds 80 cm. Of the remaining crates, those weighing at least 15 kg are HEAVY and the others are STANDARD. Use the packed weight, including the crate. Crate dimensions are 80 cm by 55 cm by 45 cm. The ceramics weigh 13.5 kg and the empty crate weighs 1.5 kg. Respond with the label only, exactly as written.",
+    "expected": "HEAVY"
+  },
+  {
+    "id": "repeat-writing-01",
+    "workload": "writing",
+    "request": "Write a 28–38 word message for people registered for the Saturday sketch walk. The meeting point has moved from the clock tower to the east gate. The 9 am start is unchanged. Ask everyone to bring a pencil and a notebook. Return only the message body in plain text, without a heading or sign-off. Stick to the details given.",
+    "rubric": [
+      "The returned text alone contains 28–38 words inclusive, counted by whitespace.",
+      "The plain-text message identifies the Saturday sketch walk and clearly moves the meeting point from the clock tower to the east gate.",
+      "It explicitly says the 9 am start is unchanged and asks participants to bring both a pencil and a notebook.",
+      "It contains no heading, sign-off, explanatory commentary, or additional event details."
+    ]
+  },
+  {
+    "id": "repeat-writing-02",
+    "workload": "writing",
+    "request": "Write a 24–34 word catalogue description for the Reed Desk Tray in exactly two sentences. Start the first sentence with the full product name and mention its cork base. Use the second sentence to say that the removable divider makes two compartments. Use only the facts provided. Return the description alone as one plain-text paragraph.",
+    "rubric": [
+      "The returned text alone contains 24–34 words inclusive, counted by whitespace.",
+      "It consists of exactly two sentences in one plain-text paragraph with no title, labels, or commentary.",
+      "The first sentence begins with the exact words Reed Desk Tray and states that the base is cork.",
+      "The second sentence states that the removable divider creates two compartments, and the description adds no unsupported product claims."
+    ]
+  },
+  {
+    "id": "repeat-writing-03",
+    "workload": "writing",
+    "request": "Draft a 32–44 word handover for the evening crew at the Lantern Theatre. Use exactly three plain-text lines without bullets or a title. On line one report that 18 costumes are ready in wardrobe. On line two explain that the blue coat still needs a button. End with a question on line three asking Jo to check the coat before rehearsal. Return just the handover and add no new facts.",
+    "rubric": [
+      "The returned text alone contains 32–44 words inclusive, counted by whitespace.",
+      "The response contains exactly three nonempty plain-text lines, with no bullets, title, commentary, or invented facts.",
+      "Line one reports that 18 costumes are ready in wardrobe, and line two says the blue coat still needs a button.",
+      "Line three directly asks Jo to check the coat before rehearsal and ends in a question mark."
+    ]
+  }
+]
