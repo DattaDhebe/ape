@@ -86,6 +86,18 @@ try {
   const accepted = accept('city:string', '\x60\x60\x60json\n{"city":"Pune"}\n\x60\x60\x60');
   assert.equal(accepted.status, 0);
   assert.equal(accepted.stdout, '{"city":"Pune"}');
+  const prose = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--words', spec],
+    { cwd, input, encoding: 'utf8', windowsHide: true });
+  const originalText = 'Library doors open at nine.\r\n';
+  const validProse = prose('4-5', originalText);
+  assert.equal(validProse.status, 0);
+  assert.equal(validProse.stdout, originalText);
+  for (const [range, expected] of [['2-3', 1], ['bad', 2]]) {
+    const answer = prose(range, originalText);
+    assert.equal(answer.status, expected);
+    assert.equal(answer.stdout, '');
+    assert.doesNotMatch(answer.stderr, /Library doors/);
+  }
   const ticket = 'start:time,queue:enum/billing/login/other';
   const correct = '{"start":"09:15","queue":"billing"}';
   assert.equal(accept(ticket, '\x60\x60\x60json\n' + correct + '\n\x60\x60\x60').stdout, correct);

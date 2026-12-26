@@ -9,6 +9,7 @@ import { deliverObject, replyRequested } from './profiles/reply-target.mjs';
 import { codingDelivery, codingRequest } from './profiles/coding-delivery.mjs';
 import { installedPolicy } from './profiles/installed-policy.mjs';
 import { session } from './profiles/session.mjs';
+import { withWordCount } from './profiles/reply-length.mjs';
 import { send } from './eval/agent/route/native.mjs';
 
 const planHash = '44ffcdb78670e001ced6b9e002ce31c0b75b3f66dab738d172c5fe4b92a8c747';
@@ -95,6 +96,7 @@ export async function runAsk(args, command = 'node ask.mjs') {
     'Verified project rules apply automatically. --full keeps all references and the original reply.\n' +
     '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
     '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.\n' +
+    'Tracked requests mentioning words show the full reply word count. Check the requested scope yourself.\n' +
     '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.';
   if (agent === '--help' || agent === '-h') return console.log(help);
@@ -108,8 +110,9 @@ export async function runAsk(args, command = 'node ask.mjs') {
     return rememberSession(agent);
   }
   const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
-  await session(agent, 'Independent read-only local requests, one per line.', handle,
-    { track: flags.includes('--track'), advise: !flags.includes('--full') });
+  const track = flags.includes('--track');
+  await session(agent, 'Independent read-only local requests, one per line.', track ? withWordCount(handle) : handle,
+    { track, advise: !flags.includes('--full') });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -7,6 +7,7 @@ import { codexContext } from './ollama.mjs';
 import { terminalPrompt } from './session.mjs';
 import { replyStore } from './remember.mjs';
 import { ratedReplies } from './remember-ratings.mjs';
+import { wordNotice } from './reply-length.mjs';
 
 export async function rememberSession(agent) {
   if (!process.stdin.isTTY || !process.stderr.isTTY) {
@@ -31,6 +32,8 @@ export async function rememberSession(agent) {
           const { input, output, cacheRead, cacheWrite } = result.usage;
           console.error('Tokens · fresh', input, '· cached', cacheRead, '· cache writes', cacheWrite, '· output', output);
         }
+        const notice = wordNotice(request, result.text);
+        if (notice) console.error(notice);
         process.stdout.write(result.text + '\n');
         return result;
       };
