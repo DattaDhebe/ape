@@ -4,6 +4,23 @@ import { protocol } from '../eval/agent/deferred/run.mjs';
 import { published, savings, verify } from '../eval/agent/deferred/evidence.mjs';
 
 const study = await protocol();
+
+test('public replay matches the demo, with the incomplete attempt and all recorded charges included', async () => {
+  const { data, results } = await published();
+  assert.equal(data.rows.flatMap(r => r.charges).length, 169);
+  assert.equal(data.writing.length, 14);
+  assert.equal(data.rows.filter(r => r.status === 'interrupted').length, 1);
+  assert.equal(data.rows.filter(r => r.status === 'limit').length, 2);
+  const pooled = results.filter(r => r.group === 'all' && !r.repeat);
+  assert.deepEqual(pooled.map(r => [r.baseline.passes, r.optimized.passes, r.lost, r.gained,
+    r.optimized.lookups, r.optimized.eligible]), [[6, 4, 4, 2, 5, 8], [9, 6, 5, 2, 8, 8]]);
+  assert.equal(pooled[0].baseline.cost, 0.0696453);
+  assert.equal(pooled[0].optimized.cost, 0.065163);
+  assert.equal(savings(pooled[1], 'cost'), null);
+  assert.equal(savings(pooled[1], 'full'), null);
+  assert.ok(pooled.every(r => !r.threshold));
+});
+
 function fixture() {
   const writing = ['ordinary', 'dependent'].map((group, i) => ({
     id: 'W' + (i + 1), task: group + '-writing', words: 60, votes: ['011111', '111111', '111111'],

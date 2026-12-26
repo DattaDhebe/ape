@@ -6,21 +6,28 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Move optional guide sections into references · APE</title>
-  <meta name="description" content="Choose optional examples from a project guide. Compare startup size with later reads and preview the files locally before changing your project.">
+  <meta name="description" content="Preview optional guide sections locally. Compare first attempts, reference lookups and estimated cost per success in 64 Codex and Claude Code sessions.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/defer/">
   <link rel="describedby" href="../llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/defer/">
+  <meta property="og:title" content="Does a shorter project guide lower the cost of a correct answer?">
+  <meta property="og:description" content="Preview guide changes locally. Compare first passes, extra reads and estimated costs in 64 Codex and Claude Code sessions.">
   <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../scope/style.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.mjs"></script>
+  <script type="module" src="study.mjs"></script>
 </head>
 <body>
 <header><div class="wrap row">
   <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
-  <nav><a href="#setup">Try in a project</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+  <nav><a href="#setup">Try in a project</a><a href="#study">Study results</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
   <h1>Keep examples out of the startup guide</h1>
+  <p class="notice"><strong>Keep the full guide by default.</strong> In our local trial, moving examples reduced first passes from 6 to 4 out of 16 for Codex and from 9 to 6 for Claude Code. <a href="#study">Check the results</a> before trying this experiment.</p>
   <p class="lead">Choose which examples your agent can read later. APE keeps each heading in place with a path to the full section. This preview runs in your tab without uploading or saving your text.</p>
   <p id="fallback">Enable JavaScript to try the preview.</p>
   <div id="demo" hidden>
@@ -75,9 +82,62 @@
       </div>
       <p id="copied" role="status"></p>
       <p id="approval" hidden>Review the actual sections and paths in the terminal. Only after approving the preview, append <code>--apply ID</code> using the ID it prints. Start a fresh session and test a task that needs an example.</p>
-      <p>After setup, use <code>ape defer --check</code> to verify the files or <code>ape defer --undo</code> to preview restoration. Later edits can prevent automatic undo.</p>
+      <details>
+        <summary>Verify or undo the setup</summary>
+        <p>Check that the guides and reference files still match the approved plan.</p>
+        <code class="command">npx --ignore-scripts github:DattaDhebe/ape defer --check</code>
+        <p>Preview restoration before editing any of those files. Append <code>--yes</code> to the command below to restore the original guides. Later edits can prevent automatic undo.</p>
+        <code class="command">npx --ignore-scripts github:DattaDhebe/ape defer --undo</code>
+      </details>
     </section>
   </div>
+  <section class="panel" id="study" aria-labelledby="study-title">
+    <div class="row">
+      <h2 id="study-title">Did a shorter guide lower cost per success?</h2>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/deferred">Read the study ↗</a>
+    </div>
+    <p>We tested one synthetic festival handbook in 64 fresh sessions with local Qwen3 4B. Each client ran eight requests twice per setup. Four requests needed facts from the handbook. The other four could be answered without them.</p>
+    <p>The original guide included all four examples. The deferred guide added APE’s coding rule and paths to the examples. These results are fixed and independent of the preview above.</p>
+    <p id="study-fallback">The interactive comparison requires JavaScript and the study data.</p>
+    <div id="study-view" hidden>
+      <div class="filters">
+        <label>Requests
+          <select id="group">
+            <option value="all">All requests</option>
+            <option value="ordinary">No reference needed</option>
+            <option value="dependent">Reference needed</option>
+            <optgroup label="By workload">
+              <option value="code">Code repairs</option>
+              <option value="extraction">Extraction</option>
+              <option value="classification">Classification</option>
+              <option value="writing">Writing</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Input pricing
+          <select id="pricing">
+            <option value="cost">Discounted cache reads</option>
+            <option value="full">Full price</option>
+          </select>
+        </label>
+        <label>Runs
+          <select id="repeat">
+            <option value="0">Both repeats</option>
+            <option value="1">Repeat 1</option>
+            <option value="2">Repeat 2</option>
+          </select>
+        </label>
+      </div>
+      <div class="columns" id="comparison" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="notice">This small study leaves the default setup unchanged. Check both repeats, both prices and individual workloads. A lower estimate can hide a lost first pass or a skipped reference. <a href="../share/#guides">Share this demo</a></p>
+    <details>
+      <summary>How we counted successes and estimated costs</summary>
+      <p>Each fresh session gave the agent one attempt of up to eight model calls, with no retries. Repairs needed passing tests and a verified final check. Extraction and classification required exact answers. Three blinded AI reviewers graded the writing against a six-part rubric.</p>
+      <p>We divided estimated spend on every attempt, including failures, by the number of successful tasks. With no passes or missing usage, cost per success is undefined. The lookup count tracks attempts where the agent read or searched the expected file and received content.</p>
+      <p>All prices are illustrative USD per million tokens. Fresh input costs $1 and output costs $4. Discounted pricing charges $0.10 for cache reads and $1.25 for writes. Full price counts all input at $1. Both estimates use the same calls. Local setup over 200 uses and local tools added no fees. We received no hosted bill and excluded hardware, power and labor.</p>
+    </details>
+  </section>
 </main>
 </body>
 </html>

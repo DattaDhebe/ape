@@ -9,6 +9,7 @@ const script = read('docs/share/share.js');
 const links = {
   project: 'https://github.com/DattaDhebe/ape',
   study: 'https://dattadhebe.github.io/ape/reporter/two-checks.html',
+  guides: 'https://dattadhebe.github.io/ape/defer/',
 };
 
 function render(clipboard, selection) {
@@ -105,4 +106,6 @@ test('draft counts match the published local trial and make no savings promise',
       : 'Claude Code went from ' + passed(standard) + ' to ' + passed(short)));
   }
   assert.match(study, /Neither proved a 30% cost saving/);
+  const { rows } = JSON.parse(read('eval/agent/deferred/evidence.json'));
+  assert.ok(nodes['guides-text'].textContent.includes(rows.length + ' Codex and Claude Code sessions'));
 });

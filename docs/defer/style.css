@@ -21,7 +21,25 @@ textarea{display:block;width:100%;border:1px solid #b8bdcf;border-radius:10px;pa
 .terminal code{user-select:all}
 .terminal button{flex:none}
 #copied:empty{margin:0}
+#study{scroll-margin-top:16px}
+#study .filters{margin:18px 0}
+#comparison{align-items:stretch;font-variant-numeric:tabular-nums}
+#comparison>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.5vw,16px)}
+#comparison table{width:100%;border-collapse:collapse;table-layout:fixed}
+#comparison caption{text-align:left;font-size:18px;font-weight:700;margin-bottom:8px}
+#comparison th,#comparison td{text-align:right;border-bottom:1px solid var(--line);padding:7px 0}
+#comparison th:first-child{width:38%;text-align:left;padding-right:4px}
+#comparison th{font-weight:600}
+#comparison tr:last-child{color:#392689;font-weight:700}
+#comparison strong{display:block;margin-top:12px;font-size:16px}
+#comparison p{margin-top:6px}
+#comparison .warning{color:#8b481b}
 @media(max-width:800px){
   .columns{grid-template-columns:100%;gap:0}
-  #setup select,textarea{font-size:16px}
+  #comparison{gap:12px}
+  select,textarea{font-size:16px}
+}
+@media(max-width:420px){
+  #comparison table{font-size:13px}
+  #comparison th:first-child{width:34%}
 }

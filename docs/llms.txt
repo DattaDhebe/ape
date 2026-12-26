@@ -8,6 +8,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 
 - [Project setup, verification and undo](https://raw.githubusercontent.com/DattaDhebe/ape/main/README.md)
 - [Choose your client and try the paired Save button exercise](https://dattadhebe.github.io/ape/#start)
+- [Preview optional guide sections and compare the cost of reading them on demand](https://dattadhebe.github.io/ape/defer/)
 - [Portable coding rule for project instructions](https://raw.githubusercontent.com/DattaDhebe/ape/main/profiles/coding.md)
 - [Optional skill for writing and evaluating reusable prompts](https://raw.githubusercontent.com/DattaDhebe/ape/main/skills/agent-prompt-engineer/SKILL.md)
 - [Source repository](https://github.com/DattaDhebe/ape)

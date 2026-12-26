@@ -51,6 +51,19 @@ Show me the planned file changes and wait for my approval. Only after I approve,
 
 ### Reduce the size of long project guides
 
+**Keep the full guide by default.** In [64 local sessions](eval/agent/deferred/README.md), moving examples into separate files reduced first passes from 6 to 4 out of 16 for Codex and from 9 to 6 for Claude Code. To explore the trade-off, [preview a guide locally](https://dattadhebe.github.io/ape/defer/) or list the numbered `##` sections in your own guide. The commands below only preview changes. Replace `2,3` with the numbers of self-contained examples you can safely leave out of every session.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape defer --agent codex
+npx --ignore-scripts DattaDhebe/ape defer --agent codex --sections 2,3
+```
+
+Use `codex` or `agents` for `AGENTS.md`, `claude` for `CLAUDE.md`, `gemini` for `GEMINI.md` or `both` for matching Codex and Claude sections. Review the actual line ranges and files. Keep required rules, exceptions and commonly used facts in the guide. Add `--apply` followed by the printed ID to the second command to approve that exact preview. The guide keeps the headings, a file path for each moved example and one APE coding rule. Start a fresh session and ask a question that needs a moved fact.
+
+The agent may overlook an example or spend more on extra tool calls. [Check the measured trade-offs](https://dattadhebe.github.io/ape/defer/#study) and [review limitations and undo](eval/agent/deferred/README.md#use-an-existing-guide) before using this experimental option. Undo before editing the managed files or switching setup methods.
+
+**Load examples by folder.**
+
 If your root guide includes optional background for several packages, [preview folder guides](https://dattadhebe.github.io/ape/scope/). This experimental setup for Codex and Claude Code replaces ordinary setup. Keep all required rules at the root. Mark only optional sections with the [example headings](eval/agent/scoped/README.md#try-it-in-a-trusted-project), then preview from the Git root.
 
 ```sh

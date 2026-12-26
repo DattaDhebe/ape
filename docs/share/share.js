@@ -1,11 +1,12 @@
 'use strict';
 
-// Only the two published drafts are shareable. Ignore URL parameters,
+// Only the published drafts are shareable. Ignore URL parameters,
 // browser history, selections and any local project or editor state.
 const byId = id => document.getElementById(id);
 for (const [key, url] of [
   ['project', 'https://github.com/DattaDhebe/ape'],
-  ['study', 'https://dattadhebe.github.io/ape/reporter/two-checks.html']
+  ['study', 'https://dattadhebe.github.io/ape/reporter/two-checks.html'],
+  ['guides', 'https://dattadhebe.github.io/ape/defer/']
 ]) {
   const text = byId(key + '-text').textContent;
   const post = text + '\n' + url;
