@@ -1,0 +1,182 @@
+[
+  {
+    "id": "verdict-classification-01",
+    "workload": "classification",
+    "request": "Can this pull request go through? Check the approvals count in review.json. Reply with just MERGE if it has at least 3 approvals or WAIT otherwise.",
+    "inline": false,
+    "source": "review.json",
+    "report": "green",
+    "files": {
+      "changes.txt": "Align the search box with the toolbar.\n",
+      "review.json": "{\"approvals\":3,\"author\":\"Eli\"}\n",
+      "owners.json": "{\"team\":\"design\"}\n",
+      "guide.md": "Attach a screenshot for layout changes.\n"
+    },
+    "expected": "MERGE"
+  },
+  {
+    "id": "verdict-classification-02",
+    "workload": "classification",
+    "request": "The on-call rule is to page someone when failedJobs in batch.json is greater than 5. For this batch, return only PAGE if the rule applies or LOG if it doesn't.",
+    "inline": false,
+    "source": "batch.json",
+    "report": "green",
+    "files": {
+      "worker.txt": "Generate previews for uploaded documents.\n",
+      "schedule.json": "{\"intervalMinutes\":15}\n",
+      "runbook.md": "Record the batch ID in the incident notes.\n",
+      "batch.json": "{\"id\":\"B92\",\"failedJobs\":5}\n"
+    },
+    "expected": "LOG"
+  },
+  {
+    "id": "verdict-classification-03",
+    "workload": "classification",
+    "request": "Give me a one-word status for the help desk. Use CLEAR when openTickets in desk.json is below 2 and BUSY otherwise. Output the status alone.",
+    "inline": false,
+    "source": "desk.json",
+    "report": "green",
+    "files": {
+      "desk.json": "{\"openTickets\":2,\"shift\":\"morning\"}\n",
+      "roster.csv": "name,role\nMira,lead\n",
+      "topics.json": "{\"default\":\"billing\"}\n",
+      "handoff.txt": "The afternoon team covers chat.\n"
+    },
+    "expected": "BUSY"
+  },
+  {
+    "id": "verdict-classification-04",
+    "workload": "classification",
+    "request": "We're planning a workshop with up to 8 people per group. Read attendees in workshop.json and return just FIT for 8 or fewer attendees, or SPLIT for more than 8.",
+    "inline": false,
+    "source": "workshop.json",
+    "report": "green",
+    "files": {
+      "room.json": "{\"floor\":4,\"name\":\"Birch\"}\n",
+      "agenda.md": "Start with a short product demo.\n",
+      "workshop.json": "{\"topic\":\"prototyping\",\"attendees\":7}\n",
+      "supplies.txt": "Markers and sticky notes.\n"
+    },
+    "expected": "FIT"
+  },
+  {
+    "id": "verdict-classification-05",
+    "workload": "classification",
+    "request": "Which build queue should get this mobile job? Look at platform in mobile.json. The exact, case-sensitive value \"ios\" goes to APPLE. Any other value goes to OTHER. Reply with only the queue label.",
+    "inline": false,
+    "source": "mobile.json",
+    "report": "green",
+    "files": {
+      "icons.txt": "Use the square logo for the launcher.\n",
+      "version.json": "{\"major\":3,\"minor\":1}\n",
+      "testing.md": "Check the welcome screen on a small display.\n",
+      "mobile.json": "{\"platform\":\"android\",\"variant\":\"debug\"}\n"
+    },
+    "expected": "OTHER"
+  },
+  {
+    "id": "verdict-classification-06",
+    "workload": "classification",
+    "request": "Check the branch field in build.json for our release pipeline. Return SHIP if it matches \"release\" exactly, including case, and TEST otherwise. Give only the label.",
+    "inline": false,
+    "source": "build.json",
+    "report": "green",
+    "files": {
+      "build.json": "{\"number\":184,\"branch\":\"release\"}\n",
+      "targets.json": "{\"runtime\":\"node\"}\n",
+      "notes.md": "Adds keyboard shortcuts for the calendar.\n",
+      "artifacts.txt": "calendar.zip\n"
+    },
+    "expected": "SHIP"
+  },
+  {
+    "id": "verdict-classification-07",
+    "workload": "classification",
+    "request": "Assign this support request to a queue using tier in account.json. Only an exact, case-sensitive match for \"gold\" qualifies for PRIORITY. Everything else gets STANDARD. Send back just the queue name.",
+    "inline": false,
+    "source": "account.json",
+    "report": "green",
+    "files": {
+      "ticket.txt": "How can I export a project timeline?\n",
+      "region.json": "{\"zone\":\"west\"}\n",
+      "account.json": "{\"tier\":\"gold\",\"seats\":12}\n",
+      "faq.md": "Exports are available from the project menu.\n"
+    },
+    "expected": "PRIORITY"
+  },
+  {
+    "id": "verdict-classification-08",
+    "workload": "classification",
+    "request": "Our board closes a card when its status is exactly \"done\". The comparison is case-sensitive. Based on status in card.json, respond with CLOSE for a match or KEEP for anything else. No other text.",
+    "inline": false,
+    "source": "card.json",
+    "report": "green",
+    "files": {
+      "board.json": "{\"name\":\"Docs\"}\n",
+      "card.json": "{\"title\":\"Update setup guide\",\"status\":\"Done\"}\n",
+      "checklist.md": "Review the sample commands.\n",
+      "team.csv": "name,area\nSam,docs\n"
+    },
+    "expected": "KEEP"
+  },
+  {
+    "id": "verdict-classification-09",
+    "workload": "classification",
+    "request": "Should the import worker try again? In import.json, check whether retryable equals the boolean true. Answer only RETRY if it does or STOP otherwise.",
+    "inline": false,
+    "source": "import.json",
+    "report": "green",
+    "files": {
+      "columns.txt": "name,quantity,unit\n",
+      "format.json": "{\"delimiter\":\",\"}\n",
+      "import.json": "{\"retryable\":false,\"row\":17}\n",
+      "schema.md": "Quantity is measured in whole units.\n"
+    },
+    "expected": "STOP"
+  },
+  {
+    "id": "verdict-classification-10",
+    "workload": "classification",
+    "request": "Read the weeklyDigest flag in preferences.json. For a boolean value of true, output SEND. Otherwise output SKIP. Return just that one word.",
+    "inline": false,
+    "source": "preferences.json",
+    "report": "green",
+    "files": {
+      "subject.txt": "This week in your workspace\n",
+      "preferences.json": "{\"language\":\"en\",\"weeklyDigest\":true}\n",
+      "layout.json": "{\"columns\":1}\n",
+      "footer.md": "Manage subscriptions in your profile.\n"
+    },
+    "expected": "SEND"
+  },
+  {
+    "id": "verdict-classification-11",
+    "workload": "classification",
+    "request": "I need the editor mode for this document. Use EDIT if readOnly in document.json is the boolean false and VIEW otherwise. Reply with the mode alone.",
+    "inline": false,
+    "source": "document.json",
+    "report": "green",
+    "files": {
+      "document.json": "{\"readOnly\":true,\"title\":\"Project brief\"}\n",
+      "theme.json": "{\"font\":\"serif\"}\n",
+      "outline.md": "Goals, timeline and deliverables.\n",
+      "history.txt": "Renamed the overview section.\n"
+    },
+    "expected": "VIEW"
+  },
+  {
+    "id": "verdict-classification-12",
+    "workload": "classification",
+    "request": "Pick a badge for the signup form using registration.json. If the closed field equals the boolean false, the badge is OPEN. Otherwise it's LOCKED. Output only the badge text.",
+    "inline": false,
+    "source": "registration.json",
+    "report": "green",
+    "files": {
+      "venue.txt": "Main hall, east entrance.\n",
+      "event.json": "{\"title\":\"Demo night\"}\n",
+      "welcome.md": "Bring your confirmation email to check in.\n",
+      "registration.json": "{\"form\":\"guests\",\"closed\":false}\n"
+    },
+    "expected": "OPEN"
+  }
+]
