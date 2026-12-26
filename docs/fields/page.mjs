@@ -86,15 +86,31 @@ function difference(a, b) {
 const usd = n => n === null ? 'Unknown' : '$' + n.toFixed(6);
 const passes = arm => arm.passes + ' of ' + arm.attempts;
 
-export function setupStudy(document, results) {
+const lookupScopes = {
+  all: 'All workloads are included. Select Extraction to isolate the tasks eligible for local replies.',
+  extraction: 'Extraction includes requests sent to the agent when APE could not answer locally.',
+};
+const integratedScopes = {
+  all: 'All workloads are included. Select Code repairs to check for lost working fixes.',
+  extraction: 'APE used the project rule whenever it forwarded an extraction request to the agent.',
+  code: 'Compare working fixes with complete deliveries and see who ran the tests.',
+  classification: 'Classification tasks used the project rule alone in the APE setup.',
+  writing: 'Writing tasks used the project rule alone in the APE setup.',
+};
+
+export function setupStudy(document, lookup, integrated) {
   const get = id => document.getElementById(id);
+  const choice = get('study-choice');
+  const page = document.defaultView;
+  choice.value = new URLSearchParams(page?.location.search).get('study') === 'integrated' ? 'integrated' : 'lookup';
+
   function element(tag, value) {
     const node = document.createElement(tag);
     if (value !== undefined) node.textContent = value;
     return node;
   }
 
-  function comparison(result, name, pricing) {
+  function comparison(result, name, pricing, combined) {
     const { baseline: a, optimized: b, lost, gained, group } = result;
     const before = prices(a, pricing), after = prices(b, pricing);
     const card = element('div'), table = element('table'), header = element('tr');
@@ -112,6 +128,10 @@ export function setupStudy(document, results) {
     }
     row('First passes', passes(a), passes(b));
     if (group === 'code') row('Working fixes', a.working, b.working);
+    if (combined) {
+      row('Manual tests', a.manual, b.manual);
+      row('Host tests', a.automatic, b.automatic);
+    }
     row('Local answers', a.local, b.local);
     row('Metered calls', a.calls, b.calls);
     if (a.unknown || b.unknown) row('Missing usage', a.unknown, b.unknown);
@@ -123,27 +143,51 @@ export function setupStudy(document, results) {
     row('Cost per success', a.passes ? usd(before.each) : 'No passes', b.passes ? usd(after.each) : 'No passes');
     const pairs = element('p', 'First passes · ' + lost + ' lost · ' + gained + ' gained');
     if (lost) pairs.className = 'warning';
-    card.append(table, element('strong', (b.local ? '' : 'Variation · ') + difference(before, after)), pairs);
+    const prefix = combined ? 'Estimated · ' : b.local ? '' : 'Variation · ';
+    card.append(table, element('strong', prefix + difference(before, after)), pairs);
+    if (combined && group === 'code') {
+      const fixes = element('p', 'Working fixes · ' + result.lostFixes + ' lost');
+      if (result.lostFixes) fixes.className = 'warning';
+      card.append(fixes);
+    }
     return card;
   }
 
   function update() {
+    const combined = choice.value === 'integrated';
+    get('lookup-summary').hidden = combined;
+    get('lookup-report').hidden = combined;
+    get('integrated-summary').hidden = !combined;
+    get('integrated-report').hidden = !combined;
+    get('integrated-checks').hidden = !combined;
+    const results = combined ? integrated : lookup;
+    if (!results?.length) {
+      get('scope').textContent = 'Results are unavailable. Try the other study or open the report.';
+      get('comparison').replaceChildren();
+      return;
+    }
     const group = get('group').value;
     const repeat = Number(get('repeat').value);
     const pricing = get('pricing').value === 'full' ? 'full' : 'cost';
-    get('scope').textContent = group === 'all'
-      ? 'All workloads are included. Select Extraction to isolate the tasks eligible for local replies.'
-      : group === 'extraction'
-        ? 'Extraction includes requests sent to the agent when APE could not answer locally.'
-        : 'These controls used the agent in both setups. Differences show variation between runs.';
+    get('scope').textContent = combined ? integratedScopes[group] : lookupScopes[group] ??
+      'These controls used the agent in both setups. Differences show variation between runs.';
     const panels = [];
     for (const [agent, name] of [['codex', 'Codex'], ['claude', 'Claude Code']]) {
       const result = results.find(r => r.agent === agent && r.group === group && r.repeat === repeat);
-      panels.push(result ? comparison(result, name, pricing) : element('p', 'Missing results for ' + name + '.'));
+      panels.push(result ? comparison(result, name, pricing, combined) : element('p', 'Missing results for ' + name + '.'));
     }
     get('comparison').replaceChildren(...panels);
   }
 
+  choice.addEventListener('change', () => {
+    update();
+    if (!page) return;
+    const url = new URL(page.location.href);
+    if (choice.value === 'integrated') url.searchParams.set('study', 'integrated');
+    else url.searchParams.delete('study');
+    url.hash = 'study';
+    page.history.replaceState(page.history.state, '', url);
+  });
   for (const id of ['group', 'pricing', 'repeat']) get(id).addEventListener('change', update);
   update();
   get('study-view').hidden = false;
@@ -152,6 +196,9 @@ export function setupStudy(document, results) {
 
 if (typeof document !== 'undefined') {
   setupDemo(document);
-  const { results } = await import('./results.mjs');
-  setupStudy(document, results);
+  const [lookup, integrated] = await Promise.all([
+    import('./results.mjs').catch(() => null),
+    import('./integrated.mjs').catch(() => null),
+  ]);
+  setupStudy(document, lookup?.results, integrated?.results);
 }

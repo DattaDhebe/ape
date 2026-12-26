@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Combining project setup, local answers and automatic repair checks
+
+In [160 attempts on fresh projects](integrated/README.md), Codex used 6.9% fewer tokens and the estimated cost per correct task fell 11.8%. Five gains masked five lost passes. Leaving out a single JSON request reversed the apparent saving. Claude Code went from 9 to 11 passes out of 40. Its total cost remains unknown because a tool argument failure lacked usage. [Compare workloads and both rounds](https://dattadhebe.github.io/ape/fields/?study=integrated#study).
+
 ## Copying requested JSON fields locally
 
 In [176 attempts](fields/README.md), each client gained six first passes by skipping the model on three distinct requests, each tried twice. Codex used 10.2% fewer tokens. Estimated spend fell 3.4% and cost per success fell 48.0%. An interruption left Claude Code's overall cost unknown. Code, classification and writing gained no first passes. [Try a lookup and compare both cache prices](https://dattadhebe.github.io/ape/fields/#study).

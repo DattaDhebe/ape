@@ -561,6 +561,8 @@ For a single integration, append one of these options to the command. Use the sa
 
 ## What reduced cost per correct task?
 
+**What happened with all three features together?** In [160 attempts](eval/agent/integrated/README.md), the project rule, local JSON lookup and automatic repair checks reduced Codex tokens by 6.9% and estimated cost per success by 11.8%. First passes stayed at 11/40, but writing fell from 6/8 to 3/8. Claude Code rose from 9/40 to 11/40 with one missing charge. [Compare both rounds](https://dattadhebe.github.io/ape/fields/?study=integrated#study). The extra features stay opt-in.
+
 **Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
 
 [Compare the measured results by agent](eval/agent/README.md). Test with the same projects, model and cache conditions. Count failed attempts and retries. A shorter prompt can cost more when an agent has to repeat the work.

@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://dattadhebe.github.io/ape/fields/">
   <link rel="describedby" href="../llms.txt" type="text/plain">
   <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/fields/README.md" type="text/markdown">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/integrated/README.md" type="text/markdown">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dattadhebe.github.io/ape/fields/">
   <meta property="og:title" content="Can a JSON lookup skip a model call?">
@@ -84,14 +85,17 @@
   <section class="panel" id="study" aria-labelledby="study-title">
     <div class="row">
       <h2 id="study-title">What did a correct task cost?</h2>
-      <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/fields/README.md">Read the study ↗</a>
+      <a id="lookup-report" href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/fields/README.md">Read the lookup study ↗</a>
+      <a id="integrated-report" href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/integrated/README.md" hidden>Read the combined study ↗</a>
     </div>
-    <p>Compare the agent alone with APE checking for a direct answer first. These measurements are independent of your edits above. Only extraction tasks could use a local answer.</p>
-    <p><strong>Three JSON requests explained all six gains per client.</strong> We tried 22 tasks twice with each setup using the same local Qwen model. Codex used 10.2% fewer tokens. At discounted cache prices its estimated spend fell 3.4% and cost per success fell 48.0%.</p>
-    <p>One Claude Code repair was interrupted in round two. Its token counts are incomplete, and its overall cost change is unknown. These small trials cover the optional lookup. Ordinary project setup leaves it off.</p>
-    <p id="study-fallback">The comparison requires JavaScript and the study data.</p>
     <div id="study-view" hidden>
       <div class="filters">
+        <label>Study
+          <select id="study-choice">
+            <option value="lookup">Lookup only</option>
+            <option value="integrated">Rule + lookup + repair checks</option>
+          </select>
+        </label>
         <label>Workload
           <select id="group">
             <option value="all">All tasks</option>
@@ -115,14 +119,28 @@
           </select>
         </label>
       </div>
-      <div aria-live="polite" aria-atomic="true">
-        <p id="scope"></p>
-        <div class="comparison" id="comparison"></div>
-      </div>
+    </div>
+    <div id="lookup-summary">
+      <p>Compare the agent alone with APE checking for a direct answer first. These measurements are independent of your edits above. Only extraction tasks could use a local answer.</p>
+      <p><strong>Three JSON requests explained all six gains per client.</strong> We tried 22 tasks twice with each setup using the same local Qwen model. Codex used 10.2% fewer tokens. At discounted cache prices its estimated spend fell 3.4% and cost per success fell 48.0%.</p>
+      <p>One Claude Code repair was interrupted in round two. Its token counts are incomplete, and its overall cost change is unknown. These small trials cover the optional lookup. Ordinary project setup leaves it off.</p>
+    </div>
+    <div id="integrated-summary" hidden>
+      <p>Codex and Claude Code used the same pinned local Qwen model. Each client tried 20 synthetic tasks twice alone and twice with APE, for 160 attempts in total.</p>
+      <p>APE copied eligible JSON fields locally and installed the project rule for every task it sent to the agent. For approved repairs, a trusted host ran missing checks and sent the results directly to the user.</p>
+      <p id="integrated-result"><strong>Codex passed 11 of 40 attempts with each setup.</strong> It gained five passes and lost five, including four in writing. Tokens fell 6.9% and estimated cost per success fell 11.8% with discounted reads. Removing the one locally answered task from both rounds reversed that saving.</p>
+      <p>Claude Code went from 9 to 11 passes. One response with invalid tool arguments lacked usage. The optimized token count is a lower bound and the overall cost change is unknown. Neither client passed a classification task.</p>
+      <p>Lookup and host checks are optional. This study cannot isolate each feature’s effect or guarantee similar results on your tasks.</p>
+    </div>
+    <p id="study-fallback">The comparison requires JavaScript and the study data.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="scope"></p>
+      <div class="comparison" id="comparison"></div>
     </div>
     <details>
       <summary>How to read the numbers</summary>
       <p>First passes count correct results on the first attempt. A lost pass means the same task passed only with the agent alone. A gain means it passed only with APE. Local answers count as attempts even when they skip the model.</p>
+      <p id="integrated-checks" hidden>Manual tests count runs requested by the agent. The host ran missing checks before the first edit or on the final version. A working fix passed public and hidden tests. A lost fix worked only with the agent alone. A first pass also required accurate delivery of the failing and passing test results.</p>
       <p>Divide total estimated spend across attempts by successful tasks. A setup with no passes has no defined cost per success. Missing usage prevents a cost comparison. All dollar amounts are estimates in USD. Switching input prices leaves the answers unchanged.</p>
       <p>Metered tokens include fresh input, cache reads, cache writes and output. The last two token rows are part of that total. A million fresh input tokens cost $1 in this example. Output costs $4, discounted reads cost $0.10 and writes cost $1.25. Full pricing counts all input at $1. The local model issued no bill. Hardware, electricity and labor are excluded.</p>
     </details>

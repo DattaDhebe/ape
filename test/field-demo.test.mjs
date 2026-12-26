@@ -9,7 +9,7 @@ const html = read('index.html');
 const contents = node => [node.textContent, ...node.children.map(contents)]
   .filter(value => value !== undefined).join(' ').trim();
 
-function render(results = []) {
+function render(results = [], integrated, query = '') {
   const element = () => ({
     children: [], dataset: {},
     append(...nodes) { this.children.push(...nodes); },
@@ -21,12 +21,16 @@ function render(results = []) {
     assert.ok(!Object.hasOwn(ui, id), 'Duplicate ID ' + id);
     ui[id] = element();
   }
-  for (const id of ['example', 'group', 'repeat', 'pricing']) {
+  for (const id of ['example', 'study-choice', 'group', 'repeat', 'pricing']) {
     ui[id].value = html.split('id="' + id + '"')[1].match(/<option value="([^"]+)"/)[1];
   }
-  const document = { getElementById: id => ui[id], createElement: element };
+  ui.page = {
+    location: new URL('https://example.org/fields/' + query),
+    history: { replaceState(state, title, url) { ui.page.location = new URL(url); } },
+  };
+  const document = { getElementById: id => ui[id], createElement: element, defaultView: ui.page };
   setupDemo(document);
-  setupStudy(document, results);
+  setupStudy(document, results, integrated);
   return ui;
 }
 
@@ -128,4 +132,102 @@ test('a missing charge or zero passes in either arm leaves savings undefined', (
       assert.doesNotMatch(totals, /NaN|Infinity|% lower|% higher/);
     }
   }
+});
+
+const combined = {
+  ...row, lostFixes: 1,
+  baseline: { ...arm, manual: 5, automatic: 0 },
+  optimized: { ...row.optimized, manual: 2, automatic: 3, local: 0, working: 5 },
+};
+
+test('selecting the combined study changes the report, summary and share link without resetting edits', () => {
+  assert.match(html, /id="integrated-report" href="[^"]+\/eval\/agent\/integrated\/README\.md"/);
+  const ui = render([row], [combined]);
+  const choice = ui['study-choice'];
+  assert.equal(choice.value, 'lookup');
+  assert.equal(ui['integrated-summary'].hidden, true);
+  ui.request.value = 'Keep my own request';
+  ui.request.input();
+  choice.value = 'integrated';
+  choice.change();
+  assert.equal(ui.page.location.search + ui.page.location.hash, '?study=integrated#study');
+  assert.equal(ui['lookup-summary'].hidden, true);
+  assert.equal(ui['lookup-report'].hidden, true);
+  assert.equal(ui['integrated-summary'].hidden, false);
+  assert.equal(ui['integrated-report'].hidden, false);
+  assert.equal(ui['integrated-checks'].hidden, false);
+  assert.match(contents(ui.comparison), /Manual tests 5 2 Host tests 0 3/);
+  choice.value = 'lookup';
+  choice.change();
+  assert.equal(ui.page.location.search, '');
+  assert.equal(ui['lookup-summary'].hidden, false);
+  assert.equal(ui['lookup-report'].hidden, false);
+  assert.equal(ui['integrated-summary'].hidden, true);
+  assert.equal(ui['integrated-report'].hidden, true);
+  assert.equal(ui['integrated-checks'].hidden, true);
+  assert.doesNotMatch(contents(ui.comparison), /Host tests|Estimated ·/);
+  assert.equal(ui.output.textContent, 'Keep my own request');
+});
+
+test('the combined study compares both clients at each workload, round and price', () => {
+  const samples = [];
+  for (const group of ['all', 'extraction', 'code', 'classification', 'writing']) {
+    for (const repeat of [0, 1, 2]) {
+      for (const agent of ['codex', 'claude']) {
+        samples.push({ ...combined, group, repeat, agent, optimized: { ...combined.optimized, calls: samples.length + 1 } });
+      }
+    }
+  }
+  const ui = render([row], samples, '?study=integrated#study');
+  assert.equal(ui['study-choice'].value, 'integrated');
+  for (const { group, repeat, agent, optimized } of samples) {
+    ui.group.value = group;
+    ui.group.change();
+    ui.repeat.value = String(repeat);
+    ui.repeat.change();
+    assert.doesNotMatch(ui.scope.textContent, /variation|controls/i);
+    for (const pricing of ['cost', 'full']) {
+      ui.pricing.value = pricing;
+      ui.pricing.change();
+      const card = ui.comparison.children[agent === 'codex' ? 0 : 1];
+      const data = contents(card);
+      assert.match(data, agent === 'codex' ? /^Codex / : /^Claude Code /);
+      assert.ok(data.includes('Metered calls 11 ' + optimized.calls + ' '));
+      assert.match(data, pricing === 'cost' ? /Estimated · 50\.00% lower/ : /Estimated · 25\.00% higher/);
+      assert.match(data, /First passes · 1 lost · 2 gained/);
+      assert.doesNotMatch(data, /Variation/);
+      if (group === 'code') {
+        assert.match(data, /Working fixes 3 5 Manual tests 5 2 Host tests 0 3/);
+        assert.match(data, /Working fixes · 1 lost/);
+        assert.equal(card.children.at(-1).className, 'warning');
+      } else assert.doesNotMatch(data, /Working fixes/);
+    }
+  }
+});
+
+test('an unavailable combined study never shows stale lookup figures and the demo remains usable', () => {
+  const ui = render([row], undefined, '?study=integrated#study');
+  assert.match(ui.scope.textContent, /unavailable/);
+  assert.equal(ui.comparison.children.length, 0);
+  assert.equal(ui['lookup-summary'].hidden, true);
+  ui['study-choice'].value = 'lookup';
+  ui['study-choice'].change();
+  assert.match(contents(ui.comparison), /Local answers 0 2/);
+  ui['study-choice'].value = 'integrated';
+  ui['study-choice'].change();
+  assert.equal(ui.comparison.children.length, 0);
+  ui.example.value = 'route';
+  ui.example.change();
+  assert.match(ui.output.textContent, /Quarry/);
+});
+
+test('the combined study withholds price changes for missing usage or zero passes', () => {
+  const ui = render([row], [
+    { ...combined, optimized: { ...combined.optimized, unknown: 1 } },
+    { ...combined, agent: 'claude', baseline: { ...combined.baseline, passes: 0 } },
+  ], '?study=integrated#study');
+  const [codex, claude] = ui.comparison.children.map(contents);
+  assert.match(codex, /Missing usage 0 1 .*Savings unknown/);
+  assert.match(claude, /No passes .*Savings undefined/);
+  assert.doesNotMatch(contents(ui.comparison), /% lower|% higher|NaN|Infinity/);
 });
