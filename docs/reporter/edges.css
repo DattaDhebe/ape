@@ -1,0 +1,26 @@
+#demo fieldset{margin-top:18px;gap:8px 24px;padding:6px 14px 10px}
+#demo fieldset label{flex-wrap:nowrap}
+#demo fieldset input{flex-shrink:0}
+#trial article{padding-bottom:12px}
+#trial pre{font-size:clamp(14px,2.1vw,18px);padding:8px 0 0}
+#trial mark{color:#0d5440;font-weight:700;background:#a1edcc;outline:1px solid #13825c;border-radius:3px}
+#cases{margin-top:16px}
+#cases th,#cases td{padding:9px 5px}
+#cases tbody th span{display:block;font-size:12px;color:var(--muted)}
+#cases td.warning{text-decoration:underline dotted;text-underline-offset:3px;font-weight:700}
+.judgment{border-radius:10px;margin-top:12px;padding:12px 16px;background:#f1f0fb}
+.judgment strong{font-size:16px}
+.judgment p{margin-top:2px;color:var(--ink)}
+#probe{font:inherit;color:inherit;font-weight:400;border:1px solid #c7cada;background:#fff;padding:8px;border-radius:8px;min-width:0;width:100%}
+#fees .filters{max-width:520px;margin-top:8px}
+#tables caption{margin-bottom:10px}
+#tables strong{line-height:1.4}
+#tables tr.group th,#tables tr.group td{font-weight:650}
+#tables tfoot th,#tables tfoot td{border-top:2px solid var(--line)}
+#tables tbody tr:last-child,#tables tbody tr:last-child th{color:var(--ink);font-weight:400}
+#tables tfoot tr:last-child th,#tables tfoot tr:last-child td{font-weight:700;color:#392689}
+@media(max-width:540px){
+  #cases th,#cases td{padding:8px 2px}
+  #trial .pair{gap:10px}
+  #probe{font-size:16px}
+}

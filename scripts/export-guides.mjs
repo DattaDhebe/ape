@@ -152,7 +152,7 @@ export function guideFiles() {
   const urls = [site, ...['accept', 'agents', 'compare', 'scope', 'defer', 'fields', 'length', 'concise', 'reporter',
     'repeat', 'rows', 'contextual', 'grounded', 'listing', 'share'].map(path => site + path + '/')];
   urls.push(site + 'scope/study.html', site + 'length/target.html', site + 'contextual/handbook.html', site + 'contextual/mentions.html',
-    ...['initial', 'recovery', 'stalls', 'two-checks', 'changes', 'signal', 'preview', 'proof']
+    ...['initial', 'recovery', 'stalls', 'two-checks', 'changes', 'signal', 'preview', 'proof', 'edges']
     .map(page => site + 'reporter/' + page + '.html'));
   for (const task of reviewedPrompts()) {
     const directory = 'prompts/' + guides[task.id].path + '/';

@@ -565,6 +565,15 @@ For a single integration, append one of these options to the command. Use the sa
 
 ## What reduced cost per correct task?
 
+**[Before and after APE in 96 local sessions](https://dattadhebe.github.io/ape/reporter/edges.html#comparison)** · [Download the CSV](https://dattadhebe.github.io/ape/reporter/edges.csv)
+
+| Agent | First-pass accuracy | Tokens | Estimated spend | Cost per success |
+|---|---:|---:|---:|---:|
+| Codex | 4/24 → 8/24 | 533,932 → 546,090 | $0.12761 → $0.12912 | $0.03190 → $0.01614 |
+| Claude Code | 4/24 → 9/24 | 204,626 → 205,974 | $0.11531 → $0.11664 | $0.02883 → $0.01296 |
+
+Both clients ran the same local Qwen3 4B model with and without experimental repair suggestions and automatic test results. All nine extra passes needed test evidence the agent omitted. Working repairs fell from 6 to 5 of 12 in Codex and stayed at 5 in Claude Code. Both used more tokens and spent more at the example prices. [See both rounds, failures and scoring](eval/agent/edges/README.md). These features stay off in normal setup.
+
 [Explore the 30% and 50% goals](https://dattadhebe.github.io/ape/fields/?study=integrated#budget). On the original task mix below, even a hypothetical 25% cut in repair spending would still require four more first-try repairs per client to reach 30% overall. That assumes no lost passes.
 
 **What happened with all three features together?** In [160 attempts](eval/agent/integrated/README.md), the project rule, local JSON lookup and automatic repair checks reduced Codex tokens by 6.9% and estimated cost per success by 11.8%. First passes stayed at 11/40, but writing fell from 6/8 to 3/8. Claude Code rose from 9/40 to 11/40 with one missing charge. [Compare both rounds](https://dattadhebe.github.io/ape/fields/?study=integrated#study). The extra features stay opt-in.

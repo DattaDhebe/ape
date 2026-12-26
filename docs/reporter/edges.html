@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can a small comparison fix the bug? · APE</title>
+  <meta name="description" content="Test a one-character fix, uncover a missed requirement and compare costs, tokens and correct repairs in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/edges.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/edges/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can a small comparison fix the bug?">
+  <meta property="og:description" content="Try a one-character fix and compare verified repairs and costs on two coding agents.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/edges.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="proof.css">
+  <link rel="stylesheet" href="edges.css">
+  <script src="edges-data.js" defer></script>
+  <script src="edges.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links"><a href="#example">Try a fix</a><a href="#comparison">Compare results</a><a href="proof.html">Test receipts</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/edges">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Can one character fix the bug?</h1>
+  <p class="lead">A local check can try changing <code>&gt;</code> to <code>&gt;=</code> on a copy before an agent edits a file. A passing example can still hide a bug. Try adding one requirement and see what the tests miss.</p>
+  <section class="panel" id="example" aria-labelledby="exercise">
+    <div class="bar">
+      <h2 id="exercise">Free delivery on orders of $50 or more</h2>
+      <button id="reset" type="button" hidden>Reset example</button>
+    </div>
+    <p id="demo-fallback">The interactive example requires JavaScript. No code or data leaves your browser.</p>
+    <div id="demo" hidden>
+      <fieldset>
+        <legend>Delivery rules</legend>
+        <label><input id="express" type="checkbox" checked>Exclude express orders</label>
+        <label><input id="extra" type="checkbox">Include an express order in the project tests</label>
+      </fieldset>
+      <div id="trial" aria-live="polite" aria-atomic="true">
+        <div class="pair">
+          <article>
+            <h3>Original</h3>
+            <pre>return total &gt; 50</pre>
+            <p id="original"></p>
+          </article>
+          <article>
+            <h3>Local trial</h3>
+            <pre>return total &gt;<mark>=</mark> 50</pre>
+            <p id="changed"></p>
+          </article>
+        </div>
+        <table id="cases">
+          <thead><tr><th scope="col">Order</th><th scope="col">Expected</th><th scope="col">Original</th><th scope="col">Trial</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="judgment"><strong id="verdict"></strong><p id="reason"></p></div>
+      </div>
+      <p>The browser compares fixed examples. APE never runs pasted code here. In the experiment, only the project tests could select a suggestion. Independent tests scored the final saved file.</p>
+    </div>
+    <details>
+      <summary>How often did a suggestion actually work?</summary>
+      <p>Before the agent runs, this rule suggested two changes on six new repairs, four of which involved numeric boundaries. Both changes passed the independent tests. The other four got no suggestion.</p>
+      <p>On 128 earlier repair examples the same rule suggested only two changes. <strong>Both failed independent tests.</strong> APE keeps the experiment out of normal setup and never applies the suggestion itself.</p>
+      <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/edges/DESIGN.md">Read the screening rules ↗</a></p>
+    </details>
+  </section>
+
+  <section class="panel" id="comparison" aria-labelledby="study-title">
+    <div class="bar">
+      <h2 id="study-title">Before and after APE</h2>
+      <nav aria-label="Comparison data"><a href="edges.csv" download="ape-before-after.csv">Download results ↓</a>
+        <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/edges">Read the study ↗</a></nav>
+    </div>
+    <p>In 96 fresh sessions, Codex and Claude Code used a local Qwen3 4B model. Each client tried 12 tasks twice per setup. On approved repairs the host could add a suggestion after the first full file read and supply missing before and after test results. The comparison measures both changes together.</p>
+    <p><strong>Both clients spent about 1.2% more at the example prices.</strong> Codex delivered 4 → 8 correct tasks out of 24 and Claude Code delivered 4 → 9. The host supplied missing test results on every additional pass. That lowered estimated cost per success by 49.4% and 55.0% respectively.</p>
+    <p>Working repairs fell from 6 to 5 of 12 for Codex and stayed at 5 for Claude Code. Each client used more tokens. Only Claude Code met the 30% target on this mix. The feature remains experimental.</p>
+    <p id="fallback">The comparison requires JavaScript and the accompanying study data.</p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Workload
+          <select id="group">
+            <option value="all">All tasks</option>
+            <option value="code">Code repairs</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </select>
+        </label>
+        <label>Attempts
+          <select id="repeat">
+            <option value="0">Both rounds</option>
+            <option value="1">Round 1</option>
+            <option value="2">Round 2</option>
+          </select>
+        </label>
+        <label>Input pricing
+          <select id="pricing">
+            <option value="cost">Discounted cache reads</option>
+            <option value="full">Full price</option>
+          </select>
+        </label>
+      </div>
+      <details id="fees">
+        <summary>Include local test costs</summary>
+        <div class="filters">
+          <label>USD per project suite
+            <input type="number" id="fee" min="0" max="1000000" step="any" value="0" inputmode="decimal">
+          </label>
+          <label>USD per local trial
+            <input type="number" id="probe" min="0" max="1000000" step="any" value="0" inputmode="decimal">
+          </label>
+        </div>
+        <p>Each manual or automatic run uses the project suite price. A trial checks two cases on the original or a candidate copy. These costs include work on failures and discarded suggestions.</p>
+      </details>
+      <p>The <a href="edges.csv" download="ape-before-after.csv">CSV</a> includes both rounds, all workloads and both input prices with zero local fees. It excludes your edits here.</p>
+      <p id="scope"></p>
+      <div class="pair" id="tables" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <details>
+      <summary>How to read these results</summary>
+      <p>A working repair passes two project cases and eight independent cases. A first pass also requires a failing test before the first save, passing tests on the final version, both counts delivered and an accurate reply. The agent may take several steps within an attempt. There were no additional attempts to recover a failure.</p>
+      <p>A hint counts when the model receives it on an initial read. An exact match means the final saved file matches the suggestion byte for byte. A match alone cannot tell us what caused the agent to choose that edit.</p>
+      <p>Extraction and classification require exact answers. Writing requires the word range and four criteria judged by three blinded AI reviewers. A request about project data requires reading it. These six tasks received neither feature.</p>
+      <p>Divide estimated spend across all attempts by successful deliveries. With missing usage or zero passes, cost per success is unknown. The local model issued no bill. Per million tokens, the example uses $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Full input pricing counts all input at $1. Setup over 200 uses and grading incurred no provider fees. Hardware, energy and labor are excluded unless priced above.</p>
+      <p>Both rounds and the combined results must meet the 30% goal at both prices with complete charges, real exposure to both features and no lost paired passes or working fixes. A single selection cannot establish the goal.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
