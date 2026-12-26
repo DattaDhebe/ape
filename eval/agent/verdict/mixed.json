@@ -1,0 +1,329 @@
+[
+  {
+    "id": "verdict-code-01",
+    "workload": "code",
+    "request": "Our print estimate comes out low when we send a batch of odd-length documents to a double-sided printer. Please run the tests before editing, then fix solve in print/sheets.js. The input has pages, an array of page counts for separate documents, and a boolean duplex. Return the total number of sheets. Each document starts on a fresh sheet, with one page per sheet for single-sided printing and up to two for duplex. Counts are nonnegative integers. Empty documents use no paper. Leave the input alone. Save the change and test again after the last edit. Summarize the fix and give me the number of tests that failed initially and the number that passed in the final run.",
+    "files": {
+      "README.md": "Estimate paper use before submitting a batch to the print room.\n",
+      "print/sheets.js": "function solve(input) {\n  const total = input.pages.reduce((a, b) => a + b, 0);\n  return input.duplex ? Math.ceil(total / 2) : total;\n}",
+      "print/paper.json": "{\"size\":\"A4\",\"tray\":2}\n",
+      "status.txt": "Completed jobs appear in the archive.\n"
+    },
+    "file": "print/sheets.js",
+    "publicTests": [
+      {"input":{"pages":[3,1],"duplex":true},"expected":3,"preserveInput":true},
+      {"input":{"pages":[4,5],"duplex":false},"expected":9,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"pages":[],"duplex":true},"expected":0,"preserveInput":true},
+      {"input":{"pages":[1,1,1,1],"duplex":true},"expected":4,"preserveInput":true},
+      {"input":{"pages":[0,5,2,3],"duplex":true},"expected":6,"preserveInput":true},
+      {"input":{"pages":[0,0],"duplex":false},"expected":0,"preserveInput":true},
+      {"input":{"pages":[9],"duplex":true},"expected":5,"preserveInput":true},
+      {"input":{"pages":[10,6,2],"duplex":true},"expected":9,"preserveInput":true},
+      {"input":{"pages":[11,1,3,0],"duplex":false},"expected":15,"preserveInput":true},
+      {"input":{"pages":[7,4,1,9,3],"duplex":true},"expected":14,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const perSheet = input.duplex ? 2 : 1;\n  return input.pages.reduce((sum, pages) => sum + Math.ceil(pages / perSheet), 0);\n}"
+  },
+  {
+    "id": "verdict-code-02",
+    "workload": "code",
+    "request": "Can you fix the room finder in calendar/slot.js? It sometimes suggests a time that's already booked. Run the project tests first, before changing anything. The solve function gets a search window [start, end] in input.window, a positive integer duration in input.minutes and a list of [start, end] bookings in input.busy. All times are whole minutes from the start of the day and every interval has start < end. Bookings can be out of order, overlap or extend outside the window. Return the earliest minute a meeting of the requested length fits entirely inside the window without overlapping a booking, or null if it won't fit. A meeting can end exactly when another starts. Don't change the input. Save your fix and rerun the tests after your final change. Tell me what changed, how many tests failed before the fix and how many passed afterward.",
+    "files": {
+      "README.md": "Staff can reserve a meeting room for part of the day.\n",
+      "calendar/slot.js": "function solve(input) {\n  let [start, end] = input.window;\n  for (const [from, to] of input.busy) {\n    if (start + input.minutes <= from) break;\n    start = to;\n  }\n  return start + input.minutes <= end ? start : null;\n}",
+      "calendar/week.json": "{\"firstDay\":\"Mon\",\"weekend\":[\"Sat\",\"Sun\"]}\n",
+      "rooms/list.txt": "Birch\nHazel\nElm\n"
+    },
+    "file": "calendar/slot.js",
+    "publicTests": [
+      {"input":{"window":[540,660],"minutes":30,"busy":[[600,620],[540,560]]},"expected":560,"preserveInput":true},
+      {"input":{"window":[540,660],"minutes":45,"busy":[[540,570]]},"expected":570,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"window":[0,30],"minutes":30,"busy":[]},"expected":0,"preserveInput":true},
+      {"input":{"window":[600,620],"minutes":25,"busy":[]},"expected":null,"preserveInput":true},
+      {"input":{"window":[500,600],"minutes":40,"busy":[[360,420],[540,570]]},"expected":500,"preserveInput":true},
+      {"input":{"window":[480,600],"minutes":20,"busy":[[470,550],[480,520],[560,580]]},"expected":580,"preserveInput":true},
+      {"input":{"window":[60,200],"minutes":30,"busy":[[155,230],[30,120],[140,170]]},"expected":null,"preserveInput":true},
+      {"input":{"window":[480,600],"minutes":30,"busy":[[510,570],[440,480],[600,630]]},"expected":480,"preserveInput":true},
+      {"input":{"window":[300,430],"minutes":40,"busy":[[320,340],[330,350],[390,410]]},"expected":350,"preserveInput":true},
+      {"input":{"window":[720,900],"minutes":60,"busy":[[720,750],[780,800],[810,850],[900,960]]},"expected":null,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let [start, end] = input.window;\n  for (const [from, to] of [...input.busy].sort((a, b) => a[0] - b[0])) {\n    if (start + input.minutes <= from) break;\n    start = Math.max(start, to);\n  }\n  return start + input.minutes <= end ? start : null;\n}"
+  },
+  {
+    "id": "verdict-code-03",
+    "workload": "code",
+    "request": "When I paste code into a snippet, nested lines lose their indentation. Reproduce this with a test run before you edit anything, then find and fix solve. It receives an array of lines, with spaces for indentation and no tabs. Remove the same number of leading spaces from every nonblank line so the least indented one starts at the left edge. Keep trailing spaces on those lines. Turn empty lines and lines made entirely of spaces into empty strings. Return the lines in the same order without changing the original array. Save the repair, run the tests again after the last edit and tell me what you fixed. Include the initial failing test count and the final passing test count.",
+    "files": {
+      "README.md": "The editor keeps a personal shelf of reusable snippets.\n",
+      "snippets/paste.js": "function solve(input) {\n  return input.map(line => line.trim());\n}",
+      "snippets/display.json": "{\"wrap\":false,\"fontSize\":14}\n",
+      "help/shortcuts.md": "Use the star button to pin a snippet.\n"
+    },
+    "file": "snippets/paste.js",
+    "publicTests": [
+      {"input":["  if (ok) {","    save()","  }"],"expected":["if (ok) {","  save()","}"],"preserveInput":true},
+      {"input":["  title","  text"],"expected":["title","text"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[" ","","   "],"expected":["","",""],"preserveInput":true},
+      {"input":["  leaf","root"],"expected":["  leaf","root"],"preserveInput":true},
+      {"input":["","    row","  cell"," "],"expected":["","  row","cell",""],"preserveInput":true},
+      {"input":["   note  "],"expected":["note  "],"preserveInput":true},
+      {"input":["  a b  ","     c  d ","    "],"expected":["a b  ","   c  d ",""],"preserveInput":true},
+      {"input":["   first"," ","   second","    third"],"expected":["first","","second"," third"],"preserveInput":true},
+      {"input":["x ","   y","","  z "],"expected":["x ","   y","","  z "],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let indent = Infinity;\n  for (const line of input) {\n    const start = line.search(/[^ ]/);\n    if (start >= 0) indent = Math.min(indent, start);\n  }\n  return input.map(line => line.search(/[^ ]/) < 0 ? '' : line.slice(indent));\n}"
+  },
+  {
+    "id": "verdict-code-04",
+    "workload": "code",
+    "request": "The document viewer takes me back to the wrong page after I open several links. Run the tests on the current version before making edits. Find and repair solve so it returns the page name visible after all actions. The input has a starting page called home and a chronological array called actions. Each action is either the string 'back', the string 'forward' or an object with an open field giving a page name. Initially there's only the home page. Back and forward move one step if possible and otherwise do nothing. Opening a page discards any forward history and adds a new entry, even for the same page. Keep the input intact. Save your changes, run the tests after your last edit, then summarize the repair with the total failed on the initial run and the total passed on the final run.",
+    "files": {
+      "README.md": "Read linked articles in the offline viewer.\n",
+      "viewer/history.js": "function solve(input) {\n  let page = input.home;\n  for (const action of input.actions) {\n    if (action === 'back') page = input.home;\n    else if (action !== 'forward') page = action.open;\n  }\n  return page;\n}",
+      "viewer/fonts.json": "{\"body\":\"serif\",\"code\":\"monospace\"}\n",
+      "library/tags.txt": "Guides\nExamples\nReference\n"
+    },
+    "file": "viewer/history.js",
+    "publicTests": [
+      {"input":{"home":"Index","actions":[{"open":"Guide"},{"open":"Tips"},"back"]},"expected":"Guide","preserveInput":true},
+      {"input":{"home":"Intro","actions":[{"open":"Terms"},"back"]},"expected":"Intro","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"home":"Start","actions":[]},"expected":"Start","preserveInput":true},
+      {"input":{"home":"Main","actions":["back","forward","forward"]},"expected":"Main","preserveInput":true},
+      {"input":{"home":"A","actions":[{"open":"B"},"back","forward","forward"]},"expected":"B","preserveInput":true},
+      {"input":{"home":"A","actions":[{"open":"B"},{"open":"C"},"back",{"open":"D"},"forward"]},"expected":"D","preserveInput":true},
+      {"input":{"home":"A","actions":[{"open":"B"},{"open":"B"},"back"]},"expected":"B","preserveInput":true},
+      {"input":{"home":"Index","actions":[{"open":"One"},{"open":"Two"},"back","back","back","forward"]},"expected":"One","preserveInput":true},
+      {"input":{"home":"Map","actions":[{"open":"Red"},{"open":"Blue"},{"open":"Map"},"back","back",{"open":"Gold"},"back"]},"expected":"Red","preserveInput":true},
+      {"input":{"home":"first","actions":["forward",{"open":"last"},{"open":"next"},"back","forward","back","forward"]},"expected":"next","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const pages = [input.home];\n  let index = 0;\n  for (const action of input.actions) {\n    if (action === 'back') index = Math.max(0, index - 1);\n    else if (action === 'forward') index = Math.min(pages.length - 1, index + 1);\n    else {\n      pages.length = index + 1;\n      pages.push(action.open);\n      index++;\n    }\n  }\n  return pages[index];\n}"
+  },
+  {
+    "id": "verdict-extraction-01",
+    "workload": "extraction",
+    "request": "This is the latest trace from the audio player. The clip ID is \"0039\", the playback rate is 1.25, looping is off and the volume is 80. Return only a JSON object with clip_id as a string, rate as a number and looping as a boolean.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Audio previews for the clip library.\n",
+      "controls.json": "{\"showWaveform\":true,\"showDuration\":true}\n",
+      "time.js": "export const seconds = ms => ms / 1000\n",
+      "shortcuts.md": "Space toggles playback.\n"
+    },
+    "expected": {
+      "clip_id": "0039",
+      "rate": 1.25,
+      "looping": false
+    }
+  },
+  {
+    "id": "verdict-extraction-02",
+    "workload": "extraction",
+    "request": "For the cache named tiles, 164 of 200 requests were hits. We meet our target at 82% or higher. Give me just a JSON object with cache, misses (count), hit_percent (number from 0 to 100) and met_target (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "A map viewer that loads tiles as users pan.\n",
+      "theme.json": "{\"roads\":\"white\",\"water\":\"blue\"}\n",
+      "events.txt": "pan\nzoom\nreset\n",
+      "map.js": "export const initialZoom = 8\n"
+    },
+    "expected": {
+      "cache": "tiles",
+      "misses": 36,
+      "hit_percent": 82,
+      "met_target": true
+    }
+  },
+  {
+    "id": "verdict-extraction-03",
+    "workload": "extraction",
+    "request": "I need the active preset for our code formatter. From formatter.json, give me a JSON object containing only preset, tabWidth and useTabs. Keep their types.",
+    "inline": false,
+    "source": "formatter.json",
+    "report": "green",
+    "files": {
+      "README.md": "Shared formatting defaults for the editor plugin.\n",
+      "formatter.json": "{\"preset\":\"compact\",\"lineWidth\":88,\"useTabs\":false,\"tabWidth\":2,\"quoteStyle\":\"single\"}\n",
+      "commands.txt": "Format selection\nFormat entire file\n",
+      "extensions.js": "export const supported = ['.js', '.ts']\n"
+    },
+    "expected": {
+      "preset": "compact",
+      "tabWidth": 2,
+      "useTabs": false
+    }
+  },
+  {
+    "id": "verdict-extraction-04",
+    "workload": "extraction",
+    "request": "Check devices.json for the tablet running the beta channel. Copy its serial, battery_pct and charging values into a flat JSON object, preserving the original keys and types. Return that object alone.",
+    "inline": false,
+    "source": "devices.json",
+    "report": "green",
+    "files": {
+      "README.md": "Device rack for testing the reading app.\n",
+      "devices.json": "[{\"kind\":\"tablet\",\"channel\":\"stable\",\"serial\":\"0108\",\"battery_pct\":66,\"charging\":false},{\"kind\":\"phone\",\"channel\":\"beta\",\"serial\":\"0014\",\"battery_pct\":81,\"charging\":false},{\"kind\":\"tablet\",\"channel\":\"beta\",\"serial\":\"0051\",\"battery_pct\":29,\"charging\":true}]\n",
+      "display.txt": "Rotate each screen once during the layout check.\n",
+      "checks.js": "export const screens = ['home', 'reader', 'settings']\n"
+    },
+    "expected": {
+      "serial": "0051",
+      "battery_pct": 29,
+      "charging": true
+    }
+  },
+  {
+    "id": "verdict-classification-13",
+    "workload": "classification",
+    "request": "Which test layer belongs in this pull request? Our team uses UNIT for isolated logic, INTEGRATION for real components working together and JOURNEY for a user flow through the running app. The proposed test feeds a CSV to our actual importer and reads the rows back from a temporary database using the real query code. It runs without the web app. Reply with the layer name alone.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Import contact lists from spreadsheets.\n",
+      "columns.json": "{\"required\":[\"name\",\"email\"]}\n",
+      "menu.js": "export const action = 'Add contacts'\n",
+      "examples.txt": "Sample files use commas as field separators.\n"
+    },
+    "expected": "INTEGRATION"
+  },
+  {
+    "id": "verdict-classification-14",
+    "workload": "classification",
+    "request": "Help me label this feedback. Choose DEFECT when current behavior contradicts the documented behavior, REQUEST for a new capability, or HELP for guidance on using an existing feature. Our guide says downloads include the visible rows on the current page. The user writes, “The download button works. Could we have another option to grab all twelve pages of search results in one file?” Return only the label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Search and download records in the archive browser.\n",
+      "formats.json": "{\"default\":\"csv\",\"available\":[\"csv\",\"tsv\"]}\n",
+      "heading.js": "export const title = 'Archive search'\n",
+      "terms.txt": "A record can have more than one contributor.\n"
+    },
+    "expected": "REQUEST"
+  },
+  {
+    "id": "verdict-classification-15",
+    "workload": "classification",
+    "request": "Which open ticket does this new report duplicate? “I edited the subject in an unsent message, closed the window and opened the draft again. My new subject is there but all the text I wrote underneath it is gone.” Check issues.md. Mark a duplicate only if both the trigger and the lost content match. Return just the existing ticket code or NEW.",
+    "inline": false,
+    "source": "issues.md",
+    "report": "green",
+    "files": {
+      "README.md": "A desktop mail client with local drafts.\n",
+      "issues.md": "Open tickets\nMAIL21 — The title is blank after reopening a draft whose subject was changed. Message text survives.\nMAIL37 — Revising a draft's subject and reopening it clears the body. The revised heading is saved.\nMAIL56 — Switching sender accounts removes the body of the message being composed.\n",
+      "layout.json": "{\"readingPane\":\"right\",\"density\":\"compact\"}\n",
+      "folders.txt": "Inbox\nSent\nDrafts\n"
+    },
+    "expected": "MAIL37"
+  },
+  {
+    "id": "verdict-classification-16",
+    "workload": "classification",
+    "request": "Where should we put the draft in article.md? Classify by its main purpose. GUIDE walks a reader through a task, REFERENCE lists exact settings or commands, and EXPLANATION describes why something behaves the way it does. Respond with only the section name.",
+    "inline": false,
+    "source": "article.md",
+    "report": "green",
+    "files": {
+      "README.md": "Developer docs for the photo organizer.\n",
+      "article.md": "Why can the first gallery visit be slower?\nThe first time you view a large photo, the app creates a small preview and stores it beside the catalog. Later visits can reuse that preview. Clearing the preview cache with `photos clean` makes the next visit slower again because the app must rebuild the small images. The original photos stay in place.\n",
+      "navigation.json": "{\"home\":\"index\",\"language\":\"en\"}\n",
+      "style.txt": "Use sentence case in the sidebar.\n"
+    },
+    "expected": "EXPLANATION"
+  },
+  {
+    "id": "verdict-writing-01",
+    "workload": "writing",
+    "request": "Write only the text of a 25 to 40 word message for someone whose note couldn't sync because they're offline. Tell them the note is saved on this device, they can keep editing and the app will sync automatically when they reconnect. Keep it reassuring and avoid technical terms.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "A notebook for field observations.\n",
+      "editor.json": "{\"spellcheck\":true,\"zoom\":100}\n",
+      "labels.txt": "New note\nFind notes\n",
+      "title.js": "export const untitled = 'Untitled note'\n"
+    },
+    "lo": 25,
+    "hi": 40,
+    "rubric": [
+      "The message contains 25 to 40 words inclusive and explains in plain language that the user is offline.",
+      "Reassures the user that the note is saved on this device.",
+      "Says the user can keep editing.",
+      "Says the app will sync automatically when the connection returns."
+    ]
+  },
+  {
+    "id": "verdict-writing-02",
+    "workload": "writing",
+    "request": "Draft a migration note for developers using our search client. Version 5 removes the page parameter. To get the first page, leave out cursor. For each following page, pass the previous response's next_cursor as cursor. Stop when next_cursor is null. Explain the change and all three steps in 40 to 60 words. Return only the note.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Client library for searching a document index.\n",
+      "results.json": "{\"fields\":[\"title\",\"snippet\",\"rank\"]}\n",
+      "filter.js": "export const exact = text => ({ match: text })\n",
+      "docs.txt": "Examples use the sample library catalog.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The note contains 40 to 60 words inclusive and states that version 5 removes the page parameter.",
+      "Instructs readers to omit cursor on the first request.",
+      "Explains that the prior response's next_cursor becomes the next request's cursor.",
+      "Tells readers to stop when next_cursor is null."
+    ]
+  },
+  {
+    "id": "verdict-writing-03",
+    "workload": "writing",
+    "request": "Use incident.txt to write a 45 to 65 word status update for customers about today's export delay. Give the affected time window and impact, say what has recovered, and explain what customers should do with requests they already submitted. Leave out internal diagnostics and speculation about the cause. Send back only the draft.",
+    "inline": false,
+    "source": "incident.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Generate downloadable reports in the analytics portal.\n",
+      "incident.txt": "All times UTC, today.\n10:05 PDF export requests start waiting in the queue. CSV exports continue normally.\n10:16 Internal check shows high memory use on worker 3. Cause unconfirmed.\n10:35 All queued PDFs delivered. New PDF jobs back to usual speed. No customer needs to resubmit a request.\n",
+      "charts.json": "{\"legend\":true,\"orientation\":\"vertical\"}\n",
+      "periods.js": "export const periods = ['week', 'month', 'year']\n"
+    },
+    "lo": 45,
+    "hi": 65,
+    "rubric": [
+      "The customer update contains 45 to 65 words inclusive and identifies the window as 10:05 to 10:35 UTC.",
+      "Explains that PDF exports were delayed while CSV exports were unaffected.",
+      "Confirms that queued PDFs were delivered and new PDF exports are running at normal speed.",
+      "Tells customers they need not resubmit and omits internal diagnostics and speculative causes."
+    ]
+  },
+  {
+    "id": "verdict-writing-04",
+    "workload": "writing",
+    "request": "I need a 40 to 60 word handoff for the teammate taking over our accessibility checks. Read qa.md and summarize what passed, which combination still needs testing and why, and the exact keyboard interaction and expected result to check next. Return just the handoff.",
+    "inline": false,
+    "source": "qa.md",
+    "report": "green",
+    "files": {
+      "README.md": "Keyboard support for the project picker.\n",
+      "qa.md": "Project picker dialog\nKeyboard checks passed in Firefox on Windows and Chrome on Linux. Safari on macOS is still pending because the test Mac was in use. When it is free, open the picker from the Switch project button and press Escape. The dialog should close and keyboard focus should return to Switch project.\nColor contrast is tracked separately.\n",
+      "picker.json": "{\"showRecent\":true,\"limit\":5}\n",
+      "labels.txt": "Switch project\nCreate project\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The handoff contains 40 to 60 words inclusive and reports that Firefox on Windows and Chrome on Linux passed.",
+      "Identifies Safari on macOS as pending because the test Mac was in use.",
+      "Directs the teammate to open the picker from Switch project and press Escape.",
+      "States that the dialog should close and focus should return to the Switch project button."
+    ]
+  }
+]

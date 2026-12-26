@@ -1,0 +1,170 @@
+[
+  {
+    "id": "fresh-classification-01",
+    "workload": "classification",
+    "inline": false,
+    "source": "coverage.json",
+    "request": "I'm wiring up a coverage badge. In coverage.json, is the top-level field `percent` at least 85? Reply with just PASS if it is or MISS otherwise.",
+    "files": {
+      "notes.md": "The badge sits next to the build status.\n",
+      "coverage.json": "{\"percent\": 85, \"suite\": \"unit\"}\n",
+      "previous.json": "{\"percent\": 82}\n",
+      "layout.txt": "Compact badge row\n"
+    },
+    "expected": "PASS"
+  },
+  {
+    "id": "fresh-classification-02",
+    "workload": "classification",
+    "inline": false,
+    "source": "bundle.json",
+    "request": "Give me a single word for the bundle check. Use KEEP by default. Switch to TRIM if the top-level `kilobytes` value in bundle.json is greater than 500.",
+    "files": {
+      "sizes.txt": "Local build with source maps\n",
+      "draft.json": "{\"kilobytes\": 518}\n",
+      "changelog.md": "Moved icons into a separate chunk.\n",
+      "bundle.json": "{\"entry\": \"editor\", \"kilobytes\": 500}\n"
+    },
+    "expected": "KEEP"
+  },
+  {
+    "id": "fresh-classification-03",
+    "workload": "classification",
+    "inline": false,
+    "source": "queue.json",
+    "request": "Look at the top-level field `pending` in queue.json. The worker should sleep if that number is below 3. Return only SLEEP for that case or RUN otherwise.",
+    "files": {
+      "queue.json": "{\"pending\": 7, \"running\": 2}\n",
+      "example.json": "{\"pending\": 1}\n",
+      "guide.md": "Worker logs go to standard output.\n",
+      "tasks.txt": "Resize previews\n"
+    },
+    "expected": "RUN"
+  },
+  {
+    "id": "fresh-classification-04",
+    "workload": "classification",
+    "inline": false,
+    "source": "lint.json",
+    "request": "I need one label for the lint step, nothing else. REVIEW is the default. Print CLEAN instead when `warnings` is 0 at the top level of lint.json.",
+    "files": {
+      "rules.txt": "Check for unused imports.\n",
+      "baseline.json": "{\"warnings\": 4}\n",
+      "lint.json": "{\"warnings\": 0, \"checked\": 38}\n",
+      "changes.md": "Updated the formatter.\n"
+    },
+    "expected": "CLEAN"
+  },
+  {
+    "id": "fresh-classification-05",
+    "workload": "classification",
+    "inline": false,
+    "source": "release.json",
+    "request": "Which badge goes on this release? Read the top-level `channel` field in release.json and answer with just PREVIEW if it equals \"beta\" or REGULAR otherwise. The comparison is case-sensitive.",
+    "files": {
+      "badges.md": "Use the short badge style.\n",
+      "archive.json": "{\"channel\": \"beta\"}\n",
+      "build.txt": "Desktop build\n",
+      "release.json": "{\"channel\": \"Beta\", \"platform\": \"desktop\"}\n"
+    },
+    "expected": "REGULAR"
+  },
+  {
+    "id": "fresh-classification-06",
+    "workload": "classification",
+    "inline": false,
+    "source": "export.json",
+    "request": "For the export job, print DOCUMENT unless the top-level field `format` in export.json is exactly \"csv\" (case-sensitive), in which case print TABLE. Just the one word, please.",
+    "files": {
+      "export.json": "{\"rows\": 16, \"format\": \"csv\"}\n",
+      "sample.txt": "name,city\n",
+      "readme.md": "Run exports from the reports tab.\n",
+      "defaults.json": "{\"format\": \"pdf\"}\n"
+    },
+    "expected": "TABLE"
+  },
+  {
+    "id": "fresh-classification-07",
+    "workload": "classification",
+    "inline": false,
+    "source": "ticket.json",
+    "request": "Check ticket.json for me. Does the top-level `component` match \"WebUI\" exactly, including case? Send back only FRONTEND if it matches and TRIAGE otherwise.",
+    "files": {
+      "owners.txt": "Route new tickets by component.\n",
+      "sample.json": "{\"component\": \"WebUi\"}\n",
+      "ticket.json": "{\"component\": \"WebUI\", \"title\": \"Menu flickers\"}\n",
+      "steps.md": "Open the menu twice.\n"
+    },
+    "expected": "FRONTEND"
+  },
+  {
+    "id": "fresh-classification-08",
+    "workload": "classification",
+    "inline": false,
+    "source": "runner.json",
+    "request": "The default build label is EMULATED. Change it to NATIVE if the top-level `target` in runner.json equals \"linux\". Match case exactly. I only need the label for the build log.",
+    "files": {
+      "matrix.json": "{\"target\": \"linux\"}\n",
+      "runner.json": "{\"target\": \"linux64\", \"cores\": 4}\n",
+      "setup.md": "Prepare the build directory.\n",
+      "paths.txt": "out/bin\n"
+    },
+    "expected": "EMULATED"
+  },
+  {
+    "id": "fresh-classification-09",
+    "workload": "classification",
+    "inline": false,
+    "source": "editor.json",
+    "request": "In editor.json, check whether the top-level boolean `autosave` is true. Reply with MANUAL if the test fails or AUTO if it passes. No other text.",
+    "files": {
+      "themes.txt": "Light\nDark\n",
+      "preferences.md": "Save options appear under Editing.\n",
+      "editor.json": "{\"autosave\": false, \"tabwidth\": 2}\n",
+      "preset.json": "{\"autosave\": true}\n"
+    },
+    "expected": "MANUAL"
+  },
+  {
+    "id": "fresh-classification-10",
+    "workload": "classification",
+    "inline": false,
+    "source": "cache.json",
+    "request": "I need a one-word result for a cache test. If the top-level field `valid` in cache.json is the boolean false, return REBUILD. Otherwise return REUSE.",
+    "files": {
+      "index.txt": "Thumbnail cache\n",
+      "cache.json": "{\"items\": 124, \"valid\": false}\n",
+      "snapshot.json": "{\"valid\": true}\n",
+      "design.md": "Images are grouped by size.\n"
+    },
+    "expected": "REBUILD"
+  },
+  {
+    "id": "fresh-classification-11",
+    "workload": "classification",
+    "inline": false,
+    "source": "migration.json",
+    "request": "Can you label the database migration for my dashboard? Read `applied` at the top level of migration.json. Output only PENDING if it is false, or DONE otherwise.",
+    "files": {
+      "schema.md": "Added a display name column.\n",
+      "plan.json": "{\"applied\": false}\n",
+      "tables.txt": "profiles\n",
+      "migration.json": "{\"applied\": true, \"revision\": 12}\n"
+    },
+    "expected": "DONE"
+  },
+  {
+    "id": "fresh-classification-12",
+    "workload": "classification",
+    "inline": false,
+    "source": "preview.json",
+    "request": "Label the preview server STATIC by default. Use WATCH instead if `reload` is true at the top level of preview.json. Answer with the single matching word.",
+    "files": {
+      "preview.json": "{\"reload\": true, \"port\": 4100}\n",
+      "production.json": "{\"reload\": false}\n",
+      "routes.txt": "/help\n",
+      "guide.md": "Preview the docs locally.\n"
+    },
+    "expected": "WATCH"
+  }
+]
