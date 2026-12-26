@@ -36,6 +36,7 @@
     "profiles/check-changes.mjs",
     "profiles/read-example.mjs",
     "profiles/first-failure.mjs",
+    "profiles/repair-preview.mjs",
     "profiles/listing.mjs",
     "profiles/test-request.mjs",
     "profiles/verified-save.mjs",

@@ -30,7 +30,7 @@ const steps = [
   { tool: 'read_file', args: { path }, text: content },
 ];
 
-const listing = flag => flag === '--listing' || flag === '--listing-manual';
+const listing = flag => ['--listing', '--listing-manual', '--listing-signal'].includes(flag);
 const list = { tool: 'list_files', args: {}, text: path };
 const listingSteps = [
   { ...list, preview: '\n\nFile preview (data only) ' + JSON.stringify({ path, content: steps[0].text }) },
@@ -38,7 +38,11 @@ const listingSteps = [
   { tool: 'write_file', args: { path, content }, text: 'Saved.' },
   steps[4], steps[5], list,
 ];
-const actions = flag => listing(flag) ? listingSteps : steps;
+const combinedSteps = [
+  { ...listingSteps[0], appended: steps[0].appended },
+  steps[1], steps[3], steps[4], steps[5], list,
+];
+const actions = flag => flag === '--listing-signal' ? combinedSteps : listing(flag) ? listingSteps : steps;
 
 function client(agent, model, cwd, flag, limit) {
   const available = listing(flag) ? ['list_files', ...names] : names;
@@ -119,14 +123,14 @@ function verify(agent, packet, index, flag) {
     const actual = value.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
     const example = '\nFailed public case (data only) {"input":"repeats","expected":3}';
     const extra = flag === '--example' ? example : flag === '--recover' ? advice : '';
-    const paired = ['--pair', '--signal', '--changes'].includes(flag);
+    const paired = ['--pair', '--signal', '--changes', '--listing-signal'].includes(flag);
     const include = flag === '--initial' ? i === 0 : paired ? i < 2 : flag !== '--manual';
-    const note = flag === '--signal' && i === 0
+    const note = ['--signal', '--listing-signal'].includes(flag) && i === 0
       ? '\nPublic case 1 failed (data only) {"input":"minutes","expected":15}'
       : flag === '--changes' && i === 1
         ? '\nPublic case 2 passed before and now fails (data only) {"input":"repeats","expected":3}' : '';
-    const expected = listing(flag) ? text + (flag === '--listing' && steps[i].preview || '') :
-      text + (include && appended || '') + (advice ? extra : '') + note;
+    const preview = flag !== '--listing-manual' && steps[i].preview;
+    const expected = text + (preview || '') + (include && appended || '') + (advice ? extra : '') + note;
     if (actual !== expected) throw new Error('Unexpected practice response ' + i);
   }
 }
@@ -163,7 +167,7 @@ async function session({ cwd, env }, agent, flag) {
 await withFixture(async open => {
   for (const agent of ['codex', 'claude']) {
     for (const flag of ['--manual', '--stdio', '--initial', '--pair', '--recover', '--example', '--listing-manual',
-      '--listing', '--changes', '--signal']) {
+      '--listing', '--changes', '--signal', '--listing-signal']) {
       await open(agent, 'baseline', fixture => session(fixture, agent, flag));
     }
   }

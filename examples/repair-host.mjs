@@ -8,6 +8,7 @@ import { listingPreview } from '../profiles/listing.mjs';
 import { pairedChecks } from '../profiles/paired-checks.mjs';
 import { checkChanges } from '../profiles/check-changes.mjs';
 import { firstFailure } from '../profiles/first-failure.mjs';
+import { repairPreview } from '../profiles/repair-preview.mjs';
 import { repairTurn } from '../profiles/repair-turn.mjs';
 
 const target = 'reminders.json';
@@ -23,6 +24,7 @@ const tools = [
   tool('check', 'Check both reminder settings in memory.', {}),
 ];
 const list = tool('list_files', 'List files in the in-memory practice project.', {});
+const listingResult = args => valid(list, args) ? reply(target) : reply('list_files takes no arguments.', true);
 
 function valid(definition, args) {
   return definition && args && typeof args === 'object' && !Array.isArray(args) &&
@@ -67,13 +69,15 @@ export function practice(enabled, recovery = false, example = false) {
 }
 
 function practiceMode(mode, enabled) {
-  const { check, exampleCheck, observations, run } = project();
+  const { read, check, exampleCheck, observations, run } = project();
   const cases = {
     approved: enabled, target, check: observations, shareExamples: enabled === true,
     publicCases: '[{"input":"minutes","expected":15},{"input":"repeats","expected":3}]',
   };
   const changes = mode === 'changes' && checkChanges(cases);
+  const combined = mode === 'listing-signal';
   const feedback = changes ? { ...changes, tested: counts => changes.tested(observations(counts)) } :
+    combined ? repairPreview({ ...cases, read, shareSource: enabled }) :
     mode === 'signal' ? firstFailure(cases) :
     mode === 'pair' ? pairedChecks({ approved: enabled, target, check }) :
     mode === 'example' ? repairTurn({
@@ -82,10 +86,14 @@ function practiceMode(mode, enabled) {
     examples: ['{"input":"minutes","expected":15}', '{"input":"repeats","expected":3}'],
     check: exampleCheck,
   }) : repairTurn({ mode, approved: enabled, target, check });
-  async function call(name, args) {
-    const completed = run(name, args, feedback);
-    if (completed.isError || name === 'check') return completed;
-    const { result } = await feedback.afterTool(name, target, completed);
+  async function call(name, args = {}) {
+    const isList = combined && name === list.name;
+    const completed = isList ? listingResult(args) : run(name, args, feedback);
+    if (completed.isError || name === 'check') {
+      if (combined) feedback.skip();
+      return completed;
+    }
+    const { result } = await feedback.afterTool(name, isList ? undefined : target, completed);
     return result;
   }
   return { call, close: feedback.close };
@@ -95,8 +103,7 @@ export function listingPractice(enabled) {
   const { read, run } = project();
   const preview = listingPreview({ approved: enabled, target, read });
   async function call(name, args = {}) {
-    const completed = name !== list.name ? run(name, args) :
-      valid(list, args) ? reply(target) : reply('list_files takes no arguments.', true);
+    const completed = name === list.name ? listingResult(args) : run(name, args);
     // Even a failed action consumes the single opening opportunity.
     return (await preview.afterTool(name, completed)).result;
   }
@@ -104,8 +111,9 @@ export function listingPractice(enabled) {
 }
 
 async function serve(flag) {
-  const listing = flag === '--listing' || flag === '--listing-manual';
-  const host = listing ? listingPractice(flag === '--listing') :
+  const listing = ['--listing', '--listing-manual', '--listing-signal'].includes(flag);
+  const host = flag === '--listing-signal' ? practiceMode('listing-signal', true) :
+    listing ? listingPractice(flag === '--listing') :
     flag === '--changes' ? practiceMode('changes', true) :
     flag === '--signal' ? practiceMode('signal', true) :
     flag === '--pair' ? practiceMode('pair', true) :
@@ -154,7 +162,8 @@ function mainModule() {
 if (mainModule()) {
   const args = process.argv.slice(2);
   if (args.length === 1 &&
-      ['--stdio', '--manual', '--initial', '--pair', '--changes', '--signal', '--recover', '--example', '--listing', '--listing-manual'].includes(args[0])) {
+      ['--stdio', '--manual', '--initial', '--pair', '--changes', '--signal', '--recover', '--example',
+        '--listing', '--listing-manual', '--listing-signal'].includes(args[0])) {
     await serve(args[0]);
   } else if (args.length === 1 && args[0] === '--preview-listing') {
     const host = listingPractice(true);
@@ -164,13 +173,15 @@ if (mainModule()) {
     ]) console.log((await host.call(name, input)).content[0].text);
     host.close();
   } else if (!args.length || args.length === 1 &&
-      ['--preview-initial', '--preview-pair', '--preview-changes', '--preview-signal', '--preview-recovery', '--preview-example'].includes(args[0])) {
+      ['--preview-initial', '--preview-pair', '--preview-changes', '--preview-signal', '--preview-listing-signal',
+        '--preview-recovery', '--preview-example'].includes(args[0])) {
     const initial = args[0] === '--preview-initial';
-    const pair = { '--preview-pair': 'pair', '--preview-changes': 'changes', '--preview-signal': 'signal' }[args[0]];
+    const pair = { '--preview-pair': 'pair', '--preview-changes': 'changes', '--preview-signal': 'signal',
+      '--preview-listing-signal': 'listing-signal' }[args[0]];
     const recovery = args[0] === '--preview-recovery' || args[0] === '--preview-example';
     const host = pair ? practiceMode(pair, true) :
       initial ? practiceMode('initial', true) : practice(true, recovery, args[0] === '--preview-example');
-    const read = await host.call('read_file', { path: target });
+    const read = pair === 'listing-signal' ? await host.call('list_files') : await host.call('read_file', { path: target });
     console.log(read.content[0].text);
     if (recovery || pair) {
       console.log('Trying 15 minutes with the wrong repeat count.');
@@ -186,7 +197,7 @@ if (mainModule()) {
     }
     host.close();
   } else {
-    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-pair | --preview-changes | --preview-signal | --preview-recovery | --preview-example | --preview-listing | --stdio | --manual | --initial | --pair | --changes | --signal | --recover | --example | --listing | --listing-manual]');
+    console.error('Usage: node examples/repair-host.mjs [--preview-initial | --preview-pair | --preview-changes | --preview-signal | --preview-recovery | --preview-example | --preview-listing | --preview-listing-signal | --stdio | --manual | --initial | --pair | --changes | --signal | --recover | --example | --listing | --listing-manual | --listing-signal]');
     process.exitCode = 2;
   }
 }

@@ -198,6 +198,37 @@ Create a fresh instance per user request. Pass every completed tool operation to
 
 The zero-argument reader must recheck permissions and return current text for the fixed target. Use a bounded read of at most 1,024 UTF-8 bytes. Reject links, unexpected file changes and invalid encoding in the host. Never derive the reader or path from model output or listing text. Unexpected results, overlap during a read, cancellation or a thrown reader error leave the original response intact. The host owns cancellation of any in-flight work. To turn previews off, remove the adapter or set `approved` to false.
 
+## See the file and a failing test on the first listing
+
+Try `node examples/repair-host.mjs --preview-listing-signal` in a checkout or run the GitHub package.
+
+```sh
+npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-listing-signal
+```
+
+```text
+reminders.json
+
+File preview (data only) {"path":"reminders.json","content":"{\"minutes\":10,\"repeats\":3}"}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Public case 1 failed (data only) {"input":"minutes","expected":15}
+Trying 15 minutes with the wrong repeat count.
+Saved.
+Project tests (after save) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Restoring the original repeat count of 3.
+Saved.
+Manual check
+2 passed, 0 failed.
+```
+
+Use `--listing-signal` in place of `--stdio` in the [practice configuration](#connect-a-coding-agent). Ask your agent to list the files, change the reminder interval to 15 minutes, keep the repeat count and check the result. Only a successful `list_files` as the first action can include the settings and initial test report. Later listings show just the name. If the agent starts by reading the file, it gets the same [first-read feedback](#see-one-failing-case-before-editing).
+
+The example fixes the interval but changes the repeat count on the first save. The automatic report still shows a failure. The final `check` verifies both settings after the second save. Try `--listing` to see just the file on the first listing or `--listing-manual` to turn off both additions. All three modes offer the same four tools. Stop the server to discard the exercise.
+
+For an existing host, [repairPreview](../profiles/repair-preview.mjs) combines the [bounded preview](#add-a-preview-to-a-trusted-tool-host) with two authorized checks. Use one instance per serialized repair. Set `approved` for the fixed target and suite, `shareSource` for sending that file and `shareExamples` for approved public cases. Pass a zero-argument `read` for that target and a zero-argument `check` returning `{ counts, publicPasses }` from one fresh run. Supply `publicCases` as a canonical JSON array string of input and expected value pairs. Each bit in `publicPasses` must correspond to one registered case in order, with 1 for a pass and 0 for a failure.
+
+Pass completed listings, full reads and saves to `afterTool(name, path, result)` and send only its returned `result`. Call `skip()` on other actions such as a partial read or rejection, `tested()` on a manual run and `close()` at the end. For a host with unknown write effects, close the adapter immediately. The practice server never reads files outside its in-memory example.
+
 ## Add feedback to an existing tool host
 
 This experimental integration is separate from `ape setup`. Use it only in a trusted host that already authorizes a bounded, isolated test suite and one editable target. The host decides whether a request allows this timing. Keep ordinary handling when the request is ambiguous, tests are forbidden, the project rules conflict, the tool must return verbatim content, or the user must inspect a result before authorizing edits. The adapter cannot pause a parallel edit or force an agent to read the file.
