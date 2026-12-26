@@ -8,6 +8,7 @@ import { isDeepStrictEqual as same } from 'node:util';
 import assert from 'node:assert/strict';
 import { matches, sha256 } from '../../run.mjs';
 import { local } from '../collect.mjs';
+import { gradeCode } from '../code-grade.mjs';
 import { executable } from '../runtime.mjs';
 import { withLocalServer, waitForCold } from '../context/cold.mjs';
 import { localModel } from '../route/native.mjs';
