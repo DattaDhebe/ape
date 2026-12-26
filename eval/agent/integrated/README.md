@@ -68,6 +68,25 @@ A working fix passes two public and eight hidden cases without mutating its inpu
 | Claude Code | 1 | 1 → 1 | 0 | 1 → 1 | 1 → 1 | 5 → 5 | 0 → 3 |
 | Claude Code | 2 | 0 → 0 | 0 | 0 → 0 | 0 → 0 | 6 → 3 | 0 → 4 |
 
+### When did passing tests miss a bug?
+
+In **13 of 19** repairs with a passing final public test report, the saved code failed independent checks. Six passed those checks. One of the six lacked the evidence needed for delivery. The counts below cover repeated attempts at the same four repairs. One Claude Code attempt lacked usage and has no verified result.
+
+| Client | Setup | Attempts | Final public pass | Failed independent checks despite public pass | Working among public passes | Delivered |
+|---|---|---:|---:|---:|---:|---:|
+| Codex | Alone | 8 | 4 | 2 | 2 | 1 |
+| Codex | APE | 8 | 4 | 2 | 2 | 2 |
+| Claude Code | Alone | 8 | 5 | 4 | 1 | 1 |
+| Claude Code | APE | 8 | 6 | 5 | 1 | 1 |
+
+[Recalculate the split](second-check.mjs) from the published grades and test counts. Neither client saw the hidden cases. The later [optional regression suite](../../../examples/proof.md#check-a-second-suite) can check additional cases that you supply. This comparison did not measure its effect on agent accuracy, retries or cost.
+
+### What would reach 30%?
+
+With discounted cache reads, repairs accounted for 60.9% of original Codex spending and 50.6% for Claude Code. Suppose we cut spending on repairs by 25% in each round, kept every original pass and left all other tasks unchanged. Each client would need **four of its seven failed repairs** to pass on the first try, at least two per round. That would reach 30% lower cost per success for the whole mix in each round and overall at both cache prices.
+
+The [budget planner](https://dattadhebe.github.io/ape/fields/?study=integrated#budget) uses only the complete agent-alone measurements. It divides the reduced spend by the original successes plus additional first passes. It does not fill the missing APE charge or predict gains on new tasks. Include extra checks and retries in any proposed budget.
+
 ## Usage and pricing
 
 The 160 attempts include four local deliveries and five call-limit failures. The 382 metered calls include tool turns, failures and the installed instruction whenever sent. One additional response has unknown usage. Estimates use USD per million tokens at $1 for fresh input, $0.10 for cache reads, $1.25 for writes and $4 for output. The alternative uses $1 for all input. Local setup amortized over 200 uses, direct copies, tests and grading have no provider fee here. We exclude labor, hardware and electricity. Ollama issued no bill.
@@ -111,7 +130,8 @@ Extraction required exact typed JSON. Classification required the exact label. F
 node eval/agent/integrated/run.mjs audit
 node eval/agent/integrated/evidence.mjs verify
 node eval/agent/integrated/sensitivity.mjs
-node --test test/integrated*.test.mjs
+node eval/agent/integrated/second-check.mjs
+node --test test/integrated*.test.mjs test/second-check.test.mjs test/fields-budget.test.mjs
 ```
 
 For a new run in an isolated checkout, install the pinned clients and Ollama model in [the plan](plan.json). Use `node eval/agent/integrated/run.mjs mock` for scripted activation checks and replace `mock` with `collect` for local inference. The harness checks the model digest, tools, client versions and source pins. Keep `.agent-local/trials` private.

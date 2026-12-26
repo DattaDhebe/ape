@@ -42,13 +42,35 @@ Host · Project tests (before save) FAIL. 1 total, 0 passed, 1 failed, 0 skipped
 Host · Project tests (after save) PASS. 1 total, 1 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.
 ```
 
-- For your own project, replace the two file paths and request. Use ordinary unlinked files up to 4 MiB in a standard Git root. Use forward slashes, exact capitalization and simple names. Git must see both files. Choose a distinct `.js`, `.mjs` or `.cjs` test with registered Node tests.
+- For your own project, replace the file paths and request. Use ordinary unlinked files up to 4 MiB in a standard Git root. Use forward slashes, exact capitalization and simple names. Git must see every named file. Choose distinct `.js`, `.mjs` or `.cjs` suites with registered Node tests.
 - Omit `--before` for a final check only. With `--before`, an unreadable result blocks launch. A passing starting suite is allowed. Check the first line yourself if reproducing a bug matters.
-- APE starts the final test only when the program exits successfully, the target bytes change and the named test file stays unchanged. It watches those two files at checkpoints. Other dependencies, test contents loaded through imports and intermediate edits are outside that check.
+- APE starts the final test only when the program exits successfully, the target bytes change and the named test files stay unchanged. It checks those files at checkpoints. Other dependencies, test contents loaded through imports and intermediate edits are outside that check.
 - The wrapper uses `node --test --test-reporter=tap --test-timeout=20000 -- FILE` with a 30-second process limit and a 1 MiB combined output limit per test run. It suppresses test output except the counts. Cancellation stops the direct child. Descendant processes can outlive it.
 - A verified final pass exits 0. Missing evidence, failed or incomplete tests, changed test totals or no change exit 1. Invalid setup exits 2. The wrapper passes through a nonzero program exit. Review the diff and run the full suite before merging.
 
 The wrapper sees the process start and exit. It cannot see tests the agent ran on its own, so it can duplicate them. It makes no claim about what the model saw. The [comparison](../eval/agent/boundary/README.md) measures a host with direct access to edit and test tools. Its cost results apply to that integration only.
+
+## Check a second suite
+
+The focused Save button test allows a subtle bug. A fix might ignore a second save with the same text even after the first request finishes. [Three additional tests](save-button/regression.mjs) check that case, two buttons sharing one sender and a double-click during a retry.
+
+Preview the extra check from the same disposable Save button project. Replace the part after `--` with your own foreground agent if needed. Review both suites and the code they load before adding `--yes` before `--`.
+
+```sh
+npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof run --target save.mjs --test suite.mjs --regression regression.mjs --before -- codex exec "Fix duplicate saves in save.mjs. Keep retries and independent buttons working."
+```
+
+Only the focused test runs before launch. If every focused test passes on the final edit, APE runs the second suite once on that same version. A faulty edit can produce the following result and exit 1.
+
+```text
+Host · Project tests (before save) FAIL. 1 total, 0 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Host · Project tests (after save) PASS. 1 total, 1 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.
+Host · Regression · Project tests (current files) FAIL. 3 total, 2 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+```
+
+The second suite adds local runtime. APE sends no logs back to the agent and starts no retry. Agents can still read project files with their usual permissions. A failure can predate the change because the second suite runs only on the final edit. Run `node --test regression.mjs` yourself in the trusted project to see which case failed.
+
+From the APE repository, run `node --test test/proof-regression.test.mjs` to reproduce three faulty edits and one correct edit with no model. All four pass the focused test. Only the correct edit passes both suites. [Results from an earlier agent study](../eval/agent/integrated/README.md#when-did-passing-tests-miss-a-bug) explain why a second check is useful.
 
 ## Integrate with a tool server
 

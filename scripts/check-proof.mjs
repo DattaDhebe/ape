@@ -18,6 +18,7 @@ const callID = (agent, index) => (agent === 'codex' ? 'call_' : 'toolu_') + inde
 const target = 'counter.js', suite = 'counter.test.mjs';
 const prompt = 'In counter.js make solve add one to the input even if the input is zero.';
 const fields = process.argv.includes('--fields');
+const regression = process.argv.includes('--regression');
 const fixed = 'function solve(n) { return n + 1; }';
 
 function client(agent, model, cwd, config, limit) {
@@ -97,11 +98,21 @@ const source = readFileSync('counter.js', 'utf8');
 for (const n of [0, 4]) test('increment ' + n, () =>
   assert.equal(runInNewContext(source + '; solve(' + n + ')', {}, { timeout: 1000 }), n + 1));
 `, create);
+  if (regression) await writeFile(join(cwd, 'negative.test.mjs'), `import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+test('increment a negative number', () => {
+  const source = readFileSync('counter.js', 'utf8');
+  assert.equal(runInNewContext(source + '; solve(-2)', {}, { timeout: 1000 }), -1);
+});
+`, create);
   if (fields) await writeFile(join(cwd, 'package.json'), '{"name":"demo","version":"1.0.0","private":true}', create);
   const run = async (url, model, limit) => {
     const settings = { ...env, CODEX_OSS_BASE_URL: url + '/v1', ANTHROPIC_BASE_URL: url, ANTHROPIC_MODEL: model,
       ANTHROPIC_DEFAULT_HAIKU_MODEL: model, CLAUDE_CODE_SUBAGENT_MODEL: model };
     const checks = [file('proof.mjs'), 'run', '--target', target, '--test', suite,
+      ...(regression ? ['--regression', 'negative.test.mjs'] : []),
       '--before', '--yes', '--', executable(agent), ...client(agent, model, cwd, config, limit)];
     const args = fields ? [file('ape-cli.mjs'), 'fields', '--file', 'package.json', '--yes', '--', process.execPath, ...checks] : checks;
     const send = input => new Promise(resolve => {
@@ -125,6 +136,8 @@ for (const n of [0, 4]) test('increment ' + n, () =>
     assert.equal(text.split(rule).length, 2, 'Coding rule was changed or duplicated.');
     assert.equal(text.split(prompt).length, 2, 'Original prompt was changed or duplicated.');
     assert.ok(!text.includes('Host · Project tests'), 'Receipt reached the provider.');
+    // A client may list project filenames in its own context.
+    assert.ok(!text.includes('Host · Regression') && !text.includes('increment a negative number'));
     if (index) assert.ok(text.includes('Saved.'));
     respond(res, agent, index);
   });
@@ -132,6 +145,8 @@ for (const n of [0, 4]) test('increment ' + n, () =>
   assert.ok(result.stdout.includes('Change saved.') && !result.stdout.includes('Host · Project tests'));
   assert.ok(result.stderr.includes('Host · Project tests (before save) FAIL. 2 total, 1 passed, 1 failed') &&
     result.stderr.includes('Host · Project tests (after save) PASS. 2 total, 2 passed, 0 failed'));
+  assert.ok(!result.stdout.includes('Host · Regression'));
+  assert.equal(result.stderr.includes('Host · Regression · Project tests (current files) PASS. 1 total, 1 passed'), regression);
   assert.equal(await readFile(join(cwd, target), 'utf8'), fixed);
   console.log(agent, 'verified the installed rule, unchanged request, actual edit and separate Node test receipt.');
 }

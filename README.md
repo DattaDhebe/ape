@@ -154,7 +154,9 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 
 ## Install the on-demand plugin
 
-Use the published skill to **write or shorten a prompt**. It runs on demand, independently of the coding rule. The [published archive](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) includes the instructions and MIT license. The [client configuration](skills/agent-prompt-engineer/agents/openai.yaml) stays in this repository.
+Use the published skill to **write or shorten a prompt**. It runs on demand, independently of the coding rule. The [community registry archive](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) includes the instructions and MIT license. The [client configuration](skills/agent-prompt-engineer/agents/openai.yaml) stays in this repository.
+
+**Can I use APE in Codex without a ChatGPT listing?** Yes. The commands below install from GitHub. ChatGPT and Codex [share a public plugin directory](https://learn.chatgpt.com/docs/plugins). A listing there requires a [separate OpenAI review](https://developers.openai.com/plugins/deploy/submission).
 
 <details>
 <summary>Install the skill with Codex CLI, Claude Code or the Vercel skills CLI</summary>
@@ -353,6 +355,8 @@ npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof
 ```
 
 To check an actual edit, [preview a run with your own agent and one Node test](examples/proof.md). An authorized run executes the test and edited code with your permissions. Use a trusted checkout. Results print separately from the reply. The wrapper can repeat tests the agent ran itself. The [study host](eval/agent/boundary/README.md) sees the tool calls and can reuse those tests.
+
+Add [`--regression regression.mjs`](examples/proof.md#check-a-second-suite) to run another suite only after the focused tests pass. In the Save button exercise, this catches three faulty fixes the first suite accepts. It makes no additional agent call.
 
 ## Send shorter test reports to any coding agent
 
@@ -560,6 +564,8 @@ For a single integration, append one of these options to the command. Use the sa
 ---
 
 ## What reduced cost per correct task?
+
+[Explore the 30% and 50% goals](https://dattadhebe.github.io/ape/fields/?study=integrated#budget). On the original task mix below, even a hypothetical 25% cut in repair spending would still require four more first-try repairs per client to reach 30% overall. That assumes no lost passes.
 
 **What happened with all three features together?** In [160 attempts](eval/agent/integrated/README.md), the project rule, local JSON lookup and automatic repair checks reduced Codex tokens by 6.9% and estimated cost per success by 11.8%. First passes stayed at 11/40, but writing fell from 6/8 to 3/8. Claude Code rose from 9/40 to 11/40 with one missing charge. [Compare both rounds](https://dattadhebe.github.io/ape/fields/?study=integrated#study). The extra features stay opt-in.
 

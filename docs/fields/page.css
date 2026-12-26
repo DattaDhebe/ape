@@ -9,7 +9,11 @@ textarea{display:block;width:100%;border:1px solid #b8bdcf;border-radius:10px;pa
 #decision[data-local="true"]{background:#e0f7ed;color:#116747}
 #reason{margin:8px 0 18px}
 #output{margin-top:6px;max-height:260px;overflow:auto;color:#392689;background:#f0edfe;user-select:all}
-#study{scroll-margin-top:16px}
+#study,#budget{scroll-margin-top:16px}
+#forecast{gap:16px}
+#forecast>div{border-radius:12px;background:#f6f5fe;padding:16px}
+#forecast strong{font-size:16px}
+#forecast h3{margin-bottom:4px}
 #comparison{align-items:stretch;font-variant-numeric:tabular-nums;gap:16px}
 #comparison>div{border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.5vw,16px)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}

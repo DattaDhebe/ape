@@ -8,6 +8,12 @@
 
 In [160 attempts on fresh projects](integrated/README.md), Codex used 6.9% fewer tokens and the estimated cost per correct task fell 11.8%. Five gains masked five lost passes. Leaving out a single JSON request reversed the apparent saving. Claude Code went from 9 to 11 passes out of 40. Its total cost remains unknown because a tool argument failure lacked usage. [Compare workloads and both rounds](https://dattadhebe.github.io/ape/fields/?study=integrated#study).
 
+Of 19 final passing test reports across both setups, [13 came from repairs that failed independent checks](integrated/README.md#when-did-passing-tests-miss-a-bug). [Explore how many additional repairs would have to work](https://dattadhebe.github.io/ape/fields/?study=integrated#budget) to meet a cost target in both rounds.
+
+## Choosing a label from a JSON field
+
+[Two local readers](verdict/README.md) each recognized 0 of 12 independent requests. Neither answered any control request. Both stopped before model trials, so there is no measured saving. Local classification stays off.
+
 ## Copying requested JSON fields locally
 
 In [176 attempts](fields/README.md), each client gained six first passes by skipping the model on three distinct requests, each tried twice. Codex used 10.2% fewer tokens. Estimated spend fell 3.4% and cost per success fell 48.0%. An interruption left Claude Code's overall cost unknown. Code, classification and writing gained no first passes. [Try a lookup and compare both cache prices](https://dattadhebe.github.io/ape/fields/#study).

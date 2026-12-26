@@ -8,14 +8,15 @@ import { parseArgs } from 'node:util';
 import { repairProof } from './profiles/repair-proof.mjs';
 import { testLine } from './profiles/verified-save.mjs';
 
-const usage = 'Usage: ape-proof run --target src/cart.js --test test/cart.test.mjs [--before] [--yes] -- PROGRAM [args...]';
+const usage = 'Usage: ape-proof run --target src/cart.js --test test/cart.test.mjs [--regression test/other.test.mjs] [--before] [--yes] -- PROGRAM [args...]';
 const help = usage + '\n\n' +
-  'Preview one foreground command and a fixed local Node.js test in a trusted Git root.\n' +
+  'Preview one foreground command and local Node.js tests in a trusted Git root.\n' +
   'Use ordinary unlinked relative paths with forward slashes. Choose a trusted executable outside the project.\n' +
   'With --yes the agent inherits your terminal and environment. Arguments pass through unchanged, without a shell.\n' +
-  'Review both the test and code it loads. They execute with your permissions. This is not a sandbox.\n' +
+  'Review every test and the code it loads. They execute with your permissions. This is not a sandbox.\n' +
   'Optional --before runs the test before launch. A final check requires exit 0 and a changed target.\n' +
-  'Only the named target and suite are checked for changes. Stop other writers until the receipt appears.\n' +
+  'Optional --regression adds a second suite only after all focused tests pass on the final file.\n' +
+  'Only the named target and suites are checked for changes. Stop other writers until the receipt appears.\n' +
   'The wrapper cannot see manual test calls or individual edits, or tell what the agent observed.';
 
 class Refusal extends Error {}
@@ -31,12 +32,12 @@ function options(args) {
   let parsed;
   try {
     parsed = parseArgs({ args: args.slice(0, i), tokens: true, options: {
-      target: str, test: str, before: bool, yes: bool,
+      target: str, test: str, regression: str, before: bool, yes: bool,
     } });
   } catch { refuse(usage); }
   const { values, tokens } = parsed;
   if (tokens.some(t => t.kind !== 'option') || new Set(tokens.map(t => t.name)).size !== tokens.length ||
-      !values.target || !values.test || args.some(a => a.includes('\0'))) refuse(usage);
+      !values.target || !values.test || values.regression === '' || args.some(a => a.includes('\0'))) refuse(usage);
   return { ...values, command: args[i + 1], tail: args.slice(i + 2) };
 }
 
@@ -117,9 +118,11 @@ function file(root, parts) {
   } finally { closeSync(fd); }
 }
 
-function project(root, target, test) {
-  const source = pathParts(target), suite = pathParts(test);
-  if (target.toLowerCase() === test.toLowerCase() || !/\.(?:js|mjs|cjs)$/.test(test)) {
+function project(root, target, test, regression) {
+  const paths = regression ? [target, test, regression] : [target, test];
+  const parts = paths.map(pathParts);
+  if (new Set(paths.map(p => p.toLowerCase())).size !== paths.length ||
+      paths.slice(1).some(path => !/\.(?:js|mjs|cjs)$/.test(path))) {
     refuse('Choose a distinct .js, .mjs or .cjs Node test file.');
   }
   const git = resolveProgram(root, 'git');
@@ -130,11 +133,12 @@ function project(root, target, test) {
     }
     if (!inspect(join(root, '.git'))?.isDirectory() || !inspect(join(root, '.git/HEAD'))?.isFile() ||
         !inspect(join(root, '.git/objects'))?.isDirectory()) refuse('Start in an ordinary trusted Git root.');
-    const a = file(root, source), b = file(root, suite);
-    const ignored = spawnSync(git, ['-c', 'core.fsmonitor=false', 'check-ignore', '--no-index', '--', target, test],
+    const [source, ...suites] = parts.map(path => file(root, path));
+    const suite = suites.map(s => s.revision).join(':');
+    const ignored = spawnSync(git, ['-c', 'core.fsmonitor=false', 'check-ignore', '--no-index', '--', ...paths],
       { cwd: root, stdio: 'ignore', env: environment(), windowsHide: true, timeout: 5000 });
-    if (ignored.status !== 1) refuse('Check Git availability and ignore rules. Both files must be visible.');
-    return { hash: a.hash, suite: b.revision, revision: digest(a.revision + b.revision) };
+    if (ignored.status !== 1) refuse('Check Git availability and ignore rules. All named files must be visible.');
+    return { hash: source.hash, suite, revision: digest(source.revision + suite) };
   };
 }
 
@@ -208,16 +212,17 @@ export async function runProject(args) {
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP', ...(win ? ['SIGBREAK'] : [])];
   let ready = false, proof;
   try {
-    const { target, test, before = false, yes, command, tail } = options(args);
+    const { target, test, regression, before = false, yes, command, tail } = options(args);
     const root = process.cwd();
     const executable = resolveProgram(root, command);
-    const inspectProject = project(root, target, test);
+    const inspectProject = project(root, target, test, regression);
     const initial = inspectProject();
     if (!yes) {
       console.log('Preview only. No agent or tests started.\nTarget ' + target + '\nNode test ' + test +
         '\nTiming ' + (before ? 'before launch and ' : '') + 'after successful exit with a changed target.' +
+        (regression ? '\nRegression test ' + regression + ' only after the final focused tests pass.' : '') +
         '\nProgram ' + JSON.stringify(executable) + ' with ' + tail.length + ' arguments (hidden).' +
-        '\nReview the test and all code it loads. Add --yes before -- to authorize execution with your permissions.');
+        '\nReview each test and all code it loads. Add --yes before -- to authorize execution with your permissions.');
       return 0;
     }
     ready = true;
@@ -228,11 +233,15 @@ export async function runProject(args) {
       if (snapshot.revision !== checkpoint.revision || snapshot.suite !== initial.suite) refuse('Project changed.');
       return snapshot.revision;
     }
-    proof = repairProof({ approved: true, before, signal, revision, async check() {
+    async function checkSuite(path) {
       revision();
       const result = await runChild(process.execPath,
-        ['--test', '--test-reporter=tap', '--test-timeout=20000', '--', test], root, signal, true);
+        ['--test', '--test-reporter=tap', '--test-timeout=20000', '--', path], root, signal, true);
       revision();
+      return result;
+    }
+    proof = repairProof({ approved: true, before, signal, revision, async check() {
+      const result = await checkSuite(test);
       beforeRan = !!result;
       return result;
     } });
@@ -257,8 +266,21 @@ export async function runProject(args) {
     if (before && result.before?.counts.total !== result.after.counts.total) {
       refuse('Test count changed between runs. Review the suite before comparing results.');
     }
-    console.error(result.text);
-    return result.after.counts.total === result.after.counts.passed ? 0 : 1;
+    const passed = result.after.counts.total === result.after.counts.passed;
+    if (!regression) {
+      console.error(result.text);
+      return passed ? 0 : 1;
+    }
+    if (!passed) {
+      console.error(result.text + '\nRegression test skipped because the focused run did not pass.');
+      return 1;
+    }
+    // Do not issue a passing receipt for an outdated file. Both suites
+    // must see the same target and both original test files.
+    const counts = await checkSuite(regression);
+    if (!counts || signal.aborted) refuse('Regression test unavailable. No verified result.');
+    console.error(result.text + '\nHost · Regression · ' + testLine(counts, 'current'));
+    return counts.total === counts.passed ? 0 : 1;
   } catch (error) {
     console.error(error instanceof Refusal ? error.message : 'Verification unavailable. Review paths and access.');
     return ready ? 1 : 2;

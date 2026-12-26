@@ -18,9 +18,11 @@ The rule guides the agent to find relevant code, make a focused change and test 
 
 - [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)
+- [Explore how many more tasks would have to pass to reach a cost target](https://dattadhebe.github.io/ape/fields/#budget)
+- [Check why two local classification rules stayed off](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/verdict/README.md)
 - [Compare project rules, local lookups and repair checks together across 160 attempts](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/integrated/README.md)
 - [Compare manual and host-run tests, working fixes and cost per verified delivery](https://dattadhebe.github.io/ape/reporter/proof.html)
-- [Preview one trusted foreground agent and Node test with ape-proof](https://raw.githubusercontent.com/DattaDhebe/ape/main/examples/proof.md)
+- [Preview one trusted foreground agent with focused and optional regression tests](https://raw.githubusercontent.com/DattaDhebe/ape/main/examples/proof.md)
 - [Compare repair costs and accuracy when the first file list includes approved code and a failing test](https://dattadhebe.github.io/ape/reporter/preview.html)
 - [Check a draft against a word range and compare accuracy with first-draft reminders](https://dattadhebe.github.io/ape/length/target.html)
 - [Estimated cost and repeated mistakes when reusing approved replies in local Codex and Claude Code sessions](https://dattadhebe.github.io/ape/repeat/)

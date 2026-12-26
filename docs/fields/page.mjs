@@ -201,4 +201,8 @@ if (typeof document !== 'undefined') {
     import('./integrated.mjs').catch(() => null),
   ]);
   setupStudy(document, lookup?.results, integrated?.results);
+  const { setupBudget } = await import('./budget.mjs');
+  setupBudget(document, integrated?.results);
+  // Loading the results above the planner can move the initial fragment.
+  if (document.defaultView?.location.hash === '#budget') document.getElementById('budget').scrollIntoView();
 }
