@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Showing one failing case before the first edit
+
+In [216 local sessions](signal/README.md), switching from manual testing to automatic counts plus one failing example took verified repairs from 0 to 8 of 12 in Codex and 3 to 7 in Claude Code. One Codex call lacked usage. Claude Code's estimated cost per verified repair fell 66.8% at discounted rates, yet working files fell from 9 to 7. Neither client met the full goal. [Compare working files, test delivery and costs](https://dattadhebe.github.io/ape/reporter/signal.html).
+
 ## Finding a regression after the first edit
 
 In [144 local sessions with standard agent instructions](changes/README.md), automatic test feedback took verified repairs from zero to three of 12 in Codex and zero to four in Claude Code. All seven passed public tests on the first save. None of the six attempts that received a failure example completed a verified repair. Across all tasks, Claude Code used 8.1% more tokens but cost 29.2% less per success at discounted rates. A missing charge prevents a pooled Codex comparison. Neither client met the full goal. [Try a first-save regression and compare both repeats](https://dattadhebe.github.io/ape/reporter/changes.html).

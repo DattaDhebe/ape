@@ -1,0 +1,57 @@
+#practice,#comparison{scroll-margin-top:16px}
+h3,h4{font-size:16px;letter-spacing:-.015em;margin:0}
+.demo{display:grid;grid-template-columns:1.1fr 1fr;gap:16px 4%;margin:14px 0}
+.demo>div{min-width:0}
+.demo .bar{min-height:36px;gap:8px}
+#toggle{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:36px;color:var(--purple)}
+#toggle input{width:18px;height:18px;accent-color:var(--purple);margin:0;cursor:pointer}
+pre{margin:8px 0 0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#ececff;background:#24243b;border-radius:10px;font:14px/1.55 Consolas,"Liberation Mono",monospace}
+#read #note{padding:0;background:transparent;color:#a6f5d9;font-weight:600}
+.mobile-hint{display:none}
+.fixture{table-layout:auto;margin:4px 0;font-variant-numeric:tabular-nums}
+.fixture th:first-child{width:auto;padding-left:0}
+.fixture th:last-child,.fixture td:last-child{padding-right:0}
+.pass,.fail,#passes{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:650}
+.pass,.fail{text-align:center;min-width:44px}
+.pass{background:#ddf4ec;color:#125d4c}
+.fail{background:#fce9e5;color:#923323}
+#passes{background:#f1efff;color:#392689}
+#advance{margin-top:8px;min-height:44px;width:100%;background:var(--purple);color:white}
+#advance:hover{background:#44319f}
+#feedback{padding:12px 14px;border-radius:10px;background:#f1efff;color:#392689}
+#comparison{margin-top:26px;font-size:clamp(21px,3vw,25px);letter-spacing:-.03em}
+#results{margin-top:12px}
+#selection{font-size:18px}
+#missing{color:#862c1c;font-weight:650}
+.scroll{overflow:auto;margin-top:16px}
+.scroll table{margin:0;min-width:410px}
+.scroll th:first-child{width:34%;padding-left:0}
+.scroll th:last-child,.scroll td:last-child{padding-right:0}
+.scroll td{white-space:nowrap}
+.scroll th{color:var(--ink)}
+.scroll caption{font-weight:600}
+#performance tr:first-child,#performance tr:nth-child(3){font-weight:700;background:#f5f4fb}
+#performance tr th{padding-left:8px}
+#performance tr td:last-child{padding-right:8px}
+.subhead{margin:20px 0 10px}
+.scores strong{display:block;font-size:clamp(20px,3vw,25px);letter-spacing:-.03em;margin:4px 0;line-height:1.3}
+.scores .short strong{color:var(--purple)}
+.secondary{display:flex;align-items:baseline;gap:4px 20px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;background:#f5f5fb;border-radius:10px;font-size:14px}
+.secondary p{margin:0}
+.scores p{min-height:0}
+@media(max-width:760px){
+  .demo{grid-template-columns:minmax(0,1fr)}
+  .scroll table{min-width:390px}
+  .scroll th:first-child{width:31%}
+}
+@media(max-width:500px){
+  .mobile-hint{display:block;font-size:13px;font-weight:600;color:var(--purple)}
+  .scroll{background:linear-gradient(to left,#f1efff,white 14px)}
+  .scroll th:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--line)}
+  #performance tr:nth-child(odd):nth-child(-n+3) th{background:#f5f4fb}
+  pre{font-size:13px}
+}
+@media(max-width:360px){
+  .fixture th,.fixture td{font-size:12px;padding:7px 2px}
+  .pass,.fail{min-width:34px;padding:2px 4px}
+}

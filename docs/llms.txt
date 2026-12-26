@@ -20,4 +20,5 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Coding agent studies and limitations](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/README.md)
 - [Document selection and delivery before inference](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/handbook/README.md)
 - [First-save test feedback with standard agent instructions](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/changes/README.md)
+- [Timing a public test example before the first edit](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/signal/README.md)
 - [Shorter instructions and two automatic checks in 144 local sessions](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/two-checks/README.md)
