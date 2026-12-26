@@ -19,6 +19,8 @@ import { withProject } from '../../../scripts/check-setup.mjs';
 import { fieldSession } from '../../../profiles/pick.mjs';
 import { protocol as initial, path, source, readBlock, screen as previous } from './run.mjs';
 
+const line = row => JSON.stringify(row) + '\n';
+
 export async function protocol() {
   const study = await initial();
   const raw = await source('trial.json');
