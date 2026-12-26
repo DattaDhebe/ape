@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308" role="img" aria-labelledby="title desc">
+<title id="title">APE | Save button exercise</title>
+<desc id="desc">The first click starts one request. During the save a second click must not start another request. After a failure the user must be able to retry.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#050c17"/><stop offset="1" stop-color="#0b192c"/></linearGradient>
+  <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="20" x2="1180" y1="0" y2="0"><stop stop-color="#53eced"/><stop offset=".55" stop-color="#94a6ff"/><stop offset="1" stop-color="#ffad67"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#53eced" stop-opacity=".20"/><stop offset="1" stop-color="#53eced" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.3" fill="#304865" opacity=".35"/></pattern>
+  <clipPath id="bounds"><rect x="2" y="2" width="1196" height="304" rx="20"/></clipPath>
+  <style>
+    text{font-family:Arial,"Liberation Sans",sans-serif}
+    .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    @keyframes flow{to{stroke-dashoffset:-224}}
+    @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+    @keyframes blink{0%,58%,100%{opacity:1}70%,88%{opacity:.18}}
+    @media (prefers-reduced-motion:no-preference){
+      .flow{animation:flow 6s linear infinite}
+      .pulse{animation:pulse 3.6s ease-in-out infinite}
+      .cursor{animation:blink 2.8s ease-in-out infinite}
+    }
+  </style>
+</defs>
+<g clip-path="url(#bounds)">
+<rect width="1200" height="308" fill="url(#bg)"/>
+<rect width="1200" height="308" fill="url(#grid)"/>
+<ellipse cx="670" cy="169" rx="294" ry="208" fill="url(#haze)" opacity=".35"/>
+<g class="mono" font-size="18" font-weight="bold" letter-spacing="2">
+  <text x="38" y="42" fill="#53eced" class="mono">// APE  /  SAVE BUTTON TEST</text>
+  <text x="1161" y="42" text-anchor="end" class="mono" fill="#92abc8">1 BUG  ·  2 CHECKS</text>
+</g>
+<path d="M248 173H337" fill="none" stroke="#304865" stroke-width="3"/><path d="M248 173H337" stroke="#53eced" fill="none" stroke-width="3" stroke-dasharray="24 200" class="flow" style="animation-delay:-1s"/>
+<path d="M604 173H670Q686 173 686 157V131Q686 115 702 115H770" fill="none" stroke="#304865" stroke-width="3"/><path d="M604 173H670Q686 173 686 157V131Q686 115 702 115H770" stroke="#53eced" fill="none" stroke-width="3" stroke-dasharray="24 200" class="flow" style="animation-delay:-4.2s"/>
+<path d="M604 173H670Q686 173 686 189V215Q686 231 702 231H770" fill="none" stroke="#304865" stroke-width="3"/><path d="M604 173H670Q686 173 686 189V215Q686 231 702 231H770" stroke="#ffad67" fill="none" stroke-width="3" stroke-dasharray="24 200" class="flow" style="animation-delay:-4.2s"/>
+<path d="M328 166L341 173 328 180Z M762 108L776 115 762 122Z" fill="#53eced"/>
+<path d="M762 224L776 231 762 238Z" fill="#ffad67"/>
+<circle cx="671" cy="173" r="14" fill="#94a6ff" opacity=".16"/><circle cx="671" cy="173" r="6" class="pulse" fill="#94a6ff"/>
+<g transform="translate(38 124)">
+  <rect width="210" height="97" rx="13" fill="#0b1a2b" stroke="#53eced" stroke-width="1.5"/>
+  <rect x="1" y="1" width="208" height="95" rx="12" fill="#53eced" opacity=".04"/>
+  <text x="22" y="33" class="mono" font-size="18" font-weight="bold" fill="#53eced" letter-spacing="1.4">INPUT</text>
+  <text x="22" y="72" font-size="28" font-weight="bold" fill="#f3f8ff" letter-spacing="-.6">Click Save</text>
+</g>
+<g transform="translate(346 124)">
+  <rect width="258" height="97" rx="13" fill="#0b1a2b" stroke="#94a6ff" stroke-width="1.5"/>
+  <rect x="1" y="1" width="256" height="95" rx="12" fill="#94a6ff" opacity=".04"/>
+  <text x="22" y="33" class="mono" font-size="18" font-weight="bold" fill="#94a6ff" letter-spacing="1.4">IN PROGRESS</text>
+  <text x="22" y="72" font-size="28" font-weight="bold" fill="#f3f8ff" letter-spacing="-.6">One request</text>
+</g>
+<g transform="translate(780 66)">
+  <rect width="381" height="97" rx="13" fill="#0b1a2b" stroke="#53eced" stroke-width="1.5"/>
+  <rect x="1" y="1" width="379" height="95" rx="12" fill="#53eced" opacity=".04"/>
+  <circle cx="41" cy="49" r="21" fill="#53eced" opacity=".14"/>
+  <path d="M31 49l7 7 13-15" stroke="#53eced" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="80" y="35" class="mono" font-size="18" font-weight="bold" letter-spacing="1.4" fill="#53eced">SECOND CLICK</text>
+  <text x="80" y="71" font-size="27" font-weight="bold" fill="#f3f8ff" letter-spacing="-.5">No extra request</text>
+</g>
+<g transform="translate(780 182)">
+  <rect width="381" height="97" rx="13" fill="#0b1a2b" stroke="#ffad67" stroke-width="1.5"/>
+  <rect x="1" y="1" width="379" height="95" rx="12" fill="#ffad67" opacity=".04"/>
+  <circle cx="41" cy="49" r="21" fill="#ffad67" opacity=".14"/>
+  <path d="M31 49l7 7 13-15" stroke="#ffad67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="80" y="35" class="mono" font-size="18" font-weight="bold" letter-spacing="1.4" fill="#ffad67">IF SAVING FAILS</text>
+  <text x="80" y="71" font-size="27" font-weight="bold" fill="#f3f8ff" letter-spacing="-.5">Retry enabled</text>
+</g>
+</g>
+<rect x="2" y="2" width="1196" height="304" rx="20" fill="none" stroke="#304865" stroke-width="2"/>
+<path d="M22 2H1178" fill="none" stroke="url(#edge)" stroke-width="3" opacity=".84"/>
+</svg>
