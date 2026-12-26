@@ -17,6 +17,7 @@ const name = 'write_file', full = 'mcp__repo__' + name;
 const callID = (agent, index) => (agent === 'codex' ? 'call_' : 'toolu_') + index;
 const target = 'counter.js', suite = 'counter.test.mjs';
 const prompt = 'In counter.js make solve add one to the input even if the input is zero.';
+const fields = process.argv.includes('--fields');
 const fixed = 'function solve(n) { return n + 1; }';
 
 function client(agent, model, cwd, config, limit) {
@@ -81,7 +82,7 @@ function respond(res, agent, index) {
 async function verify(agent, { cwd, root, env }) {
   const options = { cwd, env, windowsHide: true, stdio: 'ignore' };
   for (const mode of ['--yes', '--check']) {
-    execFileSync(process.execPath, [file('main.mjs'), 'setup', '--agent', agent, mode], options);
+    execFileSync(process.execPath, [file('ape-cli.mjs'), 'setup', '--agent', agent, mode], options);
   }
   const config = join(root, 'project.json'), log = join(root, 'log.jsonl');
   const publicTests = [{ input: 0, expected: 1 }, { input: 4, expected: 5 }];
@@ -96,16 +97,29 @@ const source = readFileSync('counter.js', 'utf8');
 for (const n of [0, 4]) test('increment ' + n, () =>
   assert.equal(runInNewContext(source + '; solve(' + n + ')', {}, { timeout: 1000 }), n + 1));
 `, create);
-  const run = (url, model, limit) => new Promise(resolve => {
+  if (fields) await writeFile(join(cwd, 'package.json'), '{"name":"demo","version":"1.0.0","private":true}', create);
+  const run = async (url, model, limit) => {
     const settings = { ...env, CODEX_OSS_BASE_URL: url + '/v1', ANTHROPIC_BASE_URL: url, ANTHROPIC_MODEL: model,
       ANTHROPIC_DEFAULT_HAIKU_MODEL: model, CLAUDE_CODE_SUBAGENT_MODEL: model };
-    const child = execFile(process.execPath, [file('proof.mjs'), 'run', '--target', target, '--test', suite,
-      '--before', '--yes', '--', executable(agent), ...client(agent, model, cwd, config, limit)],
-    { cwd, env: settings, windowsHide: true, timeout: 120000, maxBuffer: 4 * 1024 * 1024 },
-    (error, stdout, stderr) => resolve({ ok: !error, stdout, stderr }));
-    child.stdin.on('error', () => {});
-    child.stdin.end(prompt);
-  });
+    const checks = [file('proof.mjs'), 'run', '--target', target, '--test', suite,
+      '--before', '--yes', '--', executable(agent), ...client(agent, model, cwd, config, limit)];
+    const args = fields ? [file('ape-cli.mjs'), 'fields', '--file', 'package.json', '--yes', '--', process.execPath, ...checks] : checks;
+    const send = input => new Promise(resolve => {
+      const child = execFile(process.execPath, args,
+        { cwd, env: settings, windowsHide: true, timeout: 120000, maxBuffer: 4 * 1024 * 1024 },
+        (error, stdout, stderr) => resolve({ ok: !error, stdout, stderr }));
+      child.stdin.on('error', () => {});
+      child.stdin.end(input);
+    });
+    if (fields) {
+      const answer = await send('What are the name and version in package.json? Just give me those fields as JSON.');
+      assert.ok(answer.ok && answer.stderr.includes('Answered locally'));
+      assert.equal(answer.stdout.trim(), '{"name":"demo","version":"1.0.0"}');
+      assert.ok(!(await readFile(join(cwd, target), 'utf8')).includes('n + 1;'));
+      console.log(agent, 'verified a direct local answer before starting the agent.');
+    }
+    return send(prompt);
+  };
   const result = await bridge({ agent, run, model, limit: 2 }, ({ packet, res, index }) => {
     const text = JSON.stringify(packet);
     assert.equal(text.split(rule).length, 2, 'Coding rule was changed or duplicated.');

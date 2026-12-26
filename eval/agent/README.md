@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Copying requested JSON fields locally
+
+In [176 attempts](fields/README.md), each client gained six first passes by skipping the model on three distinct requests, each tried twice. Codex used 10.2% fewer tokens. Estimated spend fell 3.4% and cost per success fell 48.0%. An interruption left Claude Code's overall cost unknown. Code, classification and writing gained no first passes. [Try a lookup and compare both cache prices](https://dattadhebe.github.io/ape/fields/#study).
+
 ## When a working fix is missing test results
 
 In [144 local sessions](boundary/README.md), Claude Code produced the same six working repairs with both setups. A trusted host supplied the missing pre-edit tests. First passes across all four workloads rose from 2 to 8 out of 36 with identical token counts. The estimated cost per success fell 75% on that mix. The manual setup had zero successful repair deliveries, so the repair-only percentage is undefined. Codex went from 5 to 6 first passes overall and lost two working fixes. [Compare what the model and user saw, then set a price per test run](https://dattadhebe.github.io/ape/reporter/proof.html). Ordinary setup leaves automatic tests off.

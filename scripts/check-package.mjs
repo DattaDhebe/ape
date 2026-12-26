@@ -29,12 +29,27 @@ try {
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const demo = join(root, manifest.bin['ape-practice']);
   const proof = join(root, manifest.bin['ape-proof']);
+  assert.equal(execFileSync(process.execPath, [cli, 'proof'], { cwd, encoding: 'utf8', windowsHide: true }),
+    execFileSync(process.execPath, [proof], { cwd, encoding: 'utf8', windowsHide: true }));
   const proofDemo = (...args) => execFileSync(process.execPath, [proof, ...args], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(proofDemo(), /Host · Project tests \(before save\) FAIL[\s\S]+Host · Project tests \(after save\) PASS/);
   assert.match(proofDemo('--manual'), /Manual · Project tests \(after save\) PASS/);
   assert.match(proofDemo('run', '--help'), /--target .*--test .*--yes/);
   const proofProject = await mkdtemp(join(dir, 'proof-'));
   execFileSync('git', ['init', '--quiet'], { cwd: proofProject, windowsHide: true });
+  await writeFile(join(proofProject, 'package.json'), '{"name":"test","version":"0.1","private":true}');
+  {
+    const fields = (request, args = []) => spawnSync(process.execPath, [
+      cli, 'fields', '--file', 'package.json', '--yes', ...args,
+    ], { cwd: proofProject, encoding: 'utf8', input: request, windowsHide: true });
+    const answer = fields('What are name and version in package.json? Just give me those fields as JSON.');
+    assert.equal(answer.status, 0, answer.stderr);
+    assert.equal(answer.stdout.trim(), '{"name":"test","version":"0.1"}');
+    const fallback = 'In package.json change the version.\n\nKeep the name.';
+    const relayed = fields(fallback, ['--', process.execPath, '-e', 'process.stdin.pipe(process.stdout)']);
+    assert.equal(relayed.status, 0, relayed.stderr);
+    assert.equal(relayed.stdout, fallback);
+  }
   await writeFile(join(proofProject, 'item.txt'), 'before');
   await writeFile(join(proofProject, 'checks.mjs'), [
     "import test from 'node:test';",

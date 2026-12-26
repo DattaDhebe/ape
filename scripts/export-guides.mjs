@@ -149,7 +149,7 @@ function render(task) {
 
 export function guideFiles() {
   const files = new Map();
-  const urls = [site, ...['accept', 'agents', 'compare', 'scope', 'defer', 'length', 'concise', 'reporter',
+  const urls = [site, ...['accept', 'agents', 'compare', 'scope', 'defer', 'fields', 'length', 'concise', 'reporter',
     'repeat', 'rows', 'contextual', 'grounded', 'listing', 'share'].map(path => site + path + '/')];
   urls.push(site + 'scope/study.html', site + 'length/target.html', site + 'contextual/handbook.html', site + 'contextual/mentions.html',
     ...['initial', 'recovery', 'stalls', 'two-checks', 'changes', 'signal', 'preview', 'proof']

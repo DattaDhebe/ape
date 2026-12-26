@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Copy JSON fields without a model call · APE</title>
+  <meta name="description" content="Try a local JSON lookup. See when APE can answer directly, when the request needs an agent and how first passes and costs compare in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/fields/">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/fields/README.md" type="text/markdown">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/fields/">
+  <meta property="og:title" content="Can a JSON lookup skip a model call?">
+  <meta property="og:description" content="Edit a fictional project file and request. Compare direct answers, model calls and cost per success in Codex and Claude Code.">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../scope/style.css">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#setup">Try in a project</a><a href="#study">Compare results</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Copy JSON fields without a model call</h1>
+  <p class="lead">When the exact values are already in one approved file, APE can copy them into a JSON reply. Try changing the request or the data to see when the agent needs to take over.</p>
+
+  <section class="panel" aria-labelledby="demo-title">
+    <h2 id="demo-title">Try a project lookup</h2>
+    <p>This preview uses fictional data and runs entirely in this tab. Your edits stay in memory. The page never opens your files, uploads your text or contacts an agent.</p>
+    <p id="fallback">Enable JavaScript to try the examples.</p>
+    <div id="demo" hidden>
+      <div class="filters">
+        <label>Example
+          <select id="example">
+            <option value="manifest">Package details</option>
+            <option value="route">One matching route</option>
+            <option value="ambiguous">Two matching routes</option>
+            <option value="total">Calculate a total</option>
+          </select>
+        </label>
+        <button id="reset" type="button">Reset example</button>
+      </div>
+      <label for="request">Your request</label>
+      <textarea id="request" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      <div class="comparison">
+        <div>
+          <label for="source">Approved sample file · <code id="filename"></code></label>
+          <textarea id="source" rows="10" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          <p>Changing examples replaces both text boxes.</p>
+        </div>
+        <div>
+          <h3>What happens next</h3>
+          <div role="status" aria-atomic="true">
+            <strong id="decision"></strong>
+            <p id="reason"></p>
+          </div>
+          <h3 id="output-label"></h3>
+          <pre id="output" tabindex="0" aria-labelledby="output-label"></pre>
+        </div>
+      </div>
+      <details>
+        <summary>Which requests work locally?</summary>
+        <p>Ask for JSON, name the file and list up to 12 exact keys. Use one object or select a single row from an array by an exact value. The requested values can be strings, safe integers, booleans or null.</p>
+        <p>Try removing a key, duplicating a matching row or asking for a calculation. If the request or source fails a check, APE keeps the original request for an agent. The preview checks the example name and text. The terminal tool also checks the project files.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" id="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Try one trusted project file</h2>
+    <p>Use a trusted Git root with a public <code>package.json</code> you have reviewed. You need Git and Node.js 22 or 24. The first run downloads APE from GitHub. Omit <code>--yes</code> for a preview.</p>
+    <code class="command">npx --ignore-scripts DattaDhebe/ape fields --file package.json --yes</code>
+    <p>Enter one ordinary request per line. For a package with both fields, try this one.</p>
+    <pre>From package.json, give me name and version as JSON.</pre>
+    <p>Type <code>/exit</code> to finish. The command above answers locally or reports a miss. To pass each unmatched request to an agent, append <code>-- codex exec -</code>, <code>-- claude -p</code> or another trusted command that reads one request from standard input. Each starts a fresh process.</p>
+    <p>Use a trusted executable outside the project. On Windows choose a native <code>.exe</code>. The approved file list limits local lookups only. The agent inherits your environment and permissions and may access other files, send data or incur charges.</p>
+  </section>
+
+  <section class="panel" id="study" aria-labelledby="study-title">
+    <div class="row">
+      <h2 id="study-title">What did a correct task cost?</h2>
+      <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/fields/README.md">Read the study ↗</a>
+    </div>
+    <p>Compare the agent alone with APE checking for a direct answer first. These measurements are independent of your edits above. Only extraction tasks could use a local answer.</p>
+    <p><strong>Three JSON requests explained all six gains per client.</strong> We tried 22 tasks twice with each setup using the same local Qwen model. Codex used 10.2% fewer tokens. At discounted cache prices its estimated spend fell 3.4% and cost per success fell 48.0%.</p>
+    <p>One Claude Code repair was interrupted in round two. Its token counts are incomplete, and its overall cost change is unknown. These small trials cover the optional lookup. Ordinary project setup leaves it off.</p>
+    <p id="study-fallback">The comparison requires JavaScript and the study data.</p>
+    <div id="study-view" hidden>
+      <div class="filters">
+        <label>Workload
+          <select id="group">
+            <option value="all">All tasks</option>
+            <option value="extraction">Extraction</option>
+            <option value="code">Code repairs</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </select>
+        </label>
+        <label>Input pricing
+          <select id="pricing">
+            <option value="cost">Discounted cache reads</option>
+            <option value="full">Full price</option>
+          </select>
+        </label>
+        <label>Runs
+          <select id="repeat">
+            <option value="0">Both rounds</option>
+            <option value="1">Round 1</option>
+            <option value="2">Round 2</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="scope"></p>
+        <div class="comparison" id="comparison"></div>
+      </div>
+    </div>
+    <details>
+      <summary>How to read the numbers</summary>
+      <p>First passes count correct results on the first attempt. A lost pass means the same task passed only with the agent alone. A gain means it passed only with APE. Local answers count as attempts even when they skip the model.</p>
+      <p>Divide total estimated spend across attempts by successful tasks. A setup with no passes has no defined cost per success. Missing usage prevents a cost comparison. All dollar amounts are estimates in USD. Switching input prices leaves the answers unchanged.</p>
+      <p>Metered tokens include fresh input, cache reads, cache writes and output. The last two token rows are part of that total. A million fresh input tokens cost $1 in this example. Output costs $4, discounted reads cost $0.10 and writes cost $1.25. Full pricing counts all input at $1. The local model issued no bill. Hardware, electricity and labor are excluded.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

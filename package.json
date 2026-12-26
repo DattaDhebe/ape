@@ -6,13 +6,15 @@
   "license": "MIT",
   "repository": "github:DattaDhebe/ape",
   "bin": {
-    "ape": "main.mjs",
+    "ape": "ape-cli.mjs",
     "ape-practice": "examples/repair-host.mjs",
     "ape-proof": "proof.mjs",
+    "ape-fields": "fields.mjs",
     "ape-retries": "examples/retry-host.mjs",
-    "agent-prompt-engineer": "main.mjs"
+    "agent-prompt-engineer": "ape-cli.mjs"
   },
   "files": [
+    "ape-cli.mjs",
     "main.mjs",
     "defer.mjs",
     "docs/defer/guide.mjs",
@@ -47,6 +49,15 @@
     "profiles/repair-proof.mjs",
     "proof.mjs",
     "proof-run.mjs",
+    "fields.mjs",
+    "profiles/approved-files.mjs",
+    "profiles/field-source.mjs",
+    "profiles/fields.mjs",
+    "profiles/pick.mjs",
+    "profiles/field-lookup.mjs",
+    "docs/fields/project.mjs",
+    "docs/fields/pick.mjs",
+    "docs/fields/lookup.mjs",
     "examples/proof.mjs",
     "reporter-setup.mjs",
     "install.mjs",

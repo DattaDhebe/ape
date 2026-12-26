@@ -1,0 +1,30 @@
+.filters{align-items:end;margin:16px 0}
+button{color:var(--purple);background:white;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#f5f3ff}
+textarea{display:block;width:100%;border:1px solid #b8bdcf;border-radius:10px;padding:10px 12px;resize:vertical;min-height:66px;font:14px/1.5 Consolas,"Liberation Mono",monospace;margin-top:6px;background:#fafbff;color:var(--ink)}
+#source{min-height:120px}
+#demo h3{font-size:14px;margin:0 0 6px}
+#demo label[for]{display:block}
+#decision{display:block;font-size:16px;font-weight:650;border-radius:9px;background:#fff0de;color:#8b481b;padding:10px 12px}
+#decision[data-local="true"]{background:#e0f7ed;color:#116747}
+#reason{margin:8px 0 18px}
+#output{margin-top:6px;max-height:260px;overflow:auto;color:#392689;background:#f0edfe;user-select:all}
+#study{scroll-margin-top:16px}
+#comparison{align-items:stretch;font-variant-numeric:tabular-nums;gap:16px}
+#comparison>div{border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.5vw,16px)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+caption{text-align:left;font-size:18px;font-weight:700;margin-bottom:8px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:7px 0}
+th:first-child{width:38%;text-align:left;padding-right:5px}
+th{font-weight:600}
+tr:last-child{color:#392689;font-weight:700}
+#comparison strong{display:block;margin-top:12px;font-size:16px}
+#comparison p{margin-top:6px}
+.warning{color:#8b481b}
+@media(max-width:800px){
+  select,textarea{font-size:16px}
+}
+@media(max-width:420px){
+  table{font-size:13px}
+  th:first-child{width:33%}
+}

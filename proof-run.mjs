@@ -42,7 +42,7 @@ function options(args) {
 
 // Never search the working directory or run through a platform shell.
 // A trusted executable may be a Node entry point on Unix.
-function resolveProgram(root, name) {
+export function resolveProgram(root, name) {
   const invalid = 'Use a trusted executable outside the project. Shell wrappers and .cmd or .bat files are unsupported.';
   const shell = file => /^(?:cmd|powershell|pwsh|sh|ash|bash|dash|zsh|csh|tcsh|ksh|fish|env|wscript|cscript)(?:\.exe)?$/i.test(basename(file)) ||
     /\.(?:cmd|bat|ps1|sh|vbs)$/i.test(file);

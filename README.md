@@ -20,6 +20,8 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 **Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
 
+**Can I avoid a model call?** [Try an exact JSON lookup](https://dattadhebe.github.io/ape/fields/) or [start a local session](#copy-fields-from-an-approved-json-file). An optional launcher can answer from a file you approve and send everything else to your usual agent. In a [176-attempt study](eval/agent/fields/README.md), three JSON lookups repeated twice accounted for every new correct answer. Codex went from 7 to 13 first passes out of 44 with 10.2% fewer tokens and 3.4% lower estimated spend. Claude Code went from 11 to 17, with overall cost unknown after an interruption.
+
 **Which test broke?** [Show the agent one failing test before it edits](https://dattadhebe.github.io/ape/reporter/signal.html) or [try a fix where the pass count hides a regression](https://dattadhebe.github.io/ape/reporter/changes.html). In 216 local sessions, earlier feedback helped both agents verify more repairs. Claude Code produced fewer files that passed every test. These checks stay opt-in.
 
 **Can the agent skip a file read?** [Try a file preview with a failing test](https://dattadhebe.github.io/ape/reporter/preview.html). Both agents opened the target less often but produced fewer working fixes in a [separate 216-session study](eval/agent/preview/README.md). The [practice server](examples/repair-host.md#see-the-file-and-a-failing-test-on-the-first-listing) lets you try this with any local stdio MCP client using fictional settings.
@@ -233,6 +235,20 @@ In [144 local sessions](https://dattadhebe.github.io/ape/reporter/?study=status#
 
 <details>
 <summary>Try the optional test reporter, JSON tools and local launcher</summary>
+
+## Copy fields from an approved JSON file
+
+In a trusted Git root, choose a small public JSON file you have reviewed. This optional session answers exact lookups locally. It leaves normal project setup unchanged.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape fields --file package.json --yes
+```
+
+> From package.json, give me name and version as JSON.
+
+APE checks for the requested keys and preserves their types. A single matching row also works. Ask for a calculation or a code change and the local reader steps aside. The command above stays offline after installation. To pass unmatched requests to a fresh agent, append `-- codex exec -`, `-- claude -p` or another trusted program that accepts a request on standard input.
+
+Omit `--yes` to preview. Type `/exit` to stop. Only use files and requests your project allows you to answer directly. The agent keeps its own access, permissions and potential charges. [See the limits and examples](examples/fields.md) · [Compare all attempts](eval/agent/fields/README.md).
 
 ## Get test results alongside a repair
 
@@ -550,6 +566,8 @@ For a single integration, append one of these options to the command. Use the sa
 **Try the skill.** In Codex, ask “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.” In [Claude Code](https://code.claude.com/docs/en/skills), try `/agent-prompt-engineer` followed by the task. The [skill ZIP](https://github.com/DattaDhebe/ape/releases/latest/download/agent-prompt-engineer.zip) works with [Agent Skills](https://agentskills.io/specification) clients. These modes leave always-on project rules unchanged.
 
 ### Install the on-demand plugin
+
+The [Claude Skill Registry](https://majiayu000.github.io/claude-skill-registry/?q=agent-prompt-engineer) also lists the free [Agent Prompt Engineer skill](skills/agent-prompt-engineer/SKILL.md). The [published archive](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) contains the instructions and MIT license. Get the [client configuration](skills/agent-prompt-engineer/agents/openai.yaml) from this repository.
 
 Choose one method for the same prompt-editing skill. The plugin uses this repository's own [marketplace](.claude-plugin/marketplace.json) and works across projects. It leaves your project instructions alone. For automatic guidance on every task, use the project setup above.
 
