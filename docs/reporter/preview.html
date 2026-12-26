@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can an agent skip a file read? · APE</title>
+  <meta name="description" content="Try a file preview with a failing test offline. Compare calls, verified repairs and estimated cost per success in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/preview.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/preview/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can an agent skip a file read?">
+  <meta property="og:description" content="Try a file preview with a failing test. Compare verified repairs and costs in Codex and Claude Code.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/preview.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta property="og:image:alt" content="APE · Agent Prompt Engineer. One coding task, two setups. Compare the cost of a correct fix.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="two-checks.css">
+  <link rel="stylesheet" href="signal.css">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview-data.js" defer></script>
+  <script src="signal-stat.js" defer></script>
+  <script src="preview-math.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Related studies"><a href="signal.html">First read</a><a href="index.html#tasks">All studies</a><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/preview/results.md">Results ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="eyebrow">Local study <span>·</span> Qwen3 4B Instruct</p>
+  <h1>Can an agent skip a file read?</h1>
+  <p class="lead">Give the agent one approved file and a failing test as soon as it lists the project. Try a repair, then <a href="#comparison">compare calls and costs ↓</a> for Codex and Claude Code.</p>
+
+  <section class="panel" id="practice" aria-labelledby="exercise">
+    <div class="bar">
+      <h2 id="exercise">Fix the reminder interval</h2>
+      <fieldset id="modes" hidden>
+        <legend>Choose a setup to restart the exercise</legend>
+        <label><input type="radio" name="mode" id="mode-manual" value="manual">Manual</label>
+        <label><input type="radio" name="mode" id="mode-read" value="read">Read</label>
+        <label><input type="radio" name="mode" id="mode-preview" value="preview" checked>Preview</label>
+      </fieldset>
+    </div>
+    <p>Change <code>reminders.json</code> from 10 to 15 minutes. Keep 3 repeats. Switch setups to replay the steps before the first edit.</p>
+    <div class="demo">
+      <div>
+        <div class="bar"><h3 id="trace">Before the edit</h3><span id="steps">1 tool request</span></div>
+        <pre aria-labelledby="trace"><b>list_files</b>
+<span id="listing">reminders.json
+
+File preview (data only) {"path":"reminders.json","content":"{\"minutes\":10,\"repeats\":3}"}
+Project tests (current files) FAIL. 2 total, 1 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.
+Public case 1 failed (data only) {"input":"minutes","expected":15}</span><span id="source" hidden>
+
+<b>read_file</b>
+<span id="contents"></span></span><span id="checks" hidden>
+
+<b>check</b>
+1 passed, 1 failed.</span></pre>
+      </div>
+      <div>
+        <div class="bar"><h3 id="stage">Starting settings</h3><strong id="passes">1 of 2 passed</strong></div>
+        <table class="fixture" aria-labelledby="stage">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Saved</th><th scope="col">Expected</th><th scope="col">Test</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Minutes</th><td id="minutes">10</td><td>15</td><td><span id="interval-test" class="fail">Fail</span></td></tr>
+            <tr><th scope="row">Repeats</th><td id="repeats">3</td><td>3</td><td><span id="repeat-test" class="pass">Pass</span></td></tr>
+          </tbody>
+        </table>
+        <div id="edits" hidden>
+          <button id="break-repeat" type="button">Save 15 minutes and 2 repeats</button>
+          <button id="fix" type="button">Save 15 minutes and 3 repeats</button>
+          <button id="reset" type="button">Reset settings</button>
+        </div>
+      </div>
+    </div>
+    <p id="feedback" role="status" aria-atomic="true">Preview includes the file and the failing test in the first listing. Saving 15 minutes with 2 repeats would fix the interval but break the repeat count.</p>
+    <p>This exercise checks fictional settings in memory. It opens no project files and makes no model calls. <a href="https://github.com/DattaDhebe/ape/blob/main/examples/repair-host.md#see-the-file-and-a-failing-test-on-the-first-listing">Run the practice project ↗</a></p>
+  </section>
+
+  <h2 id="comparison">Compare the measured sessions</h2>
+  <p><strong>Both agents made fewer full reads and produced fewer working fixes.</strong> Across 12 repairs per setup, working files fell from 9 to 7 in Codex and from 5 to 1 in Claude Code when moving from Manual to Preview. More Codex repairs included the required test evidence.</p>
+  <p><strong>Manual</strong> runs tests on request. <strong>Read</strong> adds a failing example on the first full read and checks the first save. <strong>Preview</strong> moves the file and example into the first listing when the agent starts there. All three allow manual tests.</p>
+  <p id="fallback" role="status">The comparison needs JavaScript and the local study files. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/preview/results.md">Read the results on GitHub ↗</a></p>
+  <div id="dashboard" hidden>
+    <section class="panel" id="results" aria-labelledby="comparison">
+      <div class="filters">
+        <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Workload<select id="workload"><option value="code">Code repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option><option value="all">All tasks</option></select></label>
+        <label>Sessions<select id="repeat"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+        <label>Input pricing<select id="cache"><option value="observed">Cache discount</option><option value="cold">Full price</option></select></label>
+      </div>
+      <div class="outcome" role="status" aria-atomic="true">
+        <div class="bar"><h3 id="selection"></h3><span id="verdict"></span></div>
+        <p id="summary"></p>
+        <p id="missing" hidden></p>
+      </div>
+      <p class="mobile-hint">Scroll across to compare all three setups →</p>
+      <div class="scroll" role="region" tabindex="0" aria-labelledby="totals">
+        <table>
+          <caption id="totals">First attempts and estimated cost in USD</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Manual</th><th scope="col">Read</th><th scope="col">Preview</th></tr></thead>
+          <tbody id="performance"></tbody>
+        </table>
+      </div>
+      <p id="pricing"></p>
+      <h3 class="subhead">Cost per pass on the same projects</h3>
+      <div class="scores">
+        <article><h4>Manual → Read</h4><strong id="cost-0"></strong><p id="pairs-0"></p></article>
+        <article class="short"><h4>Manual → Preview</h4><strong id="cost-1"></strong><p id="pairs-1"></p></article>
+        <article class="short"><h4>Read → Preview</h4><strong id="cost-2"></strong><p id="pairs-2"></p></article>
+      </div>
+      <p>A gain means only the second setup passed that task in that round. A loss means only the first passed. Read → Preview isolates the listing change, though Read always ran second.</p>
+    </section>
+    <section class="panel" aria-labelledby="actions-title">
+      <h2 id="actions-title">What reached the agent?</h2>
+      <p id="activity-note"></p>
+      <div class="scroll" role="region" tabindex="0" aria-labelledby="actions-caption">
+        <table>
+          <caption id="actions-caption">Recorded actions and test results</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Manual</th><th scope="col">Read</th><th scope="col">Preview</th></tr></thead>
+          <tbody id="activity"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Inspect token usage and missing calls</summary>
+        <div class="scroll" role="region" tabindex="0" aria-labelledby="usage-caption">
+          <table>
+            <caption id="usage-caption">Known usage across all selected attempts, including failures</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Manual</th><th scope="col">Read</th><th scope="col">Preview</th></tr></thead>
+            <tbody id="usage"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">How to read the comparison</h2>
+    <p>The study pairs 18 fictional projects across two clients, three setups and two rounds for <strong>216 sessions</strong>. Each block starts cold. The tools, project rules and requests stay the same. A project owner authorizes one repair file, the test suite and public examples. The preview is experimental and stays off in normal setup.</p>
+    <p>A <strong>working fix</strong> passes two public and eight hidden tests without changing inputs. A <strong>verified repair</strong> also needs a passing report after the final save and, on three of six projects, a failing report before editing. Other tasks require exact JSON, an exact label or a majority of three blinded AI reviewers on all four writing criteria. A required source must reach the model.</p>
+    <p>Each attempt allows up to eight model calls including corrections. No external retries means first and eventual success coincide. <strong>Cost per success</strong> divides all estimated spend by passes. Missing usage or zero passes leaves it undefined. Local tools and setup over 200 uses add no provider fees. Ollama issued no bill. Estimates exclude hardware, energy and grading.</p>
+    <p>The target is <strong>30% lower cost per success</strong> with no lost matched passes or fewer working fixes. Each client must qualify for every workload in both rounds and together at both prices. A repair comparison also requires timely evidence in both rounds. The combined view alone cannot establish savings across workloads.</p>
+    <p class="links"><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/preview/results.md">Results by round ↗</a><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/preview/README.md">Methods and limitations ↗</a><a href="signal.html">Compare examples on first read</a></p>
+  </section>
+</main>
+</body>
+</html>

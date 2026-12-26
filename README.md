@@ -22,6 +22,8 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 **Which test broke?** [Show the agent one failing test before it edits](https://dattadhebe.github.io/ape/reporter/signal.html) or [try a fix where the pass count hides a regression](https://dattadhebe.github.io/ape/reporter/changes.html). In 216 local sessions, earlier feedback helped both agents verify more repairs. Claude Code produced fewer files that passed every test. These checks stay opt-in.
 
+**Can the agent skip a file read?** [Try a file preview with a failing test](https://dattadhebe.github.io/ape/reporter/preview.html). Both agents opened the target less often but produced fewer working fixes in a [separate 216-session study](eval/agent/preview/README.md). The [practice server](examples/repair-host.md#see-the-file-and-a-failing-test-on-the-first-listing) lets you try this with any local stdio MCP client using fictional settings.
+
 **Want someone else to try the same fix?** [Share the exercise or the shorter-instructions study](https://dattadhebe.github.io/ape/share/). The share page uses only public project links.
 
 ## Get started with any coding agent

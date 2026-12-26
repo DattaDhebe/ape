@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Showing an approved repair file with the first listing
+
+Across [216 sessions](preview/README.md), full reads of the repair target fell from 12 to 2 in Codex and 10 to 1 in Claude Code compared with manual testing. Working files fell from 9 to 7 and 5 to 1 respectively. Codex improved from 1 to 6 verified repairs out of 12, but a missing charge left the cost comparison undefined. Claude Code went from 3 verified repairs to 1. [Try the same repair with three setups and inspect the cost of each outcome](https://dattadhebe.github.io/ape/reporter/preview.html).
+
 ## Does a word target improve the first draft?
 
 In [384 local sessions](target/README.md), adding a numeric reminder to the concise role left writing passes unchanged at 4/24 for Codex and 6/24 for Claude Code. Estimated cost per correct draft rose 41.3% and 0.4% respectively with discounted cache reads. A fixed reminder reduced both clients to 2/24. Both reminders remain off. [Check a draft and compare the four setups](https://dattadhebe.github.io/ape/length/target.html).

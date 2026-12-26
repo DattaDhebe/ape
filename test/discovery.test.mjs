@@ -28,6 +28,7 @@ test('agent discovery file points to existing public documentation, rules and ex
   const links = Array.from(guide.matchAll(/^- \[.*?\]\((.*?)\)/gm), m => m[1]);
   assert.ok(links.length >= 8);
   assert.ok(links.includes(base + 'length/target.html'));
+  assert.ok(links.includes(base + 'reporter/preview.html'));
   for (const href of links) {
     if (href === 'https://github.com/DattaDhebe/ape') continue;
     let path;
@@ -41,7 +42,7 @@ test('agent discovery file points to existing public documentation, rules and ex
     }
     assert.ok(path && !path.includes('..') && existsSync(new URL(path, root)), href);
   }
-  for (const path of ['index.html', 'reporter/two-checks.html', 'length/target.html']) {
+  for (const path of ['index.html', 'reporter/two-checks.html', 'length/target.html', 'reporter/preview.html']) {
     const page = read('docs/' + path);
     assert.match(page, /rel="describedby" href="[^"]*llms\.txt"/);
     assert.ok(page.includes('property="og:image" content="' + base + 'ape-card.png"'));

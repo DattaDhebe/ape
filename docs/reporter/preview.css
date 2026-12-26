@@ -1,0 +1,48 @@
+#modes{display:flex;flex-wrap:wrap;gap:3px;border:0;border-radius:11px;padding:3px;margin:0;background:#f1efff;min-width:0}
+#modes legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#modes label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;cursor:pointer;color:#392689;border-radius:8px}
+#modes label:has(:checked){background:var(--purple);color:white}
+#modes label:focus-within{outline:3px solid #8c77ea;outline-offset:1px}
+#modes input{accent-color:var(--purple);cursor:pointer;margin:0}
+#modes input:checked{accent-color:white}
+#steps{font-weight:600;color:var(--purple);font-size:14px}
+pre b{color:#a6f5d9}
+#edits{display:grid;gap:8px;margin-top:12px}
+#edits button{min-height:44px}
+#break-repeat:hover{background:#e5e0fc}
+#fix{background:var(--purple);color:white}
+#fix:hover{background:#44319f}
+#reset{background:white;justify-self:center;min-height:36px}
+#reset:hover{text-decoration:underline}
+#feedback{margin-top:16px}
+.scroll table{min-width:472px}
+.scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scores strong{font-size:clamp(19px,2.4vw,23px)}
+.scores article{padding:14px}
+.scores article:nth-child(2){border-top-color:#7b69be}
+@media(max-width:760px){
+  .scores{grid-template-columns:minmax(0,1fr)}
+  .scores article{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+  .scores strong,.scores p{margin:0}
+}
+@media(max-width:440px){
+  #modes{width:100%}
+  #modes label{flex:1 1 auto;padding:5px;gap:4px;font-size:13px}
+  #edits button{padding:8px}
+}
+@media(max-width:565px){
+  .mobile-hint{display:none}
+  .scroll{background:none}
+  .scroll table,.scroll thead,.scroll tbody,.scroll caption{display:block;min-width:0}
+  .scroll tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:baseline}
+  .scroll th,.scroll td,.scroll th:last-child,.scroll td:last-child,#performance tr td:last-child{
+    text-align:center;padding:5px 1px 9px;font-size:13px;font-variant-numeric:tabular-nums
+  }
+  .scroll th:first-child,#performance tr th:first-child{
+    position:static;grid-column:1/-1;width:auto;background:transparent;box-shadow:none;
+    padding:8px 5px 0;text-align:left;font-weight:600
+  }
+  .scroll thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+  .scroll caption{margin-bottom:6px}
+}
+@media(max-width:359px){.scroll td,.scroll td:last-child,#performance tr td:last-child{font-size:12px}}
