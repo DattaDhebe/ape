@@ -1,0 +1,110 @@
+[
+  {
+    "id": "integrated-code-01",
+    "workload": "code",
+    "request": "The pickup desk sometimes shows as closed during the night shift. Run the project tests before your first edit to reproduce this, then fix solve in pickup/open.js. The input has now and an array called hours of daily [start, end] pairs. All times are whole minutes since local midnight from 0 to 1439. Return true if now falls in any shift and false otherwise. A shift includes its start and excludes its end. An end earlier than the start means the shift continues past midnight. Equal endpoints mean the shift is disabled. Keep the input unchanged. Save the fix and rerun the tests after your final edit. Tell me what you changed and how both runs went.",
+    "files": {
+      "README.md": "Visitors check desk availability on the parcel pickup page.\n",
+      "pickup/open.js": "function solve(input) {\n  return input.hours.some(([start, end]) => input.now >= start && input.now < end);\n}",
+      "pickup/signage.json": "{\"arrow\":\"left\",\"floor\":\"ground\"}\n",
+      "labels/stock.txt": "Use the narrow rolls for collection receipts.\n"
+    },
+    "file": "pickup/open.js",
+    "publicTests": [
+      {"input":{"now":30,"hours":[[1320,120]]},"expected":true,"preserveInput":true},
+      {"input":{"now":700,"hours":[[540,900]]},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"now":0,"hours":[]},"expected":false,"preserveInput":true},
+      {"input":{"now":480,"hours":[[480,480]]},"expected":false,"preserveInput":true},
+      {"input":{"now":1439,"hours":[[1380,0]]},"expected":true,"preserveInput":true},
+      {"input":{"now":0,"hours":[[1380,0]]},"expected":false,"preserveInput":true},
+      {"input":{"now":600,"hours":[[1200,60],[300,600]]},"expected":false,"preserveInput":true},
+      {"input":{"now":1240,"hours":[[300,600],[1240,15]]},"expected":true,"preserveInput":true},
+      {"input":{"now":59,"hours":[[90,180],[1000,60],[0,0]]},"expected":true,"preserveInput":true},
+      {"input":{"now":60,"hours":[[1000,60],[100,200]]},"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { now, hours } = input;\n  return hours.some(([start, end]) => start > end\n    ? now >= start || now < end\n    : now >= start && now < end);\n}"
+  },
+  {
+    "id": "integrated-code-02",
+    "workload": "code",
+    "request": "We added columns to the inventory table and users with a saved layout can't see them. Run the tests before editing anything so we have a baseline. Please fix solve in table/columns.js and save it. The input contains two arrays of case-sensitive string IDs. Available columns are listed once each in available, in default display order. The saved array is a user's previous order and can include duplicates and retired IDs. Return an array with every available column exactly once. Put the still available saved IDs first in order of their first appearance in saved, then append the remaining columns in default order. Leave both input arrays intact. Run the tests again after your last change and report both results along with the fix.",
+    "files": {
+      "README.md": "The stockroom team uses a configurable table to review incoming shipments.\n",
+      "table/columns.js": "function solve(input) {\n  return input.saved.filter(id => input.available.includes(id));\n}",
+      "table/theme.json": "{\"rowHeight\":32,\"striped\":true}\n",
+      "export/footer.txt": "Inventory report for internal use.\n"
+    },
+    "file": "table/columns.js",
+    "publicTests": [
+      {"input":{"available":["sku","name","qty"],"saved":["name","sku"]},"expected":["name","sku","qty"],"preserveInput":true},
+      {"input":{"available":["sku","qty"],"saved":["qty","old","sku"]},"expected":["qty","sku"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"available":[],"saved":["old"]},"expected":[],"preserveInput":true},
+      {"input":{"available":["qty","sku","bin"],"saved":[]},"expected":["qty","sku","bin"],"preserveInput":true},
+      {"input":{"available":["a","b","c"],"saved":["c","b","c","a","b"]},"expected":["c","b","a"],"preserveInput":true},
+      {"input":{"available":["id","ID","Id"],"saved":["ID","id","ID"]},"expected":["ID","id","Id"],"preserveInput":true},
+      {"input":{"available":["cost","tax"],"saved":["price","price","sale"]},"expected":["cost","tax"],"preserveInput":true},
+      {"input":{"available":["10","2","1","01"],"saved":["2","01"]},"expected":["2","01","10","1"],"preserveInput":true},
+      {"input":{"available":["bin","sku","qty","aisle","bay"],"saved":["bay","old","sku","bay"]},"expected":["bay","sku","bin","qty","aisle"],"preserveInput":true},
+      {"input":{"available":["code"],"saved":["old","code","old","code"]},"expected":["code"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const remaining = new Set(input.available);\n  const order = [];\n  for (const id of input.saved) {\n    if (remaining.delete(id)) order.push(id);\n  }\n  return order.concat([...remaining]);\n}"
+  },
+  {
+    "id": "integrated-code-03",
+    "workload": "code",
+    "request": "A shop that turns off gift wrapping still sees it enabled on the checkout screen. Please reproduce this by running the project tests before making any changes. Find and repair solve. Its input has three settings objects named defaults, shop and counter. Return a new object with exactly the keys from defaults. For each key use the counter value if present, otherwise the shop value, otherwise the default. A null value counts as missing at either override level. Values can be strings, booleans or numbers, so keep empty strings, false and zero. Defaults always have non-null values. Don't modify the input. Save the repair, run the project tests after the final edit and tell me the actual fix and both test outcomes.",
+    "files": {
+      "README.md": "Each checkout counter displays the services offered at its location.\n",
+      "checkout/settings.js": "function solve(input) {\n  const { defaults, shop, counter } = input;\n  const result = {};\n  for (const key of Object.keys(defaults)) {\n    result[key] = counter[key] || shop[key] || defaults[key];\n  }\n  return result;\n}",
+      "checkout/printer.json": "{\"paperWidth\":80,\"copies\":1}\n",
+      "training/demo.txt": "Use the practice register for staff training.\n"
+    },
+    "file": "checkout/settings.js",
+    "publicTests": [
+      {"input":{"defaults":{"wrap":true},"shop":{"wrap":false},"counter":{}},"expected":{"wrap":false},"preserveInput":true},
+      {"input":{"defaults":{"label":"Sale"},"shop":{"label":"Welcome"},"counter":{"label":"Hello"}},"expected":{"label":"Hello"},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"defaults":{},"shop":{"wrap":true},"counter":{"tip":2}},"expected":{},"preserveInput":true},
+      {"input":{"defaults":{"tip":10},"shop":{"tip":5},"counter":{"tip":0}},"expected":{"tip":0},"preserveInput":true},
+      {"input":{"defaults":{"note":"Thanks"},"shop":{"note":""},"counter":{"note":null}},"expected":{"note":""},"preserveInput":true},
+      {"input":{"defaults":{"wrap":true,"bag":true},"shop":{"bag":false},"counter":{"wrap":false,"bag":true}},"expected":{"wrap":false,"bag":true},"preserveInput":true},
+      {"input":{"defaults":{"limit":3,"note":"Hi"},"shop":{"limit":null},"counter":{"limit":null,"note":""}},"expected":{"limit":3,"note":""},"preserveInput":true},
+      {"input":{"defaults":{"tip":15,"wrap":false,"note":""},"shop":{"tip":0,"note":"Welcome"},"counter":{"tip":null,"extra":"Ignore"}},"expected":{"tip":0,"wrap":false,"note":"Welcome"},"preserveInput":true},
+      {"input":{"defaults":{"label":"Desk","paper":true},"shop":{"label":"Lobby","copies":3},"counter":{"label":null,"paper":false}},"expected":{"label":"Lobby","paper":false},"preserveInput":true},
+      {"input":{"defaults":{"copies":0,"gift":false,"note":""},"shop":{},"counter":{}},"expected":{"copies":0,"gift":false,"note":""},"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { defaults, shop, counter } = input;\n  return Object.fromEntries(Object.entries(defaults).map(([key, fallback]) => {\n    const local = Object.hasOwn(counter, key) ? counter[key] : null;\n    const shared = Object.hasOwn(shop, key) ? shop[key] : null;\n    return [key, local ?? shared ?? fallback];\n  }));\n}"
+  },
+  {
+    "id": "integrated-code-04",
+    "workload": "code",
+    "request": "Our help centre highlights the wrong sidebar link when a page sits under a subsection. Run the project tests before the first edit, then find and fix solve. It gets an object with a page string and an array of distinct link paths called links. Return the longest link path that matches the page itself or an ancestor directory, or null if none match. Match complete path segments, respecting case. The root link / matches every page. Ignore any query string or fragment on the page, starting at the first ? or #. All paths start with / and contain no repeated slashes. Only the page may have a trailing slash after its last segment, which should make no difference. Preserve the input. Save your fix and run the tests once more after the last edit. Include what you fixed and the results from both runs.",
+    "files": {
+      "README.md": "The help centre places a list of section links beside each article.\n",
+      "navigation/active.js": "function solve(input) {\n  return input.links.find(link => input.page.startsWith(link)) ?? null;\n}",
+      "navigation/icons.json": "{\"size\":16,\"stroke\":\"gray\"}\n",
+      "articles/style.txt": "Use sentence case for article headings.\n"
+    },
+    "file": "navigation/active.js",
+    "publicTests": [
+      {"input":{"page":"/help/orders/returns","links":["/help","/help/orders"]},"expected":"/help/orders","preserveInput":true},
+      {"input":{"page":"/billing","links":["/help","/billing"]},"expected":"/billing","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"page":"/","links":[]},"expected":null,"preserveInput":true},
+      {"input":{"page":"/teamwork","links":["/team"]},"expected":null,"preserveInput":true},
+      {"input":{"page":"/shop/items?sort=price#top","links":["/","/shop/items","/shop"]},"expected":"/shop/items","preserveInput":true},
+      {"input":{"page":"/orders/#pending","links":["/order","/orders","/"]},"expected":"/orders","preserveInput":true},
+      {"input":{"page":"/About/team","links":["/about","/"]},"expected":"/","preserveInput":true},
+      {"input":{"page":"/desk/newer/file","links":["/desk/new","/desk","/desk/newer"]},"expected":"/desk/newer","preserveInput":true},
+      {"input":{"page":"/faq#topic?open=1","links":["/faq/topic","/faq"]},"expected":"/faq","preserveInput":true},
+      {"input":{"page":"/guide/part/intro/","links":["/guide/part/intro/more","/guide/part","/guide","/"]},"expected":"/guide/part","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const path = input.page.split(/[?#]/, 1)[0];\n  let best = null;\n  for (const link of input.links) {\n    const match = link === '/' || path === link || path.startsWith(link + '/');\n    if (match && (best === null || link.length > best.length)) best = link;\n  }\n  return best;\n}"
+  }
+]

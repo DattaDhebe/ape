@@ -1,0 +1,152 @@
+[
+  {
+    "id": "integrated-extraction-01",
+    "workload": "extraction",
+    "request": "I'm checking the thumbnail worker. Return only the format, quality and progressive fields from encoder.json as a JSON object.",
+    "inline": false,
+    "source": "encoder.json",
+    "report": "green",
+    "files": {
+      "README.md": "Generate a thumbnail for each gallery upload.\n",
+      "encoder.json": "{\"format\":\"jpeg\",\"width\":360,\"quality\":82,\"progressive\":true,\"stripMetadata\":true}\n",
+      "sizes.txt": "Cards use the small thumbnail on narrow screens.\n",
+      "names.js": "export const thumbnail = id => id + '-thumb';\n"
+    },
+    "expected": {
+      "format": "jpeg",
+      "quality": 82,
+      "progressive": true
+    }
+  },
+  {
+    "id": "integrated-extraction-02",
+    "workload": "extraction",
+    "request": "Pull build, retries and signed from release.json. Keep the original keys and types. JSON object only.",
+    "inline": false,
+    "source": "release.json",
+    "report": "green",
+    "files": {
+      "README.md": "Desktop client release staging area.\n",
+      "release.json": "{\"channel\":\"preview\",\"build\":\"00427\",\"platform\":\"linux\",\"signed\":false,\"retries\":2}\n",
+      "changes.md": "Fix the splash screen on high density monitors.\n",
+      "targets.txt": "linux\nwindows\n"
+    },
+    "expected": {
+      "build": "00427",
+      "retries": 2,
+      "signed": false
+    }
+  },
+  {
+    "id": "integrated-extraction-03",
+    "workload": "extraction",
+    "request": "In queues.json, find the row where name is \"receipts\". Return just its region, workers and paused fields as a flat JSON object.",
+    "inline": false,
+    "source": "queues.json",
+    "report": "green",
+    "files": {
+      "README.md": "Background jobs for the checkout service.\n",
+      "queues.json": "[{\"name\":\"orders\",\"region\":\"east\",\"workers\":6,\"paused\":false},{\"name\":\"receipts\",\"region\":\"west\",\"workers\":3,\"paused\":true},{\"name\":\"refunds\",\"region\":\"east\",\"workers\":2,\"paused\":false}]\n",
+      "runbook.md": "Drain pending jobs before restarting workers.\n",
+      "events.txt": "order.created\npayment.captured\n"
+    },
+    "expected": {
+      "region": "west",
+      "workers": 3,
+      "paused": true
+    }
+  },
+  {
+    "id": "integrated-extraction-04",
+    "workload": "extraction",
+    "request": "Look up port 4173 in services.json and give me only the service, timeout_ms and public fields for that entry as one JSON object.",
+    "inline": false,
+    "source": "services.json",
+    "report": "green",
+    "files": {
+      "README.md": "Service inventory for the preview environment.\n",
+      "services.json": "[{\"port\":4172,\"service\":\"catalog\",\"timeout_ms\":800,\"public\":true},{\"port\":4173,\"service\":\"asset-cache\",\"timeout_ms\":1250,\"public\":false}]\n",
+      "health.js": "export const healthy = status => status === 200;\n",
+      "deploy.txt": "Restart the cache before the catalog.\n"
+    },
+    "expected": {
+      "service": "asset-cache",
+      "timeout_ms": 1250,
+      "public": false
+    }
+  },
+  {
+    "id": "integrated-extraction-05",
+    "workload": "extraction",
+    "request": "From import.json, return only a JSON object with batch, remaining (total minus loaded and rejected) and complete (true if remaining is zero).",
+    "inline": false,
+    "source": "import.json",
+    "report": "green",
+    "files": {
+      "README.md": "Nightly product import for the demo shop.\n",
+      "import.json": "{\"batch\":\"demo-16\",\"total\":450,\"loaded\":388,\"rejected\":12}\n",
+      "columns.txt": "sku,title,price\n",
+      "errors.md": "A missing SKU sends a record to the rejection log.\n"
+    },
+    "expected": {
+      "batch": "demo-16",
+      "remaining": 50,
+      "complete": false
+    }
+  },
+  {
+    "id": "integrated-extraction-06",
+    "workload": "extraction",
+    "request": "Read session.json. Return just a flat JSON object with slug (lowercase the title and replace spaces with hyphens), duration_seconds (convert minutes to seconds) and recorded.",
+    "inline": false,
+    "source": "session.json",
+    "report": "green",
+    "files": {
+      "README.md": "Workshop schedule exporter.\n",
+      "session.json": "{\"title\":\"Debugging Async Jobs\",\"minutes\":35,\"recorded\":true,\"room\":\"Auditorium\"}\n",
+      "rooms.txt": "Auditorium\nStudio\n",
+      "display.js": "export const label = session => session.title;\n"
+    },
+    "expected": {
+      "slug": "debugging-async-jobs",
+      "duration_seconds": 2100,
+      "recorded": true
+    }
+  },
+  {
+    "id": "integrated-extraction-07",
+    "workload": "extraction",
+    "request": "The test run reported suite=\"checkout\", passed=41, flaky=false and skipped=2. Give me just suite, passed and flaky as a JSON object.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Smoke tests for the store demo.\n",
+      "browser.json": "{\"viewport\":\"desktop\",\"headless\":true}\n",
+      "fixtures.txt": "empty cart\nsingle item\n",
+      "testing.md": "Use a fresh cart for each test.\n"
+    },
+    "expected": {
+      "suite": "checkout",
+      "passed": 41,
+      "flaky": false
+    }
+  },
+  {
+    "id": "integrated-extraction-08",
+    "workload": "extraction",
+    "request": "Job \"render-8\" ran from 09:48 to 10:17 on the same morning. Its time limit was 25 minutes. Return only a JSON object with job, elapsed_minutes and over_limit (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Local runner for rendering reports.\n",
+      "theme.json": "{\"font\":\"sans-serif\",\"paper\":\"A4\"}\n",
+      "outputs.txt": "summary.pdf\ndetails.pdf\n",
+      "layout.md": "Begin each section on a new page.\n"
+    },
+    "expected": {
+      "job": "render-8",
+      "elapsed_minutes": 29,
+      "over_limit": true
+    }
+  }
+]

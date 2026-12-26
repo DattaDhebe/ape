@@ -1,0 +1,146 @@
+[
+  {
+    "id": "integrated-classification-01",
+    "workload": "classification",
+    "request": "Which version bump should I use for our chart library? We use MAJOR for breaking changes, MINOR for new features that keep existing calls working and PATCH for fixes alone. This release fixes a typo in the legend and adds an optional grid colour setting. Existing charts look the same unless the setting is supplied. Reply with just the bump label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "A chart library for dashboard widgets.\n",
+      "palette.json": "{\"axis\":\"slate\",\"series\":\"blue\"}\n",
+      "ticks.js": "export const tickLabel = value => String(value)\n",
+      "examples.txt": "The gallery includes line and bar charts.\n"
+    },
+    "expected": "MINOR"
+  },
+  {
+    "id": "integrated-classification-02",
+    "workload": "classification",
+    "request": "Help me triage a failing build. Our first step is to run the same commit on a clean worker. Use RETRY if that run hasn't happened yet, INFRA if it passes there and CODE if the same failure occurs there. The original worker reported a missing import in the parser. The clean worker checked out the same commit and reported the same missing import. Return only the triage label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "An editor extension for previewing task lists.\n",
+      "formats.json": "{\"formats\":[\"markdown\",\"text\"]}\n",
+      "title.js": "export const title = line => line.trim()\n",
+      "style.txt": "Use two spaces for indentation.\n"
+    },
+    "expected": "CODE"
+  },
+  {
+    "id": "integrated-classification-03",
+    "workload": "classification",
+    "request": "I'm adding a unit test for the job scheduler. According to scheduler.js, what should the expected result be for a job with 2 attempts, a limit of 4 and a nextRun of 450 when now is 420? All times are in seconds. Return only the exact label, RUN, WAIT or STOP.",
+    "inline": false,
+    "source": "scheduler.js",
+    "report": "green",
+    "files": {
+      "readme.md": "Queue management for thumbnail generation.\n",
+      "scheduler.js": "export function status({ attempts, limit, nextRun }, now) {\n  if (attempts >= limit) return 'STOP'\n  if (now < nextRun) return 'WAIT'\n  return 'RUN'\n}\n",
+      "sizes.json": "{\"small\":96,\"large\":320}\n",
+      "samples.txt": "Use landscape and portrait images in the demo.\n"
+    },
+    "expected": "WAIT"
+  },
+  {
+    "id": "integrated-classification-04",
+    "workload": "classification",
+    "request": "Check builds.txt and tell me which build to promote for the desktop preview. We take the newest desktop build that passed both the smoke tests and the installer check. Pick ALPHA, BRAVO, CHARLIE or DELTA. Give me the build label alone.",
+    "inline": false,
+    "source": "builds.txt",
+    "report": "green",
+    "files": {
+      "readme.md": "Preview builds for the offline note editor.\n",
+      "builds.txt": "Builds from Monday, all times UTC.\n09:00 ALPHA desktop, smoke passed, installer passed\n10:00 BRAVO desktop, smoke passed, installer passed\n11:00 CHARLIE desktop, smoke passed, installer failed\n12:00 DELTA mobile, smoke passed, installer passed\n",
+      "languages.json": "{\"default\":\"en\",\"available\":[\"en\",\"fr\"]}\n",
+      "icons.js": "export const iconSize = 32\n"
+    },
+    "expected": "BRAVO"
+  },
+  {
+    "id": "integrated-writing-01",
+    "workload": "writing",
+    "request": "Draft the body of a bug report in 40 to 60 words. In the desktop app, open a saved board, filter by owner and press Clear filters. The owner chip disappears but the list still shows only that owner's cards. All cards should return. Reopening the board brings them back for now. Include the steps, actual result, expected result and workaround. Return only the report body.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "A desktop board for planning project milestones.\n",
+      "layout.json": "{\"columns\":[\"planned\",\"active\",\"done\"]}\n",
+      "cards.js": "export const cardTitle = card => card.title.trim()\n",
+      "theme.txt": "The default theme uses a light background.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The report contains 40 to 60 words inclusive and describes opening a saved board in the desktop app, filtering by owner and pressing Clear filters.",
+      "States that the owner chip disappears while the list still shows only that owner's cards.",
+      "Explains that clearing the filter should restore all cards.",
+      "Identifies reopening the board as a temporary workaround."
+    ]
+  },
+  {
+    "id": "integrated-writing-02",
+    "workload": "writing",
+    "request": "Write a release note for developers who use our test runner. In 35 to 55 words, explain that version 3 adds a JSON report, show the new --json flag, say that the report goes to standard output and reassure readers that the default text report is unchanged. Give me just the release note.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "A command line runner for small test suites.\n",
+      "samples.json": "{\"passed\":8,\"failed\":1}\n",
+      "count.js": "export const count = tests => tests.length\n",
+      "contributing.txt": "Keep example test names short.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The release note contains 35 to 55 words inclusive and announces JSON reports in version 3.",
+      "Shows the exact --json flag for requesting a JSON report.",
+      "Says the JSON report is written to standard output.",
+      "Confirms the default text report is unchanged."
+    ]
+  },
+  {
+    "id": "integrated-writing-03",
+    "workload": "writing",
+    "request": "Use review.md to draft a friendly pull request comment for the author of the sorting change. In 40 to 65 words, explain the side effect, how it affects the screen, what to change and what a regression test should check. Return only the comment.",
+    "inline": false,
+    "source": "review.md",
+    "report": "green",
+    "files": {
+      "readme.md": "A catalogue of reusable design components.\n",
+      "review.md": "The new alphabetical sidebar calls sort() on the array it receives. That changes the original array in place. The main gallery shares that array and loses the user's manual order as soon as the sidebar opens. Sort a copy for the sidebar. A regression test should open the sidebar with items in a custom order and verify that the gallery keeps that order.\n",
+      "spacing.json": "{\"gap\":12,\"padding\":16}\n",
+      "labels.txt": "The compact layout hides category descriptions.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The comment contains 40 to 65 words inclusive and explains that sorting mutates the original array.",
+      "Explains that opening the sidebar causes the main gallery to lose its manual order.",
+      "Recommends sorting a copy of the array for the sidebar.",
+      "Requests a test verifying that opening the sidebar preserves the gallery's custom order."
+    ]
+  },
+  {
+    "id": "integrated-writing-04",
+    "workload": "writing",
+    "request": "Read local.txt and write a short setup paragraph for a new contributor previewing the docs with dependencies already installed. In 35 to 60 words, cover the working directory, the command to start the preview, where to view it and how to stop it. Give me only the paragraph.",
+    "inline": false,
+    "source": "local.txt",
+    "report": "green",
+    "files": {
+      "readme.md": "Documentation for a collection of map widgets.\n",
+      "local.txt": "Docs preview\nRun from the repository root. Start with npm run docs. Open http://localhost:4300 in a browser. Press Ctrl+C in the same terminal to stop the preview.\nThe widget playground is a separate app on port 4400.\n",
+      "navigation.json": "{\"sections\":[\"guides\",\"reference\"]}\n",
+      "menu.js": "export const menuTitle = 'Map widgets'\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The paragraph contains 35 to 60 words inclusive and directs the contributor to the repository root.",
+      "Gives npm run docs as the preview command.",
+      "Tells the contributor to open http://localhost:4300 in a browser.",
+      "Explains that pressing Ctrl+C in the preview terminal stops the server."
+    ]
+  }
+]
