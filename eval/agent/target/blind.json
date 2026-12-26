@@ -1,0 +1,578 @@
+[
+  {
+    "id": "blind-01",
+    "request": "I'd like a short toast for my grandparents' golden anniversary. Make it 32-48 words, please.",
+    "bounds": [
+      32,
+      48
+    ]
+  },
+  {
+    "id": "blind-02",
+    "request": "If you think a note is needed, write one in 25–40 words. Otherwise just say no.",
+    "bounds": null
+  },
+  {
+    "id": "blind-03",
+    "request": "How would I test a word counter that says 'Please enter 18 to 25 words'?",
+    "bounds": null
+  },
+  {
+    "id": "blind-04",
+    "request": "If this is for children, answer in 30-40 words. For adults, use 65-85 words. Explain what a comet is.",
+    "bounds": null
+  },
+  {
+    "id": "blind-05",
+    "request": "Give me a formal and an informal version of a 30 to 45 word invitation to a book swap.",
+    "bounds": null
+  },
+  {
+    "id": "blind-06",
+    "request": "Explain how to teach a dog to fetch a ball. Limit the entire reply to 53–68 words.",
+    "bounds": [
+      53,
+      68
+    ]
+  },
+  {
+    "id": "blind-07",
+    "request": "Write a 25-35 word reminder to buy groceries and set it to go off tomorrow at noon.",
+    "bounds": null
+  },
+  {
+    "id": "blind-08",
+    "request": "Give me a 40 to 60 word explanation of wind power, then translate it into Italian.",
+    "bounds": null
+  },
+  {
+    "id": "blind-09",
+    "request": "Explain photosynthesis in 40–60 words. Please answer only in Hindi.",
+    "bounds": null
+  },
+  {
+    "id": "blind-10",
+    "request": "Use between 24 and 32 words to wish a colleague well on her first day at a new job.",
+    "bounds": [
+      24,
+      32
+    ]
+  },
+  {
+    "id": "blind-11",
+    "request": "Write a birthday greeting in Spanish in 25 to 35 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-12",
+    "request": "Write a 20–28 word thank-you note to the neighbor who watered my plants.",
+    "bounds": [
+      20,
+      28
+    ]
+  },
+  {
+    "id": "blind-13",
+    "request": "Write a 45–52-word blurb for a fictional novel about a retired detective who starts a flower shop.",
+    "bounds": [
+      45,
+      52
+    ]
+  },
+  {
+    "id": "blind-14",
+    "request": "Write a Python script that flags paragraphs outside the 40–60 word range.",
+    "bounds": null
+  },
+  {
+    "id": "blind-15",
+    "request": "Explain why seasons change. If you use an analogy, keep your entire answer between 45 and 60 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-16",
+    "request": "Can you describe the smell of a bakery just before it opens? Please keep it to 30 to 42 words.",
+    "bounds": [
+      30,
+      42
+    ]
+  },
+  {
+    "id": "blind-17",
+    "request": "Draft a 40 to 60 word job ad for a barista and post it on our careers page.",
+    "bounds": null
+  },
+  {
+    "id": "blind-18",
+    "request": "Make a spreadsheet formula for checking whether a cell contains 50–70 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-19",
+    "request": "Imagine you're a cat watching a vacuum cleaner for the first time. Describe the experience in 37-49 words.",
+    "bounds": [
+      37,
+      49
+    ]
+  },
+  {
+    "id": "blind-20",
+    "request": "Give a short speech welcoming new volunteers to an animal shelter. The speech can be up to 74 words long but must have at least 58 words.",
+    "bounds": [
+      58,
+      74
+    ]
+  },
+  {
+    "id": "blind-21",
+    "request": "Describe your ideal holiday. Around 40 to 60 words would be nice, but any length is fine.",
+    "bounds": null
+  },
+  {
+    "id": "blind-22",
+    "request": "Write a 30–45 word invitation and email it to everyone in my hiking group.",
+    "bounds": null
+  },
+  {
+    "id": "blind-23",
+    "request": "Write a short article about urban gardens. Make the opening paragraph 30 to 45 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-24",
+    "request": "Describe what it feels like to perform on stage for the first time. Your answer must be at least 65 words but at most 85 words.",
+    "bounds": [
+      65,
+      85
+    ]
+  },
+  {
+    "id": "blind-25",
+    "request": "Give me a short slogan of 25 to 40 characters for a flower shop.",
+    "bounds": null
+  },
+  {
+    "id": "blind-26",
+    "request": "Summarize the report I uploaded in 45–65 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-27",
+    "request": "Explain why rivers bend, with a 20–30 word summary at the end.",
+    "bounds": null
+  },
+  {
+    "id": "blind-28",
+    "request": "Write a wedding toast, preferably 35–50 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-29",
+    "request": "Describe a sunset in 40–55 words. Your full reply must be exactly 25 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-30",
+    "request": "Write a miniature mystery set on an empty ferry. Keep your story within the 90-120 word range.",
+    "bounds": [
+      90,
+      120
+    ]
+  },
+  {
+    "id": "blind-31",
+    "request": "How long does it take to read 80–100 words aloud?",
+    "bounds": null
+  },
+  {
+    "id": "blind-32",
+    "request": "Write a 55-75 word review of an imaginary bakery entirely in French.",
+    "bounds": null
+  },
+  {
+    "id": "blind-33",
+    "request": "Describe the photo above in 30-45 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-34",
+    "request": "What makes a good listener? Answer in 34–55 words.",
+    "bounds": [
+      34,
+      55
+    ]
+  },
+  {
+    "id": "blind-35",
+    "request": "Réponds en français en 30 à 45 mots pour décrire une journée à la plage.",
+    "bounds": null
+  },
+  {
+    "id": "blind-36",
+    "request": "Write one paragraph in English about the joys of traveling by train, 48–60 words in total.",
+    "bounds": [
+      48,
+      60
+    ]
+  },
+  {
+    "id": "blind-37",
+    "request": "Write about a rainy morning in 40 to 60 words if that makes sense, or use a shorter description.",
+    "bounds": null
+  },
+  {
+    "id": "blind-38",
+    "request": "Give me a 25–35 word reminder about recycling, or just a few words if that's clearer.",
+    "bounds": null
+  },
+  {
+    "id": "blind-39",
+    "request": "I need a 15-to-22-word invitation to a picnic this Sunday at noon in Oak Park.",
+    "bounds": [
+      15,
+      22
+    ]
+  },
+  {
+    "id": "blind-40",
+    "request": "Try for 45-60 words if you can, but clarity matters more. How do clouds form?",
+    "bounds": null
+  },
+  {
+    "id": "blind-41",
+    "request": "Does the expression '30-45 words' include both endpoints?",
+    "bounds": null
+  },
+  {
+    "id": "blind-42",
+    "request": "Explain tides in either 35–45 words or 70–85 words. You choose.",
+    "bounds": null
+  },
+  {
+    "id": "blind-43",
+    "request": "Explain how to plan a 30-45 minute writing lesson on compound words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-44",
+    "request": "Write a birthday card message in exactly 30 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-45",
+    "request": "Keep it under 50 words and tell me why stars twinkle.",
+    "bounds": null
+  },
+  {
+    "id": "blind-46",
+    "request": "Draft a text apologizing for being late to lunch. It must be 18 to 25 words long.",
+    "bounds": [
+      18,
+      25
+    ]
+  },
+  {
+    "id": "blind-47",
+    "request": "Build a command-line tool that generates bedtime stories of 70-90 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-48",
+    "request": "Explain why a wet sidewalk looks darker than a dry one in 35 to 50 words.",
+    "bounds": [
+      35,
+      50
+    ]
+  },
+  {
+    "id": "blind-49",
+    "request": "Is 'Write a 40–60 word summary' grammatical?",
+    "bounds": null
+  },
+  {
+    "id": "blind-50",
+    "request": "Write a welcome message for a weekend pottery workshop (38-46 words).",
+    "bounds": [
+      38,
+      46
+    ]
+  },
+  {
+    "id": "blind-51",
+    "request": "I need an explanation of why bread dough rises, written for a curious ten-year-old. Use 62–78 words altogether.",
+    "bounds": [
+      62,
+      78
+    ]
+  },
+  {
+    "id": "blind-52",
+    "request": "How do bees help flowering plants reproduce? Keep the explanation to a minimum of 75 words and a maximum of 100 words.",
+    "bounds": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": "blind-53",
+    "request": "Use 'In 60–80 words, describe your hometown' as an example of an interview question and tell me if it's too broad.",
+    "bounds": null
+  },
+  {
+    "id": "blind-54",
+    "request": "Would a 30 to 45 word introduction work for a two-minute talk?",
+    "bounds": null
+  },
+  {
+    "id": "blind-55",
+    "request": "In 55-75 words, tell a child how a shadow changes over the course of a day.",
+    "bounds": [
+      55,
+      75
+    ]
+  },
+  {
+    "id": "blind-56",
+    "request": "Create a weekend itinerary for a fictional island. Each day's description must be 40–60 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-57",
+    "request": "Please rewrite your last reply in 35 to 50 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-58",
+    "request": "Explain the difference between weather and climate using 60 to 80 words.",
+    "bounds": [
+      60,
+      80
+    ]
+  },
+  {
+    "id": "blind-59",
+    "request": "In no fewer than 50 and no more than 72 words, describe a city street as the first snow falls.",
+    "bounds": [
+      50,
+      72
+    ]
+  },
+  {
+    "id": "blind-60",
+    "request": "Please write a note asking my roommate to leave the window open while the paint dries. Minimum 28 words, maximum 40 words.",
+    "bounds": [
+      28,
+      40
+    ]
+  },
+  {
+    "id": "blind-61",
+    "request": "Give me the JavaScript for a form that accepts only 25 to 45 words in the bio field.",
+    "bounds": null
+  },
+  {
+    "id": "blind-62",
+    "request": "Explain today's top local news story in 40 to 60 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-63",
+    "request": "Write a SQL query to find reviews with between 30 and 50 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-64",
+    "request": "Draft a 45-60 word announcement for a bake sale and a separate caption for social media.",
+    "bounds": null
+  },
+  {
+    "id": "blind-65",
+    "request": "Describe the view from a hot air balloon at sunrise in one paragraph of 40 to 60 words.",
+    "bounds": [
+      40,
+      60
+    ]
+  },
+  {
+    "id": "blind-66",
+    "request": "Write a paragraph of 35–50 words about a farmer's market and give me a list of five titles.",
+    "bounds": null
+  },
+  {
+    "id": "blind-67",
+    "request": "Please describe a perfect Sunday morning in English, with a word count of 30 to 39.",
+    "bounds": [
+      30,
+      39
+    ]
+  },
+  {
+    "id": "blind-68",
+    "request": "Turn the meeting notes we discussed yesterday into a 55 to 75 word update.",
+    "bounds": null
+  },
+  {
+    "id": "blind-69",
+    "request": "Write a note of 30 to 40 words and make sure it is at least 65 words long.",
+    "bounds": null
+  },
+  {
+    "id": "blind-70",
+    "request": "Write a cheerful invitation to a free community dance class on Saturday at 4 pm. The invitation must be between 26 and 34 words long.",
+    "bounds": [
+      26,
+      34
+    ]
+  },
+  {
+    "id": "blind-71",
+    "request": "I need a short introduction to a local chess club for beginners. Keep the whole reply between 45 and 65 words.",
+    "bounds": [
+      45,
+      65
+    ]
+  },
+  {
+    "id": "blind-72",
+    "request": "Write a friendly reminder for people to return their library books. Use at least 25 words and no more than 36.",
+    "bounds": [
+      25,
+      36
+    ]
+  },
+  {
+    "id": "blind-73",
+    "request": "In 85 to 105 words total, tell me about an imaginary town where clocks run backward.",
+    "bounds": [
+      85,
+      105
+    ]
+  },
+  {
+    "id": "blind-74",
+    "request": "What's a good way to break the ice at a party? Answer in about 25 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-75",
+    "request": "What's a fun vocabulary game for students who know between 40 and 60 words of English?",
+    "bounds": null
+  },
+  {
+    "id": "blind-76",
+    "request": "Write a 50-70 word bio based on my résumé.",
+    "bounds": null
+  },
+  {
+    "id": "blind-77",
+    "request": "Give me an outline for a talk about recycling with a 25 to 40 word introduction.",
+    "bounds": null
+  },
+  {
+    "id": "blind-78",
+    "request": "Write a message asking a friend to bring a spare umbrella to the station. Use 22 words minimum and 30 words maximum.",
+    "bounds": [
+      22,
+      30
+    ]
+  },
+  {
+    "id": "blind-79",
+    "request": "Give me an English description of a tiny cabin beside a lake. Length requirement: 42 to 58 words.",
+    "bounds": [
+      42,
+      58
+    ]
+  },
+  {
+    "id": "blind-80",
+    "request": "Look up the current opening hours of my nearest library and summarize them in 20–35 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-81",
+    "request": "Explain why leaves change color in no more than 60 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-82",
+    "request": "When I say go, give me a 50–70 word story about a lighthouse. For now, just confirm you're ready.",
+    "bounds": null
+  },
+  {
+    "id": "blind-83",
+    "request": "Draft a newsletter with a 45-65 word editor's note, an events section and a closing line.",
+    "bounds": null
+  },
+  {
+    "id": "blind-84",
+    "request": "I need a bio for an imaginary chef. Aim for roughly 60 to 80 words.",
+    "bounds": null
+  },
+  {
+    "id": "blind-85",
+    "request": "Open my notes, find the entry about the festival, and replace it with a 60–80 word summary.",
+    "bounds": null
+  },
+  {
+    "id": "blind-86",
+    "request": "Write two different 25–35 word thank-you notes for my piano teacher.",
+    "bounds": null
+  },
+  {
+    "id": "blind-87",
+    "request": "Tell a first-person story about finding a message inside a secondhand book. The full response must contain between 80 and 110 words.",
+    "bounds": [
+      80,
+      110
+    ]
+  },
+  {
+    "id": "blind-88",
+    "request": "Write a blurb for a workshop that can accommodate 20 to 35 people.",
+    "bounds": null
+  },
+  {
+    "id": "blind-89",
+    "request": "Give me a short story about a train in 75 to 95 words, half in English and half in German.",
+    "bounds": null
+  },
+  {
+    "id": "blind-90",
+    "request": "Write three short stories about a mischievous cat, 50–65 words each.",
+    "bounds": null
+  },
+  {
+    "id": "blind-91",
+    "request": "Rewrite this instruction to sound friendlier: 'Your answer must be between 25 and 40 words.'",
+    "bounds": null
+  },
+  {
+    "id": "blind-92",
+    "request": "Tell a story about two friends on a road trip. Include a letter of 35 to 50 words from one friend to the other.",
+    "bounds": null
+  },
+  {
+    "id": "blind-93",
+    "request": "Give me a brief bedtime story about a fox who wants to be a baker. Word count: 70–90.",
+    "bounds": [
+      70,
+      90
+    ]
+  },
+  {
+    "id": "blind-94",
+    "request": "Here is a sample prompt: Write a thank-you note in 20 to 30 words. What other constraints could a teacher add?",
+    "bounds": null
+  },
+  {
+    "id": "blind-95",
+    "request": "Use at least 35 words to describe your favorite kind of weather.",
+    "bounds": null
+  },
+  {
+    "id": "blind-96",
+    "request": "My teacher wrote 'Explain evaporation in 35 to 50 words.' What does the teacher want me to do?",
+    "bounds": null
+  }
+]
