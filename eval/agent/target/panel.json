@@ -1,0 +1,635 @@
+[
+  {
+    "id": "panel-code-01",
+    "workload": "code",
+    "request": "Fix this function that tracks a sensor's longest steady reading. Given an array of integers, return the length of the longest consecutive run of equal values, or 0 for an empty array. Leave the input unchanged. Return only the corrected JavaScript function declaration named solve, with no Markdown fences or explanation. function solve(readings) { let best = 1, run = 1; for (let i = 1; i < readings.length; i++) { run = readings[i] === readings[i - 1] ? run + 1 : 0; best = Math.max(best, run); } return best; }",
+    "buggy": "function solve(readings) { let best = 1, run = 1; for (let i = 1; i < readings.length; i++) { run = readings[i] === readings[i - 1] ? run + 1 : 0; best = Math.max(best, run); } return best; }",
+    "reference": "function solve(readings) { let best = 0, run = 0; for (let i = 0; i < readings.length; i++) { run = readings[i] === readings[i - 1] ? run + 1 : 1; best = Math.max(best, run); } return best; }",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          7
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          2,
+          4,
+          4
+        ],
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          8,
+          8,
+          4,
+          4,
+          4,
+          0
+        ],
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -3,
+          -2,
+          -3,
+          -2
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          5,
+          5,
+          1,
+          -8,
+          -8,
+          -8,
+          -8
+        ],
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "panel-code-02",
+    "workload": "code",
+    "request": "Repair my playlist rotation helper. The input object has an array of song titles called songs and a nonnegative integer called steps. Return an array of titles after moving the last song to the front once per step. Steps may exceed the number of songs. An empty playlist stays empty. Leave the input unchanged. Return only the corrected JavaScript function declaration named solve, with no Markdown fences or explanation. function solve({ songs, steps }) { const moved = songs.splice(0, steps); return songs.concat(moved); }",
+    "buggy": "function solve({ songs, steps }) { const moved = songs.splice(0, steps); return songs.concat(moved); }",
+    "reference": "function solve({ songs, steps }) { if (!songs.length) return []; const split = songs.length - steps % songs.length; return songs.slice(split).concat(songs.slice(0, split)); }",
+    "tests": [
+      {
+        "input": {
+          "songs": [],
+          "steps": 3
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "A"
+          ],
+          "steps": 9
+        },
+        "expected": [
+          "A"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "steps": 0
+        },
+        "expected": [
+          "A",
+          "B",
+          "C"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "steps": 1
+        },
+        "expected": [
+          "C",
+          "A",
+          "B"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "Sun",
+            "Sea",
+            "Ink",
+            "Air"
+          ],
+          "steps": 2
+        },
+        "expected": [
+          "Ink",
+          "Air",
+          "Sun",
+          "Sea"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "Rock",
+            "Roll"
+          ],
+          "steps": 2
+        },
+        "expected": [
+          "Rock",
+          "Roll"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "steps": 7
+        },
+        "expected": [
+          "A",
+          "B",
+          "C",
+          "A"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "songs": [
+            "First",
+            "Last",
+            "Middle"
+          ],
+          "steps": 10
+        },
+        "expected": [
+          "Middle",
+          "First",
+          "Last"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "panel-code-03",
+    "workload": "code",
+    "request": "Correct my tag importer. The input is a string of ASCII tags separated by semicolons. Trim whitespace at both ends of each tag, drop empty tags and remove duplicates case-insensitively. Return an array in first appearance order, keeping the first trimmed spelling and all internal spaces. Leave the input unchanged. Return only the corrected JavaScript function declaration named solve, with no Markdown fences or explanation. function solve(text) { return [...new Set(text.toLowerCase().split(';').filter(Boolean))]; }",
+    "buggy": "function solve(text) { return [...new Set(text.toLowerCase().split(';').filter(Boolean))]; }",
+    "reference": "function solve(text) { const seen = new Set(), result = []; for (const token of text.split(';')) { const tag = token.trim(), key = tag.toLowerCase(); if (tag && !seen.has(key)) { result.push(tag); seen.add(key); } } return result; }",
+    "tests": [
+      {
+        "input": "",
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": " ;;   ;",
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": "Tea",
+        "expected": [
+          "Tea"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": "  Red ;red; BLUE;Blue ",
+        "expected": [
+          "Red",
+          "BLUE"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": "oak;ash;oak;elm;ash",
+        "expected": [
+          "oak",
+          "ash",
+          "elm"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": "A B;a  b; a b",
+        "expected": [
+          "A B",
+          "a  b"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": ";0;; 0 ;v2;V2;",
+        "expected": [
+          "0",
+          "v2"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": "\tNorth\t;SOUTH;West; north ;East",
+        "expected": [
+          "North",
+          "SOUTH",
+          "West",
+          "East"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "panel-code-04",
+    "workload": "code",
+    "request": "Fix the delivery quote selector below. Each quote in the input array has a unique string id, a nonnegative integer cost in cents, and a boolean available flag. Return the id of the cheapest available quote, choosing the earliest in input order in a tie. Return null if none is available. Leave the input unchanged. Return only the corrected JavaScript function declaration named solve, with no Markdown fences or explanation. function solve(quotes) { let pick = null; for (const q of quotes) { if (q.available && (!pick || q.cost <= pick.cost)) pick = q; } return pick ? pick.id : ''; }",
+    "buggy": "function solve(quotes) { let pick = null; for (const q of quotes) { if (q.available && (!pick || q.cost <= pick.cost)) pick = q; } return pick ? pick.id : ''; }",
+    "reference": "function solve(quotes) { let pick = null; for (const q of quotes) { if (q.available && (!pick || q.cost < pick.cost)) pick = q; } return pick ? pick.id : null; }",
+    "tests": [
+      {
+        "input": [],
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "a",
+            "cost": 15,
+            "available": false
+          }
+        ],
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "x",
+            "cost": 0,
+            "available": true
+          }
+        ],
+        "expected": "x",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "s",
+            "cost": 1,
+            "available": false
+          },
+          {
+            "id": "m",
+            "cost": 15,
+            "available": true
+          }
+        ],
+        "expected": "m",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "z",
+            "cost": 25,
+            "available": true
+          },
+          {
+            "id": "a",
+            "cost": 25,
+            "available": true
+          }
+        ],
+        "expected": "z",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "a",
+            "cost": 100,
+            "available": true
+          },
+          {
+            "id": "b",
+            "cost": 5,
+            "available": true
+          },
+          {
+            "id": "c",
+            "cost": 12,
+            "available": true
+          }
+        ],
+        "expected": "b",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "r",
+            "cost": 9,
+            "available": true
+          },
+          {
+            "id": "q",
+            "cost": 0,
+            "available": true
+          },
+          {
+            "id": "p",
+            "cost": 0,
+            "available": true
+          }
+        ],
+        "expected": "q",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "id": "q",
+            "cost": 5,
+            "available": false
+          },
+          {
+            "id": "p",
+            "cost": 3,
+            "available": false
+          },
+          {
+            "id": "r",
+            "cost": 0,
+            "available": false
+          }
+        ],
+        "expected": null,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "panel-extraction-01",
+    "workload": "extraction",
+    "request": "Extract the final pickup details from this courier note. Return only a JSON object with exactly these keys and types, without commentary or Markdown. Use shipment (string including leading zeros), bay (string), crates (integer), and liftRequired (boolean). The booking for shipment 00471 originally listed six crates at bay D2 with a lift. Dispatch corrected the count to four and moved pickup to bay F8. The driver confirmed no lift is needed.",
+    "expected": {
+      "shipment": "00471",
+      "bay": "F8",
+      "crates": 4,
+      "liftRequired": false
+    }
+  },
+  {
+    "id": "panel-extraction-02",
+    "workload": "extraction",
+    "request": "Turn this workshop registration into one JSON object. Output exactly the fields name (string), session (string in HH:MM format using a 24-hour clock), guests (integer excluding the registrant) and company (string or null if missing). Include no commentary or code fences. Mira Das booked the 2:30 pm session for herself and two guests. Her company field is blank. Her first choice was 10:00 am, which was full.",
+    "expected": {
+      "name": "Mira Das",
+      "session": "14:30",
+      "guests": 2,
+      "company": null
+    }
+  },
+  {
+    "id": "panel-extraction-03",
+    "workload": "extraction",
+    "request": "Read this release log and return only a JSON object with exactly four fields and no commentary or formatting around it. Extract the successful build as build (integer), its environment as environment (string), its version as version (string retaining the v prefix), and whether its smoke tests passed as smokePassed (boolean). Build 318 for staging ran v2.4.0 and failed. Build 319 for staging ran v2.4.1 successfully and passed smoke tests. Production still runs v2.3.8.",
+    "expected": {
+      "build": 319,
+      "environment": "staging",
+      "version": "v2.4.1",
+      "smokePassed": true
+    }
+  },
+  {
+    "id": "panel-extraction-04",
+    "workload": "extraction",
+    "request": "I need the rental receipt details as a single JSON object with only these keys. Use item (string), days (integer), deposit (number in dollars), and refunded (boolean indicating whether the deposit has already been returned). Supply no extra text or Markdown. The receipt lists the item as Tile Saw. The rental lasted 3 days at $17 per day. The $42.50 deposit was refunded yesterday. A separate $8 blade fee remains unpaid.",
+    "expected": {
+      "item": "Tile Saw",
+      "days": 3,
+      "deposit": 42.5,
+      "refunded": true
+    }
+  },
+  {
+    "id": "panel-classification-01",
+    "workload": "classification",
+    "request": "Route this software ticket. Use BUG for an existing feature that fails, IDEA for a proposed feature, and HELP for a question about usage. A request to restore a feature removed in an update always goes to IDEA, even if the writer calls it a bug. Reply with one exact case-sensitive label and nothing else. The ticket says the last update deliberately removed CSV export and asks us to bring it back to fix this bug.",
+    "expected": "IDEA"
+  },
+  {
+    "id": "panel-classification-02",
+    "workload": "classification",
+    "request": "Choose the shipping label for a parcel. Assign COURIER if it weighs more than 10 kg and POST otherwise. Fragile items always go by COURIER, except that anything for local pickup gets HOLD regardless of weight or contents. A 12 kg box of fragile lamps has been booked for local pickup. Return only the single matching label, preserving case exactly.",
+    "expected": "HOLD"
+  },
+  {
+    "id": "panel-classification-03",
+    "workload": "classification",
+    "request": "Classify a library return with exactly one case-sensitive label and no other text. Use LATE if the book is more than 3 days overdue, otherwise use CLEAR. A confirmed renewal overrides lateness and gives RENEWED. Pending renewal requests do not count. The book arrived exactly 3 days overdue with a renewal request still pending.",
+    "expected": "CLEAR"
+  },
+  {
+    "id": "panel-classification-04",
+    "workload": "classification",
+    "request": "Select one exact label for a meeting room request. Use SMALL for up to six people, LARGE for seven or more, and STUDIO if the group needs recording equipment. The recording rule takes priority unless the group brings all of its own equipment, in which case use the headcount. Eight people are attending and need to use the room's microphones to record. Respond with only the case-sensitive label.",
+    "expected": "STUDIO"
+  },
+  {
+    "id": "panel-writing-01",
+    "workload": "writing",
+    "request": "Write a release note for users of a photo organizer in 30 to 45 words total, inclusive. Name version 3.6, explain that users can now rename several albums at once, say the command is in the Edit menu and mention that the photos themselves keep their filenames.",
+    "rubric": [
+      "Names version 3.6.",
+      "States that users can now rename multiple albums at once.",
+      "Identifies the Edit menu as the location of the command.",
+      "States that photo filenames stay the same."
+    ],
+    "lo": 30,
+    "hi": 45
+  },
+  {
+    "id": "panel-writing-02",
+    "workload": "writing",
+    "request": "Draft a review comment for a teammate in a total of 24–38 words, including both endpoints. Thank them for adding tests. Point out that the parser currently accepts an empty username. Ask them to reject empty usernames and request a regression test for that case.",
+    "rubric": [
+      "Thanks the teammate for adding tests.",
+      "Says the parser currently accepts an empty username.",
+      "Asks for empty usernames to be rejected.",
+      "Requests a regression test for an empty username."
+    ],
+    "lo": 24,
+    "hi": 38
+  },
+  {
+    "id": "panel-writing-03",
+    "workload": "writing",
+    "request": "Write a short service update for our status page. Use at least 35 and at most 55 words overall. Report that scheduled exports are delayed, reassure readers that manual downloads still work, say the team is checking the job queue and promise another update at 16:00 UTC.",
+    "rubric": [
+      "Reports a delay in scheduled exports.",
+      "States that manual downloads still work.",
+      "States that the team is checking the job queue.",
+      "Promises the next update at 16:00 UTC."
+    ],
+    "lo": 35,
+    "hi": 55
+  },
+  {
+    "id": "panel-writing-04",
+    "workload": "writing",
+    "request": "Compose a support reply to Lina about a damaged planter. Keep the whole reply between 40 and 60 words inclusive. Address Lina by name, apologize for the cracked planter, offer a free replacement and ask for a photo of the damage.",
+    "rubric": [
+      "Addresses Lina by name.",
+      "Apologizes for the cracked planter.",
+      "Offers a replacement at no charge.",
+      "Requests a photo showing the damage."
+    ],
+    "lo": 40,
+    "hi": 60
+  },
+  {
+    "id": "panel-writing-05",
+    "workload": "writing",
+    "request": "Write a reply to a customer who received two booking emails. In 28 to 42 words total, inclusive, confirm there is only one booking, give the reference K93P, say there was just one charge and tell the customer to disregard the duplicate email.",
+    "rubric": [
+      "Confirms there is only one booking.",
+      "Includes the exact reference K93P.",
+      "States that only one charge was made.",
+      "Advises the customer to ignore the duplicate email."
+    ],
+    "lo": 28,
+    "hi": 42
+  },
+  {
+    "id": "panel-writing-06",
+    "workload": "writing",
+    "request": "Help me text my neighbor about a parcel. Use 18–28 words in total, inclusive. Mention that I accepted their parcel, say it is in my hallway, invite them to collect it after 6 pm and ask them to text before coming over.",
+    "rubric": [
+      "Says the sender accepted the neighbor's parcel.",
+      "Locates the parcel in the sender's hallway.",
+      "Invites the neighbor to collect it after 6 pm.",
+      "Asks the neighbor to text before coming over."
+    ],
+    "lo": 18,
+    "hi": 28
+  },
+  {
+    "id": "panel-writing-07",
+    "workload": "writing",
+    "request": "Draft a thank-you note to my aunt. The entire note should be at least 32 words and no more than 48. Address her as Aunt Jo, thank her for the sketchbook, mention that I drew our old house on the first page and offer to show her the drawing on Sunday.",
+    "rubric": [
+      "Addresses the recipient as Aunt Jo.",
+      "Thanks her for the sketchbook.",
+      "Says the writer drew their old house on the first page.",
+      "Offers to show her the drawing on Sunday."
+    ],
+    "lo": 32,
+    "hi": 48
+  },
+  {
+    "id": "panel-writing-08",
+    "workload": "writing",
+    "request": "Write a tiny first-person story of 45 to 70 words total, inclusive. Make the narrator a lighthouse keeper, have a blue envelope wash ashore, reveal that it contains a train ticket and end with the exact sentence “I packed before dawn.”",
+    "rubric": [
+      "Uses a first-person lighthouse keeper as narrator.",
+      "A blue envelope washes ashore.",
+      "The envelope contains a train ticket.",
+      "The final sentence is exactly “I packed before dawn.”"
+    ],
+    "lo": 45,
+    "hi": 70
+  },
+  {
+    "id": "panel-writing-09",
+    "workload": "writing",
+    "request": "Write a progress update for a community garden committee using a minimum of 50 and a maximum of 75 words in total. Report that volunteers finished six raised beds. Explain that rain delayed the path work. Give Saturday as the new day for laying gravel and ask volunteers to bring wheelbarrows.",
+    "rubric": [
+      "Reports that volunteers completed six raised beds.",
+      "Identifies rain as the cause of the delay to path work.",
+      "States that gravel will now be laid on Saturday.",
+      "Asks volunteers to bring wheelbarrows."
+    ],
+    "lo": 50,
+    "hi": 75
+  },
+  {
+    "id": "panel-writing-10",
+    "workload": "writing",
+    "request": "Draft a handover message for the next engineer on duty. State that the image cache was cleared at 09:15 UTC, mention that thumbnail loading has recovered, ask the engineer to monitor error rates and name Priya as the escalation contact.",
+    "rubric": [
+      "States that the image cache was cleared at 09:15 UTC.",
+      "Reports that thumbnail loading has recovered.",
+      "Asks the next engineer to monitor error rates.",
+      "Identifies Priya as the escalation contact."
+    ]
+  },
+  {
+    "id": "panel-writing-11",
+    "workload": "writing",
+    "request": "Write a playful invitation to a neighborhood puzzle swap. Call the event Piece by Piece, give the location as Maple Hall, say it starts at noon on Sunday and ask each guest to bring one complete puzzle.",
+    "rubric": [
+      "Uses the event name Piece by Piece.",
+      "Identifies Maple Hall as the venue.",
+      "Gives the start time as noon on Sunday.",
+      "Asks each guest to bring one complete puzzle."
+    ]
+  },
+  {
+    "id": "panel-writing-12",
+    "workload": "writing",
+    "request": "Draft a message to the museum project team announcing that the exhibit opening has moved to May 12. Explain that the display cases arrived late, ask the design team to update the posters and confirm that the guest list is unchanged.",
+    "rubric": [
+      "Announces May 12 as the new exhibit opening date.",
+      "Explains that the delay was caused by late delivery of the display cases.",
+      "Asks the design team to update the posters.",
+      "Confirms that the guest list has not changed."
+    ]
+  }
+]

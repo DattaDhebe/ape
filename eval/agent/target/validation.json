@@ -1,0 +1,578 @@
+[
+  {
+    "id": "check-01",
+    "request": "Explain in Hindi why our English workbook labels some activities as 25 to 35 word exercises.",
+    "bounds": null
+  },
+  {
+    "id": "check-02",
+    "request": "Give me a plain English description of what a read-only link lets someone do. Use at least 25 words and at most 30 words.",
+    "bounds": [
+      25,
+      30
+    ]
+  },
+  {
+    "id": "check-03",
+    "request": "How many of the bios in my last message were between 80 and 100 words long?",
+    "bounds": null
+  },
+  {
+    "id": "check-04",
+    "request": "Draft an email asking my landlord to fix a dripping kitchen tap. Keep the entire email, including the greeting and sign-off, to 30–50 words.",
+    "bounds": [
+      30,
+      50
+    ]
+  },
+  {
+    "id": "check-05",
+    "request": "Give me a 60 to 80 word explanation of tides, followed by three questions I can use to test a student's understanding.",
+    "bounds": null
+  },
+  {
+    "id": "check-06",
+    "request": "In 35 to 45 words, explain why a phone may need free space to install an update even if the download has already finished.",
+    "bounds": [
+      35,
+      45
+    ]
+  },
+  {
+    "id": "check-07",
+    "request": "Based on our earlier discussion, should I keep the suggested length of 40–60 words for each product description?",
+    "bounds": null
+  },
+  {
+    "id": "check-08",
+    "request": "List five tips for someone who wants to write a good 35–50 word artist statement.",
+    "bounds": null
+  },
+  {
+    "id": "check-09",
+    "request": "Draft an email with a 20 to 30 word opening paragraph and a longer explanation of why we need to change venues.",
+    "bounds": null
+  },
+  {
+    "id": "check-10",
+    "request": "Explain the difference in tone between “Please write 25–40 words” and “You must write 25–40 words.”",
+    "bounds": null
+  },
+  {
+    "id": "check-11",
+    "request": "Suggest a name for a newsletter that covers local events for people aged 25 to 40.",
+    "bounds": null
+  },
+  {
+    "id": "check-12",
+    "request": "Write a release note announcing that users can now sort saved recipes by preparation time. Length must be 27-35 words.",
+    "bounds": [
+      27,
+      35
+    ]
+  },
+  {
+    "id": "check-13",
+    "request": "Make a glossary of five theater terms with a definition of 20–30 words for each term.",
+    "bounds": null
+  },
+  {
+    "id": "check-14",
+    "request": "Did the 60–80 word summary you wrote earlier mention the date of the next meeting?",
+    "bounds": null
+  },
+  {
+    "id": "check-15",
+    "request": "Write a speech about volunteering. Make the conclusion 50–70 words and use as much space as needed for the rest.",
+    "bounds": null
+  },
+  {
+    "id": "check-16",
+    "request": "Translate the instruction “Use at least 25 words and at most 40 words” into Japanese.",
+    "bounds": null
+  },
+  {
+    "id": "check-17",
+    "request": "Create a product page for a ceramic mug, including a headline, a 30–50 word description, and a table of dimensions.",
+    "bounds": null
+  },
+  {
+    "id": "check-18",
+    "request": "A customer wrote, “My 20–30 word review disappeared when I hit Save.” Draft a helpful reply asking which device they used.",
+    "bounds": null
+  },
+  {
+    "id": "check-19",
+    "request": "Write a short explanation of why a video call can freeze while the sound keeps playing. The minimum length is 45 words and the maximum is 55 words.",
+    "bounds": [
+      45,
+      55
+    ]
+  },
+  {
+    "id": "check-20",
+    "request": "Recommend a sensible word range for a short bio. Would 50 to 70 words work well?",
+    "bounds": null
+  },
+  {
+    "id": "check-21",
+    "request": "Is 40 words enough room to explain what a file extension is to a beginner?",
+    "bounds": null
+  },
+  {
+    "id": "check-22",
+    "request": "Describe a quiet train station at dawn. Feel free to use 60 to 80 words or whatever length feels natural.",
+    "bounds": null
+  },
+  {
+    "id": "check-23",
+    "request": "Explain what my teacher meant by “A good abstract runs from 80 to 100 words.”",
+    "bounds": null
+  },
+  {
+    "id": "check-24",
+    "request": "Write a Python function that returns True when its input contains 45 to 55 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-25",
+    "request": "Write an error message for someone who tried to upload a photo larger than 5 MB. Use 20 to 25 words in total.",
+    "bounds": [
+      20,
+      25
+    ]
+  },
+  {
+    "id": "check-26",
+    "request": "Write a short German announcement for a reading contest where participants have to read 80 to 100 words aloud.",
+    "bounds": null
+  },
+  {
+    "id": "check-27",
+    "request": "Does the sentence “Write 40 to 60 words about the river” specify how many paragraphs to use?",
+    "bounds": null
+  },
+  {
+    "id": "check-28",
+    "request": "Summarize the complaint in this log entry. {\"message\":\"The app says 'Use 50 to 75 words' even after I enter 60.\"}",
+    "bounds": null
+  },
+  {
+    "id": "check-29",
+    "request": "Write a JavaScript test for a form that accepts 60–80 words. Cover both endpoints.",
+    "bounds": null
+  },
+  {
+    "id": "check-30",
+    "request": "Find the word limits in this excerpt and tell me whether they overlap. “Profiles use 35–50 words. Mini bios use 20–40 words.”",
+    "bounds": null
+  },
+  {
+    "id": "check-31",
+    "request": "Save a copy of every 50–70 word review from the current spreadsheet in a new file.",
+    "bounds": null
+  },
+  {
+    "id": "check-32",
+    "request": "Write a guide to running a neighborhood book swap. Start with a 40–60 word introduction, then give a detailed checklist.",
+    "bounds": null
+  },
+  {
+    "id": "check-33",
+    "request": "Explain how bike gears work. Around 50 to 75 words would be nice, but go longer if needed.",
+    "bounds": null
+  },
+  {
+    "id": "check-34",
+    "request": "Give me a 15-19 word welcome message for a library's new quiet reading room.",
+    "bounds": [
+      15,
+      19
+    ]
+  },
+  {
+    "id": "check-35",
+    "request": "Turn the following assignment into a question a student could ask a tutor. “Explain the water cycle in 60 to 90 words.”",
+    "bounds": null
+  },
+  {
+    "id": "check-36",
+    "request": "Suggest a topic that would give my students enough material to write at least 70 words about a rainy afternoon.",
+    "bounds": null
+  },
+  {
+    "id": "check-37",
+    "request": "Explain why a map legend usually contains fewer than 50 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-38",
+    "request": "Describe a game suitable for children who can already read 30 to 50 words per minute.",
+    "bounds": null
+  },
+  {
+    "id": "check-39",
+    "request": "Update the submission form so it accepts entries between 30 and 80 words long.",
+    "bounds": null
+  },
+  {
+    "id": "check-40",
+    "request": "Write between 45 and 65 words welcoming first-time visitors to a community tool library.",
+    "bounds": [
+      45,
+      65
+    ]
+  },
+  {
+    "id": "check-41",
+    "request": "Give me two Spanish captions for a photo of a night market. Each caption should be 15–20 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-42",
+    "request": "Reuse the greeting from my example and finish the letter in your own words. The original was 70–90 words, but length doesn't matter here.",
+    "bounds": null
+  },
+  {
+    "id": "check-43",
+    "request": "Write a warm reminder to bring a reusable cup to Friday's coffee tasting. Minimum 15 words, maximum 20.",
+    "bounds": [
+      15,
+      20
+    ]
+  },
+  {
+    "id": "check-44",
+    "request": "Rename the folder called '20–40 word examples' to 'Short examples' in my project.",
+    "bounds": null
+  },
+  {
+    "id": "check-45",
+    "request": "Give an English explanation of why a town might turn an empty lot into a rain garden. Your response must contain 55 to 70 words.",
+    "bounds": [
+      55,
+      70
+    ]
+  },
+  {
+    "id": "check-46",
+    "request": "Write a 60–80 word email thanking a colleague for covering my Monday shift and offering to return the favor next week.",
+    "bounds": [
+      60,
+      80
+    ]
+  },
+  {
+    "id": "check-47",
+    "request": "Compose a 40 to 55 word note for staff explaining that our shared calendar will be unavailable from 8 to 9 on Tuesday morning.",
+    "bounds": [
+      40,
+      55
+    ]
+  },
+  {
+    "id": "check-48",
+    "request": "Write two versions of an announcement about a delayed opening, one formal and one casual. Each version must use 35–45 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-49",
+    "request": "Write a welcome email in Italian for a language club. Use the 40–60 word English sample from the brochure as inspiration for the tone.",
+    "bounds": null
+  },
+  {
+    "id": "check-50",
+    "request": "Create an HTML text area with a label that says “Please write 30 to 40 words.”",
+    "bounds": null
+  },
+  {
+    "id": "check-51",
+    "request": "Show me how to change this configuration so descriptions can be 20–50 words long. {\"minWords\":10,\"maxWords\":35}",
+    "bounds": null
+  },
+  {
+    "id": "check-52",
+    "request": "How would I say “Please keep the review between 30 and 50 words” in French?",
+    "bounds": null
+  },
+  {
+    "id": "check-53",
+    "request": "Give me three distinct welcome messages of 15 to 25 words each for a new coworker.",
+    "bounds": null
+  },
+  {
+    "id": "check-54",
+    "request": "Write a subject line between 30 and 45 characters long for an email about new library hours.",
+    "bounds": null
+  },
+  {
+    "id": "check-55",
+    "request": "In a single paragraph of 30 to 45 words, explain what the Undo button does in a drawing app.",
+    "bounds": [
+      30,
+      45
+    ]
+  },
+  {
+    "id": "check-56",
+    "request": "Explain in 30-40 words what happens when you mute a group chat. Address the person who is about to mute it.",
+    "bounds": [
+      30,
+      40
+    ]
+  },
+  {
+    "id": "check-57",
+    "request": "In 50 to 65 words, tell a beginning photographer why the horizon can look tilted even when the camera feels level.",
+    "bounds": [
+      50,
+      65
+    ]
+  },
+  {
+    "id": "check-58",
+    "request": "Explain why the same spreadsheet can look different on two people's screens in 65 to 85 words. Use everyday language.",
+    "bounds": [
+      65,
+      85
+    ]
+  },
+  {
+    "id": "check-59",
+    "request": "Describe the first snowfall of the year from the perspective of a city bus driver. Your answer must be 55–75 words long.",
+    "bounds": [
+      55,
+      75
+    ]
+  },
+  {
+    "id": "check-60",
+    "request": "Give me one paragraph about beachcombing. It must be both 35–45 words and 70–80 words long.",
+    "bounds": null
+  },
+  {
+    "id": "check-61",
+    "request": "Using 35–50 words, describe how a project handover helps someone joining the team midway through a job.",
+    "bounds": [
+      35,
+      50
+    ]
+  },
+  {
+    "id": "check-62",
+    "request": "Would the previous example still make sense if it had to fit a 20 to 30 word caption?",
+    "bounds": null
+  },
+  {
+    "id": "check-63",
+    "request": "Write a scene in which two strangers realize they grew up on the same street. Use at least 100 but no more than 120 words.",
+    "bounds": [
+      100,
+      120
+    ]
+  },
+  {
+    "id": "check-64",
+    "request": "Explain why a download speed of 40–60 megabits per second might still lead to a slow file transfer.",
+    "bounds": null
+  },
+  {
+    "id": "check-65",
+    "request": "Add a note to the calendar invite asking presenters to bring a 35 to 45 word bio.",
+    "bounds": null
+  },
+  {
+    "id": "check-66",
+    "request": "Schedule a reminder for tomorrow to trim my conference bio to 75–100 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-67",
+    "request": "Write a friendly introduction for a dog walking group. A 25–35 word version is just a suggestion.",
+    "bounds": null
+  },
+  {
+    "id": "check-68",
+    "request": "Provide a shell command that lists text files containing between 50 and 100 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-69",
+    "request": "Explain why a garden seed packet might recommend leaving 15–20 centimeters between plants.",
+    "bounds": null
+  },
+  {
+    "id": "check-70",
+    "request": "Write a letter from a lighthouse keeper to a friend inland, describing a foggy morning. Use 85 to 105 words including the salutation and closing.",
+    "bounds": [
+      85,
+      105
+    ]
+  },
+  {
+    "id": "check-71",
+    "request": "Compare my last two examples and say which one would be easier to cut down to 45–55 words.",
+    "bounds": null
+  },
+  {
+    "id": "check-72",
+    "request": "Write a description of our new puzzle club in 20 to 30 words and make sure the same description is at least 60 words long.",
+    "bounds": null
+  },
+  {
+    "id": "check-73",
+    "request": "Write an introductory paragraph for a guide to interviewing relatives about family history. The paragraph must contain between 80 and 120 words, inclusive.",
+    "bounds": [
+      80,
+      120
+    ]
+  },
+  {
+    "id": "check-74",
+    "request": "If you decide to tell a story, use 80–100 words. Otherwise just explain what makes a good opening line.",
+    "bounds": null
+  },
+  {
+    "id": "check-75",
+    "request": "Write a single paragraph about the difference between a browser tab and a browser window for a new computer user, using 50 to 70 words.",
+    "bounds": [
+      50,
+      70
+    ]
+  },
+  {
+    "id": "check-76",
+    "request": "Write a short caption about a volunteer planting the first tree in a neighborhood orchard. The word count must be from 22 to 32.",
+    "bounds": [
+      22,
+      32
+    ]
+  },
+  {
+    "id": "check-77",
+    "request": "Write an email inviting a local artist to speak to my class about sketching outdoors. Keep your whole response between 70 and 90 words.",
+    "bounds": [
+      70,
+      90
+    ]
+  },
+  {
+    "id": "check-78",
+    "request": "Draft a single sentence asking visitors to close the garden gate behind them. It must be 18–24 words.",
+    "bounds": [
+      18,
+      24
+    ]
+  },
+  {
+    "id": "check-79",
+    "request": "In no fewer than 90 and no more than 110 words, explain how a stage manager helps a play run smoothly.",
+    "bounds": [
+      90,
+      110
+    ]
+  },
+  {
+    "id": "check-80",
+    "request": "Give me advice on cutting a 120-word paragraph down by 20 to 30 words without losing important details.",
+    "bounds": null
+  },
+  {
+    "id": "check-81",
+    "request": "Draft a short story in English about a postcard that arrives fifty years late. Keep the story within 75–100 words.",
+    "bounds": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": "check-82",
+    "request": "Send the editor a reminder that the author profiles are supposed to be 60–90 words each.",
+    "bounds": null
+  },
+  {
+    "id": "check-83",
+    "request": "Draft a message to my team proposing a trial week without morning meetings. It should make the case for more focus time. Limit the message to 60–75 words.",
+    "bounds": [
+      60,
+      75
+    ]
+  },
+  {
+    "id": "check-84",
+    "request": "Write a description for a beginner's hike that takes between 90 and 120 minutes.",
+    "bounds": null
+  },
+  {
+    "id": "check-85",
+    "request": "Create a short speech that takes 45 to 60 seconds to read aloud.",
+    "bounds": null
+  },
+  {
+    "id": "check-86",
+    "request": "Describe the smell of a bakery just before sunrise in no less than 25 and no more than 35 words.",
+    "bounds": [
+      25,
+      35
+    ]
+  },
+  {
+    "id": "check-87",
+    "request": "Draft an invitation to our garden cleanup. If you use a formal tone, keep it to 35–50 words. A casual note is fine too.",
+    "bounds": null
+  },
+  {
+    "id": "check-88",
+    "request": "Suggest a warm-up activity for a class of 20 to 30 students learning English.",
+    "bounds": null
+  },
+  {
+    "id": "check-89",
+    "request": "Copyedit this instruction for clarity while keeping the numbers intact. “Respond with a 30-50 word message that outline the plan.”",
+    "bounds": null
+  },
+  {
+    "id": "check-90",
+    "request": "Use the voice of the earlier 30 to 40 word announcement to draft a new note about Saturday's picnic. The new note can be any length.",
+    "bounds": null
+  },
+  {
+    "id": "check-91",
+    "request": "Write a single tooltip for a button that restores the original order of a playlist. Keep it within the 20–30 word range.",
+    "bounds": [
+      20,
+      30
+    ]
+  },
+  {
+    "id": "check-92",
+    "request": "Write a brief introduction to the work of a museum conservator for a school newsletter. Use a total of 95–115 words.",
+    "bounds": [
+      95,
+      115
+    ]
+  },
+  {
+    "id": "check-93",
+    "request": "Give me a brief overview of the purpose of a changelog. Stay between 40 and 60 words.",
+    "bounds": [
+      40,
+      60
+    ]
+  },
+  {
+    "id": "check-94",
+    "request": "Look back at the draft I gave you and identify a passage of 50–70 words that I could remove without losing the main idea.",
+    "bounds": null
+  },
+  {
+    "id": "check-95",
+    "request": "Give me a SQL query that selects comments with a word count between 20 and 30.",
+    "bounds": null
+  },
+  {
+    "id": "check-96",
+    "request": "Write a note congratulating my cousin on her new job. Aim for 30–40 words if convenient, though a single short phrase is fine.",
+    "bounds": null
+  }
+]
