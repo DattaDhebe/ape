@@ -10,7 +10,7 @@
 
 **Turn rough requests into reusable prompts and test the code your agent writes.**
 
-[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
+[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe)
 
 **The community-run [Claude Skills Registry](https://majiayu000.github.io/claude-skill-registry/?q=agent-prompt-engineer) published APE’s [`agent-prompt-engineer` skill](skills/agent-prompt-engineer/SKILL.md).**<br>
 [Maintainer’s confirmation · 26 Dec 2026](https://github.com/majiayu000/claude-skill-registry-core/issues/631#issuecomment-8095683047) · [Archived skill and MIT license](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) · [Created by Datta Dhebe](https://github.com/DattaDhebe)
@@ -804,6 +804,8 @@ These are development examples from one model. The optimizer requires every cand
 ---
 
 ## Contribute
+
+[**Sponsor APE**](https://github.com/sponsors/DattaDhebe) to help fund benchmarks that track first-attempt accuracy, token usage and cost per correct result. [Explore the results](https://dattadhebe.github.io/ape/agents/).
 
 Run `node --test` for the offline checks. [Share an anonymized failure](https://github.com/DattaDhebe/ape/issues/new?template=prompt-case.md) or [contribute an example in your language](CONTRIBUTING.md).
 
