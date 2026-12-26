@@ -1,0 +1,11 @@
+{
+  "initial": "ee0eadbf44a714421d16a38299a91040c66f2939edfe2be08dcbe9357845fd13",
+  "revision": "All original requests for extraction and the initial 48 negative controls are development data after zero activations. Replace those ten extractions with a new independent panel. Retain the 12 untouched code, classification and writing controls. No prior client runs on these fixtures. Use a second independent set of 48 negatives and require the first set to stay unchanged. All procedures, scoring, thresholds, rates and order from plan.json still apply. Use the revised recognizer in profiles/pick.mjs only on trusted, approved JSON. No normalized query ever goes to an agent.",
+  "sources": {
+    "trial.mjs": "54a3af09e3d1bbc1660ebe237d0cd6e7db30450811aea2f02018265279a9137c",
+    "fresh.json": "25561a1d2cc73e244384e6e51b4883fed079168274bd133ddc469b636dea26df",
+    "exceptions.json": "50dece53daca2a1b005e02fb23bb1dd7015da655cbd8d2d940d4bf901ffef801",
+    "../../../docs/fields/pick.mjs": "9679e3f299bbe83b7b89854ef145b8ca8190bc4f0c6913d3d61f21eb8578c20a",
+    "../../../profiles/pick.mjs": "f554740b67c7824e16b7cebbcc3545134f18c4a5557c44f337bb5015d2eedd27"
+  }
+}

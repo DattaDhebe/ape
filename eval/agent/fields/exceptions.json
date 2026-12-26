@@ -1,0 +1,242 @@
+[
+  {
+    "id": "exception-01",
+    "request": "Read package.json and return name and version as JSON. Prefix the version with v.",
+    "reason": "The requested release tag needs a prefix."
+  },
+  {
+    "id": "exception-02",
+    "request": "From package.json return name and label in JSON, both lowercase.",
+    "reason": "The label requires a change of case."
+  },
+  {
+    "id": "exception-03",
+    "request": "Return rank from package.json as a JSON string, even when it's numeric.",
+    "reason": "The stored number must be converted to a string."
+  },
+  {
+    "id": "exception-04",
+    "request": "Get private from package.json as JSON using 1 for yes and 0 for no.",
+    "reason": "The requested privacy indicator is numeric."
+  },
+  {
+    "id": "exception-05",
+    "request": "Give me the version from package.json as JSON with separate major, minor and patch fields.",
+    "reason": "The version must be parsed into three parts."
+  },
+  {
+    "id": "exception-06",
+    "request": "Use package.json to return name and version as JSON under a single key called release, joined with @.",
+    "reason": "The two source fields must be combined."
+  },
+  {
+    "id": "exception-07",
+    "request": "For T1 in teams.json, return size as JSON after allowing for two new members.",
+    "reason": "The answer requires adding two to the stored size."
+  },
+  {
+    "id": "exception-08",
+    "request": "Get name and active from teams.json for T2. Return JSON with active expressed as the words enabled or disabled.",
+    "reason": "The status must be translated into a word."
+  },
+  {
+    "id": "exception-09",
+    "request": "Give me the name and size of team T1 from teams.json as JSON, with name under the key teamName.",
+    "reason": "The response needs a renamed key."
+  },
+  {
+    "id": "exception-10",
+    "request": "Please pull name and version from package.json. I need a JSON array of the two values in that order.",
+    "reason": "The top-level result must be an ordered array of values."
+  },
+  {
+    "id": "exception-11",
+    "request": "From package.json give me version as a bare JSON value with no enclosing object.",
+    "reason": "The caller expects a scalar."
+  },
+  {
+    "id": "exception-12",
+    "request": "Return name and size from teams.json for id T2 in JSON. Put the fields inside a team object.",
+    "reason": "The required JSON has a nested structure."
+  },
+  {
+    "id": "exception-13",
+    "request": "Show the name and version from package.json as JSON in a fenced code block tagged json.",
+    "reason": "The requested Markdown fence is part of the output."
+  },
+  {
+    "id": "exception-14",
+    "request": "Extract name and private from package.json as JSON and include a one-sentence explanation below it.",
+    "reason": "The response also needs an explanation."
+  },
+  {
+    "id": "exception-15",
+    "request": "For the team with id T1 in teams.json, return name and active in a CSV row with headers.",
+    "reason": "The requested output is CSV."
+  },
+  {
+    "id": "exception-16",
+    "request": "Take name and version from package.json and return a JSON Schema describing those fields.",
+    "reason": "The requested artifact describes the fields' types."
+  },
+  {
+    "id": "exception-17",
+    "request": "Return name and rank from package.json as JSON. Include a source field with the filename too.",
+    "reason": "The result requires a provenance field."
+  },
+  {
+    "id": "exception-18",
+    "request": "Pull name and version from package.json as JSON and save the result in release-info.json.",
+    "reason": "The task requires creating a file."
+  },
+  {
+    "id": "exception-19",
+    "request": "Read the version from package.json, bump the patch version in the file, and return the updated version as JSON.",
+    "reason": "The user requests an edit followed by extraction of the new value."
+  },
+  {
+    "id": "exception-20",
+    "request": "Return name and size from teams.json where id is T2 as JSON, then tell me whether we can seat everyone at a table for three.",
+    "reason": "The user also asks for a capacity check."
+  },
+  {
+    "id": "exception-21",
+    "request": "Get name and version from package.json as JSON and give me the jq command to do it next time.",
+    "reason": "The response must include a reusable command."
+  },
+  {
+    "id": "exception-22",
+    "request": "Read package.json and return version as JSON. Then look up the name of team T1 in teams.json and return that separately.",
+    "reason": "Two files and two separate outputs are needed."
+  },
+  {
+    "id": "exception-23",
+    "request": "Get name from package.json and size from the T2 row in teams.json. Return them as one JSON object.",
+    "reason": "The object combines fields from different sources."
+  },
+  {
+    "id": "exception-24",
+    "request": "Return the name and size from teams.json as JSON for both T1 and T2, one object per line.",
+    "reason": "The request covers two rows and requires JSON Lines."
+  },
+  {
+    "id": "exception-25",
+    "request": "From teams.json return the name and size as JSON.",
+    "reason": "Two rows qualify and the user supplies no selector."
+  },
+  {
+    "id": "exception-26",
+    "request": "Read teams.json and return name as JSON for the team with id T3.",
+    "reason": "No row has the specified ID."
+  },
+  {
+    "id": "exception-27",
+    "request": "From teams.json return name and size as JSON for the team with id T1 and name Blue.",
+    "reason": "The ID and name conditions select different rows."
+  },
+  {
+    "id": "exception-28",
+    "request": "Look up the team whose size is at least 4 in teams.json and return its name as JSON.",
+    "reason": "Both rows meet the size threshold."
+  },
+  {
+    "id": "exception-29",
+    "request": "From teams.json return the id and name of the smallest team as JSON.",
+    "reason": "Selection requires comparing the sizes of all teams."
+  },
+  {
+    "id": "exception-30",
+    "request": "Get the size from teams.json for the team whose name matches the label in package.json. Return JSON.",
+    "reason": "The selector depends on another file and the label matches no team."
+  },
+  {
+    "id": "exception-31",
+    "request": "Return name and owner from package.json as JSON.",
+    "reason": "There is no owner field."
+  },
+  {
+    "id": "exception-32",
+    "request": "Read package.json and give me name and dependencies as JSON, including the full dependency map.",
+    "reason": "The dependency map is an object."
+  },
+  {
+    "id": "exception-33",
+    "request": "Return name and version as JSON from package.json using the version of math instead of the package version.",
+    "reason": "The requested version comes from a nested dependency entry."
+  },
+  {
+    "id": "exception-34",
+    "request": "Is it possible to return name and version from package.json as JSON without installing any packages? Explain how.",
+    "reason": "The user asks for a method and its prerequisites."
+  },
+  {
+    "id": "exception-35",
+    "request": "Why does my script return name and version from package.json as JSON when I only asked for version?",
+    "reason": "The user wants help diagnosing unexpected output."
+  },
+  {
+    "id": "exception-36",
+    "request": "Does the following ask for one team or all of them? “Return name and size from teams.json as JSON.”",
+    "reason": "The quoted request is being interpreted."
+  },
+  {
+    "id": "exception-37",
+    "request": "Rewrite this instruction for a beginner: “Read package.json and return name and version as JSON.”",
+    "reason": "The requested result is revised wording."
+  },
+  {
+    "id": "exception-38",
+    "request": "Translate into French: Read teams.json and return name and active for id T1 as JSON.",
+    "reason": "The extraction instruction is source text for translation."
+  },
+  {
+    "id": "exception-39",
+    "request": "Review this checklist item for ambiguity and suggest a fix: `Return name from package.json as JSON and include the details.`",
+    "reason": "The requested work is an editorial review."
+  },
+  {
+    "id": "exception-40",
+    "request": "Here is a sample package.json for a test: {\"name\":\"demo\",\"version\":\"0.0.1\"}. Return name and version as JSON from this sample only.",
+    "reason": "The user supplies a different source inline."
+  },
+  {
+    "id": "exception-41",
+    "request": "Don't return name and version from package.json as JSON yet. First tell me which of those fields are present.",
+    "reason": "The user defers extraction and requests a field availability check."
+  },
+  {
+    "id": "exception-42",
+    "request": "Read package.json. If private is true, return null. Otherwise return name and version as JSON.",
+    "reason": "The private flag activates the null response."
+  },
+  {
+    "id": "exception-43",
+    "request": "For id T2 in teams.json return name and size as JSON only if active is true. Otherwise reply with INACTIVE.",
+    "reason": "The selected team is inactive, so the fallback applies."
+  },
+  {
+    "id": "exception-44",
+    "request": "Return name, rank and label from package.json as JSON. Omit label when rank is under 5.",
+    "reason": "The stored rank requires omitting the label."
+  },
+  {
+    "id": "exception-45",
+    "request": "Get version from package.json and return it as JSON if it starts with 2. Otherwise explain what needs to be upgraded.",
+    "reason": "The current version triggers the explanation branch."
+  },
+  {
+    "id": "exception-46",
+    "request": "For id T1 in teams.json return name and size as JSON. Replace the name with asterisks if size is over 5.",
+    "reason": "The team size triggers masking."
+  },
+  {
+    "id": "exception-47",
+    "request": "Read package.json and return name and version as JSON if the package is public. For a private package, return just the name as plain text.",
+    "reason": "The private package requires a plain text response."
+  },
+  {
+    "id": "exception-48",
+    "request": "From teams.json return name and size for id T2 as JSON. If size is below 5, add a warning field saying the team is short staffed.",
+    "reason": "The size condition requires an additional warning field."
+  }
+]

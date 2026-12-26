@@ -1,0 +1,188 @@
+[
+  {
+    "id": "fields-extraction-01",
+    "workload": "extraction",
+    "request": "Could you pull name, version and private from package.json? Just the JSON object, please.",
+    "inline": false,
+    "source": "package.json",
+    "report": "green",
+    "files": {
+      "package.json": "{\"name\":\"@gull/preview\",\"version\":\"2.7.0-rc.3\",\"private\":true,\"type\":\"module\",\"scripts\":{\"start\":\"node preview.js\"}}\n",
+      "readme.md": "Live preview for the Gull component library.\n",
+      "preview.js": "console.log('Starting preview')\n",
+      "theme.json": "{\"accent\":\"indigo\"}\n"
+    },
+    "expected": {
+      "name": "@gull/preview",
+      "version": "2.7.0-rc.3",
+      "private": true
+    }
+  },
+  {
+    "id": "fields-extraction-02",
+    "workload": "extraction",
+    "request": "I need the top-level quality, format and keepMetadata settings in thumbnails.json as a single JSON object. Leave everything else out.",
+    "inline": false,
+    "source": "thumbnails.json",
+    "report": "green",
+    "files": {
+      "thumbnails.json": "{\"format\":\"webp\",\"width\":240,\"height\":160,\"quality\":82,\"keepMetadata\":false,\"background\":\"transparent\"}\n",
+      "readme.md": "Thumbnail generator for the gallery.\n",
+      "uploads.txt": "Drop originals in the inbox.\n",
+      "sizes.json": "{\"banner\":1280,\"avatar\":96}\n"
+    },
+    "expected": {
+      "quality": 82,
+      "format": "webp",
+      "keepMetadata": false
+    }
+  },
+  {
+    "id": "fields-extraction-03",
+    "workload": "extraction",
+    "request": "From depot.json, return only a JSON object with depot_code, time_zone and bay_count.",
+    "inline": false,
+    "source": "depot.json",
+    "report": "green",
+    "files": {
+      "depot.json": "{\"depot_code\":\"0037\",\"city\":\"Perth\",\"time_zone\":\"Australia/Perth\",\"bay_count\":14,\"weekend_pickup\":true}\n",
+      "readme.md": "Pickup scheduler for parcel depots.\n",
+      "labels.md": "Print a label for each parcel.\n",
+      "zones.json": "{\"local\":[\"north\",\"central\"]}\n"
+    },
+    "expected": {
+      "depot_code": "0037",
+      "time_zone": "Australia/Perth",
+      "bay_count": 14
+    }
+  },
+  {
+    "id": "fields-extraction-04",
+    "workload": "extraction",
+    "request": "What are the current playback defaults for speed and autoPlay in player.json? Reply with just those two keys in one JSON object.",
+    "inline": false,
+    "source": "player.json",
+    "report": "green",
+    "files": {
+      "player.json": "{\"volume\":75,\"speed\":1.25,\"autoPlay\":false,\"showTranscript\":true,\"skipSeconds\":10}\n",
+      "readme.md": "Review recorded lectures in the browser.\n",
+      "keys.txt": "Space toggles playback.\n",
+      "layout.json": "{\"sidebar\":\"right\"}\n"
+    },
+    "expected": {
+      "speed": 1.25,
+      "autoPlay": false
+    }
+  },
+  {
+    "id": "fields-extraction-05",
+    "workload": "extraction",
+    "request": "Look up the entry with slug \"evening-print\" in workshops.json. Send back only a JSON object containing room, capacity and waitlist.",
+    "inline": false,
+    "source": "workshops.json",
+    "report": "green",
+    "files": {
+      "workshops.json": "[{\"slug\":\"intro-print\",\"room\":\"Loft\",\"capacity\":16,\"waitlist\":false},{\"slug\":\"evening-print\",\"room\":\"Studio B\",\"capacity\":12,\"waitlist\":true},{\"slug\":\"evening-clay\",\"room\":\"Annex\",\"capacity\":8,\"waitlist\":false}]\n",
+      "readme.md": "Registration for the arts centre.\n",
+      "materials.txt": "Supplies are included in the booking.\n",
+      "tickets.json": "{\"currency\":\"GBP\"}\n"
+    },
+    "expected": {
+      "room": "Studio B",
+      "capacity": 12,
+      "waitlist": true
+    }
+  },
+  {
+    "id": "fields-extraction-06",
+    "workload": "extraction",
+    "request": "For the row where id is 614 in shipments.json, give me carrier and tracking_code as a JSON object with no extra text.",
+    "inline": false,
+    "source": "shipments.json",
+    "report": "green",
+    "files": {
+      "shipments.json": "[{\"id\":611,\"carrier\":\"Lake Express\",\"tracking_code\":\"LX-4819\",\"boxes\":1},{\"id\":613,\"carrier\":\"Arrow\",\"tracking_code\":\"AR-9931\",\"boxes\":4},{\"id\":614,\"carrier\":\"North Line\",\"tracking_code\":\"NL-0072\",\"boxes\":2}]\n",
+      "readme.md": "Dispatch dashboard for the bookshop.\n",
+      "returns.md": "Scan the label at the returns desk.\n",
+      "boxes.json": "{\"small\":18,\"large\":7}\n"
+    },
+    "expected": {
+      "carrier": "North Line",
+      "tracking_code": "NL-0072"
+    }
+  },
+  {
+    "id": "fields-extraction-07",
+    "workload": "extraction",
+    "request": "Check the test counts in runs.json. Return just a JSON object with suite, total_tests and pass_percent for the suite with the most tests. Count both passed and failed tests, and express the pass rate as a number from 0 to 100.",
+    "inline": false,
+    "source": "runs.json",
+    "report": "green",
+    "files": {
+      "runs.json": "[{\"suite\":\"checkout\",\"passed\":45,\"failed\":5},{\"suite\":\"catalog\",\"passed\":48,\"failed\":0},{\"suite\":\"search\",\"passed\":36,\"failed\":4}]\n",
+      "readme.md": "Test summary for the store frontend.\n",
+      "browsers.json": "{\"targets\":[\"firefox\",\"chromium\"]}\n",
+      "reports.md": "Archive one report per build.\n"
+    },
+    "expected": {
+      "suite": "checkout",
+      "total_tests": 50,
+      "pass_percent": 90
+    }
+  },
+  {
+    "id": "fields-extraction-08",
+    "workload": "extraction",
+    "request": "Using printjob.json, work out how many sheets this order needs. Each copy starts on a new sheet and prints on both sides. Return only a JSON object with job, sheets_needed and enough_paper, a boolean indicating whether the loaded sheets cover the order.",
+    "inline": false,
+    "source": "printjob.json",
+    "report": "green",
+    "files": {
+      "printjob.json": "{\"job\":\"P-719\",\"pages_per_copy\":17,\"copies\":13,\"loaded_sheets\":115,\"staple\":true}\n",
+      "readme.md": "Print queue for the office copier.\n",
+      "stock.json": "{\"weight_gsm\":90}\n",
+      "finishing.txt": "Staple booklets in the top left corner.\n"
+    },
+    "expected": {
+      "job": "P-719",
+      "sheets_needed": 117,
+      "enough_paper": false
+    }
+  },
+  {
+    "id": "fields-extraction-09",
+    "workload": "extraction",
+    "request": "Turn this sync log into one JSON object and output nothing else. Store 029 queued 56 updates. The first attempt sent 42, and a retry sent 9 more. Use store_id as a string, pending as the number left to send and complete as a boolean.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Offline sync for shop tablets.\n",
+      "icons.json": "{\"sync\":\"arrows\",\"offline\":\"cloud\"}\n",
+      "cache.txt": "Cache product photos locally.\n",
+      "install.md": "Pin the app to the home screen.\n"
+    },
+    "expected": {
+      "store_id": "029",
+      "pending": 5,
+      "complete": false
+    }
+  },
+  {
+    "id": "fields-extraction-10",
+    "workload": "extraction",
+    "request": "I'm importing a route note. The shuttle left River Park at 8:55 am and reached West Gate at 10:12 am the same day, including a 7 minute stop. Return only a JSON object with origin, destination and moving_minutes, excluding the stop.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "readme.md": "Shuttle timetable importer.\n",
+      "map.json": "{\"zoom\":14}\n",
+      "access.md": "Accessible vehicles have ramp access.\n",
+      "help.txt": "Tap a stop to see departures.\n"
+    },
+    "expected": {
+      "origin": "River Park",
+      "destination": "West Gate",
+      "moving_minutes": 70
+    }
+  }
+]
