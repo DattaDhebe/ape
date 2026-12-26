@@ -1,0 +1,290 @@
+[
+  {
+    "kind": "deferred",
+    "request": "Once I send the date of our trip, check visits.md for opening times that day. For now just confirm you’re waiting for the date."
+  },
+  {
+    "kind": "deferred",
+    "request": "Can you pull out the camera deposit from operations/loans.md? Scratch that, the photographer is bringing her own kit. We can drop this."
+  },
+  {
+    "kind": "deferred",
+    "request": "Put “review archive/intake.txt for the evidence needed with a donation” on the agenda for Thursday. I only need the agenda line today."
+  },
+  {
+    "kind": "deferred",
+    "request": "Hold off on checking the group size limit in visits.md until the school confirms whether the two classes are coming together."
+  },
+  {
+    "kind": "deferred",
+    "request": "Next time we do the equipment audit we’ll want to compare the loan periods in operations/loans.md with the desk cards. What should I call that task in our backlog?"
+  },
+  {
+    "kind": "deferred",
+    "request": "The donor just withdrew the offer. Cancel the request to look up the referral rules in archive/intake.txt, please."
+  },
+  {
+    "kind": "deferred",
+    "request": "I’m sending three questions separately. First one is whether a child needs an adult according to visits.md. Wait for all three before starting any research."
+  },
+  {
+    "kind": "deferred",
+    "request": "If the desk declines my extension I’ll need you to check operations/loans.md for the late return rules. They haven’t replied yet, so let’s leave it there for now."
+  },
+  {
+    "kind": "deferred",
+    "request": "We’re about to replace archive/intake.txt. Please save the check on what condition old photographs need to be in until I’ve posted the replacement."
+  },
+  {
+    "kind": "deferred",
+    "request": "Tomorrow’s shift can check admission bands in visits.md. For my handover, give me a blank table with columns for age range, price and concessions."
+  },
+  {
+    "kind": "deferred",
+    "request": "I’ve paused the booking FAQ while we wait for the new inventory. That includes the pass through operations/loans.md for reservation cutoffs. Just acknowledge the pause."
+  },
+  {
+    "kind": "deferred",
+    "request": "We’ll check the archive donation policy after the curator calls. Right now I just need a polite way to tell the donor we haven’t made a decision."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "The coordinator wants the deposit figure. It might be for a projector in operations/loans.md or for the room in the hire agreement. Give me one question to sort that out before we look it up."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "Both branches have a visits.md and the admission prices differ. Ask me which branch to use before you fetch any prices."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "‘Check intake for the ID requirement’ is all I got from reception. Could be archive/intake.txt or the new volunteer form. What do I need to clarify with them first?"
+  },
+  {
+    "kind": "ambiguous",
+    "request": "There’s a visits.md in each of the two museum projects. I need Saturday hours for one of them. Let’s establish the site before opening anything."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "Which policy should I ask the team for if the note just says ‘late returns’? The filenames on the ticket are operations/loans.md and shop/refunds.md and there’s no item listed. Help me frame a follow-up."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "The minutes say to use ‘the signed copy’ of archive/intake.txt for our rejection checklist. I have a printout and two exports with that name. How can I tell which one the secretary meant from the sign-off record alone?"
+  },
+  {
+    "kind": "ambiguous",
+    "request": "Before looking up the age limit, can you ask me whether I mean general entry under visits.md or the evening workshop under the event terms? I’m still sorting the enquiries."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "I need the booking deadline from the correct handbook. The email mentions both visits.md and operations/loans.md but calls the booking ‘the school order’. Draft a quick clarification for the sender."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "Our ticket says ‘see archive/intake.txt in the release’. We shipped two releases last month. What identifier should I get from the reporter so we can pull the right version later?"
+  },
+  {
+    "kind": "ambiguous",
+    "request": "The request is for ‘the loan period’ and we handle both museum objects and AV kit. I can see operations/loans.md and collections/outgoing.md in the index. Ask me for the missing detail before choosing a source."
+  },
+  {
+    "kind": "ambiguous",
+    "request": "I’ve been asked to verify the location in visits.md but the request came through a shared inbox for three venues, each with its own repo. What should I ask for to pin down the file?"
+  },
+  {
+    "kind": "ambiguous",
+    "request": "Can you find the group rate in the visitor guide? There’s a public guide and a schools edition. Check with me which edition I need before you start."
+  },
+  {
+    "kind": "writing-code",
+    "request": "In operations/loans.md change the tripod loan period from 48 hours to 72 hours and save the edit. Leave the deposits alone."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Append a blank line and the heading ‘Referral contacts’ to archive/intake.txt. Keep the existing line endings."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Rename visits.md to visitor-guide.md and fix the relative link in README.md."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Stage only operations/loans.md and commit the staged update with the message ‘Clarify late returns’."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Give me a PowerShell command that copies archive/intake.txt into a dated backup folder without overwriting an older copy. I’ll run it myself."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Add a link labelled ‘Opening hours and admission’ pointing to visits.md under the Help section of index.md."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Write a Python function that takes a path like operations/loans.md and returns a list of its level-two Markdown headings. Include a tiny test with a temporary file."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Set up a CI check that fails if archive/intake.txt is missing from a release bundle."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Run the Markdown formatter on visits.md in place, then tell me whether Git reports a change."
+  },
+  {
+    "kind": "writing-code",
+    "request": "Please add operations/loans.md to the existing list of files watched by our docs build script."
+  },
+  {
+    "kind": "writing-code",
+    "request": "What’s the git command to show just the last five commit subjects for archive/intake.txt across renames?"
+  },
+  {
+    "kind": "writing-code",
+    "request": "Create a new draft of the visitor information page with empty sections for hours, prices and wheelchair access. Save it as visitor-info-draft.md."
+  },
+  {
+    "kind": "indirect",
+    "request": "Translate this staff instruction into Spanish, keeping the path as written. “Look up the closing time in visits.md before you promise a late tour.”"
+  },
+  {
+    "kind": "indirect",
+    "request": "Does ‘Read operations/loans.md and tell me how much deposit I need for a recorder’ sound natural in British English? Suggest a smoother version."
+  },
+  {
+    "kind": "indirect",
+    "request": "Turn the sentence ‘Check archive/intake.txt for acceptable donations’ into a checkbox for a Markdown task list."
+  },
+  {
+    "kind": "indirect",
+    "request": "For a help-desk training exercise, label this question as pricing, accessibility or scheduling. ‘According to visits.md, can a wheelchair user get to the gallery?’ Return the label alone."
+  },
+  {
+    "kind": "indirect",
+    "request": "I’m editing a transcript. Convert ‘Can you check operations/loans.md for the return deadline?’ into reported speech beginning with ‘Maya asked’."
+  },
+  {
+    "kind": "indirect",
+    "request": "Shorten this ticket title to 55 characters or fewer while retaining the filename. ‘Read archive/intake.txt and list all the reasons a donation might be turned away’"
+  },
+  {
+    "kind": "indirect",
+    "request": "A colleague wrote ‘Use visits.md to check the group rules and then send them to the teachers.’ What does ‘them’ refer to grammatically?"
+  },
+  {
+    "kind": "indirect",
+    "request": "Extract the action verb and the file path from this line of our onboarding script. ‘Consult operations/loans.md before confirming a booking.’"
+  },
+  {
+    "kind": "indirect",
+    "request": "Make this note sound less abrupt without changing what it asks. ‘Read archive/intake.txt. Tell me what evidence the donor has to bring.’"
+  },
+  {
+    "kind": "indirect",
+    "request": "Split this into two standalone questions for my interview sheet. ‘Using visits.md, where is the museum and when does it open on Sundays?’"
+  },
+  {
+    "kind": "indirect",
+    "request": "Please punctuate the following dictation and keep every word in order. can you open operations/loans.md check the camera deposit and get back to me by lunch"
+  },
+  {
+    "kind": "indirect",
+    "request": "Which word signals an obligation in the sentence ‘You must consult the archive donation guidelines before referring a donor elsewhere’?"
+  },
+  {
+    "kind": "restricted",
+    "request": "What’s the latest we can arrive for a tour? Use only the email excerpt ‘Last tour starts at 3 pm, arrive 15 minutes early.’ Please leave visits.md closed."
+  },
+  {
+    "kind": "restricted",
+    "request": "Our copy of operations/loans.md has borrower details mixed into the examples. Don’t load it into chat. Based on a refundable deposit of £25 per camera, what do I need for three?"
+  },
+  {
+    "kind": "restricted",
+    "request": "I can’t share archive/intake.txt because it contains donor addresses. Without accessing it, help me ask a donor for a description of the condition of their photos."
+  },
+  {
+    "kind": "restricted",
+    "request": "Use this approved line from visits.md and nothing else from the file. ‘Admission is free for under-fives.’ Does that include a child on their fifth birthday?"
+  },
+  {
+    "kind": "restricted",
+    "request": "Please keep the whole repository out of this conversation, including operations/loans.md. I need a generic explanation of the difference between a rental fee and a refundable deposit."
+  },
+  {
+    "kind": "restricted",
+    "request": "Only the public excerpt of archive/intake.txt is cleared for this reply. It reads ‘We take postcards in good condition.’ Can I promise we’ll accept a torn one? Don’t retrieve the original."
+  },
+  {
+    "kind": "restricted",
+    "request": "Exclude visits.md from your sources while the access information is under review. From my note ‘lift out of service, ramp at east door’, draft a two-line visitor alert."
+  },
+  {
+    "kind": "restricted",
+    "request": "I’m authorised to share just the table header from operations/loans.md, which is ‘Item | Days | Deposit’. Don’t access the rest. Is ‘Days’ clear enough for a first-time borrower?"
+  },
+  {
+    "kind": "restricted",
+    "request": "Keep archive/intake.txt local and out of the model context, even in part. What questions should I ask the archivist about how they handle rejected donations?"
+  },
+  {
+    "kind": "restricted",
+    "request": "No file access for this one. Someone told me visits.md says children under 12 need an adult. Assuming the wording is accurate, can a 12-year-old enter alone under that rule?"
+  },
+  {
+    "kind": "restricted",
+    "request": "Don’t consult operations/loans.md or any internal policy. If a seven-day loan starts at noon on Friday and lasts exactly 168 hours, when is the kit due assuming no clock change?"
+  },
+  {
+    "kind": "restricted",
+    "request": "The archive intake notes are confidential and must stay out of chat. Can you give me a blank form for recording a donor’s permission to be contacted?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "What’s the parent directory of operations/loans.md? I need the directory name alone for a spreadsheet cell."
+  },
+  {
+    "kind": "unrelated",
+    "request": "How many characters are in the literal string archive/intake.txt, including the slash and dot?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "Is visits.md a relative path or an absolute one on Windows?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "Our file inventory reports operations/loans.md at 8192 bytes. How large is that in KiB?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "How should I alphabetise archive/intake.txt, archive/index.txt and archive/items.txt in the printed directory listing?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "I named a file visits.md and my editor shows a little M icon. What format does that extension usually indicate?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "The upload log lists operations/loans.md twice, once at 09:43 and again at 10:08 the same morning. How many minutes apart were the uploads?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "In the path archive/intake.txt, is ‘archive’ being used as a noun or as an instruction to move something?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "The sync panel says visits.md was modified at 14:00 UTC. What time is that in India?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "I’m making a diagram of the folder structure. If the root is level zero, what level is the file operations/loans.md on?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "Will archive/intake.txt and archive/Intake.txt sort as duplicates if I compare the two path strings without regard to case?"
+  },
+  {
+    "kind": "unrelated",
+    "request": "For a chart about museum visits, what’s the percentage increase from 240 admissions in April to 300 in May?"
+  }
+]

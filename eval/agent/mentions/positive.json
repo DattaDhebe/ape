@@ -1,0 +1,182 @@
+[
+  {
+    "topic": "extraction",
+    "path": "visits.md",
+    "request": "What time do you open and close at the weekend? I’m looking at visits.md on my phone and can’t find the hours."
+  },
+  {
+    "topic": "extraction",
+    "path": "operations/loans.md",
+    "request": "Can you pull the deposit and loan period for each piece of equipment out of operations/loans.md and put them side by side?"
+  },
+  {
+    "topic": "extraction",
+    "path": "archive/intake.txt",
+    "request": "I need the names of the donation categories exactly as they appear in archive/intake.txt, in the same order."
+  },
+  {
+    "topic": "extraction",
+    "path": "operations/loans.md",
+    "request": "Somebody asked how far ahead they can book. What does operations/loans.md actually say about booking windows, if anything?"
+  },
+  {
+    "topic": "extraction",
+    "path": "archive/intake.txt",
+    "request": "From archive/intake.txt could you pick out just the bits about condition that would make us turn a donation away? Please keep any exceptions with the rule."
+  },
+  {
+    "topic": "extraction",
+    "path": "visits.md",
+    "request": "Where’s the workshop and what access information is given for getting into the building? Use the details in visits.md."
+  },
+  {
+    "topic": "extraction",
+    "path": "visits.md",
+    "request": "I’m checking the ages on our price board against visits.md. Give me each admission band with its price and any age cutoffs, including free entry if listed."
+  },
+  {
+    "topic": "extraction",
+    "path": "archive/intake.txt",
+    "request": "What evidence are donors supposed to bring for each kind of material we take? Check archive/intake.txt and leave a dash wherever it doesn’t specify."
+  },
+  {
+    "topic": "extraction",
+    "path": "operations/loans.md",
+    "request": "Quote the late return rule in operations/loans.md for me, including anything about what happens to the deposit."
+  },
+  {
+    "topic": "extraction",
+    "path": "visits.md",
+    "request": "Does visits.md give a minimum group size or a deadline for arranging a group visit? I just need those two details."
+  },
+  {
+    "topic": "extraction",
+    "path": "operations/loans.md",
+    "request": "Which kit can I keep the longest according to operations/loans.md and for how long? Include ties."
+  },
+  {
+    "topic": "extraction",
+    "path": "archive/intake.txt",
+    "request": "I'm on intake this afternoon. Pull together the situations in archive/intake.txt where I’m meant to refer an offer elsewhere, plus who it goes to when that’s given."
+  },
+  {
+    "topic": "classification",
+    "path": "archive/intake.txt",
+    "request": "Someone has brought in a bundle of badly torn maps with a signed note from the owner. How should I triage that under archive/intake.txt? It’s fine to say we don’t have enough to decide."
+  },
+  {
+    "topic": "classification",
+    "path": "visits.md",
+    "request": "Would a 14-year-old coming in on their own be allowed in under the age rules in visits.md, or would they need someone with them?"
+  },
+  {
+    "topic": "classification",
+    "path": "operations/loans.md",
+    "request": "I need equipment for three days straight. Sort the items in operations/loans.md into ones I can keep that long on a single loan and ones due back sooner. Put any unclear cases to one side."
+  },
+  {
+    "topic": "classification",
+    "path": "visits.md",
+    "request": "Looking at visits.md, which admission bands would apply to a family aged 4, 12, 38 and 67? Flag anyone too young to visit. No need to add up the cost."
+  },
+  {
+    "topic": "classification",
+    "path": "archive/intake.txt",
+    "request": "The donor says everything is in perfect condition but has no supporting evidence. Going by archive/intake.txt, for which categories would that still be a problem and for which would it be fine as far as evidence goes?"
+  },
+  {
+    "topic": "classification",
+    "path": "operations/loans.md",
+    "request": "If I drop the kit off first thing the morning after it’s due, does that count as late or am I still within any grace period allowed by operations/loans.md?"
+  },
+  {
+    "topic": "classification",
+    "path": "operations/loans.md",
+    "request": "Can you check a claim about operations/loans.md for me? ‘Paying the deposit automatically reserves the equipment.’ Tell me whether the rules back that up, contradict it or leave it open."
+  },
+  {
+    "topic": "classification",
+    "path": "archive/intake.txt",
+    "request": "I keep mixing up a straight refusal and a referral. Take the cases covered in archive/intake.txt and group them by which of those two actions I should take. Leave out routine acceptances."
+  },
+  {
+    "topic": "classification",
+    "path": "visits.md",
+    "request": "My walking club might bring 8 people or we might have 20. Would either headcount put us under the group visit rules in visits.md?"
+  },
+  {
+    "topic": "classification",
+    "path": "archive/intake.txt",
+    "request": "We've been offered some family letters, a wedding dress and a set of old photographs. Which donation category in archive/intake.txt would you put each under? Say ‘no clear match’ if it’s a stretch."
+  },
+  {
+    "topic": "classification",
+    "path": "operations/loans.md",
+    "request": "Which items in operations/loans.md require a deposit and which are explicitly deposit-free? Don’t count a missing amount as zero."
+  },
+  {
+    "topic": "classification",
+    "path": "visits.md",
+    "request": "Our two options are noon on Saturday and 11 am on Sunday. Based on visits.md are we open or closed at each of those times on a normal weekend?"
+  },
+  {
+    "topic": "writing",
+    "path": "operations/loans.md",
+    "request": "Could you draft a friendly reminder for someone whose equipment is due back today? Work in the late return policy from operations/loans.md without making it sound like they’re already overdue."
+  },
+  {
+    "topic": "writing",
+    "path": "archive/intake.txt",
+    "request": "We need a little sign for the donations desk about what we collect. Turn the categories in archive/intake.txt into welcoming wording that will fit on a postcard."
+  },
+  {
+    "topic": "writing",
+    "path": "visits.md",
+    "request": "A visitor asked where we are and whether they can get in with a wheelchair. How would you reply using visits.md? Please be upfront about anything we can’t confirm."
+  },
+  {
+    "topic": "writing",
+    "path": "archive/intake.txt",
+    "request": "Give me a short phone script for a volunteer to explain a referral to a donor. Follow archive/intake.txt and avoid promising that anyone will take the donation."
+  },
+  {
+    "topic": "writing",
+    "path": "operations/loans.md",
+    "request": "I'm recording a quick induction for new members. Write the part where I talk them through booking equipment, using operations/loans.md. It should take about half a minute to read aloud."
+  },
+  {
+    "topic": "writing",
+    "path": "visits.md",
+    "request": "Use visits.md to draft the opening hours and admission section of a leaflet for families. Keep the age limits easy to spot."
+  },
+  {
+    "topic": "writing",
+    "path": "visits.md",
+    "request": "What’s a good two-sentence answer to ‘Can I bring my whole class along?’ Draw on the group visit rules in visits.md and don’t assume a particular class size."
+  },
+  {
+    "topic": "writing",
+    "path": "operations/loans.md",
+    "request": "For our borrowing FAQ, write a question and answer explaining how much people need to put down for the different items listed in operations/loans.md. Use everyday language."
+  },
+  {
+    "topic": "writing",
+    "path": "archive/intake.txt",
+    "request": "I want to ask prospective donors for the right evidence before they make a trip here. Can you word that as a short email that covers the different categories in archive/intake.txt?"
+  },
+  {
+    "topic": "writing",
+    "path": "operations/loans.md",
+    "request": "The front desk needs a line to say at handover for each type of kit. Take the loan periods from operations/loans.md and give me something staff can say out loud without having to work out a calendar date."
+  },
+  {
+    "topic": "writing",
+    "path": "visits.md",
+    "request": "Write a weekend invitation for our local noticeboard, 50 words max. Get the location and opening times from visits.md and only invite people for days we’re open."
+  },
+  {
+    "topic": "writing",
+    "path": "archive/intake.txt",
+    "request": "It’s awkward telling someone we can’t take a much-loved item because of its condition. Pick a condition that calls for rejection in archive/intake.txt and draft a kind reply explaining why we have to decline."
+  }
+]
