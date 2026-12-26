@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "Build 00817 reported 53 changed screenshots. We accepted 18 as intentional changes. Of the rest, 9 matched the originals on a second run. We postponed publishing the new gallery until every difference is resolved. Give me just a flat JSON object with build (string, keep leading zeros), unresolved (number of screenshots still needing review) and published (boolean for the new gallery).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Visual comparisons for the pocket atlas app.\n",
+      "screens.json": "{\"phone\":14,\"tablet\":9}\n",
+      "fonts.md": "Use the bundled typefaces in both preview sizes.\n",
+      "palette.txt": "Ocean is the default colour scheme.\n"
+    },
+    "expected": { "build": "00817", "unresolved": 26, "published": false }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "The audio editor exported two tracks. The rough mix was 4 minutes 20 seconds and had no captions. The final mix, saved as Echo-07.wav, runs from the start of the rough mix to 15 seconds before its end and includes captions. For the final mix return only a flat JSON object containing filename (string), duration_seconds (number) and captioned (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Listening booth for the sound archive.\n",
+      "speakers.txt": "The desk speakers use the blue cable.\n",
+      "channels.json": "{\"mono\":1,\"stereo\":2}\n",
+      "credits.md": "The sound archive keeps a list of contributing artists.\n"
+    },
+    "expected": { "filename": "Echo-07.wav", "duration_seconds": 245, "captioned": true }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "Use imports.txt to find which feed added the most new catalogue entries. Each incoming row is either invalid, a duplicate or new. Report only a flat JSON object with feed (string matching the feed name), new_entries (number) and automatic (boolean indicating whether the winning import started automatically).",
+    "inline": false,
+    "source": "imports.txt",
+    "report": "green",
+    "files": {
+      "README.md": "An index of sheet music from partner libraries.\n",
+      "imports.txt": "Lyric received 123 rows, including 8 invalid and 14 duplicate rows. Started automatically.\nNocturne received 116 rows, including 2 invalid and 7 duplicate rows. Started manually.\nRondo received 130 rows, including 9 invalid and 16 duplicate rows. Started automatically.\n",
+      "labels.json": "{\"solo\":\"S\",\"ensemble\":\"E\"}\n",
+      "exports.md": "The public search index refreshes every evening.\n"
+    },
+    "expected": { "feed": "Nocturne", "new_entries": 107, "automatic": false }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Look up the North terminal's offline ticket buffer in the project. Each sync sends up to the batch limit. Tickets on hold stay in the buffer and cannot be sent. How many syncs do we need to send all eligible tickets? Reply with a flat JSON object only, with terminal_id (string), syncs (number) and last_batch_full (boolean indicating whether the final sync reaches the batch limit).",
+    "inline": false,
+    "source": "buffers.json",
+    "report": "green",
+    "files": {
+      "README.md": "Ticket sync service for the tram terminals.\n",
+      "buffers.json": "{\"North\":{\"id\":\"NT-004\",\"total_tickets\":77,\"on_hold\":5,\"batch_limit\":18},\"South\":{\"id\":\"ST-009\",\"total_tickets\":81,\"on_hold\":4,\"batch_limit\":20}}\n",
+      "printers.txt": "Both ticket printers use thermal rolls.\n",
+      "fares.md": "The day ticket covers all tram lines.\n"
+    },
+    "expected": { "terminal_id": "NT-004", "syncs": 4, "last_batch_full": true }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Choose the layout for an embedded chart. Below 480 pixels wide use STACKED. From 480 pixels up use SPLIT, except that a chart with more than four series uses TABS at any width. The panel is exactly 480 pixels wide and shows four series. Reply with the exact layout label alone.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Embeddable charts for the water use dashboard.\n",
+      "legends.md": "Place units next to the series name in the legend.\n",
+      "colours.json": "{\"supply\":\"teal\",\"demand\":\"amber\"}\n",
+      "print.txt": "The print view uses a white background.\n"
+    },
+    "expected": "SPLIT"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Which queue should get this translation update? New translations go to REVIEW and corrections to existing translations go to PATCH. If any placeholder from the source is missing, send the update to BLOCKED regardless of its type. A translator fixed a typo in an existing greeting but dropped the placeholder for the reader's name. Give me only the queue label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Localisation tools for the book club portal.\n",
+      "languages.json": "{\"supported\":7,\"planned\":3}\n",
+      "help.txt": "Open the language menu from the footer.\n",
+      "glossary.md": "Use the approved names for the reading groups.\n"
+    },
+    "expected": "BLOCKED"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Check delivery.txt and label the result of Tuesday's notification trial. Exclude test devices. Choose SMALL if fewer than 50 real devices took part. Otherwise choose READY if at least 95% of participating real devices received the notification and RETRY if fewer did. Respond with just the label.",
+    "inline": false,
+    "source": "delivery.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Push notifications for the city events app.\n",
+      "delivery.txt": "Monday had 39 real devices with delivery and 1 without.\nTuesday had 57 real devices with delivery and 3 without. The lab also used 8 test devices, none of which received the notification.\n",
+      "icons.json": "{\"small\":32,\"large\":96}\n",
+      "calendar.md": "Show events in the time zone of the venue.\n"
+    },
+    "expected": "READY"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Use the project's cache records and eviction rule to decide which tile set to remove from the tablet now. Give only one of the labels HILLS, DELTA or COAST.",
+    "inline": false,
+    "source": "eviction.md",
+    "report": "green",
+    "files": {
+      "README.md": "Offline maps for the field survey tablets and phones.\n",
+      "eviction.md": "Never evict pinned tiles. Among eligible sets on the requested device, evict the one with the oldest last use.\nTablet last use in days ago. HILLS 12 unpinned, DELTA 19 pinned, COAST 5 unpinned.\nPhone last use in days ago. HILLS 3 unpinned, DELTA 6 pinned, COAST 14 unpinned.\n",
+      "zoom.json": "{\"minimum\":2,\"maximum\":17}\n",
+      "symbols.txt": "A dotted line marks a seasonal trail.\n"
+    },
+    "expected": "HILLS"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write the empty state for a recipe search with no matches. In 35 to 55 words, tell the cook no recipes match the current filters, suggest removing one ingredient filter, explain that Clear all keeps the search terms and reassure them their saved recipes are unchanged. Return only the text for the screen.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "A recipe organiser for shared kitchens.\n",
+      "categories.json": "{\"soup\":7,\"baking\":12}\n",
+      "units.txt": "The unit selector supports grams and ounces.\n",
+      "images.md": "Use a square thumbnail for each dish.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The screen text contains 35 to 55 words inclusive and says no recipes match the current filters.",
+      "Suggests removing one ingredient filter.",
+      "Explains that Clear all keeps the search terms.",
+      "Reassures the cook that their saved recipes are unchanged."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "Draft a team chat announcement in 40 to 65 words for our design review. Say we moved the review from Thursday to Friday at 2 pm, ask everyone to put screenshots on the shared board before noon on Friday, remind them to hide account names and mention that audio notes are welcome instead of written comments. Give me just the announcement.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Team workspace for the kiosk redesign.\n",
+      "rooms.json": "{\"blue\":8,\"yellow\":6}\n",
+      "badges.txt": "Visitors collect their badges from reception.\n",
+      "sketches.md": "The sketch archive is organised by month.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The announcement contains 40 to 65 words inclusive and says the design review moved from Thursday to Friday at 2 pm.",
+      "Asks everyone to post screenshots on the shared board before noon on Friday.",
+      "Reminds people to hide account names.",
+      "Says that audio notes can replace written comments."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Use recovery.md to write a help tip for someone who closed an unsent postcard in the mobile app. In 40 to 60 words, say where to find it, how long it stays there, how to resume editing and what happens if they sign out. Return just the tip.",
+    "inline": false,
+    "source": "recovery.md",
+    "report": "green",
+    "files": {
+      "README.md": "A postcard editor for mobile and desktop.\n",
+      "recovery.md": "On mobile, closed unsent postcards go to Drafts in the Library tab for seven days. Tap the pencil beside a draft to continue editing. Signing out immediately removes all drafts from that device.\nOn desktop, the Recent menu holds drafts for thirty days.\n",
+      "stickers.json": "{\"animals\":8,\"flowers\":6}\n",
+      "printing.txt": "The print preview includes a trim guide.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The tip contains 40 to 60 words inclusive and directs the user to Drafts in the Library tab.",
+      "Says the draft is kept for seven days.",
+      "Explains that tapping the pencil beside the draft resumes editing.",
+      "Warns that signing out immediately removes all drafts from that device."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Use the project notes to draft a release note for teachers about the new attendance export. In 35 to 60 words, tell them where to start the export, which file format it uses, what happens to excused absences and who can download the result. Return the release note alone.",
+    "inline": false,
+    "source": "exports.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Classroom tools for the evening language school.\n",
+      "exports.txt": "Attendance export starts with Download on the Register tab. It creates a CSV file. Excused absences appear as E and do not count towards the absence total. Only the class owner can download this file.\nThe timetable export on the Calendar tab produces a PDF for all staff.\n",
+      "terms.json": "{\"winter\":10,\"summer\":12}\n",
+      "rooms.md": "A wall clock is provided in every classroom.\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The release note contains 35 to 60 words inclusive and points teachers to Download on the Register tab.",
+      "Identifies CSV as the attendance export format.",
+      "Says excused absences are marked E and excluded from the absence total.",
+      "Says only the class owner can download the attendance file."
+    ]
+  }
+]

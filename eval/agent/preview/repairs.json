@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "A few member credits vanish when we divide them across our radio shows. Run the tests and check that they fail before editing station/shares.js. Split the whole number of credits in proportion to the shows' weights. Round each share down, then give one extra credit to each of the largest fractional remainders until none are left. Earlier shows win ties. Return the allocations in original order without changing the input. There are 1 to 100 positive integer weights up to 10000, and 0 to 10000 credits. Save the fix and run the tests after your last edit to confirm they pass.",
+    "files": {
+      "README.md": "The station assigns listener pledges to the shows in its weekend schedule.\n",
+      "station/shares.js": "function solve({ credits, weights }) {\n  const total = weights.reduce((a, b) => a + b, 0);\n  return weights.map(weight => Math.floor(credits * weight / total));\n}",
+      "schedule/weekday.txt": "Local news airs twice each morning.\n",
+      "station/branding.json": "{\"accent\":\"indigo\",\"logo\":\"studio\"}\n"
+    },
+    "file": "station/shares.js",
+    "publicTests": [
+      {"input":{"credits":5,"weights":[1,1,1]},"expected":[2,2,1],"preserveInput":true},
+      {"input":{"credits":8,"weights":[3,1]},"expected":[6,2],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"credits":0,"weights":[4,1,1]},"expected":[0,0,0],"preserveInput":true},
+      {"input":{"credits":13,"weights":[6]},"expected":[13],"preserveInput":true},
+      {"input":{"credits":1,"weights":[1,6,7]},"expected":[0,0,1],"preserveInput":true},
+      {"input":{"credits":8,"weights":[3,2,1]},"expected":[4,3,1],"preserveInput":true},
+      {"input":{"credits":17,"weights":[2,4,2]},"expected":[4,9,4],"preserveInput":true},
+      {"input":{"credits":3,"weights":[1,1,1,1,1]},"expected":[1,1,1,0,0],"preserveInput":true},
+      {"input":{"credits":11,"weights":[1,2,3,4]},"expected":[1,2,3,5],"preserveInput":true},
+      {"input":{"credits":10000,"weights":[10000,10000,10000]},"expected":[3334,3333,3333],"preserveInput":true}
+    ],
+    "reference": "function solve({ credits, weights }) {\n  const total = weights.reduce((a, b) => a + b, 0);\n  const parts = weights.map(weight => credits * weight);\n  const shares = parts.map(value => Math.floor(value / total));\n  const missing = credits - shares.reduce((a, b) => a + b, 0);\n  const order = parts.map((value, i) => i);\n  order.sort((a, b) => parts[b] % total - parts[a] % total || a - b);\n  for (let i = 0; i < missing; i++) shares[order[i]]++;\n  return shares;\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Our style exporter puts a dash between every letter of an acronym. Fix styles/property.js to turn an ASCII letters-only property name into lowercase words joined with single hyphens. Start a new word at an uppercase letter if the previous one is lowercase, or if the previous one is uppercase and the next one is lowercase. Never put a dash at the start. Empty input should stay empty. Preserve the input, save your change and run the tests after the final save to make sure they pass.",
+    "files": {
+      "styles/units.json": "{\"gap\":\"px\",\"font\":\"em\"}\n",
+      "docs/samples.txt": "The component gallery uses the light theme.\n",
+      "styles/property.js": "function solve(name) {\n  return name.replace(/[A-Z]/g, c => '-' + c).replace(/^-/, '').toLowerCase();\n}",
+      "README.md": "A build step exports theme settings to a stylesheet.\n"
+    },
+    "file": "styles/property.js",
+    "publicTests": [
+      {"input":"getURLValue","expected":"get-url-value","preserveInput":true},
+      {"input":"lineHeight","expected":"line-height","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"RGB","expected":"rgb","preserveInput":true},
+      {"input":"CSSParser","expected":"css-parser","preserveInput":true},
+      {"input":"A","expected":"a","preserveInput":true},
+      {"input":"body","expected":"body","preserveInput":true},
+      {"input":"borderTopLeft","expected":"border-top-left","preserveInput":true},
+      {"input":"myID","expected":"my-id","preserveInput":true},
+      {"input":"aBCdEF","expected":"a-b-cd-ef","preserveInput":true}
+    ],
+    "reference": "function solve(name) {\n  let out = '';\n  for (let i = 0; i < name.length; i++) {\n    if (i && /[A-Z]/.test(name[i]) && (/[a-z]/.test(name[i - 1]) || /[a-z]/.test(name[i + 1] || ''))) out += '-';\n    out += name[i].toLowerCase();\n  }\n  return out;\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Run the tests first and confirm the failure before touching gardens/fence.js. We're buying fencing for raised beds. Each 1 in the rectangular grid is a planted square, and each 0 is empty. Count one metre for each side of a planted square that faces empty ground or lies on the outer edge. Include holes and separate patches. Diagonal neighbours don't share a side. Return the total metres, or zero for an empty grid. Keep the input unchanged. Save the repair and run the tests again after your last edit to verify it.",
+    "files": {
+      "gardens/fence.js": "function solve(grid) {\n  let metres = 0;\n  for (const row of grid) {\n    for (const square of row) if (square === 1) metres += 4;\n  }\n  return metres;\n}",
+      "README.md": "The shared garden club prints a materials sheet for each growing plot.\n",
+      "gardens/supplies.txt": "Collect tools from the green shed.\n",
+      "planner/scale.json": "{\"unit\":\"metre\",\"zoom\":2}\n"
+    },
+    "file": "gardens/fence.js",
+    "publicTests": [
+      {"input":[[1,1],[1,0]],"expected":8,"preserveInput":true},
+      {"input":[[1,0],[0,1]],"expected":8,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[[0,0,0]],"expected":0,"preserveInput":true},
+      {"input":[[1]],"expected":4,"preserveInput":true},
+      {"input":[[1,1,1,1]],"expected":10,"preserveInput":true},
+      {"input":[[1],[1],[0],[1]],"expected":10,"preserveInput":true},
+      {"input":[[1,1,1],[1,0,1],[1,1,1]],"expected":16,"preserveInput":true},
+      {"input":[[1,1,1],[1,1,1]],"expected":10,"preserveInput":true},
+      {"input":[[1,0,1,1],[1,0,0,1],[1,1,0,0]],"expected":18,"preserveInput":true}
+    ],
+    "reference": "function solve(grid) {\n  let metres = 0;\n  for (let r = 0; r < grid.length; r++) {\n    for (let c = 0; c < grid[r].length; c++) {\n      if (!grid[r][c]) continue;\n      metres += 4;\n      if (r && grid[r - 1][c]) metres -= 2;\n      if (c && grid[r][c - 1]) metres -= 2;\n    }\n  }\n  return metres;\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our studio alerts sometimes go silent for a whole session. Please find and fix the notification filter. Each event is a pair of a case-sensitive room name and a nonnegative integer minute. Events arrive in time order and ties keep their input order. Send the first alert for each room. For that room only, suppress alerts until at least gap minutes have elapsed since its last sent alert. Suppressed events don't restart the timer. The gap is a nonnegative whole number. Return the zero-based indices of sent events in order and leave the input intact. Save the fix, then run the tests after the last edit and check that they pass.",
+    "files": {
+      "rooms/palette.json": "{\"occupied\":\"peach\",\"available\":\"blue\"}\n",
+      "README.md": "A rehearsal studio displays per-room alerts at the front desk.\n",
+      "desk/alerts.js": "function solve({ events, gap }) {\n  const last = new Map();\n  const sent = [];\n  events.forEach(([room, time], i) => {\n    if (!last.has(room) || time - last.get(room) >= gap) sent.push(i);\n    last.set(room, time);\n  });\n  return sent;\n}",
+      "desk/closing.txt": "Please clear the desk display at closing time.\n"
+    },
+    "file": "desk/alerts.js",
+    "publicTests": [
+      {"input":{"gap":5,"events":[["Oak",0],["Oak",3],["Oak",5]]},"expected":[0,2],"preserveInput":true},
+      {"input":{"gap":6,"events":[["A",1],["B",1],["A",2]]},"expected":[0,1],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"gap":2,"events":[]},"expected":[],"preserveInput":true},
+      {"input":{"gap":0,"events":[["A",0],["A",0],["A",0]]},"expected":[0,1,2],"preserveInput":true},
+      {"input":{"gap":1,"events":[["Bell",3],["bell",3],["Bell",3],["Bell",4]]},"expected":[0,1,3],"preserveInput":true},
+      {"input":{"gap":10,"events":[["X",0],["X",1],["X",3],["X",9],["X",10],["X",19],["X",20]]},"expected":[0,4,6],"preserveInput":true},
+      {"input":{"gap":3,"events":[["A",5],["B",7],["A",8],["B",8],["B",10],["A",10]]},"expected":[0,1,2,4],"preserveInput":true},
+      {"input":{"gap":60,"events":[["p",60]]},"expected":[0],"preserveInput":true},
+      {"input":{"gap":2,"events":[["a",0],["a",0],["b",0],["a",1],["b",1],["a",2],["b",2]]},"expected":[0,2,5,6],"preserveInput":true},
+      {"input":{"gap":9,"events":[["a",4],["a",12],["a",15],["a",20],["a",28]]},"expected":[0,2,4],"preserveInput":true}
+    ],
+    "reference": "function solve({ events, gap }) {\n  const last = new Map();\n  const sent = [];\n  events.forEach(([room, time], i) => {\n    if (!last.has(room) || time - last.get(room) >= gap) {\n      sent.push(i);\n      last.set(room, time);\n    }\n  });\n  return sent;\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Our membership reports put renewals in the wrong fiscal quarter. Run the project tests and confirm a failure before making changes. Fix the reporting helper so it returns an object with year and quarter as numbers. Use the calendar year in which the fiscal year begins. The start month begins quarter 1 and each quarter spans three months. The input contains a calendar year from 2000 to 2099, the renewal month and the fiscal start month called start. Both months are numbered 1 through 12. Don't modify the input. Save the change and rerun the tests after your final edit to check that they pass.",
+    "files": {
+      "README.md": "The membership desk summarizes renewals in quarterly reports.\n",
+      "reports/headings.txt": "Columns are labelled by local chapter.\n",
+      "members/fields.json": "{\"key\":\"member\",\"status\":\"active\"}\n",
+      "reports/quarter.js": "function solve({ year, month, start }) {\n  return { year, quarter: Math.ceil(month / 3) };\n}"
+    },
+    "file": "reports/quarter.js",
+    "publicTests": [
+      {"input":{"year":2026,"month":2,"start":7},"expected":{"year":2025,"quarter":3},"preserveInput":true},
+      {"input":{"year":2027,"month":5,"start":1},"expected":{"year":2027,"quarter":2},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"year":2000,"month":1,"start":2},"expected":{"year":1999,"quarter":4},"preserveInput":true},
+      {"input":{"year":2021,"month":7,"start":7},"expected":{"year":2021,"quarter":1},"preserveInput":true},
+      {"input":{"year":2099,"month":12,"start":12},"expected":{"year":2099,"quarter":1},"preserveInput":true},
+      {"input":{"year":2032,"month":11,"start":12},"expected":{"year":2031,"quarter":4},"preserveInput":true},
+      {"input":{"year":2020,"month":2,"start":12},"expected":{"year":2019,"quarter":1},"preserveInput":true},
+      {"input":{"year":2028,"month":3,"start":12},"expected":{"year":2027,"quarter":2},"preserveInput":true},
+      {"input":{"year":2022,"month":12,"start":1},"expected":{"year":2022,"quarter":4},"preserveInput":true},
+      {"input":{"year":2034,"month":10,"start":4},"expected":{"year":2034,"quarter":3},"preserveInput":true}
+    ],
+    "reference": "function solve({ year, month, start }) {\n  const offset = (month - start + 12) % 12;\n  return { year: month < start ? year - 1 : year, quarter: 1 + Math.floor(offset / 3) };\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The help centre sometimes lands on an obsolete article after a rename. Can you fix the redirect resolver? Start at the supplied article name and follow pairs of old and new names in redirects until the current name has no redirect. Return that final name, or null if the chain ever visits the same article twice. A loop elsewhere should have no effect. Names are nonempty case-sensitive strings. Each old name appears in at most one pair and pairs can be in any order. Keep the input unchanged. Save the repair, run the tests after the last save and make sure they pass.",
+    "files": {
+      "articles/redirects.js": "function solve({ article, redirects }) {\n  const next = new Map(redirects);\n  return next.get(article) ?? article;\n}",
+      "theme/colours.json": "{\"nav\":\"grey\",\"link\":\"blue\"}\n",
+      "README.md": "Our writers keep the help centre reachable when they rename an article.\n",
+      "articles/checklist.txt": "Add a short introduction to every travel guide.\n"
+    },
+    "file": "articles/redirects.js",
+    "publicTests": [
+      {"input":{"article":"Bus","redirects":[["Ferry","Boat"],["Bus","Ferry"]]},"expected":"Boat","preserveInput":true},
+      {"input":{"article":"Home","redirects":[["Home","Welcome"]]},"expected":"Welcome","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"article":"Help","redirects":[]},"expected":"Help","preserveInput":true},
+      {"input":{"article":"A","redirects":[["A","A"]]},"expected":null,"preserveInput":true},
+      {"input":{"article":"A","redirects":[["A","B"],["B","A"]]},"expected":null,"preserveInput":true},
+      {"input":{"article":"start","redirects":[["old","news"],["news","old"],["start","old"]]},"expected":null,"preserveInput":true},
+      {"input":{"article":"shop","redirects":[["old","news"],["news","old"],["shop","store"]]},"expected":"store","preserveInput":true},
+      {"input":{"article":"Road","redirects":[["road","train"]]},"expected":"Road","preserveInput":true},
+      {"input":{"article":"a","redirects":[["c","d"],["b","c"],["d","e"],["a","b"]]},"expected":"e","preserveInput":true},
+      {"input":{"article":"toString","redirects":[["Old","toString"],["toString","new"]]},"expected":"new","preserveInput":true}
+    ],
+    "reference": "function solve({ article, redirects }) {\n  const next = new Map(redirects);\n  const seen = new Set();\n  while (next.has(article)) {\n    if (seen.has(article)) return null;\n    seen.add(article);\n    article = next.get(article);\n  }\n  return article;\n}"
+  }
+]
