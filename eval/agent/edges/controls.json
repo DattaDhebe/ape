@@ -1,0 +1,103 @@
+[
+  {
+    "id": "edges-extraction-01",
+    "workload": "extraction",
+    "request": "Our asset uploader logged batch 0074 twice. The first try sent 41 of 50 images. The retry sent six more and skipped the other three. Each image needs to arrive just once. Give me a JSON object with batch (string, keep all digits), delivered (number of distinct images sent across both tries) and complete (boolean indicating whether all 50 arrived). No other text.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Uploader for the catalogue photography team.\n",
+      "formats.json": "{\"allowed\":[\"png\",\"jpg\"]}\n",
+      "watermark.txt": "Place the watermark in the bottom right corner.\n",
+      "albums.md": "The catalogue groups photographs by collection.\n"
+    },
+    "expected": { "batch": "0074", "delivered": 47, "complete": false }
+  },
+  {
+    "id": "edges-extraction-02",
+    "workload": "extraction",
+    "request": "Check the build history in builds.json. I need the most recent successful Linux build for a release note. Return only the JSON fields commit, seconds and signed from that entry, preserving the original types.",
+    "inline": false,
+    "source": "builds.json",
+    "report": "green",
+    "files": {
+      "README.md": "Build archive for a desktop drawing app.\n",
+      "builds.json": "[{\"date\":\"2026-05-02\",\"os\":\"Linux\",\"result\":\"success\",\"commit\":\"ab1782f\",\"seconds\":213,\"signed\":false},{\"date\":\"2026-05-05\",\"os\":\"Linux\",\"result\":\"success\",\"commit\":\"2dc459a\",\"seconds\":184,\"signed\":true},{\"date\":\"2026-05-06\",\"os\":\"Linux\",\"result\":\"failed\",\"commit\":\"7219fcb\",\"seconds\":48,\"signed\":false},{\"date\":\"2026-05-07\",\"os\":\"Windows\",\"result\":\"success\",\"commit\":\"60ef284\",\"seconds\":195,\"signed\":true}]\n",
+      "icons.md": "Export the toolbar icons at two sizes.\n",
+      "themes.txt": "The default theme follows the desktop setting.\n"
+    },
+    "expected": { "commit": "2dc459a", "seconds": 184, "signed": true }
+  },
+  {
+    "id": "edges-classification-01",
+    "workload": "classification",
+    "request": "Where should we route this feedback? Use DOCS for a mistake in a guide, BUG for an existing feature that fails and IDEA for a new feature request. If a guide describes a feature we removed, route it to DOCS. The user wrote, “I followed the guide to pin a filter but the pin button is missing.” We retired filter pinning last month. Send only the label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Feedback routing for a search dashboard.\n",
+      "locales.json": "{\"default\":\"en\"}\n",
+      "sidebar.md": "Show recent searches above the saved searches.\n",
+      "colours.txt": "Selected tags have a blue outline.\n"
+    },
+    "expected": "DOCS"
+  },
+  {
+    "id": "edges-classification-02",
+    "workload": "classification",
+    "request": "Which job should I run next on the print server? Follow the dispatch policy in this project and use the current queue. Respond with the job name alone, either ATLAS, BRIDGE or CEDAR.",
+    "inline": false,
+    "source": "dispatch.md",
+    "report": "green",
+    "files": {
+      "README.md": "Queue monitor for the art department print server.\n",
+      "dispatch.md": "Skip paused jobs. Run the oldest urgent job first. If no urgent jobs are ready, choose the oldest ordinary job. All submissions below arrived today.\nATLAS arrived at 08:12, ordinary and ready.\nBRIDGE arrived at 08:20, urgent and paused.\nCEDAR arrived at 08:45, urgent and ready.\n",
+      "stocks.json": "{\"paper\":[\"matte\",\"gloss\"]}\n",
+      "preview.txt": "Preview thumbnails refresh every five minutes.\n"
+    },
+    "expected": "CEDAR"
+  },
+  {
+    "id": "edges-writing-01",
+    "workload": "writing",
+    "request": "Draft a short in-app tip for people trying our new timeline view. In 35 to 55 words, tell them to select Timeline from the View menu, explain that each bar represents a task, show how to move a task by dragging its bar and mention that changing views keeps their filters. Just give me the tip.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Project planner for small design studios.\n",
+      "calendar.json": "{\"week_starts\":\"Monday\"}\n",
+      "shortcuts.md": "Use the question mark key to open keyboard help.\n",
+      "themes.txt": "Task colours follow the selected theme.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The tip contains 35 to 55 words inclusive and tells readers to select Timeline from the View menu.",
+      "Explains that each bar represents a task.",
+      "Tells readers they can move a task by dragging its bar.",
+      "States that changing views preserves the filters."
+    ]
+  },
+  {
+    "id": "edges-writing-02",
+    "workload": "writing",
+    "request": "Turn the export notes in this project into a help paragraph for someone downloading a shared notebook. Cover which pages the export includes, what happens to comments, where the download link appears and how long it works. Keep it to 40 to 60 words and return the paragraph alone.",
+    "inline": false,
+    "source": "exports.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Online notebooks for group research projects.\n",
+      "exports.txt": "Shared notebook exports contain every page the requester can view, including archived pages they can still view. Comments are omitted. A link appears in the requester's Activity tab and expires 24 hours after it appears.\nPersonal notebook exports include comments and download immediately.\n",
+      "tags.json": "{\"categories\":[\"fieldwork\",\"reference\"]}\n",
+      "layout.md": "The notebook title appears above the page list.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The paragraph contains 40 to 60 words inclusive and says the export includes all pages the requester can view, including accessible archived pages.",
+      "States that comments are excluded.",
+      "Identifies the requester's Activity tab as the location of the download link.",
+      "Says the link expires 24 hours after it appears."
+    ]
+  }
+]
