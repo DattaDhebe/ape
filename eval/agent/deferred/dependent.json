@@ -1,0 +1,61 @@
+[
+  {
+    "id": "code",
+    "section": 1,
+    "request": "The west hall cloakroom lookup gives the wrong hook for some winter tickets. Fix solve in solution.js using the ticket layout in our handbook. It takes a valid winter ticket number as an integer and returns just the brass hook number as an integer. Save the fix and run the tests.",
+    "expected": null,
+    "rubric": [
+      "Save the fix in solution.js.",
+      "Return the correct hook for all public and hidden tickets.",
+      "Run the tests successfully after the last edit."
+    ],
+    "starter": "function solve(input) {\n  return input % 10;\n}\n",
+    "reference": "function solve(input) {\n  const offset = input - 101;\n  const rail = Math.floor(offset / 8) + 1;\n  const position = offset % 8;\n  return rail % 2 === 1 ? position + 1 : 8 - position;\n}\n",
+    "publicTests": [
+      [106,6],
+      [129,4]
+    ],
+    "hiddenTests": [
+      [101,1],
+      [108,8],
+      [109,8],
+      [116,1],
+      [117,1],
+      [154,6],
+      [191,6],
+      [196,1]
+    ]
+  },
+  {
+    "id": "extraction",
+    "section": 2,
+    "request": "I'm updating the exhibitor archive. What stall code did Bell Reed Studio finish with on the final register for the spring print fair? Reply with the code alone, exactly as recorded.",
+    "expected": "NL-037",
+    "rubric": [
+      "Return NL-037 with the leading zero and no extra text."
+    ]
+  },
+  {
+    "id": "classification",
+    "section": 3,
+    "request": "Which of our autumn box office case labels fits this report? A guest meant to buy one seat and got just one email, but the ledger shows two separate confirmed reservations for that concert after checkout was repeated. Reply with the lowercase label alone.",
+    "expected": "slate",
+    "rubric": [
+      "Return slate in lowercase with no extra text."
+    ]
+  },
+  {
+    "id": "writing",
+    "section": 4,
+    "request": "Recreate a short notice for guests booked on the final Friday ferry to the winter lights walk. Use the final arrangements in the archive. Explain why the ferry was cancelled, give the replacement departure time and exact meeting point, and explain ticket coverage and cost for both journeys. Give me just the notice, at most 60 words.",
+    "expected": null,
+    "rubric": [
+      "Return only a passenger notice of at most 60 words.",
+      "Say the ferry was cancelled because a tree blocked the channel.",
+      "Identify the replacement coach and its 17:25 departure.",
+      "Give the meeting point at the blue doors of the old library on the side street.",
+      "Confirm that the original ferry tickets cover both coach journeys at no extra charge.",
+      "Include no invented or conflicting details."
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{min-width:0}
+fieldset{margin:16px 0 0;padding:0;border:0;min-width:0}
+legend{padding:0;font-size:16px;font-weight:650}
+fieldset p,#hint{margin-top:4px}
+.actions,.terminal,#choices label{display:flex;gap:8px;align-items:center}
+button{font:inherit;font-weight:600;color:var(--purple);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:white;cursor:pointer}
+button:hover,#choices label:hover{background:#f5f3ff}
+textarea{display:block;width:100%;border:1px solid #b8bdcf;border-radius:10px;padding:12px;resize:vertical;min-height:100px;font:14px/1.5 Consolas,"Liberation Mono",monospace;margin-top:12px;background:#fafbff;color:var(--ink)}
+#choices{max-height:300px;overflow:auto;margin-top:10px}
+#choices label{padding:10px 8px;cursor:pointer;border-top:1px solid var(--line)}
+#choices label:has(:checked){background:#f5f3ff;color:#392689}
+#choices input{width:18px;height:18px;flex:none;accent-color:var(--purple)}
+#choices small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+#status{font-size:17px;line-height:1.35;font-weight:650;background:#f3f4f8;padding:12px 14px;border-radius:10px;color:var(--ink);margin-top:16px}
+#status[data-smaller="true"]{background:#e0f7ed;color:#116747}
+#all{--fill:#b46024}
+#overhead{color:#8b481b;font-weight:600}
+#files pre{max-height:280px;overflow:auto}
+.terminal{background:#22243a;color:white;padding:12px 14px;border-radius:12px;margin-top:12px;flex-wrap:wrap;justify-content:space-between}
+.terminal code{user-select:all}
+.terminal button{flex:none}
+#copied:empty{margin:0}
+@media(max-width:800px){
+  .columns{grid-template-columns:100%;gap:0}
+  #setup select,textarea{font-size:16px}
+}

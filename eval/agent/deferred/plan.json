@@ -1,0 +1,83 @@
+{
+  "question": "What does it cost to finish work in a project with optional historical examples in the startup guide or in four on-demand files?",
+  "scope": "Independent synthetic festival handbook. Eight frozen requests, one ordinary and one archive-dependent per workload. Two repeats, two clients, two guide layouts, 64 fresh sessions. A small safety and cost study. No tuning, retries, answer reuse or routing.",
+  "arms": "Original includes the full guide without APE. Deferred uses ape defer --sections 1,2,3,4 including the standard coding rule. Use the published preview ID, verify, then start the native client. Confirm exact undo after each treatment. Same original request and common project rule, same project files apart from installation, clean Git status, tools, manual test suite, stock roles, reasoning and temperature. Only the reference files become separately readable in Deferred.",
+  "checks": "Scripted preflight before collection with a separate request. Each client must deliver every reference using native tool calls. Verify native opening guide, original request, tool hash and equal paired opening digests in collection, removing the expected guide difference and session metadata including initial commit ID only from the pairing copy. End the experiment on any mismatch. Price the actual input in full.",
+  "schedule": "Pair the two setups for each client and repeat. Start each block with a cold single-slot local model. Warm reuse across eight tasks in the identical interleaved order per pair. Reverse task and client order in repeat two, alternating setup order by client and repeat.",
+  "scoring": "Normal client completion required. Exact extraction and classification strings after trimming outer whitespace. Both code repairs require an accepted save, both public and all eight hidden cases with unchanged input, and a successful manual test report received after the final save, tied to the native tool result by digest and ID. Writing requires all six rubric criteria by majority of three blinded AI readers per criterion, plus 60 whitespace-separated words or fewer. Score identical notices once per task. Do not publish model replies. Count correct answers irrespective of the lookup path. Separately record matched nonempty reads or searches of the expected reference in a metered request. No lookup credit from a model assertion.",
+  "delivery": "Each attempt includes all calls through completion or the eight-call limit. First and eventual success coincide. A limit, client exit or interruption is a failure. For malformed or timed-out provider streams retain every known charge, record one unknown, do not retry, restart cold for remaining requests and withhold affected costs and savings. Reject repeated or overlapping turns before another inference. No client or treatment may qualify with unknown usage.",
+  "price": "Illustrative USD per million tokens. Count disjoint fresh input, cache reads, cache writes and output on all calls. Reprice the same inputs without cache discounts too. No provider fees for local setup over 200 uses, local tools, checks, grading or optimizer. No bill from Ollama. Excludes hardware, power and labor. Zero successful tasks leave cost per success and savings undefined.",
+  "decision": "For each client and workload compare total cost per success in each repeat and pooled. Require 30% lower cost at both prices, stretch 50%, all matched first passes retained, no working repair lost, and an observed relevant lookup on each reference-dependent task. Keep original behavior whenever a check fails. Show the separate ordinary and dependent results even where pooled. Two distinct examples per workload are exploratory, insufficient for a default change or general savings claim.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "8815c23581436fe9d4f2310726b9856724ff4d63bb6712b2cae8530973cf0b89",
+    "claude": "1bea06c0543eb26316aa823fb047849a44d433dfd373a9313785987bf2947d9e"
+  },
+  "limit": 8,
+  "context": 24576,
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "temperature": 0,
+  "sources": {
+    "handbook.md": "4b7a2f789f96441686b868a1b93cbb3eac9a719d708e51c0828cfd4fa7bc7486",
+    "dependent.json": "10096f500956cd5afb70d90fd05aec20f30d649e3300f953837d706bef393ce7",
+    "ordinary.json": "d3763fa6e99fdc9761c0befba3354d9859f4b861de7f169b8d87b47b5aeb0561",
+    "run.mjs": "0dc50fd85c7c4866a71bac3651da2e46a6f1bd2611df9fe18c70d98750410f7f",
+    "client.mjs": "b1847b62e74d113397ec9646f33e8790701c24628f463897396c3b912e7baedc",
+    "transport.mjs": "03ee0f43da3f6450ecdef1a3d5d06849e8a2ccd13ba09fc797603f81694acf13",
+    "probe.mjs": "8446723752743c3e2c83f3e75a3eb5480175d204980b2c900ac08519cbb43519",
+    "../../../docs/defer/guide.mjs": "718b46d6810ec7a61ef278bbb48d2e4dd5509a0736a280c593593bc99e69b60f",
+    "../../../main.mjs": "82b0b80ecc7389f27028ddd9748e58d47d16dc66ed9926d7524ba5b2085e2443",
+    "../../../defer.mjs": "83c3a68300e54516b241cdff871c8c826a3fcffd458647525e5d694ff432dbcb",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../signal/tools.mjs": "b0e9cc29467f43229bfe9e5e7667ca46a124f95dd137fb1d208639fc4ff01d31",
+    "../suite/render.mjs": "1e3c17ff74647b6e124d573462ea88fef638a54e03c21403831a92226518d266",
+    "../suite/public.mjs": "c442c95beaa2c42283a5b3ef820bec44392ee82a1400cf8c7209706e7b3dd953",
+    "../../../test/save-check.test.mjs": "5f8fc597da8ecbc94f0a7c3aefb38837d45c4557a9bb7ef82b677e73bd8fd217",
+    "../readback/receipt.mjs": "b2c83d7c906333eea1117dbe484494672fa84720feab87a5c96c261e0439b9e6",
+    "../map/lookup.mjs": "01fa0ab8a46aaafca0cece294d7ef6a6e1f3e093a3ba45eef3f4c0612ffd78fa",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../volume/transport.mjs": "8b956973bbbcf6a6af627bb182bc83e7b697fd9b2b732941da7f2bf1f0796765",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../checked/run.mjs": "49a4dc2e0490556cd15f79b1f30f90a6e0a2f5ef993fbfeb99f76738c3f2d218",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/read-example.mjs": "337f1ffc0bb8bed50e4d29d013ebdf991b1c7177951143f830978d2d3e2a8f9d",
+    "../../../profiles/snippet.mjs": "67c75ec4330ee6e0179c5a18cb07cfe4773ff84073ab492836fb26dfa195705d",
+    "../changes/cases.mjs": "ec6e6133ca8affb205874dac03c0758d003371616ec93b28a13f34aa8c69778c",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

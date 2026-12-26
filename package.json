@@ -6,12 +6,15 @@
   "license": "MIT",
   "repository": "github:DattaDhebe/ape",
   "bin": {
-    "ape": "entry.mjs",
+    "ape": "main.mjs",
     "ape-practice": "examples/repair-host.mjs",
     "ape-retries": "examples/retry-host.mjs",
-    "agent-prompt-engineer": "entry.mjs"
+    "agent-prompt-engineer": "main.mjs"
   },
   "files": [
+    "main.mjs",
+    "defer.mjs",
+    "docs/defer/guide.mjs",
     "entry.mjs",
     "cli.mjs",
     "scope.mjs",

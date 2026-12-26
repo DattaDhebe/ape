@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Move optional guide sections into references · APE</title>
+  <meta name="description" content="Choose optional examples from a project guide. Compare startup size with later reads and preview the files locally before changing your project.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/defer/">
+  <link rel="describedby" href="../llms.txt">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <link rel="stylesheet" href="../scope/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#setup">Try in a project</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Keep examples out of the startup guide</h1>
+  <p class="lead">Choose which examples your agent can read later. APE keeps each heading in place with a path to the full section. This preview runs in your tab without uploading or saving your text.</p>
+  <p id="fallback">Enable JavaScript to try the preview.</p>
+  <div id="demo" hidden>
+    <div class="columns">
+      <section class="panel" aria-labelledby="guide-title">
+        <div class="row">
+          <h2 id="guide-title">Original guide</h2>
+          <div class="actions"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear</button></div>
+        </div>
+        <p id="hint">Paste the text before APE setup, up to 32 KiB. Editing clears your selections. The text box uses LF line endings.</p>
+        <textarea id="source" rows="9" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-labelledby="guide-title" aria-describedby="hint" placeholder="Paste a guide with ## headings"></textarea>
+        <fieldset>
+          <legend>Move to separate files</legend>
+          <p id="choice-hint">Choose up to 16 optional <code>##</code> sections, including any subheadings. Leave required rules unchecked.</p>
+          <div id="choices"></div>
+        </fieldset>
+      </section>
+      <section class="panel sizes" aria-labelledby="size-title">
+        <h2 id="size-title">What the agent reads</h2>
+        <p id="status" role="status" aria-atomic="true"></p>
+        <div id="bars" hidden>
+          <div class="row"><span>Original guide</span><strong id="before"></strong></div>
+          <progress id="original" aria-hidden="true"></progress>
+          <div class="row"><span>New startup guide</span><strong id="after"></strong></div>
+          <progress id="scoped" aria-hidden="true"></progress>
+          <div class="row"><span>With every reference read once</span><strong id="total"></strong></div>
+          <progress id="all" aria-hidden="true"></progress>
+          <p id="overhead"></p>
+        </div>
+        <p>These UTF-8 file sizes include APE’s coding rule in the new guide. They exclude other session input, tool calls and repeated reads. Token use, cost and accuracy depend on the task.</p>
+        <p class="notice"><strong>Keep required instructions in the guide.</strong> An agent can skip a reference. Opening one can cost more than loading it at startup.</p>
+        <div id="files"></div>
+      </section>
+    </div>
+    <section class="panel" id="setup" aria-labelledby="setup-title">
+      <div class="row">
+        <h2 id="setup-title">Preview in a trusted Git root</h2>
+        <label>Project guide
+          <select id="agent">
+            <option value="codex">AGENTS.md · Codex and others</option>
+            <option value="claude">CLAUDE.md · Claude Code</option>
+            <option value="both">AGENTS.md and CLAUDE.md</option>
+            <option value="gemini">GEMINI.md · Gemini CLI</option>
+          </select>
+        </label>
+      </div>
+      <p id="both" hidden>Both guides must contain identical copies of the selected sections at the same numbers. The preview measures one guide.</p>
+      <p id="advice"></p>
+      <div class="terminal">
+        <code id="command"></code>
+        <button type="button" id="copy">Copy command</button>
+      </div>
+      <p id="copied" role="status"></p>
+      <p id="approval" hidden>Review the actual sections and paths in the terminal. Only after approving the preview, append <code>--apply ID</code> using the ID it prints. Start a fresh session and test a task that needs an example.</p>
+      <p>After setup, use <code>ape defer --check</code> to verify the files or <code>ape defer --undo</code> to preview restoration. Later edits can prevent automatic undo.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

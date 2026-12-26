@@ -162,6 +162,16 @@ try {
     scope('--undo', '--yes');
     assert.equal(await readFile(join(project, 'AGENTS.md'), 'utf8'), guide);
     assert.deepEqual(await readdir(join(project, 'shop')), []);
+    const before = 'Keep every ID.\n\n## Examples\n' + 'An old record.\n'.repeat(64);
+    await writeFile(join(project, 'AGENTS.md'), before);
+    const defer = (...args) => run('defer', '--target', project, '--agent', 'codex', ...args);
+    assert.match(defer(), /1\. lines 3-/);
+    const id = defer('--sections', '1').match(/--apply ([0-9a-f]{64})/)[1];
+    defer('--sections', '1', '--apply', id);
+    assert.match(defer('--check'), /Verified deferred/);
+    assert.equal(await readFile(join(project, 'ape-ref-1.md'), 'utf8'), before.slice(before.indexOf('##')));
+    defer('--undo', '--yes');
+    assert.equal(await readFile(join(project, 'AGENTS.md'), 'utf8'), before);
   }
   const nested = await mkdtemp(join(dir, 'nested-'));
   await mkdir(join(nested, '.git', 'objects'), { recursive: true });

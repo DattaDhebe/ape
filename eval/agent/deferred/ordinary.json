@@ -1,0 +1,61 @@
+[
+  {
+    "id": "code",
+    "section": null,
+    "request": "Our seat counter goes negative when we hold too many places. Fix solve in solution.js. It takes an object with nonnegative integer counts for capacity, booked and held. Return the number of seats still available after subtracting both booked and held, with a minimum of zero. Save the fix and run the tests.",
+    "expected": null,
+    "rubric": [
+      "Save the fix in solution.js.",
+      "Return the correct available seat count for every public and hidden case.",
+      "Run the tests successfully after the last edit."
+    ],
+    "starter": "function solve(input) {\n  return input.capacity - input.booked - input.held;\n}\n",
+    "reference": "function solve(input) {\n  return Math.max(0, input.capacity - input.booked - input.held);\n}\n",
+    "publicTests": [
+      [{"capacity":20,"booked":10,"held":3},7],
+      [{"capacity":8,"booked":6,"held":4},0]
+    ],
+    "hiddenTests": [
+      [{"capacity":0,"booked":0,"held":0},0],
+      [{"capacity":35,"booked":0,"held":0},35],
+      [{"capacity":12,"booked":5,"held":7},0],
+      [{"capacity":8,"booked":9,"held":0},0],
+      [{"capacity":15,"booked":0,"held":16},0],
+      [{"capacity":21,"booked":0,"held":11},10],
+      [{"capacity":80,"booked":17,"held":0},63],
+      [{"capacity":100,"booked":87,"held":12},1]
+    ]
+  },
+  {
+    "id": "extraction",
+    "section": null,
+    "request": "Which room code should I put on the pottery class booking? The organiser requested HC-012, the venue confirmed HC-048, and a later request for HC-064 is still pending. Reply with only the confirmed code, including any leading zero.",
+    "expected": "HC-048",
+    "rubric": [
+      "Return HC-048 with the leading zero and no extra text."
+    ]
+  },
+  {
+    "id": "classification",
+    "section": null,
+    "request": "Classify this reservation change as move if the date changes, resize if only the party size changes, or keep if neither changes. A group wants five seats instead of three and wants to come on Sunday instead of Saturday. Reply with just the lowercase label.",
+    "expected": "move",
+    "rubric": [
+      "Return move in lowercase with no extra text."
+    ]
+  },
+  {
+    "id": "writing",
+    "section": null,
+    "request": "Draft a short notice for guests at today's clay workshop. The kiln room is closed for repairs, so the class moves to the garden studio. Enter through the green gate beside the fountain. We still start at 14:30. Existing bookings carry over automatically and there is no extra fee. Cover all these details in at most 60 words. Send only the notice.",
+    "expected": null,
+    "rubric": [
+      "Return only a guest notice of at most 60 words.",
+      "Say today's clay workshop moved to the garden studio because the kiln room is closed for repairs.",
+      "Direct guests to the green gate beside the fountain.",
+      "Give the unchanged 14:30 start time.",
+      "Confirm existing bookings carry over automatically at no extra charge.",
+      "Include no invented or conflicting details."
+    ]
+  }
+]
