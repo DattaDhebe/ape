@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Reusing approved replies · Agent Prompt Engineer</title>
+  <meta name="description" content="Compare model calls, repeated mistakes and estimated cost per correct answer in a local Codex and Claude Code study with 40% duplicate requests.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/repeat/">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="math.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study"><a href="../compare/index.html">Compare studies</a><a href="#keep">Using /keep</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/repeat">Evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>When is a reply worth reusing?</h1>
+  <p class="lead">We repeated 40% of requests on local Qwen3 4B Instruct and simulated saving every eligible answer before checking it.</p>
+  <p><strong>Half the replays were wrong.</strong> Codex repeated 9 mistakes and Claude Code repeated 7 across 32 replays. Neither met the full savings and accuracy target.</p>
+  <p id="fallback">This comparison needs JavaScript and the local results file. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/repeat/results.md">Read the results on GitHub ↗</a></p>
+  <section class="panel" id="study" aria-labelledby="study-title" hidden>
+    <h2 id="study-title">Compare two setups</h2>
+    <div class="filters" role="group" aria-label="Filter the recorded requests">
+      <label>Agent
+        <select id="agent">
+          <option value="codex">Codex</option>
+          <option value="claude">Claude Code</option>
+        </select>
+      </label>
+      <label>Comparison
+        <select id="comparison">
+          <option value="original-reuse">Original → Reuse</option>
+          <option value="installed-reuse">Installed → Reuse</option>
+          <option value="installed-stable">Installed → Stable</option>
+          <option value="stable-reuse">Stable → Reuse</option>
+        </select>
+      </label>
+      <label>Requests
+        <select id="part">
+          <option value="all">All requests</option>
+          <option value="first">First occurrences</option>
+          <option value="duplicates">Duplicates only</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="workload">
+          <option value="all">All workloads</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Study run
+        <select id="repeat">
+          <option value="0">Both runs</option>
+          <option value="1">Run 1</option>
+          <option value="2">Run 2</option>
+        </select>
+      </label>
+      <label>Token pricing
+        <select id="price">
+          <option value="discount">Discounted cache reads</option>
+          <option value="full">Full input price</option>
+        </select>
+      </label>
+    </div>
+    <p id="contrast"></p>
+    <div id="results" role="status" aria-atomic="true">
+      <div>
+        <span id="metric">Estimated cost per correct answer</span>
+        <strong id="change"></strong>
+        <span id="cost"></span>
+      </div>
+      <div>
+        <strong id="pairs"></strong>
+        <p id="replays"></p>
+        <p id="warning" hidden></p>
+      </div>
+    </div>
+    <div class="charts">
+      <section aria-labelledby="accuracy">
+        <h3 id="accuracy">Correct on the first attempt</h3>
+        <div class="bar"><span data-setup="base"></span><strong id="base-passed"></strong></div>
+        <progress aria-hidden="true" id="base-passed-bar"></progress>
+        <div class="bar"><span data-setup="arm"></span><strong id="arm-passed"></strong></div>
+        <progress aria-hidden="true" id="arm-passed-bar"></progress>
+      </section>
+      <section aria-labelledby="calls">
+        <h3 id="calls">Model calls</h3>
+        <div class="bar"><span data-setup="base"></span><strong id="base-calls"></strong></div>
+        <progress aria-hidden="true" id="base-calls-bar"></progress>
+        <div class="bar"><span data-setup="arm"></span><strong id="arm-calls"></strong></div>
+        <progress aria-hidden="true" id="arm-calls-bar"></progress>
+      </section>
+    </div>
+    <p>Each bar covers the selected requests. A gain means only the second setup passed the same request. A loss means only the first passed. Check first occurrences separately to see how the setups performed before any replay.</p>
+    <details>
+      <summary>View token counts and estimated costs</summary>
+      <table>
+        <caption>Usage across the selected requests</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col" data-setup="base"></th><th scope="col" data-setup="arm"></th></tr></thead>
+        <tbody id="usage"></tbody>
+      </table>
+      <p id="rates"></p>
+      <p>We divide total estimated spend, including failed attempts, by correct answers. A replay uses zero model tokens. Missing usage makes the cost unknown, and zero passes leave cost per correct answer undefined.</p>
+      <p>Ollama ran locally with no bill. Provider fees for setup and tools were zero over 200 uses. Estimates exclude hardware, electricity, approval and grading time.</p>
+    </details>
+    <details>
+      <summary>How the four setups and two runs worked</summary>
+      <ul>
+        <li><strong>Original</strong> used the existing project rule and a new temporary client home path for every request.</li>
+        <li><strong>Installed</strong> added APE’s project instructions.</li>
+        <li><strong>Stable</strong> kept those instructions and started with an empty client home at the same path each time.</li>
+        <li><strong>Reuse</strong> added an in-memory store to Stable. The simulation saved eligible answers before grading them.</li>
+      </ul>
+      <p>Both agents tried each setup twice. Each run began with an empty model cache, followed by 12 distinct requests and 8 exact duplicates. Run 2 reversed the order of the 12 tasks. We scored every reply, including replays. There were no retries.</p>
+      <p>Repairs had to pass executable tests. Extraction and classification required exact answers. Three AI reviewers scored the writing against four criteria without seeing which setup produced it.</p>
+      <p>Stable and Reuse passed exactly the same requests in each client. One filtered result cannot establish the 30% savings target. Each workload must hold up on first occurrences as well as the full mix, across both runs and prices, without losing a matched pass. <a href="https://github.com/DattaDhebe/ape/blob/c5b3522a281429fd6f3fc035b8601e2c2afbe32c/eval/agent/repeat/plan.json">Read the frozen plan ↗</a></p>
+    </details>
+  </section>
+  <section class="panel" id="keep" aria-labelledby="keep-title">
+    <h2 id="keep-title">When to use <code>/keep</code></h2>
+    <p>Reuse is off by default. In a local <code>--4b --track --reuse</code> session, save only answers you’ve checked and expect to stay valid, such as a calculation with all inputs in the request. Use <code>/pass</code> to accept an answer without saving it. Avoid reuse for actions, changing files or time-sensitive information.</p>
+    <p>APE holds up to 16 approved replies in memory for the session. Each replay requires an exact match of the request and client context. Use <code>/retry</code> to reject a reply and ask again, <code>/forget</code> to clear saved replies or <code>/exit</code> to end the session. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/repeat#try-a-checked-answer">Try the two-turn example ↗</a></p>
+  </section>
+</main>
+</body>
+</html>

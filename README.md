@@ -372,6 +372,21 @@ A [test of shorter native instructions](https://dattadhebe.github.io/ape/agents/
 
 **[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
 
+### Reuse a checked answer in one local session
+
+For a repeated calculation or extraction, you can approve an answer once with `/keep`. APE checks the exact request, model, client and visible context before replaying it. The client still starts on each turn. A replay skips the model call. Use this only for self-contained answers that stay correct over time.
+
+From the root of a trusted Git project with Node.js 22+, your chosen client and local Ollama with `qwen3:4b-instruct`, run one command in a terminal.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/ape#c5b3522a281429fd6f3fc035b8601e2c2afbe32c ask codex --4b --track --reuse
+npx --ignore-scripts github:DattaDhebe/ape#c5b3522a281429fd6f3fc035b8601e2c2afbe32c ask claude --4b --track --reuse
+```
+
+Try `Which number is larger, 14 or 19? Return only the number.` If the result is `19`, type `/keep` and repeat the same line. Rate every answer. Use `/pass` to accept without saving a new reply, `/retry` to remove a bad reply and ask again, or `/fail` to remove it and end the task.
+
+Up to 16 approved replies stay in memory until `/forget` or `/exit`. This read-only option stays off in ordinary setup. In [320 local deliveries](eval/agent/repeat/README.md), we deliberately repeated 40% of requests and saved every eligible answer. Each client skipped 16 calls out of 40. Codex replayed 9 wrong answers and Claude Code replayed 7. [Compare first occurrences and duplicates](https://dattadhebe.github.io/ape/repeat/).
+
 <details>
 <summary>Track attempts and retries in a local Ollama session</summary>
 

@@ -101,6 +101,14 @@ try {
     assert.doesNotMatch(result.stderr, /Pune/);
   }
   assert.match(run('ask', '--help'), /ask codex\|claude \[--full\] \[--4b\] \[--track\]/);
+  for (const client of ['codex', 'claude']) {
+    const piped = spawnSync(process.execPath, [cli, 'ask', client, '--4b', '--track', '--reuse'],
+      { cwd, input: 'Example text', encoding: 'utf8', windowsHide: true });
+    assert.equal(piped.status, 1);
+    assert.equal(piped.stdout, '');
+    assert.match(piped.stderr, /requires an interactive terminal/);
+    assert.doesNotMatch(piped.stderr, /Example text/);
+  }
   const coding = run('setup', '--print').trim();
   assert.equal(coding, (await readFile(join(root, 'profiles/coding.md'), 'utf8')).trim());
   run('setup', '--agent', 'all', '--dry-run');

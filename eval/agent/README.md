@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Reusing a checked answer
+
+Across [320 local deliveries](repeat/README.md), both clients skipped 16 of 40 model calls with reuse. The trial repeated 40% of requests and saved every eligible reply before grading. That replayed 9 wrong answers in Codex and 7 in Claude Code. Against the original project, estimated cost per correct answer with discounted cache reads fell 61.8% in Codex and 20.2% in Claude Code. Codex lost three correct extractions. Claude Code gained three correct repairs. Neither client met the full target. [Compare first occurrences, duplicates and the effect of keeping the client home path fixed](https://dattadhebe.github.io/ape/repeat/).
+
 ## Showing one failing case before the first edit
 
 In [216 local sessions](signal/README.md), switching from manual testing to automatic counts plus one failing example took verified repairs from 0 to 8 of 12 in Codex and 3 to 7 in Claude Code. One Codex call lacked usage. Claude Code's estimated cost per verified repair fell 66.8% at discounted rates, yet working files fell from 9 to 7. Neither client met the full goal. [Compare working files, test delivery and costs](https://dattadhebe.github.io/ape/reporter/signal.html).

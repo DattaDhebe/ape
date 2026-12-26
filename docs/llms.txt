@@ -16,6 +16,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 ## Measure results
 
 - [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
+- [Estimated cost and repeated mistakes when reusing approved replies in local Codex and Claude Code sessions](https://dattadhebe.github.io/ape/repeat/)
 - [Goal, first-attempt accuracy and cost per success](https://raw.githubusercontent.com/DattaDhebe/ape/main/GOAL.md)
 - [Coding agent studies and limitations](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/README.md)
 - [Document selection and delivery before inference](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/handbook/README.md)
