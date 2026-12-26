@@ -805,7 +805,9 @@ These are development examples from one model. The optimizer requires every cand
 
 ## Contribute
 
-[**Sponsor APE**](https://github.com/sponsors/DattaDhebe) to help fund benchmarks that track first-attempt accuracy, token usage and cost per correct result. [Explore the results](https://dattadhebe.github.io/ape/agents/).
+**Sponsor APE** · [Monthly](https://github.com/sponsors/DattaDhebe) · [One-time](https://github.com/sponsors/DattaDhebe?frequency=one-time)
+
+Help fund [benchmarks](https://dattadhebe.github.io/ape/agents/) that track first-attempt accuracy, token usage and cost per correct result.
 
 Run `node --test` for the offline checks. [Share an anonymized failure](https://github.com/DattaDhebe/ape/issues/new?template=prompt-case.md) or [contribute an example in your language](CONTRIBUTING.md).
 
