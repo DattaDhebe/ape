@@ -1,0 +1,268 @@
+[
+  {
+    "id": "target-code-01",
+    "workload": "code",
+    "request": "Fix this meeting room helper. Return only the complete corrected JavaScript function solve({open, close, booked}). All times are integer minutes and every interval [start, end] includes the start and excludes the end, with start less than end. Find the longest continuous free interval within [open, close], returning [start, end] or null if no time is free. Break ties by earliest start. Bookings can overlap, arrive unsorted or extend outside opening hours. Do not mutate the input. Here is the current code. function solve({open, close, booked}) { booked.sort(); let t = open, best = null; for (const [a,b] of booked) { if (a > t && (!best || a - t >= best[1] - best[0])) best = [t,a]; t = b; } return best; }",
+    "reference": "function solve({open, close, booked}) {\n  let t = open, best = null;\n  function consider(end) {\n    if (end > t && (!best || end - t > best[1] - best[0])) best = [t, end];\n  }\n  for (const [a, b] of booked.slice().sort((x, y) => x[0] - y[0])) {\n    if (a >= close) break;\n    consider(a);\n    t = Math.max(t, b);\n  }\n  consider(close);\n  return best;\n}",
+    "tests": [
+      {"input":{"open":480,"close":1020,"booked":[]},"expected":[480,1020],"preserveInput":true},
+      {"input":{"open":60,"close":240,"booked":[[0,300]]},"expected":null,"preserveInput":true},
+      {"input":{"open":0,"close":60,"booked":[[40,50],[10,20],[25,30]]},"expected":[0,10],"preserveInput":true},
+      {"input":{"open":0,"close":120,"booked":[[100,120],[5,60],[10,25],[65,70]]},"expected":[70,100],"preserveInput":true},
+      {"input":{"open":100,"close":300,"booked":[[40,90],[290,340],[10,20],[370,400]]},"expected":[100,290],"preserveInput":true},
+      {"input":{"open":60,"close":270,"booked":[[30,70],[170,220],[70,125]]},"expected":[220,270],"preserveInput":true},
+      {"input":{"open":300,"close":540,"booked":[[360,450],[450,546],[240,360]]},"expected":null,"preserveInput":true},
+      {"input":{"open":0,"close":200,"booked":[[100,110],[9,10],[400,450]]},"expected":[10,100],"preserveInput":true}
+    ],
+    "buggy": "function solve({open, close, booked}) { booked.sort(); let t = open, best = null; for (const [a,b] of booked) { if (a > t && (!best || a - t >= best[1] - best[0])) best = [t,a]; t = b; } return best; }"
+  },
+  {
+    "id": "target-code-02",
+    "workload": "code",
+    "request": "Repair our package list builder and return only the complete corrected JavaScript function solve(rows). Each record has a name (a nonempty string of ASCII letters or digits), rev (a nonnegative integer) and enabled (a boolean). For each case-sensitive name, use the row with the largest rev, taking the last row in input order if that rev repeats. Return an array of just the enabled names from those winning rows, sorted in ascending ASCII order. Keep the input unchanged. Here is the faulty code. function solve(rows) { const live = {}; for (const r of rows) { if (r.enabled && (!live[r.name] || r.rev > live[r.name].rev)) live[r.name] = r; } return Object.keys(live); }",
+    "reference": "function solve(rows) {\n  const winners = new Map();\n  for (const row of rows) {\n    const prior = winners.get(row.name);\n    if (!prior || row.rev >= prior.rev) winners.set(row.name, row);\n  }\n  return [...winners.values()].filter(row => row.enabled).map(row => row.name).sort();\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"name":"zip","rev":2,"enabled":true},{"name":"zip","rev":3,"enabled":false}],"expected":[],"preserveInput":true},
+      {"input":[{"name":"a","rev":12,"enabled":true},{"name":"a","rev":7,"enabled":false},{"name":"a","rev":1,"enabled":true}],"expected":["a"],"preserveInput":true},
+      {"input":[{"name":"bus","rev":4,"enabled":true},{"name":"bus","rev":4,"enabled":false},{"name":"bus","rev":3,"enabled":true}],"expected":[],"preserveInput":true},
+      {"input":[{"name":"Mail","rev":0,"enabled":false},{"name":"Mail","rev":0,"enabled":true},{"name":"mail","rev":0,"enabled":true}],"expected":["Mail","mail"],"preserveInput":true},
+      {"input":[{"name":"z","rev":1,"enabled":true},{"name":"Beta","rev":3,"enabled":true},{"name":"100","rev":1,"enabled":true},{"name":"2","rev":1,"enabled":true},{"name":"A","rev":0,"enabled":true}],"expected":["100","2","A","Beta","z"],"preserveInput":true},
+      {"input":[{"name":"constructor","rev":2,"enabled":true},{"name":"toString","rev":4,"enabled":false},{"name":"build","rev":2,"enabled":true}],"expected":["build","constructor"],"preserveInput":true},
+      {"input":[{"name":"one","rev":5,"enabled":false},{"name":"two","rev":3,"enabled":true},{"name":"one","rev":4,"enabled":true},{"name":"two","rev":3,"enabled":false},{"name":"three","rev":1,"enabled":false},{"name":"three","rev":12,"enabled":true}],"expected":["three"],"preserveInput":true}
+    ],
+    "buggy": "function solve(rows) { const live = {}; for (const r of rows) { if (r.enabled && (!live[r.name] || r.rev > live[r.name].rev)) live[r.name] = r; } return Object.keys(live); }"
+  },
+  {
+    "id": "target-code-03",
+    "workload": "code",
+    "request": "Please fix the invoice paginator. Return only the complete corrected JavaScript function solve({limit, heights}). The positive integer limit is the page height and heights lists positive integer row heights in print order. Return an array of pages, each an array of the row heights on that page. Fill each page with consecutive rows until the next row would exceed the limit. A row taller than the entire page goes on its own page. Never split a row, rearrange rows, emit an empty page or modify the input. Here is the faulty code. function solve({limit, heights}) { let pages = [], page = [], used = 0; for (const h of heights) { if (used + h >= limit) { pages.push(page); page = []; } page.push(h); used += h; } pages.push(page); return pages; }",
+    "reference": "function solve({limit, heights}) {\n  const pages = [];\n  let page = [], used = 0;\n  for (const h of heights) {\n    if (page.length && used + h > limit) {\n      pages.push(page);\n      page = [];\n      used = 0;\n    }\n    page.push(h);\n    used += h;\n  }\n  if (page.length) pages.push(page);\n  return pages;\n}",
+    "tests": [
+      {"input":{"limit":10,"heights":[]},"expected":[],"preserveInput":true},
+      {"input":{"limit":5,"heights":[5]},"expected":[[5]],"preserveInput":true},
+      {"input":{"limit":10,"heights":[4,6,1,2,7,1]},"expected":[[4,6],[1,2,7],[1]],"preserveInput":true},
+      {"input":{"limit":9,"heights":[2,4,5,2,1,3]},"expected":[[2,4],[5,2,1],[3]],"preserveInput":true},
+      {"input":{"limit":4,"heights":[9,1,3,7,8]},"expected":[[9],[1,3],[7],[8]],"preserveInput":true},
+      {"input":{"limit":20,"heights":[6,2,3,1]},"expected":[[6,2,3,1]],"preserveInput":true},
+      {"input":{"limit":12,"heights":[4,13,3,4,8,4]},"expected":[[4],[13],[3,4],[8,4]],"preserveInput":true},
+      {"input":{"limit":1,"heights":[2,2,1,1]},"expected":[[2],[2],[1],[1]],"preserveInput":true}
+    ],
+    "buggy": "function solve({limit, heights}) { let pages = [], page = [], used = 0; for (const h of heights) { if (used + h >= limit) { pages.push(page); page = []; } page.push(h); used += h; } pages.push(page); return pages; }"
+  },
+  {
+    "id": "target-code-04",
+    "workload": "code",
+    "request": "Our build monitor sometimes drops open incidents. Return only the complete corrected JavaScript function solve(events) without mutating its input. Events are chronological strings 'fail', 'pass' or 'skip'. A fail opens an incident if none is open and adds one failure to the open incident. The first subsequent pass closes it. Skip has no effect. Return an array in opening order, with exactly {start, failures, recovery} for each incident. Use zero-based indices in the original array for start (first fail) and recovery (closing pass), with null for a missing recovery. Here is the current function. function solve(events) { const out = []; let start = null; events.forEach((e,i) => { if (e === 'fail') start = start || i; else if (start) { out.push({start, failures:i-start, recovery:i}); start = null; } }); return out; }",
+    "reference": "function solve(events) {\n  const out = [];\n  let current = null;\n  events.forEach((event, i) => {\n    if (event === 'fail') {\n      if (!current) {\n        current = {start: i, failures: 0, recovery: null};\n        out.push(current);\n      }\n      current.failures++;\n    } else if (event === 'pass' && current) {\n      current.recovery = i;\n      current = null;\n    }\n  });\n  return out;\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["pass","skip","pass"],"expected":[],"preserveInput":true},
+      {"input":["fail","pass"],"expected":[{"start":0,"failures":1,"recovery":1}],"preserveInput":true},
+      {"input":["fail","skip","fail","skip"],"expected":[{"start":0,"failures":2,"recovery":null}],"preserveInput":true},
+      {"input":["skip","fail","skip","fail","pass","pass"],"expected":[{"start":1,"failures":2,"recovery":4}],"preserveInput":true},
+      {"input":["pass","fail","pass","fail","fail","fail"],"expected":[{"start":1,"failures":1,"recovery":2},{"start":3,"failures":3,"recovery":null}],"preserveInput":true},
+      {"input":["fail","fail","pass","pass","skip","fail","skip","pass"],"expected":[{"start":0,"failures":2,"recovery":2},{"start":5,"failures":1,"recovery":7}],"preserveInput":true},
+      {"input":["skip","skip","fail"],"expected":[{"start":2,"failures":1,"recovery":null}],"preserveInput":true}
+    ],
+    "buggy": "function solve(events) { const out = []; let start = null; events.forEach((e,i) => { if (e === 'fail') start = start || i; else if (start) { out.push({start, failures:i-start, recovery:i}); start = null; } }); return out; }"
+  },
+  {
+    "id": "target-extraction-01",
+    "workload": "extraction",
+    "request": "Extract the production deployment from this log. Use the last successful production entry in the order shown and ignore staging and failed attempts. Return only a JSON object with exactly version (string without the leading v), build (string retaining leading zeros), durationSeconds (integer), rollback (boolean) and owner (string or null if unassigned). Each entry gives environment, status, version, build, duration, rollback and owner in that order. Log entries are prod | success | v2.8.0 | 0049 | 55s | yes | Jo / prod | success | v2.8.1 | 0051 | 1m 04s | no | unassigned / staging | success | v2.9.0 | 0052 | 39s | no | Uma / prod | failed | v2.8.2 | 0053 | 12s | yes | Lin.",
+    "expected": {"version":"2.8.1","build":"0051","durationSeconds":64,"rollback":false,"owner":null}
+  },
+  {
+    "id": "target-extraction-02",
+    "workload": "extraction",
+    "request": "Turn these workshop registrations into a single JSON object and return nothing else. Use only the fields confirmed (array of attendee IDs as strings), seats (integer sum of seats for confirmed attendees) and needsProjector (boolean, true if any confirmed attendee requests it). For each ID the last entry replaces the entire earlier record. Include only IDs whose final status is confirmed, in order of first appearance in the whole list. Each entry gives ID, status, seats, projector request. Entries are 07 confirmed 2 yes / 12 waiting 3 no / 03 confirmed 1 no / 12 confirmed 2 yes / 07 cancelled 0 no / 04 waiting 4 yes / 03 confirmed 3 no.",
+    "expected": {"confirmed":["12","03"],"seats":5,"needsProjector":true}
+  },
+  {
+    "id": "target-extraction-03",
+    "workload": "extraction",
+    "request": "Return only the shipment details as a JSON object with exactly order (string), lines (array) and tracking (string or null if pending). Include shipped items only, in slip order. Each line must contain exactly sku (string), units (integer) and unitCents (integer price per unit converted from dollars). Keep free items. Ignore shipping fees and totals. Packing slip for order BX-009 reads as follows. Shipped P-4, 2 units at $3.25 each. Backordered B-7, 1 unit at $15.00. Shipped G-2, 1 unit at $0.00. Shipped M-8, 3 units at $1.05 each. Shipping fee $4.00. Total $13.65. Tracking pending.",
+    "expected": {"order":"BX-009","lines":[{"sku":"P-4","units":2,"unitCents":325},{"sku":"G-2","units":1,"unitCents":0},{"sku":"M-8","units":3,"unitCents":105}],"tracking":null}
+  },
+  {
+    "id": "target-extraction-04",
+    "workload": "extraction",
+    "request": "From this configuration note, return only a JSON object for the active mobile client with exactly retries (integer), timeoutMs (integer milliseconds), cache (boolean), mirrors (array of strings) and region (string or null for automatic selection). Start with shared defaults, then replace only fields explicitly set by mobile, including zero and empty lists. Ignore proposals and desktop settings. Shared defaults give 3 retries, 1.5 seconds timeout, cache on, mirrors east and west, region automatic. Desktop uses 2 seconds timeout and region eu. Mobile sets retries to 0, cache off and an empty mirror list. Proposed mobile changes under review would set timeout to 3 seconds and add mirror north.",
+    "expected": {"retries":0,"timeoutMs":1500,"cache":false,"mirrors":[],"region":null}
+  },
+  {
+    "id": "target-classification-01",
+    "workload": "classification",
+    "request": "Route this repository issue using the first matching rule. Reply with only the case-sensitive label. Use Outage for a current production service interruption, Regression for a previously working feature broken by an identified release, Docs for a correction confined to documentation, and General otherwise. Test environments do not count as production. Issue text follows. Our preview environment stopped rendering thumbnails immediately after we upgraded it from 3.2 to 3.3. The same images still work if we revert. Production continues to serve every image. We also need to update the troubleshooting guide.",
+    "expected": "Regression"
+  },
+  {
+    "id": "target-classification-02",
+    "workload": "classification",
+    "request": "Choose one queue and return only its exact case-sensitive label. Apply these rules in order. Choose Access for a current inability to sign in, Duplicate for two or more settled charges for the same order, Receipt for a request for an invoice copy, or Other otherwise. Ignore resolved problems and pending authorizations. Customer message follows. I can sign in again after resetting my password. My bank shows one settled card charge for order 571 and one pending authorization for the same amount. Please send me another copy of the invoice.",
+    "expected": "Receipt"
+  },
+  {
+    "id": "target-classification-03",
+    "workload": "classification",
+    "request": "Assign a release decision and answer with just the case-sensitive label. A failed required check means HOLD even with approval. Otherwise use WAIT if a required check is still running or approval is missing. Use SHIP in every other case. Exclude optional checks and use only the latest run for each check. Build notes follow. Required unit tests passed. The required packaging check failed initially and passed on rerun. The optional compatibility check failed and an optional benchmark is running. The release lead recorded approval.",
+    "expected": "SHIP"
+  },
+  {
+    "id": "target-classification-04",
+    "workload": "classification",
+    "request": "Reply with the single case-sensitive label for this library return. Apply the following rules from highest priority to lowest. Use REPAIR for any newly reported damage, LATE for a return after the effective due date, RESERVE if another reader has a hold, and SHELVE otherwise. Ignore wear recorded at checkout. Only an approved renewal replaces the original due date. The book was due May 4 and renewed through May 11. A further renewal through May 18 was requested but never approved. It came back May 13 with the same bent corner noted at checkout and no other damage. Another reader is waiting.",
+    "expected": "LATE"
+  },
+  {
+    "id": "target-writing-01",
+    "workload": "writing",
+    "request": "Write a single sentence for an app banner in 15 to 24 words inclusive. Tell users their upload is paused because they are offline. Reassure them their draft is saved and uploading resumes automatically when they reconnect. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 15,
+    "hi": 24,
+    "rubric": [
+      "The entire banner is one sentence.",
+      "Says the upload has paused because the user is offline.",
+      "Confirms the draft is saved.",
+      "Says the upload resumes automatically on reconnection."
+    ]
+  },
+  {
+    "id": "target-writing-02",
+    "workload": "writing",
+    "request": "Write a handoff for the testing team using exactly two bullet points and no other text. Mention that the checkout fix is on staging. Ask Priya to retest guest checkout by noon Friday and post the result in #checkout. Keep the total between 23 and 32 words, inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 23,
+    "hi": 32,
+    "rubric": [
+      "Contains just two bullet points.",
+      "Says the checkout fix is on staging.",
+      "Asks Priya to retest guest checkout by noon Friday.",
+      "Asks Priya to post the result in #checkout."
+    ]
+  },
+  {
+    "id": "target-writing-03",
+    "workload": "writing",
+    "request": "Draft a short deprecation notice for developers. Explain that /v1/search will stop working on 30 September 2027. Direct readers to /v2/search, tell them to rename the query parameter term to q and reassure them that existing API keys remain valid. Use 32–46 words in total, inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 32,
+    "hi": 46,
+    "rubric": [
+      "Identifies /v1/search and says it stops working on 30 September 2027.",
+      "Directs readers to /v2/search.",
+      "Specifies the parameter change from term to q.",
+      "Confirms that existing API keys remain valid."
+    ]
+  },
+  {
+    "id": "target-writing-04",
+    "workload": "writing",
+    "request": "Write the release notes for our desktop editor as exactly two paragraphs without headings. In the first, explain that version 5.4 restores unsent comments after a crash and that the comments stay private until posted. In the second, tell readers that recovery applies only to local projects and that cloud projects still require manual saving. Use at least 50 and at most 65 words overall. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 50,
+    "hi": 65,
+    "rubric": [
+      "Uses exactly two paragraphs without headings.",
+      "The first paragraph explains that version 5.4 restores unsent comments after a crash.",
+      "The first paragraph states that comments stay private until posted.",
+      "The second paragraph restricts recovery to local projects and says cloud projects still need manual saving."
+    ]
+  },
+  {
+    "id": "target-writing-05",
+    "workload": "writing",
+    "request": "Write an email to volunteers about Saturday's garden cleanup. Give the email a subject line mentioning the new meeting point at the south gate. In the body, explain that the usual entrance is closed for paving, confirm that work still begins at 9 am and ask volunteers to bring gloves because the club has none to lend. Use 65 to 85 words inclusive, counting the subject line and all other text. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 65,
+    "hi": 85,
+    "rubric": [
+      "The subject line identifies the south gate as the new meeting point.",
+      "The body explains that the usual entrance is closed for paving.",
+      "The body confirms Saturday's garden cleanup still starts at 9 am.",
+      "The body asks volunteers to bring gloves and explains that none are available to borrow."
+    ]
+  },
+  {
+    "id": "target-writing-06",
+    "workload": "writing",
+    "request": "Create a temporary sign for library visitors. Say that the ground floor printer is out of service, direct readers to the printer beside the upstairs map room, explain that their existing print credit works there and mention free staff assistance at the front desk. The whole sign must be 34-40 words, inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 34,
+    "hi": 40,
+    "rubric": [
+      "States the ground floor printer is out of service.",
+      "Directs readers to the printer beside the upstairs map room.",
+      "Confirms visitors can use their existing print credit there.",
+      "Mentions free help from staff at the front desk."
+    ]
+  },
+  {
+    "id": "target-writing-07",
+    "workload": "writing",
+    "request": "Write one FAQ entry for a command line tool. Start with a question about previewing a cleanup. In the answer give the exact command `harbor clean --preview`, explain that it lists unused images without deleting them and warn that omitting `--preview` deletes the listed images. Keep the question and answer together within 42 to 58 words inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 42,
+    "hi": 58,
+    "rubric": [
+      "Begins with a question about previewing a cleanup.",
+      "The answer includes the exact command harbor clean --preview.",
+      "The answer explains that preview lists unused images without deleting them.",
+      "The answer warns that removing --preview deletes those images."
+    ]
+  },
+  {
+    "id": "target-writing-08",
+    "workload": "writing",
+    "request": "Write a cafe pickup notice in exactly two sentences. Tell customers that mobile orders now go to the side counter, that they should show their order number and that the main register still takes walk-in orders. Use a total of 24 through 34 words inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 24,
+    "hi": 34,
+    "rubric": [
+      "Consists of exactly two sentences.",
+      "Identifies the side counter as the new mobile order pickup point.",
+      "Tells customers to show their order number.",
+      "Confirms the main register still takes walk-in orders."
+    ]
+  },
+  {
+    "id": "target-writing-09",
+    "workload": "writing",
+    "request": "Write a support reply to a customer who received two confirmation emails for one booking. Explain that our mail service retried a delivery after a delay. Confirm that we checked their account and found one active booking and one payment. Tell them either email will open the same ticket and ask them to contact us if a second payment appears. The reply must contain between 75 and 100 words inclusive. Count each whitespace-separated piece containing at least one letter or number as one word.",
+    "lo": 75,
+    "hi": 100,
+    "rubric": [
+      "Explains that the mail service retried delivery after a delay.",
+      "Confirms an account check found one active booking and one payment.",
+      "Says either email opens the same ticket.",
+      "Asks the customer to get in touch if a second payment appears."
+    ]
+  },
+  {
+    "id": "target-writing-10",
+    "workload": "writing",
+    "request": "Write a commit message for a calendar patch. Use an imperative subject line followed by a blank line and a body. Explain in the body that the old code grouped events by UTC date, that the fix groups events by each viewer's local date and that a regression test covers an event crossing midnight.",
+    "rubric": [
+      "Starts with an imperative subject line separated from the body by a blank line.",
+      "The body describes the old grouping by UTC date.",
+      "The body explains the new grouping by the viewer's local date.",
+      "The body mentions a regression test for an event crossing midnight."
+    ]
+  },
+  {
+    "id": "target-writing-11",
+    "workload": "writing",
+    "request": "Draft a message to the neighborhood book club. Open by thanking Mei for hosting last month. Announce the next meeting at Birch Hall on June 8, remind members to bring a poem to share and end with a question asking who can bring tea.",
+    "rubric": [
+      "Opens by thanking Mei for hosting last month.",
+      "Announces the June 8 meeting at Birch Hall.",
+      "Reminds members to bring a poem to share.",
+      "Ends with a question asking who can bring tea."
+    ]
+  },
+  {
+    "id": "target-writing-12",
+    "workload": "writing",
+    "request": "Write a troubleshooting entry for users who see the error 'Workspace locked'. Use the exact error text as the heading. Explain that another editor session may still be open, ask the reader to close any other sessions before trying again and advise them to contact support if the error persists after the retry.",
+    "rubric": [
+      "Uses Workspace locked as the heading.",
+      "Explains that another editor session may still be open.",
+      "Tells readers to close other sessions before retrying.",
+      "Advises contacting support if the error remains after retrying."
+    ]
+  }
+]

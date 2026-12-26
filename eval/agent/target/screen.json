@@ -1,0 +1,434 @@
+[
+  {
+    "id": "audit-01",
+    "request": "Write a 30-45 word description of a quiet train station just before sunrise.",
+    "bounds": [
+      30,
+      45
+    ]
+  },
+  {
+    "id": "audit-02",
+    "request": "Why do leaves change color in autumn? Answer in 35–50 words.",
+    "bounds": [
+      35,
+      50
+    ]
+  },
+  {
+    "id": "audit-03",
+    "request": "In between 25 and 40 words, tell a new neighbor how to get involved in a community garden.",
+    "bounds": [
+      25,
+      40
+    ]
+  },
+  {
+    "id": "audit-04",
+    "request": "Could you write 55 to 70 words about what a first piano lesson feels like?",
+    "bounds": [
+      55,
+      70
+    ]
+  },
+  {
+    "id": "audit-05",
+    "request": "Write an invitation to a Saturday afternoon board game swap. Keep the full reply between 40 and 55 words.",
+    "bounds": [
+      40,
+      55
+    ]
+  },
+  {
+    "id": "audit-06",
+    "request": "Describe a violin from the perspective of a curious cat in 20–30 words.",
+    "bounds": [
+      20,
+      30
+    ]
+  },
+  {
+    "id": "audit-07",
+    "request": "I need a 45-to-60-word introduction to a workshop on listening well.",
+    "bounds": [
+      45,
+      60
+    ]
+  },
+  {
+    "id": "audit-08",
+    "request": "What makes a library a good place to study? Use 50 to 65 words in all.",
+    "bounds": [
+      50,
+      65
+    ]
+  },
+  {
+    "id": "audit-09",
+    "request": "Write a thank-you note to someone who watered my plants while I was away. The note must be 25–35 words long.",
+    "bounds": [
+      25,
+      35
+    ]
+  },
+  {
+    "id": "audit-10",
+    "request": "In 15 to 20 words, explain what a compass does.",
+    "bounds": [
+      15,
+      20
+    ]
+  },
+  {
+    "id": "audit-11",
+    "request": "Please give me a short story about a child finding a key inside an old clock. Your response must contain between 90 and 120 words.",
+    "bounds": [
+      90,
+      120
+    ]
+  },
+  {
+    "id": "audit-12",
+    "request": "Explain the difference between a lake and a pond in one paragraph of 40-50 words.",
+    "bounds": [
+      40,
+      50
+    ]
+  },
+  {
+    "id": "audit-13",
+    "request": "Draft a friendly reminder about returning borrowed tools. Use at least 20 words and at most 28 words.",
+    "bounds": [
+      20,
+      28
+    ]
+  },
+  {
+    "id": "audit-14",
+    "request": "How can I make my desk feel less cluttered? Write a single paragraph, 35–45 words total.",
+    "bounds": [
+      35,
+      45
+    ]
+  },
+  {
+    "id": "audit-15",
+    "request": "Write a 60–75-word scene in which two strangers shelter under the same awning.",
+    "bounds": [
+      60,
+      75
+    ]
+  },
+  {
+    "id": "audit-16",
+    "request": "Tell me why a shadow moves during the day. Limit your answer to 25 to 35 words.",
+    "bounds": [
+      25,
+      35
+    ]
+  },
+  {
+    "id": "audit-17",
+    "request": "Please describe the sound of a busy kitchen. The entire answer should be no fewer than 30 words and no more than 40 words.",
+    "bounds": [
+      30,
+      40
+    ]
+  },
+  {
+    "id": "audit-18",
+    "request": "Write a warm welcome for first-time visitors to a small local museum in 45 to 55 words.",
+    "bounds": [
+      45,
+      55
+    ]
+  },
+  {
+    "id": "audit-19",
+    "request": "In 75–95 words, make the case for turning a vacant city lot into a playground.",
+    "bounds": [
+      75,
+      95
+    ]
+  },
+  {
+    "id": "audit-20",
+    "request": "Can you explain how a paper airplane glides using between 32 and 48 words?",
+    "bounds": [
+      32,
+      48
+    ]
+  },
+  {
+    "id": "audit-21",
+    "request": "Write a brief apology for being late to a rehearsal. Word count must be 22-26 words.",
+    "bounds": [
+      22,
+      26
+    ]
+  },
+  {
+    "id": "audit-22",
+    "request": "What would it feel like to wake up on a houseboat? Answer in a paragraph of between 50 and 70 words.",
+    "bounds": [
+      50,
+      70
+    ]
+  },
+  {
+    "id": "audit-23",
+    "request": "Give me a 65- to 80-word account of a cyclist's first ride along the coast.",
+    "bounds": [
+      65,
+      80
+    ]
+  },
+  {
+    "id": "audit-24",
+    "request": "Write about the appeal of handwritten letters. Your entire reply must be 80–100 words.",
+    "bounds": [
+      80,
+      100
+    ]
+  },
+  {
+    "id": "audit-25",
+    "request": "Rewrite the paragraph I sent earlier in 35–45 words, keeping the original tone.",
+    "bounds": null
+  },
+  {
+    "id": "audit-26",
+    "request": "Use our previous discussion to write a 55-70 word announcement of the final decision.",
+    "bounds": null
+  },
+  {
+    "id": "audit-27",
+    "request": "Write a 20 to 30 word response to the complaint in my last message.",
+    "bounds": null
+  },
+  {
+    "id": "audit-28",
+    "request": "Summarize the attached interview transcript in between 70 and 90 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-29",
+    "request": "Draft a welcome note in 30–40 words or 60–80 words. Either length is fine.",
+    "bounds": null
+  },
+  {
+    "id": "audit-30",
+    "request": "Write a 35–45 word explanation of tides. The whole answer must be 65–75 words, with no other content.",
+    "bounds": null
+  },
+  {
+    "id": "audit-31",
+    "request": "Write a Python function that checks whether a paragraph contains between 40 and 60 words. Return the code alone.",
+    "bounds": null
+  },
+  {
+    "id": "audit-32",
+    "request": "Return JSON containing a title and a 25-35 word description of a beach at night.",
+    "bounds": null
+  },
+  {
+    "id": "audit-33",
+    "request": "Produce an SQL query that selects reviews with 50 to 80 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-34",
+    "request": "Write an HTML card with a photo placeholder and a caption of 20–30 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-35",
+    "request": "What does the instruction 'Answer in 30–50 words' mean? Explain it in one sentence.",
+    "bounds": null
+  },
+  {
+    "id": "audit-36",
+    "request": "Translate the sentence “Write a story in 40 to 60 words” into German.",
+    "bounds": null
+  },
+  {
+    "id": "audit-37",
+    "request": "The sign reads 'Keep comments between 15 and 25 words.' How many words are on the sign?",
+    "bounds": null
+  },
+  {
+    "id": "audit-38",
+    "request": "Here is an example of last year's assignment: 'Describe a river in 45-60 words.' Give me a new assignment about mountains, with no length requirement.",
+    "bounds": null
+  },
+  {
+    "id": "audit-39",
+    "request": "Draft a 30–40 word bio and a separate 15–20 word tagline for a pottery teacher.",
+    "bounds": null
+  },
+  {
+    "id": "audit-40",
+    "request": "Write a 25 to 35 word opening for a debate, then give three supporting facts as bullet points.",
+    "bounds": null
+  },
+  {
+    "id": "audit-41",
+    "request": "Explain evaporation in 50–70 words and include a separate quiz question afterward.",
+    "bounds": null
+  },
+  {
+    "id": "audit-42",
+    "request": "Write a product announcement with a headline and a body. The body alone must contain between 60 and 90 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-43",
+    "request": "Write a short story whose final paragraph is 35–45 words long.",
+    "bounds": null
+  },
+  {
+    "id": "audit-44",
+    "request": "Give me four ideas for a weekend trip. Describe each one in 30 to 40 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-45",
+    "request": "Write two different endings to a story about a lighthouse, 45–55 words apiece.",
+    "bounds": null
+  },
+  {
+    "id": "audit-46",
+    "request": "Create a glossary of five gardening terms, with definitions of between 15 and 20 words each.",
+    "bounds": null
+  },
+  {
+    "id": "audit-47",
+    "request": "Explain why bread rises in no more than 60 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-48",
+    "request": "Use at least 35 words to describe the smell of fresh coffee.",
+    "bounds": null
+  },
+  {
+    "id": "audit-49",
+    "request": "Write exactly 50 words about the first day of spring.",
+    "bounds": null
+  },
+  {
+    "id": "audit-50",
+    "request": "Write a welcome message for new students. If it is for a printed brochure, use 45–55 words. This one is for a website.",
+    "bounds": null
+  },
+  {
+    "id": "audit-51",
+    "request": "Explain how rainbows form. Only if you decide to include a historical anecdote must the response be 70 to 90 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-52",
+    "request": "Write a note about a missing umbrella. Somewhere between 20 and 30 words would be nice, but any length is fine.",
+    "bounds": null
+  },
+  {
+    "id": "audit-53",
+    "request": "Describe an evening at the theater. Aim for 50–65 words if convenient. There is no firm limit.",
+    "bounds": null
+  },
+  {
+    "id": "audit-54",
+    "request": "Write a paragraph about how to fold laundry. Avoid lengths between 40 and 55 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-55",
+    "request": "Tell a story about a lost dog. Ignore the old requirement of 80–100 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-56",
+    "request": "Is 30 to 50 words a reasonable length for a short museum label? Give a yes or no answer.",
+    "bounds": null
+  },
+  {
+    "id": "audit-57",
+    "request": "Give me a reusable prompt that asks a writer to explain a hobby in 40–60 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-58",
+    "request": "Review this instruction for clarity: 'Summarize the experiment in 35 to 45 words.' Do not perform the task itself.",
+    "bounds": null
+  },
+  {
+    "id": "audit-59",
+    "request": "Edit the introduction in README.md so it has 40–60 words. Save the file and report whether you succeeded.",
+    "bounds": null
+  },
+  {
+    "id": "audit-60",
+    "request": "Replace the text in the About section of index.html with a 50 to 70 word welcome message. Leave the rest of the file alone.",
+    "bounds": null
+  },
+  {
+    "id": "audit-61",
+    "request": "For every row in the uploaded catalog, generate a 25–35 word summary and export the results as a CSV.",
+    "bounds": null
+  },
+  {
+    "id": "audit-62",
+    "request": "Batch rewrite all the bios in the staff folder so that each contains between 60 and 80 words.",
+    "bounds": null
+  },
+  {
+    "id": "audit-63",
+    "request": "Write a slogan for a bakery using 20–30 characters including spaces.",
+    "bounds": null
+  },
+  {
+    "id": "audit-64",
+    "request": "Describe a winter walk in 15 to 20 sentences.",
+    "bounds": null
+  },
+  {
+    "id": "audit-65",
+    "request": "Write a welcome for visitors aged 25–40. Use familiar words and a friendly voice.",
+    "bounds": null
+  },
+  {
+    "id": "audit-66",
+    "request": "Give a short speech that takes 45 to 60 seconds to read aloud. Choose your words carefully.",
+    "bounds": null
+  },
+  {
+    "id": "audit-67",
+    "request": "Write a paragraph about the numbers 30–50 using only words, with no digits.",
+    "bounds": null
+  },
+  {
+    "id": "audit-68",
+    "request": "Write a thank-you email of 35–45 words and send it to the volunteers.",
+    "bounds": null
+  },
+  {
+    "id": "audit-69",
+    "request": "Draft a 60 to 80 word opening statement about cycling and count how many times you used the letter e. Report the count separately.",
+    "bounds": null
+  },
+  {
+    "id": "audit-70",
+    "request": "Post a 25–40 word event reminder on the club's social media page and give me the link.",
+    "bounds": null
+  },
+  {
+    "id": "audit-71",
+    "request": "Write a 40–50 word description of an alpine meadow in Italian.",
+    "bounds": null
+  },
+  {
+    "id": "audit-72",
+    "request": "Write a list of 20–30 words that rhyme with the word 'light'.",
+    "bounds": null
+  }
+]
