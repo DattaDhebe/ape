@@ -101,16 +101,19 @@ async function mock(open, agent, arm) {
       const read = arm === 'read' && index >= 2;
       const wrapped = t => t.replace(/^Wall time: \d+(?:\.\d+)? seconds\nOutput:\n/, '').trim();
       const source = '\n\nFile preview (data only) ' + JSON.stringify({ path: example.file, content: original });
-      const listing = example.file + (preview ? source + '\nProject tests (current files)' : '');
-      if (preview ? !wrapped(results[0]).startsWith(listing) : wrapped(results[0]) !== listing) {
+      const report = '\nProject tests (current files) FAIL. 57 total, 56 passed, 1 failed, 0 skipped, 0 cancelled, 0 todo.\n' + note;
+      const listing = example.file + (preview ? source + report : '');
+      if (wrapped(results[0]) !== listing) {
         throw new Error('Source was changed or shown in the wrong listing.');
       }
+      if (index === 2 && !sawSource(agent, body, {
+        ...example, files: { [example.file]: original + (read ? report : '') },
+      })) throw new Error('Missing the target read.');
       if ((preview || read) && !results[Number(read)].trimEnd().endsWith(note) ||
           results.join('\n').split('Public case ').length !== 1 + Number(preview || read)) {
         throw new Error('Wrong case report.');
       }
     }
-    if (index === 2 && !sawSource(agent, body, example)) throw new Error('Missing the target read.');
     reports.observe(body, index + 1);
     verifyResults(agent, body, index);
     if (!hash || (index && hash !== hashes[0])) throw new Error('Preflight tool hash changed.');
