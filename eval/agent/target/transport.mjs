@@ -12,8 +12,12 @@ import length from '../../../docs/length/total.js';
 
 // Only the trusted local assistant role may receive a numeric reminder.
 // All project and task messages retain their native ordering and text.
-export function addCue(agent, body, request) {
-  const cue = length.cue(request);
+export const fixedCue = 'When the user sets a word range for your whole reply, plan for the upper half of that range. ' +
+  'Allow around 15 words per sentence unless the requested structure calls for a different pace. ' +
+  'Develop the facts supplied, keep every constraint, and quietly count and adjust before sending.';
+
+export function addCue(agent, body, request, fixed = false) {
+  const cue = fixed ? fixedCue : length.cue(request);
   if (!cue) return false;
   const codex = agent === 'codex';
   const candidates = codex ? [body] : body.system;
@@ -51,7 +55,7 @@ export async function execute({ open, endpoint, agent, arm, item, plan, onCharge
   if (!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(endpoint)) throw new Error('Only local inference is supported.');
   const calls = [];
   let refused = false, problem;
-  if (!['baseline', 'short', 'target'].includes(arm)) throw Error('Unexpected condition.');
+  if (!['baseline', 'short', 'target', 'fixed'].includes(arm)) throw Error('Unexpected condition.');
   const active = arm === 'baseline' ? 'baseline' : 'optimized';
   const result = await launch({ open, item, arm: active, agent }, run => bridge({
     agent, model: plan.runtime.model, limit: 1, run,
@@ -60,7 +64,7 @@ export async function execute({ open, endpoint, agent, arm, item, plan, onCharge
     const { body, hash } = prepare(agent, active, item, packet, plan);
     if (plan.toolHashes[agent] && hash !== plan.toolHashes[agent]) throw Error('Client settings changed.');
     const matched = initial(agent, body, item);
-    const changed = arm === 'target' && addCue(agent, body, item.request);
+    const changed = (arm === 'target' || arm === 'fixed') && addCue(agent, body, item.request, arm === 'fixed');
     if (matched !== initial(agent, body, item)) throw Error('Changed request or configuration.');
     firstInput(matched, changed);
     if (practice) return reject();

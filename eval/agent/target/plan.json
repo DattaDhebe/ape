@@ -1,0 +1,469 @@
+{
+  "question": "Do word-count reminders improve first-draft accuracy enough to reduce cost per correct answer, compared with ordinary client instructions and a short APE role alone?",
+  "scope": "Independent self-contained single-turn requests, including JavaScript function repairs with executable tests. Local read-only native clients with no user account, tools or file access at inference. Separate this from full project edits and ordinary APE setup. One client version per agent and one model throughout. No answer cleanup or retries.",
+  "selection": "Freeze a new detector and a new 24-task panel and independent screen at each stage. The earlier screens became development examples after measurement. The first two detectors selected zero and one eligible requests on their respective task panels and have no inference study. No earlier panel used for inference. Measure only the final frozen detector on all 24 heldout.json requests including misses. It matched 2 of 9 ranges and did not trigger on 15 other tasks. Its separate final screen has three false positives so the numeric reminder is already disqualified for automatic use. Evaluate a fixed conditional reminder as a separate control. No task label, reference solution, rubric, review or expected answer is available to either reminder.",
+  "arms": "Baseline uses native defaults. Short loads APE's existing concise role from a local file via native CLI settings. Fixed is Short with a constant instruction about drafting within a range. Target is Short with a cue containing the lower bound, upper bound and a target three quarters of the way up the range, only on a detector match. The two additions apply only to the trusted local role before sending to Ollama. Preserve project instructions, native request text and other model inputs. Compare each setup with Baseline, and Fixed and Target with Short to isolate the reminders. Check each opening outside the role and known clean Claude Git status reminder. Same clean synthetic Git state, role file location, tool fingerprint and reasoning settings for each pair. Fresh home and project at the same path per trial.",
+  "schedule": "384 sessions in 16 blocks. Four repairs, four extractions, four classifications, twelve writing tasks (nine have an inclusive word range). Interleave workloads and reverse task order in round two. Alternate client order, reverse the four setups for the second client. Start each block cold, use a single model slot, then allow cache reads within that block. No warm-up calls. Every delivery needs a complete charge or one unknown charge. A metered failure counts as failed. Unmetered attempts fail with an unknown cost and the remaining tasks continue cold. Retry only startup timeouts before the first session in a cache segment. Resume only on complete matched groups. Check both agents with and without a selected cue against a rejecting provider before collection.",
+  "grading": "Bare complete solve function passing all eight executable cases per request with original input preserved. Exact typed JSON object with unique keys and no extra text or the exact case-sensitive label after trimming. Three independent blind AI reviewers judge each distinct writing response on four explicit criteria. Require at least two votes per criterion and a nonempty response. Require the inclusive word range when specified. Count whitespace-separated pieces containing a Unicode letter or number. Report length compliance separately from full passes. One attempt per task, first and eventual accuracy identical.",
+  "price": "Illustrative USD prices per million tokens including failed calls, cache reads and writes, input and output exactly once. Reprice cache reads and writes at full input price as a sensitivity check. Setup over 200 uses, tools, and other optimizer charges cost zero. No bills from local Ollama. Exclude hardware, electricity and grading. Never count an unknown charge as zero. Cost per success equals all spend over correct deliveries. Undefined for missing usage or zero successes. Savings equal one minus the ratio of the new cost per success to that of the comparison setup.",
+  "decision": "Report matched first passes gained and lost by client and workload, for each round and pooled. Require at least 30% savings at both prices (50% stretch) for each agent and workload in both rounds and combined with no loss of a previous pass. Inconclusive for opposite cost directions, undefined comparisons or an unmetered attempt in the relevant client and round. A detector false activation prevents rollout. No pooled result overrides workload failures. Keep existing behavior on failures. Never publish private responses, ledgers or reviewer notes.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "a7536e87cb7bf6fd2486dd5f5cb6e5e7401d0610ab1cdb16cd3d18caa21abfe2",
+    "claude": "edda758ea6542707d6f9ca543a2b44f4769128a7cdced1896bad72443c21b6b7"
+  },
+  "context": 12288,
+  "limit": 1,
+  "output": 768,
+  "temperature": 0,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "repeats": 2,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "setup": {
+    "baseline": 0,
+    "short": 0,
+    "fixed": 0,
+    "target": 0
+  },
+  "screens": [
+    {
+      "name": "screen",
+      "panel": "tasks",
+      "audit": {
+        "eligible": 24,
+        "controls": 48,
+        "matched": [
+          "audit-09",
+          "audit-18"
+        ],
+        "missed": [
+          "audit-01",
+          "audit-02",
+          "audit-03",
+          "audit-04",
+          "audit-05",
+          "audit-06",
+          "audit-07",
+          "audit-08",
+          "audit-10",
+          "audit-11",
+          "audit-12",
+          "audit-13",
+          "audit-14",
+          "audit-15",
+          "audit-16",
+          "audit-17",
+          "audit-19",
+          "audit-20",
+          "audit-21",
+          "audit-22",
+          "audit-23",
+          "audit-24"
+        ],
+        "incorrect": [],
+        "extra": [
+          "audit-69",
+          "audit-71"
+        ]
+      },
+      "selection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [],
+        "missed": [
+          "target-writing-01",
+          "target-writing-02",
+          "target-writing-03",
+          "target-writing-04",
+          "target-writing-05",
+          "target-writing-06",
+          "target-writing-07",
+          "target-writing-08",
+          "target-writing-09"
+        ],
+        "incorrect": [],
+        "extra": []
+      },
+      "previous": {
+        "eligible": 24,
+        "controls": 48,
+        "matched": [
+          "audit-01",
+          "audit-04",
+          "audit-06",
+          "audit-09",
+          "audit-10",
+          "audit-12",
+          "audit-14",
+          "audit-15",
+          "audit-18",
+          "audit-20"
+        ],
+        "missed": [
+          "audit-02",
+          "audit-03",
+          "audit-05",
+          "audit-07",
+          "audit-08",
+          "audit-11",
+          "audit-13",
+          "audit-16",
+          "audit-17",
+          "audit-19",
+          "audit-21",
+          "audit-22",
+          "audit-23",
+          "audit-24"
+        ],
+        "incorrect": [],
+        "extra": [
+          "audit-27",
+          "audit-69",
+          "audit-71"
+        ]
+      },
+      "previousSelection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [],
+        "missed": [
+          "target-writing-01",
+          "target-writing-02",
+          "target-writing-03",
+          "target-writing-04",
+          "target-writing-05",
+          "target-writing-06",
+          "target-writing-07",
+          "target-writing-08",
+          "target-writing-09"
+        ],
+        "incorrect": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "validation",
+      "panel": "panel",
+      "audit": {
+        "eligible": 32,
+        "controls": 64,
+        "matched": [
+          "check-12",
+          "check-34",
+          "check-40",
+          "check-45",
+          "check-46",
+          "check-47",
+          "check-56",
+          "check-57",
+          "check-59",
+          "check-61",
+          "check-70",
+          "check-75",
+          "check-79",
+          "check-92"
+        ],
+        "missed": [
+          "check-02",
+          "check-04",
+          "check-06",
+          "check-19",
+          "check-25",
+          "check-43",
+          "check-55",
+          "check-58",
+          "check-63",
+          "check-73",
+          "check-76",
+          "check-77",
+          "check-78",
+          "check-81",
+          "check-83",
+          "check-86",
+          "check-91",
+          "check-93"
+        ],
+        "incorrect": [],
+        "extra": []
+      },
+      "selection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [
+          "panel-writing-08"
+        ],
+        "missed": [
+          "panel-writing-01",
+          "panel-writing-02",
+          "panel-writing-03",
+          "panel-writing-04",
+          "panel-writing-05",
+          "panel-writing-06",
+          "panel-writing-07",
+          "panel-writing-09"
+        ],
+        "incorrect": [],
+        "extra": []
+      },
+      "previous": {
+        "eligible": 32,
+        "controls": 64,
+        "matched": [
+          "check-34",
+          "check-40",
+          "check-46",
+          "check-56",
+          "check-70",
+          "check-75",
+          "check-78",
+          "check-81"
+        ],
+        "missed": [
+          "check-02",
+          "check-04",
+          "check-06",
+          "check-12",
+          "check-19",
+          "check-25",
+          "check-43",
+          "check-45",
+          "check-47",
+          "check-55",
+          "check-57",
+          "check-58",
+          "check-59",
+          "check-61",
+          "check-63",
+          "check-73",
+          "check-76",
+          "check-77",
+          "check-79",
+          "check-83",
+          "check-86",
+          "check-91",
+          "check-92",
+          "check-93"
+        ],
+        "incorrect": [],
+        "extra": []
+      },
+      "previousSelection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [],
+        "missed": [
+          "panel-writing-01",
+          "panel-writing-02",
+          "panel-writing-03",
+          "panel-writing-04",
+          "panel-writing-05",
+          "panel-writing-06",
+          "panel-writing-07",
+          "panel-writing-08",
+          "panel-writing-09"
+        ],
+        "incorrect": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "blind",
+      "panel": "heldout",
+      "audit": {
+        "eligible": 32,
+        "controls": 64,
+        "matched": [
+          "blind-01",
+          "blind-06",
+          "blind-12",
+          "blind-13",
+          "blind-16",
+          "blind-24",
+          "blind-34",
+          "blind-36",
+          "blind-39",
+          "blind-46",
+          "blind-48",
+          "blind-51",
+          "blind-55",
+          "blind-58",
+          "blind-59",
+          "blind-65",
+          "blind-70",
+          "blind-71",
+          "blind-72",
+          "blind-87"
+        ],
+        "missed": [
+          "blind-10",
+          "blind-19",
+          "blind-20",
+          "blind-30",
+          "blind-50",
+          "blind-52",
+          "blind-60",
+          "blind-67",
+          "blind-73",
+          "blind-78",
+          "blind-79",
+          "blind-93"
+        ],
+        "incorrect": [],
+        "extra": [
+          "blind-07",
+          "blind-62",
+          "blind-64"
+        ]
+      },
+      "selection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [
+          "heldout-writing-08",
+          "heldout-writing-09"
+        ],
+        "missed": [
+          "heldout-writing-01",
+          "heldout-writing-02",
+          "heldout-writing-03",
+          "heldout-writing-04",
+          "heldout-writing-05",
+          "heldout-writing-06",
+          "heldout-writing-07"
+        ],
+        "incorrect": [],
+        "extra": []
+      },
+      "previous": {
+        "eligible": 32,
+        "controls": 64,
+        "matched": [
+          "blind-01",
+          "blind-12",
+          "blind-13",
+          "blind-19",
+          "blind-36",
+          "blind-46",
+          "blind-48",
+          "blind-51",
+          "blind-58",
+          "blind-65",
+          "blind-71"
+        ],
+        "missed": [
+          "blind-06",
+          "blind-10",
+          "blind-16",
+          "blind-20",
+          "blind-24",
+          "blind-30",
+          "blind-34",
+          "blind-39",
+          "blind-50",
+          "blind-52",
+          "blind-55",
+          "blind-59",
+          "blind-60",
+          "blind-67",
+          "blind-70",
+          "blind-72",
+          "blind-73",
+          "blind-78",
+          "blind-79",
+          "blind-87",
+          "blind-93"
+        ],
+        "incorrect": [],
+        "extra": [
+          "blind-07",
+          "blind-09",
+          "blind-11",
+          "blind-32",
+          "blind-89"
+        ]
+      },
+      "previousSelection": {
+        "eligible": 9,
+        "controls": 15,
+        "matched": [
+          "heldout-writing-03",
+          "heldout-writing-09"
+        ],
+        "missed": [
+          "heldout-writing-01",
+          "heldout-writing-02",
+          "heldout-writing-04",
+          "heldout-writing-05",
+          "heldout-writing-06",
+          "heldout-writing-07",
+          "heldout-writing-08"
+        ],
+        "incorrect": [],
+        "extra": []
+      }
+    }
+  ],
+  "sources": {
+    "screen.json": "cdfbba2bd0a94ad579571b4ceb6a34f0ac086093f6e1d535615e16e0f8fb5617",
+    "tasks.json": "ee03a8c6c93504fbd098b4653a80f2934e120cb535e7438d42633a1ed3196727",
+    "validation.json": "c4da2151beef613696ce2e2f8197997044303d40c0e85a7903229425053b06c5",
+    "panel.json": "514b37ee3aeec3c953e520b181e52a5a1bcb3ce23c1f1fe599c684052c921d14",
+    "blind.json": "f3e1f795f1a522ce61431a163a7845c0082b1086f84cb5679dff9ee398379a32",
+    "heldout.json": "42667a50c0f1c20ab944988b34c74860594b2a67ca28a314a923f24f794c0116",
+    "run.mjs": "9029ed97b8f1b4775c8246085fa76f79f9e0156a17103df64dc4e022f66d1dd7",
+    "probe.mjs": "774ecf1a9a096cdcf95f2bf7cc2a63ae18b5d4996ebb37b9da6ff31bf6d414ec",
+    "transport.mjs": "079f0864b049209c2bdabf833321e9ae76b5df42b1048a734b82281e65bcccbf",
+    "evidence.mjs": "50bd009d8a97952f3c5cb75e809dfbc31645608f72e0e30b5429f33b288e18f0",
+    "../concise/client.mjs": "64c4b26eeacee07ec18df093fbb2a3b27123beeb344fae4df2ecd523b39f8cd5",
+    "../concise/transport.mjs": "641d2d3934a7b9cb3d042947a5f85c1b288837f32dfecd4fc0695c2b98bad2c1",
+    "../../../profiles/draft-target.mjs": "92cabaa6fcee2c393cfb56a42571df519c120bafb1b258294a6f8aa483697fb8",
+    "../../../profiles/total-words.mjs": "1c0aa4df7c6e5c91fb75f6c30fc2b80525c6144b3c8a1f657cf42d011a024a15",
+    "../../../profiles/word-budget.mjs": "f4afc1d688b32ed5f24a641dfba8b78b5bbcd269c887747523fca2c093714a1f",
+    "../../../docs/length/total.js": "b4c2a85673cbd101629d8591938aad0d90a2b9aaf18163b887a7e4b984cb755c",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../status/policy.mjs": "f741c389fd98f48b4ca64914079135ceddb1a89ee6ed009cb0178d94a177654b",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../folders/content.mjs": "c291df287ae8a0a137eb1c2bf17315aa401dd0334800bafd3c1b2745e17fb62f",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/concise.mjs": "4f6d53e86e95c8bc7bebe3997e586844bea3c810b183ae16f7f76fdb397ad972",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/word-range.mjs": "afd1a2f6b4656a869290618243da2769b69f602eb5a973321ce22d888bbb1f0e"
+  }
+}
