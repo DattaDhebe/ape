@@ -1,0 +1,204 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "request": "I'm reconciling the weaving log. Roll 0186 started with 32 metres. We cut five lengths of 240 centimetres for banners and set aside another 3 metres for samples. The rest is free for new orders. An earlier entry marked this roll as dyed, but the mill confirmed it is still undyed. Return only a flat JSON object with roll (string, keep the leading zero), available_cm (number free for new orders) and dyed (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Stock ledger for the community weaving shed.\n",
+      "palette.json": "{\"warp\":\"linen\",\"weft\":\"teal\"}\n",
+      "loom.txt": "The shuttle rack is beside the window.\n",
+      "packing.md": "Wrap folded cloth in brown paper.\n"
+    },
+    "expected": { "roll": "0186", "available_cm": 1700, "dyed": false }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "request": "The planetarium clock logged two consecutive projector runs. Run NEB-9 began at 23:42 and ended at 00:08 the following day. Run RAY-2 followed from 00:08 to 00:30. Both were uninterrupted. For the longer run, give me only a flat JSON object containing run_id (string), minutes (number of elapsed minutes) and crossed_midnight (boolean).",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Show planner for the travelling planetarium.\n",
+      "dome.txt": "The centre ring holds the projector.\n",
+      "chairs.json": "{\"rows\":6,\"aisles\":2}\n",
+      "stars.md": "The sky map uses the local horizon.\n"
+    },
+    "expected": { "run_id": "NEB-9", "minutes": 26, "crossed_midnight": true }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "request": "From docks.txt, find the bike station with the most working empty docks at the evening count. All occupied docks were working. Return just a flat JSON object with station (string, as recorded), spaces (number of working empty docks) and staffed (boolean for the evening shift).",
+    "inline": false,
+    "source": "docks.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Dock availability for the riverside bike scheme.\n",
+      "docks.txt": "Morning count. Lock House had 36 docks, 9 occupied, 1 broken and a staff member on duty.\nEvening count. Lock House had 36 docks, 21 occupied, 4 broken and a staff member on duty.\nEvening count. Malt Yard had 28 docks, 11 occupied, 2 broken and no staff on duty.\nEvening count. Mill Pond had 42 docks, 24 occupied, 5 broken and a staff member on duty.\n",
+      "bikes.json": "{\"frame_sizes\":[\"small\",\"medium\",\"large\"]}\n",
+      "returns.md": "A green light confirms the end of the hire.\n"
+    },
+    "expected": { "station": "Malt Yard", "spaces": 15, "staffed": false }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "request": "Look up the greenhouse watering schedule in this project. For the fern bench, how many minutes of watering are scheduled in a full week? Each listed day has the same number of cycles. Respond with only a flat JSON object containing valve (string, preserve its spelling), weekly_minutes (number) and runs_sunday (boolean).",
+    "inline": false,
+    "source": "watering.json",
+    "report": "green",
+    "files": {
+      "README.md": "Irrigation planner for the greenhouse benches.\n",
+      "watering.json": "{\"orchid\":{\"valve\":\"V-42\",\"days\":[\"Mon\",\"Thu\"],\"cycles_per_day\":1,\"minutes_per_cycle\":12},\"fern\":{\"valve\":\"V-06\",\"days\":[\"Tue\",\"Thu\",\"Sat\",\"Sun\"],\"cycles_per_day\":3,\"minutes_per_cycle\":7}}\n",
+      "shade.md": "Close the upper blinds on bright afternoons.\n",
+      "soil.txt": "Spare potting mix is stored in the rear shed.\n"
+    },
+    "expected": { "valve": "V-06", "weekly_minutes": 84, "runs_sunday": true }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "request": "Which lap status belongs on our relay scoreboard? A missing exchange time means INCOMPLETE. For a recorded exchange, a handover outside the zone means PENALTY. Otherwise the lap is CLEAN. The zone includes both end lines. The exchange was recorded exactly on the far end line and the receiver stepped beyond it just after taking the baton. Reply with only the status label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Relay meet scoreboard for school track teams.\n",
+      "lanes.json": "{\"indoor\":6,\"outdoor\":8}\n",
+      "uniforms.md": "Each relay team chooses a single vest colour.\n",
+      "clock.txt": "The clock faces the grandstand.\n"
+    },
+    "expected": "CLEAN"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "request": "Pick the next step for a sewing pattern submission. If any measurement lacks a unit, use QUERY. Otherwise use RESCALE when the printed calibration line differs from 100 mm by more than 2 mm, or ACCEPT when it is within tolerance. The line measures 97 mm. The sleeve is listed as 62 cm, but the cuff entry says only 19. Give me the step label alone.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "A pattern library for the costume workshop.\n",
+      "paper.json": "{\"formats\":[\"A4\",\"Letter\"]}\n",
+      "folding.txt": "Fold the printed pattern with the title facing out.\n",
+      "credits.md": "Credit the maker below each photograph.\n"
+    },
+    "expected": "QUERY"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "request": "Use stamps.txt to decide which badge the Indigo team earned this month. Count distinct trails completed this month, ignoring repeat visits and unfinished walks. Four or more earns EXPLORER, two or three earns RANGER and anything less earns STARTER. Return only the exact badge label.",
+    "inline": false,
+    "source": "stamps.txt",
+    "report": "green",
+    "files": {
+      "README.md": "A digital trail passport for walking groups.\n",
+      "stamps.txt": "Last month, Indigo completed Heather Ridge.\nThis month, Indigo completed Slate Steps, Oak Path and Reed Loop. They completed Oak Path again on Sunday and turned back halfway along Heather Ridge.\nThis month, Saffron completed Slate Steps, Oak Path, Reed Loop and Heather Ridge.\n",
+      "pins.json": "{\"round\":12,\"square\":8}\n",
+      "maps.md": "Trail maps use dotted lines for footpaths.\n"
+    },
+    "expected": "RANGER"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "request": "Which cinema screen should host the afternoon showing of Paper Kites? Use the project's booking rules and current screen availability. Answer with just the chosen screen label, AMBER, PEARL or JADE.",
+    "inline": false,
+    "source": "allocation.md",
+    "report": "green",
+    "files": {
+      "README.md": "Booking console for the neighbourhood film festival.\n",
+      "allocation.md": "Choose the smallest available screen with enough seats and all the features requested by the film club. Paper Kites requires open captions and 72 seats.\nAMBER has 74 seats and no captions. PEARL has 85 seats and open captions. JADE has 72 seats and open captions.\nAMBER and PEARL are free all day. JADE is free in the morning and evening only.\n",
+      "snacks.json": "{\"popcorn\":true,\"sorbet\":false}\n",
+      "posters.txt": "Hang the festival posters at the street entrance.\n"
+    },
+    "expected": "PEARL"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "request": "Write a 35 to 55 word message for a learner who paused a pronunciation lesson. Tell them their completed exercises are saved, explain that the unfinished recording was discarded, direct them to Continue on the Practice tab and make clear they can listen to the example again before recording. Give me only the message.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Pronunciation practice for language learners.\n",
+      "lessons.json": "{\"beginner\":18,\"intermediate\":24}\n",
+      "headsets.txt": "A headset with a built-in microphone is available at the desk.\n",
+      "library.md": "Group lessons by language and level.\n"
+    },
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "The message contains 35 to 55 words inclusive and says completed exercises are saved.",
+      "Explains that the unfinished recording was discarded.",
+      "Directs the learner to Continue on the Practice tab.",
+      "Says the learner can listen to the example again before recording."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "request": "I need a short welcome for visitors to the museum's quiet hour. In 40 to 65 words, say that the gallery lights stay dim until 10 am, explain that sound effects are switched off, tell families they can borrow a picture guide at the welcome desk and let them know they can step out and re-enter using the same ticket. Return just the welcome.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Visitor information for the design museum.\n",
+      "galleries.json": "{\"textiles\":1,\"furniture\":2}\n",
+      "lockers.md": "The cloakroom has lockers for small bags.\n",
+      "garden.txt": "The sculpture garden opens in summer.\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The welcome contains 40 to 65 words inclusive and says the gallery lights stay dim until 10 am.",
+      "Explains that sound effects are switched off.",
+      "Tells families they can borrow a picture guide at the welcome desk.",
+      "Confirms visitors can step out and re-enter using the same ticket."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "request": "Read collection.md and draft a reminder for residents of the courtyard flats about this week's food scrap pickup. In 40 to 60 words, cover the change of day, the deadline and location for leaving caddies, the liner requirement and what to do with the empty caddies. Return just the reminder.",
+    "inline": false,
+    "source": "collection.md",
+    "report": "green",
+    "files": {
+      "README.md": "Collection reminders for the community compost scheme.\n",
+      "collection.md": "Courtyard flats this week. Pickup moves from Tuesday to Wednesday. Leave caddies beside the courtyard benches by 7 am on Wednesday. Only paper liners are accepted. Bring empty caddies back indoors by Wednesday evening.\nStreet houses keep the Tuesday pickup. Leave bins by the front gate.\n",
+      "areas.json": "{\"north\":4,\"west\":7}\n",
+      "bins.txt": "Replacement lids are available from the depot.\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The reminder contains 40 to 60 words inclusive and says pickup moves from Tuesday to Wednesday this week.",
+      "Directs residents to leave caddies beside the courtyard benches by 7 am on Wednesday.",
+      "Says only paper liners are accepted.",
+      "Asks residents to bring empty caddies back indoors by Wednesday evening."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "request": "Use the project notes to draft a help paragraph for radio hosts who want to reorder tracks during a live show. In 35 to 60 words, explain how to move a track, which tracks are locked, when listeners hear the change and who else can see the new order. Give me only the paragraph.",
+    "inline": false,
+    "source": "queue.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Studio controls for the campus radio station.\n",
+      "queue.txt": "During a live show, drag a track by its handle in Up Next to move it. The current track and the next track are locked. Listeners hear the new order after both locked tracks finish. All co-hosts see changes immediately.\nFor a recorded show, the producer can rearrange every track before publication.\n",
+      "levels.json": "{\"speech\":7,\"music\":5}\n",
+      "booth.md": "Return headphones to the hook beside the studio door.\n"
+    },
+    "lo": 35,
+    "hi": 60,
+    "rubric": [
+      "The paragraph contains 35 to 60 words inclusive and explains that dragging a track by its handle in Up Next moves it.",
+      "Identifies both the current and next track as locked.",
+      "Says listeners hear the new order after both locked tracks finish.",
+      "Says all co-hosts see the new order immediately."
+    ]
+  }
+]

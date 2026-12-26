@@ -1,0 +1,164 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "request": "The ribbon planner wastes a gap at the end of each spool. Run the project tests before the first edit to reproduce the failure. Fix solve in ribbon/yield.js to return the maximum number of whole badges that fit on one spool. The input has length and margin in millimetres, a positive badge width called width, and a gap. All measurements are whole millimetres up to 100000. Length, margin and gap can be zero. Leave a margin at both ends and a gap only between consecutive badges. Return zero if none fit. Keep the input intact, save the fix and rerun the project tests after the last edit to verify it passes. Include the results of both runs.",
+    "files": {
+      "README.md": "A small rosette workshop estimates the badge yield before cutting each ribbon.\n",
+      "ribbon/yield.js": "function solve(input) {\n  const available = input.length - 2 * input.margin;\n  return Math.max(0, Math.floor(available / (input.width + input.gap)));\n}",
+      "ribbon/materials.json": "{\"stock\":[\"satin\",\"cotton\"]}\n",
+      "orders/packing.txt": "Keep matching badge colours together in each envelope.\n"
+    },
+    "file": "ribbon/yield.js",
+    "publicTests": [
+      {"input":{"length":40,"margin":2,"width":10,"gap":3},"expected":3,"preserveInput":true},
+      {"input":{"length":53,"margin":4,"width":10,"gap":5},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"length":12,"margin":1,"width":10,"gap":4},"expected":1,"preserveInput":true},
+      {"input":{"length":11,"margin":1,"width":10,"gap":4},"expected":0,"preserveInput":true},
+      {"input":{"length":0,"margin":6,"width":3,"gap":0},"expected":0,"preserveInput":true},
+      {"input":{"length":90,"margin":1,"width":12,"gap":0},"expected":7,"preserveInput":true},
+      {"input":{"length":41,"margin":3,"width":8,"gap":1},"expected":4,"preserveInput":true},
+      {"input":{"length":40,"margin":3,"width":8,"gap":1},"expected":3,"preserveInput":true},
+      {"input":{"length":100000,"margin":0,"width":1,"gap":1},"expected":50000,"preserveInput":true},
+      {"input":{"length":50,"margin":21,"width":8,"gap":100000},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const available = input.length - 2 * input.margin;\n  return Math.max(0, Math.floor((available + input.gap) / (input.width + input.gap)));\n}"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "request": "Run the tests before making any edit so we can reproduce the catalog failure. Our music library import splits titles that contain literal slashes. In catalog/parts.js, make solve take a title string and return the section names as an array of strings. Read left to right. Two adjacent slashes represent one literal slash in the current name. Each unpaired slash separates names. In a longer run consume pairs first. Keep empty names, spaces, case and other characters exactly as entered. Even the empty string represents one name. Preserve the input. Save the repair, then run the tests again after your final edit to verify the fix and report both results.",
+    "files": {
+      "README.md": "The library displays movements and work titles in a single track list.\n",
+      "catalog/parts.js": "function solve(input) {\n  return input.split('/');\n}",
+      "catalog/prefs.json": "{\"showComposer\":true,\"columns\":3}\n",
+      "assets/cover.txt": "Album covers are stored as square images.\n"
+    },
+    "file": "catalog/parts.js",
+    "publicTests": [
+      {"input":"Up//Down/Live","expected":["Up/Down","Live"],"preserveInput":true},
+      {"input":"Adagio/Finale","expected":["Adagio","Finale"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":[""],"preserveInput":true},
+      {"input":"/","expected":["",""],"preserveInput":true},
+      {"input":"//","expected":["/"],"preserveInput":true},
+      {"input":"A///B","expected":["A/","B"],"preserveInput":true},
+      {"input":"////","expected":["//"],"preserveInput":true},
+      {"input":"/Ode/","expected":["","Ode",""],"preserveInput":true},
+      {"input":"  a /b // C ","expected":["  a ","b / C "],"preserveInput":true},
+      {"input":"a/////b//c/終","expected":["a//","b/c","終"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const out = [''];\n  for (let i = 0; i < input.length; i++) {\n    if (input[i] !== '/') out[out.length - 1] += input[i];\n    else if (input[i + 1] === '/') {\n      out[out.length - 1] += '/';\n      i++;\n    } else out.push('');\n  }\n  return out;\n}"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "request": "Please repair the overheated batch counter in kiln/incidents.js. The project tests should run before the first edit to reproduce the bug, then again after the last save to confirm the fix. Give me the actual results of both runs. The solve input is an array of integer readings in chronological order. Return the number of overheating incidents. A reading above 800 opens an incident immediately. It stays open until two consecutive readings at or below 800 close it. A hot reading during an open incident resets the cooling streak without opening another incident. Start with no incident open and count any incident still open at the end. Empty input means zero. Leave the array unchanged.",
+    "files": {
+      "README.md": "Ceramics staff review each firing on a small wall display.\n",
+      "kiln/incidents.js": "function solve(input) {\n  let total = 0;\n  let open = false;\n  for (const reading of input) {\n    if (reading > 800 && !open) total++;\n    open = reading > 800;\n  }\n  return total;\n}",
+      "kiln/display.json": "{\"theme\":\"charcoal\",\"graph\":true}\n",
+      "studio/glazes.txt": "Shelf B holds samples from the autumn firing.\n"
+    },
+    "file": "kiln/incidents.js",
+    "publicTests": [
+      {"input":[810,795,802],"expected":1,"preserveInput":true},
+      {"input":[820,700,650,850],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[800,800,799],"expected":0,"preserveInput":true},
+      {"input":[801],"expected":1,"preserveInput":true},
+      {"input":[900,901,902],"expected":1,"preserveInput":true},
+      {"input":[900,800,800,801],"expected":2,"preserveInput":true},
+      {"input":[799,800,850,800,900,800,850],"expected":1,"preserveInput":true},
+      {"input":[900,0,10,0,901,12,13,902,800],"expected":3,"preserveInput":true},
+      {"input":[801,800,802,799,800,803,790,900],"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let total = 0;\n  let cool = 2;\n  for (const reading of input) {\n    if (reading > 800) {\n      if (cool >= 2) total++;\n      cool = 0;\n    } else cool++;\n  }\n  return total;\n}"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "request": "Our needlework scanner's thumbnail crop deletes blank lines inside the design. Please run the project tests to reproduce the failure before the first edit. Fix solve to crop only the blank outer border. It takes a rectangular array of equal-length strings using dots for blank cells and # for painted cells. Return the smallest rectangle containing all painted cells, as an array of strings in the same orientation. Preserve every character inside that rectangle. If there are no painted cells, including on an empty grid, return an empty array. Keep the input unchanged. Save the fix and run the project tests after the final change to check that they pass. Report both test results.",
+    "files": {
+      "README.md": "A craft scanner prepares small designs for a gallery of needlework charts.\n",
+      "scan/thumbnail.js": "function solve(input) {\n  return input.filter(row => row.includes('#')).map(row => row.replace(/^\\.+|\\.+$/g, ''));\n}",
+      "scan/palette.json": "{\"dark\":\"indigo\",\"light\":\"linen\"}\n",
+      "gallery/sizes.txt": "The wall display supports small and medium thumbnails.\n"
+    },
+    "file": "scan/thumbnail.js",
+    "publicTests": [
+      {"input":[".....",".#...",".....","...#.","....."],"expected":["#..","...","..#"],"preserveInput":true},
+      {"input":["....",".##.","...."],"expected":["##"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["",""],"expected":[],"preserveInput":true},
+      {"input":["...","..."],"expected":[],"preserveInput":true},
+      {"input":["...#"],"expected":["#"],"preserveInput":true},
+      {"input":["##..#"],"expected":["##..#"],"preserveInput":true},
+      {"input":[".#.","...",".#."],"expected":["#",".","#"],"preserveInput":true},
+      {"input":["..#","##.","..."],"expected":["..#","##."],"preserveInput":true},
+      {"input":["#..","...",".##"],"expected":["#..","...",".##"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let top = input.length, left = Infinity, right = -1, bottom = -1;\n  input.forEach((row, y) => {\n    const start = row.indexOf('#');\n    if (start < 0) return;\n    top = Math.min(top, y);\n    bottom = y;\n    left = Math.min(left, start);\n    right = Math.max(right, row.lastIndexOf('#'));\n  });\n  if (bottom < 0) return [];\n  return input.slice(top, bottom + 1).map(row => row.slice(left, right + 1));\n}"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "request": "Please fix the ferry island picker. It currently sends riders the long way round the circular route. Run the project tests before editing anything to reproduce the problem. The solve input contains size, the number of stops from 2 to 10000, a stop index here, and an array of distinct stop indices called open. Indices start at 0. The last stop and the first are neighbours. Pick the open stop reachable in the fewest steps in either direction. When two tie, prefer the one reached by increasing the index, wrapping to zero as needed. Return the chosen index, including here if open, or -1 for no open stops. Don't change the input. Save the fix, rerun the project tests after your last edit to confirm it passes, and share the two test results.",
+    "files": {
+      "README.md": "Island ferries travel both ways around the lake. The trip planner lists open landing stages.\n",
+      "routes/open-stop.js": "function solve(input) {\n  let best = -1;\n  for (const stop of input.open) {\n    if (best === -1 || Math.abs(stop - input.here) < Math.abs(best - input.here)) best = stop;\n  }\n  return best;\n}",
+      "routes/legend.json": "{\"symbols\":[\"dock\",\"village\",\"beach\"]}\n",
+      "tickets/passes.txt": "Family tickets are valid on the day of issue.\n"
+    },
+    "file": "routes/open-stop.js",
+    "publicTests": [
+      {"input":{"size":12,"here":1,"open":[4,11]},"expected":11,"preserveInput":true},
+      {"input":{"size":10,"here":3,"open":[8,2]},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"size":8,"here":7,"open":[]},"expected":-1,"preserveInput":true},
+      {"input":{"size":7,"here":2,"open":[6,2,1]},"expected":2,"preserveInput":true},
+      {"input":{"size":10,"here":4,"open":[2,6]},"expected":6,"preserveInput":true},
+      {"input":{"size":12,"here":11,"open":[9,1]},"expected":1,"preserveInput":true},
+      {"input":{"size":9,"here":0,"open":[8,1]},"expected":1,"preserveInput":true},
+      {"input":{"size":6,"here":4,"open":[1]},"expected":1,"preserveInput":true},
+      {"input":{"size":2,"here":0,"open":[1]},"expected":1,"preserveInput":true},
+      {"input":{"size":10000,"here":0,"open":[6000,9998,40]},"expected":9998,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { size, here, open } = input;\n  const available = new Set(open);\n  for (let d = 0; d <= Math.floor(size / 2); d++) {\n    const forward = (here + d) % size;\n    if (available.has(forward)) return forward;\n    const backward = (here - d + size) % size;\n    if (available.has(backward)) return backward;\n  }\n  return -1;\n}"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "request": "The print exchange owes sellers credits for finished posters. We sometimes pay more than once for a job after a status correction. Reproduce the bug by running the project tests before the first edit. Fix solve so it takes an array of updates ordered oldest first. Each update contains a job ID called job, a seller ID called seller, a nonnegative integer amount, and a boolean paid. Both IDs are nonempty ASCII strings. Only the most recent update for each job counts, even when it changes the seller. Sum the amounts of jobs whose last update has paid set to false, grouped by their final seller. Include sellers owed zero on an unpaid job. Return an array of [seller, total] pairs in ascending ASCII seller order. Totals fit in a safe integer. Preserve the input. Save the change and rerun the tests after the final edit to confirm the fix. Tell me how both test runs went.",
+    "files": {
+      "README.md": "The poster exchange settles printer credits from a daily list of job updates.\n",
+      "payments/outstanding.js": "function solve(input) {\n  const sums = new Map();\n  for (const { seller, amount, paid } of input) {\n    if (!paid) sums.set(seller, (sums.get(seller) || 0) + amount);\n  }\n  return [...sums].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);\n}",
+      "payments/currency.json": "{\"unit\":\"credits\",\"decimals\":0}\n",
+      "art/report.txt": "Listings use the artist's display name.\n"
+    },
+    "file": "payments/outstanding.js",
+    "publicTests": [
+      {"input":[{"job":"1","seller":"S","amount":10,"paid":false},{"job":"1","seller":"S","amount":13,"paid":false}],"expected":[["S",13]],"preserveInput":true},
+      {"input":[{"job":"2","seller":"B","amount":10,"paid":false},{"job":"1","seller":"A","amount":13,"paid":true}],"expected":[["B",10]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"job":"1","seller":"A","amount":4,"paid":false},{"job":"1","seller":"B","amount":7,"paid":true}],"expected":[],"preserveInput":true},
+      {"input":[{"job":"7","seller":"L","amount":3,"paid":true},{"job":"7","seller":"J","amount":0,"paid":false}],"expected":[["J",0]],"preserveInput":true},
+      {"input":[{"job":"1","seller":"A","amount":2,"paid":false},{"job":"1","seller":"B","amount":3,"paid":false}],"expected":[["B",3]],"preserveInput":true},
+      {"input":[{"job":"x","seller":"red","amount":1,"paid":false},{"job":"y","seller":"red","amount":8,"paid":false},{"job":"x","seller":"red","amount":2,"paid":false}],"expected":[["red",10]],"preserveInput":true},
+      {"input":[{"job":"a","seller":"B","amount":5,"paid":false},{"job":"b","seller":"A","amount":6,"paid":false},{"job":"c","seller":"a","amount":2,"paid":false}],"expected":[["A",6],["B",5],["a",2]],"preserveInput":true},
+      {"input":[{"job":"20","seller":"9","amount":11,"paid":false},{"job":"01","seller":"10","amount":4,"paid":false},{"job":"1","seller":"10","amount":6,"paid":false},{"job":"20","seller":"9","amount":3,"paid":false}],"expected":[["10",10],["9",3]],"preserveInput":true},
+      {"input":[{"job":"1","seller":"____","amount":1,"paid":false},{"job":"2","seller":"____","amount":3,"paid":true},{"job":"1","seller":"____","amount":20,"paid":true},{"job":"2","seller":"____","amount":8,"paid":false}],"expected":[["____",8]],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const jobs = new Map(input.map(update => [update.job, update]));\n  const sums = new Map();\n  for (const { seller, amount, paid } of jobs.values()) {\n    if (!paid) sums.set(seller, (sums.get(seller) || 0) + amount);\n  }\n  return [...sums].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);\n}"
+  }
+]
