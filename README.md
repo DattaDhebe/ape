@@ -390,6 +390,10 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Measure your own tasks
 
+Try three examples in your browser. Each includes an answer key.
+
+[Route support tickets](https://dattadhebe.github.io/ape/prompts/support-ticket-routing/) · [Classify product reviews](https://dattadhebe.github.io/ape/prompts/product-review-sentiment/) · [Find the first failing test](https://dattadhebe.github.io/ape/prompts/first-failing-test/)
+
 **[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
 
 **What would the same calls cost at your prices?** Open the [test results comparison](https://dattadhebe.github.io/ape/reporter/?study=paired#tasks), choose **Your rates** under **Token pricing** and enter your token prices and any separate model or test fees. The calculator works locally. It keeps the original calls, failures and pass counts fixed.
