@@ -137,6 +137,12 @@ try {
   const accepted = accept('city:string', '\x60\x60\x60json\n{"city":"Pune"}\n\x60\x60\x60');
   assert.equal(accepted.status, 0);
   assert.equal(accepted.stdout, '{"city":"Pune"}');
+  const nestedReply = '{"pays":["Pérou","日本"]}';
+  const object = spawnSync(process.execPath, [cli, 'accept', '--object'], {
+    cwd, encoding: 'utf8', windowsHide: true, input: '\x60\x60\x60json\n' + nestedReply + '\n\x60\x60\x60',
+  });
+  assert.equal(object.status, 0, object.stderr);
+  assert.equal(object.stdout, nestedReply);
   const prose = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--words', spec],
     { cwd, input, encoding: 'utf8', windowsHide: true });
   const originalText = 'Library doors open at nine.\r\n';

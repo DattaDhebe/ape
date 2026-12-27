@@ -11,10 +11,17 @@ export function display({ periods, rates, enabled }, { latest = false, compact =
       ' tokens saved on ' + count(r.compared) + (r.compared === 1 ? ' matched skip' : ' matched skips') :
       'savings unknown (no matched skip)';
     const cache = r.cacheSavings < 0 ? 'cache premium ' : 'cache discount ';
+    const q = r.quality;
+    const rated = q && q.tasks - q.pending;
+    const quality = !q ? '' : '\n  Your ratings · ' +
+      (rated ? 'first try ' + q.first + '/' + rated + ' · eventual ' + q.passed + '/' + rated : 'none yet') +
+      (q.pending ? ' · ' + q.pending + ' pending' : '') +
+      (q.replays ? ' · ' + q.rejected + ' rejected replays' : '') +
+      ' · per success ' + (q.costPerSuccess === null ? 'unavailable' : dollars(q.costPerSuccess));
     return title + ' · APE ' + savings + ' · ' + count(r.skipped) + ' local' +
       ' · ' + count(r.tokens) + ' tokens used · ' + dollars(r.spend) + ' spent · ' +
       cache + dollars(r.cacheSavings) +
-      (r.unknown ? ' · partial, ' + r.unknown + ' usage gaps' : '');
+      (r.unknown ? ' · partial, ' + r.unknown + ' usage gaps' : '') + quality;
   };
   const lines = [
     'APE savings · estimated USD · cache pricing shown separately',
@@ -33,9 +40,9 @@ export function meter({ storage, log = message => console.error(message), sessio
   now = Date.now, ephemeral = true } = {}) {
   const current = [];
   let offline = false, rates;
-  function record(kind, usage) {
+  function record(kind, usage, { task, attempt } = {}) {
     const at = now();
-    const event = normalize({ at, session, kind, usage });
+    const event = normalize({ at, session, kind, usage, task, attempt });
     if (!offline) {
       try {
         storage ??= history();
@@ -62,6 +69,34 @@ export function meter({ storage, log = message => console.error(message), sessio
     }
   }
   return { record };
+}
+
+// Observe the same terminal commands as trackedSession and ratedReplies.
+// A command is a rating only while an answer is pending. Never inspect the
+// request to infer a pass, or pass terminal text to storage.
+export function ratedMeter(live, { reuse = false } = {}) {
+  let task = 0, attempt = 0, pending = false;
+  return {
+    record(kind, usage) {
+      if (!attempt) task++;
+      pending = true;
+      return live.record(kind, usage, { task, attempt: ++attempt });
+    },
+    async *lines(input) {
+      for await (const line of input) {
+        if (pending) {
+          const cmd = line.trim();
+          const pass = cmd === '/pass' || reuse && cmd === '/keep';
+          if (pass || cmd === '/fail' || cmd === '/retry') {
+            live.record(pass ? 'pass' : cmd === '/fail' ? 'fail' : 'retry', null, { task, attempt });
+            pending = false;
+            if (cmd !== '/retry') attempt = 0;
+          }
+        }
+        yield line;
+      }
+    },
+  };
 }
 
 // The store authorizes reuse. Its exact context key is available only in

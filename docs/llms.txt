@@ -6,7 +6,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 
 ## Get started
 
-- [Track estimated savings by session, week and month with local-only usage history](https://dattadhebe.github.io/ape/savings/)
+- [Track estimated savings, first-try passes and cost per successful task by session, week and month](https://dattadhebe.github.io/ape/savings/)
 
 - [Project setup, verification and undo](https://raw.githubusercontent.com/DattaDhebe/ape/main/README.md)
 - [Choose your client and try the paired Save button exercise](https://dattadhebe.github.io/ape/#start)
@@ -19,6 +19,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 ## Measure results
 
 - [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
+- [Check one JSON object and validate its values before skipping a retry](https://dattadhebe.github.io/ape/accept/)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)
 - [Explore how many more tasks would have to pass to reach a cost target](https://dattadhebe.github.io/ape/fields/#budget)
 - [Check why two local classification rules stayed off](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/verdict/README.md)

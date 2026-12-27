@@ -26,26 +26,43 @@ Bring a task in any language. Test whether a shorter instruction still handles e
 
 **[Open the savings dashboard preview](https://dattadhebe.github.io/ape/savings/)** · [Track Codex, Claude Code or another agent](examples/savings.md)
 
-See tokens used, estimated spend and savings for **this session, this week and this month**. Turn on local history once in your project folder, then open the address printed by the second command.
+See **tokens saved, estimated cost avoided and cost per successful task** for this session, this week and this month. Rate answers to see how often your agent got it right on the first try, how many passed after retries and whether a reused answer failed.
+
+[![Recorded example. The latest session saved an estimated 1,693 tokens. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
+
+*Recorded example with local Qwen3 4B Instruct.* Codex and Claude Code each answered one number comparison correctly. Each then reused its checked answer once. The two skipped calls are priced from the originals. Both sessions ran on the same day, so the week and month overlap. [See the receipts and calculation](examples/savings.md#what-the-numbers-mean).
+
+**Try it in your project.** Run both commands and open the local address printed by the second one.
 
 ```sh
 npx --ignore-scripts DattaDhebe/ape savings enable
 npx --ignore-scripts DattaDhebe/ape savings --live
 ```
 
-In another terminal, run [APE’s local launcher](examples/savings.md#try-a-repeat) or [pipe in your agent’s usage](examples/savings.md#track-native-coding-sessions). The page updates every three seconds. Project rules alone cannot read usage. Only counters, timestamps and random session IDs are saved locally.
+In another terminal, [start a tracked session](examples/savings.md#try-a-repeat) from the same folder. With Codex and local Qwen3 4B Instruct in Ollama, run the following command. For Claude Code, substitute `claude` for `codex`.
 
-| Recorded example · two local sessions | Latest session | This week | This month |
-|---|---:|---:|---:|
-| Calls skipped by reusing an approved answer | 1 | 2 | 2 |
-| Tokens used | 1,671 | 7,118 | 7,118 |
-| Estimated spend | $0.001677 | $0.007130 | $0.007130 |
-| Estimated tokens saved | **1,671** | **7,118** | **7,118** |
-| Estimated cost avoided | **$0.001677** | **$0.007130** | **$0.007130** |
+```sh
+npx --ignore-scripts DattaDhebe/ape ask codex --4b --track --reuse
+```
 
-Each client generated one answer and reused it once. That’s why the **estimated savings match the recorded usage** here. Both sessions ran on the same day, so the week and month overlap. APE prices each skip using the original call and shows provider cache discounts separately. [How the estimates work](examples/savings.md#what-the-numbers-mean)
+Use `/keep` only after checking the answer. Repeat the same question, then rate the replay. The dashboard refreshes every three seconds. A rejected replay still skipped a call, and the cost of any retry counts toward the task.
+
+[Pipe usage from another agent](examples/savings.md#track-native-coding-sessions) to track tokens and estimated spend. Project rules alone cannot read usage. APE keeps counters and ratings on your computer, without saving prompts or replies in the dashboard history.
 
 ## Agent benchmark
+
+### Can a local JSON check avoid a retry?
+
+[Try the checker](https://dattadhebe.github.io/ape/accept/) · [See the comparison](https://dattadhebe.github.io/ape/accept/#object-retry) · [Inspect both rounds and mistakes](eval/agent/object-retry/README.md)
+
+We replayed **107 recorded extraction calls** on local Qwen2.5 Coder 7B. A program expecting exactly one JSON object could have skipped 43 retries by accepting an object wrapped in a single Markdown fence. Each client tried the same 16 English requests twice.
+
+| Before → after | First try | After retries | Total tokens | Est. spend | Est. cost per success |
+|---|---:|---:|---:|---:|---:|
+| Codex | 17 → 29 / 32 | 25 → 29 / 32 | 241,407 → 171,587 | $0.203065 → $0.174977 | $0.008123 → $0.006034 |
+| Claude Code | 2 → 31 / 32 | 6 → 31 / 32 | 104,833 → 53,896 | $0.066985 → $0.057292 | $0.011164 → $0.001848 |
+
+**Estimated cost per success fell 25.7% in Codex and 83.4% in Claude Code.** Total estimated spend fell 13.8% and 14.5%. Two newly accepted replies contained incorrect values. One skipped Codex retry would have fixed the mistake. This [optional application check](#check-a-json-reply-before-retrying) leaves ordinary agent behavior unchanged.
 
 ### Code repairs in three languages
 
@@ -536,7 +553,15 @@ Here `"09:15"` and `"billing"` pass. APE declines `"24:15"` or `"sales"` even in
 - `time` requires a string from `00:00` to `23:59`. For timestamps with seconds or a timezone, use a validator that understands that format.
 - `enum/...` allows 2–32 distinct, case-sensitive labels. Start each with an English letter and use up to 64 ASCII letters, digits, underscores or hyphens. Keep the field list quoted so the shell passes it as one argument.
 
-The CLI accepts up to 64 KiB of UTF-8, one flat object and 1–16 fields. Combine the checks above with `string`, `boolean` and `integer` in a list of up to 1,200 characters. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node cli.mjs`. Remove the filter to undo it. Project setup leaves ordinary chat alone.
+The `--json` option checks one flat object with 1–16 fields. Combine the checks above with `string`, `boolean` and `integer` in a list of up to 1,200 characters.
+
+**For nested data or multilingual keys**, pipe the complete reply to the command below only when your application already requires one object and validates its fields and values. Even an empty object passes this syntax check. APE rejects duplicate keys at any depth.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape accept --object
+```
+
+Both modes accept up to 64 KiB of UTF-8. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node cli.mjs`. Remove the filter to undo it. Project setup leaves ordinary chat alone.
 
 ## Optional local launcher
 

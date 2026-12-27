@@ -1,4 +1,4 @@
-import { rates as defaults } from '../profiles/tracker.mjs';
+import { estimate, rates as defaults } from '../profiles/tracker.mjs';
 
 const keys = ['input', 'output', 'cacheRead', 'cacheWrite'];
 const amount = n => Number.isFinite(n) && n >= 0 && n <= 1e6;
@@ -23,12 +23,18 @@ export function normalize(event) {
     throw Error('Invalid event header.');
   }
   const { at, session, kind } = event;
+  const tag = { at, session, kind };
+  if (event.task !== undefined || event.attempt !== undefined) {
+    const { task, attempt } = event;
+    if (![task, attempt].every(n => Number.isSafeInteger(n) && n > 0)) throw Error('Invalid task counters.');
+    Object.assign(tag, { task, attempt });
+    if (kind === 'pass' || kind === 'fail' || kind === 'retry') return tag;
+  }
   if (kind === 'usage' || kind === 'reuse') {
     const usage = counters(event.usage);
-    return usage ? { at, session, kind, usage } :
-      { at, session, kind: kind === 'usage' ? 'unknown' : 'local' };
+    return usage ? { ...tag, usage } : { ...tag, kind: kind === 'usage' ? 'unknown' : 'local' };
   }
-  if (kind === 'local' || kind === 'unknown') return { at, session, kind };
+  if (kind === 'local' || kind === 'unknown') return tag;
   throw Error('Unrecognized event.');
 }
 
@@ -45,12 +51,16 @@ function period(start, now) {
     tokenSavings: null, apeSavings: null };
 }
 
+function tokenCost(usage, rates) {
+  return keys.reduce((sum, k) => sum + usage[k] * rates[k], 0) / 1e6;
+}
+
 function add(row, { kind, usage }, rates) {
   row.events++;
   if (kind === 'unknown') { row.unknown++; return; }
   if (kind === 'local') { row.skipped++; return; }
   const { input, output, cacheRead, cacheWrite, extraCost } = usage;
-  const cost = keys.reduce((sum, k) => sum + usage[k] * rates[k], 0) / 1e6;
+  const cost = tokenCost(usage, rates);
   const tokens = input + output + cacheRead + cacheWrite;
   if (kind === 'reuse') {
     row.skipped++;
@@ -70,6 +80,56 @@ function add(row, { kind, usage }, rates) {
       (row.compared && !Number.isSafeInteger(row.tokenSavings))) throw Error('Too many tokens.');
 }
 
+// Reconcile ratings only with their own interactive session and task. Append
+// order disambiguates entries recorded within the same millisecond. A clear
+// or opt-in mid-task can leave an orphan rating or retry without an opener.
+const rating = kind => ['pass', 'fail', 'retry'].includes(kind);
+function collectTask(tasks, e, rates) {
+  const key = e.session + '/' + e.task;
+  if (e.attempt === 1 && !rating(e.kind)) {
+    if (tasks.has(key)) throw Error('Duplicate task.');
+    tasks.set(key, { at: e.at, session: e.session, attempts: 0, spend: 0, unknown: 0,
+      replays: 0, rejected: 0, next: true });
+  }
+  const task = tasks.get(key);
+  if (!task || task.broken) return;
+  if (rating(e.kind)) {
+    if (task.attempts !== e.attempt || task.next || task.done) return;
+    if (task.replays && e.attempt === 1 && e.kind !== 'pass') task.rejected++;
+    task.next = e.kind === 'retry';
+    if (!task.next) task.done = e.kind;
+    return;
+  }
+  if (!task.next || task.attempts + 1 !== e.attempt) {
+    // A missing intermediate event makes this sequence incomplete.
+    task.attempts++;
+    task.unknown++;
+    task.broken = true;
+    return;
+  }
+  task.attempts++;
+  task.next = false;
+  if (e.kind === 'usage') {
+    // Retain known charges, but respect the interactive launcher's check
+    // for incomplete input or output receipts before pricing a success.
+    task.spend += tokenCost(e.usage, rates) + e.usage.extraCost;
+    if (estimate(e.usage) === null) task.unknown++;
+  } else if (e.kind === 'unknown') task.unknown++;
+  else task.replays++;
+}
+
+function addTask(row, task) {
+  const q = row.quality ??= { tasks: 0, attempts: 0, first: 0, passed: 0, pending: 0,
+    replays: 0, rejected: 0, unknown: 0, spend: 0, costPerSuccess: null };
+  q.tasks++;
+  for (const k of ['attempts', 'replays', 'rejected', 'unknown', 'spend']) q[k] += task[k];
+  if (!task.done || task.broken) q.pending++;
+  else if (task.done === 'pass') {
+    q.passed++;
+    if (task.attempts === 1) q.first++;
+  }
+}
+
 export function summarize(events, { now = Date.now(), session, enabled = true, rates = defaults } = {}) {
   if (!validTime(now)) throw Error('Invalid date.');
   rates = prices(rates);
@@ -79,11 +139,15 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
   const monday = new Date(year, month, today.getDate() - (today.getDay() + 6) % 7).getTime();
   const first = new Date(year, month, 1).getTime();
   const visible = events.map(normalize).filter(e => e.at <= now);
-  const latest = visible.reduce((last, e) => !last || last.at <= e.at ? e : last, null);
+  const latest = visible.reduce((last, e) =>
+    !rating(e.kind) && (!last || last.at <= e.at) ? e : last, null);
   const id = session ?? latest?.session;
   let start;
   const periods = { session: period(null, now), week: period(monday, now), month: period(first, now) };
+  const tasks = new Map();
   for (const e of visible) {
+    if (e.task) collectTask(tasks, e, rates);
+    if (rating(e.kind)) continue;
     if (id === e.session) {
       start = Math.min(start ?? e.at, e.at);
       add(periods.session, e, rates);
@@ -91,8 +155,20 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
     if (e.at >= monday) add(periods.week, e, rates);
     if (e.at >= first) add(periods.month, e, rates);
   }
+  // Usage follows the attempt date. Keep each rated task and all its costs
+  // together in the period in which its first attempt was recorded.
+  for (const task of tasks.values()) {
+    if (task.session === id) addTask(periods.session, task);
+    if (task.at >= monday) addTask(periods.week, task);
+    if (task.at >= first) addTask(periods.month, task);
+  }
   periods.session.from = day(start);
   for (const row of Object.values(periods)) {
+    const q = row.quality;
+    if (q) {
+      if (q.passed && !q.pending && !q.unknown) q.costPerSuccess = Number((q.spend / q.passed).toFixed(12));
+      q.spend = Number(q.spend.toFixed(12));
+    }
     for (const key of ['spend', 'cacheSavings', 'apeSavings']) {
       if (row[key] !== null) row[key] = Number(row[key].toFixed(12));
     }

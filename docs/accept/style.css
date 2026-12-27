@@ -31,6 +31,8 @@ h3{font-size:14px;font-weight:600;margin-top:20px}
 .demo label{display:block;font-size:14px;font-weight:600}
 .demo h2+label,.demo .row{margin-top:18px}
 .demo .row{gap:4px}
+#check-mode{display:flex;gap:8px;margin-bottom:12px;font-size:14px}
+#check-mode select{margin-left:4px}
 #bytes{margin:0;font-size:13px;font-variant-numeric:tabular-nums}
 input,textarea,pre,code{font-family:Consolas,"Liberation Mono",monospace}
 input,textarea,pre{display:block;width:100%;min-width:0;padding:12px;margin-top:6px;border-radius:8px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}

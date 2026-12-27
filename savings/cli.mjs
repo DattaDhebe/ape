@@ -9,7 +9,8 @@ const help = `Usage: ape savings [--json | --live | --from codex|claude|usage]
        ape savings clear --yes
 
 Run in the same folder as your APE session. Enable once to save numeric
-receipts locally under ~/.ape/savings-v1. No prompt or reply history.
+receipts and ratings locally under ~/.ape/savings-v1. No prompt or reply history.
+Interactive ask --track shows first and eventual passes and cost per success.
 Week starts Monday. Month starts on the 1st. Both use local time.
 Rates per million in USD are fresh input, output, cache reads, cache writes.
 Changing rates reprices the whole report. These estimates are not invoices.

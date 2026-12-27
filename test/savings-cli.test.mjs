@@ -158,8 +158,9 @@ test('dashboard serves aggregate snapshots on loopback, handles refresh and isol
 
 test('recorded example matches the two measured local use and replay pairs', () => {
   const now = new Date(2026, 11, 27, 12).getTime();
-  const events = [5445, 1669].flatMap((input, i) => ['usage','reuse'].map(kind => ({
-    at: now, session: String(i), kind, usage: { ...usage, input, output: 2 },
-  })));
+  const events = [5458, 1690].flatMap((input, i) => ['usage', 'reuse'].flatMap((kind, j) => {
+    const tag = { at: now, session: String(i), task: j + 1, attempt: 1 };
+    return [{ ...tag, kind, usage: { ...usage, input, output: 3 } }, { ...tag, kind: 'pass' }];
+  }));
   assert.deepEqual(summarize(events, { now }).periods, view.example.periods);
 });

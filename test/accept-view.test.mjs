@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 const source = name => readFileSync(new URL('../docs/accept/' + name, import.meta.url), 'utf8');
 const page = source('index.html');
 const view = source('view.js');
-const engine = source('engine.js');
+const engine = source('engine.js') + '\n' + source('one-object.js');
 
 function open() {
   const nodes = new Map([...page.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, {
@@ -15,6 +15,7 @@ function open() {
     addEventListener(event, callback) { this[event] = callback; },
   }]));
   const el = id => nodes.get(id);
+  el('mode').value = page.match(/<select id="mode">\s*<option value="([^"]+)"/)[1];
   el('spec').value = page.match(/<input id="spec"[^>]*value="([^"]*)"/)[1];
   el('reply').value = page.match(/<textarea id="reply"[^>]*>([\s\S]*?)<\/textarea>/)[1];
   runInNewContext(engine + '\n' + view, {
@@ -22,6 +23,38 @@ function open() {
   });
   return el;
 }
+
+test('one-object mode is explicit, supports nested multilingual replies and retains the field list', () => {
+  const el = open();
+  assert.equal(el('mode').value, 'fields');
+  assert.match(page, /ape accept --object/);
+  el('spec').value = 'id:integer';
+  el('nested').click();
+  assert.equal(el('mode').value, 'object');
+  assert.equal(el('field-list').hidden, true);
+  assert.equal(el('object-info').hidden, false);
+  assert.equal(el('nested')['aria-pressed'], 'true');
+  const nested = el('output').textContent;
+  assert.deepEqual(JSON.parse(nested), { pedido: { 商品: '梨', quantité: 8 }, destinos: ['Lima', '東京'] });
+  el('mode').value = 'fields';
+  el('mode').change();
+  assert.equal(el('spec').value, 'id:integer');
+  assert.equal(el('field-list').hidden, false);
+  assert.equal(el('output').textContent, '');
+  el('mode').value = 'object';
+  el('mode').change();
+  el('reply').value = nested;
+  el('reply').input();
+  assert.equal(el('output').textContent, nested);
+  assert.match(el('reason').textContent, /fields and facts/);
+  el('reply').value = '{"x":{"a":1,"a":2}}';
+  el('reply').input();
+  assert.equal(el('output').textContent, '');
+  assert.match(el('reason').textContent, /duplicate keys/);
+  el('wrong-type').click();
+  assert.equal(el('mode').value, 'fields');
+  assert.equal(el('result').dataset.state, 'declined');
+});
 
 test('the local check shows the exact object, fallback and a wrong value that passes', () => {
   const el = open();

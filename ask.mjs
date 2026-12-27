@@ -99,7 +99,8 @@ export async function runAsk(args, command = 'node ask.mjs') {
     'Tracked requests mentioning words show the full reply word count. Check the requested scope yourself.\n' +
     '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.\n' +
-    'Use ape savings enable in this folder for local session, weekly and monthly summaries.';
+    'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +
+    'Interactive tracking also records first tries, retries and your ratings for cost per success.';
   if (agent === '--help' || agent === '-h') return console.log(help);
   if (!['codex', 'claude'].includes(agent) || new Set(flags).size !== flags.length ||
       flags.some(flag => !['--full', '--4b', '--track', '--reuse'].includes(flag))) {
@@ -112,9 +113,13 @@ export async function runAsk(args, command = 'node ask.mjs') {
   }
   const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
   const track = flags.includes('--track');
+  const ask = track ? withWordCount(handle) : handle;
+  if (track && process.stdin.isTTY) {
+    const { trackedTerminal } = await import('./profiles/remember-session.mjs');
+    return trackedTerminal(agent, ask, !flags.includes('--full'));
+  }
   const { meter } = await import('./savings/meter.mjs');
   const live = meter({ ephemeral: track });
-  const ask = track ? withWordCount(handle) : handle;
   await session(agent, 'Independent read-only local requests, one per line.', async turn => {
     let response;
     try { response = await ask(turn); }

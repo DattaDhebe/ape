@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Avoiding a JSON retry
+
+In a [replay of 107 extraction calls](object-retry/README.md), a program requiring a single JSON object could have avoided 43 retries. Estimated cost per success fell 25.7% in Codex and 83.4% in Claude Code. Two unwrapped replies had wrong values, and one skipped retry had recovered a correct answer. This reuses [existing sessions](installed/README.md). The application must verify the facts before accepting a result.
+
+Two separate attempts to answer directly from pasted JSON stopped before inference. Across English, French and Spanish, the [first parser](projected/README.md) answered 0 of 9 direct requests and the [second parser](inline-fields/README.md) answered 1 of 18 new requests. Both missed their coverage requirements. Neither changes the launcher or provides evidence of savings.
+
 ## Verifying code after a save
 
 [Compare 112 sessions in three languages](https://dattadhebe.github.io/ape/reporter/aftersave.html) with local Qwen3 4B Instruct. Codex delivered 5 of 28 tasks correctly, up from 0, while producing three fewer working repairs. Claude Code went from 5 to 12 correct deliveries but confirmed an incorrect fix twice. The [full study](aftersave/README.md) separates working files, completed requests, usage and estimated cost per success.

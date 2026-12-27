@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://dattadhebe.github.io/ape/accept/">
   <link rel="stylesheet" href="style.css">
   <script src="engine.js" defer></script>
+  <script src="one-object.js" defer></script>
   <script src="view.js" defer></script>
   <script src="results.js" defer></script>
   <script src="evidence.js" defer></script>
@@ -46,9 +47,21 @@
   <div class="demo">
     <section class="panel" aria-labelledby="input-title">
       <h2 id="input-title">Your requirements</h2>
-      <label for="spec">Required fields</label>
-      <input id="spec" type="text" value="name:string,count:integer" aria-describedby="types" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <p class="hint" id="types">Use 1–16 unique fields in one flat object. Extra keys fail. Choose <code>string</code>, <code>integer</code>, <code>boolean</code>, <code>time</code> (00:00–23:59) or a list of exact labels such as <code>enum/billing/login/other</code>.</p>
+      <div class="row options" id="check-mode">
+        <label for="mode">Check
+          <select id="mode">
+            <option value="fields">Required fields</option>
+            <option value="object">One object</option>
+          </select>
+        </label>
+        <button type="button" id="nested">Nested example</button>
+      </div>
+      <div id="field-list">
+        <label for="spec">Required fields</label>
+        <input id="spec" type="text" value="name:string,count:integer" aria-describedby="types" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <p class="hint" id="types">Use 1–16 unique fields in one flat object. Extra keys fail. Choose <code>string</code>, <code>integer</code>, <code>boolean</code>, <code>time</code> (00:00–23:59) or a list of exact labels such as <code>enum/billing/login/other</code>.</p>
+      </div>
+      <p class="hint" id="object-info" hidden>One JSON object can contain nested objects and arrays. Duplicate keys fail at any depth. Check the required fields, types and facts separately.</p>
       <div class="row"><label for="reply">Final reply</label><span class="hint" id="bytes"></span></div>
       <textarea id="reply" rows="5" aria-describedby="bytes" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">```json
 {"name":"pears","count":8}
@@ -190,6 +203,24 @@
     </div>
     <p class="hint"><a href="https://github.com/DattaDhebe/ape/blob/b6ef781b0a172d28cbd7496779182fffad11090e/eval/agent/installed/plan.json">Frozen study plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/a55e94eb53ca7d9366185d58fa2dacf4c767c511/eval/agent/installed/safeguard.json">Stricter filter plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/installed">Study files ↗</a></p>
   </section>
+  <section id="object-retry" aria-labelledby="object-retry-title">
+    <h2 id="object-retry-title">What if the program always expects one object?</h2>
+    <p>We replayed 107 extraction calls from the coding setup above. Accepting a single fenced object could have avoided all 43 retries. Two accepted objects had incorrect values. One of the skipped Codex retries would have corrected the mistake.</p>
+    <div class="comparison panel">
+      <table>
+        <caption>Raw parser → One object · 32 tasks per client</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Codex</th><th scope="col">Claude Code</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">First passes</th><td>17 → 29</td><td>2 → 31</td></tr>
+          <tr><th scope="row">Eventual passes</th><td>25 → 29</td><td>6 → 31</td></tr>
+          <tr><th scope="row">Fewer tokens</th><td>28.9%</td><td>48.6%</td></tr>
+          <tr><th scope="row">Lower spend</th><td>13.8%</td><td>14.5%</td></tr>
+          <tr><th scope="row">Lower cost per pass</th><td>25.7%</td><td>83.4%</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Estimates use discounted cache reads. The program decided when to retry from syntax alone. Grading checked the exact values. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/object-retry">Review both rounds, prices and mistakes ↗</a></p>
+    </div>
+  </section>
   <section class="usage" aria-labelledby="cli-title">
     <h2 id="cli-title">Use it with your coding agent</h2>
     <p>When your program expects a fixed set of JSON fields, pipe only the agent’s final text reply to this command. Replace the example fields with yours.</p>
@@ -199,6 +230,8 @@
     <p>Use a string in <code>HH:MM</code> format for <code>time</code>. For <code>enum</code>, list 2–32 distinct, case-sensitive labels separated by <code>/</code>. Start each label with an English letter and use up to 64 ASCII letters, digits, underscores or hyphens. Keep the entire field list within 1,200 characters, without spaces.</p>
     <p>Keep the original reply for your fallback. Exit code <strong>0</strong> sends accepted JSON to standard output. Code <strong>1</strong> means the reply failed validation and produced no output. Code <strong>2</strong> signals a usage or processing error.</p>
     <p>Start each field name with an English letter and use up to 64 ASCII letters, digits or underscores. The names <code>constructor</code> and <code>prototype</code> are reserved. Write integers without decimals or exponents, between −9,007,199,254,740,991 and 9,007,199,254,740,991.</p>
+    <p>If your application checks the fields and facts itself, use <code>ape accept --object</code> for a single JSON object, including nested data and multilingual keys. Even an empty object passes this check.</p>
+    <pre tabindex="0"><code>npx --ignore-scripts DattaDhebe/ape accept --object</code></pre>
     <p>Use UTF-8 up to 65,536 bytes. The checker runs locally. The first use of npx downloads APE from GitHub.</p>
   </section>
 </main>

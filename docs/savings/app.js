@@ -10,22 +10,112 @@ const measures = {
 // A fresh synthetic prompt in each of two local CLI sessions, approved
 // and reused once per client. Only totals from the CLI report are public.
 const example = {
-  version: 1, enabled: true, updated: '2026-12-27T11:18:15.078Z',
-  rates: { input: 1, output: 4, cacheRead: 0.1, cacheWrite: 1.25 },
+  version: 1,
+  updated: '2026-12-27T14:17:42.941Z',
+  enabled: true,
   periods: {
-    session: { from: '2026-12-27', to: '2026-12-27', events: 2, calls: 1, tokens: 1671, spend: 0.001677,
-      unknown: 0, cacheSavings: 0, skipped: 1, compared: 1, tokenSavings: 1671, apeSavings: 0.001677 },
-    week: { from: '2026-12-21', to: '2026-12-27', events: 4, calls: 2, tokens: 7118, spend: 0.00713,
-      unknown: 0, cacheSavings: 0, skipped: 2, compared: 2, tokenSavings: 7118, apeSavings: 0.00713 },
-    month: { from: '2026-12-01', to: '2026-12-27', events: 4, calls: 2, tokens: 7118, spend: 0.00713,
-      unknown: 0, cacheSavings: 0, skipped: 2, compared: 2, tokenSavings: 7118, apeSavings: 0.00713 },
+    session: {
+      from: '2026-12-27',
+      to: '2026-12-27',
+      events: 2,
+      calls: 1,
+      tokens: 1693,
+      spend: 0.001702,
+      unknown: 0,
+      cacheSavings: 0,
+      skipped: 1,
+      compared: 1,
+      tokenSavings: 1693,
+      apeSavings: 0.001702,
+      quality: {
+        tasks: 2,
+        attempts: 2,
+        first: 2,
+        passed: 2,
+        pending: 0,
+        replays: 1,
+        rejected: 0,
+        unknown: 0,
+        spend: 0.001702,
+        costPerSuccess: 0.000851
+      }
+    },
+    week: {
+      from: '2026-12-21',
+      to: '2026-12-27',
+      events: 4,
+      calls: 2,
+      tokens: 7154,
+      spend: 0.007172,
+      unknown: 0,
+      cacheSavings: 0,
+      skipped: 2,
+      compared: 2,
+      tokenSavings: 7154,
+      apeSavings: 0.007172,
+      quality: {
+        tasks: 4,
+        attempts: 4,
+        first: 4,
+        passed: 4,
+        pending: 0,
+        replays: 2,
+        rejected: 0,
+        unknown: 0,
+        spend: 0.007172,
+        costPerSuccess: 0.001793
+      }
+    },
+    month: {
+      from: '2026-12-01',
+      to: '2026-12-27',
+      events: 4,
+      calls: 2,
+      tokens: 7154,
+      spend: 0.007172,
+      unknown: 0,
+      cacheSavings: 0,
+      skipped: 2,
+      compared: 2,
+      tokenSavings: 7154,
+      apeSavings: 0.007172,
+      quality: {
+        tasks: 4,
+        attempts: 4,
+        first: 4,
+        passed: 4,
+        pending: 0,
+        replays: 2,
+        rejected: 0,
+        unknown: 0,
+        spend: 0.007172,
+        costPerSuccess: 0.001793
+      }
+    }
   },
+  rates: {
+    input: 1,
+    output: 4,
+    cacheRead: 0.1,
+    cacheWrite: 1.25
+  }
 };
 const local = url => url.protocol === 'http:' && url.hostname === '127.0.0.1' && !!url.port &&
   /^\/[a-f0-9]{48}\/$/.test(url.pathname);
 const count = n => Number.isSafeInteger(n) && n >= 0;
 const amount = n => Number.isFinite(n) && n >= 0;
 const date = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s));
+
+function validQuality(q) {
+  if (q === undefined) return true; // Older snapshots have usage only.
+  if (!q || !['tasks', 'attempts', 'first', 'passed', 'pending', 'replays', 'rejected', 'unknown']
+    .every(key => count(q[key])) || !amount(q.spend)) return false;
+  if (q.tasks > q.attempts || q.first > q.passed || q.passed > q.tasks - q.pending ||
+      q.rejected > q.replays || q.replays > q.attempts || q.unknown > q.attempts) return false;
+  if (!q.passed || q.pending || q.unknown) return q.costPerSuccess === null;
+  return amount(q.costPerSuccess) && Math.abs(q.spend / q.passed - q.costPerSuccess) <=
+    1e-11 + Number.EPSILON * q.spend;
+}
 
 function valid(data) {
   if (data?.version !== 1 || typeof data.enabled !== 'boolean' || !Number.isFinite(Date.parse(data.updated)) ||
@@ -36,7 +126,7 @@ function valid(data) {
     return row && (empty || date(row.from) && date(row.to) && row.from <= row.to) &&
       ['events', 'calls', 'tokens', 'unknown', 'skipped', 'compared'].every(k => count(row[k])) &&
       row.calls + row.unknown + row.skipped === row.events && row.compared <= row.skipped &&
-      amount(row.spend) && Number.isFinite(row.cacheSavings) &&
+      amount(row.spend) && Number.isFinite(row.cacheSavings) && validQuality(row.quality) &&
       (row.compared ? amount(row.apeSavings) && count(row.tokenSavings) :
         row.apeSavings === null && row.tokenSavings === null);
   });
@@ -56,6 +146,37 @@ function range(row) {
   return calendar.formatRange(new Date(row.from), new Date(row.to));
 }
 
+function outcomes(make, q) {
+  const panel = make('section', undefined, 'outcomes');
+  const header = make('div', undefined, 'bar');
+  header.append(make('h4', 'Task outcomes'));
+  panel.append(header);
+  if (!q?.tasks) {
+    panel.append(make('p', 'No tracked tasks in this period.', 'hint'));
+    return panel;
+  }
+  const rated = q.tasks - q.pending;
+  const fraction = n => rated ? number(n) + ' of ' + number(rated) : '—';
+  header.append(make('span', number(q.attempts) + (q.attempts === 1 ? ' attempt' : ' attempts'), 'hint'));
+  const metrics = make('dl');
+  function add(label, value, css) {
+    const entry = make('div', undefined, css);
+    entry.append(make('dt', label), make('dd', value));
+    metrics.append(entry);
+  }
+  add('First-try passes', fraction(q.first));
+  add('Eventual passes', fraction(q.passed));
+  add('Rejected replays', q.replays ? number(q.rejected) : 'No replays', q.rejected ? 'warning' : '');
+  add('Est. cost per success', dollars(q.costPerSuccess), 'per-success');
+  panel.append(metrics);
+  const reasons = [];
+  if (q.pending) reasons.push(number(q.pending) + (q.pending === 1 ? ' task unrated' : ' tasks unrated'));
+  if (q.unknown) reasons.push(number(q.unknown) + (q.unknown === 1 ? ' usage gap' : ' usage gaps'));
+  if (rated && !q.passed) reasons.push('No passes');
+  if (reasons.length) panel.append(make('p', reasons.join(' · '), 'hint warning'));
+  return panel;
+}
+
 function render(doc, data) {
   const make = (tag, text, css) => {
     const el = doc.createElement(tag);
@@ -63,6 +184,8 @@ function render(doc, data) {
     if (css) el.className = css;
     return el;
   };
+  const tracked = Object.keys(periods).some(key => data.periods[key].quality?.tasks);
+  doc.getElementById('no-ratings').hidden = tracked;
   const cards = Object.entries(periods).map(([key, title]) => {
     const row = data.periods[key];
     const card = make('article');
@@ -86,6 +209,7 @@ function render(doc, data) {
     used.append(make('span', benefit + dollars(Math.abs(row.cacheSavings)),
       row.cacheSavings < 0 ? 'warning' : ''));
     card.append(summary, estimate, make('p', matched, 'matched'), used);
+    if (tracked) card.append(outcomes(make, row.quality));
     return card;
   });
   doc.getElementById('cards').replaceChildren(...cards);
@@ -139,7 +263,7 @@ function mount(doc, win) {
     });
   }
   if (!local(win.location)) {
-    status('Recorded example', 'Two local sessions, one each in Codex and Claude Code. Each reused one approved reply. Both ran on the same day, so the week and month match. Set up tracking below to see your own activity.');
+    status('Recorded example', 'Two local sessions, one each in Codex and Claude Code. Both gave the correct answer to the same number comparison and reused it once. Both ran on the same day, so the week and month match. Set up tracking below to see your own activity.');
     render(doc, example);
     return;
   }

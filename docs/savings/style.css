@@ -42,11 +42,20 @@ article,.panel{min-width:0;background:white;border:1px solid var(--line);border-
 article{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 article[data-period="session"]{background:#f0edff;border-color:#d4ccff}
 .dates{display:block;margin-top:2px}
-.estimate{margin-top:auto;padding:18px 0 12px;flex-direction:column;align-items:flex-start;gap:6px}
+.estimate{padding:18px 0 12px;flex-direction:column;align-items:flex-start;gap:6px}
 .ape-savings{font-size:clamp(28px,3vw,39px);line-height:1.14;letter-spacing:-1.5px;overflow-wrap:anywhere;color:#45309f}
 .token-savings{font-size:15px;color:#383c52;font-weight:600;overflow-wrap:anywhere}
 .used{display:grid;margin-top:10px;gap:2px;font-size:14px;overflow-wrap:anywhere}
 .matched{border-top:1px solid var(--line);padding-top:11px;margin-top:0}
+.outcomes{grid-column:1/-1;margin-top:13px;border-top:1px solid var(--line);padding-top:11px;font-size:14px;overflow-wrap:anywhere}
+.outcomes h4,.outcomes dd{margin:0;font-weight:650}
+.outcomes h4{font-size:15px}
+.outcomes dl{display:grid;gap:4px;margin:8px 0 0}
+.outcomes dl div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.outcomes dd{text-align:right;flex-shrink:0;max-width:60%}
+.outcomes .warning{color:var(--warning)}
+.per-success{margin-top:4px;color:#45309f;font-weight:600}
+.per-success dd{font-size:16px}
 .panel{margin-top:23px;scroll-margin-top:16px}
 table{width:100%;margin:16px 0 10px;table-layout:fixed;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;overflow-wrap:anywhere;text-align:right}
@@ -74,6 +83,8 @@ code{font:14px/1.55 Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
   article,.panel{padding:16px}
   .ape-savings{font-size:26px;letter-spacing:-.8px}
   .matched,.dates{font-size:12px}
+  .outcomes,.outcomes .hint{font-size:13px}
+  .per-success dd{font-size:14px}
 }
 @media(max-width:740px){
   main{padding-top:22px}
@@ -87,6 +98,7 @@ code{font:14px/1.55 Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
   .token-savings{font-size:13px}
   .matched{grid-column:1/-1;padding-top:6px}
   .used{grid-column:1/-1;margin-top:0;font-size:13px}
+  .outcomes{margin-top:3px;padding-top:7px}
   th,td{padding:7px 4px}
   table{font-size:13px}
   p{font-size:14px}

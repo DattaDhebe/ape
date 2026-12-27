@@ -27,6 +27,17 @@ npx --ignore-scripts DattaDhebe/ape ask claude --4b --track --reuse
 
 With history off, `--track` still shows an in-memory session estimate. The ordinary `ask` launcher and [approved local JSON lookups](fields.md) also report activity when history is enabled. An exact local lookup has no prior model receipt. It increases the local count without inventing a dollar amount. An external fallback launched by `fields` has unknown usage.
 
+## See what the savings delivered
+
+In an interactive `ape ask codex --track` or `ape ask claude --track` session, finish each task with `/pass` or `/fail`. With `--4b --track --reuse`, `/keep` also counts as a pass. Rate replies against your actual requirements. The tracker never infers accuracy from tokens or exit codes.
+
+- **First-try passes** count tasks accepted on the first answer. **Eventual passes** also include tasks that succeeded after `/retry`. Both use tasks with a final rating as their denominator. Unrated tasks appear separately.
+- **Rejected replays** count saved replies you rejected with `/fail` or `/retry`. The skipped call remains in the usage estimate. Any subsequent model call adds its full measured cost.
+- **Estimated cost per success** divides spending on interactive tracked attempts, including failures and retries, by eventual passes. It stays blank if any of those tasks lack a rating or charge, or none passed. An unrated task at exit remains pending in that period. For the session, week and month the dashboard uses your configured rates.
+- **Which period counts a retry?** Each attempt adds usage to the day it runs. For task outcomes APE groups all attempts and their cost by the date of the first recorded answer. A task that spans midnight can therefore affect two usage periods but only one group of outcomes. Piped streams, one-shot requests, historical entries without ratings and local file lookups contribute only usage.
+
+Run `ape savings --json` for the numbers. Each period with tracked tasks has a `quality` object. Its `spend` covers those tasks only, while the period’s main `spend` covers all recorded usage. With history disabled, ratings remain in memory for the current session.
+
 ## Track native coding sessions
 
 Project instruction files have no access to a provider’s billing records. To track work outside the launcher, pipe one of these native event streams to APE. These examples run your usual agent, with its own permissions and provider costs. Substitute your task.
@@ -60,13 +71,13 @@ The default rates are $1 for fresh input, $4 for output, $0.10 for cache reads a
 npx --ignore-scripts DattaDhebe/ape savings enable --rates 1,4,0.10,1.25
 ```
 
-The [recorded example](https://dattadhebe.github.io/ape/savings/) used two fresh sessions on 27 December 2026 with local Qwen3 4B Instruct. Each answered a short synthetic question, then reused its approved reply once. Codex recorded 5,445 fresh input and 2 output tokens. Claude Code recorded 1,669 and 2. No cache tokens were billed. Together the skipped calls represent an estimated 7,118 tokens and $0.007130 at the example rates. The latest session was Claude Code. Weekly and monthly totals match because the two sessions took place on the same day.
+The [recorded example](https://dattadhebe.github.io/ape/savings/) used two fresh sessions on 27 December 2026 with local Qwen3 4B Instruct. Each answered a short synthetic question, then reused its approved reply once. The question asked which number was larger, 14 or 19. All four replies returned 19. Codex recorded 5,458 fresh input and 3 output tokens. Claude Code recorded 1,690 and 3. Neither reported any cache tokens. Together the skipped calls represent an estimated 7,154 tokens and $0.007172 at the example rates. The two recorded calls cost an estimated $0.007172 across four accepted deliveries, or $0.001793 per success. The latest session was Claude Code. Weekly and monthly totals match because the two sessions took place on the same day.
 
-A second check in a different project folder recorded 5,445 total Codex tokens and 1,671 Claude Code tokens. Each client again skipped one call. The combined estimate was $0.007128. Context size can change between runs, even for the same question.
+An earlier check in a different project folder recorded 5,445 total Codex tokens and 1,671 Claude Code tokens. Each client again skipped one call. The combined estimate was $0.007128. Context size can change between runs, even for the same question.
 
 ## Privacy and cleanup
 
-Tracking is off until enabled. Local history lives under `~/.ape/savings-v1/` in a directory named with a hash of your working folder. APE records timestamps, random session IDs, event types and numeric counts. It also saves your tracking preference and rates. No prompt, file contents, reply, key or project path is saved in this history. The server binds only to 127.0.0.1. Keep its random URL private. The public preview has only the recorded example and cannot read your history.
+Tracking is off until enabled. Local history lives under `~/.ape/savings-v1/` in a directory named with a hash of your working folder. APE records timestamps, random session IDs, event types, numeric task and attempt counters, pass, retry or fail ratings and usage counts. It also saves your tracking preference and rates. No prompt, file contents, reply, key or project path is saved in this history. The server binds only to 127.0.0.1. Keep its random URL private. The public preview has only the recorded example and cannot read your history.
 
 ```sh
 npx --ignore-scripts DattaDhebe/ape savings disable
