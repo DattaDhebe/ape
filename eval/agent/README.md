@@ -8,6 +8,10 @@
 
 The [revised selector](opening-read/README.md) found 4 of 9 named files and left 30 controls alone. It missed both writing sources. [Try the 42 requests](https://dattadhebe.github.io/ape/opening-read/) without sharing any files. Selection alone cannot establish a saving.
 
+## Selecting an optional handbook section
+
+[Two multilingual checks](component/README.md) found that a component ID alone cannot establish which project rules a user needs. The second selector kept the right section for 8 of 12 tasks, missed all three extraction tasks and shortened 3 of 36 controls. Both experiments stopped before model calls.
+
 ## Retrying an unchanged repair
 
 The [interrupted retry trial](echo/README.md) recorded 84 calls across the two clients. None triggered a retry. One further start has unknown usage. Two of 24 separate controls would have triggered an unwanted retry, so the experiment stays off. The trial provides no estimate of accuracy or savings.

@@ -59,6 +59,25 @@
       </div>
     </div>
   </section>
+  <section class="panel" aria-labelledby="sections">
+    <h2 id="sections">Can a project ID narrow a long guide?</h2>
+    <p>In a separate test, APE tried to keep shared rules and just the reference for the requested component. An ID can also name one option in a comparison. Removing the rest of the guide would hide useful information.</p>
+    <div class="inputs books">
+      <article>
+        <h3>Cycle club · First selector</h3>
+        <p><strong>4 of 12</strong> tasks kept the intended section.</p>
+        <progress aria-label="Cycle club references selected correctly" value="4" max="12"></progress>
+        <p>2 of 36 controls lost needed context.</p>
+      </article>
+      <article>
+        <h3>Print shop · Revised selector</h3>
+        <p><strong>8 of 12</strong> tasks kept the intended section.</p>
+        <progress aria-label="Print shop references selected correctly" value="8" max="12"></progress>
+        <p>3 of 36 controls lost needed context.</p>
+      </article>
+    </div>
+    <p>These projects used different requests. Both selectors failed before model testing, so there is no accuracy or cost result. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/component/">See the tests by task and language</a>.</p>
+  </section>
   <section class="panel" aria-labelledby="limits">
     <h2 id="limits">Why automatic reads stay off</h2>
     <p>The <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/first-read/">first version</a> selected one of nine named files and missed an instruction to wait. The revised selector looks for a direct request, checks the rest for restrictions and requires one exact match in the approved list. Each file must fit within 4,096 bytes.</p>

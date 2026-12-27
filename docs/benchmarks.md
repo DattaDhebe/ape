@@ -17,6 +17,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
+
 ### Does a shared opening improve results?
 
 **[Explore 128 local runs and the cache history](https://dattadhebe.github.io/ape/tail/)** · [See both rounds and every workload](../eval/agent/tail/README.md) · [Try the unchanged code check](https://dattadhebe.github.io/ape/tail/#unchanged)
