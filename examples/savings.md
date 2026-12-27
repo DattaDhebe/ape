@@ -1,0 +1,76 @@
+# Live savings for your project
+
+[Preview the dashboard](https://dattadhebe.github.io/ape/savings/) · [See the benchmark](../README.md#agent-benchmark)
+
+Run these commands from your trusted project folder with Node.js 22 or 24 and Git. The first command enables local history only for this folder. The second prints a private loopback URL. Open it in a browser on this computer. Leave the command running and use another terminal in the **same folder**. Press Ctrl+C to close the dashboard.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape savings enable
+npx --ignore-scripts DattaDhebe/ape savings --live
+```
+
+The dashboard updates every three seconds. APE also prints a summary to standard error after each recorded turn. Run `npx --ignore-scripts DattaDhebe/ape savings` for a snapshot or add `--json` for numeric totals. With an installed CLI you can replace `npx --ignore-scripts DattaDhebe/ape` with `ape`. From a checkout you can run `node /path/to/ape/ape-entry.mjs`.
+
+## Try a repeat
+
+For self-contained read-only questions, install the chosen native CLI and Ollama with local `qwen3:4b-instruct`. Start at your trusted Git root. Use either command.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape ask codex --4b --track --reuse
+npx --ignore-scripts DattaDhebe/ape ask claude --4b --track --reuse
+```
+
+1. Ask a question whose answer will remain valid. Try `Which number is larger, 14 or 19? Return only the number.`
+2. If the answer is correct, enter `/keep`. Repeat the exact question. APE checks the model, instructions, request and effective client context again. Only an exact approved match skips a model call.
+3. Verify the replay and enter `/pass` or `/fail`. A rejected replay still skipped a call. The estimate measures use, not correctness. A `/retry` spends another call and adds its actual usage.
+4. Use `/forget` to remove approved replies from memory or `/exit` to end the session. Only counters survive when history is enabled.
+
+With history off, `--track` still shows an in-memory session estimate. The ordinary `ask` launcher and [approved local JSON lookups](fields.md) also report activity when history is enabled. An exact local lookup has no prior model receipt. It increases the local count without inventing a dollar amount. An external fallback launched by `fields` has unknown usage.
+
+## Track native coding sessions
+
+Project instruction files have no access to a provider’s billing records. To track work outside the launcher, pipe one of these native event streams to APE. These examples run your usual agent, with its own permissions and provider costs. Substitute your task.
+
+```sh
+codex exec --json "Summarize this project" | npx --ignore-scripts DattaDhebe/ape savings --from codex
+claude -p --verbose --output-format stream-json "Summarize this project" | npx --ignore-scripts DattaDhebe/ape savings --from claude
+```
+
+The stream passes through unchanged to standard output. It may contain sensitive text. APE stores only numeric usage, never the stream. Codex reports cached reads inside input. Claude Code reports separate cache reads and writes. APE counts terminal usage once per turn and does not add intermediate messages. A turn can cover multiple calls. Provider-specific tool fees and subscription plans are outside the estimate. Use your shell’s pipeline failure handling when exit codes matter.
+
+For other agents, send one UTF-8 JSON object per line to `ape savings --from usage`. Input, output, cache reads and cache writes are separate, non-overlapping counts. Optional `extraCost` adds USD for that turn.
+
+```json
+{"input":1200,"output":240,"cacheRead":800,"cacheWrite":0,"extraCost":0}
+```
+
+Send each charge through one path only. Replaying a file counts its usage again, at the time you sent it. A missing or invalid receipt is a gap. When a period contains gaps, spend and tokens cover only known usage.
+
+## What the numbers mean
+
+- **This session** covers one launcher or pipeline invocation. Each terminal displays its own session. The browser and snapshot follow the session that most recently reported activity in this folder.
+- **This week** begins Monday at local midnight. **This month** begins on the first day. The totals overlap. They cover recorded use only, with no retroactive import.
+- **APE savings** price only exact replays of an approved answer. Each estimate uses the earlier call’s input, output and cache counts, excluding extra fees. The cost of regenerating the answer could differ. Native pass-through usage has no APE comparison, so an empty savings value is expected.
+- **Cache pricing** compares metered input at the ordinary input rate with its price after cache discounts and write premiums. A negative value is an extra cost. Cache pricing is separate from APE savings.
+- **Estimated spend** multiplies metered token counts by the selected USD rates per million and includes submitted extra charges. Local model use produced no provider invoice. Electricity, hardware and labor are excluded. The launcher’s separate `--track` rating summary uses its original illustrative prices.
+
+The default rates are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes per million. To set a different price assumption, pass four comma-separated rates in that order. This reprices the entire folder history. For different model rates keep reports in separate folders or use one consistent illustrative price for comparisons.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape savings enable --rates 1,4,0.10,1.25
+```
+
+The [recorded example](https://dattadhebe.github.io/ape/savings/) used two fresh sessions on 27 December 2026 with local Qwen3 4B Instruct. Each answered a short synthetic question, then reused its approved reply once. Codex recorded 5,445 fresh input and 2 output tokens. Claude Code recorded 1,669 and 2. No cache tokens were billed. Together the skipped calls represent an estimated 7,118 tokens and $0.007130 at the example rates. The latest session was Claude Code. Weekly and monthly totals match because the two sessions took place on the same day.
+
+A second check in a different project folder recorded 5,445 total Codex tokens and 1,671 Claude Code tokens. Each client again skipped one call. The combined estimate was $0.007128. Context size can change between runs, even for the same question.
+
+## Privacy and cleanup
+
+Tracking is off until enabled. Local history lives under `~/.ape/savings-v1/` in a directory named with a hash of your working folder. APE records timestamps, random session IDs, event types and numeric counts. It also saves your tracking preference and rates. No prompt, file contents, reply, key or project path is saved in this history. The server binds only to 127.0.0.1. Keep its random URL private. The public preview has only the recorded example and cannot read your history.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape savings disable
+npx --ignore-scripts DattaDhebe/ape savings clear --yes
+```
+
+Disabling stops new writes and keeps past totals. Clearing deletes this folder’s recorded usage and keeps the tracking preference and rates. Stop active sessions before clearing. The local usage file is limited to 16 MiB. If storage becomes unavailable, APE warns and continues with session-only estimates.

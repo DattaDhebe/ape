@@ -73,6 +73,8 @@ async function session({ file, yes, program, tail }, signal) {
     return 0;
   }
 
+  const { meter } = await import('./savings/meter.mjs');
+  const live = meter({ ephemeral: false });
   async function dispatch(input) {
     const request = isUtf8(input) ? input.toString('utf8') : '';
     if (!request.trim()) {
@@ -84,13 +86,16 @@ async function session({ file, yes, program, tail }, signal) {
     if (answer) {
       console.error('Answered locally from ' + answer.path + '. No agent started.');
       process.stdout.write(answer.text + '\n');
+      live.record('local');
       return 0;
     }
     if (!executable) {
       console.error('No exact local answer. No fallback program configured.');
       return 1;
     }
-    return fallback(executable, tail, input, signal);
+    const code = await fallback(executable, tail, input, signal);
+    live.record('unknown');
+    return code;
   }
 
   if (signal.aborted) return 1;

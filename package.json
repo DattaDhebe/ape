@@ -6,15 +6,25 @@
   "license": "MIT",
   "repository": "github:DattaDhebe/ape",
   "bin": {
-    "ape": "ape-cli.mjs",
+    "ape": "ape-entry.mjs",
     "ape-practice": "examples/repair-host.mjs",
     "ape-proof": "proof.mjs",
     "ape-fields": "fields.mjs",
     "ape-retries": "examples/retry-host.mjs",
-    "agent-prompt-engineer": "ape-cli.mjs"
+    "agent-prompt-engineer": "ape-entry.mjs"
   },
   "files": [
+    "ape-entry.mjs",
     "ape-cli.mjs",
+    "savings/cli.mjs",
+    "savings/dashboard.mjs",
+    "savings/history.mjs",
+    "savings/meter.mjs",
+    "savings/periods.mjs",
+    "savings/native.mjs",
+    "docs/savings/index.html",
+    "docs/savings/app.js",
+    "docs/savings/style.css",
     "main.mjs",
     "defer.mjs",
     "docs/defer/guide.mjs",

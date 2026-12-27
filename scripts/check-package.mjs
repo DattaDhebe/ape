@@ -27,6 +27,19 @@ try {
   assert.equal(manifest.bin.ape, manifest.bin['agent-prompt-engineer']);
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
+  const meter = (args, input) => execFileSync(process.execPath, [cli, 'savings', ...args], {
+    cwd, input, encoding: 'utf8', windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
+    env: { ...process.env, HOME: dir, USERPROFILE: dir },
+  });
+  meter(['enable']);
+  const charge = '{"input":100,"output":20,"cacheRead":5,"cacheWrite":0}\n';
+  assert.equal(meter(['--from', 'usage'], charge), charge);
+  const snapshot = JSON.parse(meter(['--json']));
+  assert.equal(snapshot.periods.session.tokens, 125);
+  assert.equal(snapshot.periods.month.apeSavings, null);
+  assert.equal(snapshot.periods.week.spend, 0.0001805);
+  meter(['disable']);
+  meter(['clear', '--yes']);
   const demo = join(root, manifest.bin['ape-practice']);
   const proof = join(root, manifest.bin['ape-proof']);
   assert.equal(execFileSync(process.execPath, [cli, 'proof'], { cwd, encoding: 'utf8', windowsHide: true }),

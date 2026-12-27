@@ -212,7 +212,17 @@ dialog p a{color:var(--primary);text-decoration:underline}
 @media(max-width:455px){nav svg,#openSetup svg{display:none}.preset{flex-wrap:wrap}.row{flex-wrap:wrap}h2{font-size:16px}}
 @media(max-width:370px){.bar .brand{font-size:14px}.brand svg{width:22px;height:22px}.github{font-size:12px;padding:5px}.pane{padding:14px}.tools{gap:4px}}
 
-.welcome{margin:42px 0 27px}
+.welcome{margin:38px 0 19px}
+.liveSavings{display:flex;align-items:center;gap:12px;background:#eef9f6;color:#145345;border:1px solid #b8e5d9;border-radius:12px;padding:15px 18px;margin-bottom:20px;font-size:15px;line-height:1.45;text-decoration:none}
+.liveSavings:hover{border-color:#148261;background:#e4f7f0}
+.liveSavings svg{width:23px;height:23px;flex:none}
+.liveSavings strong{margin-right:5px;color:#074638}
+.liveSavings b{font-size:14px;white-space:nowrap;margin-left:auto}
+@media(max-width:760px){
+  .liveSavings{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:6px 12px;padding:13px}
+  .liveSavings strong{display:block}
+  .liveSavings b{grid-column:2;margin-left:0}
+}
 .welcome p{max-width:750px;margin-top:10px;color:var(--muted);font-size:17px}
 .startGrid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px}
 .startPanel,.practicePanel{border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 5px 14px #30264106;overflow-wrap:anywhere}
@@ -258,10 +268,11 @@ dialog p a{color:var(--primary);text-decoration:underline}
 #copyPractice:hover{background:var(--tint)}
 .practiceTask p:last-child{font-size:13px}
 .practiceTask code{color:var(--ink)}
-.measure{margin:22px 0;gap:15px;font-size:14px;color:var(--muted)}
-.measure>svg{width:22px;height:22px}
+.measure{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start;margin:22px 0;gap:18px 26px;font-size:14px;color:var(--muted)}
+.measure>p{min-width:0;overflow-wrap:anywhere}
+.measure>svg{display:none}
 .measure strong{font-weight:650;color:var(--ink)}
-.measure>a{flex:none;gap:6px;margin-left:auto;padding-left:20px}
+.measure>a{gap:6px}
 .measure a,.measure>svg{color:var(--primary);font-weight:600}
 .measure a:hover{text-decoration:underline}
 @media(max-width:1170px){.brand{font-size:17px}}

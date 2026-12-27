@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Savings by session, week and month · APE</title>
+  <meta name="description" content="Track the estimated cost and tokens saved by reusing APE replies. View the latest session, this week and this month, with cache pricing shown separately.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/savings/">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a id="home" class="brand" href="https://dattadhebe.github.io/ape/">
+      <svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>
+      <span>Agent Prompt Engineer</span>
+    </a>
+    <nav aria-label="Savings"><a href="#activity">Activity</a><a href="#method">Method</a><a class="primary" href="#setup">Set up tracking</a></nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <div class="bar heading">
+    <h1>APE savings</h1>
+    <div class="controls">
+      <span id="mode" role="status" aria-atomic="true">Loading</span>
+      <button hidden id="pause" type="button">Pause updates</button>
+    </div>
+  </div>
+  <div id="notice" role="status" aria-atomic="true" hidden></div>
+  <noscript><p>Enable JavaScript to view the dashboard. Setup instructions are available below.</p></noscript>
+  <section id="overview" hidden aria-labelledby="savings-heading">
+    <div class="bar subheading">
+      <h2 id="savings-heading">Estimated savings from APE reuse</h2>
+      <span id="updated"></span>
+    </div>
+    <div id="cards"></div>
+    <p class="hint">Session means the latest session in this project. The week starts Monday. Dates include both endpoints in local time. Periods can overlap, so read each total separately.</p>
+    <section class="panel" id="activity" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Project activity</h2>
+      <p>A metered turn can cover several model calls. A usage gap means a turn lacked reliable counts.</p>
+      <p id="coverage"></p>
+      <table id="breakdown" aria-labelledby="activity-heading" aria-describedby="coverage">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Session</th><th scope="col">Week</th><th scope="col">Month</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">Cache pricing is separate from APE reuse. A negative cache benefit means extra write costs outweighed read discounts.</p>
+    </section>
+  </section>
+  <section class="panel" id="setup" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">Track your own savings</h2>
+    <p>In your project folder, enable tracking and open the live dashboard. APE stores numeric usage records locally and leaves prompt and reply text out of the savings history.</p>
+    <div class="commands">
+      <div class="command">
+        <code id="enable">npx --ignore-scripts DattaDhebe/ape savings enable</code>
+        <button type="button" data-copy="enable" aria-label="Copy enable command" hidden>Copy</button>
+      </div>
+      <div class="command">
+        <code id="live">npx --ignore-scripts DattaDhebe/ape savings --live</code>
+        <button type="button" data-copy="live" aria-label="Copy live dashboard command" hidden>Copy</button>
+      </div>
+    </div>
+    <p id="copied" role="status"></p>
+    <details>
+      <summary>Try an exact repeat with a local model</summary>
+      <p>With Ollama, local <code>qwen3:4b-instruct</code> and Codex installed, start the command below in your Git root. Replace <code>codex</code> with <code>claude</code> for Claude Code.</p>
+      <div class="command">
+        <code id="reuse">npx --ignore-scripts DattaDhebe/ape ask codex --4b --track --reuse</code>
+        <button type="button" data-copy="reuse" aria-label="Copy local reuse command" hidden>Copy</button>
+      </div>
+      <p>Ask a self-contained question. Verify the answer before typing <code>/keep</code>. Ask exactly the same question again, then rate the reply with <code>/pass</code> or <code>/fail</code>. Only an exact context match can skip generation. The approved answer stays in memory until cleared or the session ends.</p>
+    </details>
+    <p>Keep the dashboard command running. After enabling tracking, start a new APE <code>ask</code> or <code>fields</code> session in another terminal in the same project, or pipe your agent’s usage as shown below. Project rules alone do not record activity. The local page checks for updates every three seconds.</p>
+    <details>
+      <summary>Record turns from Codex or Claude Code</summary>
+      <p>Use either example in your project. Replace the sample request with your own. Running an agent can incur provider charges. For other clients, see the <a href="https://github.com/DattaDhebe/ape/blob/main/examples/savings.md#track-native-coding-sessions">usage format</a>.</p>
+      <div class="commands">
+        <div class="command">
+          <code id="codex">codex exec --json "Summarize this project" | npx --ignore-scripts DattaDhebe/ape savings --from codex</code>
+          <button type="button" data-copy="codex" aria-label="Copy Codex example" hidden>Copy</button>
+        </div>
+        <div class="command">
+          <code id="claude">claude -p --verbose --output-format stream-json "Summarize this project" | npx --ignore-scripts DattaDhebe/ape savings --from claude</code>
+          <button type="button" data-copy="claude" aria-label="Copy Claude Code example" hidden>Copy</button>
+        </div>
+      </div>
+      <p>Native usage contributes model tokens, estimated spend and cache pricing. Estimating APE reuse also requires a matched skipped call.</p>
+    </details>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How to read these estimates</h2>
+    <p><strong>APE reuse.</strong> APE estimates savings by pricing the token counts from the earlier matching call at the configured rates. It excludes extra fees from this estimate. The model could have produced a different reply at a different cost. A dash means there is no matched call to estimate from.</p>
+    <p><strong>Local work.</strong> APE can handle some requests locally, such as reading a field from an approved file. Those skipped calls count as activity. Without a measured comparison, APE leaves their dollar and token savings unpriced.</p>
+    <p><strong>Cache pricing.</strong> This compares the cost of recorded input tokens at the standard price with their cost after cache reads and writes. It applies to model calls that ran. It is excluded from APE reuse savings.</p>
+    <p id="rates"></p>
+    <p>All dollar figures are USD estimates. The default rates are illustrative. A command such as <code>ape savings enable --rates 1,4,0.10,1.25</code> reprices the entire history in the order shown above. This page covers only the activity that APE records for this project.</p>
+  </section>
+</main>
+</body>
+</html>

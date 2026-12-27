@@ -10,6 +10,8 @@
 
 **Turn rough requests into reusable prompts and test the code your agent writes.**
 
+**[Track live savings](#live-savings)** · [See before and after results](#agent-benchmark) · [Set up an agent](#get-started-with-any-coding-agent)
+
 **[Test prompts in ten languages](https://dattadhebe.github.io/ape/languages/practice.html)** · [Join the global challenge](https://github.com/DattaDhebe/ape/issues/1) · [Run the multilingual examples](eval/global/README.md)<br>
 Bring a task in any language. Test whether a shorter instruction still handles every exception.
 
@@ -19,6 +21,27 @@ Bring a task in any language. Test whether a shorter instruction still handles e
 [Maintainer’s confirmation · 26 Dec 2026](https://github.com/majiayu000/claude-skill-registry-core/issues/631#issuecomment-8095683047) · [Archived skill and MIT license](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) · [Created by Datta Dhebe](https://github.com/DattaDhebe)
 
 </div>
+
+## Live savings
+
+**[Open the savings dashboard preview](https://dattadhebe.github.io/ape/savings/)** · [Track Codex, Claude Code or another agent](examples/savings.md)
+
+See tokens used, estimated spend and savings for **this session, this week and this month**. Turn on local history once in your project folder, then open the address printed by the second command.
+
+```sh
+npx --ignore-scripts DattaDhebe/ape savings enable
+npx --ignore-scripts DattaDhebe/ape savings --live
+```
+
+In another terminal, run [APE’s local launcher](examples/savings.md#try-a-repeat) or [pipe in your agent’s usage](examples/savings.md#track-native-coding-sessions). The page updates every three seconds. Project rules alone cannot read usage. Only counters, timestamps and random session IDs are saved locally.
+
+| Recorded example · two local sessions | Latest session | This week | This month |
+|---|---:|---:|---:|
+| Calls skipped by reusing an approved answer | 1 | 2 | 2 |
+| Estimated tokens saved | **1,671** | **7,118** | **7,118** |
+| Estimated cost avoided | **$0.001677** | **$0.007130** | **$0.007130** |
+
+Both clients answered a short question and reused the approved answer once on the same day. APE estimates the skipped cost from the original call. It shows provider cache discounts separately and leaves savings unpriced without a matching call. [How the estimates work](examples/savings.md#what-the-numbers-mean)
 
 ## Agent benchmark
 
@@ -758,7 +781,7 @@ If one task passes immediately and another passes on a retry, the summary shows 
 - The default remains `qwen2.5-coder:7b`. Add `--full` to bypass verified delivery and context changes.
 - `--4b` selects `qwen3:4b-instruct` explicitly. It keeps the standard role and original reply. There is no automatic model switch. Compare prompts using the same model and settings.
 - The meter uses [illustrative prices](eval/agent/plan.json) per million tokens of $1 fresh input, $4 output, $0.10 cache reads and $1.25 cache writes. It counts this session's calls. There is no separate warmup, hosted bill or machine cost estimate. Your own ratings do not establish a savings claim.
-- The tracker keeps counters and the current question for retries in memory. It writes no history file. With piped multiline input you get one unrated cost estimate on standard error. Only the reply goes to standard output.
+- This pinned launcher keeps counters and the current question for retries in memory. It writes no history file. With piped multiline input you get one unrated cost estimate on standard error. Only the reply goes to standard output. For optional local history, use the [current launcher](examples/savings.md).
 
 </details>
 

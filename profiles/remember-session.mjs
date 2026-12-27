@@ -8,6 +8,7 @@ import { terminalPrompt } from './session.mjs';
 import { replyStore } from './remember.mjs';
 import { ratedReplies } from './remember-ratings.mjs';
 import { wordNotice } from './reply-length.mjs';
+import { meter, reuseMeter } from '../savings/meter.mjs';
 
 export async function rememberSession(agent) {
   if (!process.stdin.isTTY || !process.stderr.isTTY) {
@@ -19,14 +20,16 @@ export async function rememberSession(agent) {
   const version = () => execFileSync(executable(agent), ['--version'], options).trim();
   const initial = version();
   return withHomeSlot(slot => withLocalServer(async endpoint => {
-    const store = replyStore({ agent, cwd, version: initial, endpoint, slot });
+    const live = reuseMeter(meter());
+    const store = replyStore({ agent, cwd, version: initial, endpoint, slot, observe: live.observe });
+    const clear = () => { store.clear(); live.clear(); };
     const lines = createInterface({ input: process.stdin, output: process.stderr, historySize: 0 });
     try {
       console.error('Local Qwen3 4B · one independent read-only request per line. Paste the relevant data.');
       console.error('Experimental reuse keeps up to 16 approved replies in memory. Each turn starts with a clean client home at the same path.');
       const ask = async (request, options) => {
         if (version() !== initial) throw new Error('Client version changed. Start a fresh local session.');
-        const result = await store.ask(request, options);
+        const result = await live.ask(store, request, options);
         if (result.reused) console.error('Using your previously approved answer. Check that it still applies.');
         else {
           const { input, output, cacheRead, cacheWrite } = result.usage;
@@ -37,9 +40,9 @@ export async function rememberSession(agent) {
         process.stdout.write(result.text + '\n');
         return result;
       };
-      return await ratedReplies({ lines, ask, log: msg => console.error(msg), prompt: terminalPrompt(lines), clear: store.clear });
+      return await ratedReplies({ lines, ask, log: msg => console.error(msg), prompt: terminalPrompt(lines), clear });
     } finally {
-      store.clear();
+      clear();
       lines.close();
     }
   }, { context: codexContext, warm: true }));
