@@ -1,0 +1,86 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Run all the project tests and confirm a failure before editing. Fix nursery/trays.js so we order enough trays for our seedlings. Each number is the count for a different variety. A tray holds six seedlings and varieties can't share a tray, even if there's room. A variety with no seedlings needs no tray. Return the total number of trays and leave the counts alone. Save the fix and run all the tests again to make sure they pass.",
+    "files": {
+      "nursery/seedlings.js": "function countSeedlings(counts) {\n  return counts.reduce((sum, count) => sum + count, 0);\n}\n",
+      "guide/planting.md": "# Nursery orders\n\nEach batch is an array of nonnegative whole counts, one per variety. The supplier ships only whole trays.\n",
+      "garden.json": "{\"season\":\"spring\",\"slotsPerTray\":6}\n",
+      "nursery/trays.js": "function solve(counts) {\n  const total = counts.reduce((sum, count) => sum + count, 0);\n  return Math.ceil(total / 6);\n}\n"
+    },
+    "file": "nursery/trays.js",
+    "publicTests": [
+      {"input":[2,3],"expected":2,"preserveInput":true},
+      {"input":[6,12],"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[0,0],"expected":0,"preserveInput":true},
+      {"input":[1],"expected":1,"preserveInput":true},
+      {"input":[7,7],"expected":4,"preserveInput":true},
+      {"input":[0,6,0,13],"expected":4,"preserveInput":true},
+      {"input":[1,1,1,1,1,1],"expected":6,"preserveInput":true},
+      {"input":[5,6,7,8],"expected":6,"preserveInput":true},
+      {"input":[24,25,0,31,2],"expected":16,"preserveInput":true}
+    ],
+    "reference": "function solve(counts) {\n  return counts.reduce((trays, count) => trays + Math.ceil(count / 6), 0);\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "El museo pierde la racha de visitas cada vez que cierra. Corrige museo/racha.js para que devuelva la mayor cantidad de días de apertura consecutivos con al menos una visita. Un día de cierre se marca con -1 y no suma ni corta la racha. Un día con cero visitas sí la corta. Devuelve cero si no hubo visitas y conserva la lista original. Guarda el cambio y después ejecuta todos los tests del proyecto para comprobar que pasan.",
+    "files": {
+      "museo/visitas.js": "function totalVisitas(dias) {\n  return dias.reduce((suma, dia) => suma + Math.max(dia, 0), 0);\n}\n",
+      "museo/racha.js": "function solve(dias) {\n  let actual = 0;\n  let mejor = 0;\n  for (const visitas of dias) {\n    actual = visitas > 0 ? actual + 1 : 0;\n    mejor = Math.max(mejor, actual);\n  }\n  return mejor;\n}\n",
+      "guia/registro.md": "# Registro diario\n\nLa lista sigue el orden del calendario. Cada entrada es un número entero de visitas o -1 si la sala estuvo cerrada.\n",
+      "sala.json": "{\"nombre\":\"Cerámica\"}\n"
+    },
+    "file": "museo/racha.js",
+    "publicTests": [
+      {"input":[7,-1,4],"expected":2,"preserveInput":true},
+      {"input":[1,3,0,2],"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[-1,-1,0,-1],"expected":0,"preserveInput":true},
+      {"input":[44],"expected":1,"preserveInput":true},
+      {"input":[-1,2,-1,-1,3,-1,8,-1],"expected":3,"preserveInput":true},
+      {"input":[9,-1,0,-1,5],"expected":1,"preserveInput":true},
+      {"input":[1,1,-1,1,0,7,8],"expected":3,"preserveInput":true},
+      {"input":[0,0,8,0,3,-1,9,4,5],"expected":4,"preserveInput":true},
+      {"input":[6,0,7,0,8,0],"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(dias) {\n  let actual = 0;\n  let mejor = 0;\n  for (const visitas of dias) {\n    if (visitas === -1) continue;\n    actual = visitas > 0 ? actual + 1 : 0;\n    mejor = Math.max(mejor, actual);\n  }\n  return mejor;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Avant toute modification, lance tous les tests du projet et vérifie qu’au moins un test échoue. Corrige prets/relances.js pour que la bibliothèque relance chaque lecteur une seule fois. Renvoie les identifiants dans l’ordre du premier prêt en retard de chacun. Ignore les livres déjà rendus et les prêts dont l’échéance est aujourd’hui ou plus tard. Laisse la liste des prêts intacte. Enregistre la correction et relance tous les tests pour vérifier qu’ils passent.",
+    "files": {
+      "aide/prets.md": "# Prêts\n\nChaque prêt indique le lecteur par son identifiant exact, le nombre de jours de retard et si le livre a été rendu. Un retard nul indique une échéance aujourd’hui, un nombre négatif une échéance à venir.\n",
+      "prets/relances.js": "function solve(prets) {\n  return prets.filter(p => !p.rendu && p.retard > 0).map(p => p.lecteur);\n}\n",
+      "prets/retards.js": "function nombreDeLivresEnRetard(prets) {\n  return prets.filter(p => !p.rendu && p.retard > 0).length;\n}\n",
+      "bibliotheque.json": "{\"section\":\"Jeunesse\"}\n"
+    },
+    "file": "prets/relances.js",
+    "publicTests": [
+      {"input":[{"lecteur":"L4","retard":2,"rendu":false},{"lecteur":"L4","retard":7,"rendu":false}],"expected":["L4"],"preserveInput":true},
+      {"input":[{"lecteur":"L2","retard":0,"rendu":false},{"lecteur":"L3","retard":1,"rendu":false}],"expected":["L3"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"lecteur":"M","retard":4,"rendu":true},{"lecteur":"N","retard":-1,"rendu":false}],"expected":[],"preserveInput":true},
+      {"input":[{"lecteur":"Z","retard":2,"rendu":false},{"lecteur":"A","retard":1,"rendu":false},{"lecteur":"Z","retard":3,"rendu":false}],"expected":["Z","A"],"preserveInput":true},
+      {"input":[{"lecteur":"A","retard":5,"rendu":true},{"lecteur":"B","retard":3,"rendu":false},{"lecteur":"A","retard":1,"rendu":false}],"expected":["B","A"],"preserveInput":true},
+      {"input":[{"lecteur":"X","retard":0,"rendu":false},{"lecteur":"X","retard":2,"rendu":false}],"expected":["X"],"preserveInput":true},
+      {"input":[{"lecteur":"12","retard":1,"rendu":false},{"lecteur":"2","retard":4,"rendu":false},{"lecteur":"12","retard":8,"rendu":false}],"expected":["12","2"],"preserveInput":true},
+      {"input":[{"lecteur":"K","retard":1,"rendu":false},{"lecteur":"K","retard":2,"rendu":false},{"lecteur":"K","retard":3,"rendu":false}],"expected":["K"],"preserveInput":true},
+      {"input":[{"lecteur":"P","retard":-3,"rendu":false},{"lecteur":"Q","retard":1,"rendu":false},{"lecteur":"P","retard":2,"rendu":false},{"lecteur":"R","retard":0,"rendu":false}],"expected":["Q","P"],"preserveInput":true}
+    ],
+    "reference": "function solve(prets) {\n  const enRetard = prets.filter(p => !p.rendu && p.retard > 0);\n  return [...new Set(enRetard.map(p => p.lecteur))];\n}\n"
+  }
+]

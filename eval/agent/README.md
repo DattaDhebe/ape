@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Retrying an unchanged repair
+
+The [interrupted retry trial](echo/README.md) recorded 84 calls across the two clients. None triggered a retry. One further start has unknown usage. Two of 24 separate controls would have triggered an unwanted retry, so the experiment stays off. The trial provides no estimate of accuracy or savings.
+
 ## Shared opening and a final check
 
 In [128 new calls across three languages](tail/README.md), estimated cost per success fell 37.5% for Codex and 59.6% for Claude Code. The experimental opening remains off because both clients lost previously correct results and the selector changed 14 of 36 controls. [Inspect the calls and cache history](https://dattadhebe.github.io/ape/tail/). A separate local [unchanged code notice](../../examples/savings.md#unchanged-code) now works in tracked sessions.

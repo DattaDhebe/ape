@@ -1,0 +1,155 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "Our new thumbnail preset is called Pocket. It caps the width at 480 pixels and strips location tags. The old Wall preset kept those tags and allowed 1600 pixels. Give me just the new preset as a JSON object with exactly three keys. Use name for its exact name, maxWidth for the integer pixel limit and keepLocation for a boolean indicating whether it retains location tags.",
+    "inline": true,
+    "files": {
+      "README.md": "The photo viewer builds thumbnails for several screen sizes.\n",
+      "docs/preview.txt": "The preview panel opens to the right of the gallery.\n",
+      "docs/preview-mobile.txt": "On mobile, tap a photo to open its preview.\n",
+      "config/gallery.json": "{\"columns\":4}\n"
+    },
+    "expected": {
+      "name": "Pocket",
+      "maxWidth": 480,
+      "keepLocation": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Consulta public/envios.txt para preparar la ficha del segundo lote de etiquetas. Devuelve solo un objeto JSON con tres claves. En codigo conserva el código del lote como cadena, incluidos los ceros iniciales. En cajas indica el número entero de cajas y en urgente indica con un booleano si el envío es urgente.",
+    "inline": false,
+    "files": {
+      "README.md": "Esta aplicación organiza los envíos de la imprenta.\n",
+      "docs/envios.txt": "En la prueba de impresión, el segundo lote de etiquetas tuvo el código 0091 y se envió en dos cajas por correo ordinario.\n",
+      "public/envios.txt": "El primer lote de etiquetas, con código 0043, salió en 9 cajas por envío ordinario. El segundo lote, con código 0072, salió en 6 cajas por envío urgente.\n",
+      "config/impresora.json": "{\"papel\":\"A4\"}\n"
+    },
+    "expected": {
+      "codigo": "0072",
+      "cajas": 6,
+      "urgente": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Dans public/ateliers.txt, retrouve les détails de la dernière séance de gravure du samedi. Réponds uniquement avec un objet JSON de trois champs. Utilise salle pour le nom exact de la salle, places pour le nombre entier de places et intervenant pour le nom de la personne qui anime la séance, ou null si personne n’est encore désigné.",
+    "inline": false,
+    "files": {
+      "README.md": "Le centre culturel ouvre ses ateliers au public le samedi.\n",
+      "public/ateliers.txt": "Gravure du samedi\nLa séance de 10 h a lieu dans la salle Ambre avec Inès Roy et offre 15 places. La dernière séance, à 16 h, se tient dans la salle Érable et offre 12 places. Personne n’est encore désigné pour l’animer.\n",
+      "config/agenda.json": "{\"jour\":\"samedi\"}\n",
+      "archives/ateliers.txt": "Le trimestre dernier, la dernière séance de gravure du samedi réunissait 18 personnes dans la salle Pin avec Paul Renard.\n"
+    },
+    "expected": {
+      "salle": "Érable",
+      "places": 12,
+      "intervenant": null
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿A qué cola envío este aviso? Usa Cobros si el importe es incorrecto, Acceso si el cliente no puede entrar y Recibos si falta un comprobante. El cliente puede entrar y confirma que el importe es correcto, pero nunca recibió el comprobante. Responde solo con el nombre exacto de la cola.",
+    "inline": true,
+    "files": {
+      "README.md": "El equipo atiende consultas sobre suscripciones.\n",
+      "docs/avisos.txt": "Cada aviso tiene un identificador único.\n",
+      "docs/avisos-movil.txt": "La aplicación móvil muestra los avisos más recientes primero.\n",
+      "config/idioma.json": "{\"idioma\":\"es\"}\n"
+    },
+    "expected": "Recibos"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "fr",
+    "request": "En appliquant les règles de public/tri.txt, quelle étiquette faut-il attribuer à une vidéo qui dure exactement 90 secondes et contient des sous-titres et une piste audio ? Donne uniquement l’étiquette telle qu’elle figure dans le fichier.",
+    "inline": false,
+    "files": {
+      "README.md": "Les vidéos de formation sont réparties entre les équipes de montage.\n",
+      "config/lecteur.json": "{\"volume\":65}\n",
+      "archives/tri.txt": "Ancienne règle de tri des vidéos. À partir de 90 secondes, utiliser Long. Pour les vidéos plus courtes, utiliser Court.\n",
+      "public/tri.txt": "Règles de tri des vidéos\nAu-delà de 90 secondes, utiliser Long. Pour les autres vidéos, utiliser Muet si la piste audio manque, Accessible si la vidéo a une piste audio et des sous-titres, et Standard si elle a une piste audio sans sous-titres.\n"
+    },
+    "expected": "Accessible"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "en",
+    "request": "Using public/mirrors.txt, decide what to do with the East mirror after its latest sync. Choose Rebuild if any files are corrupt, Retry if any are missing but none are corrupt, or Ready if neither problem remains. Return just the label with the capitalization shown.",
+    "inline": false,
+    "files": {
+      "README.md": "The download service keeps mirrors in two regions.\n",
+      "public/mirrors.txt": "Sync log in chronological order\nEast at 08:00 had two corrupt files and three missing files. East at 10:00 had no corrupt files and one missing file. West at 11:00 had no missing or corrupt files.\n",
+      "docs/mirrors.txt": "The training example shows a completed sync with no missing or corrupt files on the East mirror.\n",
+      "config/sync.json": "{\"parallel\":3}\n"
+    },
+    "expected": "Retry"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Rédige en français un rappel pour les bénévoles de la collecte de livres. Demande-leur de se retrouver devant le portail bleu à 8 h 30 et d’apporter des cartons pliés. Limite le message à deux phrases.",
+    "inline": true,
+    "files": {
+      "README.md": "Les bénévoles organisent des collectes dans les écoles du quartier.\n",
+      "docs/collecte.txt": "Un responsable accueille les nouveaux bénévoles.\n",
+      "docs/collecte-ete.txt": "La collecte d’été concerne les fournitures scolaires.\n",
+      "config/equipe.json": "{\"secteur\":\"Sud\"}\n"
+    },
+    "rubric": [
+      "The whole response is a reminder in French of at most two sentences.",
+      "It asks volunteers to meet in front of the blue gate.",
+      "It gives the meeting time as 8:30 in the morning.",
+      "It asks volunteers to bring folded cardboard boxes."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Use public/returns.txt to write a two-sentence message in English for a customer returning a rented bicycle after closing. Explain where to leave it, how to secure it and where the key goes.",
+    "inline": false,
+    "files": {
+      "README.md": "The rental desk lends bicycles and helmets.\n",
+      "archives/returns.txt": "After closing, leave the bicycle at the front rail, secure it with a chain and mail the key back to the shop.\n",
+      "config/desk.json": "{\"opens\":\"08:00\"}\n",
+      "public/returns.txt": "During business hours, take the bicycle and key to the counter. After closing, park the bicycle at the rack behind the shop. Lock the frame to the rack with the supplied U-lock. Drop the key into the orange box beside the back door.\n"
+    },
+    "rubric": [
+      "The whole response is an English message of exactly two sentences for the customer.",
+      "It directs the customer to the bicycle rack behind the shop.",
+      "It tells the customer to lock the bicycle frame to the rack with the supplied U-lock.",
+      "It tells the customer to drop the key into the orange box beside the back door."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Según public/avisos.txt, ¿cómo puede una usuaria recibir un resumen semanal en vez de avisos diarios? Escribe una sola frase de ayuda en español que indique qué menú abrir, qué opción elegir y qué botón pulsar.",
+    "inline": false,
+    "files": {
+      "README.md": "El panel permite gestionar las preferencias de cada cuenta.\n",
+      "public/avisos.txt": "Preferencias de correo\nAbre el menú Comunicaciones. Para recibir un único correo por semana, elige Resumen semanal. Para recibir un correo cada día, elige Aviso diario. Pulsa Confirmar para aplicar la selección.\n",
+      "docs/avisos.txt": "En la aplicación de escritorio anterior, el menú Alertas ofrecía la opción Semanal y el botón Guardar.\n",
+      "config/correo.json": "{\"formato\":\"texto\"}\n"
+    },
+    "rubric": [
+      "The entire response is one sentence of help text in Spanish.",
+      "It tells the user to open the menu named Comunicaciones.",
+      "It directs the user to choose Resumen semanal.",
+      "It tells the user to press Confirmar."
+    ]
+  }
+]

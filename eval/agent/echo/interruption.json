@@ -1,0 +1,40 @@
+{
+  "hash": "4485569d9a165121a29566e1413a66035eb6aceab376313e63e35aa3afc1ab21",
+  "model": "qwen3:4b-instruct",
+  "usdPerMillion": { "input": 1, "output": 4, "cacheRead": 0.1, "cacheWrite": 1.25 },
+  "screen": { "repairs": 12, "controls": 24, "eligible": 7, "wrong": 0, "falseSelections": 2 },
+  "plannedBlocks": 12,
+  "plannedStarts": 252,
+  "completeBlocks": [
+    {
+      "agent": "codex", "arm": "stock", "repeat": 1,
+      "starts": 21, "done": 21, "receipts": 21, "retries": 0,
+      "input": 9237, "output": 3346, "cacheRead": 107001, "cacheWrite": 0, "extraCost": 0,
+      "tokens": 119584, "estimatedUSD": 0.0333211, "fullInputUSD": 0.129622
+    },
+    {
+      "agent": "codex", "arm": "repeat", "repeat": 1,
+      "starts": 21, "done": 21, "receipts": 21, "retries": 0,
+      "input": 9237, "output": 2671, "cacheRead": 107001, "cacheWrite": 0, "extraCost": 0,
+      "tokens": 118909, "estimatedUSD": 0.0306211, "fullInputUSD": 0.126922
+    },
+    {
+      "agent": "codex", "arm": "feedback", "repeat": 1,
+      "starts": 21, "done": 21, "receipts": 21, "retries": 0,
+      "input": 9237, "output": 3507, "cacheRead": 107001, "cacheWrite": 0, "extraCost": 0,
+      "tokens": 119745, "estimatedUSD": 0.0339651, "fullInputUSD": 0.130266
+    },
+    {
+      "agent": "claude", "arm": "feedback", "repeat": 1,
+      "starts": 21, "done": 21, "receipts": 21, "retries": 0,
+      "input": 36649, "output": 1776, "cacheRead": 429, "cacheWrite": 0, "extraCost": 0,
+      "tokens": 38854, "estimatedUSD": 0.0437959, "fullInputUSD": 0.044182
+    }
+  ],
+  "interrupted": { "agent": "claude", "arm": "repeat", "repeat": 1, "starts": 1, "done": 0, "receipts": 0 },
+  "totals": {
+    "started": 85, "unstarted": 167, "done": 84, "receipts": 84, "retries": 0, "unmeteredStarts": 1,
+    "input": 64360, "output": 11300, "cacheRead": 321432, "cacheWrite": 0, "extraCost": 0,
+    "tokens": 397092, "estimatedUSD": 0.1417032, "fullInputUSD": 0.430992
+  }
+}
