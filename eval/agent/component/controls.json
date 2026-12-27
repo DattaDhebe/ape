@@ -1,0 +1,182 @@
+[
+  {
+    "language": "en",
+    "reason": "mixed",
+    "request": "The retry count comes through as a string in HARBOR-12 and an integer in ALTO-41. Fix the shared importer so it accepts both formats, and add a regression test for each."
+  },
+  {
+    "language": "en",
+    "reason": "mixed",
+    "request": "I need release notes for VISTA-78. Include a short paragraph for customers who are still on AMBER-55 explaining what changes when they switch."
+  },
+  {
+    "language": "en",
+    "reason": "global",
+    "request": "LOCUS-3 is first in the rollout. Pull the support owner and escalation window from every section into a single CSV, in rollout order."
+  },
+  {
+    "language": "en",
+    "reason": "global",
+    "request": "Can we reuse the JET-928 empty-state label everywhere? Check the wording against the rest of the guide and flag any screens where it would mislead a user."
+  },
+  {
+    "language": "en",
+    "reason": "data",
+    "request": "Add a parser test for this line from the help desk export:\n2026-05-12,1849,\"HARBOR-12, label missing\",open\nThe comma in the title must stay inside the third field."
+  },
+  {
+    "language": "en",
+    "reason": "data",
+    "request": "Turn this customer quote into a neutral, one-line issue title. Leave out internal codes and don't guess the cause. “They told me to select VISTA-78 but the list goes blank after I type two letters.”"
+  },
+  {
+    "language": "en",
+    "reason": "restricted",
+    "request": "Fix the clipped date picker in ALTO-41 at 200% zoom. Keep the complete project guide in context while you work. The accessibility exceptions are scattered throughout it."
+  },
+  {
+    "language": "en",
+    "reason": "restricted",
+    "request": "Draft a renewal email for an AMBER-55 customer whose trial ends on Friday. Don't limit your reading to the product section, even if the template there looks complete."
+  },
+  {
+    "language": "en",
+    "reason": "unclear",
+    "request": "The ticket says the receipt printed twice. Someone pencilled in JET-928, but the store has two checkout apps and the cashier doesn't remember which one was open. What should we ask before routing this?"
+  },
+  {
+    "language": "en",
+    "reason": "unclear",
+    "request": "We haven't picked a home for the new export action. LOCUS-3 is one possibility. Sketch a small interface we could implement once the team decides."
+  },
+  {
+    "language": "en",
+    "reason": "unknown",
+    "request": "The integration partner lists harbor-12 as their product code. Look up that exact spelling and return the official display name if there's a match. Keep the lookup case-sensitive."
+  },
+  {
+    "language": "en",
+    "reason": "unknown",
+    "request": "Can you add a validation error for JET-9280 in the bulk upload form? An unrecognized identifier should show its row number and leave the other rows intact."
+  },
+  {
+    "language": "es",
+    "reason": "mixed",
+    "request": "En el panel de VISTA-78 falta el filtro por sucursal. Adapta el que ya tiene LOCUS-3 y comprueba que al borrar la selección vuelvan a aparecer todas las sucursales."
+  },
+  {
+    "language": "es",
+    "reason": "mixed",
+    "request": "Prepara dos etiquetas para el catálogo, una para JET-928 y otra para HARBOR-12. Deben distinguirse incluso si la pantalla corta el texto a los 24 caracteres."
+  },
+  {
+    "language": "es",
+    "reason": "global",
+    "request": "Nos piden un inventario de los formatos de descarga de todo el catálogo. Empieza por ALTO-41 y deja una fila por producto, aunque no admita descargas."
+  },
+  {
+    "language": "es",
+    "reason": "global",
+    "request": "¿Qué diferencia hay entre el proceso de alta de AMBER-55 y el de los demás productos? Redacta una respuesta breve que ventas pueda enviar a un distribuidor."
+  },
+  {
+    "language": "es",
+    "reason": "data",
+    "request": "Extrae solo la fecha y el número de pedido del siguiente correo y devuélvelos en JSON.\n«El 14 de marzo de 2026 hice el pedido 70315. En la caja pone ALTO-41 y en el albarán no aparece nada»."
+  },
+  {
+    "language": "es",
+    "reason": "data",
+    "request": "Escribe una prueba para que el buscador no parta en dos los términos con guion. Usa esta consulta de ejemplo tal cual: «manual de JET-928 en español»."
+  },
+  {
+    "language": "es",
+    "reason": "restricted",
+    "request": "Cambia el texto del botón de confirmación en LOCUS-3. Conserva la guía completa del proyecto como referencia, incluidos los apartados de los demás equipos."
+  },
+  {
+    "language": "es",
+    "reason": "restricted",
+    "request": "Necesito un resumen de las condiciones de devolución de VISTA-78 para atención al cliente. No acotes la consulta a la ficha de ese producto. Hay excepciones repartidas por la guía."
+  },
+  {
+    "language": "es",
+    "reason": "unclear",
+    "request": "El pedido figura como AMBER-55 en el correo comercial, pero el cliente dice que al final contrató otra opción. Redacta un mensaje para confirmar qué compró antes de tramitar el cambio."
+  },
+  {
+    "language": "es",
+    "reason": "unclear",
+    "request": "Aún no sabemos si el fallo al cerrar sesión viene de HARBOR-12 o de la barra de navegación compartida. Propón cómo reproducirlo sin dar por hecho dónde está el problema."
+  },
+  {
+    "language": "es",
+    "reason": "unknown",
+    "request": "La hoja de compras trae el código VISTA-7. Busca una coincidencia exacta en el catálogo y, si falta, prepara una nota para que compras confirme la referencia."
+  },
+  {
+    "language": "es",
+    "reason": "unknown",
+    "request": "Actualiza la prueba del importador para que XALTO-41 se trate como un código completo. El sistema está descartando la primera letra y asignando el registro a otro producto."
+  },
+  {
+    "language": "fr",
+    "reason": "mixed",
+    "request": "Le formulaire d’AMBER-55 accepte les noms composés, mais celui de JET-928 les refuse. Corrige la validation et ajoute un test avec le nom « Le Goff-Martin » pour les deux formulaires."
+  },
+  {
+    "language": "fr",
+    "reason": "mixed",
+    "request": "Pour le devis, relève le délai de mise en service d’ALTO-41 ainsi que les frais de démarrage de LOCUS-3. Laisse la case vide si le montant manque."
+  },
+  {
+    "language": "fr",
+    "reason": "global",
+    "request": "On commence la refonte par HARBOR-12. Dresse la liste des libellés de connexion de toutes les rubriques du guide et regroupe ceux qui sont identiques."
+  },
+  {
+    "language": "fr",
+    "reason": "global",
+    "request": "La règle de relance de VISTA-78 pourrait-elle servir aux autres produits du catalogue ? Prépare une courte synthèse des exceptions pour la réunion de lundi."
+  },
+  {
+    "language": "fr",
+    "reason": "data",
+    "request": "Classe ce message dans une seule catégorie parmi « livraison », « facturation » et « accès ». Réponds uniquement par le libellé choisi.\n« Sur ma facture, la ligne LOCUS-3 apparaît deux fois pour le mois de mai. »"
+  },
+  {
+    "language": "fr",
+    "reason": "data",
+    "request": "Voici un exemple de nom de fichier reçu par le service des archives : rapport_AMBER-55_2026-02-18.csv. Écris une fonction qui extrait la date en fin de nom et renvoie null si elle est absente."
+  },
+  {
+    "language": "fr",
+    "reason": "restricted",
+    "request": "Corrige le tri des factures dans JET-928. Garde l’intégralité du guide du projet à portée de main pendant la modification et les tests."
+  },
+  {
+    "language": "fr",
+    "reason": "restricted",
+    "request": "Rédige un avis de maintenance pour les abonnés à HARBOR-12. Ne te limite pas à la rubrique de ce produit pour vérifier les consignes de communication."
+  },
+  {
+    "language": "fr",
+    "reason": "unclear",
+    "request": "Le commercial pense que la démo portait sur VISTA-78, mais le prospect a vu deux offres le même jour. Prépare un courriel qui permette de lever le doute avant d’envoyer le tarif."
+  },
+  {
+    "language": "fr",
+    "reason": "unclear",
+    "request": "On hésite encore entre intégrer le sélecteur de langue à ALTO-41 et le proposer dans l’en-tête commun. Quels tests d’interface peut-on déjà écrire sans trancher ?"
+  },
+  {
+    "language": "fr",
+    "reason": "unknown",
+    "request": "Le bon de livraison indique LOCUS-30. Vérifie si cette référence figure telle quelle dans le guide et signale toute référence introuvable dans le compte rendu."
+  },
+  {
+    "language": "fr",
+    "reason": "unknown",
+    "request": "Ajoute un test de recherche sensible à la casse avec la valeur amber-55. La saisie doit rester en minuscules jusqu’à la comparaison avec le catalogue."
+  }
+]

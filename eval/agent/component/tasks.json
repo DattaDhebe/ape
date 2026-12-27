@@ -1,0 +1,260 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "section": 1,
+    "request": "Our HARBOR-12 stock estimate is coming up short on long runs. Fix solve(input) in solution.js so it takes the integer number of finished jackets in one uninterrupted run and returns the integer number of carrier sheets to issue. Save the change and run the tests.",
+    "starter": "function solve(input) {\n  if (input === 0) return 0;\n  return Math.ceil(input / 3) + 7;\n}",
+    "reference": "function solve(input) {\n  if (input === 0) return 0;\n  const pulls = Math.floor((input - 1) / 180);\n  return Math.ceil(input / 3) + 7 + 2 * pulls;\n}",
+    "publicTests": [
+      [
+        181,
+        70
+      ],
+      [
+        180,
+        67
+      ]
+    ],
+    "tests": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        179,
+        67
+      ],
+      [
+        182,
+        70
+      ],
+      [
+        360,
+        129
+      ],
+      [
+        361,
+        132
+      ],
+      [
+        6000,
+        2073
+      ]
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "section": 2,
+    "request": "La factura de una sesión larga en ALTO-41 sale mal. Corrige solve(input) en solution.js para que reciba la duración de una sola sesión en minutos enteros, ya descontadas las paradas por averías del taller, y devuelva el número entero de minutos facturables. Guarda los cambios y ejecuta las pruebas.",
+    "starter": "function solve(input) {\n  return 8 * Math.ceil(Math.max(0, input - 12) / 8);\n}",
+    "reference": "function solve(input) {\n  if (input <= 12) return 0;\n  if (input <= 60) return 8 * Math.ceil((input - 12) / 8);\n  return 48 + 15 * Math.ceil((input - 60) / 15);\n}",
+    "publicTests": [
+      [
+        61,
+        63
+      ],
+      [
+        60,
+        48
+      ]
+    ],
+    "tests": [
+      [
+        0,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        21,
+        16
+      ],
+      [
+        59,
+        48
+      ],
+      [
+        75,
+        63
+      ],
+      [
+        76,
+        78
+      ],
+      [
+        480,
+        468
+      ]
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "section": 3,
+    "request": "Le poids annoncé pour certains envois VISTA-78 est trop faible. Corrige la fonction solve(input) dans solution.js. Elle reçoit le nombre entier de planches photographiques à expédier en un seul colis et doit renvoyer la masse totale du colis fermé en grammes entiers. Enregistre la correction et lance les tests.",
+    "starter": "function solve(input) {\n  if (input === 0) return 0;\n  return 146 + 24 * input + 9 * Math.floor((input - 1) / 8);\n}",
+    "reference": "function solve(input) {\n  if (input === 0) return 0;\n  const packing = input > 96 ? 184 : 146;\n  return packing + 24 * input + 9 * Math.floor((input - 1) / 8);\n}",
+    "publicTests": [
+      [
+        97,
+        2620
+      ],
+      [
+        96,
+        2549
+      ]
+    ],
+    "tests": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        170
+      ],
+      [
+        8,
+        338
+      ],
+      [
+        9,
+        371
+      ],
+      [
+        16,
+        539
+      ],
+      [
+        104,
+        2788
+      ],
+      [
+        105,
+        2821
+      ],
+      [
+        200,
+        5200
+      ]
+    ]
+  },
+  {
+    "id": "extraction-en",
+    "language": "en",
+    "workload": "extraction",
+    "section": 4,
+    "request": "I need the LOCUS-3 collection record for a single order of two glazed conservation mounts. Their outside dimensions are 420 × 480 mm and 700 × 900 mm. Return only a JSON object with rack (string code), handlingEUR (number for the entire order) and twoPeople (boolean indicating whether two people are required).",
+    "expected": {
+      "rack": "BEECH",
+      "handlingEUR": 12.25,
+      "twoPeople": true
+    }
+  },
+  {
+    "id": "extraction-es",
+    "language": "es",
+    "workload": "extraction",
+    "section": 5,
+    "request": "Ha vuelto una prueba de color de AMBER-55 tras una exposición itinerante en tres sedes. No se lee el número de serie de la prueba y hay restos de adhesivo en el reverso. Devuelve solo un objeto JSON con zona (código de almacenamiento como cadena), dias (número entero de días de retención) y revision (booleano que indica si hace falta que la examine un conservador).",
+    "expected": {
+      "zona": "CLAY",
+      "dias": 55,
+      "revision": true
+    }
+  },
+  {
+    "id": "extraction-fr",
+    "language": "fr",
+    "workload": "extraction",
+    "section": 6,
+    "request": "Je prépare la machine pour un dépliant JET-928 de 210 mm de largeur une fois plié, hors patte de collage. Le papier fait 150 g/m² et le pli est perpendiculaire au sens des fibres. Renvoie uniquement un objet JSON avec guide (code sous forme de chaîne), profondeurMm (profondeur de la patte en millimètres, nombre entier) et rainage (booléen indiquant si la patte doit être rainée).",
+    "expected": {
+      "guide": "SWIFT",
+      "profondeurMm": 8,
+      "rainage": true
+    }
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "workload": "classification",
+    "section": 2,
+    "request": "For ALTO-41 an artist wants a white opening inside a solid field enlarged by half a millimetre. The outside silhouette stays the same. The stencil has already been cut and the message came in at 16:20 on the working day before the session. The artist wants to keep the booking. Reply with just the exact routing label for the change.",
+    "expected": "RECUT"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "workload": "classification",
+    "section": 6,
+    "request": "En la inspección de JET-928, el pegamento no toca la imagen y el mapa cerrado sobresale 3 mm de la cubierta. Si recortamos el sobrante, el corte atravesará una línea impresa de la leyenda. ¿Qué decisión corresponde a esta prueba? Responde solo con la etiqueta exacta.",
+    "expected": "REFOLD"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "workload": "classification",
+    "section": 4,
+    "request": "Au comptoir LOCUS-3, un chauffeur se présente seul avec le bon numéro pour un passe-partout sous verre de 400 × 450 mm. Le biseau se détache sur un côté. Personne de l’atelier n’est affecté au retrait. Réponds uniquement par le code exact de la consigne à appliquer.",
+    "expected": "REWORK"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "workload": "writing",
+    "section": 5,
+    "request": "A gallery just found a missing AMBER-55 proof after its loan closed. The serial number is legible. Write a short, warm email in English thanking the finder and explaining which number to send us, how to pack the proof, how collection works and whether there’s a late fee.",
+    "rubric": [
+      "Uses a brief, friendly English email addressed to the finder and thanks them for finding the proof.",
+      "Asks the finder to send the loan desk the serial number from the reverse of the proof.",
+      "Asks the finder to put the proof in a clean paper envelope and keep tape off the proof.",
+      "Confirms that the desk will arrange prepaid collection once it receives the number and that there is no late fee."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "workload": "writing",
+    "section": 3,
+    "request": "Una galería acaba de recibir un envío VISTA-78 con el indicador de humedad rosa. El paquete sigue cerrado. Redacta un correo breve y tranquilo en español para decirles cómo conservarlo, qué foto enviarnos y en qué plazo, y cuándo les contactaremos para la inspección.",
+    "rubric": [
+      "El mensaje es un correo breve en español dirigido a la galería, con un tono sereno y sin prometer una sustitución.",
+      "Pide mantener el paquete cerrado y en posición horizontal en una habitación seca.",
+      "Solicita una sola foto que muestre juntos el indicador y la etiqueta de envío, y pide enviarla al taller en las 24 horas siguientes a la entrega.",
+      "Explica que el equipo de expediciones contactará con la galería para concertar una inspección en los dos días laborables siguientes a la recepción de la foto."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "workload": "writing",
+    "section": 1,
+    "request": "Pour la réimpression HARBOR-12, la galerie change uniquement la couleur de la feuille de marquage et propose de valider une photo. Rédige un court courriel en français à la galerie. Explique avec tact ce que nous lui enverrons, qui doit donner son accord et comment conserver le créneau de cet après-midi. Précise ce qui se passe en cas de réponse tardive.",
+    "rubric": [
+      "Le courriel est bref, courtois et rédigé en français pour la galerie. Il explique que le changement de couleur rend la validation sur photo insuffisante.",
+      "Annonce l’envoi d’un exemplaire physique plié avec un échantillon séparé de la nouvelle feuille de marquage.",
+      "Demande l’accord écrit de la personne habilitée par la galerie au plus tard à 14 h 30, heure locale de l’atelier, pour conserver le créneau de l’après-midi.",
+      "Précise que le créneau sera libéré passé ce délai et que le prochain créneau disponible sera proposé à réception de l’accord, sans promettre de date précise."
+    ]
+  }
+]
