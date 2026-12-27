@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "El presupuesto de la reforma me sale caro cuando uso el mismo color de azulejo en varias paredes. ¿Puedes corregir solve(x)? Cada pared aporta un par [color, cantidad] al array x. El color es una cadena y la cantidad es un entero no negativo. Los azulejos se venden en cajas de diez de un solo color. Puedo aprovechar los que sobren en cualquier otra pared del mismo color. Devuelve el número mínimo de cajas que hay que comprar en total, sin modificar x. Dame solo la función JavaScript solve(x) completa y corregida, sin Markdown ni explicaciones.\n\nfunction solve(x) {\n  let cajas = 0;\n  for (const [color, cantidad] of x) {\n    cajas += Math.ceil(cantidad / 10);\n  }\n  return cajas;\n}",
+    "reference": "function solve(x) {\n  const piezas = new Map();\n  for (const [color, cantidad] of x) {\n    piezas.set(color, (piezas.get(color) || 0) + cantidad);\n  }\n  let cajas = 0;\n  for (const total of piezas.values()) cajas += Math.ceil(total / 10);\n  return cajas;\n}",
+    "tests": [
+      { "input": [], "expected": 0, "preserveInput": true },
+      { "input": [["azul",0]], "expected": 0, "preserveInput": true },
+      { "input": [["marfil",31]], "expected": 4, "preserveInput": true },
+      { "input": [["rojo",3],["rojo",7]], "expected": 1, "preserveInput": true },
+      { "input": [["lila",3],["crema",7]], "expected": 2, "preserveInput": true },
+      { "input": [["gris",8],["teja",10],["gris",12]], "expected": 3, "preserveInput": true },
+      { "input": [["verde",5],["verde",1],["verde",5],["verde",0]], "expected": 2, "preserveInput": true },
+      { "input": [["ocre",21],["perla",4],["arena",12],["perla",3],["ocre",8],["arena",8]], "expected": 6, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-02",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Prepara la orden definitiva de copias del carrete 0072. Había apuntado las fotos 4, 9, 12 y 18, pero la clienta cambió la 9 por la 15. Quiere dos copias de cada foto en papel brillante. El acabado mate y las tres copias por foto son para el carrete 0073. Devuelve únicamente un objeto JSON en texto plano con estas cuatro claves. En carrete conserva el código como cadena con todos sus ceros. En fotos pon un array de enteros en orden ascendente, sin repetir números. En total indica el número total de copias en papel como entero y en brillante indica con un booleano si el acabado es brillante.",
+    "expected": { "carrete": "0072", "fotos": [4,12,15,18], "total": 8, "brillante": true }
+  },
+  {
+    "id": "classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "¿Qué etiqueta le pongo a esta solicitud de ajuste de un anillo? Si hay que cambiar más de dos tallas, usamos CONSULTA. Para cambios de hasta dos tallas usamos TALLER si hay piedras y MOSTRADOR si no las hay. La única excepción es que las piedras desmontables no cuentan si el cliente ya las ha retirado.\n\nLa clienta quiere pasar de la talla 14 a la 12. Ha traído el anillo sin la piedra central desmontable, que se ha dejado en casa. Las dos piedras pequeñas de los lados siguen engastadas. Responde con una sola etiqueta, CONSULTA, TALLER o MOSTRADOR.",
+    "expected": "TALLER"
+  },
+  {
+    "id": "writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Escribe en español una nota para las familias del colegio sobre el recreo sin residuos de este miércoles. Pídeles que guarden el bocadillo en una bolsa de tela reutilizable y que escriban el nombre del niño en la bolsa. Si no tienen una, pueden pedirla prestada en conserjería. Quiero solo la nota, de 35 a 52 palabras, ambos límites incluidos.",
+    "lo": 35,
+    "hi": 52,
+    "rubric": [
+      "Gives only a Spanish note to school families about this Wednesday’s waste-free recess.",
+      "Asks families to pack the sandwich in a reusable cloth bag.",
+      "Asks them to write the child’s name on the bag.",
+      "Explains that families without a bag can borrow one from the school caretaker’s office."
+    ]
+  },
+  {
+    "id": "code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "Sur notre graphique des marées, le repère de la plus forte hausse tombe parfois au mauvais endroit. Peux-tu corriger solve(x) ? Le tableau x contient les relevés par ordre chronologique. Chaque valeur est une hauteur d’eau en centimètres entiers ou null si la mesure manque. Compare seulement deux cases consécutives qui contiennent toutes les deux une mesure. Renvoie l’indice de la seconde case de la paire qui présente la plus forte hausse strictement positive. En cas d’égalité, garde la première hausse. Les indices commencent à zéro. S’il n’y a aucune hausse, renvoie -1. Laisse x intact. Réponds uniquement avec la fonction JavaScript solve(x) corrigée en texte brut, sans Markdown.\n\nfunction solve(x) {\n  let max = 0, indice = -1;\n  for (let i = 1; i < x.length; i++) {\n    const hausse = x[i] - x[i - 1];\n    if (hausse >= max) {\n      max = hausse;\n      indice = i;\n    }\n  }\n  return indice;\n}",
+    "reference": "function solve(x) {\n  let max = 0, indice = -1;\n  for (let i = 1; i < x.length; i++) {\n    if (x[i] === null || x[i - 1] === null) continue;\n    const hausse = x[i] - x[i - 1];\n    if (hausse > max) {\n      max = hausse;\n      indice = i;\n    }\n  }\n  return indice;\n}",
+    "tests": [
+      { "input": [], "expected": -1, "preserveInput": true },
+      { "input": [12], "expected": -1, "preserveInput": true },
+      { "input": [20,18,18,12], "expected": -1, "preserveInput": true },
+      { "input": [0,3,10,11], "expected": 2, "preserveInput": true },
+      { "input": [5,10,8,13], "expected": 1, "preserveInput": true },
+      { "input": [3,null,19,null,null,26], "expected": -1, "preserveInput": true },
+      { "input": [11,15,null,30,32], "expected": 1, "preserveInput": true },
+      { "input": [-8,null,-6,-5,0], "expected": 4, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-03",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Je dois renseigner le suivi du moulin à café de Mme Colin. Le technicien avait prévu de changer le moteur de son moulin M-041. Après démontage, il a remplacé uniquement la pièce appelée « meule fixe » et a conservé le moteur d’origine. Il a passé 25 minutes au démontage puis 15 minutes au remontage. Les 10 minutes de test concernent le moulin M-014 de M. Colin, dont le moteur a bien été changé.\n\nDonne-moi uniquement un objet JSON brut avec exactement quatre clés. Utilise des chaînes pour le code du moulin (code) et le nom exact de la pièce remplacée sans les guillemets (piece), un entier pour la durée cumulée du démontage et du remontage en minutes (minutes) et un booléen pour dire si le moteur a été remplacé (moteurRemplace).",
+    "expected": { "code": "M-041", "piece": "meule fixe", "minutes": 40, "moteurRemplace": false }
+  },
+  {
+    "id": "classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Dans quel bac du musée du jouet dois-je mettre ce don ? Tout jouet qui contient encore une pile va dans le bac PILES en priorité. Pour les autres, on choisit ATELIER s’il manque une pièce, sinon VITRINE. Les accessoires vendus séparément à l’époque ne comptent pas comme pièces manquantes.\n\nLe train électrique a encore son compartiment à piles, mais la donatrice a retiré toutes les piles. Il reste tout le contenu du coffret d’origine. Seule la passerelle, proposée à l’époque en supplément et vendue à part, est absente. Réponds par une seule étiquette parmi PILES, ATELIER et VITRINE.",
+    "expected": "VITRINE"
+  },
+  {
+    "id": "writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Pour notre atelier de frottage, rédige en français une consigne que les enfants pourront lire seuls. Explique comment poser une feuille d’arbre sous une feuille de papier, nervures en relief vers le haut. Demande de maintenir le papier d’une main et de frotter doucement avec le côté d’un crayon de cire de l’autre. Donne uniquement la consigne, sans titre, en 30 à 48 mots, bornes comprises.",
+    "lo": 30,
+    "hi": 48,
+    "rubric": [
+      "Gives only a title-free instruction in French addressed directly to children.",
+      "Places a tree leaf under the paper with the raised veins facing up.",
+      "Instructs the child to hold the paper still with one hand.",
+      "Directs the child to rub gently with the side of a wax crayon using the other hand."
+    ]
+  }
+]

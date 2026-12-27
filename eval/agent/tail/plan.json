@@ -1,0 +1,75 @@
+{
+  "question": "Can a single stable read-only role followed by a short task-specific reminder after the intact request lower total estimated cost per success in both installed agents?",
+  "population": "Two independent authors supplied sixteen new self-contained synthetic requests in English, French and Spanish. Each language covers JavaScript repairs, extraction, classification and writing. Another author supplied 36 controls for abstention. Freeze before scoring or selection. Test all 128 first attempts regardless of coverage. The earlier validated and intent-check screens are development data only.",
+  "design": "Both arms use the same new Git root, setup --agent all --yes --verify, clean client home at an identical path, actual local 4B launcher transport, default sampling, reasoning and tool settings. Only automatically selected requests use a common short read-only role plus one fixed reminder in a separate text block at the end of the user message. The original user text is never edited. Remove exactly the reminder and restore the known original role on an audit copy and compare the entire packet. No files changed by agents, no routing, no user input interpolated. Compare the combined change, not its separate effects.",
+  "delivery": "One unchanged answer and one billable model call per attempt. No wrapper removal, retries, fallback calls, answer reuse or corrections. Report all first and eventual outcomes, including failures. An unselected request uses the standard opening.",
+  "schedule": "128 first attempts in eight blocks of 16. Rotate starting workloads, reverse agent, task and arm order in round two. Start each block cold with one warm slot within the block, no warmup. Match normalized native openings in each pair. Retry provider startup timeout only before any request. Missing charges or interruptions stop collection without qualification. Resume only after complete matched block pairs.",
+  "scoring": "Score first delivery and eventual answer separately. Bare JS function solve must pass eight executable tests with input preserved. Compare exact JSON keys, values and types, rejecting duplicate keys. Require exact trimmed labels. For writing require inclusive whitespace word bounds and majority on every rubric criterion from three independent blinded AI reviewers. Deduplicate identical drafts within task.",
+  "pricing": "USD per million tokens, observed cache rates plus full input pricing. Count all input, output, cache reads and writes and fees including failures and fallbacks. Setup once per 200 uses, all local tools and checks have zero provider fees. Exclude energy, hardware, labor and grading. Estimated spend across all attempts divided by eventual successes. Undefined if no passes. No provider bill.",
+  "decision": "Require at least 30 percent lower estimated cost per success (stretch 50 percent) at both prices, no lost matched passes, no wrong topic, no activation on controls, at least one selection per workload in each round and complete metering. Check each client and workload in each round and pooled. Every workload must qualify for release. Retain standard behavior on failure. Also report the effect of dropping each request from both arms and rounds, without resampling cache history.",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "uses": 200,
+  "repeats": 2,
+  "context": 12288,
+  "tools": {
+    "codex": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+    "claude": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "guide": "6a7a5e5619d47a41ad91e47a5c3149652f54816bed0274e10e7e1a9a0d038884",
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "sources": {
+    "controls.json": "da6e024fee271ac26311b2db2d05847bdd7cc2d327ee851c967c2397749f435f",
+    "probe.mjs": "bac8d34574ec38fa569db8450bc2b342ae550665dc728e864441b033b2c074e5",
+    "run.mjs": "66662fcf214509e54f124cdc5a385218db1f9a02a167573655164255ac8f5470",
+    "score.mjs": "f33b122c5e155e154a002bf0a46e35cc56ea31dd7aba878db1cf39048146e8d7",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../../../profiles/home.mjs": "a3fa2509d14d72b7edc5c08b73fb3c1c269a27fb895de334f31983d66903f7a9",
+    "../../../profiles/remember.mjs": "1602e92a957c95e7e1e43a4e2565f5ccada0bae623952ca7ba66c47ca2c34228",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/word-range.mjs": "afd1a2f6b4656a869290618243da2769b69f602eb5a973321ce22d888bbb1f0e",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../projected/setup.mjs": "ce7ef73447c5de0aca19551644b3c627e846f400cdd5e0f4a4ae0974f39dfd95",
+    "../../../profiles/project-answer.mjs": "86f504813a4fd415638e051f0ed024e6e7ead8f610bf6ab5ee18c1676b029f39",
+    "../../../docs/fields/projected.mjs": "0dbe9e91448ba469bd7c16d55bcad70d8dbf81be21efc408ad1192746c672842",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/select.mjs": "8d5a702e57de5f1d5873c4013d91a14b0268565af0cf73e98fb31a0d1fef3083",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../scripts/mock-turn.mjs": "8bb90ab85a127ea7c9bee0e7658ab5c077c9cadddd32c423bc36dc739b83badc",
+    "en.json": "e528e1a498888c7ed94da447c0f08e65740502b672db0a2b7ca39c5d55355bc0",
+    "multi.json": "c6138e724312accba04508c75d5755957f58547d287d2e4f205ae8a987917458",
+    "../../../profiles/tail.mjs": "33156c8d143898980a900a793e68b41e3f0434a6dfc3b7d0b6fadfbb323937ff",
+    "../../../docs/tail/check.js": "2245f1ffe71c71780be531186e37029f76cd65c71de6afbc1a5dc961ec98528d",
+    "../../../test/tail-profile.test.mjs": "05388ad032775112466e820555af8e387021aaeaaf3e551fb021024c59b27d5c"
+  }
+}

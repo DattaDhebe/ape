@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "My bead loom app gives me the colors in the wrong order. Can you fix solve(x)? The chart x is an array of rows from top to bottom. Each row lists color names from left to right. I thread the bottom row first, from left to right, then work upward, switching direction after each row I thread. Skip empty rows without switching direction. Return one flat array of color names in threading order, keeping duplicates. Leave the chart and its rows unchanged. Send only the corrected JavaScript function solve(x) with no code fences or commentary.\n\nfunction solve(x) {\n  const colors = [];\n  for (let i = 0; i < x.length; i++) {\n    const row = x[i];\n    colors.push(...(i % 2 ? row.reverse() : row));\n  }\n  return colors;\n}",
+    "reference": "function solve(x) {\n  const colors = [];\n  let backward = false;\n  for (let i = x.length - 1; i >= 0; i--) {\n    const row = x[i];\n    if (!row.length) continue;\n    for (let j = 0; j < row.length; j++) {\n      colors.push(row[backward ? row.length - 1 - j : j]);\n    }\n    backward = !backward;\n  }\n  return colors;\n}",
+    "tests": [
+      { "input": [[], []], "expected": [], "preserveInput": true },
+      { "input": [["pale blue", "gold", "gold"]], "expected": ["pale blue", "gold", "gold"], "preserveInput": true },
+      { "input": [["ink", "snow"], ["moss", "clay"]], "expected": ["moss", "clay", "snow", "ink"], "preserveInput": true },
+      { "input": [["red", "tan"], ["sky"], ["ivy", "ash"]], "expected": ["ivy", "ash", "sky", "red", "tan"], "preserveInput": true },
+      { "input": [["jade", "rust"], [], ["sand"]], "expected": ["sand", "rust", "jade"], "preserveInput": true },
+      { "input": [["rose", "pearl"], ["navy", "mint", "lilac"], []], "expected": ["navy", "mint", "lilac", "pearl", "rose"], "preserveInput": true },
+      { "input": [[], ["sun", "sea"], ["sea", "sea", "sun"], [], ["sun"]], "expected": ["sun", "sun", "sea", "sea", "sun", "sea"], "preserveInput": true },
+      { "input": [["oak", "elm"], ["fir", "ash"], ["ash", "elm"], ["fir", "oak"]], "expected": ["fir", "oak", "elm", "ash", "fir", "ash", "elm", "oak"], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-04",
+    "language": "en",
+    "workload": "code",
+    "request": "Our label printer says we have enough tape for a run, but sometimes the last label won't fit. Repair this JavaScript function. We have several rolls with usable lengths listed in x.rolls. A label uses x.length of tape. We need a blank gap of x.gap between consecutive labels on the same roll, with no gap at either end. A label has to fit on a single roll. All measurements are whole millimeters, lengths are positive and the gap can be zero. Return the maximum total number of complete labels we can print without changing x. I only need the bare function solve(x), no Markdown or explanation.\n\nfunction solve(x) {\n  const tape = x.rolls.reduce((total, roll) => total + roll, 0);\n  return Math.floor(tape / (x.length + x.gap));\n}",
+    "reference": "function solve(x) {\n  let count = 0;\n  for (const roll of x.rolls) {\n    count += Math.floor((roll + x.gap) / (x.length + x.gap));\n  }\n  return count;\n}",
+    "tests": [
+      { "input": { "rolls": [], "length": 28, "gap": 2 }, "expected": 0, "preserveInput": true },
+      { "input": { "rolls": [36], "length": 36, "gap": 5 }, "expected": 1, "preserveInput": true },
+      { "input": { "rolls": [17, 14, 19], "length": 20, "gap": 3 }, "expected": 0, "preserveInput": true },
+      { "input": { "rolls": [83], "length": 25, "gap": 4 }, "expected": 3, "preserveInput": true },
+      { "input": { "rolls": [82], "length": 25, "gap": 4 }, "expected": 2, "preserveInput": true },
+      { "input": { "rolls": [45, 15, 39, 40], "length": 20, "gap": 0 }, "expected": 5, "preserveInput": true },
+      { "input": { "rolls": [10, 39, 40], "length": 10, "gap": 20 }, "expected": 4, "preserveInput": true },
+      { "input": { "rolls": [100, 43, 18, 100, 65], "length": 19, "gap": 4 }, "expected": 13, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-01",
+    "language": "en",
+    "workload": "extraction",
+    "request": "I'm closing out fountain pen repair ticket 00617. What work did we actually do? Return just one raw JSON object with exactly these fields. Keep ticket and nib as strings, use a boolean for feed_replaced and give the total charge in whole cents as the integer charge_cents. Use the full nib size name in lowercase and keep the ticket's leading zeros.\n\nThe estimate for 00617 was $42 for a fine nib and a new feed. The customer switched to a medium nib. We installed it, cleaned the original feed and put it back in. The final bill came to $28.50, including labor. The $12 replacement feed on the bench went into pen 00671.",
+    "expected": { "ticket": "00617", "nib": "medium", "feed_replaced": false, "charge_cents": 2850 }
+  },
+  {
+    "id": "extraction-04",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Here are the packing notes for our chocolate orders. North Pier asked for eight boxes of six truffles, split evenly between cocoa and cherry in each box. They later added two identical boxes and swapped cherry for orange across the whole order. Oak Road kept the cherry and asked for gold ribbon. We packed North Pier's boxes with plain twine, as agreed.\n\nExtract the final North Pier order as one raw JSON object and nothing else. Include only customer (string), boxes (integer), flavors (array of lowercase strings in alphabetical order), orange_count (integer for the entire order) and ribbon (boolean indicating whether ribbon was used).",
+    "expected": { "customer": "North Pier", "boxes": 10, "flavors": ["cocoa", "orange"], "orange_count": 30, "ribbon": false }
+  },
+  {
+    "id": "classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "Which album should this postcard go in? Reply with exactly one label, EARLY, MODERN or UNDATED. We use EARLY for cards mailed before 1950 and MODERN for those mailed in 1950 or later. Use the postmark year whenever it's legible. If it isn't, a handwritten date in the sender's message can stand in for it. Without either, use UNDATED. Ignore dates printed in the artwork.\n\nThe illustration shows a train under a big 1938 banner. The sender wrote December 31, 1949 beside her signature. The postmark is smudged over the town name but clearly reads JAN 2 1950.",
+    "expected": "MODERN"
+  },
+  {
+    "id": "classification-04",
+    "language": "en",
+    "workload": "classification",
+    "request": "Help me sort a sandcastle entry into the right division. Teams made up entirely of kids under 14 compete in JUNIOR. Any older builder puts the team in OPEN. Adults who only carry water don't count as builders. There's one exception that overrides both divisions. An entry built with a powered tool goes into DISPLAY, even if the tool was used only once.\n\nTwo kids aged 11 and 13 built the castle using buckets and a hand shovel. Their dad made six trips with the water pail and did nothing else. A neighboring team lent them a battery powered pump, but it stayed in the bag. Answer with just one label from JUNIOR, OPEN or DISPLAY.",
+    "expected": "JUNIOR"
+  },
+  {
+    "id": "writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Could you write the sign for the drying rack at our screen printing workshop? Explain that the ink can still smudge even when it looks dry. Ask people to put their initials on the small paper tab beside their print and to come back for the print after 4 pm. Give me only the sign text in English, 30 to 45 words inclusive.",
+    "lo": 30,
+    "hi": 45,
+    "rubric": [
+      "Provides only English sign text for people using the print drying rack.",
+      "Explains that ink can smudge even when it looks dry.",
+      "Asks participants to initial the small paper tab beside their print.",
+      "Asks participants to collect their print after 4 pm."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "language": "en",
+    "workload": "writing",
+    "request": "We spotted a typo in the pear cake recipe in our neighborhood cookbook. Page 26 calls for three tablespoons of maple syrup in the glaze. It should be three teaspoons. The amount in the batter is right. Write a friendly correction in English for the newsletter that tells readers where to find the error, gives the correct measurement for the glaze and reassures them about the batter. Just the paragraph, 40 to 55 words inclusive.",
+    "lo": 40,
+    "hi": 55,
+    "rubric": [
+      "Supplies only a single friendly English paragraph for newsletter readers.",
+      "Locates the mistake in the pear cake recipe on page 26.",
+      "Corrects the glaze measurement to three teaspoons of maple syrup.",
+      "Confirms that the quantity in the batter is already correct."
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "language": "en",
+    "request": "Fix this JavaScript function so it handles a draw the way we decided in the last meeting. Return only the corrected function.\nfunction winner(a, b) { return a > b ? 'home' : 'away'; }"
+  },
+  {
+    "language": "en",
+    "request": "This JavaScript function is supposed to keep zeroes and drop nulls. Give me the smallest failing input and the expected output as a table. Leave the fix for the trainees.\nfunction clean(xs) { return xs.filter(Boolean); }"
+  },
+  {
+    "language": "en",
+    "request": "Fix the JavaScript function below so the slug includes the region. Rename it to regionalSlug everywhere it's imported in the app and update the snapshots. Show me only the corrected function in your reply.\nexport function slug(city, region) { return city.toLowerCase(); }"
+  },
+  {
+    "language": "en",
+    "request": "Classify this submission as eligible, waitlist or decline. Reply with just one label. The applicant lives two blocks east of the school. Use the catchment boundary on the map I sent you."
+  },
+  {
+    "language": "en",
+    "request": "I'm proofreading a survey. The last question reads “Classify the sound as faint, moderate or loud. Answer with one label only.” Which word in that scale might confuse someone judging pitch instead of volume?"
+  },
+  {
+    "language": "en",
+    "request": "Classify the feedback as praise, complaint or suggestion. Return one label only for the whole review. The moderation form also requires a separate label for each sentence. “Love the new seats. The aisles are too narrow. Please add a coat rack.”"
+  },
+  {
+    "language": "en",
+    "request": "Extract the stop and departure time from each line. I need a JSON array of two objects in timetable order so I can paste it into the route editor.\nQuarry Road 07:15\nEast Bank 07:22"
+  },
+  {
+    "language": "en",
+    "request": "Extract the artist and track number from “04 — Small Hours — Kit Moss”. Return only one JSON object, using the exact key names and nesting from the sample response in our earlier thread."
+  },
+  {
+    "language": "en",
+    "request": "Extract the release name and build number for the build currently on staging. Return only a JSON object with keys release and build. Here are the two candidates from today's log.\nBirch #381\nAlder #382"
+  },
+  {
+    "language": "en",
+    "request": "Write a 30-word caption about the otters returning to Mill Creek. The display has two lines, each of which must contain exactly 12 words. Use both lines and no other text."
+  },
+  {
+    "language": "en",
+    "request": "Here’s a line from the grant brief. “Write a 75-word summary of how the garden serves local families.” Does the brief ask for evidence of past work or a plan for next year? Hold off on drafting."
+  },
+  {
+    "language": "en",
+    "request": "Write a 45–55 word welcome for the Saturday pottery class, including the instructor's name and the two tools everyone must bring. Take those details from the registration page and replace the old welcome there."
+  },
+  {
+    "language": "es",
+    "request": "Esta función de JavaScript debería devolver el promedio de las notas. Para la revisión en clase, señala la operación que falla y muestra el cálculo con las notas 6 y 8. Deja el código tal como está.\nfunction promedio(notas) { return notas.reduce((a, b) => a + b, 0) / (notas.length + 1); }"
+  },
+  {
+    "language": "es",
+    "request": "Corrige esta función de JavaScript para que aplique el descuento por volumen. Busca los tramos vigentes en la configuración de la tienda y comprueba el resultado con el carrito de prueba del proyecto. Devuelve solo la función corregida.\nfunction importe(unidades, precio) { return unidades * precio; }"
+  },
+  {
+    "language": "es",
+    "request": "Corrige la función de JavaScript para que acepte el prefijo como segundo parámetro obligatorio. Conserva exactamente la firma actual, con un único parámetro. Devuelve solo la función corregida.\nfunction referencia(numero) { return 'AX-' + numero; }"
+  },
+  {
+    "language": "es",
+    "request": "Clasifica este taller en una sola categoría entre música, teatro y danza. Si hay empate, usa el orden de preferencia de la convocatoria. El taller dedica una hora al canto y otra a la interpretación teatral. Responde solo con la categoría."
+  },
+  {
+    "language": "es",
+    "request": "En el formulario aparece «Clasifica el desperfecto como leve, grave o urgente. Responde con una sola etiqueta». ¿Qué opción cambiarías para que las tres midan la gravedad del daño?"
+  },
+  {
+    "language": "es",
+    "request": "Clasifica cada mensaje como reserva, cambio o cancelación. Devuelve una tabla con el número de mensaje, la etiqueta y las palabras que justifican tu decisión.\n1. Quiero una mesa para seis.\n2. Al final seremos cuatro."
+  },
+  {
+    "language": "es",
+    "request": "El manual del sistema antiguo dice «Extrae el lote y la cantidad y devuelve solo un objeto JSON». Para el sistema nuevo necesito esos dos campos en una fila de CSV, sin encabezado. El parte dice «Lote B17, 48 cajas»."
+  },
+  {
+    "language": "es",
+    "request": "Extrae del albarán el peso y la unidad que corresponden al envío de Marta. Devuelve solo un objeto JSON con las claves peso y unidad. En la copia que tengo se leen dos filas, «M. Ruiz, 6 kg» y «M. Ruiz, 9 kg». Una es de Marta y la otra de Miguel."
+  },
+  {
+    "language": "es",
+    "request": "Del texto «Pista 3, turno de las 16:30, socio 227» extrae únicamente pista y hora. Devuelve un solo objeto JSON con exactamente esas dos claves. El número de socio también debe figurar en ese objeto como tercera clave obligatoria."
+  },
+  {
+    "language": "es",
+    "request": "Escribe una semblanza de 65 a 75 palabras para el programa del festival. Incluye el nombre artístico de la pianista y los dos premios que destacó al final de la entrevista que te pasé el lunes."
+  },
+  {
+    "language": "es",
+    "request": "Redacta un mensaje de 40 palabras para anunciar que el vivero regalará semillas el sábado a las diez. Entrega también una lista de tres posibles asuntos para el correo, cada uno de menos de 30 caracteres."
+  },
+  {
+    "language": "es",
+    "request": "El encargo era escribir un aviso de entre 15 y 20 palabras. El borrador dice «El ascensor de la estación permanecerá cerrado por obras hasta el viernes». Cuenta las palabras y dime cuántas faltan para llegar al mínimo, sin reescribirlo."
+  },
+  {
+    "language": "fr",
+    "request": "Corrige cette fonction JavaScript pour qu’elle respecte la règle d’arrondi retenue pour les demi-points lors de notre dernier échange. Renvoie uniquement la fonction corrigée.\nfunction note(x) { return Math.floor(x); }"
+  },
+  {
+    "language": "fr",
+    "request": "Dans le fichier de test, la chaîne « Corrige la fonction JavaScript et renvoie uniquement le code corrigé » est censée rester intacte. Écris un test qui vérifie que la fonction suivante conserve les accents de cette chaîne.\nfunction normaliser(s) { return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }"
+  },
+  {
+    "language": "fr",
+    "request": "Corrige la fonction JavaScript pour qu’elle supprime les doublons en gardant l’ordre d’arrivée. Fournis un correctif au format diff pour liste.js et un test de non-régression dans liste.test.js.\nfunction uniques(xs) { return xs.sort(); }"
+  },
+  {
+    "language": "fr",
+    "request": "Classe cette photo dans une seule catégorie parmi portrait, paysage et nature morte. Réponds uniquement par le nom de la catégorie. C’est la troisième photo de la planche que je t’ai montrée hier."
+  },
+  {
+    "language": "fr",
+    "request": "Classe cette annonce dans une seule rubrique parmi vente, location et échange. L’annonce dit « Je loue mon vélo à la semaine, mais je peux aussi le vendre ». La fiche doit porter les deux rubriques qui s’appliquent, chacune sur sa propre ligne."
+  },
+  {
+    "language": "fr",
+    "request": "Un collègue propose cet exemple pour la formation. « Classe le commentaire parmi positif, neutre et négatif. Réponds par une seule étiquette. Commentaire : Merci pour les trois heures d’attente ! » Explique aux stagiaires pourquoi le mot « merci » peut les induire en erreur."
+  },
+  {
+    "language": "fr",
+    "request": "Extrais le titre et la durée de « Traversée du lac — 52 min » et renvoie uniquement un objet JSON. Avant de le produire, demande-moi si le diffuseur attend la durée en secondes ou en minutes et attends ma réponse."
+  },
+  {
+    "language": "fr",
+    "request": "Extrais le nom du refuge et son altitude du passage « Le refuge des Mélèzes se trouve à 1 850 m ». Enregistre le résultat sous forme d’objet JSON dans le fichier de données de la randonnée et relance la génération du guide. Réponds seulement avec le chemin du fichier modifié."
+  },
+  {
+    "language": "fr",
+    "request": "La consigne était « Extrais la ligne et le quai du panneau et renvoie un seul objet JSON ». Pour le panneau « Ligne 7, quai B », on m’a rendu {\"ligne\":7,\"voie\":\"B\"}. Indique seulement la clé à renommer et le nom à lui donner."
+  },
+  {
+    "language": "fr",
+    "request": "Rédige un texte de 90 à 100 mots sur les vendanges de septembre pour le bulletin du village. La rédaction vient de limiter cette rubrique à 70 mots, titre compris. Les deux limites sont impératives."
+  },
+  {
+    "language": "fr",
+    "request": "Écris une présentation de 50 mots pour la visite guidée du vieux moulin. Reprends mot pour mot la première et la dernière phrase de la brochure de l’an dernier et adapte le reste aux enfants de huit ans."
+  },
+  {
+    "language": "fr",
+    "request": "Rédige une invitation de 35 à 45 mots pour la soirée jeux du vendredi 12 mars à 19 h à la salle des fêtes. Ajoute à part un tableau indiquant, pour chaque phrase, le nombre de mots et le verbe principal."
+  }
+]
