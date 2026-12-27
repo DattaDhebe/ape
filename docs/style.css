@@ -266,7 +266,20 @@ dialog p a{color:var(--primary);text-decoration:underline}
 #copyPractice{flex:none;padding:5px 7px;border:1px solid var(--line);border-radius:7px}
 #copyPractice svg{display:block}
 #copyPractice:hover{background:var(--tint)}
-.practiceTask p:last-child{font-size:13px}
+.practiceCheck,#practiceResult p{font-size:14px}
+#start.challenge .startGrid{grid-template-columns:minmax(0,680px);justify-content:center;margin:28px auto}
+#start.challenge :is(.startPanel,.liveSavings,.welcome,.measure){display:none}
+#practiceChoice{margin-top:20px;flex-wrap:wrap}
+#practiceChoice label{font-size:15px}
+#practiceChoice select{min-width:0}
+#practiceLanguage{margin-left:auto}
+.practiceLabel a{text-decoration:underline;text-underline-offset:3px}
+.practiceConfirm{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:600;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);cursor:pointer}
+#practicePassed{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--primary)}
+#practiceCard{width:100%;height:auto;border-radius:12px;margin-top:16px}
+#practicePost{white-space:pre-line;user-select:all;margin:10px 0 16px}
+#practiceResult .hint{margin-top:12px;font-size:13px}
+#practiceResult .quiet{font-size:14px}
 .practiceTask code{color:var(--ink)}
 .measure{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start;margin:22px 0;gap:18px 26px;font-size:14px;color:var(--muted)}
 .measure>p{min-width:0;overflow-wrap:anywhere}
