@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Fixed answer formats in six languages
+
+[Compare 480 new sessions](https://dattadhebe.github.io/ape/languages/constraints.html) with identical prompts on local Qwen3 4B Instruct. Constraining output to labels or IDs reduced estimated cost per correct answer by 23.2% in Codex and 6.7% in Claude Code. Some tasks lost correct answers. The [study and public measurements](constrained/README.md) include both pricing assumptions and all failures.
+
+A separate [scripted test of delayed replies](metering/README.md) checks whether a client retries and whether both sides record the same usage. The benchmark excludes those synthetic counters.
+
 ## Project instructions across languages
 
 [Compare Spanish, Hindi and Japanese](https://dattadhebe.github.io/ape/languages/) in [168 matched sessions](languages/README.md) using local Qwen3 4B Instruct. Translating the project guide preserved the two Spanish Codex passes but raised estimated cost per success by 52.3%. Claude Code lost a Spanish repair and a Japanese classification. Only Spanish completed both rounds. The [interruption report](languages/interruption.md) accounts for 34 unmatched starts. See the [ten-language practice set](../global/README.md) for direct prompt trials on two models.

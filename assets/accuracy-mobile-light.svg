@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="822" viewBox="0 0 468 822" role="img" aria-labelledby="title desc">
+<title id="title">First-pass results by language, before and after</title>
+<desc id="desc">Correct out of 10. Codex Build triage English 7 to 6. Codex Build triage Arabic 2 to 6. Codex Build triage French 8 to 8. Codex Build triage Simplified Chinese 8 to 8. Codex Build triage Kiswahili 0 to 6. Codex Build triage Brazilian Portuguese 6 to 8. Codex Dispatch ID English 6 to 6. Codex Dispatch ID Arabic 6 to 2. Codex Dispatch ID French 6 to 6. Codex Dispatch ID Simplified Chinese 4 to 6. Codex Dispatch ID Kiswahili 0 to 2. Codex Dispatch ID Brazilian Portuguese 6 to 6. Claude Code Build triage English 8 to 8. Claude Code Build triage Arabic 4 to 8. Claude Code Build triage French 8 to 8. Claude Code Build triage Simplified Chinese 8 to 0. Claude Code Build triage Kiswahili 0 to 4. Claude Code Build triage Brazilian Portuguese 8 to 6. Claude Code Dispatch ID English 6 to 6. Claude Code Dispatch ID Arabic 4 to 6. Claude Code Dispatch ID French 6 to 6. Claude Code Dispatch ID Simplified Chinese 6 to 6. Claude Code Dispatch ID Kiswahili 0 to 4. Claude Code Dispatch ID Brazilian Portuguese 6 to 4.</desc>
+<rect width="468" height="822" rx="18" fill="#f7fbfe"/>
+<g font-family="Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="22" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#12283c">Correct out of 10  ·  Before → after</text>
+<rect x="22" y="56" width="424" height="1" rx="0.5" fill="#d1deea" opacity="1"/>
+<text x="323" y="91" text-anchor="middle" font-size="22" font-weight="700" fill="#12283c">Codex</text>
+<text x="22" y="123" text-anchor="start" font-size="17" font-weight="600" fill="#475e75">Language</text>
+<text x="262" y="123" text-anchor="middle" font-size="17" font-weight="600" fill="#475e75">Build triage</text>
+<text x="22" y="165" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">English</text>
+<rect x="204" y="138" width="116" height="41" rx="4" fill="#a53725" opacity="0.106"/>
+<text x="262" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#a53725">7 → 6</text>
+<text x="22" y="213" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Arabic</text>
+<rect x="204" y="186" width="116" height="41" rx="4" fill="#00695f" opacity="0.154"/>
+<text x="262" y="213" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">2 → 6</text>
+<text x="22" y="261" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">French</text>
+<rect x="204" y="234" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="262" y="261" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">8 → 8</text>
+<text x="22" y="309" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Simplified Chinese</text>
+<rect x="204" y="282" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="262" y="309" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">8 → 8</text>
+<text x="22" y="357" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Kiswahili</text>
+<rect x="204" y="330" width="116" height="41" rx="4" fill="#00695f" opacity="0.186"/>
+<text x="262" y="357" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">0 → 6</text>
+<text x="22" y="405" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Brazilian Portuguese</text>
+<rect x="204" y="378" width="116" height="41" rx="4" fill="#00695f" opacity="0.122"/>
+<text x="262" y="405" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">6 → 8</text>
+<text x="384" y="123" text-anchor="middle" font-size="17" font-weight="600" fill="#475e75">Dispatch ID</text>
+<rect x="326" y="138" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="165" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<rect x="326" y="186" width="116" height="41" rx="4" fill="#a53725" opacity="0.154"/>
+<text x="384" y="213" text-anchor="middle" font-size="19" font-weight="700" fill="#a53725">6 → 2</text>
+<rect x="326" y="234" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="261" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<rect x="326" y="282" width="116" height="41" rx="4" fill="#00695f" opacity="0.122"/>
+<text x="384" y="309" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">4 → 6</text>
+<rect x="326" y="330" width="116" height="41" rx="4" fill="#00695f" opacity="0.122"/>
+<text x="384" y="357" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">0 → 2</text>
+<rect x="326" y="378" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="405" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<text x="323" y="469" text-anchor="middle" font-size="22" font-weight="700" fill="#12283c">Claude Code</text>
+<text x="22" y="501" text-anchor="start" font-size="17" font-weight="600" fill="#475e75">Language</text>
+<text x="262" y="501" text-anchor="middle" font-size="17" font-weight="600" fill="#475e75">Build triage</text>
+<text x="22" y="543" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">English</text>
+<rect x="204" y="516" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="262" y="543" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">8 → 8</text>
+<text x="22" y="591" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Arabic</text>
+<rect x="204" y="564" width="116" height="41" rx="4" fill="#00695f" opacity="0.154"/>
+<text x="262" y="591" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">4 → 8</text>
+<text x="22" y="639" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">French</text>
+<rect x="204" y="612" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="262" y="639" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">8 → 8</text>
+<text x="22" y="687" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Simplified Chinese</text>
+<rect x="204" y="660" width="116" height="41" rx="4" fill="#a53725" opacity="0.218"/>
+<text x="262" y="687" text-anchor="middle" font-size="19" font-weight="700" fill="#a53725">8 → 0</text>
+<text x="22" y="735" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Kiswahili</text>
+<rect x="204" y="708" width="116" height="41" rx="4" fill="#00695f" opacity="0.154"/>
+<text x="262" y="735" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">0 → 4</text>
+<text x="22" y="783" text-anchor="start" font-size="17" font-weight="500" fill="#12283c">Brazilian Portuguese</text>
+<rect x="204" y="756" width="116" height="41" rx="4" fill="#a53725" opacity="0.122"/>
+<text x="262" y="783" text-anchor="middle" font-size="19" font-weight="700" fill="#a53725">8 → 6</text>
+<text x="384" y="501" text-anchor="middle" font-size="17" font-weight="600" fill="#475e75">Dispatch ID</text>
+<rect x="326" y="516" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="543" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<rect x="326" y="564" width="116" height="41" rx="4" fill="#00695f" opacity="0.122"/>
+<text x="384" y="591" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">4 → 6</text>
+<rect x="326" y="612" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="639" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<rect x="326" y="660" width="116" height="41" rx="4" fill="#e2ebf3" opacity="0.68"/>
+<text x="384" y="687" text-anchor="middle" font-size="19" font-weight="400" fill="#475e75">6 → 6</text>
+<rect x="326" y="708" width="116" height="41" rx="4" fill="#00695f" opacity="0.154"/>
+<text x="384" y="735" text-anchor="middle" font-size="19" font-weight="700" fill="#00695f">0 → 4</text>
+<rect x="326" y="756" width="116" height="41" rx="4" fill="#a53725" opacity="0.122"/>
+<text x="384" y="783" text-anchor="middle" font-size="19" font-weight="700" fill="#a53725">6 → 4</text>
+<rect x="22" y="439" width="424" height="1" rx="0.5" fill="#d1deea" opacity="1"/>
+</g>
+</svg>

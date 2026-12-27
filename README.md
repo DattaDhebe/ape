@@ -20,6 +20,48 @@ Bring a task in any language. Test whether a shorter instruction still handles e
 
 </div>
 
+## Agent benchmark
+
+**Estimated cost per correct answer fell 23.2% in Codex and 6.7% in Claude Code.** Total tokens fell by less than 0.5% on each client. Both got more answers right on the first try.
+
+We ran **480 single-turn sessions in six languages** on the same local Qwen3 4B Instruct model. The tasks were classifying build reports and extracting dispatch IDs. **Before**, the model answered freely. **After**, APE’s [experimental profile](profiles/constrained.mjs) restricted output to the application’s allowed labels or ID format. The prompts stayed the same.
+
+<a href="https://dattadhebe.github.io/ape/languages/constraints.html">
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/benchmark-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/benchmark-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark-dark.svg">
+    <img width="100%" src="./assets/benchmark-light.svg" alt="First-pass accuracy rose from 49.2% to 58.3% in Codex and from 53.3% to 55.0% in Claude Code. Compare total tokens and estimated cost per success in the table below.">
+  </picture>
+</a>
+
+| Before → after | Correct on first try | Total tokens | Estimated spend | Cost per correct answer |
+|---|---:|---:|---:|---:|
+| Codex | 59/120 → 70/120 | 599,694 → 597,383 | $0.104360 → $0.095116 | $0.001769 → $0.001359 |
+| Claude Code | 64/120 → 66/120 | 206,092 → 205,191 | $0.094929 → $0.091325 | $0.001483 → $0.001384 |
+
+**Where it failed** · Claude Code got 8/10 Simplified Chinese build reports right before and 0/10 after. Only 4 of 24 client, task and language combinations met the 30% savings goal without losing a correct answer. The default setup stays unchanged.
+
+<details>
+<summary>Compare first-pass accuracy in all six languages</summary>
+
+<a href="https://dattadhebe.github.io/ape/languages/constraints.html">
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/accuracy-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/accuracy-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/accuracy-dark.svg">
+    <img width="100%" src="./assets/accuracy-light.svg" alt="Correct answers out of ten per task in six languages. Both clients improved on Arabic build reports. Claude Code lost eight Simplified Chinese build answers. Codex lost four Arabic ID answers.">
+  </picture>
+</a>
+
+Each cell combines two runs of five cases. For example, Codex improved from 2 to 6 on Arabic build reports but fell from 6 to 2 on Arabic dispatch IDs. [Review each round and the paired gains and losses](eval/agent/constrained/README.md#what-changed-in-each-language).
+
+</details>
+
+We translated 10 synthetic cases into six languages and ran each twice through a shared local adapter with no tools. Estimates include failures and use [illustrative token prices with cache discounts](eval/agent/constrained/README.md#how-to-interpret-the-evidence). Hosted bills and coding performance can differ.
+
+**[Explore results by language and task](https://dattadhebe.github.io/ape/languages/constraints.html)** · [See the study and reproduce the charts](eval/agent/constrained/README.md) · [Download CSV](https://dattadhebe.github.io/ape/languages/constraints.csv)
+
 ## `// START_HERE`
 
 <table>

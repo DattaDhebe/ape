@@ -6,6 +6,10 @@
 
 Anyone can contribute in any language, from anywhere, year-round. Start with one example or a review. The project welcomes translators, developers, researchers, teachers and open-source groups. No event registration, paid API or model is needed to start.
 
+## Does a fixed answer format help in your language?
+
+[Explore the six-language agent benchmark](https://dattadhebe.github.io/ape/languages/constraints.html) or [review the method](../agent/constrained/README.md). These 480 sessions kept the prompts identical and varied how the model could answer. The experiment below varies the prompts themselves.
+
 ## Ten languages, two local models
 
 [English](https://dattadhebe.github.io/ape/languages/practice.html?lang=en) · [العربية](https://dattadhebe.github.io/ape/languages/practice.html?lang=ar) · [简体中文](https://dattadhebe.github.io/ape/languages/practice.html?lang=zh-Hans) · [Français](https://dattadhebe.github.io/ape/languages/practice.html?lang=fr) · [Deutsch](https://dattadhebe.github.io/ape/languages/practice.html?lang=de) · [हिन्दी](https://dattadhebe.github.io/ape/languages/practice.html?lang=hi) · [日本語](https://dattadhebe.github.io/ape/languages/practice.html?lang=ja) · [Português do Brasil](https://dattadhebe.github.io/ape/languages/practice.html?lang=pt-BR) · [Español](https://dattadhebe.github.io/ape/languages/practice.html?lang=es) · [Kiswahili](https://dattadhebe.github.io/ape/languages/practice.html?lang=sw)

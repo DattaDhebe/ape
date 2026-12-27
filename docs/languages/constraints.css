@@ -1,0 +1,48 @@
+main.wrap,header .wrap{width:min(1190px,94%);max-width:none}
+.lead{max-width:82ch}
+.filters{margin:16px 0 12px}
+.filters label{flex:1 1 155px}
+.filters label:nth-child(2){flex:1.3 1 206px}
+#selection{font-size:13px;color:#48359b;font-weight:600}
+#selection strong{display:block;font-size:18px;margin:5px 0 0}
+#overall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:10px 0 18px;padding:14px;background:#f2efff;border-radius:10px;font-variant-numeric:tabular-nums}
+#overall span{display:block;font-size:13px;color:#554c79}
+#overall strong{font-size:15px;letter-spacing:-.3px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+article{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fcfcff;font-size:14px;font-variant-numeric:tabular-nums}
+h3{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap;font-size:17px;margin:0}
+h3 bdi{color:var(--muted);font-weight:500;font-size:14px}
+h3 [lang="ar"]{font-size:17px}
+article p{margin-top:4px}
+.delta{font-weight:650;color:#392689;font-size:15px}
+.warning{color:#97301b}
+.flips,.decision{font-weight:600;font-size:13px}
+table{margin:10px 0;table-layout:fixed}
+thead th{font-size:13px;color:#4d506b}
+td,th{overflow-wrap:anywhere;padding:6px 2px}
+article>table tbody tr:last-child td{font-weight:650}
+td:last-child progress{--fill:var(--purple)}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--purple);font-weight:600}
+#method{scroll-margin-top:16px}
+@media(max-width:1110px){
+  #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.wrap,header .wrap{max-width:925px}
+}
+@media(max-width:850px){
+  .filters label,.filters label:nth-child(2){flex:1 1 calc(50% - 6px)}
+}
+@media(max-width:756px){
+  main.wrap,header .wrap{max-width:540px}
+  #cards{grid-template-columns:minmax(0,1fr)}
+  .bar{font-size:14px}
+}
+@media(max-width:480px){
+  .filters label,.filters label:nth-child(2){flex-basis:100%}
+  .panel,article{padding:11px}
+  th,td{font-size:13px}
+}
+@media(max-width:375px){
+  .panel,article{padding:9px}
+  th,td,thead th{font-size:12px}
+}

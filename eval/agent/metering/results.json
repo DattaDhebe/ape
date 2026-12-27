@@ -1,0 +1,175 @@
+{
+  "version": "2.1.351 (Claude Code)",
+  "trials": [
+    {
+      "sequence": "te",
+      "provisional": true,
+      "delay": 0,
+      "keepAlive": false,
+      "replies": 2,
+      "requests": 2,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        164,
+        130,
+        0,
+        21
+      ],
+      "cli": [
+        164,
+        130,
+        0,
+        21
+      ]
+    },
+    {
+      "sequence": "me",
+      "provisional": true,
+      "delay": 0,
+      "keepAlive": false,
+      "replies": 2,
+      "requests": 2,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        164,
+        130,
+        0,
+        2059
+      ],
+      "cli": [
+        164,
+        130,
+        0,
+        2059
+      ]
+    },
+    {
+      "sequence": "tme",
+      "provisional": true,
+      "delay": 0,
+      "keepAlive": false,
+      "replies": 3,
+      "requests": 3,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        261,
+        390,
+        0,
+        2070
+      ],
+      "cli": [
+        261,
+        390,
+        0,
+        2070
+      ]
+    },
+    {
+      "sequence": "ttttmme",
+      "provisional": true,
+      "delay": 0,
+      "keepAlive": false,
+      "replies": 7,
+      "requests": 7,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        749,
+        2730,
+        0,
+        4158
+      ],
+      "cli": [
+        749,
+        2730,
+        0,
+        4158
+      ]
+    },
+    {
+      "sequence": "ttttttme",
+      "provisional": true,
+      "delay": 0,
+      "keepAlive": false,
+      "replies": 8,
+      "requests": 8,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        896,
+        3640,
+        0,
+        2140
+      ],
+      "cli": [
+        896,
+        3640,
+        0,
+        2140
+      ]
+    },
+    {
+      "sequence": "tme",
+      "provisional": true,
+      "delay": 320000,
+      "keepAlive": false,
+      "replies": 2,
+      "requests": 3,
+      "replay": true,
+      "close": [
+        2
+      ],
+      "complete": false,
+      "matches": false,
+      "sum": [
+        164,
+        130,
+        0,
+        2058
+      ],
+      "cli": [
+        77,
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "sequence": "tme",
+      "provisional": true,
+      "delay": 320000,
+      "keepAlive": true,
+      "replies": 3,
+      "requests": 3,
+      "replay": false,
+      "close": [],
+      "complete": true,
+      "matches": true,
+      "sum": [
+        261,
+        390,
+        0,
+        2070
+      ],
+      "cli": [
+        261,
+        390,
+        0,
+        2070
+      ]
+    }
+  ]
+}

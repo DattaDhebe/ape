@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Do output constraints lower cost per correct answer? · APE</title>
+  <meta name="description" content="Compare unrestricted and constrained answers from Codex and Claude Code in six languages. Explore first-pass accuracy, tokens and estimated cost per success.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/constraints.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="constraints.css">
+  <script src="constraints-data.js" defer></script>
+  <script src="constraints.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="practice.html">Ten-language practice</a><a href="./">Translated guides</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Can a fixed answer format lower costs?</h1>
+  <p class="lead">An application that expects a single label or ID can restrict what the model generates. A valid label can still be wrong. Compare how often each agent got the answer right and what each success cost.</p>
+  <section class="panel" aria-labelledby="compare">
+    <div class="bar">
+      <h2 id="compare">Compare six languages</h2>
+      <a href="constraints.csv" download>Download all results ↓</a>
+    </div>
+    <div class="filters">
+      <label>Agent<select id="agent">
+        <option value="codex">Codex</option>
+        <option value="claude">Claude Code</option>
+      </select></label>
+      <label>Task<select id="task">
+        <option value="all">Both tasks</option>
+        <option value="classification">Classify a build report</option>
+        <option value="extraction">Extract a dispatch ID</option>
+      </select></label>
+      <label>Rounds<select id="repeat">
+        <option value="0">Both rounds</option>
+        <option value="1">First round</option>
+        <option value="2">Second round</option>
+      </select></label>
+      <label>Input price<select id="price">
+        <option value="discounted">Cache discount</option>
+        <option value="full">Full price</option>
+      </select></label>
+    </div>
+    <p><strong>Plain</strong> lets the model reply freely. <strong>Constrained</strong> applies a fixed format for each task. Both use the same original prompt and local Qwen3 4B Instruct model. Choose one task to see where the results differ.</p>
+    <p id="selection" role="status" aria-atomic="true"></p>
+    <div id="overall" hidden></div>
+    <noscript><p>Enable JavaScript to explore the local results, or read the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/constrained">study report</a>.</p></noscript>
+    <div id="cards"></div>
+    <p>Gains and losses count individual answers that changed from wrong to correct or correct to wrong on the same task in the same round. A dash means zero passes, so cost per success is undefined.</p>
+    <p>Dollar amounts are estimates. The target decision always checks both rounds and both prices, even when you select a single round or price. <a href="#method">See the criteria ↓</a></p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the comparison works</h2>
+    <p>The application supplies the answer format in advance. A build report needs one of <code>code</code>, <code>infra</code> or <code>review</code>. A dispatch ID must start with <code>DX-</code> followed by four digits, with <code>NONE</code> available when no single ID qualifies. The format contains no answer key.</p>
+    <p>The constrained setup asks the decoder for one JSON string, validates it and removes the quotes. The grader checks the exact case-sensitive answer after trimming outer whitespace. A wrong label, extra prose, an invalid response, an output that reaches 128 tokens or a failed delivery counts as a failure. Each session allows one attempt, so first and eventual accuracy are identical.</p>
+    <p>Each task has five distinct cases translated into six languages. The second round repeats those cases in reverse order and reverses the agent and setup order. Each block of 60 sessions starts with a cold cache and allows reuse within the block. Both clients use a local adapter for text-only responses without project tools. The experiment leaves APE’s default setup unchanged.</p>
+    <p>The adapter uses Ollama’s local Responses endpoint for both clients. It converts Claude Code’s messages to this format in both setups. The provider uses the same default reasoning settings throughout. The results apply to this adapter and model.</p>
+    <p>We divide total estimated spend, including failures, by the number of correct answers. Rates per million tokens are $1 for new input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full pricing charges $1 for every input token. Setup over 200 uses and tools incur no extra provider fees. The local model issued no bill. Estimates exclude hardware, electricity and evaluation.</p>
+    <p>For each agent, language and task, the target requires at least 30% lower cost per success with no lost passes. The stretch goal is 50%. Both rounds separately and together must qualify at both prices. These small samples cover only the two tasks shown here.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/4b64586635e64f84638d2b3d1e1c7942bbbbece7/eval/agent/constrained/plan.json">Read the frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/constrained">Reproduce the comparison ↗</a> · <a href="https://github.com/DattaDhebe/ape/issues/1">Contribute a language ↗</a></p>
+  </section>
+</main>
+</body>
+</html>
