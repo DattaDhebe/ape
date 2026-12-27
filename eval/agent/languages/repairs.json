@@ -1,0 +1,561 @@
+[
+  {
+    "workload": "code",
+    "file": "src/attributes.js",
+    "files": {
+      "src/attributes.js": "function solve(lines) {\n  const attributes = [];\n  for (const line of lines) {\n    const [name, value] = line.split('=');\n    if (value === undefined || !name.trim()) continue;\n    attributes.push({ key: name.trim(), value: value.trim() });\n  }\n  return attributes;\n}",
+      "src/slug.js": "export function slug(title) {\n  return title.trim().toLowerCase().replace(/\\s+/g, '-');\n}\n",
+      "src/preview.js": "export function preview(text, width) {\n  return text.length <= width ? text : text.slice(0, width - 1) + '…';\n}\n",
+      "config/editor.json": "{\"tabSize\":2,\"wrap\":true,\"previewWidth\":72}\n"
+    },
+    "reference": "function solve(lines) {\n  const attributes = [];\n  for (const line of lines) {\n    const separator = line.indexOf('=');\n    if (separator < 0) continue;\n    const key = line.slice(0, separator).trim();\n    if (!key) continue;\n    attributes.push({ key, value: line.slice(separator + 1).trim() });\n  }\n  return attributes;\n}",
+    "publicTests": [
+      {
+        "input": [
+          " link = /list?page=2&sort=name "
+        ],
+        "expected": [
+          {
+            "key": "link",
+            "value": "/list?page=2&sort=name"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " color = blue ",
+          "size=L"
+        ],
+        "expected": [
+          {
+            "key": "color",
+            "value": "blue"
+          },
+          {
+            "key": "size",
+            "value": "L"
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          "   ",
+          "orphan",
+          "=none",
+          " \t =x=y",
+          "ready=yes"
+        ],
+        "expected": [
+          {
+            "key": "ready",
+            "value": "yes"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "note=",
+          "time = \t  ",
+          "x=="
+        ],
+        "expected": [
+          {
+            "key": "note",
+            "value": ""
+          },
+          {
+            "key": "time",
+            "value": ""
+          },
+          {
+            "key": "x",
+            "value": "="
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "tag=one",
+          "id=4",
+          "tag=two",
+          "tag=two"
+        ],
+        "expected": [
+          {
+            "key": "tag",
+            "value": "one"
+          },
+          {
+            "key": "id",
+            "value": "4"
+          },
+          {
+            "key": "tag",
+            "value": "two"
+          },
+          {
+            "key": "tag",
+            "value": "two"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "\t first  name \t=  A  B\tC  ",
+          " rule= x = y  "
+        ],
+        "expected": [
+          {
+            "key": "first  name",
+            "value": "A  B\tC"
+          },
+          {
+            "key": "rule",
+            "value": "x = y"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "condition===ok==",
+          "expr=4+1=5"
+        ],
+        "expected": [
+          {
+            "key": "condition",
+            "value": "==ok=="
+          },
+          {
+            "key": "expr",
+            "value": "4+1=5"
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " =",
+          "broken",
+          "\t",
+          "==="
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Label = Café",
+          "label = 風=北",
+          "version=v1.0"
+        ],
+        "expected": [
+          {
+            "key": "Label",
+            "value": "Café"
+          },
+          {
+            "key": "label",
+            "value": "風=北"
+          },
+          {
+            "key": "version",
+            "value": "v1.0"
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "requests": {
+      "es": "Corrige la función solve de src/attributes.js. Antes de editar el archivo, ejecuta las pruebas para reproducir el fallo. La función recibe un arreglo de cadenas y debe devolver un arreglo de objetos {key, value}. Divide cada línea por el primer signo «=» y conserva los demás en el valor. Quita los espacios en blanco de los extremos de la clave y del valor. Omite las líneas sin «=» o con la clave vacía después de ese recorte. Admite valores vacíos y conserva el orden y las repeticiones. No modifiques la entrada. Guarda la corrección y vuelve a ejecutar las pruebas sobre el archivo guardado.",
+      "hi": "src/attributes.js में solve फ़ंक्शन ठीक करें। फ़ाइल में बदलाव करने से पहले टेस्ट चलाकर पुष्टि करें कि त्रुटि फिर से आती है। फ़ंक्शन को स्ट्रिंग का एक ऐरे मिलता है और उसे {key, value} ऑब्जेक्ट का ऐरे लौटाना है। हर पंक्ति को पहले “=” पर बाँटें और बाकी “=” मान में ज्यों के त्यों रखें। कुंजी और मान के दोनों सिरों से खाली जगह हटाएँ। जिन पंक्तियों में “=” नहीं है या जिनकी कुंजी खाली जगह हटाने के बाद खाली है, उन्हें छोड़ दें। खाली मान स्वीकार करें और मूल क्रम व दोहराई गई प्रविष्टियाँ बनाए रखें। इनपुट में बदलाव न करें। सुधार सहेजें और सहेजी गई फ़ाइल पर फिर से टेस्ट चलाएँ।",
+      "ja": "src/attributes.js の関数 solve を修正してください。編集前にテストを実行して不具合を再現してください。文字列の配列を受け取り、{key, value} 形式のオブジェクトの配列を返す関数です。各行を最初の「=」で分割し、残りの「=」は値に残してください。キーと値の前後の空白を取り除き、「=」がない行と、空白を取り除いた後にキーが空になる行は除外してください。空の値は許容し、元の順序と重複を保ってください。入力は変更しないでください。修正を保存したら、保存したファイルに対してもう一度テストを実行してください。"
+    }
+  },
+  {
+    "workload": "code",
+    "file": "warehouse/stock.js",
+    "files": {
+      "warehouse/labels.js": "export function printLabel(sku, batch) {\n  return [sku, batch].join(' / ');\n}\n",
+      "warehouse/stock.js": "function solve(rows) {\n  const totals = new Map();\n  for (const { sku, bin, qty } of rows) {\n    const key = sku + '-' + bin;\n    if (!totals.has(key)) totals.set(key, { sku, bin, qty: 0 });\n    totals.get(key).qty += qty;\n  }\n  return Array.from(totals.values());\n}",
+      "shipping/cartons.js": "export function cartons(units, capacity) {\n  return Math.ceil(units / capacity);\n}\n",
+      "config/dispatch.json": "{\"zones\":[\"A\",\"B\"],\"maxCartons\":24,\"printCopies\":2}\n"
+    },
+    "reference": "function solve(rows) {\n  const totals = new Map();\n  for (const { sku, bin, qty } of rows) {\n    const key = JSON.stringify([sku, bin]);\n    if (!totals.has(key)) totals.set(key, { sku, bin, qty: 0 });\n    totals.get(key).qty += qty;\n  }\n  return Array.from(totals.values());\n}",
+    "publicTests": [
+      {
+        "input": [
+          {
+            "sku": "K-2",
+            "bin": "A",
+            "qty": 4
+          },
+          {
+            "sku": "K",
+            "bin": "2-A",
+            "qty": 3
+          },
+          {
+            "sku": "K-2",
+            "bin": "A",
+            "qty": 1
+          }
+        ],
+        "expected": [
+          {
+            "sku": "K-2",
+            "bin": "A",
+            "qty": 5
+          },
+          {
+            "sku": "K",
+            "bin": "2-A",
+            "qty": 3
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "X",
+            "bin": "N",
+            "qty": 5
+          },
+          {
+            "sku": "X",
+            "bin": "N",
+            "qty": -2
+          },
+          {
+            "sku": "X",
+            "bin": "S",
+            "qty": 1
+          }
+        ],
+        "expected": [
+          {
+            "sku": "X",
+            "bin": "N",
+            "qty": 3
+          },
+          {
+            "sku": "X",
+            "bin": "S",
+            "qty": 1
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "X",
+            "bin": "A",
+            "qty": 0
+          }
+        ],
+        "expected": [
+          {
+            "sku": "X",
+            "bin": "A",
+            "qty": 0
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "B",
+            "bin": "2",
+            "qty": 2
+          },
+          {
+            "sku": "A",
+            "bin": "1",
+            "qty": 5
+          },
+          {
+            "sku": "B",
+            "bin": "2",
+            "qty": -2
+          },
+          {
+            "sku": "C",
+            "bin": "1",
+            "qty": -1
+          },
+          {
+            "sku": "A",
+            "bin": "1",
+            "qty": -7
+          }
+        ],
+        "expected": [
+          {
+            "sku": "B",
+            "bin": "2",
+            "qty": 0
+          },
+          {
+            "sku": "A",
+            "bin": "1",
+            "qty": -2
+          },
+          {
+            "sku": "C",
+            "bin": "1",
+            "qty": -1
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "ZX",
+            "bin": "a",
+            "qty": 1
+          },
+          {
+            "sku": "zx",
+            "bin": "a",
+            "qty": 2
+          },
+          {
+            "sku": "ZX",
+            "bin": "A",
+            "qty": 3
+          },
+          {
+            "sku": "ZX ",
+            "bin": "a",
+            "qty": 4
+          },
+          {
+            "sku": "ZX",
+            "bin": "a",
+            "qty": 2
+          }
+        ],
+        "expected": [
+          {
+            "sku": "ZX",
+            "bin": "a",
+            "qty": 3
+          },
+          {
+            "sku": "zx",
+            "bin": "a",
+            "qty": 2
+          },
+          {
+            "sku": "ZX",
+            "bin": "A",
+            "qty": 3
+          },
+          {
+            "sku": "ZX ",
+            "bin": "a",
+            "qty": 4
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "A",
+            "bin": "B-C-D",
+            "qty": 7
+          },
+          {
+            "sku": "A-B",
+            "bin": "C-D",
+            "qty": 2
+          },
+          {
+            "sku": "A-B-C",
+            "bin": "D",
+            "qty": 1
+          },
+          {
+            "sku": "A-B",
+            "bin": "C-D",
+            "qty": -2
+          }
+        ],
+        "expected": [
+          {
+            "sku": "A",
+            "bin": "B-C-D",
+            "qty": 7
+          },
+          {
+            "sku": "A-B",
+            "bin": "C-D",
+            "qty": 0
+          },
+          {
+            "sku": "A-B-C",
+            "bin": "D",
+            "qty": 1
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "P-",
+            "bin": "Q",
+            "qty": 3
+          },
+          {
+            "sku": "P",
+            "bin": "-Q",
+            "qty": 8
+          },
+          {
+            "sku": "P-",
+            "bin": "Q",
+            "qty": -4
+          }
+        ],
+        "expected": [
+          {
+            "sku": "P-",
+            "bin": "Q",
+            "qty": -1
+          },
+          {
+            "sku": "P",
+            "bin": "-Q",
+            "qty": 8
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "10",
+            "bin": "2",
+            "qty": 2
+          },
+          {
+            "sku": "1",
+            "bin": "02",
+            "qty": 3
+          },
+          {
+            "sku": "10",
+            "bin": "1",
+            "qty": 1
+          },
+          {
+            "sku": "10",
+            "bin": "2",
+            "qty": 5
+          }
+        ],
+        "expected": [
+          {
+            "sku": "10",
+            "bin": "2",
+            "qty": 7
+          },
+          {
+            "sku": "1",
+            "bin": "02",
+            "qty": 3
+          },
+          {
+            "sku": "10",
+            "bin": "1",
+            "qty": 1
+          }
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "sku": "B:C",
+            "bin": "D",
+            "qty": 1
+          },
+          {
+            "sku": "B",
+            "bin": "C:D",
+            "qty": 2
+          },
+          {
+            "sku": "B|C",
+            "bin": "D",
+            "qty": 3
+          },
+          {
+            "sku": "B",
+            "bin": "C|D",
+            "qty": 4
+          },
+          {
+            "sku": "B",
+            "bin": "C:D",
+            "qty": 1
+          }
+        ],
+        "expected": [
+          {
+            "sku": "B:C",
+            "bin": "D",
+            "qty": 1
+          },
+          {
+            "sku": "B",
+            "bin": "C:D",
+            "qty": 3
+          },
+          {
+            "sku": "B|C",
+            "bin": "D",
+            "qty": 3
+          },
+          {
+            "sku": "B",
+            "bin": "C|D",
+            "qty": 4
+          }
+        ],
+        "preserveInput": true
+      }
+    ],
+    "requests": {
+      "es": "Corrige la función solve que suma los movimientos de inventario. Recibe un arreglo de objetos {sku, bin, qty}. Los campos sku y bin son cadenas que pueden incluir guiones, y qty es un entero que puede ser negativo o cero. Agrupa los movimientos solo si coinciden exactamente tanto sku como bin. Devuelve un arreglo con un objeto {sku, bin, qty} por cada par distinto, con la suma de las cantidades en qty. Respeta el orden en que aparece por primera vez cada par e incluye los totales iguales a cero. No modifiques la entrada. Guarda la corrección y ejecuta las pruebas solo sobre la versión guardada.",
+      "hi": "स्टॉक में हुए बदलावों का कुल निकालने वाला solve फ़ंक्शन ठीक करें। इसे {sku, bin, qty} ऑब्जेक्ट का एक ऐरे मिलता है। sku और bin स्ट्रिंग हैं जिनमें हाइफ़न हो सकते हैं। qty एक पूर्णांक है जो ऋणात्मक या शून्य भी हो सकता है। दो प्रविष्टियों को एक ही समूह में तभी रखें जब उनके sku और bin दोनों हूबहू मेल खाएँ। एक ऐरे लौटाएँ जिसमें हर अलग जोड़ी के लिए एक {sku, bin, qty} ऑब्जेक्ट हो। उसके qty में उस जोड़ी की सभी मात्राओं का योग रखें। जोड़ियों को उसी क्रम में रखें जिसमें वे पहली बार आई थीं और शून्य योग वाली जोड़ियाँ भी शामिल करें। इनपुट में बदलाव न करें। सुधार सहेजें और टेस्ट केवल सहेजे गए संस्करण पर चलाएँ।",
+      "ja": "在庫の増減を集計する関数 solve を修正してください。入力は {sku, bin, qty} 形式のオブジェクトの配列です。sku と bin はハイフンを含むことがある文字列で、qty は負の値やゼロも取り得る整数です。sku と bin がそれぞれ完全に一致する場合に限り、同じグループにまとめてください。異なる組み合わせごとに数量の合計を qty に入れた {sku, bin, qty} 形式のオブジェクトを 1 つずつ配列にして返してください。各組み合わせが最初に現れた順序を保ち、合計がゼロのものも含めてください。入力は変更しないでください。修正を保存し、保存した版に対してのみテストを実行してください。"
+    }
+  }
+]

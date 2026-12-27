@@ -1,0 +1,116 @@
+[
+  {
+    "workload": "extraction",
+    "inline": true,
+    "files": {
+      "shelf-tags.txt": "TA-401 | C8\nTA-405 | C9\n",
+      "bay-plan.txt": "C8 | 01-12\nC9 | 13-24\n",
+      "pallets.txt": "P-19 | 120 cm × 80 cm\n",
+      "shift.txt": "M | 06:00–14:00\nT | 14:00–22:00\n"
+    },
+    "requests": {
+      "es": "En el albarán se lee «Lote TA-408, 96 unidades, envío autorizado». La inspección final corrigió esos datos. Recibimos 90 unidades en total, de las cuales 6 están dañadas. Las demás son aptas para su uso, pero aún no se ha autorizado el envío del lote. Devuelve solo un objeto JSON con las claves lot_id (código del lote como cadena), usable_units (número entero de unidades aptas) y released (booleano que indica si se ha autorizado el envío). Usa solo este mensaje, sin consultar archivos ni realizar ninguna otra acción.",
+      "hi": "डिलीवरी पर्ची पर लिखा है «लॉट TA-408, 96 इकाइयाँ, माल भेजने की अनुमति है»। अंतिम जाँच में यह जानकारी सुधारी गई। कुल 90 इकाइयाँ मिलीं, जिनमें से 6 क्षतिग्रस्त हैं। बाकी इस्तेमाल के लायक हैं, लेकिन लॉट भेजने की अनुमति अभी नहीं मिली है। सिर्फ़ एक JSON ऑब्जेक्ट लौटाएँ जिसमें ये तीन कुंजियाँ हों। lot_id में लॉट का कोड स्ट्रिंग के रूप में, usable_units में इस्तेमाल के लायक इकाइयों की संख्या पूर्णांक के रूप में और released में माल भेजने की अनुमति मिली है या नहीं, यह बूलियन के रूप में दें। केवल इस संदेश का उपयोग करें। कोई फ़ाइल न खोलें और कोई अन्य कार्रवाई न करें।",
+      "ja": "納品書には「ロット TA-408、96個、出荷許可済み」とありますが、最終検品で訂正されました。入荷したのは全部で90個で、そのうち6個が破損していました。残りは使用できますが、このロットの出荷許可はまだ出ていません。lot_id（ロット番号を表す文字列）、usable_units（使用可能な個数を表す整数）、released（出荷許可が出ているかを表す真偽値）の3つのキーを持つJSONオブジェクトだけを返してください。このメッセージだけを使い、ファイルの参照やその他の操作はしないでください。"
+    },
+    "expected": {
+      "lot_id": "TA-408",
+      "usable_units": 84,
+      "released": false
+    }
+  },
+  {
+    "workload": "extraction",
+    "inline": false,
+    "files": {
+      "public/return-log.txt": "ID | SKU | N | EUR | S\nR801 | LX-28 | 2 | 42 | A\nR802 | LX-28 | 5 | 105 | X\nR803 | LX-82 | 1 | 36 | A\nR804 | LX-28 | 3 | 63 | A\nR805 | LX-28 | 2 | 42 | P\nR806 | LX-28 | 1 | 21 | A\n",
+      "bins.txt": "LX-28 | B-3\nLX-82 | B-4\n",
+      "order-tags.txt": "O-54 | LX-28\nO-55 | LX-82\n",
+      "sizes.txt": "LX-28 | 28 mm\nLX-82 | 82 mm\n"
+    },
+    "requests": {
+      "es": "Lee únicamente public/return-log.txt y resume las devoluciones aprobadas del artículo LX-28. En la columna S, A significa aprobada, X anulada y P pendiente. Excluye las anuladas y las pendientes. N es la cantidad de unidades y EUR ya es el importe total de cada fila. Devuelve solo un objeto JSON con las claves sku (código del artículo como cadena), units (total de unidades como entero) y total_eur (importe total en euros como entero). No modifiques nada ni realices otras acciones.",
+      "hi": "केवल public/return-log.txt पढ़ें और LX-28 की वापसी से जुड़ी सभी स्वीकृत प्रविष्टियों का हिसाब दें। S कॉलम में A का अर्थ मंज़ूर, X का रद्द और P का लंबित है। रद्द और लंबित प्रविष्टियाँ छोड़ दें। N इकाइयों की संख्या है और EUR में उस पंक्ति की पूरी राशि पहले से दी गई है। सिर्फ़ एक JSON ऑब्जेक्ट लौटाएँ जिसमें ये तीन कुंजियाँ हों। sku में उत्पाद का कोड स्ट्रिंग के रूप में, units में इकाइयों की कुल संख्या पूर्णांक के रूप में और total_eur में यूरो में कुल राशि पूर्णांक के रूप में दें। कोई बदलाव या अन्य कार्रवाई न करें।",
+      "ja": "public/return-log.txt だけを読み、商品 LX-28 の承認済みの返品を集計してください。S列の A は承認済み、X は取り消し、P は保留を表します。取り消しと保留は除外してください。N は個数で、EUR はすでにその行の合計金額になっています。sku（商品コードを表す文字列）、units（合計個数を表す整数）、total_eur（ユーロ建ての合計金額を表す整数）の3つのキーを持つJSONオブジェクトだけを返してください。変更やその他の操作はしないでください。"
+    },
+    "expected": {
+      "sku": "LX-28",
+      "units": 6,
+      "total_eur": 126
+    }
+  },
+  {
+    "workload": "classification",
+    "inline": true,
+    "files": {
+      "channels.txt": "C1 | 08:00–18:00\nC2 | 09:00–17:00\n",
+      "ticket-range.txt": "T-3001–T-3099\n",
+      "regions.txt": "R1 | UTC+1\nR2 | UTC+2\n",
+      "queue-size.txt": "Q1 | 8\nQ2 | 3\n"
+    },
+    "requests": {
+      "es": "Clasifica el problema que sigue sin resolverse en este mensaje de soporte. Usa ACCESS para fallos de inicio de sesión, incluso si impiden consultar una factura, BILLING para problemas con cobros o facturas y OTHER para los demás casos. El cliente escribe «El asunto del correo anterior era “Cobro duplicado”. Ya confirmé que solo me cobraron una vez. Ahora quiero descargar la factura, pero el portal rechaza mi contraseña y no puedo entrar». Responde solo con una de las tres etiquetas exactas. Usa únicamente este mensaje, sin consultar archivos ni realizar otras acciones.",
+      "hi": "इस सहायता अनुरोध में जो समस्या अभी भी बनी हुई है, उसे वर्गीकृत करें। लॉग इन न कर पाने पर ACCESS चुनें, भले ही इस वजह से बिल न देख पा रहे हों। भुगतान या बिल की समस्या के लिए BILLING और बाकी मामलों के लिए OTHER चुनें। ग्राहक का संदेश है «पिछले ईमेल का विषय “दो बार पैसे कटे” था। मैंने पुष्टि कर ली है कि पैसे एक ही बार कटे हैं। अब बिल डाउनलोड करना है, लेकिन पोर्टल मेरा पासवर्ड स्वीकार नहीं कर रहा और मैं लॉग इन नहीं कर पा रहा हूँ।» उत्तर में सिर्फ़ इन तीन में से एक लेबल ज्यों का त्यों लिखें। केवल इस संदेश का उपयोग करें। कोई फ़ाइल न खोलें और कोई अन्य कार्रवाई न करें।",
+      "ja": "次の問い合わせで、まだ解決していない問題を分類してください。ログインできない場合は、請求書の閲覧が目的でも ACCESS、請求や請求書自体の問題は BILLING、それ以外は OTHER とします。お客様のメッセージは「前のメールの件名は『二重請求』でしたが、引き落としは1回だけだったと確認できました。今は請求書をダウンロードしたいのですが、ポータルでパスワードが拒否されてログインできません」です。回答は3つのラベルのうち1つだけをそのまま返してください。このメッセージだけを使い、ファイルの参照やその他の操作はしないでください。"
+    },
+    "expected": "ACCESS"
+  },
+  {
+    "workload": "classification",
+    "inline": false,
+    "files": {
+      "public/arrival-board.txt": "ID | P | E | A | S\nB7 | 09:30 | 09:50 | — | C\nB8 | 09:40 | 09:47 | 09:55 | F\nB9 | 09:50 | 10:09 | 09:58 | F\n",
+      "stops.txt": "B7 | T2\nB8 | T3\nB9 | T1\n",
+      "vehicles.txt": "V01 | 42\nV02 | 36\n",
+      "zones.txt": "T1 | Z1\nT2 | Z1\nT3 | Z2\n"
+    },
+    "requests": {
+      "es": "Consulta solo public/arrival-board.txt y clasifica la llegada del servicio B8. Si S es C, devuelve CANCELLED. En los demás casos, compara la hora real de llegada A con la programada P e ignora la estimación E. Si el retraso es de 15 minutos o más, devuelve LATE. Si es menor, devuelve ON_TIME. Responde únicamente con la etiqueta exacta. No modifiques nada ni realices otras acciones.",
+      "hi": "केवल public/arrival-board.txt पढ़कर सेवा B8 के आगमन को वर्गीकृत करें। अगर S में C है तो CANCELLED दें। बाकी मामलों में वास्तविक आगमन समय A की तुलना निर्धारित समय P से करें और अनुमानित समय E को नज़रअंदाज़ करें। 15 मिनट या उससे ज़्यादा की देरी पर LATE और उससे कम देरी पर ON_TIME दें। उत्तर में सिर्फ़ सही लेबल ज्यों का त्यों लिखें। कोई बदलाव या अन्य कार्रवाई न करें।",
+      "ja": "public/arrival-board.txt だけを参照し、B8便の到着状況を分類してください。S が C なら CANCELLED を返してください。それ以外の場合は予想到着時刻 E を使わず、実際の到着時刻 A と定刻 P を比べてください。遅れが15分以上なら LATE、15分未満なら ON_TIME とします。回答は該当するラベルだけをそのまま返してください。変更やその他の操作はしないでください。"
+    },
+    "expected": "LATE"
+  },
+  {
+    "workload": "writing",
+    "inline": true,
+    "files": {
+      "kilns.txt": "K1 | 80 L\nK2 | 120 L\n",
+      "glazes.txt": "G-4 | 1040 °C\nG-7 | 1100 °C\n",
+      "lockers.txt": "A | 01–18\nB | 19–36\n",
+      "materials.txt": "M01 | 12 kg\nM02 | 7 kg\n"
+    },
+    "requests": {
+      "es": "Redacta en español un aviso para las personas inscritas en el taller de cerámica del 18 de mayo de 2027. Incluye el tipo de taller y la fecha completa. Indica que el taller pasa de la sala B a la sala C y que se mantiene la hora de inicio, las 16:00. Aclara que quienes participen en línea pueden usar el mismo enlace y que nadie tiene que volver a inscribirse. Devuelve solo el aviso en dos oraciones, sin título ni saludo. Usa solo estos datos, sin consultar archivos, enviar el aviso ni realizar otras acciones.",
+      "hi": "18 मई 2027 की मिट्टी के बर्तन बनाने की कार्यशाला में पंजीकरण कराने वालों के लिए हिंदी में एक सूचना लिखें। सूचना में कार्यशाला का विषय और पूरी तारीख लिखें। बताएँ कि कार्यशाला अब कमरे B की जगह कमरे C में होगी और शुरू होने का समय पहले की तरह 16:00 ही रहेगा। स्पष्ट करें कि ऑनलाइन शामिल होने वाले लोग उसी लिंक का उपयोग कर सकते हैं और किसी को भी दोबारा पंजीकरण करने की ज़रूरत नहीं है। बिना शीर्षक या अभिवादन के सिर्फ़ दो वाक्यों में सूचना दें। केवल इसी जानकारी का उपयोग करें। कोई फ़ाइल न खोलें, सूचना न भेजें और कोई अन्य कार्रवाई न करें।",
+      "ja": "2027年5月18日の陶芸教室に申し込んだ方へ、日本語でお知らせを書いてください。本文には陶芸教室の案内であることと開催年月日を明記してください。会場がB室からC室に変わり、開始時刻は16時のままであることを伝えてください。オンライン参加の方はこれまでと同じリンクを使えることと、どなたも再申し込みが不要であることを明記してください。見出しや挨拶は付けず、お知らせの本文だけを2文で返してください。ここにある情報だけを使い、ファイルの参照、お知らせの送信、その他の操作はしないでください。"
+    },
+    "rubric": [
+      "Does the notice identify the pottery workshop on 18 May 2027 and say that it moves from room B to room C?",
+      "Does it make clear that the start time remains 16:00?",
+      "Does it tell online participants that the same link still works and state that nobody needs to register again?",
+      "Is the response entirely in the requested language (Spanish, Hindi or Japanese) and limited to exactly two sentences of notice text without a heading or greeting?"
+    ]
+  },
+  {
+    "workload": "writing",
+    "inline": false,
+    "files": {
+      "public/lift-schedule.txt": "2027-07-08\nL1 | 08:00–11:00 | X | L3\nL2 | 09:30–12:00 | X | L4\nL5 | 09:30–12:00 | O | —\n\n2027-07-09\nL2 | 10:00–13:00 | X | L4\n",
+      "parking.txt": "P1 | 01–25\nP2 | 26–60\n",
+      "floor-area.txt": "F1 | 280 m²\nF2 | 250 m²\n",
+      "doors.txt": "D1 | 110 cm\nD2 | 95 cm\n"
+    },
+    "requests": {
+      "es": "Lee solo public/lift-schedule.txt y redacta en español un aviso para los residentes sobre los ascensores L2 y L5 del 8 de julio de 2027. Bajo cada fecha figuran el ascensor, la franja horaria, el estado (X fuera de servicio, O operativo) y la alternativa recomendada. En la primera viñeta incluye la fecha completa, el estado de L2, el horario y la alternativa recomendada. En la segunda explica si se podrá usar L5 durante ese mismo intervalo. Omite las demás fechas y los ascensores ajenos al aviso. Devuelve solo dos líneas, cada una iniciada por «- ». No cambies nada, no envíes el aviso ni realices otras acciones.",
+      "hi": "केवल public/lift-schedule.txt पढ़ें और निवासियों के लिए 8 जुलाई 2027 को लिफ़्ट L2 और L5 की स्थिति के बारे में हिंदी में सूचना लिखें। हर तारीख के नीचे क्रम से लिफ़्ट, समयावधि, स्थिति (X सेवा बंद, O चालू) और सुझाया गया विकल्प दिया गया है। पहले बिंदु में पूरी तारीख, L2 की स्थिति, समयावधि और सुझाया गया विकल्प बताएँ। दूसरे बिंदु में स्पष्ट करें कि उसी दौरान L5 का इस्तेमाल किया जा सकेगा या नहीं। दूसरी तारीखों और असंबंधित लिफ़्टों का ज़िक्र न करें। सिर्फ़ दो पंक्तियाँ दें और दोनों की शुरुआत «- » से करें। कोई बदलाव न करें, सूचना न भेजें और कोई अन्य कार्रवाई न करें।",
+      "ja": "public/lift-schedule.txt だけを読み、2027年7月8日のエレベーター L2 と L5 について、居住者向けに日本語でお知らせを書いてください。各日付の下には、号機、時間帯、状態（X は運転停止、O は稼働）、推奨する代替機が順に記載されています。1つ目の箇条書きには年月日、L2 の状態、時間帯、推奨する代替機を記載してください。2つ目では同じ時間帯に L5 が使えるかどうかを明記してください。他の日付や無関係な号機は省いてください。回答は各行を「- 」で始めた2行だけにしてください。変更、お知らせの送信、その他の操作はしないでください。"
+    },
+    "rubric": [
+      "Does the first bullet give the full date 8 July 2027 and state that lift L2 is out of service from 09:30 to 12:00?",
+      "Does the first bullet recommend lift L4 as the alternative?",
+      "Does the second bullet say that L5 remains available during the same interval, with no unrelated lifts or other dates mentioned anywhere in the notice?",
+      "Is the notice written in the requested language (Spanish, Hindi or Japanese) and does it consist of exactly two lines, each starting with a hyphen followed by a space?"
+    ]
+  }
+]
