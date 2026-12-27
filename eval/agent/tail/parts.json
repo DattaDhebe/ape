@@ -1,0 +1,45 @@
+{
+  "hash": "02e041337fd638713fd4ffc7c5afd75342ea7ec2eef992f60257bbf0fa28b313",
+  "receipts": [
+    {
+      "agent": "codex",
+      "extra": false,
+      "pass": true,
+      "input": 1923,
+      "output": 18,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    {
+      "agent": "codex",
+      "extra": true,
+      "pass": true,
+      "input": 17,
+      "output": 27,
+      "cacheRead": 1918,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    {
+      "agent": "claude",
+      "extra": false,
+      "pass": true,
+      "input": 749,
+      "output": 22,
+      "cacheRead": 3,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    {
+      "agent": "claude",
+      "extra": true,
+      "pass": true,
+      "input": 254,
+      "output": 27,
+      "cacheRead": 510,
+      "cacheWrite": 0,
+      "extraCost": 0
+    }
+  ]
+}

@@ -49,7 +49,22 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 [Pipe usage from another agent](examples/savings.md#track-native-coding-sessions) to track tokens and estimated spend. Project rules alone cannot read usage. APE keeps counters and ratings on your computer, without saving prompts or replies in the dashboard history.
 
+**Check before accepting a fix.** With `--track`, APE flags a reply that repeats a supplied code snippet unchanged. In a [replay of 256 calls](eval/agent/tail/README.md#unchanged-code), it identified 18 of 55 failed repairs without another model call. Test the code even when no notice appears. [Try the local check](https://dattadhebe.github.io/ape/tail/#unchanged).
+
 ## Agent benchmark
+
+### Does a shared opening improve results?
+
+**[Explore 128 local runs and the cache history](https://dattadhebe.github.io/ape/tail/)** · [See both rounds and every workload](eval/agent/tail/README.md) · [Try the unchanged code check](https://dattadhebe.github.io/ape/tail/#unchanged)
+
+Both agents used local Qwen3 4B Instruct on 16 new English, Spanish and French tasks twice. The experiment used the same short opening for selected tasks and put a specific reminder after the original request. Every attempt used one call. Prices are illustrative.
+
+| Standard → experiment | Correct first try | Total tokens | Est. spend | Est. cost per success | Reduction per success |
+|---|---:|---:|---:|---:|---:|
+| Codex | 6 → 8 / 32 | 178,711 → 108,132 | $0.042010 → $0.035025 | $0.007002 → $0.004378 | 37.5% |
+| Claude Code | 7 → 12 / 32 | 57,806 → 39,608 | $0.063864 → $0.044190 | $0.009123 → $0.003683 | 59.6% |
+
+**The shared opening stays experimental.** Token counts fell 39.5% in Codex and 31.5% in Claude Code. Codex also lost both correct repairs, Claude Code lost one writing pass, and the selector activated on 14 of 36 requests it should have left alone. The overall averages hide these failures.
 
 ### Do shorter instructions pay off?
 

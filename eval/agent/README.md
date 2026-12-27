@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Shared opening and a final check
+
+In [128 new calls across three languages](tail/README.md), estimated cost per success fell 37.5% for Codex and 59.6% for Claude Code. The experimental opening remains off because both clients lost previously correct results and the selector changed 14 of 36 controls. [Inspect the calls and cache history](https://dattadhebe.github.io/ape/tail/). A separate local [unchanged code notice](../../examples/savings.md#unchanged-code) now works in tracked sessions.
+
 ## Selecting shorter instructions after setup
 
 [Compare 128 additional local calls](https://dattadhebe.github.io/ape/validated/) from a [paired trial in English, French and Spanish](validated/README.md). Estimated cost per success fell 27.5% in Codex and 29.3% in Claude Code. Estimated spend rose 8.8% in Codex and fell 8.1% in Claude Code. The selector activated on only 3 of 16 tasks and on 3 of 24 controls. A [second screen](intent-check/README.md) failed on fresh requests. Neither version ships in the launcher.

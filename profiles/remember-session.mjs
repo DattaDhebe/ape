@@ -8,6 +8,7 @@ import { terminalPrompt } from './session.mjs';
 import { replyStore } from './remember.mjs';
 import { ratedReplies } from './remember-ratings.mjs';
 import { wordNotice } from './reply-length.mjs';
+import comparison from '../docs/tail/unchanged.js';
 import { trackedSession } from './tracker.mjs';
 import { meter, ratedMeter, reuseMeter } from '../savings/meter.mjs';
 
@@ -74,6 +75,8 @@ export async function rememberSession(agent) {
         }
         const notice = wordNotice(request, result.text);
         if (notice) console.error(notice);
+        const unchanged = comparison.unchangedNotice(request, result.text);
+        if (unchanged) console.error(unchanged);
         process.stdout.write(result.text + '\n');
         return result;
       };

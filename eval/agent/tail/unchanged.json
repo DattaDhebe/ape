@@ -1,0 +1,32 @@
+[
+  {
+    "name": "validated",
+    "hash": "ca16dc59991931ac311f00c098ad8d413255e037c5012125bba50bfd5163439f",
+    "hits": [
+      "claude/optimized/1/code-04",
+      "claude/baseline/1/code-04"
+    ]
+  },
+  {
+    "name": "tail",
+    "hash": "02e041337fd638713fd4ffc7c5afd75342ea7ec2eef992f60257bbf0fa28b313",
+    "hits": [
+      "codex/optimized/1/code-01",
+      "codex/optimized/1/code-02",
+      "codex/optimized/1/code-04",
+      "claude/optimized/1/code-01",
+      "claude/optimized/1/code-04",
+      "claude/baseline/1/code-01",
+      "claude/baseline/1/code-02",
+      "claude/baseline/1/code-04",
+      "claude/baseline/2/code-04",
+      "claude/baseline/2/code-02",
+      "claude/baseline/2/code-01",
+      "claude/optimized/2/code-04",
+      "claude/optimized/2/code-01",
+      "codex/optimized/2/code-04",
+      "codex/optimized/2/code-02",
+      "codex/optimized/2/code-01"
+    ]
+  }
+]

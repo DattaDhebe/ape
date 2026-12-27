@@ -24,6 +24,7 @@
     "savings/native.mjs",
     "docs/savings/index.html",
     "docs/savings/app.js",
+    "docs/tail/unchanged.js",
     "docs/savings/style.css",
     "main.mjs",
     "defer.mjs",

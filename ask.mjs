@@ -10,6 +10,7 @@ import { codingDelivery, codingRequest } from './profiles/coding-delivery.mjs';
 import { installedPolicy } from './profiles/installed-policy.mjs';
 import { session } from './profiles/session.mjs';
 import { withWordCount } from './profiles/reply-length.mjs';
+import comparison from './docs/tail/unchanged.js';
 import { send } from './eval/agent/route/native.mjs';
 
 const planHash = '44ffcdb78670e001ced6b9e002ce31c0b75b3f66dab738d172c5fe4b92a8c747';
@@ -86,6 +87,18 @@ export async function standard4B({ agent, request, cwd, endpoint }) {
   return { text: result.answer, status: 'Qwen3 4B Instruct · kept the standard role and original reply.', result };
 }
 
+// Keep advice on the status stream. Preserve the answer, usage and the
+// user's rating decision, including when the answer is meant for a pipe.
+export function trackedAsk(handle, full = false) {
+  const ask = withWordCount(handle);
+  if (full) return ask;
+  return async turn => {
+    const result = await ask(turn);
+    const note = comparison.unchangedNotice(turn.request, result.text);
+    return note ? { ...result, status: result.status + '\n' + note } : result;
+  };
+}
+
 export async function runAsk(args, command = 'node ask.mjs') {
   const [agent, ...flags] = args;
   const help = 'Usage: ' + command + ' codex|claude [--full] [--4b] [--track]\n' +
@@ -97,6 +110,7 @@ export async function runAsk(args, command = 'node ask.mjs') {
     '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
     '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.\n' +
     'Tracked requests mentioning words show the full reply word count. Check the requested scope yourself.\n' +
+    'Tracking flags unchanged code snippets on stderr. --full disables that notice.\n' +
     '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.\n' +
     'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +
@@ -113,7 +127,7 @@ export async function runAsk(args, command = 'node ask.mjs') {
   }
   const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
   const track = flags.includes('--track');
-  const ask = track ? withWordCount(handle) : handle;
+  const ask = track ? trackedAsk(handle, flags.includes('--full')) : handle;
   if (track && process.stdin.isTTY) {
     const { trackedTerminal } = await import('./profiles/remember-session.mjs');
     return trackedTerminal(agent, ask, !flags.includes('--full'));

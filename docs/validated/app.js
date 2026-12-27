@@ -9,7 +9,7 @@ function compare(data, { agent, language = 'all', workload = 'all', repeat = 'al
     const tokens = Object.keys(rate).reduce((n, key) => n + sum(key), 0);
     const spend = Object.entries(rate).reduce((n, [key, price]) => n + sum(key) * price, 0) / 1e6 + sum('extraCost');
     const success = sum('success');
-    return { attempts: rows.length, tokens, spend, costPerSuccess: success ? spend / success : null,
+    return { attempts: rows.length, tokens, input: sum('input'), spend, costPerSuccess: success ? spend / success : null,
       first: sum('first'), success, calls: sum('calls'), cacheRead: sum('cacheRead') };
   }
   const before = summarize('before'), after = summarize('after');
@@ -26,7 +26,7 @@ function change(before, after) {
   return (amount < 0.05 ? '<0.1' : amount.toFixed(1)) + '% ' + (difference < 0 ? 'lower' : 'higher');
 }
 
-function start(data, intent) {
+function renderComparison(data) {
   const get = id => document.getElementById(id);
   const el = (tag, text) => {
     const node = document.createElement(tag);
@@ -35,7 +35,7 @@ function start(data, intent) {
   };
   const dollars = n => n === null ? '—' : '$' + n.toFixed(6);
   const count = n => n.toLocaleString('en-US');
-  const names = { code: 'Code repair', extraction: 'Extraction', classification: 'Classification', writing: 'Writing' };
+
 
   function card(agent, title, options) {
     const { before: a, after: b, selected, gained, lost } = compare(data, { agent, ...options });
@@ -78,6 +78,7 @@ function start(data, intent) {
       ['success', 'Final passes', n => n + ' / ' + a.attempts],
       ['calls', 'Model calls', count],
       ['tokens', 'Total tokens', count],
+      ['input', 'Fresh input', count],
       ['cacheRead', 'Cached reads', count],
       ['spend', 'Est. spend', dollars],
     ]) {
@@ -90,7 +91,7 @@ function start(data, intent) {
     if (!a.success || !b.success) {
       box.append(el('p', 'Cost per success is undefined for a run with no passes.'));
     }
-    if (!selected) box.append(el('p', 'Every role stayed the same. Differences here reflect run variation.'));
+    if (!selected) box.append(el('p', 'These requests kept the standard role. Other calls can still change cache reuse.'));
     return box;
   }
 
@@ -108,6 +109,12 @@ function start(data, intent) {
   });
   update();
 
+  return { get, el };
+}
+
+function start(data, intent) {
+  const { get, el } = renderComparison(data);
+  const names = { code: 'Code repair', extraction: 'Extraction', classification: 'Classification', writing: 'Writing' };
   const request = get('request');
   const buttons = [...get('examples').querySelectorAll('button')];
   function preview() {
@@ -137,4 +144,5 @@ function start(data, intent) {
 }
 
 if (typeof module === 'object') module.exports = { compare, change };
-else start(window.apeValidated, window.apeIntent);
+else if (window.apeValidated) start(window.apeValidated, window.apeIntent);
+else window.apeComparison = { compare, change, renderComparison };

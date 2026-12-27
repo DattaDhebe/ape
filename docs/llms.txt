@@ -19,6 +19,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 ## Measure results
 
 - [Compare your own runs](https://dattadhebe.github.io/ape/compare/)
+- [Check a repair for unchanged code and see the cost of switching roles in 128 local runs](https://dattadhebe.github.io/ape/tail/)
 - [Compare 128 runs by language, task and cache price and try an experimental request selector](https://dattadhebe.github.io/ape/validated/)
 - [Check one JSON object and validate its values before skipping a retry](https://dattadhebe.github.io/ape/accept/)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)

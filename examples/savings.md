@@ -38,6 +38,14 @@ In an interactive `ape ask codex --track` or `ape ask claude --track` session, f
 
 Run `ape savings --json` for the numbers. Each period with tracked tasks has a `quality` object. Its `spend` covers those tasks only, while the period’s main `spend` covers all recorded usage. With history disabled, ratings remain in memory for the current session.
 
+## Unchanged code
+
+When using `ape ask` with `--track`, watch for **Unchanged text** on standard error before rating a reply. APE compares the supplied snippet with the visible answer, including a replay. A match can be intentional. If you expected a repair, test the failing case before using `/keep`. Your rating, answer, token charges and retry decision stay under your control.
+
+Paste a request ending in a named JavaScript function, or pipe a multiline request containing one language-tagged triple-backtick code block. An answer can be bare or inside one matching fence. The comparison preserves internal whitespace, normalizes CRLF and ignores a final newline. Extra prose, multiple fences, or more than 65,536 characters in either input can prevent detection. A different answer may still be incorrect.
+
+The notice uses no extra model call, saves no code and never runs it. Omit `--track` or use `--full` to suppress it. The full mode also keeps the original references and reply, and cannot be combined with `--reuse`. [Try the check locally in the browser](https://dattadhebe.github.io/ape/tail/#unchanged).
+
 ## Track native coding sessions
 
 Project instruction files have no access to a provider’s billing records. To track work outside the launcher, pipe one of these native event streams to APE. These examples run your usual agent, with its own permissions and provider costs. Substitute your task.

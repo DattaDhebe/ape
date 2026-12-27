@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Can a shared opening cut costs? · APE</title>
+  <meta name="description" content="Compare accuracy, token usage and cost per correct answer in Codex and Claude Code. Try APE’s local selector and inspect the reminder it would add after a request.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/tail/">
+  <link rel="stylesheet" href="../savings/style.css">
+  <link rel="stylesheet" href="../validated/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./check.js"></script>
+  <script defer src="./unchanged.js"></script>
+  <script defer src="../validated/app.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../">
+      <svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>
+      Agent Prompt Engineer
+    </a>
+    <nav aria-label="Benchmark">
+      <a href="#preview">Try the selector</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/tail">Method &amp; data</a>
+      <a class="primary" href="../savings/">Track live savings</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <h1>Can a shared opening cut costs?</h1>
+    <span class="tag">Experiment · Off by default</span>
+  </div>
+  <p>For selected requests, APE uses the same short opening and adds a task-specific reminder at the end. Keeping the opening stable may let the model reuse more cached input. Compare the cost of a correct answer with standard instructions after setup.</p>
+  <noscript>Enable JavaScript to explore the results or open the linked report on GitHub.</noscript>
+  <div id="finding">
+    <p><strong>The selector stays off.</strong> It triggered on 14 of 36 unsuitable requests. Codex also lost both correct repairs. The model copied the broken function on 10 of 16 experimental repair attempts across the two agents. <a href="#unchanged">Check an unchanged reply ↓</a></p>
+  </div>
+  <section class="panel" aria-label="Filter results">
+    <div class="filters">
+      <label>Task
+        <select id="workload">
+          <option value="all">All tasks</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Language
+        <select id="language">
+          <option value="all">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="repeat">
+          <option value="all">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label><span>Cache read <output for="cache" id="rate"></output></span>
+        <input type="range" id="cache" min="0" max="100" value="10" step="1" aria-describedby="prices">
+      </label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="hint" id="prices">Example prices in USD per million tokens. Fresh input costs $1, output $4 and cache writes $1.25. Set reads to $1 to remove the cache discount.</p>
+  </section>
+  <div id="results" aria-live="polite" aria-atomic="true"></div>
+  <section class="panel" aria-labelledby="openings">
+    <div class="bar">
+      <h2 id="openings">When does the cache help?</h2>
+      <label>Agent <select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+    </div>
+    <p>Follow all 16 calls in each round, including tasks outside the filters above. Select any square to inspect its token counts and result.</p>
+    <div id="strip"></div>
+    <p class="hint">Purple squares use the short role. Gray squares keep the standard role. An underline marks a change from the preceding call.</p>
+    <div id="detail" role="status" aria-atomic="true"></div>
+    <table aria-label="Fresh input tokens across both rounds">
+      <thead><tr><th scope="col">Opening</th><th scope="col">Pairs</th><th scope="col">Fresh before</th><th scope="col">Fresh after</th></tr></thead>
+      <tbody id="transitions"></tbody>
+    </table>
+    <p class="hint">The rows group pairs by the experimental sequence. The standard arm always uses the same role. Different tasks and prior calls affect reuse, so these counts alone cannot explain why a particular answer changed.</p>
+  </section>
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">How the comparison works</h2>
+    <p>Codex and Claude Code each ran the same 16 synthetic tasks twice per setup on local Qwen3 4B Instruct. The tasks cover English, Spanish and French. A separate set of 36 requests checks when APE should leave instructions alone.</p>
+    <p><strong>Before</strong> uses the standard role after project setup. <strong>After</strong> lets the selector choose whether to use the short opening and final reminder. Both preserve project rules and the original request. Each first answer stands as delivered, with no edits or retries.</p>
+    <details>
+      <summary>Accuracy, prices and limits</summary>
+      <p>Executable tests check repairs. Extraction and classification require exact answers. Reviewers score writing against a rubric. APE targets a 30% drop in cost per success while maintaining first-try accuracy for each agent and task type.</p>
+      <p>Cost per success divides estimated spending across all attempts, including failures, by the number of correct answers. A dash marks an undefined result, such as a run with no correct answers. Each pair of bars uses its own scale.</p>
+      <p>Changing the cache price recalculates estimated spending from recorded token counts. These local runs incurred no provider bill. A small sample can give different results from your own workload.</p>
+      <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/tail">Read the full benchmark report on GitHub →</a></p>
+    </details>
+  </section>
+  <section class="panel" id="unchanged" aria-labelledby="copy-title">
+    <div class="bar"><h2 id="copy-title">Did the agent change the code?</h2><span class="tag">Available with --track</span></div>
+    <p>Try the local check used by <code>ape ask</code>. It spotted 18 of 55 failed repairs in a replay of two studies. All nine passing repairs went unflagged. A changed answer can still be wrong.</p>
+    <div class="snippets">
+      <label>Request and original code<textarea id="original" rows="5" dir="auto" autocomplete="off" spellcheck="false">Fix the missing last element. Return only the corrected function.
+function last(xs) { return xs[xs.length]; }</textarea></label>
+      <label>Agent reply<textarea id="answer" rows="5" dir="auto" autocomplete="off" spellcheck="false">function last(xs) { return xs[xs.length]; }</textarea></label>
+    </div>
+    <div id="noticeText" role="status"></div>
+    <div class="examples"><button id="change" type="button">Try a changed reply</button><button id="copy" type="button">Restore example</button></div>
+    <p class="hint">Use one language-tagged triple-backtick block or end the request with a named JavaScript function. The checker compares text locally. It never runs code, sends data, rates a reply or retries. <a href="https://github.com/DattaDhebe/ape/blob/main/examples/savings.md#unchanged-code">Use it in the terminal →</a></p>
+  </section>
+  <section class="panel" id="preview" aria-labelledby="try">
+    <div class="bar">
+      <h2 id="try">Try the selector</h2>
+      <span class="tag">Local preview · No model calls</span>
+    </div>
+    <p>See whether APE recognizes a single task. When it does, inspect the shared opening and the reminder that would follow your request. Both use fixed wording.</p>
+    <div class="examples" id="examples">
+      <button type="button">English repair</button>
+      <button type="button">Spanish writing</button>
+      <button type="button">French extraction</button>
+      <button type="button">Ambiguous</button>
+    </div>
+    <label for="request">Choose an example or type a request</label>
+    <textarea id="request" rows="6" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="local"></textarea>
+    <p id="local" class="hint">The selector runs in this page. It never sends or saves your request.</p>
+    <div id="decision" role="status" aria-atomic="true"></div>
+    <details id="instructions" hidden>
+      <summary>Inspect the proposed instructions</summary>
+      <ol class="sequence">
+        <li><h3>Shared opening</h3><p id="role"></p></li>
+        <li><h3>Your original request</h3><span>Preserved in full</span></li>
+        <li><h3>Final reminder</h3><p id="reminder"></p></li>
+      </ol>
+    </details>
+  </section>
+  <aside class="bar">
+    <div>
+      <h2>Track your own savings</h2>
+      <p>See tokens saved, estimated costs and cost per success for this session, this week and this month.</p>
+    </div>
+    <a class="primary" href="../savings/">Open the savings dashboard →</a>
+  </aside>
+</main>
+</body>
+</html>

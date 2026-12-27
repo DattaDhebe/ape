@@ -7,21 +7,26 @@ import api from '../docs/validated/intent.js';
 
 // Work strictly from verified public fixtures. Keep grades and usage together
 // for each matched request so filters never change one arm in isolation.
-export async function build() {
-  const { study, data } = await published();
-  const { items, controls, report } = await screen();
-  const roles = Object.fromEntries(study.plan.workloads.map(topic => [topic, briefRole(topic)]));
+export function matchedRows({ study, data }) {
   function totals({ first, success, calls }) {
     const sum = key => calls.reduce((n, call) => n + call[key], 0);
     return { first, success, calls: calls.length, input: sum('input'), output: sum('output'),
       cacheRead: sum('cacheRead'), cacheWrite: sum('cacheWrite'), extraCost: sum('extraCost') };
   }
-  const pairs = data.rows.filter(r => r.arm === 'baseline').map(a => {
+  return data.rows.filter(r => r.arm === 'baseline').map(a => {
     const { agent, repeat, id } = a;
     const b = data.rows.find(r => r.arm === 'optimized' && r.agent === agent && r.repeat === repeat && r.id === id);
     const { workload, language } = study.items.find(t => t.id === id);
     return { agent, repeat, id, workload, language, selected: !!b.selected, before: totals(a), after: totals(b) };
   });
+}
+
+export async function build() {
+  const trial = await published();
+  const { study } = trial;
+  const pairs = matchedRows(trial);
+  const { items, controls, report } = await screen();
+  const roles = Object.fromEntries(study.plan.workloads.map(topic => [topic, briefRole(topic)]));
   // Only the independent screen supplies examples. No model answers or logs.
   const examples = ['code-01', 'extraction-03', 'writing-02'].map(id => {
     const { request, workload } = items.find(t => t.id === id);
