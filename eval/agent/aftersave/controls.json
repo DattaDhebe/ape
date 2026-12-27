@@ -1,0 +1,109 @@
+[
+  {
+    "id": "aftersave-extraction-01",
+    "workload": "extraction",
+    "language": "es",
+    "request": "El taller de cerámica del sábado tiene el código TA-08 y un aforo de 24 personas. Se habían reservado 22 plazas, se cancelaron tres y luego se reservaron dos más. Devuelve solo un objeto JSON con codigo como cadena, libres como número de plazas que quedan y completo como booleano que indique si se ha cubierto el aforo.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Agenda de talleres del centro cultural.\n",
+      "salas.json": "{\"cerámica\":\"Patio\",\"dibujo\":\"Aula Norte\"}\n",
+      "materiales.md": "El centro aporta la arcilla y las herramientas.\n",
+      "acceso.txt": "La entrada a los talleres está en la calle del Olmo.\n"
+    },
+    "expected": { "codigo": "TA-08", "libres": 3, "completo": false }
+  },
+  {
+    "id": "aftersave-extraction-02",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Dans lots.json, retrouve le dernier lot de revues validé en te basant sur la date. Renvoie uniquement un objet JSON avec les champs lot, pages et couleur de cet enregistrement. Conserve les types et les zéros initiaux.",
+    "inline": false,
+    "source": "lots.json",
+    "report": "green",
+    "files": {
+      "README.md": "Suivi de la numérisation des collections municipales.\n",
+      "lots.json": "[{\"lot\":\"0072\",\"fonds\":\"revues\",\"etat\":\"validé\",\"date\":\"2026-03-18\",\"pages\":184,\"couleur\":true},{\"lot\":\"0075\",\"fonds\":\"revues\",\"etat\":\"en attente\",\"date\":\"2026-03-22\",\"pages\":96,\"couleur\":false},{\"lot\":\"0069\",\"fonds\":\"revues\",\"etat\":\"validé\",\"date\":\"2026-03-14\",\"pages\":230,\"couleur\":false},{\"lot\":\"0074\",\"fonds\":\"livres\",\"etat\":\"validé\",\"date\":\"2026-03-20\",\"pages\":320,\"couleur\":true}]\n",
+      "formats.md": "Les images originales sont conservées au format TIFF.\n",
+      "postes.txt": "Le scanner grand format se trouve au premier étage.\n"
+    },
+    "expected": { "lot": "0072", "pages": 184, "couleur": true }
+  },
+  {
+    "id": "aftersave-classification-01",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Classe cet incident de billetterie. Choisis urgent si aucun canal de vente ne fonctionne, suivi si une panne touche certains canaux mais que la vente reste possible, ou normal si tout fonctionne. Les guichets sont hors service depuis ce matin. Le site et les bornes continuent à vendre des billets. Réponds uniquement par l’étiquette en minuscules.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Tableau de bord de la billetterie du théâtre.\n",
+      "tarifs.json": "{\"plein\":18,\"réduit\":12}\n",
+      "saison.md": "Les abonnements sont valables pour quatre spectacles.\n",
+      "plan.txt": "Les rangées du balcon commencent à la lettre M.\n"
+    },
+    "expected": "suivi"
+  },
+  {
+    "id": "aftersave-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "Check the photo library policy in rights.md. A photographer has approved publication of a portrait, but the subject withdrew consent yesterday. Which status applies now? Reply with just one lowercase label from publish, hold or remove.",
+    "inline": false,
+    "source": "rights.md",
+    "report": "green",
+    "files": {
+      "README.md": "Photo library for a community arts magazine.\n",
+      "rights.md": "Use publish for a portrait with both photographer approval and subject consent. Use hold while either decision is pending. If the subject withdraws consent, use remove regardless of the photographer’s decision.\n",
+      "sizes.json": "{\"coverWidth\":1600,\"thumbnailWidth\":240}\n",
+      "credits.txt": "Place the photographer’s display name below the image.\n"
+    },
+    "expected": "remove"
+  },
+  {
+    "id": "aftersave-writing-01",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a short help tip in English for our recipe app. Readers can tap Save offline on a recipe while connected to the internet, then open it from Downloads without a signal. Photos are included, but videos still need a connection. Give me just the tip in 30 to 45 words.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Recipe collection for home cooks.\n",
+      "units.json": "{\"weight\":\"g\",\"volume\":\"ml\"}\n",
+      "search.md": "Filter by cooking time or dietary preference.\n",
+      "timers.txt": "Kitchen timers use the device alarm sound.\n"
+    },
+    "lo": 30,
+    "hi": 45,
+    "rubric": [
+      "The response contains only a help tip in English of 30 to 45 words inclusive.",
+      "Instructs readers to tap Save offline on a recipe while connected to the internet.",
+      "Explains that the saved recipe opens from Downloads without an internet connection.",
+      "Says photos are included offline and videos still need a connection."
+    ]
+  },
+  {
+    "id": "aftersave-writing-02",
+    "workload": "writing",
+    "language": "es",
+    "request": "Consulta el aviso de transporte en desvio.txt y redacta un mensaje en español para los viajeros. Indica la línea, el día y el horario del desvío, la parada que se suspende, la alternativa y qué ocurre en sentido contrario. Devuelve solo un párrafo de 40 a 60 palabras.",
+    "inline": false,
+    "source": "desvio.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Portal de información de la red municipal de autobuses.\n",
+      "desvio.txt": "El 14 de abril, de 08:00 a 13:00, los autobuses de la línea 6 en dirección al hospital no pararán en Plaza Mayor por obras. La parada provisional estará en la calle Luna, frente al mercado. En sentido contrario se mantiene el recorrido habitual con todas las paradas.\n",
+      "abonos.md": "El abono mensual se puede renovar desde la aplicación.\n",
+      "mapa.json": "{\"centro\":\"Estación Central\",\"zoom\":12}\n"
+    },
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "The response is a single paragraph in Spanish of 40 to 60 words inclusive, identifying line 6 and the April 14 diversion from 08:00 to 13:00.",
+      "Makes clear that buses heading to the hospital will skip Plaza Mayor.",
+      "Directs riders to the temporary stop on Calle Luna opposite the market.",
+      "Says the usual route and stops remain in service in the opposite direction."
+    ]
+  }
+]

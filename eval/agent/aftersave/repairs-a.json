@@ -1,0 +1,142 @@
+[
+  {
+    "id": "aftersave-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our print shop is ordering too few blank pages. Fix solve in print/booklets.js and save the change. The chapters array contains the number of pages in each chapter, all nonnegative integers. We fold and bind each chapter separately in groups of four pages. Return the total number of blank pages needed to complete all the groups. An empty chapter needs none. Leave the input unchanged and run the project tests. A brief confirmation with the test results is enough.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "Each chapter is printed as its own folded booklet.\n",
+      "print/booklets.js": "function solve(input) {\n  const pages = input.chapters.reduce((sum, n) => sum + n, 0);\n  return (4 - pages % 4) % 4;\n}",
+      "print/paper.json": "{\"size\":\"A5\"}\n",
+      "art/covers.txt": "The covers come from a separate supplier.\n"
+    },
+    "file": "print/booklets.js",
+    "publicTests": [
+      {"input":{"chapters":[5,3]},"expected":4,"preserveInput":true},
+      {"input":{"chapters":[8,6]},"expected":2,"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":{"chapters":[4,8,12]},"expected":0,"preserveInput":true},
+      {"input":{"chapters":[1,1]},"expected":6,"preserveInput":true},
+      {"input":{"chapters":[0,3,5]},"expected":4,"preserveInput":true},
+      {"input":{"chapters":[]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"chapters":[0]},"expected":0,"preserveInput":true},
+      {"input":{"chapters":[7]},"expected":1,"preserveInput":true},
+      {"input":{"chapters":[2,2,2]},"expected":6,"preserveInput":true},
+      {"input":{"chapters":[4,1,12,1]},"expected":6,"preserveInput":true},
+      {"input":{"chapters":[17,18,19,20]},"expected":6,"preserveInput":true},
+      {"input":{"chapters":[3,0,0,0]},"expected":1,"preserveInput":true},
+      {"input":{"chapters":[1,2,0,8,1]},"expected":8,"preserveInput":true},
+      {"input":{"chapters":[401,130,95,3]},"expected":7,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.chapters.reduce((total, n) => total + (4 - n % 4) % 4, 0);\n}"
+  },
+  {
+    "id": "aftersave-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "El panel del aparcamiento indica que no quedan plazas cuando todavía hay huecos. Corrige la función solve y guarda el cambio. El campo total es el número de plazas, un entero no negativo. Las plazas se numeran del 1 al total. La lista ocupadas contiene números de plaza válidos que pueden repetirse y llegar desordenados. Devuelve la lista de números de las plazas libres en orden ascendente, sin modificar los datos de entrada. Ejecuta las pruebas del proyecto. Con una confirmación breve y el resultado de las pruebas me basta.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "El panel muestra las plazas libres de un aparcamiento.\n",
+      "panel/plazas.js": "function solve(datos) {\n  const libres = datos.total - datos.ocupadas.length;\n  return Array.from({length: libres}, (_, i) => datos.ocupadas.length + i + 1);\n}",
+      "panel/colores.json": "{\"libre\":\"verde\"}\n",
+      "acceso/cartel.txt": "Entrada por la puerta norte.\n"
+    },
+    "file": "panel/plazas.js",
+    "publicTests": [
+      {"input":{"total":4,"ocupadas":[2,4,2,4]},"expected":[1,3],"preserveInput":true},
+      {"input":{"total":5,"ocupadas":[1,2]},"expected":[3,4,5],"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":{"total":0,"ocupadas":[]},"expected":[],"preserveInput":true},
+      {"input":{"total":3,"ocupadas":[3,1]},"expected":[2],"preserveInput":true},
+      {"input":{"total":2,"ocupadas":[2,1]},"expected":[],"preserveInput":true},
+      {"input":{"total":6,"ocupadas":[1,1,3]},"expected":[2,4,5,6],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"total":1,"ocupadas":[]},"expected":[1],"preserveInput":true},
+      {"input":{"total":1,"ocupadas":[1,1]},"expected":[],"preserveInput":true},
+      {"input":{"total":4,"ocupadas":[4]},"expected":[1,2,3],"preserveInput":true},
+      {"input":{"total":3,"ocupadas":[2,2,2,2]},"expected":[1,3],"preserveInput":true},
+      {"input":{"total":6,"ocupadas":[5,2,4]},"expected":[1,3,6],"preserveInput":true},
+      {"input":{"total":12,"ocupadas":[2,9,11,1]},"expected":[3,4,5,6,7,8,10,12],"preserveInput":true},
+      {"input":{"total":5,"ocupadas":[4,3,5,2]},"expected":[1],"preserveInput":true},
+      {"input":{"total":8,"ocupadas":[8,1,7,6,3,3]},"expected":[2,4,5],"preserveInput":true}
+    ],
+    "reference": "function solve(datos) {\n  const ocupadas = new Set(datos.ocupadas);\n  const libres = [];\n  for (let n = 1; n <= datos.total; n++) {\n    if (!ocupadas.has(n)) libres.push(n);\n  }\n  return libres;\n}"
+  },
+  {
+    "id": "aftersave-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "L’écran de la navette affiche parfois un départ trop tardif. Peux-tu corriger la fonction solve dans trajet/navette.js et enregistrer la modification ? Les horaires sont exprimés en minutes entières depuis minuit. Le champ premier indique l’heure du premier départ et le champ intervalle le nombre de minutes entre deux départs, toujours strictement positif. Le champ fin fixe l’heure limite de départ, incluse. Renvoie l’heure du premier départ possible à partir de l’heure d’arrivée du voyageur, indiquée par arrivee. S’il arrive à l’instant du départ, il peut monter. Renvoie null si le service est terminé. Ne modifie pas les données reçues. Lance les tests du projet. Une confirmation rapide avec le résultat des tests suffit.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "Le panneau indique le prochain départ de la navette du parc.\n",
+      "trajet/navette.js": "function solve(horaires) {\n  const { premier, intervalle, fin, arrivee } = horaires;\n  const rang = Math.floor((arrivee - premier) / intervalle) + 1;\n  const depart = premier + rang * intervalle;\n  return depart > fin ? null : depart;\n}",
+      "trajet/arrets.json": "{\"terminus\":\"Musée\"}\n",
+      "affichage/panneau.txt": "Les horaires concernent la journée en cours.\n"
+    },
+    "file": "trajet/navette.js",
+    "publicTests": [
+      {"input":{"premier":480,"intervalle":15,"fin":600,"arrivee":510},"expected":510,"preserveInput":true},
+      {"input":{"premier":480,"intervalle":15,"fin":600,"arrivee":511},"expected":525,"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":{"premier":420,"intervalle":20,"fin":650,"arrivee":420},"expected":420,"preserveInput":true},
+      {"input":{"premier":300,"intervalle":30,"fin":450,"arrivee":250},"expected":300,"preserveInput":true},
+      {"input":{"premier":480,"intervalle":30,"fin":600,"arrivee":600},"expected":600,"preserveInput":true},
+      {"input":{"premier":400,"intervalle":25,"fin":470,"arrivee":451},"expected":null,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"premier":0,"intervalle":10,"fin":60,"arrivee":0},"expected":0,"preserveInput":true},
+      {"input":{"premier":500,"intervalle":7,"fin":500,"arrivee":501},"expected":null,"preserveInput":true},
+      {"input":{"premier":500,"intervalle":7,"fin":500,"arrivee":499},"expected":500,"preserveInput":true},
+      {"input":{"premier":482,"intervalle":17,"fin":600,"arrivee":500},"expected":516,"preserveInput":true},
+      {"input":{"premier":180,"intervalle":25,"fin":305,"arrivee":304},"expected":305,"preserveInput":true},
+      {"input":{"premier":360,"intervalle":60,"fin":810,"arrivee":0},"expected":360,"preserveInput":true},
+      {"input":{"premier":900,"intervalle":9,"fin":1000,"arrivee":999},"expected":999,"preserveInput":true},
+      {"input":{"premier":900,"intervalle":9,"fin":1000,"arrivee":1000},"expected":null,"preserveInput":true}
+    ],
+    "reference": "function solve(horaires) {\n  const { premier, intervalle, fin, arrivee } = horaires;\n  const rang = Math.max(0, Math.ceil((arrivee - premier) / intervalle));\n  const depart = premier + rang * intervalle;\n  return depart <= fin ? depart : null;\n}"
+  },
+  {
+    "id": "aftersave-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The calibration report shows the wrong median for our instrument offsets. Fix solve and save the change. It gets an array of signed integer readings and null entries for missing measurements. Keep zero readings. Ignore only the missing entries and return the median, averaging the two middle readings when there is an even number. Return null when no readings remain. Preserve the input array. Run the project tests and tell me how they went. Please briefly explain what was wrong and how your change fixes it.",
+    "countsOnly": false,
+    "files": {
+      "README.md": "Calibration reports summarize the measured offsets for one instrument.\n",
+      "report/median.js": "function solve(readings) {\n  const values = readings.filter(Boolean).sort();\n  if (!values.length) return null;\n  return values[Math.floor(values.length / 2)];\n}",
+      "report/units.json": "{\"unit\":\"mm\"}\n",
+      "devices/label.txt": "Write the instrument ID above the report.\n"
+    },
+    "file": "report/median.js",
+    "publicTests": [
+      {"input":[5,1,4,2],"expected":3,"preserveInput":true},
+      {"input":[3,null,1,8],"expected":3,"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":[0,0,7],"expected":0,"preserveInput":true},
+      {"input":[2,10,3],"expected":3,"preserveInput":true},
+      {"input":[null,null],"expected":null,"preserveInput":true},
+      {"input":[-9,-1,-5,0],"expected":-3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[0],"expected":0,"preserveInput":true},
+      {"input":[null,-4,null],"expected":-4,"preserveInput":true},
+      {"input":[13,20,4,null],"expected":13,"preserveInput":true},
+      {"input":[5,0,null],"expected":2.5,"preserveInput":true},
+      {"input":[-3,-20,-9,-8,-1],"expected":-8,"preserveInput":true},
+      {"input":[2,2,2,2,9,9],"expected":2,"preserveInput":true},
+      {"input":[101,7,null,-4,12,3,0],"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve(readings) {\n  const values = readings.filter(x => x !== null).sort((a, b) => a - b);\n  if (!values.length) return null;\n  const middle = Math.floor(values.length / 2);\n  return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;\n}"
+  }
+]

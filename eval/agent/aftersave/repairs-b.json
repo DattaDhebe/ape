@@ -1,0 +1,142 @@
+[
+  {
+    "id": "aftersave-code-05",
+    "workload": "code",
+    "language": "en",
+    "request": "Our thumbnail exporter drops part of the path when a folder or image name contains a dot. Fix solve and save the change. It receives a relative file path with forward slashes. Replace the last extension of the file name with .webp, leaving the directories intact. If the file name has no dot or its only dot is at the very start, append .webp instead. The path always ends in a file name and never ends in a dot. Keep the input unchanged. Run the project tests. A brief confirmation with the test results is enough.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "The thumbnail exporter mirrors the folders in the original photo library.\n",
+      "gallery/thumbnail.js": "function solve(path) {\n  const dot = path.indexOf('.');\n  return (dot < 0 ? path : path.slice(0, dot)) + '.webp';\n}",
+      "gallery/sizes.json": "{\"width\":320,\"height\":180}\n",
+      "display/theme.txt": "Place captions below the thumbnails.\n"
+    },
+    "file": "gallery/thumbnail.js",
+    "publicTests": [
+      {"input":"spring.v2/lake.jpg","expected":"spring.v2/lake.webp","preserveInput":true},
+      {"input":"cards/boat.png","expected":"cards/boat.webp","preserveInput":true}
+    ],
+    "regressions": [
+      {"input":".cover","expected":".cover.webp","preserveInput":true},
+      {"input":"pics/beach.small.jpg","expected":"pics/beach.small.webp","preserveInput":true},
+      {"input":"film/archive","expected":"film/archive.webp","preserveInput":true},
+      {"input":"art/ink.webp","expected":"art/ink.webp","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"poster","expected":"poster.webp","preserveInput":true},
+      {"input":"drafts.v1/set.2/plate","expected":"drafts.v1/set.2/plate.webp","preserveInput":true},
+      {"input":"private/.icon","expected":"private/.icon.webp","preserveInput":true},
+      {"input":".poster.svg","expected":".poster.webp","preserveInput":true},
+      {"input":"old/.proof.v1.TIF","expected":"old/.proof.v1.webp","preserveInput":true},
+      {"input":"hills..blue.raw","expected":"hills..blue.webp","preserveInput":true},
+      {"input":"東京/山の朝.jpg","expected":"東京/山の朝.webp","preserveInput":true},
+      {"input":"poster 3.final.jpeg","expected":"poster 3.final.webp","preserveInput":true}
+    ],
+    "reference": "function solve(path) {\n  const first = path.lastIndexOf('/') + 1;\n  const dot = path.lastIndexOf('.');\n  return (dot > first ? path.slice(0, dot) : path) + '.webp';\n}"
+  },
+  {
+    "id": "aftersave-code-06",
+    "workload": "code",
+    "language": "es",
+    "request": "Los reembolsos salen mal en los recibos. Corrige la función solve en caja/importe.js y guarda el cambio. Recibe un número entero de céntimos entre -999999 y 999999. Debe devolver el importe en euros como texto con coma decimal, dos cifras decimales y sin separador de miles ni símbolo de moneda. Si el importe es negativo, conserva el signo menos delante de la parte entera, incluso cuando el valor absoluto sea inferior a un euro. No modifiques la entrada. Ejecuta las pruebas del proyecto. Basta con una confirmación breve y el resultado de las pruebas.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "La caja imprime un recibo con el importe de cada venta o reembolso.\n",
+      "caja/importe.js": "function solve(centimos) {\n  const euros = Math.trunc(centimos / 100);\n  const resto = Math.abs(centimos % 100);\n  return euros + ',' + String(resto).padStart(2, '0');\n}",
+      "caja/tienda.json": "{\"nombre\":\"Luna\"}\n",
+      "papel/ancho.txt": "El rollo de papel mide 58 mm de ancho.\n"
+    },
+    "file": "caja/importe.js",
+    "publicTests": [
+      {"input":-45,"expected":"-0,45","preserveInput":true},
+      {"input":1234,"expected":"12,34","preserveInput":true}
+    ],
+    "regressions": [
+      {"input":-1,"expected":"-0,01","preserveInput":true},
+      {"input":0,"expected":"0,00","preserveInput":true},
+      {"input":304,"expected":"3,04","preserveInput":true},
+      {"input":-550,"expected":"-5,50","preserveInput":true}
+    ],
+    "tests": [
+      {"input":-99,"expected":"-0,99","preserveInput":true},
+      {"input":-9,"expected":"-0,09","preserveInput":true},
+      {"input":-10,"expected":"-0,10","preserveInput":true},
+      {"input":-100,"expected":"-1,00","preserveInput":true},
+      {"input":-101,"expected":"-1,01","preserveInput":true},
+      {"input":1,"expected":"0,01","preserveInput":true},
+      {"input":999999,"expected":"9999,99","preserveInput":true},
+      {"input":-999999,"expected":"-9999,99","preserveInput":true}
+    ],
+    "reference": "function solve(centimos) {\n  const valor = Math.abs(centimos);\n  const signo = centimos < 0 ? '-' : '';\n  return signo + Math.floor(valor / 100) + ',' + String(valor % 100).padStart(2, '0');\n}"
+  },
+  {
+    "id": "aftersave-code-07",
+    "workload": "code",
+    "language": "fr",
+    "request": "Quand j’épingle un morceau, le lecteur le garde parfois en double. Peux-tu corriger la fonction solve et enregistrer la modification ? L’objet reçu contient la liste titres et le titre choisi dans le champ favori. Ce sont des titres de chansons sous forme de chaînes de caractères. Renvoie une nouvelle liste qui commence par le favori, même s’il était absent. Retire toutes ses autres occurrences et conserve les autres titres dans leur ordre initial, doublons compris. Respecte la casse et les espaces. Ne modifie pas les données reçues. Lance les tests du projet. Une brève confirmation avec le résultat des tests suffit.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "Le lecteur place le morceau épinglé en tête de la liste de lecture.\n",
+      "audio/favori.js": "function solve(input) {\n  const titres = input.titres.slice();\n  const index = titres.indexOf(input.favori);\n  if (index >= 0) titres.splice(index, 1);\n  return [input.favori, ...titres];\n}",
+      "audio/volume.json": "{\"volume\":35}\n",
+      "ecran/couleur.txt": "Les titres apparaissent en bleu.\n"
+    },
+    "file": "audio/favori.js",
+    "publicTests": [
+      {"input":{"titres":["Mer","Nuit","Mer"],"favori":"Mer"},"expected":["Mer","Nuit"],"preserveInput":true},
+      {"input":{"titres":["Avril","Matin"],"favori":"Matin"},"expected":["Matin","Avril"],"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":{"titres":["A","A","A"],"favori":"A"},"expected":["A"],"preserveInput":true},
+      {"input":{"titres":[],"favori":"Or"},"expected":["Or"],"preserveInput":true},
+      {"input":{"titres":["Rose","Rose","Blanc"],"favori":"Bleu"},"expected":["Bleu","Rose","Rose","Blanc"],"preserveInput":true},
+      {"input":{"titres":["La","la","La"],"favori":"La"},"expected":["La","la"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"titres":["Est"],"favori":"Est"},"expected":["Est"],"preserveInput":true},
+      {"input":{"titres":["Bis","Bis","Solo","Bis","Solo"],"favori":"Solo"},"expected":["Solo","Bis","Bis","Bis"],"preserveInput":true},
+      {"input":{"titres":[" Ici","Ici","Ici ","Ici"],"favori":"Ici"},"expected":["Ici"," Ici","Ici "],"preserveInput":true},
+      {"input":{"titres":["ETE","Été","ÉTÉ","Été"],"favori":"Été"},"expected":["Été","ETE","ÉTÉ"],"preserveInput":true},
+      {"input":{"titres":["Chant","Son"],"favori":"Rêve"},"expected":["Rêve","Chant","Son"],"preserveInput":true},
+      {"input":{"titres":["海","雨","海","海","雨"],"favori":"海"},"expected":["海","雨","雨"],"preserveInput":true},
+      {"input":{"titres":["Nord","Sud","Sud","Est"],"favori":"Nord"},"expected":["Nord","Sud","Sud","Est"],"preserveInput":true},
+      {"input":{"titres":["Un","Deux","Trois","Un","Deux","Un"],"favori":"Deux"},"expected":["Deux","Un","Trois","Un","Un"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return [input.favori, ...input.titres.filter(titre => titre !== input.favori)];\n}"
+  },
+  {
+    "id": "aftersave-code-08",
+    "workload": "code",
+    "language": "en",
+    "request": "The front desk is giving each clerk a block of consecutive tickets. Fix solve in desk/assign.js and save it. Its input has tickets, an array of strings in arrival order, and clerks, a positive integer. Hand the tickets out in turn starting with the first clerk, cycling back to the first after the last clerk. Return an array with one list per clerk in desk order, including an empty list for anyone who gets no tickets. Keep repeated tickets and their arrival order within each list. Leave the input untouched. Run the project tests and briefly explain what went wrong and how you fixed it.",
+    "countsOnly": false,
+    "files": {
+      "README.md": "Clerks share the ticket queue at a busy service desk.\n",
+      "desk/assign.js": "function solve(input) {\n  const size = Math.ceil(input.tickets.length / input.clerks);\n  return Array.from({ length: input.clerks }, (_, i) =>\n    input.tickets.slice(i * size, (i + 1) * size));\n}",
+      "desk/shifts.json": "{\"opening\":9,\"closing\":17}\n",
+      "kiosk/welcome.txt": "Collect your ticket at the kiosk.\n"
+    },
+    "file": "desk/assign.js",
+    "publicTests": [
+      {"input":{"tickets":["A","B","C","D"],"clerks":2},"expected":[["A","C"],["B","D"]],"preserveInput":true},
+      {"input":{"tickets":["A","B"],"clerks":3},"expected":[["A"],["B"],[]],"preserveInput":true}
+    ],
+    "regressions": [
+      {"input":{"tickets":["W","X","Y","Z"],"clerks":3},"expected":[["W","Z"],["X"],["Y"]],"preserveInput":true},
+      {"input":{"tickets":["Hi"],"clerks":1},"expected":[["Hi"]],"preserveInput":true},
+      {"input":{"tickets":[],"clerks":2},"expected":[[],[]],"preserveInput":true},
+      {"input":{"tickets":["X","X","Y"],"clerks":2},"expected":[["X","Y"],["X"]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"tickets":["1","2","3","4","5","6","7"],"clerks":3},"expected":[["1","4","7"],["2","5"],["3","6"]],"preserveInput":true},
+      {"input":{"tickets":["N","P","N","Q"],"clerks":1},"expected":[["N","P","N","Q"]],"preserveInput":true},
+      {"input":{"tickets":["ID"],"clerks":4},"expected":[["ID"],[],[],[]],"preserveInput":true},
+      {"input":{"tickets":["a","b","c"],"clerks":3},"expected":[["a"],["b"],["c"]],"preserveInput":true},
+      {"input":{"tickets":[],"clerks":1},"expected":[[]],"preserveInput":true},
+      {"input":{"tickets":["007","003","009","001","005"],"clerks":2},"expected":[["007","009","005"],["003","001"]],"preserveInput":true},
+      {"input":{"tickets":["","A","A","B","C","A"],"clerks":3},"expected":[["","B"],["A","C"],["A","A"]],"preserveInput":true},
+      {"input":{"tickets":["أ","ب","ج","د","هـ","و"],"clerks":4},"expected":[["أ","هـ"],["ب","و"],["ج"],["د"]],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const desks = Array.from({ length: input.clerks }, () => []);\n  input.tickets.forEach((ticket, i) => desks[i % input.clerks].push(ticket));\n  return desks;\n}"
+  }
+]
