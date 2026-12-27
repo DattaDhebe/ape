@@ -139,8 +139,11 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
   const monday = new Date(year, month, today.getDate() - (today.getDay() + 6) % 7).getTime();
   const first = new Date(year, month, 1).getTime();
   const visible = events.map(normalize).filter(e => e.at <= now);
+  // A terminal follows its own session. The dashboard follows the most
+  // recent turn across sessions. Ratings never displace a turn.
   const latest = visible.reduce((last, e) =>
-    !rating(e.kind) && (!last || last.at <= e.at) ? e : last, null);
+    !rating(e.kind) && (session == null || e.session === session) &&
+    (!last || last.at <= e.at) ? e : last, null);
   const id = session ?? latest?.session;
   let start;
   const periods = { session: period(null, now), week: period(monday, now), month: period(first, now) };
@@ -163,7 +166,14 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
     if (task.at >= first) addTask(periods.month, task);
   }
   periods.session.from = day(start);
-  for (const row of Object.values(periods)) {
+  const report = { version: 1, updated: today.toISOString(), enabled, periods, rates };
+  const rows = Object.values(periods);
+  if (latest) {
+    report.latest = period(latest.at, latest.at);
+    add(report.latest, latest, rates);
+    rows.push(report.latest);
+  }
+  for (const row of rows) {
     const q = row.quality;
     if (q) {
       if (q.passed && !q.pending && !q.unknown) q.costPerSuccess = Number((q.spend / q.passed).toFixed(12));
@@ -173,5 +183,5 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
       if (row[key] !== null) row[key] = Number(row[key].toFixed(12));
     }
   }
-  return { version: 1, updated: today.toISOString(), enabled, periods, rates };
+  return report;
 }

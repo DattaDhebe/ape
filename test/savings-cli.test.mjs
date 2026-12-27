@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { createInterface } from 'node:readline';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -84,8 +86,40 @@ test('invalid prices and mixed commands never create or erase counters', t => {
   const { run, home } = fixture(t);
   for (const args of [['enable', '--rates', '0,1,2'], ['enable','--rates','1,4,-1,0'],
     ['clear','--yes','--json'], ['enable','--yes'], ['disable','--live'], ['enable','--rates','NaN,,,'],
-    ['--from','bogus'], ['--json','--json'], ['other']]) run(['savings', ...args], '', 2);
+    ['--from','bogus'], ['--json','--json'], ['other'], ['enable', '--live', '--json'],
+    ['enable', '--live', '--live'], ['enable', '--live', '--rates', '1,2,3']]) run(['savings', ...args], '', 2);
   assert.deepEqual(readdirSync(home), ['private-project']);
+});
+
+test('enable --live starts a local dashboard and tracks a second terminal at the selected rates', async t => {
+  const { options, run, store } = fixture(t);
+  const child = spawn(process.execPath, [cli, 'savings', 'enable', '--live', '--rates', '2,6,0.5,1.5'], options);
+  const closed = once(child, 'close');
+  const stop = setTimeout(() => child.kill(), 30000);
+  try {
+    const lines = createInterface({ input: child.stdout });
+    let url;
+    for await (const line of lines) {
+      if (line.startsWith('http://')) { url = new URL(line); break; }
+    }
+    assert.ok(url && view.local(url));
+    assert.equal(store.config().enabled, true);
+    const snapshot = async () => (await fetch(new URL('summary.json', url), {
+      signal: AbortSignal.timeout(5000),
+    })).json();
+    assert.equal((await snapshot()).latest, undefined);
+    run(['savings', '--from', 'usage'], JSON.stringify(usage) + '\n');
+    const report = await snapshot();
+    assert.equal(report.latest.spend, 0.0023);
+    assert.equal(report.latest.tokens, 1050);
+    assert.equal(report.latest.apeSavings, null);
+    assert.ok(view.valid(report));
+  } finally {
+    clearTimeout(stop);
+    child.kill();
+    await closed;
+  }
+  assert.equal(store.config().enabled, true);
 });
 
 test('transient storage failure retains configured pricing and session totals and never retries', t => {
@@ -162,5 +196,7 @@ test('recorded example matches the two measured local use and replay pairs', () 
     const tag = { at: now, session: String(i), task: j + 1, attempt: 1 };
     return [{ ...tag, kind, usage: { ...usage, input, output: 3 } }, { ...tag, kind: 'pass' }];
   }));
-  assert.deepEqual(summarize(events, { now }).periods, view.example.periods);
+  const summary = summarize(events, { now });
+  assert.deepEqual(summary.periods, view.example.periods);
+  assert.deepEqual(summary.latest, view.example.latest);
 });

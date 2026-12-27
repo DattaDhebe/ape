@@ -13,6 +13,11 @@ const example = {
   version: 1,
   updated: '2026-12-27T14:17:42.941Z',
   enabled: true,
+  latest: {
+    from: '2026-12-27', to: '2026-12-27', events: 1, calls: 0,
+    tokens: 0, spend: 0, unknown: 0, cacheSavings: 0,
+    skipped: 1, compared: 1, tokenSavings: 1693, apeSavings: 0.001702,
+  },
   periods: {
     session: {
       from: '2026-12-27',
@@ -120,16 +125,25 @@ function validQuality(q) {
 function valid(data) {
   if (data?.version !== 1 || typeof data.enabled !== 'boolean' || !Number.isFinite(Date.parse(data.updated)) ||
       !['input', 'output', 'cacheRead', 'cacheWrite'].every(key => amount(data.rates?.[key]))) return false;
-  return Object.keys(periods).every(key => {
-    const row = data.periods?.[key];
-    const empty = key === 'session' && row?.from === null && row?.events === 0;
+  function validPeriod(row, session = false) {
+    const empty = session && row?.from === null && row?.events === 0;
     return row && (empty || date(row.from) && date(row.to) && row.from <= row.to) &&
       ['events', 'calls', 'tokens', 'unknown', 'skipped', 'compared'].every(k => count(row[k])) &&
       row.calls + row.unknown + row.skipped === row.events && row.compared <= row.skipped &&
       amount(row.spend) && Number.isFinite(row.cacheSavings) && validQuality(row.quality) &&
       (row.compared ? amount(row.apeSavings) && count(row.tokenSavings) :
         row.apeSavings === null && row.tokenSavings === null);
-  });
+  }
+  if (!Object.keys(periods).every(key => validPeriod(data.periods?.[key], key === 'session'))) return false;
+  const last = data.latest;
+  if (last === undefined) return true;
+  const session = data.periods.session;
+  return !!(validPeriod(last) && last.events === 1 && last.from === last.to &&
+    last.from >= session.from && last.to <= session.to &&
+    ['calls', 'skipped', 'compared', 'unknown', 'tokens'].every(k => last[k] <= session[k]) &&
+    last.skipped - last.compared <= session.skipped - session.compared &&
+    (last.calls || (!last.tokens && !last.spend && !last.cacheSavings)) &&
+    (!last.compared || (last.tokenSavings <= session.tokenSavings && last.apeSavings <= session.apeSavings)));
 }
 
 const number = n => n.toLocaleString('en-US');
@@ -144,6 +158,21 @@ const calendar = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', day: 'numer
 function range(row) {
   if (!row.from) return 'No session recorded';
   return calendar.formatRange(new Date(row.from), new Date(row.to));
+}
+
+function latestTurn(row) {
+  if (!row) return '';
+  if (row.compared) return number(row.tokenSavings) + ' tokens saved · ' + dollars(row.apeSavings) +
+    ' estimated cost avoided by reusing a checked answer';
+  if (row.skipped) return 'Handled locally · No matching call to estimate savings';
+  if (row.unknown) return 'Missing usage · No estimate available';
+  return number(row.tokens) + ' tokens used · ' + dollars(row.spend) + ' estimated spend';
+}
+
+function shareSaved(row) {
+  if (!row.compared || row.unknown || row.skipped !== row.compared) return null;
+  const total = row.tokens + row.tokenSavings;
+  return total ? row.tokenSavings / total : null;
 }
 
 function outcomes(make, q) {
@@ -186,6 +215,14 @@ function render(doc, data) {
   };
   const tracked = Object.keys(periods).some(key => data.periods[key].quality?.tasks);
   doc.getElementById('no-ratings').hidden = tracked;
+  const latest = doc.getElementById('latest');
+  const message = latestTurn(data.latest);
+  if (message !== latest.dataset.message) {
+    latest.dataset.message = message;
+    latest.dataset.saved = data.latest?.compared ? 'yes' : 'no';
+    latest.hidden = !message;
+    latest.replaceChildren(make('strong', 'Latest turn'), make('span', message));
+  }
   const cards = Object.entries(periods).map(([key, title]) => {
     const row = data.periods[key];
     const card = make('article');
@@ -208,7 +245,19 @@ function render(doc, data) {
     const benefit = row.cacheSavings < 0 ? 'Cache premium ' : 'Cache discount ';
     used.append(make('span', benefit + dollars(Math.abs(row.cacheSavings)),
       row.cacheSavings < 0 ? 'warning' : ''));
-    card.append(summary, estimate, make('p', matched, 'matched'), used);
+    card.append(summary, estimate);
+    const share = shareSaved(row);
+    if (share !== null) {
+      const label = make('div', undefined, 'share');
+      const bar = make('progress');
+      bar.value = share;
+      bar.setAttribute('aria-hidden', 'true');
+      const percent = share > 0 && share < 0.001 ? '<0.1' : share < 1 && share > 0.999 ? '>99.9' :
+        number(Number((share * 100).toFixed(1)));
+      label.append(bar, make('span', percent + '% of estimated tokens saved'));
+      card.append(label);
+    }
+    card.append(make('p', matched, 'matched'), used);
     if (tracked) card.append(outcomes(make, row.quality));
     return card;
   });
@@ -283,7 +332,7 @@ function mount(doc, win) {
       const data = await response.json();
       if (paused) return;
       if (!valid(data)) throw Error('Invalid summary');
-      const key = JSON.stringify([data.periods, data.rates]);
+      const key = JSON.stringify([data.periods, data.rates, data.latest]);
       if (previous !== key) render(doc, data);
       previous = key;
       get('updated').textContent = 'Updated ' + new Date(data.updated).toLocaleString();
@@ -309,5 +358,5 @@ function mount(doc, win) {
   refresh();
 }
 
-if (typeof module === 'object') module.exports = { local, valid, range, dollars, render, mount, example };
+if (typeof module === 'object') module.exports = { local, valid, range, dollars, render, mount, example, latestTurn, shareSaved };
 else mount(document, window);

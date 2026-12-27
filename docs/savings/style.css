@@ -35,6 +35,11 @@ p strong{color:var(--ink)}
 #notice{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--soft);font-size:14px;color:#40328c}
 [data-mode="recorded"] #notice{background:#fff4d9;color:#744619}
 [data-mode="offline"] #notice{background:#ffece5;color:var(--warning)}
+#latest{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-top:18px;padding:13px 16px;border:1px solid #d4ccff;border-radius:12px;color:#40328c;background:var(--soft);overflow-wrap:anywhere}
+#latest strong{font-size:14px}
+#latest span{font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}
+#latest[data-saved="yes"]{color:#075a40;background:#e3f7ef;border-color:#9cdec7}
+#latest[data-saved="yes"] strong::before{content:"✓";margin-right:7px}
 .subheading{margin:24px 0 13px;gap:6px}
 #updated,.hint,.dates,.matched{font-size:13px;color:var(--muted)}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -45,6 +50,11 @@ article[data-period="session"]{background:#f0edff;border-color:#d4ccff}
 .estimate{padding:18px 0 12px;flex-direction:column;align-items:flex-start;gap:6px}
 .ape-savings{font-size:clamp(28px,3vw,39px);line-height:1.14;letter-spacing:-1.5px;overflow-wrap:anywhere;color:#45309f}
 .token-savings{font-size:15px;color:#383c52;font-weight:600;overflow-wrap:anywhere}
+.share{display:grid;grid-column:1/-1;gap:5px;margin-bottom:12px;color:var(--green);font-size:13px;font-weight:600}
+.share progress{appearance:none;display:block;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:#e2e3ef;color:#138560}
+.share progress::-webkit-progress-bar{background:#e2e3ef}
+.share progress::-webkit-progress-value{background:#138560;border-radius:8px}
+.share progress::-moz-progress-bar{background:#138560;border-radius:8px}
 .used{display:grid;margin-top:10px;gap:2px;font-size:14px;overflow-wrap:anywhere}
 .matched{border-top:1px solid var(--line);padding-top:11px;margin-top:0}
 .outcomes{grid-column:1/-1;margin-top:13px;border-top:1px solid var(--line);padding-top:11px;font-size:14px;overflow-wrap:anywhere}
@@ -96,6 +106,7 @@ code{font:14px/1.55 Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
   .estimate{margin-top:0;padding:0;align-items:flex-end;text-align:right;gap:3px}
   .ape-savings,.token-savings{max-width:100%}
   .token-savings{font-size:13px}
+  .share{margin:4px 0 0}
   .matched{grid-column:1/-1;padding-top:6px}
   .used{grid-column:1/-1;margin-top:0;font-size:13px}
   .outcomes{margin-top:3px;padding-top:7px}

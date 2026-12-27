@@ -2,33 +2,54 @@ import { createHash, randomUUID } from 'node:crypto';
 import { counters, normalize, summarize } from './periods.mjs';
 import { history } from './history.mjs';
 
-const dollars = n => '$' + Math.abs(n).toFixed(8);
+const dollars = n => n && Math.abs(n) < 1e-8 ? '<$0.00000001' : '$' + Math.abs(n).toFixed(8);
 const count = n => n.toLocaleString('en-US');
 
-export function display({ periods, rates, enabled }, { latest = false, compact = false } = {}) {
-  const row = (title, r) => {
-    const savings = r.compared ? dollars(r.apeSavings) + ' / ' + count(r.tokenSavings) +
-      ' tokens saved on ' + count(r.compared) + (r.compared === 1 ? ' matched skip' : ' matched skips') :
-      'savings unknown (no matched skip)';
-    const cache = r.cacheSavings < 0 ? 'cache premium ' : 'cache discount ';
-    const q = r.quality;
-    const rated = q && q.tasks - q.pending;
-    const quality = !q ? '' : '\n  Your ratings · ' +
-      (rated ? 'first try ' + q.first + '/' + rated + ' · eventual ' + q.passed + '/' + rated : 'none yet') +
-      (q.pending ? ' · ' + q.pending + ' pending' : '') +
-      (q.replays ? ' · ' + q.rejected + ' rejected replays' : '') +
-      ' · per success ' + (q.costPerSuccess === null ? 'unavailable' : dollars(q.costPerSuccess));
-    return title + ' · APE ' + savings + ' · ' + count(r.skipped) + ' local' +
-      ' · ' + count(r.tokens) + ' tokens used · ' + dollars(r.spend) + ' spent · ' +
-      cache + dollars(r.cacheSavings) +
-      (r.unknown ? ' · partial, ' + r.unknown + ' usage gaps' : '') + quality;
-  };
-  const lines = [
-    'APE savings · estimated USD · cache pricing shown separately',
-    row(latest ? 'Latest session' : 'This session', periods.session),
-  ];
-  if (!compact) lines.push(row('This week', periods.week), row('This month', periods.month));
-  if (!enabled) lines.push('History off. Run ape savings enable here for weekly and monthly totals.');
+function ratings(q) {
+  const rated = q.tasks - q.pending;
+  return 'Your ratings · project rates · ' +
+    (rated ? 'first try ' + q.first + '/' + rated + ' · eventual ' + q.passed + '/' + rated : 'none yet') +
+    (q.pending ? ' · ' + q.pending + ' pending' : '') +
+    (q.replays ? ' · ' + q.rejected + (q.rejected === 1 ? ' rejected replay' : ' rejected replays') : '') +
+    ' · per success ' + (q.costPerSuccess === null ? 'unavailable' : dollars(q.costPerSuccess));
+}
+
+function saved(r) {
+  if (!r.compared) return 'savings unknown';
+  return count(r.tokenSavings) + (r.tokenSavings === 1 ? ' token saved · ' : ' tokens saved · ') +
+    dollars(r.apeSavings) + ' avoided';
+}
+
+function usage(r) {
+  const cache = r.cacheSavings < 0 ? 'cache premium ' : 'cache discount ';
+  return count(r.tokens) + (r.tokens === 1 ? ' token used · ' : ' tokens used · ') + dollars(r.spend) + ' spent' +
+    (r.cacheSavings ? ' · ' + cache + dollars(r.cacheSavings) : '');
+}
+
+export function display({ periods, rates, enabled, latest: turn },
+  { latest = false, compact = false, hint = true } = {}) {
+  const rows = [[latest ? 'Latest session' : 'This session', periods.session]];
+  if (!compact) rows.push(['This week', periods.week], ['This month', periods.month]);
+  const lines = ['APE savings · estimated USD at project rates · only matched skips count as savings'];
+  const label = title => title.padEnd(latest ? 14 : 12) + ' · ';
+  if (turn && (turn.skipped || periods.session.events > 1)) {
+    const detail = turn.calls ? usage(turn) : turn.unknown ? 'usage missing' : saved(turn);
+    lines.push(label(latest ? 'Latest turn' : 'This turn') + detail);
+  }
+  for (const [title, r] of rows) {
+    const parts = [saved(r)];
+    if (r.compared) parts.push(count(r.compared) + (r.compared === 1 ? ' matched skip' : ' matched skips'));
+    if (r.skipped > r.compared) parts.push(count(r.skipped - r.compared) + ' local without a match');
+    if (!r.compared && r.calls) parts.push(usage(r));
+    if (r.unknown) parts.push('partial, ' + count(r.unknown) + (r.unknown === 1 ? ' usage gap' : ' usage gaps'));
+    lines.push(label(title) + parts.join(' · '));
+    if (latest && r.compared && r.calls) lines.push('  ' + usage(r));
+    if (latest && r.quality) lines.push('  ' + ratings(r.quality));
+  }
+  if (!latest && periods.session.compared && periods.session.calls) {
+    lines.push(label('Session use') + usage(periods.session));
+  }
+  if (!enabled && hint) lines.push('History off. Run ape savings enable here for weekly and monthly totals.');
   if (latest) lines.push('USD per million tokens · fresh ' + rates.input + ' · output ' + rates.output +
     ' · cache read ' + rates.cacheRead + ' · cache write ' + rates.cacheWrite);
   return lines.join('\n');
@@ -39,7 +60,18 @@ export function display({ periods, rates, enabled }, { latest = false, compact =
 export function meter({ storage, log = message => console.error(message), session = randomUUID(),
   now = Date.now, ephemeral = true } = {}) {
   const current = [];
-  let offline = false, rates;
+  let offline = false, rates, hint = true;
+  function show(summary, event, compact) {
+    // Ratings leave the latest turn intact. Don't announce its savings twice.
+    if (['pass', 'fail', 'retry'].includes(event.kind)) {
+      const q = summary.periods.session.quality;
+      if (q) log(ratings(q));
+    } else {
+      log(display(summary, { compact, hint: hint && !offline }));
+      hint = summary.enabled;
+    }
+    return summary;
+  }
   function record(kind, usage, { task, attempt } = {}) {
     const at = now();
     const event = normalize({ at, session, kind, usage, task, attempt });
@@ -51,9 +83,7 @@ export function meter({ storage, log = message => console.error(message), sessio
         if (!state.enabled && !ephemeral) return;
         current.push(event);
         if (state.enabled && storage.append(event)) {
-          const summary = storage.report(session, at);
-          log(display(summary));
-          return summary;
+          return show(storage.report(session, at), event, false);
         }
       } catch {
         // Do not retry a possibly partial write or resume a silent gap.
@@ -64,8 +94,7 @@ export function meter({ storage, log = message => console.error(message), sessio
     } else current.push(event);
     if (ephemeral || offline) {
       const summary = summarize(current, { now: at, enabled: false, session, rates });
-      log(display(summary, { compact: true }));
-      return summary;
+      return show(summary, event, true);
     }
   }
   return { record };

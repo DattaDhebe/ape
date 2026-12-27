@@ -2,14 +2,24 @@
 
 [Preview the dashboard](https://dattadhebe.github.io/ape/savings/) · [See the benchmark](../README.md#agent-benchmark)
 
-Run these commands from your trusted project folder with Node.js 22 or 24 and Git. The first command enables local history only for this folder. The second prints a private loopback URL. Open it in a browser on this computer. Leave the command running and use another terminal in the **same folder**. Press Ctrl+C to close the dashboard.
+Run this command from your trusted project folder with Node.js 22 or 24 and Git. It enables local history only for this folder and prints a private loopback URL. Open it in a browser on this computer. Leave the command running and use another terminal in the **same folder**. Press Ctrl+C to close the dashboard. History stays enabled until you [disable it](#privacy-and-cleanup).
 
 ```sh
-npx --ignore-scripts DattaDhebe/ape savings enable
-npx --ignore-scripts DattaDhebe/ape savings --live
+npx --ignore-scripts DattaDhebe/ape savings enable --live
 ```
 
-The dashboard updates every three seconds. APE also prints a summary to standard error after each recorded turn. Run `npx --ignore-scripts DattaDhebe/ape savings` for a snapshot or add `--json` for numeric totals. With an installed CLI you can replace `npx --ignore-scripts DattaDhebe/ape` with `ape`. From a checkout you can run `node /path/to/ape/ape-entry.mjs`.
+The dashboard updates every three seconds. APE also prints a summary to standard error after each recorded turn. Run `npx --ignore-scripts DattaDhebe/ape savings` for a snapshot or add `--json` for numeric totals. With an installed CLI you can replace `npx --ignore-scripts DattaDhebe/ape` with `ape`. From a checkout you can run `node /path/to/ape/ape-entry.mjs`. Use `ape savings enable` for terminal tracking alone or `ape savings --live` to reopen the dashboard without changing the tracking preference.
+
+Here is the terminal output for the last replay in the [recorded example](#what-the-numbers-mean).
+
+```text
+APE savings · estimated USD at project rates · only matched skips count as savings
+This turn    · 1,693 tokens saved · $0.00170200 avoided
+This session · 1,693 tokens saved · $0.00170200 avoided · 1 matched skip
+This week    · 7,154 tokens saved · $0.00717200 avoided · 2 matched skips
+This month   · 7,154 tokens saved · $0.00717200 avoided · 2 matched skips
+Session use  · 1,693 tokens used · $0.00170200 spent
+```
 
 ## Try a repeat
 
@@ -67,6 +77,8 @@ Send each charge through one path only. Replaying a file counts its usage again,
 
 ## What the numbers mean
 
+- **Latest turn** shows the most recent answer. A matched replay shows the estimated tokens and cost avoided. A model call shows its usage and spend. Rating the answer leaves this turn in place. A retry replaces it with a new turn and adds its charges to the totals. In `--json`, the optional `latest` field describes one turn already counted in the session.
+- **Percentage saved** is estimated tokens saved divided by tokens used plus estimated tokens saved. For example, using 1,693 tokens once and skipping an identical call gives 1,693 ÷ 3,386, or 50%. The bar disappears if a turn lacks usage, a skipped call lacks a comparison or the denominator is zero. This describes token reuse alone. Accuracy and cost per successful task are separate measures.
 - **This session** covers one launcher or pipeline invocation. Each terminal displays its own session. The browser and snapshot follow the session that most recently reported activity in this folder.
 - **This week** begins Monday at local midnight. **This month** begins on the first day. The totals overlap. They cover recorded use only, with no retroactive import.
 - **APE savings** price only exact replays of an approved answer. Each estimate uses the earlier call’s input, output and cache counts, excluding extra fees. The cost of regenerating the answer could differ. Native pass-through usage has no APE comparison, so an empty savings value is expected.

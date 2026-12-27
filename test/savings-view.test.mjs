@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import view from '../docs/savings/app.js';
+import { summarize } from '../savings/periods.mjs';
 
 const quality = {
   tasks: 3, attempts: 4, first: 1, passed: 2, pending: 0,
@@ -34,9 +35,47 @@ function page() {
     assert.equal(view.valid(data), true);
     view.render(doc, data);
     const cards = get('cards').children.map(text);
-    return { cards, showHint: !get('no-ratings').hidden };
+    const turn = get('latest');
+    return { cards, showHint: !get('no-ratings').hidden, latest: turn.hidden ? '' : text(turn) };
   };
 }
+
+test('latest turn changes between matched, paid and unpriced turns and clears with history', () => {
+  const render = page();
+  const records = [];
+  const usage = { input: 75, output: 25, cacheRead: 0, cacheWrite: 0, extraCost: 0.5 };
+  function add(kind) {
+    records.push({ at: records.length, session: 'a', kind, usage });
+    return render(summarize(records));
+  }
+  assert.equal(render(summarize([])).latest, '');
+  assert.match(add('usage').latest, /100 tokens used · \$0\.500175 estimated spend/);
+  const replay = add('reuse');
+  assert.match(replay.latest, /Latest turn 100 tokens saved · \$0\.000175 estimated cost avoided/);
+  assert.match(replay.cards[0], /50% of estimated tokens saved/);
+  assert.match(add('usage').cards[0], /33\.3% of estimated tokens saved/);
+  const unpriced = add('local');
+  assert.match(unpriced.latest, /No matching call/);
+  assert.doesNotMatch(unpriced.cards[0], /%/);
+  assert.match(add('unknown').latest, /Missing usage/);
+  assert.equal(render(summarize([])).latest, '');
+  const old = snapshot();
+  delete old.latest;
+  assert.equal(render(old).latest, '');
+});
+
+test('latest turn must be a single compatible event, and incomplete data hides the saving rate', () => {
+  for (const change of [{ events: 2 }, { calls: 1 }, { tokens: 51 }, { compared: 2 },
+    { tokenSavings: 9999 }, { apeSavings: 1 }, { from: '2026-01-01' }]) {
+    const data = snapshot();
+    Object.assign(data.latest, change);
+    assert.equal(view.valid(data), false);
+  }
+  const row = view.example.periods.session;
+  assert.equal(view.shareSaved({ ...row, unknown: 1 }), null);
+  assert.equal(view.shareSaved({ ...row, skipped: 2 }), null);
+  assert.equal(view.shareSaved({ ...row, tokens: 0, tokenSavings: 0 }), null);
+});
 
 test('a live refresh adds ratings beside savings and removes stale values after clearing', () => {
   const render = page();

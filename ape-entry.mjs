@@ -13,9 +13,9 @@ if (process.argv[2] === 'savings') {
   await import('./ape-cli.mjs');
   if (!process.exitCode && process.stderr.isTTY && process.argv[2] === 'setup' &&
       process.argv.includes('--yes') && !process.argv.some(a => ['--undo', '--dry-run', '--help', '-h'].includes(a))) {
-    console.error('Live savings · in the project folder run ape savings enable, then ape savings --live.');
+    console.error('Live savings · in the project folder run ape savings enable --live.');
   }
   if (process.argv.length === 3 && ['-h', '--help'].includes(process.argv[2])) {
-    console.log('ape savings --help  Live session, weekly and monthly token and cost estimates.');
+    console.log('ape savings enable --live  Track estimated savings by turn, session, week and month locally.');
   }
 }

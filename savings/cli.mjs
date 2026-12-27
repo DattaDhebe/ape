@@ -4,7 +4,7 @@ import { display, meter } from './meter.mjs';
 import { readNative } from './native.mjs';
 
 const help = `Usage: ape savings [--json | --live | --from codex|claude|usage]
-       ape savings enable [--rates 1,4,0.10,1.25]
+       ape savings enable [--live] [--rates 1,4,0.10,1.25]
        ape savings disable
        ape savings clear --yes
 
@@ -14,7 +14,8 @@ Interactive ask --track shows first and eventual passes and cost per success.
 Week starts Monday. Month starts on the 1st. Both use local time.
 Rates per million in USD are fresh input, output, cache reads, cache writes.
 Changing rates reprices the whole report. These estimates are not invoices.
---live starts a read-only local dashboard. Stop it with Ctrl+C.
+--live shows the latest turn and session, weekly and monthly savings locally.
+Stop the read-only dashboard with Ctrl+C.
 --from passes through a native JSON event stream, with totals on stderr.
 Use --from usage for one JSON object per line with separate input, output,
 cacheRead and cacheWrite counts and optional extraCost in USD.
@@ -39,12 +40,14 @@ export async function savings(args) {
   } });
   const flags = Object.keys(values);
   const [command] = positionals;
-  if (positionals.length > 1 || flags.length > 1 || tokens.length !== positionals.length + flags.length) throw Error(help);
+  const allowed = command === 'enable' ? flags.every(key => key === 'live' || key === 'rates') : flags.length <= 1;
+  if (positionals.length > 1 || !allowed || tokens.length !== positionals.length + flags.length) throw Error(help);
   const store = history();
-  if (command === 'enable' && (!flags.length || flags[0] === 'rates')) {
+  if (command === 'enable') {
     store.configure(true, parsePrices(values.rates));
-    console.log('Local savings history enabled here. Run ape savings --live to open the dashboard.\n' +
-      'Use ape ask, ape fields or pipe native events to ape savings --from codex|claude|usage.');
+    console.log('Local savings history enabled here.' +
+      (values.live ? ' Use another terminal in this folder to record turns.' : ' Run ape savings --live to open the dashboard.') +
+      '\nUse ape ask, ape fields or pipe native events to ape savings --from codex|claude|usage.');
   } else if (command === 'disable' && !flags.length) {
     store.configure(false);
     console.log('History off. Saved totals remain until you run ape savings clear --yes.');

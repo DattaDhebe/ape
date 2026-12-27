@@ -8,9 +8,9 @@
 
 <div align="center">
 
-**Turn rough requests into reusable prompts and test the code your agent writes.**
+**Give your coding agent a plain-language request. Check its work and track what you save.**
 
-**[Track live savings](#live-savings)** · [See before and after results](#agent-benchmark) · [Set up an agent](#get-started-with-any-coding-agent)
+**[See live savings by turn, session, week and month](#live-savings)** · [Before and after benchmarks](#agent-benchmark) · [Set up an agent](#get-started-with-any-coding-agent)
 
 **[Test prompts in ten languages](https://dattadhebe.github.io/ape/languages/practice.html)** · [Join the global challenge](https://github.com/DattaDhebe/ape/issues/1) · [Run the multilingual examples](eval/global/README.md)<br>
 Bring a task in any language. Test whether a shorter instruction still handles every exception.
@@ -24,19 +24,18 @@ Bring a task in any language. Test whether a shorter instruction still handles e
 
 ## Live savings
 
-**[Open the savings dashboard preview](https://dattadhebe.github.io/ape/savings/)** · [Track Codex, Claude Code or another agent](examples/savings.md)
+**[Preview the live savings dashboard](https://dattadhebe.github.io/ape/savings/)** · [Track Codex, Claude Code or another agent](examples/savings.md)
 
-See **tokens saved, estimated cost avoided and cost per successful task** for this session, this week and this month. Rate answers to see how often your agent got it right on the first try, how many passed after retries and whether a reused answer failed.
+When APE reuses a checked answer, **your terminal shows the estimated tokens and dollars saved on that turn**. The local dashboard shows your totals for **this session, this week and this month**. Rate answers to see first-try passes, rejected replays and cost per successful task, including retries.
 
-[![Recorded example. The latest session saved an estimated 1,693 tokens. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
+[![Recorded example. The latest replay saved an estimated 1,693 tokens and $0.001702. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
 
-*Recorded example with local Qwen3 4B Instruct.* Codex and Claude Code each answered one number comparison correctly. Each then reused its checked answer once. The two skipped calls are priced from the originals. Both sessions ran on the same day, so the week and month overlap. [See the receipts and calculation](examples/savings.md#what-the-numbers-mean).
+*Recorded example with local Qwen3 4B Instruct.* Codex and Claude Code each answered a number comparison and reused the checked answer once. Two exact repeats account for the 50% in this example. APE prices skipped calls from their originals at example rates. The week and month overlap. [See the receipts and calculation](examples/savings.md#what-the-numbers-mean).
 
-**Try it in your project.** Run both commands and open the local address printed by the second one.
+**Start tracking with one command.** Run it in your project folder and open the local address it prints.
 
 ```sh
-npx --ignore-scripts DattaDhebe/ape savings enable
-npx --ignore-scripts DattaDhebe/ape savings --live
+npx --ignore-scripts DattaDhebe/ape savings enable --live
 ```
 
 In another terminal, [start a tracked session](examples/savings.md#try-a-repeat) from the same folder. With Codex and local Qwen3 4B Instruct in Ollama, run the following command. For Claude Code, substitute `claude` for `codex`.

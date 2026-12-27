@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Savings by session, week and month · APE</title>
-  <meta name="description" content="Compare estimated savings with first-try accuracy, rejected replays and cost per successful task for this session, this week and this month.">
+  <title>Live savings by turn, session, week and month · APE</title>
+  <meta name="description" content="See tokens saved and estimated cost avoided on the latest turn, this session, this week and this month. Check first-try accuracy, rejected replays and cost per success.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/savings/">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./app.js"></script>
@@ -23,7 +23,7 @@
 </header>
 <main class="wrap" id="top">
   <div class="bar heading">
-    <h1>APE savings</h1>
+    <h1>APE live savings</h1>
     <div class="controls">
       <span id="mode" role="status" aria-atomic="true">Loading</span>
       <button hidden id="pause" type="button">Pause updates</button>
@@ -32,12 +32,13 @@
   <div id="notice" role="status" aria-atomic="true" hidden></div>
   <noscript><p>Enable JavaScript to view the dashboard. Setup instructions are available below.</p></noscript>
   <section id="overview" hidden aria-labelledby="savings-heading">
+    <div id="latest" role="status" aria-atomic="true" hidden></div>
     <div class="bar subheading">
       <h2 id="savings-heading">Estimated savings from APE reuse</h2>
       <span id="updated"></span>
     </div>
     <div id="cards"></div>
-    <p class="hint">Session means the latest session in this project. The week starts Monday. Dates include both endpoints in local time. Periods can overlap, so read each total separately.</p>
+    <p class="hint">The latest turn is included in the session. The week starts Monday and the month starts on the first, in local time. These periods overlap. Read each total separately.</p>
     <p id="no-ratings" hidden>To see task outcomes alongside savings, rate replies in an interactive <code>ape ask</code> session with <code>--track</code>.</p>
     <details id="outcomes">
       <summary>How ratings affect cost per success</summary>
@@ -57,15 +58,11 @@
   </section>
   <section class="panel" id="setup" aria-labelledby="setup-heading">
     <h2 id="setup-heading">Track your own savings</h2>
-    <p>In your project folder, enable tracking and open the live dashboard. APE stores usage and ratings locally and leaves prompt and reply text out of the savings history.</p>
+    <p>Run this command in your project folder and open the private address it prints. APE stores usage and ratings locally and leaves prompt and reply text out of the savings history.</p>
     <div class="commands">
       <div class="command">
-        <code id="enable">npx --ignore-scripts DattaDhebe/ape savings enable</code>
-        <button type="button" data-copy="enable" aria-label="Copy enable command" hidden>Copy</button>
-      </div>
-      <div class="command">
-        <code id="live">npx --ignore-scripts DattaDhebe/ape savings --live</code>
-        <button type="button" data-copy="live" aria-label="Copy live dashboard command" hidden>Copy</button>
+        <code id="live">npx --ignore-scripts DattaDhebe/ape savings enable --live</code>
+        <button type="button" data-copy="live" aria-label="Copy tracking and dashboard command" hidden>Copy</button>
       </div>
     </div>
     <p id="copied" role="status"></p>
@@ -78,7 +75,7 @@
       </div>
       <p>Ask a self-contained question. Verify the answer before typing <code>/keep</code>. Ask exactly the same question again, then rate the reply with <code>/pass</code> or <code>/fail</code>. Only an exact context match can skip generation. The approved answer stays in memory until cleared or the session ends.</p>
     </details>
-    <p>Keep the dashboard command running. After enabling tracking, start a new APE <code>ask</code> or <code>fields</code> session in another terminal in the same project, or pipe your agent’s usage as shown below. Project rules alone do not record activity. The local page checks for updates every three seconds.</p>
+    <p>Keep the dashboard command running. Start a new APE <code>ask</code> or <code>fields</code> session in another terminal in the same project, or pipe your agent’s usage as shown below. Project rules alone do not record activity. The local page checks for updates every three seconds. Ctrl+C stops the dashboard. Run <code>npx --ignore-scripts DattaDhebe/ape savings disable</code> to stop saving history.</p>
     <details>
       <summary>Record turns from Codex or Claude Code</summary>
       <p>Use either example in your project. Replace the sample request with your own. Running an agent can incur provider charges. For other clients, see the <a href="https://github.com/DattaDhebe/ape/blob/main/examples/savings.md#track-native-coding-sessions">usage format</a>.</p>
@@ -97,6 +94,8 @@
   </section>
   <section class="panel" id="method" aria-labelledby="method-heading">
     <h2 id="method-heading">How to read these estimates</h2>
+    <p><strong>Latest turn.</strong> The dashboard follows the most recent answer in this project. A new rating updates the outcomes below it. A retry adds a new turn. Your terminal follows its own session.</p>
+    <p><strong>Share of tokens saved.</strong> Divide the estimated tokens saved by the sum of tokens used and tokens saved. We hide the percentage if any turn lacks usage or a skipped call lacks a comparison. A rejected replay still counts as a skipped call. Use cost per success to include the effect of any retries.</p>
     <p><strong>APE reuse.</strong> APE estimates savings by pricing the token counts from the earlier matching call at the configured rates. It excludes extra fees from this estimate. The model could have produced a different reply at a different cost. A dash means there is no matched call to estimate from.</p>
     <p><strong>Local work.</strong> APE can handle some requests locally, such as reading a field from an approved file. Those skipped calls count as activity. Without a measured comparison, APE leaves their dollar and token savings unpriced.</p>
     <p><strong>Cache pricing.</strong> This compares the cost of recorded input tokens at the standard price with their cost after cache reads and writes. It applies to model calls that ran. It is excluded from APE reuse savings.</p>
