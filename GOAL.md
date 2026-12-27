@@ -4,6 +4,8 @@ Make prompt engineering automatic for anyone using a coding agent. Set up a proj
 
 Support every coding agent through its native project rules or the same short, portable instruction. Where a client cannot persist instructions, offer a one-session copy. Keep setup local, reviewable and reversible. No extra model call should be needed to interpret the request.
 
+Make this work across human languages, writing systems and programming languages. Preserve the requested language, locale, names, identifiers, units and exceptions. In [multilingual comparisons](eval/global/README.md), report each language, model, agent and workload separately so an overall gain cannot hide local regressions.
+
 **Target a 30% reduction in cost per successful task, with 50% as the stretch goal.** Match or improve first-attempt accuracy for each supported agent and workload. These are targets. The [existing measurements](eval/README.md) cover narrower tasks and do not establish an end-to-end saving.
 
 ## Work in order

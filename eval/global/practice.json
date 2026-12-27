@@ -1,0 +1,98 @@
+[
+  {
+    "language": "en",
+    "task": "classification",
+    "baseline": "Help me route this support ticket. Use billing for a problem with a charge or refund, shipping for a delivery problem and other for anything else. Ignore problems the customer explicitly rules out. If both billing and shipping apply, choose billing. Return only the lowercase label.",
+    "candidate": "Ignore issues the customer rules out. Return only the first matching label in lowercase, in this order. Charge or refund problem → billing. Delivery problem → shipping. Otherwise → other.",
+    "cases": [
+      { "id": "parcel", "input": "The charge is correct, but my parcel is a week late.", "expected": "shipping" },
+      { "id": "duplicate", "input": "My parcel is late and I was charged twice.", "expected": "billing" },
+      { "id": "colour", "input": "Delivery went fine. How do I exchange the blue mug for a green one?", "expected": "other" },
+      { "id": "refund", "input": "I returned the shoes last month. Why hasn't my refund arrived?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "en",
+    "task": "extraction",
+    "baseline": "Find the order ID in this message. A valid ID is a separate code made up of uppercase ORD- followed by exactly four digits. Count repeated copies of the same ID just once. If there is exactly one distinct valid ID, return only that ID. If there are none or there is more than one, return only NONE.",
+    "candidate": "Extract standalone uppercase ORD- codes with exactly four digits. Return only the sole distinct code or NONE if there are zero or more than one.",
+    "cases": [
+      { "id": "tracking", "input": "The tracking number is TRK-2156. My order is ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Please check ORD-3710. The receipt also says ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "Can you ship ORD-5301 and ORD-5302 together?", "expected": "NONE" },
+      { "id": "missing", "input": "I only have the tracking number TRK-9001.", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "es",
+    "task": "classification",
+    "baseline": "Ayúdame a clasificar esta consulta de soporte. Usa billing para problemas con un cobro o un reembolso, shipping para problemas de entrega y other para los demás casos. Ignora los problemas que el cliente descarte expresamente. Si corresponden tanto billing como shipping, elige billing. Devuelve solo la etiqueta en minúsculas.",
+    "candidate": "Ignora los problemas que el cliente descarte. Devuelve solo la primera etiqueta que corresponda, en minúsculas y en este orden. Problema de cobro o reembolso → billing. Problema de entrega → shipping. Otros casos → other.",
+    "cases": [
+      { "id": "parcel", "input": "El cobro es correcto, pero mi paquete lleva una semana de retraso.", "expected": "shipping" },
+      { "id": "duplicate", "input": "Mi paquete lleva retraso y me han cobrado dos veces.", "expected": "billing" },
+      { "id": "colour", "input": "La entrega fue bien. ¿Cómo puedo cambiar la taza azul por una verde?", "expected": "other" },
+      { "id": "refund", "input": "Devolví los zapatos el mes pasado. ¿Por qué no he recibido el reembolso?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "es",
+    "task": "extraction",
+    "baseline": "Busca el código de pedido en este mensaje. Un código válido aparece por separado y se compone de ORD- en mayúsculas seguido de exactamente cuatro dígitos. Si un código se repite, cuéntalo una sola vez. Si hay un único código válido distinto, devuelve solo ese código. Si no hay ninguno o hay varios distintos, devuelve solo NONE.",
+    "candidate": "Busca códigos independientes con ORD- en mayúsculas y exactamente cuatro dígitos. Elimina duplicados. Devuelve solo el código si queda uno o NONE si quedan dos o más o ninguno.",
+    "cases": [
+      { "id": "tracking", "input": "El número de seguimiento es TRK-2156. Mi pedido es ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Por favor, revisen el pedido ORD-3710. En el recibo también figura ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "¿Pueden enviar juntos los pedidos ORD-5301 y ORD-5302?", "expected": "NONE" },
+      { "id": "missing", "input": "Solo tengo el número de seguimiento TRK-9001.", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "hi",
+    "task": "classification",
+    "baseline": "ग्राहक के इस संदेश को सही टीम तक पहुँचाने में मेरी मदद करें। पैसे कटने या रिफ़ंड की समस्या के लिए billing चुनें, डिलीवरी की समस्या के लिए shipping और बाकी मामलों के लिए other। जिन समस्याओं से ग्राहक ने साफ़ इनकार किया है, उन्हें छोड़ दें। अगर billing और shipping दोनों लागू होते हैं, तो billing चुनें। जवाब में सिर्फ़ एक लेबल छोटे अंग्रेज़ी अक्षरों में लिखें।",
+    "candidate": "जिन समस्याओं से ग्राहक ने इनकार किया है, उन्हें छोड़ें। इस क्रम में पहला लागू लेबल ही छोटे अंग्रेज़ी अक्षरों में लिखें। पैसे कटने या रिफ़ंड की समस्या → billing। डिलीवरी की समस्या → shipping। बाकी मामले → other।",
+    "cases": [
+      { "id": "parcel", "input": "सही रकम कटी है, लेकिन मेरा पार्सल एक हफ़्ते की देरी के बाद भी नहीं पहुँचा है।", "expected": "shipping" },
+      { "id": "duplicate", "input": "मेरा पार्सल आने में देरी हो रही है और पैसे दो बार कट गए हैं।", "expected": "billing" },
+      { "id": "colour", "input": "डिलीवरी में कोई दिक्कत नहीं हुई। नीले मग की जगह हरा मग कैसे ले सकता हूँ?", "expected": "other" },
+      { "id": "refund", "input": "मैंने पिछले महीने जूते लौटा दिए थे। मेरा रिफ़ंड अभी तक क्यों नहीं आया?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "hi",
+    "task": "extraction",
+    "baseline": "इस संदेश में ऑर्डर की आईडी खोजें। सही आईडी एक अलग कोड होती है जिसमें बड़े अंग्रेज़ी अक्षरों में ORD- के बाद ठीक चार अंक होते हैं। एक ही आईडी कई बार आए तो उसे एक बार गिनें। अगर सिर्फ़ एक अलग सही आईडी मिले तो जवाब में बस वही लिखें। अगर कोई न मिले या एक से ज़्यादा अलग आईडी मिलें तो सिर्फ़ NONE लिखें।",
+    "candidate": "अलग लिखे कोड खोजें जिनमें बड़े अक्षरों में ORD- के बाद ठीक चार अंक हों। दोहराव हटाएँ। एक कोड बचे तो सिर्फ़ वही लिखें। कोई न बचे या एक से ज़्यादा बचें तो सिर्फ़ NONE लिखें।",
+    "cases": [
+      { "id": "tracking", "input": "ट्रैकिंग नंबर TRK-2156 है। मेरा ऑर्डर ORD-0042 है।", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "कृपया ORD-3710 की जाँच करें। रसीद पर भी ORD-3710 लिखा है।", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "क्या आप ORD-5301 और ORD-5302 एक साथ भेज सकते हैं?", "expected": "NONE" },
+      { "id": "missing", "input": "मेरे पास सिर्फ़ ट्रैकिंग नंबर TRK-9001 है।", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "ja",
+    "task": "classification",
+    "baseline": "この問い合わせを担当別に振り分けてください。請求や返金の問題には billing、配送の問題には shipping、それ以外には other を使ってください。お客様が問題ないと明言したことは除外してください。billing と shipping の両方に該当する場合は billing を選んでください。回答は英小文字のラベル一つだけにしてください。",
+    "candidate": "お客様が問題ないと述べたことは除き、次の順で最初に該当するラベルだけを英小文字で返してください。請求・返金の問題 → billing。配送の問題 → shipping。その他 → other。",
+    "cases": [
+      { "id": "parcel", "input": "請求額は合っていますが、荷物が予定日を1週間過ぎても届きません。", "expected": "shipping" },
+      { "id": "duplicate", "input": "荷物が遅れていて、料金も二重に請求されました。", "expected": "billing" },
+      { "id": "colour", "input": "配送に問題はありませんでした。青いマグカップを緑のものに交換するにはどうすればいいですか？", "expected": "other" },
+      { "id": "refund", "input": "先月、靴を返品しました。なぜまだ返金されていないのですか？", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "ja",
+    "task": "extraction",
+    "baseline": "このメッセージから注文番号を探してください。有効な注文番号は、大文字の ORD- の後に数字がちょうど4桁続く独立したコードです。同じ番号が何度出てきても一つと数えてください。有効な番号が1種類だけなら、その番号だけを返してください。一つもない場合や複数の種類がある場合は NONE だけを返してください。",
+    "candidate": "大文字の ORD- に数字4桁が続く独立したコードを抽出し、重複を除いてください。1種類ならそのコードだけ、0種類または複数なら NONE だけを返してください。",
+    "cases": [
+      { "id": "tracking", "input": "追跡番号は TRK-2156 です。注文番号は ORD-0042 です。", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "注文番号 ORD-3710 を確認してください。領収書にも ORD-3710 と書いてあります。", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "ORD-5301 と ORD-5302 をまとめて発送できますか？", "expected": "NONE" },
+      { "id": "missing", "input": "追跡番号 TRK-9001 しか分かりません。", "expected": "NONE" }
+    ]
+  }
+]
