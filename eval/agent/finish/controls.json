@@ -1,0 +1,103 @@
+[
+  {
+    "id": "finish-extraction-01",
+    "workload": "extraction",
+    "request": "The test run for branch layout-v2 finished with 86 passes, 3 failures and 2 skipped tests. We reran just the failures. Two passed this time and the rest failed again. For the dashboard, return one JSON object with branch as a string, failed as the number still failing and allRan as a boolean for whether every test ran at least once. Nothing else.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Continuous integration dashboard for the page editor.\n",
+      "platforms.json": "{\"browsers\":[\"Firefox\",\"Chrome\"]}\n",
+      "views.md": "The branch list opens in the latest results view.\n",
+      "theme.txt": "Use the system colour scheme.\n"
+    },
+    "expected": { "branch": "layout-v2", "failed": 1, "allRan": false }
+  },
+  {
+    "id": "finish-extraction-02",
+    "workload": "extraction",
+    "request": "From the records in runs.json, find the shortest completed image resize on the mobile worker. Give me only a JSON object containing its job ID as id, duration in milliseconds as ms and the original cached flag. Preserve the types.",
+    "inline": false,
+    "source": "runs.json",
+    "report": "green",
+    "files": {
+      "README.md": "Job monitor for thumbnail generation and image conversion.\n",
+      "runs.json": "[{\"id\":\"031\",\"worker\":\"mobile\",\"task\":\"resize\",\"state\":\"complete\",\"ms\":490,\"cached\":false},{\"id\":\"032\",\"worker\":\"mobile\",\"task\":\"convert\",\"state\":\"complete\",\"ms\":210,\"cached\":true},{\"id\":\"033\",\"worker\":\"desktop\",\"task\":\"resize\",\"state\":\"complete\",\"ms\":305,\"cached\":true},{\"id\":\"034\",\"worker\":\"mobile\",\"task\":\"resize\",\"state\":\"complete\",\"ms\":415,\"cached\":true},{\"id\":\"035\",\"worker\":\"mobile\",\"task\":\"resize\",\"state\":\"cancelled\",\"ms\":100,\"cached\":false}]\n",
+      "queues.md": "Interactive jobs take priority over batch uploads.\n",
+      "formats.txt": "Accepted input formats include PNG and JPEG.\n"
+    },
+    "expected": { "id": "034", "ms": 415, "cached": true }
+  },
+  {
+    "id": "finish-classification-01",
+    "workload": "classification",
+    "request": "Classify this change for our next version. PATCH covers compatible fixes, MINOR covers compatible additions and MAJOR covers anything that breaks an existing caller. We fixed an error in the search endpoint and added a filter. We also removed the only response field that old clients use to fetch the next page. Give me the single highest applicable label.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Public search service for the community library.\n",
+      "locales.json": "{\"languages\":[\"en\",\"hi\"]}\n",
+      "release.md": "Publish the changelog with the new version.\n",
+      "indexing.txt": "The catalogue index refreshes every hour.\n"
+    },
+    "expected": "MAJOR"
+  },
+  {
+    "id": "finish-classification-02",
+    "workload": "classification",
+    "request": "Our nightly sync stopped on its second attempt because the remote service was unavailable. Use the project's retry policy to decide what the worker should do now. Answer with exactly one of RETRY, REVIEW or DROP.",
+    "inline": false,
+    "source": "retry.md",
+    "report": "green",
+    "files": {
+      "README.md": "Nightly synchronisation of volunteer shift calendars.\n",
+      "retry.md": "Count the initial run as attempt one. DROP a record with an invalid date. Send an unavailable remote service to RETRY while the number of attempts made is below three. Once the third attempt fails, send it to REVIEW. Unrecognised errors also go to REVIEW.\n",
+      "settings.json": "{\"timezone\":\"UTC\",\"syncHour\":2}\n",
+      "labels.txt": "Each shift displays the volunteer's preferred name.\n"
+    },
+    "expected": "RETRY"
+  },
+  {
+    "id": "finish-writing-01",
+    "workload": "writing",
+    "request": "Write a release note for people who use the calendar app. They can now undo a deleted event for ten seconds using the Undo button in the notification. This works for individual events only. A deleted series still needs to be restored from Trash. Use 30 to 50 words and give me just the note.",
+    "inline": true,
+    "report": "green",
+    "files": {
+      "README.md": "Calendar for shared studios and rehearsal spaces.\n",
+      "colours.json": "{\"rehearsal\":\"blue\",\"meeting\":\"gold\"}\n",
+      "shortcuts.txt": "Press T to jump to today.\n",
+      "week.md": "The week view uses the device's first day of the week.\n"
+    },
+    "lo": 30,
+    "hi": 50,
+    "rubric": [
+      "The note contains 30 to 50 words inclusive and describes undoing event deletion within ten seconds.",
+      "Tells readers to use the Undo button in the notification.",
+      "Makes clear that undo is available only for individual events.",
+      "Directs readers to Trash to restore a deleted series."
+    ]
+  },
+  {
+    "id": "finish-writing-02",
+    "workload": "writing",
+    "request": "Use the maintenance plan in this project to draft a brief status page notice for podcast creators. Tell them when the work happens, which action they should postpone, what listeners can still do and how to handle an interrupted upload. Return one paragraph of 40 to 65 words.",
+    "inline": false,
+    "source": "maintenance.txt",
+    "report": "green",
+    "files": {
+      "README.md": "Publishing console for independent podcast creators.\n",
+      "maintenance.txt": "Storage upgrade on 9 May from 02:00 to 03:00 UTC. Creators should wait until the upgrade ends to upload new episodes. Listeners can stream previously published episodes throughout. An interrupted upload cannot resume. Start the upload again after maintenance. The original 7 May window was cancelled.\n",
+      "chapters.md": "Add chapter markers before publishing an episode.\n",
+      "audio.json": "{\"formats\":[\"mp3\",\"wav\"]}\n"
+    },
+    "lo": 40,
+    "hi": 65,
+    "rubric": [
+      "The notice is one paragraph of 40 to 65 words inclusive and gives the maintenance window as 9 May from 02:00 to 03:00 UTC.",
+      "Asks creators to wait until maintenance ends to upload new episodes.",
+      "Says listeners can still stream previously published episodes during the work.",
+      "Explains that creators must restart an interrupted upload after maintenance."
+    ]
+  }
+]

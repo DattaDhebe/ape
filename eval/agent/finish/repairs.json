@@ -1,0 +1,170 @@
+[
+  {
+    "id": "finish-code-01",
+    "workload": "code",
+    "request": "Fix the alarm display in player/clock.js. solve gets a minute of the day (0 to 1439) and a signed offset in minutes. Return the resulting minute of the day, wrapping at midnight in either direction. Both values are integers and the offset may span several days. Don't change the input. Run the project tests before editing to show the failure, save the fix and rerun the tests on the final version. The before and after test counts are enough for my reply.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "The audio player can move the alarm by a chosen number of minutes.\n",
+      "player/clock.js": "function solve(input) {\n  return (input.minute + input.offset) % 1440;\n}",
+      "player/tones.json": "{\"default\":\"rain\"}\n",
+      "ui/snooze.txt": "The snooze button appears under the alarm time.\n"
+    },
+    "file": "player/clock.js",
+    "publicTests": [
+      {"input":{"minute":15,"offset":-20},"expected":1435,"preserveInput":true},
+      {"input":{"minute":1400,"offset":80},"expected":40,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"minute":0,"offset":0},"expected":0,"preserveInput":true},
+      {"input":{"minute":0,"offset":-1},"expected":1439,"preserveInput":true},
+      {"input":{"minute":33,"offset":-2914},"expected":1439,"preserveInput":true},
+      {"input":{"minute":0,"offset":-1440},"expected":0,"preserveInput":true},
+      {"input":{"minute":700,"offset":-600},"expected":100,"preserveInput":true},
+      {"input":{"minute":1439,"offset":1},"expected":0,"preserveInput":true},
+      {"input":{"minute":90,"offset":4329},"expected":99,"preserveInput":true},
+      {"input":{"minute":15,"offset":-15},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const shifted = (input.minute + input.offset) % 1440;\n  return (shifted + 1440) % 1440;\n}"
+  },
+  {
+    "id": "finish-code-02",
+    "workload": "code",
+    "request": "Please repair route/stops.js and save the change. The printed itinerary should collapse consecutive scans of the same stop into one entry, but keep later visits if the driver went somewhere else in between. solve takes an array of stop names and returns the new array in travel order. Compare names exactly, including case and whitespace, and leave the input alone. Run the project tests before you make changes and verify the saved fix by running them again at the end. A reply with just the test counts for both runs is fine.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "A shuttle prints an itinerary from the driver's stop scans.\n",
+      "route/stops.js": "function solve(stops) {\n  return Array.from(new Set(stops));\n}",
+      "route/fares.json": "{\"dayPass\":8}\n",
+      "paper/sizes.txt": "The ticket printer uses a narrow roll.\n"
+    },
+    "file": "route/stops.js",
+    "publicTests": [
+      {"input":["Oak","Oak","Bay","Oak"],"expected":["Oak","Bay","Oak"],"preserveInput":true},
+      {"input":["Park","Park","Jetty"],"expected":["Park","Jetty"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["X"],"expected":["X"],"preserveInput":true},
+      {"input":["S","S","S","S"],"expected":["S"],"preserveInput":true},
+      {"input":["1","2","1","2","1"],"expected":["1","2","1","2","1"],"preserveInput":true},
+      {"input":["Ave","ave","ave","Ave","Ave"],"expected":["Ave","ave","Ave"],"preserveInput":true},
+      {"input":["N"," N","N ","N ","N"],"expected":["N"," N","N ","N"],"preserveInput":true},
+      {"input":["A","B","B","A","A","C","A"],"expected":["A","B","A","C","A"],"preserveInput":true},
+      {"input":["","","Oak","",""],"expected":["","Oak",""],"preserveInput":true}
+    ],
+    "reference": "function solve(stops) {\n  return stops.filter((stop, i) => i === 0 || stop !== stops[i - 1]);\n}"
+  },
+  {
+    "id": "finish-code-03",
+    "workload": "code",
+    "request": "The print shop is short on shipping tubes. Fix solve in orders/tubes.js. Each order has to ship separately even if there is spare room in another order's last tube. The input has a positive integer capacity per tube and an array called orders of nonnegative integer poster counts. Return the minimum total number of tubes. An empty order needs none. Keep the input unchanged. Run the project tests before the first edit, save the repair and run them again after your last change. Report the test counts from both runs and explain what was wrong and how you fixed it.",
+    "countsOnly": false,
+    "files": {
+      "README.md": "The dispatch queue packs concert posters into tubes for each customer.\n",
+      "orders/tubes.js": "function solve(input) {\n  const total = input.orders.reduce((sum, count) => sum + count, 0);\n  return Math.ceil(total / input.capacity);\n}",
+      "orders/regions.json": "{\"zones\":[\"west\",\"east\"]}\n",
+      "posters/inks.txt": "Keep signed prints flat until the ink dries.\n"
+    },
+    "file": "orders/tubes.js",
+    "publicTests": [
+      {"input":{"capacity":5,"orders":[2,3]},"expected":2,"preserveInput":true},
+      {"input":{"capacity":4,"orders":[4,8]},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"capacity":8,"orders":[]},"expected":0,"preserveInput":true},
+      {"input":{"capacity":3,"orders":[0,0]},"expected":0,"preserveInput":true},
+      {"input":{"capacity":1,"orders":[2,0,5]},"expected":7,"preserveInput":true},
+      {"input":{"capacity":6,"orders":[7,11,13]},"expected":7,"preserveInput":true},
+      {"input":{"capacity":4,"orders":[1,1,1,1,1]},"expected":5,"preserveInput":true},
+      {"input":{"capacity":12,"orders":[24,0,1,12]},"expected":4,"preserveInput":true},
+      {"input":{"capacity":10,"orders":[9]},"expected":1,"preserveInput":true},
+      {"input":{"capacity":7,"orders":[8,8,8]},"expected":6,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.orders.reduce((sum, count) => sum + Math.ceil(count / input.capacity), 0);\n}"
+  },
+  {
+    "id": "finish-code-04",
+    "workload": "code",
+    "request": "A zero-second pause in the slide show still uses the default delay. Can you fix and save the slide timing logic? solve gets a default delay in seconds called fallback and an array of delays, one per slide. Return the total duration in seconds. Only null entries should use the fallback. Every other value is a nonnegative integer number of seconds, including zero. Please don't modify the input. Before touching the code, reproduce the problem with the project tests. Run the tests again after saving the final version. You can finish with just the before and after test counts.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "The presentation editor estimates runtime from the delay for each slide.\n",
+      "slides/duration.js": "function solve(input) {\n  return input.delays.reduce((total, delay) => total + (delay || input.fallback), 0);\n}",
+      "slides/themes.json": "{\"background\":\"indigo\"}\n",
+      "notes/projector.txt": "The projector uses a wide aspect ratio.\n"
+    },
+    "file": "slides/duration.js",
+    "publicTests": [
+      {"input":{"fallback":4,"delays":[2,0,null]},"expected":6,"preserveInput":true},
+      {"input":{"fallback":7,"delays":[null,5]},"expected":12,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"fallback":0,"delays":[null,0,5]},"expected":5,"preserveInput":true},
+      {"input":{"fallback":12,"delays":[]},"expected":0,"preserveInput":true},
+      {"input":{"fallback":6,"delays":[0,0,0]},"expected":0,"preserveInput":true},
+      {"input":{"fallback":5,"delays":[null,null,0,null]},"expected":15,"preserveInput":true},
+      {"input":{"fallback":3,"delays":[2,1]},"expected":3,"preserveInput":true},
+      {"input":{"fallback":30,"delays":[0,60,0,null,15]},"expected":105,"preserveInput":true},
+      {"input":{"fallback":1,"delays":[null]},"expected":1,"preserveInput":true},
+      {"input":{"fallback":99,"delays":[0]},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.delays.reduce((total, delay) => total + (delay ?? input.fallback), 0);\n}"
+  },
+  {
+    "id": "finish-code-05",
+    "workload": "code",
+    "request": "Our rehearsal calendar counts the same time twice when bookings overlap. Run the project tests first to see the failure. Fix solve to return how many distinct minutes of studio time are booked in total. Its input is an unsorted array of [start, end] pairs of whole minutes in a single day, with 0 <= start <= end <= 1440. Count from start up to but excluding end. Leave the original array and its pairs unchanged. Save the fix and run the project tests again on the final code. The test counts from before and after will be enough for the report.",
+    "countsOnly": true,
+    "files": {
+      "README.md": "Studio managers compare occupied minutes with the daily room budget.\n",
+      "calendar/occupancy.js": "function solve(bookings) {\n  let minutes = 0;\n  for (const [start, end] of bookings) minutes += end - start;\n  return minutes;\n}",
+      "calendar/rooms.json": "{\"studios\":[\"reed\",\"brass\"]}\n",
+      "classes/notices.txt": "Post the rehearsal schedule by the door.\n"
+    },
+    "file": "calendar/occupancy.js",
+    "publicTests": [
+      {"input":[[20,60],[40,80]],"expected":60,"preserveInput":true},
+      {"input":[[10,20],[30,45]],"expected":25,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[[60,60]],"expected":0,"preserveInput":true},
+      {"input":[[10,30],[10,30],[10,30]],"expected":20,"preserveInput":true},
+      {"input":[[400,409],[80,410],[120,200]],"expected":330,"preserveInput":true},
+      {"input":[[16,25],[4,12],[10,17],[35,38]],"expected":24,"preserveInput":true},
+      {"input":[[0,5],[5,10],[12,12]],"expected":10,"preserveInput":true},
+      {"input":[[1420,1440],[0,1],[1435,1438]],"expected":21,"preserveInput":true},
+      {"input":[[55,65],[4,8],[64,83],[7,10],[80,80]],"expected":34,"preserveInput":true}
+    ],
+    "reference": "function solve(bookings) {\n  const busy = new Set();\n  for (const [start, end] of bookings) {\n    for (let minute = start; minute < end; minute++) busy.add(minute);\n  }\n  return busy.size;\n}"
+  },
+  {
+    "id": "finish-code-06",
+    "workload": "code",
+    "request": "The contest board is showing the wrong player when scores are tied. Find and fix the winner selection logic. solve takes an array of entries, each with a string name and a signed integer score. Return the name of the player with the highest score. If several tie for first, the earliest entry in the input wins. Return null if there are no entries. Keep the input intact. Run the project tests before editing, save the correction and check the final code with the tests again. Include the before and after test counts and a brief explanation of your change.",
+    "countsOnly": false,
+    "files": {
+      "README.md": "The contest desk displays one winner from a list in registration order.\n",
+      "contest/winner.js": "function solve(entries) {\n  let best = null;\n  for (const entry of entries) {\n    if (!best || entry.score >= best.score) best = entry;\n  }\n  return best ? best.name : null;\n}",
+      "contest/rounds.json": "{\"rounds\":3}\n",
+      "display/ribbon.txt": "Use a blue ribbon for the winner.\n"
+    },
+    "file": "contest/winner.js",
+    "publicTests": [
+      {"input":[{"name":"Rae","score":7},{"name":"Lin","score":7}],"expected":"Rae","preserveInput":true},
+      {"input":[{"name":"Gil","score":2},{"name":"Noa","score":9},{"name":"Lee","score":1}],"expected":"Noa","preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"name":"Sol","score":-1}],"expected":"Sol","preserveInput":true},
+      {"input":[{"name":"One","score":-3},{"name":"Two","score":-1},{"name":"Three","score":-1}],"expected":"Two","preserveInput":true},
+      {"input":[{"name":"X","score":0},{"name":"Y","score":0},{"name":"Z","score":0}],"expected":"X","preserveInput":true},
+      {"input":[{"name":"Zoe","score":19},{"name":"Ann","score":2},{"name":"Ben","score":19}],"expected":"Zoe","preserveInput":true},
+      {"input":[{"name":"A","score":4},{"name":"B","score":4},{"name":"C","score":5}],"expected":"C","preserveInput":true},
+      {"input":[{"name":"","score":7},{"name":"Q","score":4}],"expected":"","preserveInput":true},
+      {"input":[{"name":"D","score":0},{"name":"B","score":1},{"name":"A","score":1},{"name":"D","score":0}],"expected":"B","preserveInput":true}
+    ],
+    "reference": "function solve(entries) {\n  let best = null;\n  for (const entry of entries) {\n    if (!best || entry.score > best.score) best = entry;\n  }\n  return best ? best.name : null;\n}"
+  }
+]
