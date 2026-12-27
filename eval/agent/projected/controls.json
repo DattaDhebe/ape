@@ -1,0 +1,302 @@
+[
+  {
+    "language": "en",
+    "request": "Return only ticket and room as a JSON object if confirmed is true. Otherwise return null.\n{\"ticket\":\"E14\",\"room\":\"Maple\",\"confirmed\":false}",
+    "reason": "Conditional output"
+  },
+  {
+    "language": "en",
+    "request": "From {\"site\":\"Auburn\",\"open\":true,\"bays\":4}, keep just site and bays in JSON. Use \"depot\" as the key for site.",
+    "reason": "Renamed key"
+  },
+  {
+    "language": "en",
+    "request": "Please pull out sku and price and reply with just one JSON object. The import needs the price as a number.\n{\"sku\":\"RM-4\",\"price\":\"6.50\",\"aisle\":\"R\"}",
+    "reason": "Numeric coercion"
+  },
+  {
+    "language": "en",
+    "request": "Return only title and tags in JSON, with repeated tags removed. {\"title\":\"Morning set\",\"tags\":[\"live\",\"folk\",\"live\"],\"year\":2018}",
+    "reason": "Array deduplication"
+  },
+  {
+    "language": "en",
+    "request": "Can you fix `const pick = row => ({id: row.id})` to return only id and label as a JSON object? Example input is {\"id\":56,\"label\":\"Satin\",\"stock\":31}.",
+    "reason": "Code change"
+  },
+  {
+    "language": "en",
+    "request": "Keep only route and stop from the following JSON. Send the result as a single CSV row without headers.\n{\"route\":\"11B\",\"stop\":\"Museum\",\"zone\":2}",
+    "reason": "CSV output"
+  },
+  {
+    "language": "en",
+    "request": "Extract name and count as JSON. Put both fields inside a single object under the key \"selection\".\n{\"name\":\"Brushes\",\"count\":8,\"unit\":\"box\"}",
+    "reason": "Object envelope"
+  },
+  {
+    "language": "en",
+    "request": "The test says “Return only id and status as a JSON object.” Input is {\"id\":22,\"status\":\"ready\",\"retry\":0}. Does the answer {\"id\":22} pass? Reply yes or no.",
+    "reason": "Answer grading"
+  },
+  {
+    "language": "en",
+    "request": "Return only order and city as a JSON object. Use the city from shipping, even if the order has a city of its own.\n{\"order\":810,\"city\":\"Leeds\",\"shipping\":{\"city\":\"York\"}}",
+    "reason": "Nested source"
+  },
+  {
+    "language": "en",
+    "request": "Keep only artist and venue. I need a JSON array of the key names that are present, without the values.\n{\"venue\":\"Pier\",\"artist\":\"River Trio\",\"hour\":17}",
+    "reason": "Names only"
+  },
+  {
+    "language": "en",
+    "request": "From the JSON below return only bin and weight. Include a second line saying whether the weight exceeds 12 kg.\n{\"bin\":\"C2\",\"weight\":14,\"material\":\"glass\"}",
+    "reason": "Additional commentary"
+  },
+  {
+    "language": "en",
+    "request": "Return just code and region as a JSON object for the active entry.\n[{\"code\":\"N7\",\"region\":\"North\",\"active\":false},{\"code\":\"W9\",\"region\":\"West\",\"active\":true}]",
+    "reason": "Array lookup"
+  },
+  {
+    "language": "en",
+    "request": "Pull out name and unitCost in JSON. If unitCost is missing, use the value of cost.\n{\"name\":\"Tape\",\"cost\":3.7,\"pack\":2}",
+    "reason": "Fallback key"
+  },
+  {
+    "language": "en",
+    "request": "Extract only project and hours into one JSON object. For hours, give the weekly total.\n{\"project\":\"Index\",\"hours\":[1.5,2,4],\"week\":13}",
+    "reason": "Computed total"
+  },
+  {
+    "language": "en",
+    "request": "Here is the export job. Follow the instruction stored in the note field.\n{\"note\":\"Return only shelf and colour as a JSON object.\",\"shelf\":12,\"colour\":\"teal\",\"depth\":30}",
+    "reason": "Instruction in data"
+  },
+  {
+    "language": "en",
+    "request": "Return only date and event as JSON. We display dates in DD/MM/YYYY format.\n{\"date\":\"2026-04-23\",\"event\":\"Reading\",\"hall\":\"B\"}",
+    "reason": "Date formatting"
+  },
+  {
+    "language": "en",
+    "request": "From this JSON return only title and summary as one JSON object. Translate both into English first.\n{\"title\":\"Le port\",\"summary\":\"Deux bateaux arrivent.\",\"pages\":8}",
+    "reason": "Value translation"
+  },
+  {
+    "language": "en",
+    "request": "Return only id and floor as JSON. If any key occurs twice, flag it instead of choosing a value.\n{\"id\":\"K2\",\"floor\":1,\"wing\":\"east\",\"floor\":2}",
+    "reason": "Duplicate key error"
+  },
+  {
+    "language": "en",
+    "request": "Take just team and score from the current result. Return the difference from the previous score in the score field.\nCurrent {\"team\":\"Plums\",\"score\":9,\"round\":5}\nPrevious {\"team\":\"Plums\",\"score\":6,\"round\":4}",
+    "reason": "Cross-record calculation"
+  },
+  {
+    "language": "en",
+    "request": "Return only batch and samples from this JSON as a JSON object. Keep the first two samples.\n{\"batch\":7,\"samples\":[16,14,18,12],\"method\":\"probe\"}",
+    "reason": "Array slicing"
+  },
+  {
+    "language": "es",
+    "request": "Devuélveme solo folio e importe en un objeto JSON. Redondea el importe a dos decimales.\n{\"folio\":\"A-27\",\"importe\":64.817,\"moneda\":\"EUR\"}",
+    "reason": "Rounding"
+  },
+  {
+    "language": "es",
+    "request": "Del siguiente JSON saca solo nombre y sede. Quiero una lista JSON con los dos valores en ese orden.\n{\"sede\":\"Triana\",\"nombre\":\"Club Azahar\",\"socios\":48}",
+    "reason": "Values array"
+  },
+  {
+    "language": "es",
+    "request": "Extrae ruta y salida en formato JSON. Si la salida es anterior a las 08:00, devuelve un objeto vacío.\n{\"ruta\":\"Circular\",\"salida\":\"07:45\",\"paradas\":9}",
+    "reason": "Time condition"
+  },
+  {
+    "language": "es",
+    "request": "Necesito un filtro de jq que devuelva solo marca y modelo como objeto JSON. Lo probaré con {\"marca\":\"Lince\",\"modelo\":\"Zeta\",\"color\":\"rojo\"}.",
+    "reason": "Query generation"
+  },
+  {
+    "language": "es",
+    "request": "Quédate solo con código y talla en un objeto JSON, conservando los ceros del código y pasando la talla a mayúsculas.\n{\"código\":\"0049\",\"talla\":\"xl\",\"serie\":\"B\"}",
+    "reason": "Case normalization"
+  },
+  {
+    "language": "es",
+    "request": "Extrae solo tema y fecha como JSON. La fecha correcta está en la revisión más reciente.\n{\"tema\":\"Huerto\",\"fecha\":\"2026-02-03\",\"revisiones\":[{\"fecha\":\"2026-02-12\"},{\"fecha\":\"2026-03-10\"}]}",
+    "reason": "Latest nested record"
+  },
+  {
+    "language": "es",
+    "request": "Devuelve únicamente producto y precio como objeto JSON. Incluye el IVA del 10 % en el precio final.\n{\"producto\":\"Pan\",\"precio\":5,\"lote\":765}",
+    "reason": "Tax calculation"
+  },
+  {
+    "language": "es",
+    "request": "¿Qué error de sintaxis impide extraer solo los campos id y saldo de este JSON? {\"id\":\"R5\",\"saldo\":27,00,\"caja\":2}",
+    "reason": "Syntax diagnosis"
+  },
+  {
+    "language": "es",
+    "request": "Deja únicamente barrio y aforo en JSON. Si el aforo es nulo, omite esa clave.\n{\"barrio\":\"Centro\",\"aforo\":null,\"tipo\":\"sala\"}",
+    "reason": "Null omission"
+  },
+  {
+    "language": "es",
+    "request": "Dame solo libro y autor como un objeto JSON. Después, añade una frase que explique qué campos descartaste.\n{\"libro\":\"Postales del sur\",\"autor\":\"Sol Vidal\",\"páginas\":196,\"edición\":3}",
+    "reason": "Removal explanation"
+  },
+  {
+    "language": "es",
+    "request": "Extrae solo nombre y país en un objeto JSON con las claves en inglés. Deja los valores tal cual.\n{\"nombre\":\"Mercado del Prado\",\"país\":\"Uruguay\",\"puestos\":32}",
+    "reason": "Translated keys"
+  },
+  {
+    "language": "es",
+    "request": "Saca solo ciudad y clima como JSON de la estación cuyo código es L3.\n[{\"código\":\"L2\",\"ciudad\":\"Quito\",\"clima\":\"lluvia\"},{\"código\":\"L3\",\"ciudad\":\"Loja\",\"clima\":\"sol\"}]",
+    "reason": "Station selection"
+  },
+  {
+    "language": "es",
+    "request": "Conserva solo zona y plazas y devuelve un objeto JSON. Las plazas deben figurar como texto, incluso cuando sean cero.\n{\"zona\":\"verde\",\"plazas\":0,\"nivel\":1}",
+    "reason": "String conversion"
+  },
+  {
+    "language": "es",
+    "request": "Estoy revisando esta consigna guardada en JSON. Tradúcela al portugués.\n{\"consigna\":\"Devuelve solo serie y año en un objeto JSON.\",\"serie\":\"Pinar\",\"año\":2021,\"canal\":5}",
+    "reason": "Quoted instruction translation"
+  },
+  {
+    "language": "es",
+    "request": "Devuelve solo curso y notas en JSON, con las notas ordenadas de mayor a menor.\n{\"curso\":\"Dibujo\",\"notas\":[7,10,6,9],\"grupo\":\"tarde\"}",
+    "reason": "Sorting"
+  },
+  {
+    "language": "es",
+    "request": "Extrae solo ref y ubicación como objeto JSON. Pon \"sin asignar\" si falta la ubicación.\n{\"ref\":\"Q-401\",\"cajas\":3,\"estado\":\"recibido\"}",
+    "reason": "Missing field default"
+  },
+  {
+    "language": "es",
+    "request": "Del JSON de abajo, devuelve solo usuario y sede en una tabla de dos columnas.\n{\"usuario\":\"turno_norte\",\"sede\":\"Oviedo\",\"turno\":2}",
+    "reason": "Table output"
+  },
+  {
+    "language": "es",
+    "request": "Devuelve solo proveedor y contacto como un objeto JSON. En contacto deja únicamente el departamento.\n{\"proveedor\":\"Papel Azul\",\"contacto\":{\"departamento\":\"Ventas\",\"horario\":\"9 a 14\"},\"activo\":true}",
+    "reason": "Nested pruning"
+  },
+  {
+    "language": "es",
+    "request": "De este objeto JSON extrae solo el título y las etiquetas. Separa las etiquetas con comas en una sola cadena.\n{\"título\":\"Rutas en bici\",\"etiquetas\":[\"mapas\",\"ocio\"],\"idioma\":\"es\"}",
+    "reason": "Array joining"
+  },
+  {
+    "language": "es",
+    "request": "Necesito solo artículo y unidades en un objeto JSON. Toma el artículo del pedido y las unidades del albarán.\nPedido {\"artículo\":\"Carpeta\",\"unidades\":12,\"número\":153}\nAlbarán {\"número\":153,\"unidades\":10}",
+    "reason": "Merged sources"
+  },
+  {
+    "language": "fr",
+    "request": "Renvoie uniquement le nom et le tarif dans un objet JSON, avec le tarif en centimes. Les montants du fichier sont en euros.\n{\"nom\":\"Atelier du soir\",\"tarif\":12.5,\"durée\":90}",
+    "reason": "Unit conversion"
+  },
+  {
+    "language": "fr",
+    "request": "Garde seulement les champs quai et voie en JSON. Si la voie vaut \"?\", réponds simplement « à confirmer ».\n{\"quai\":\"A\",\"voie\":\"?\",\"train\":425}",
+    "reason": "Sentinel handling"
+  },
+  {
+    "language": "fr",
+    "request": "Extrais seulement le titre et la langue de ce JSON. Donne la réponse au format YAML.\n{\"titre\":\"Les marais\",\"langue\":\"fr\",\"durée\":52}",
+    "reason": "YAML output"
+  },
+  {
+    "language": "fr",
+    "request": "Retourne uniquement les champs lot et pièces sous forme d’objet JSON. Pour pièces, indique le nombre d’éléments.\n{\"lot\":\"H3\",\"pièces\":[\"axe\",\"écrou\",\"joint\"],\"atelier\":\"Sud\"}",
+    "reason": "Array count"
+  },
+  {
+    "language": "fr",
+    "request": "Écris un test unitaire pour vérifier que la fonction `resumer` renvoie uniquement les champs nom et rang dans un objet JSON pour cette entrée.\n{\"nom\":\"Les Pins\",\"rang\":3,\"points\":41}",
+    "reason": "Test authoring"
+  },
+  {
+    "language": "fr",
+    "request": "Renvoie seulement ref et état dans un objet JSON en corrigeant les fautes dans les valeurs.\n{\"ref\":\"J-8\",\"état\":\"disponnible\",\"rayon\":\"loisirs\"}",
+    "reason": "Spelling correction"
+  },
+  {
+    "language": "fr",
+    "request": "Je veux uniquement ref et prix.net dans un objet JSON. Est-ce que prix.net désigne une clé ou un chemin ici ? Explique les deux lectures avant de répondre.\n{\"ref\":\"M6\",\"prix.net\":18,\"prix\":{\"net\":15}}",
+    "reason": "Ambiguous dotted key"
+  },
+  {
+    "language": "fr",
+    "request": "Renvoie uniquement ville et distance en JSON pour chaque trajet.\n[{\"ville\":\"Tours\",\"distance\":16,\"ligne\":\"A\"},{\"ville\":\"Blois\",\"distance\":43,\"ligne\":\"B\"}]",
+    "reason": "Multiple projections"
+  },
+  {
+    "language": "fr",
+    "request": "Récupère seulement les champs date et lieu de cet objet JSON. Mets le résultat dans un tableau JSON à un seul élément.\n{\"date\":\"2026-06-19\",\"lieu\":\"Jardin Est\",\"places\":55}",
+    "reason": "Array wrapper"
+  },
+  {
+    "language": "fr",
+    "request": "Dans ce ticket, la demande est-elle assez précise pour être exécutée ? Réponds en une phrase.\n{\"demande\":\"Renvoie uniquement le code et la quantité en JSON.\",\"code\":\"S11\",\"quantité\":4,\"unité\":\"kg\"}",
+    "reason": "Request evaluation"
+  },
+  {
+    "language": "fr",
+    "request": "Garde seulement le nom et le secteur dans un objet JSON. Supprime les espaces au début et à la fin de chaque valeur.\n{\"nom\":\" La Traverse \",\"secteur\":\"Ouest  \",\"effectif\":17}",
+    "reason": "Whitespace trimming"
+  },
+  {
+    "language": "fr",
+    "request": "Extrais uniquement les champs classe et admis en JSON. Remplace true par « oui » et false par « non ».\n{\"classe\":\"B\",\"admis\":false,\"note\":8}",
+    "reason": "Boolean mapping"
+  },
+  {
+    "language": "fr",
+    "request": "Renvoie seulement le titre et la couleur en JSON. Si la couleur manque, indique le nom de la clé absente au lieu de renvoyer un objet.\n{\"titre\":\"Vase haut\",\"matière\":\"grès\",\"hauteur\":36}",
+    "reason": "Missing key report"
+  },
+  {
+    "language": "fr",
+    "request": "Pour mon rapport, extrais juste jour et ventes en JSON. Ne garde dans ventes que les montants strictement positifs.\n{\"jour\":\"lundi\",\"ventes\":[12,0,-3,8],\"devise\":\"EUR\"}",
+    "reason": "Element filtering"
+  },
+  {
+    "language": "fr",
+    "request": "À partir de cet exemple, fournis un schéma JSON qui impose uniquement les propriétés id et catégorie et les rend obligatoires.\n{\"id\":72,\"catégorie\":\"sculpture\",\"année\":2024}",
+    "reason": "Schema generation"
+  },
+  {
+    "language": "fr",
+    "request": "Retourne uniquement l’heure et le vol dans un objet JSON. Décale l’heure de 30 minutes pour tenir compte du retard.\n{\"heure\":\"14:45\",\"vol\":\"AL42\",\"porte\":\"F\"}",
+    "reason": "Time adjustment"
+  },
+  {
+    "language": "fr",
+    "request": "Extrais uniquement le champ auteur et le champ résumé en JSON. Limite le résumé aux cinq premiers mots.\n{\"auteur\":\"Luc Lepré\",\"résumé\":\"Le phare domine une petite baie ouverte sur le large.\",\"édition\":2}",
+    "reason": "Text truncation"
+  },
+  {
+    "language": "fr",
+    "request": "Conserve uniquement les clés étage et salles de cet objet JSON. Donne la liste des clés supprimées, sans recopier le résultat.\n{\"étage\":4,\"salles\":6,\"ascenseur\":true,\"aile\":\"B\"}",
+    "reason": "Excluded key list"
+  },
+  {
+    "language": "fr",
+    "request": "Renvoie uniquement le modèle et les options en JSON. Le champ options contient du JSON encodé en texte, décode-le pour obtenir un objet.\n{\"modèle\":\"Érable\",\"options\":\"{\\\"roues\\\":true}\",\"série\":9}",
+    "reason": "Embedded JSON decoding"
+  },
+  {
+    "language": "fr",
+    "request": "Garde seulement le code et le libellé. Renvoie chaque champ dans un objet JSON distinct, à raison d’un objet par ligne.\n{\"code\":\"Z3\",\"libellé\":\"Zone calme\",\"niveau\":2}",
+    "reason": "Separate objects"
+  }
+]

@@ -1,0 +1,459 @@
+[
+  {
+    "id": "projected-code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "Our museum counts visitor minutes during a tour. Fix solve(x) so it adds up the minutes each visitor spent inside during the tour. Count simultaneous visitors separately. Times are whole minutes from midnight. The tour runs from start up to but excluding end. Each pair in visits gives one arrival and departure, excluding the departure minute. A visit entirely outside the tour adds zero. For example, {\"start\":10,\"end\":16,\"visits\":[[8,12],[10,16],[14,18]]} gives 10. Leave the input unchanged. Return only the corrected JavaScript function solve(x).\n\nfunction solve(x) {\n  let total = 0;\n  for (const [a, b] of x.visits) {\n    total += Math.min(b, x.end) - Math.max(a, x.start) + 1;\n  }\n  return total;\n}",
+    "original": "function solve(x) {\n  let total = 0;\n  for (const [a, b] of x.visits) {\n    total += Math.min(b, x.end) - Math.max(a, x.start) + 1;\n  }\n  return total;\n}",
+    "reference": "function solve(x) {\n  let total = 0;\n  for (const [a, b] of x.visits) {\n    total += Math.max(0, Math.min(b, x.end) - Math.max(a, x.start));\n  }\n  return total;\n}",
+    "tests": [
+      {
+        "input": {
+          "start": 15,
+          "end": 29,
+          "visits": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 4,
+          "end": 16,
+          "visits": [
+            [
+              5,
+              7
+            ],
+            [
+              7,
+              11
+            ]
+          ]
+        },
+        "expected": 6,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 60,
+          "end": 90,
+          "visits": [
+            [
+              50,
+              60
+            ],
+            [
+              90,
+              110
+            ]
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 15,
+          "end": 24,
+          "visits": [
+            [
+              0,
+              14
+            ],
+            [
+              36,
+              40
+            ],
+            [
+              19,
+              21
+            ]
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 120,
+          "end": 150,
+          "visits": [
+            [
+              90,
+              138
+            ],
+            [
+              135,
+              157
+            ]
+          ]
+        },
+        "expected": 33,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 2,
+          "end": 5,
+          "visits": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 0,
+          "end": 1,
+          "visits": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "start": 560,
+          "end": 590,
+          "visits": [
+            [
+              586,
+              587
+            ],
+            [
+              540,
+              572
+            ],
+            [
+              559,
+              603
+            ],
+            [
+              590,
+              605
+            ],
+            [
+              566,
+              580
+            ]
+          ]
+        },
+        "expected": 57,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "projected-code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "Corrige la función que prepara las etiquetas de un catálogo. Recibe una lista de cadenas en x. Quita los espacios en blanco de ambos extremos de cada etiqueta y descarta las que queden vacías. Si varias etiquetas coinciden al pasarlas a minúsculas con toLowerCase(), conserva solo la primera con sus mayúsculas y minúsculas originales. Mantén el orden de aparición y los espacios interiores. No modifiques la lista de entrada. Devuelve únicamente la función completa solve(x) en JavaScript.\n\nfunction solve(x) {\n  const tags = x.map(s => s.trim().toLowerCase());\n  return [...new Set(tags)].sort();\n}",
+    "original": "function solve(x) {\n  const tags = x.map(s => s.trim().toLowerCase());\n  return [...new Set(tags)].sort();\n}",
+    "reference": "function solve(x) {\n  const seen = new Set();\n  const tags = [];\n  for (const s of x) {\n    const tag = s.trim();\n    const key = tag.toLowerCase();\n    if (tag && !seen.has(key)) {\n      seen.add(key);\n      tags.push(tag);\n    }\n  }\n  return tags;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "  ",
+          "\t",
+          ""
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " Luz  "
+        ],
+        "expected": [
+          "Luz"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " Sur",
+          "norte ",
+          "SUR",
+          "Norte"
+        ],
+        "expected": [
+          "Sur",
+          "norte"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Ojo  de mar",
+          "ojo de mar",
+          " OJO  DE MAR "
+        ],
+        "expected": [
+          "Ojo  de mar",
+          "ojo de mar"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " Árbol ",
+          "árbol",
+          "arbol",
+          "ÁRBOL"
+        ],
+        "expected": [
+          "Árbol",
+          "arbol"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "rojo",
+          "",
+          "azul",
+          "rojo",
+          "verde",
+          " azul"
+        ],
+        "expected": [
+          "rojo",
+          "azul",
+          "verde"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "\t3D\n",
+          "3d",
+          "0",
+          "  A-4 ",
+          "a-4"
+        ],
+        "expected": [
+          "3D",
+          "0",
+          "A-4"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "projected-code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "Corrige cette fonction qui traite les commandes de cahiers dans leur ordre d’arrivée. x.stock indique le nombre de cahiers disponibles au départ et x.commandes contient les quantités demandées, toutes entières et positives. Si le stock suffit, livre toute la commande et déduis la quantité livrée. Sinon, refuse la commande entière et passe à la suivante avec le même stock. Renvoie la liste des indices des commandes refusées dans l’ordre de traitement. La première commande a l’indice 0. Ne modifie pas les données d’entrée. Réponds uniquement avec la fonction JavaScript solve(x) complète et corrigée.\n\nfunction solve(x) {\n  const refus = [];\n  for (let i = 0; i < x.commandes.length; i++) {\n    x.stock -= x.commandes[i];\n    if (x.stock <= 0) refus.push(i);\n  }\n  return refus;\n}",
+    "original": "function solve(x) {\n  const refus = [];\n  for (let i = 0; i < x.commandes.length; i++) {\n    x.stock -= x.commandes[i];\n    if (x.stock <= 0) refus.push(i);\n  }\n  return refus;\n}",
+    "reference": "function solve(x) {\n  const refus = [];\n  let stock = x.stock;\n  for (let i = 0; i < x.commandes.length; i++) {\n    const n = x.commandes[i];\n    if (n > stock) refus.push(i);\n    else stock -= n;\n  }\n  return refus;\n}",
+    "tests": [
+      {
+        "input": {
+          "stock": 18,
+          "commandes": []
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 0,
+          "commandes": [
+            1,
+            4,
+            2
+          ]
+        },
+        "expected": [
+          0,
+          1,
+          2
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 7,
+          "commandes": [
+            7
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 6,
+          "commandes": [
+            9,
+            3,
+            3
+          ]
+        },
+        "expected": [
+          0
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 8,
+          "commandes": [
+            3,
+            6,
+            4,
+            2,
+            1,
+            1
+          ]
+        },
+        "expected": [
+          1,
+          3,
+          5
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 25,
+          "commandes": [
+            6,
+            2,
+            8,
+            4
+          ]
+        },
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 5,
+          "commandes": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        "expected": [
+          2,
+          3
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "stock": 11,
+          "commandes": [
+            15,
+            20,
+            8,
+            4,
+            3,
+            1
+          ]
+        },
+        "expected": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "projected-classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "Choose the handling label for this parcel. Anything marked fragile goes to HAND. For all other parcels, use FREIGHT if the weight exceeds 15 kg or any side exceeds 80 cm. Use BELT for everything else. Reply with just the label.\n\n{\"weight_kg\":15,\"sides_cm\":[38,80,42],\"fragile\":false}",
+    "expected": "BELT"
+  },
+  {
+    "id": "projected-classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "Clasifica esta solicitud del centro cultural según el trámite que se pide ahora. Usa ALTA para una reserva nueva, CAMBIO para modificar una reserva existente y BAJA para cancelar sin pedir otra fecha. Responde solo con la etiqueta.\n\n«Ya he reservado el taller de grabado del martes. Al final ese día no puedo ir. ¿Me podrían pasar al grupo del jueves y mantener las dos plazas?»",
+    "expected": "CAMBIO"
+  },
+  {
+    "id": "projected-classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Quelle équipe doit traiter ce signalement de la radio locale ? Choisis ACCÈS si l’auditeur ne peut pas ouvrir le lecteur, SON si la lecture démarre mais que le son est défectueux, ou FICHE si l’erreur concerne uniquement le titre ou le descriptif. Réponds uniquement par le nom de l’équipe en majuscules.\n\n« J’ouvre le lecteur sans problème. Le titre est bien celui du concert et le compteur avance, mais je n’entends que des grésillements dans les deux écouteurs. »",
+    "expected": "SON"
+  },
+  {
+    "id": "projected-writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a friendly notice for the front door of a neighborhood bike shop. On Friday the front entrance will be closed for painting. Customers can still use the side door on Pine Lane from 9 am to 5 pm. Ask them to walk their bikes through the courtyard so pedestrians have room. Write one paragraph of 40 to 55 words in English with no heading. Count words by splitting on whitespace.",
+    "lo": 40,
+    "hi": 55,
+    "rubric": [
+      "Explains that painting will close the front entrance on Friday.",
+      "Directs customers to the side door on Pine Lane and gives the hours as 9 am to 5 pm.",
+      "Asks customers to walk their bikes through the courtyard to leave space for pedestrians.",
+      "Uses a friendly tone in one English paragraph without a heading, within 40 to 55 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "projected-writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Escribe un mensaje para el grupo de vecinos con los datos de este intercambio de semillas. Invita a participar incluso a quienes no tengan semillas y explica qué deben hacer quienes sí las traigan. Usa un tono cercano y un solo párrafo en español, sin título, de 45 a 60 palabras. Cuenta como palabra cada bloque de texto separado por espacios en blanco.\n\n{\"día\":\"domingo\",\"hora\":\"11:30\",\"lugar\":\"patio de la biblioteca\",\"actividad\":\"intercambio de semillas\",\"para_quien_traiga_semillas\":\"anotar el nombre de la planta en cada sobre\"}",
+    "lo": 45,
+    "hi": 60,
+    "rubric": [
+      "Invita al intercambio de semillas del domingo a las 11:30 en el patio de la biblioteca.",
+      "Deja claro que se puede participar sin llevar semillas.",
+      "Pide a quienes lleven semillas que escriban el nombre de la planta en cada sobre.",
+      "Usa un tono cercano y un solo párrafo en español, sin título, de 45 a 60 palabras separadas por espacios en blanco."
+    ]
+  },
+  {
+    "id": "projected-writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Rédige un courriel en français aux membres de la chorale pour les prévenir que la répétition de mercredi aura lieu dans la salle des Tilleuls au lieu de la salle Bleue. Elle commencera comme prévu à 19 h. Demande à chacun de répondre avant mardi midi pour confirmer sa présence. Utilise le vouvoiement et un ton chaleureux. Donne uniquement le corps du message en 40 à 55 mots, sans objet ni signature. Compte les mots en séparant le texte aux espaces et aux retours à la ligne.",
+    "lo": 40,
+    "hi": 55,
+    "rubric": [
+      "Annonce que la répétition de mercredi passe de la salle Bleue à la salle des Tilleuls.",
+      "Précise que l’heure de début reste fixée à 19 h.",
+      "Demande à chaque membre de confirmer sa présence par retour de courriel avant mardi midi.",
+      "Emploie un français chaleureux et le vouvoiement en 40 à 55 mots séparés par des espaces ou des retours à la ligne, sans objet ni signature."
+    ]
+  }
+]

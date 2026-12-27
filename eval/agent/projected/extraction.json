@@ -1,0 +1,140 @@
+[
+  {
+    "id": "projected-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "direct": true,
+    "request": "I'm making a pickup slip for the bakery. Keep just order_id, pickup_at and paid from this receipt. Leave the keys and value types as they are. All I need back is the JSON object.\n\n{\"order_id\":\"000714\",\"items\":6,\"paid\":false,\"pickup_at\":null,\"customer\":\"Zoë\"}",
+    "expected": {
+      "order_id": "000714",
+      "pickup_at": null,
+      "paid": false
+    }
+  },
+  {
+    "id": "projected-extraction-02",
+    "workload": "extraction",
+    "language": "en",
+    "direct": true,
+    "request": "{\n  \"station\": \"Þingvellir\",\n  \"wind_kph\": 17,\n  \"temp_c\": -3.5,\n  \"sensor\": \"B2\"\n}\n\nCan you trim this weather reading down to station and temp_c for the display? Copy both fields as is into one JSON object, with no surrounding text.",
+    "expected": {
+      "station": "Þingvellir",
+      "temp_c": -3.5
+    }
+  },
+  {
+    "id": "projected-extraction-03",
+    "workload": "extraction",
+    "language": "en",
+    "direct": true,
+    "request": "Here’s the latest entry from the film archive.\n{ \"title\": \"After the Rain\", \"reel\": \"02\", \"year\": 1998, \"hasCaptions\": true, \"notes\": \"\" }\nFor the catalog import I only want year, hasCaptions and reel. Preserve their names and types. Reply with the bare JSON object so I can paste it straight in.",
+    "expected": {
+      "year": 1998,
+      "hasCaptions": true,
+      "reel": "02"
+    }
+  },
+  {
+    "id": "projected-extraction-04",
+    "workload": "extraction",
+    "language": "en",
+    "direct": false,
+    "request": "How many seats are still available for this workshop? Send a single JSON object containing the original session field and a number called seats_left, calculated as capacity minus booked. Skip the explanation.\n{\"session\":\"Letterpress basics\",\"capacity\":24,\"booked\":17,\"room\":\"C\"}",
+    "expected": {
+      "session": "Letterpress basics",
+      "seats_left": 7
+    }
+  },
+  {
+    "id": "projected-extraction-05",
+    "workload": "extraction",
+    "language": "es",
+    "direct": true,
+    "request": "{\"guia\":\"0019050\",\"peso_kg\":2.75,\"destino\":\"A Coruña\",\"entregado\":false,\"ruta\":8}\n\nPara el seguimiento del paquete me bastan guia, destino y entregado. ¿Me pasas esos tres campos tal cual, con los mismos nombres y tipos, en un único objeto JSON sin comentarios?",
+    "expected": {
+      "guia": "0019050",
+      "destino": "A Coruña",
+      "entregado": false
+    }
+  },
+  {
+    "id": "projected-extraction-06",
+    "workload": "extraction",
+    "language": "es",
+    "direct": true,
+    "request": "Estoy preparando la ficha de una pieza del museo. Del registro de abajo, copia únicamente los campos título, año y autor sin cambiar las claves ni los tipos de datos. Devuélveme solo el objeto JSON.\n\n{\n  \"sala\": 5,\n  \"autor\": null,\n  \"título\": \"El río al amanecer\",\n  \"año\": 1874,\n  \"prestada\": true\n}",
+    "expected": {
+      "título": "El río al amanecer",
+      "año": 1874,
+      "autor": null
+    }
+  },
+  {
+    "id": "projected-extraction-07",
+    "workload": "extraction",
+    "language": "es",
+    "direct": true,
+    "request": "Este es el parte de riego de hoy.\n{\"parcela\":\"07\", \"litros\":0, \"humedad\":63.8, \"automático\":true}\nNecesito pegar en la hoja de control un solo objeto JSON que conserve litros y humedad tal como vienen, incluidos los nombres y los tipos. Nada más.",
+    "expected": {
+      "litros": 0,
+      "humedad": 63.8
+    }
+  },
+  {
+    "id": "projected-extraction-08",
+    "workload": "extraction",
+    "language": "es",
+    "direct": false,
+    "request": "El nuevo sistema de abonos usa la clave socio en lugar de num_socio. Pásame un objeto JSON con ese cambio de nombre y el campo vigente intacto. Conserva los tipos de ambos valores y omite todo lo demás, incluido cualquier texto adicional.\n\n{\"num_socio\":\"00038\",\"vigente\":true,\"zona\":\"Grada sur\",\"fila\":4}",
+    "expected": {
+      "socio": "00038",
+      "vigente": true
+    }
+  },
+  {
+    "id": "projected-extraction-09",
+    "workload": "extraction",
+    "language": "fr",
+    "direct": true,
+    "request": "Pour la liste des arrivées au gîte, je voudrais garder uniquement les champs dossier, nom et nuits de cette réservation. Recopie-les avec leurs noms et leurs types d’origine. Le seul contenu de ta réponse doit être l’objet JSON.\n{ \"nom\": \"Anaïs Noël\", \"nuits\": 3, \"acompte\": 45, \"dossier\": \"00052\", \"animal\": false }",
+    "expected": {
+      "dossier": "00052",
+      "nom": "Anaïs Noël",
+      "nuits": 3
+    }
+  },
+  {
+    "id": "projected-extraction-10",
+    "workload": "extraction",
+    "language": "fr",
+    "direct": true,
+    "request": "{\n  \"borne\": \"Quai de la Fosse\",\n  \"vélos\": 0,\n  \"ouverte\": true,\n  \"prochaine_livraison\": null,\n  \"places\": 18\n}\n\nPeux-tu réduire ce relevé à trois champs, ouverte, vélos et prochaine_livraison, sans toucher aux clés ni aux types des valeurs ? Renvoie juste un objet JSON, sans explication.",
+    "expected": {
+      "ouverte": true,
+      "vélos": 0,
+      "prochaine_livraison": null
+    }
+  },
+  {
+    "id": "projected-extraction-11",
+    "workload": "extraction",
+    "language": "fr",
+    "direct": true,
+    "request": "Voici la pesée du matin à la ferme.\n{\"lot\":\"A-17\",\"variété\":\"Reine-claude\",\"poids_kg\":12.25,\"trié\":false}\nSur l’étiquette, seuls les champs variété et poids_kg m’intéressent. Garde leurs noms et leurs types tels quels dans un seul objet JSON, sans rien ajouter autour.",
+    "expected": {
+      "variété": "Reine-claude",
+      "poids_kg": 12.25
+    }
+  },
+  {
+    "id": "projected-extraction-12",
+    "workload": "extraction",
+    "language": "fr",
+    "direct": false,
+    "request": "{\"trajet\":\"Lyon–Dijon\",\"adultes\":28,\"enfants\":9,\"bus\":\"03\"}\nPour le chauffeur, additionne adultes et enfants. Donne-moi uniquement un objet JSON avec le champ trajet inchangé et le résultat de cette somme sous la clé passagers, en nombre. Inutile de détailler le calcul.",
+    "expected": {
+      "trajet": "Lyon–Dijon",
+      "passagers": 37
+    }
+  }
+]
