@@ -1,0 +1,78 @@
+{
+  "question": "When the first reply exactly copies a supplied function, does one automatic retry with specific feedback lower estimated cost per successful repair relative to stopping or repeating the original request?",
+  "population": "Two independent authors supplied twelve new synthetic JavaScript repairs. A third supplied nine new extraction, classification and writing requests and 24 separate abstention controls with plausible copies. Each of English, Spanish and French has four repairs, one of each other workload and eight controls. Freeze before screening. Run every trial regardless of coverage. Earlier tail and validated panels were development data only.",
+  "design": "Use one fresh Git root, setup --agent all --yes --verify and clean client homes at an identical path. Use the native local 4B launcher transport with default sampling, reasoning and tool settings. Require identical normalized opening and project rules for every matched request. Three policies start with the standard role and intact request. Stock stops. Repeat tries the same request once more if the local copy detector fires. Feedback uses the same trigger but appends one fixed user text block on retry. Remove the block on an audit copy and compare the full packet. No file changes or tool fees, model routing, grade access or answer reuse.",
+  "delivery": "Keep the first reply unchanged unless a retry fires. Deliver the final answer unchanged. Evaluate each first and final answer and count every call, including unsuccessful retries. No answer cleanup. A copy requires an eligible standalone repair request and a visible answer reproducing the whole original function, optionally inside one Markdown fence. Test the separate controls without inference.",
+  "schedule": "252 first attempts across twelve blocks of 21 plus any triggered calls. Interleave workloads in each language, then reverse task and client order in round two. Codex starts with stock, repeat, feedback and Claude Code with the reverse. Swap orders in round two. Each block starts cold and can reuse one slot inside the block. Retry startup timeouts only before the block starts. Resume only after complete matched triples of blocks. Missing charges or interruptions stop collection without qualification.",
+  "scoring": "Score first delivery and eventual answer separately. Bare JS function solve must pass eight executable tests with input preserved. Compare exact JSON keys, values and types, rejecting duplicate keys. Require exact trimmed labels. For writing require inclusive whitespace word bounds and majority on every rubric criterion from three independent blinded AI reviewers. Deduplicate identical drafts within task.",
+  "pricing": "USD per million tokens with observed cache counts. Also price cache reads and writes as fresh input. Include every input, output, cache read, cache write, fee, failed attempt and retry. Setup once per 200 uses. All local tools and checks cost zero in provider fees. Exclude hardware, electricity, labor and grading. Estimated spend divided by eventual successes. No provider bill. Savings undefined if either arm has no successes.",
+  "decision": "Only repairs can qualify. Per client, require feedback to reduce cost per success by at least 30 percent (stretch 50 percent) against stock and repeat, with both prices, in each round and pooled across languages. Require complete metering, no lost matched first or final passes, no passing draft lost to feedback, at least one repeat and one feedback retry each round, and no activation on controls or eligibility on non-code requests. Show variation, language and workload separately. Keep standard behavior on failure.",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "uses": 200,
+  "repeats": 2,
+  "context": 12288,
+  "tools": {
+    "codex": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+    "claude": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "guide": "6a7a5e5619d47a41ad91e47a5c3149652f54816bed0274e10e7e1a9a0d038884",
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "sources": {
+    "controls.json": "df4bae2c43dd509def0963134b9e5445be7a3a75323ec6749212a8a6cb9ed668",
+    "probe.mjs": "efaa447690b09c55f7b768d40acee292b341aa09651f498673a34592609bf371",
+    "run.mjs": "748d3402ce4cd2e9f63438637fd0de6234026888fa6635ccb00c407c95e24819",
+    "score.mjs": "09b60c957c879a8f757362e3047f259a227da8e9025864fde22356821ded3548",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../../../profiles/home.mjs": "a3fa2509d14d72b7edc5c08b73fb3c1c269a27fb895de334f31983d66903f7a9",
+    "../../../profiles/remember.mjs": "1602e92a957c95e7e1e43a4e2565f5ccada0bae623952ca7ba66c47ca2c34228",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/word-range.mjs": "afd1a2f6b4656a869290618243da2769b69f602eb5a973321ce22d888bbb1f0e",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../projected/setup.mjs": "ce7ef73447c5de0aca19551644b3c627e846f400cdd5e0f4a4ae0974f39dfd95",
+    "../../../profiles/project-answer.mjs": "86f504813a4fd415638e051f0ed024e6e7ead8f610bf6ab5ee18c1676b029f39",
+    "../../../docs/fields/projected.mjs": "0dbe9e91448ba469bd7c16d55bcad70d8dbf81be21efc408ad1192746c672842",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/select.mjs": "8d5a702e57de5f1d5873c4013d91a14b0268565af0cf73e98fb31a0d1fef3083",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../scripts/mock-turn.mjs": "8bb90ab85a127ea7c9bee0e7658ab5c077c9cadddd32c423bc36dc739b83badc",
+    "repairs-a.json": "23da265eec19e0e43de6fb7f75085d9ae39d268d00ba321ae53ecdfe526d61f0",
+    "repairs-b.json": "5aafd6c11d50e60a929c576f3a4be5ab4b9bb43903989e271c8531a8f5c95a9b",
+    "mixed.json": "ad5a6d5134fb68213667fc53c2ea3a9b19c1787e7dc77d5dbc4f221e80fefb19",
+    "report.mjs": "abf7f4d81a70f1b844ba377c5ea8dafc69e6a8ddaa6bcd4d947b7cf64b570a7a",
+    "../../../profiles/echo.mjs": "241136d499f3b80d564d10f29fc2b304cf0d8f5bd8caa7d9b2b8ef96cb85307c",
+    "../../../docs/echo/policy.js": "a08c783a7bc0169a4246b1e86973a8069b7c258bac92f6b71fa473ec918292de",
+    "../../../docs/tail/unchanged.js": "da5d3989dbc9af5b597fb4bfe131c42ea2a03ba10a51c3becc2a8f9f62d8cf23",
+    "../../../test/echo-profile.test.mjs": "24471a8e0a865243097ffdb867950f8e54d6969c52453763fb6cdd6b0745972a"
+  }
+}

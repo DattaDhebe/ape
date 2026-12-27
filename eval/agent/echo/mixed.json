@@ -1,0 +1,101 @@
+[
+  {
+    "id": "extraction-01",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Can you turn the morning bird count at Reed Pool into one raw JSON object? Return nothing else. Use exactly four fields. Give site as the site code string, species as an alphabetical array of lowercase singular bird names, total as an integer and complete as a boolean indicating whether the team finished the full walk. Count only birds confirmed on the water.\n\nReed Pool (RP-08), morning walk. We logged six coots and three grebes on the water. Looking at the photos, we realized one of the six coots was actually a moorhen. Two herons flew over without landing. We finished the whole route just before the rain. The afternoon team at Mill Pond had to turn back after seeing four swans.",
+    "expected": {
+      "site": "RP-08",
+      "species": ["coot", "grebe", "moorhen"],
+      "total": 9,
+      "complete": true
+    }
+  },
+  {
+    "id": "classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "Which desk should handle this item at the railway lost property office? Reply with exactly one label, CASH, DOCUMENTS or GENERAL. Send loose money and wallets containing money to CASH. Send passports and driving licences to DOCUMENTS, including any bag or wallet holding one, even if it also contains money. Everything else goes to GENERAL. A photocopy does not count as an identity document.\n\nA cleaner handed in a wallet holding a photocopy of a driving licence, a library card and two five-pound notes. The original licence was in a separate envelope that the passenger had already collected.",
+    "expected": "CASH"
+  },
+  {
+    "id": "writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Our choir is rehearsing in the school gym tonight because the hall floor is being polished. The gym entrance faces the tennis courts. Rehearsal starts at the usual 7 pm, though the old booking sheet says 6 pm. Write a friendly reminder for the choir group chat covering the move, the entrance and the correct start time. Give only the message in English, 35 to 50 words inclusive.",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Provides only a friendly English group chat message for choir members.",
+      "Says tonight's rehearsal has moved to the school gym because the hall floor is being polished.",
+      "Directs singers to the gym entrance facing the tennis courts.",
+      "Makes clear that rehearsal still starts at 7 pm."
+    ]
+  },
+  {
+    "id": "extraction-02",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Necesito el registro de asistencia del colegio El Pinar al planetario. Devuelve únicamente un objeto JSON sin formato Markdown, con estos cuatro campos exactos. Usa reserva como cadena de texto con todos sus ceros, sesion como cadena en formato HH:MM de 24 horas, asistentes como entero que incluya a los acompañantes y entradas_pagadas como entero.\n\nEl Pinar tenía la reserva 00481 para las 10:30. Al final pasó a la sesión de las 12:15. De los 28 alumnos previstos faltaron tres. Entraron también dos docentes y una madre. Cada alumno pagó su entrada y los tres acompañantes pasaron gratis. Los cinco alumnos del colegio Los Olmos que entraron en la misma sesión figuran en otra reserva.",
+    "expected": {
+      "reserva": "00481",
+      "sesion": "12:15",
+      "asistentes": 28,
+      "entradas_pagadas": 25
+    }
+  },
+  {
+    "id": "classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "¿En qué sección del festival inscribimos esta película? Responde solo con una etiqueta exacta, MICRO, CORTO o FUERA. La sección MICRO admite obras de hasta tres minutos inclusive. CORTO admite las que superan los tres minutos y duran como máximo quince. Las demás quedan FUERA. Para calcular la duración se descuentan los créditos finales, salvo que la historia continúe mientras aparecen. El título inicial siempre cuenta.\n\nEl archivo dura tres minutos y doce segundos. El título ocupa los primeros cinco segundos. Durante los últimos doce aparecen los créditos sobre fondo negro, sin imágenes ni sonido. La escena final termina justo antes de los créditos.",
+    "expected": "MICRO"
+  },
+  {
+    "id": "writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Redacta un aviso breve y cordial para quienes participen en el intercambio de semillas del sábado. Pídeles que traigan las semillas en sobres de papel y que anoten en cada sobre la variedad y el año de cosecha. Aclara que quienes no tengan semillas para compartir también pueden llevarse un sobre. Entrega solo el aviso en español, de 35 a 50 palabras, ambos límites incluidos.",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Provides only a friendly Spanish notice for Saturday's seed swap.",
+      "Asks participants to bring seeds in paper envelopes.",
+      "Asks participants to mark each envelope with both the variety and the harvest year.",
+      "Makes clear that people without seeds to share can still take an envelope."
+    ]
+  },
+  {
+    "id": "extraction-03",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Peux-tu faire le bilan de la distribution d’eau au poste du Lac pendant la course ? Renvoie uniquement un objet JSON brut avec exactement quatre champs. Donne le nom du poste dans poste (chaîne sans le mot « poste »), le nombre de bouteilles distribuées dans bouteilles (entier), le volume total distribué en millilitres dans volume_ml (entier) et indique dans rupture (booléen) si le stock a été épuisé.\n\nAu Lac, nous avons reçu cinq cartons de douze bouteilles de 50 cl. Un carton entier a été transféré au poste du Pont avant le premier passage. À la fermeture, il restait huit bouteilles au Lac. Toutes les autres bouteilles restées sur place ont été distribuées aux coureurs. Au Pont, le stock a été épuisé dès midi.",
+    "expected": {
+      "poste": "Lac",
+      "bouteilles": 40,
+      "volume_ml": 20000,
+      "rupture": false
+    }
+  },
+  {
+    "id": "classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Où ranger ce jeu de société à son retour à la ludothèque ? Réponds uniquement par l’une des étiquettes suivantes, RAYON, ATELIER ou RESERVE. Un jeu complet retourne en RAYON. S’il manque une pièce, le jeu passe en ATELIER, sauf si la seule pièce manquante est un pion de rechange. Dans ce cas, il retourne en RAYON. Une boîte dont le fond est fendu va toujours en RESERVE, quel que soit son contenu.\n\nTous les pions nécessaires pour jouer sont là. Seul le pion de rechange manque. La fiche précédente mentionne une rayure sur le couvercle. Ce matin, en soulevant la boîte, nous avons constaté une fente dans le fond.",
+    "expected": "RESERVE"
+  },
+  {
+    "id": "writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Écris un petit panneau accueillant pour les visiteurs de notre aquarium. Les photos sont autorisées sans flash, car les éclairs lumineux peuvent effrayer les poissons. Demande aux visiteurs de laisser le passage libre devant les bassins et indique que les trépieds sont permis uniquement sur la mezzanine. Donne seulement le texte du panneau en français, entre 35 et 50 mots, limites incluses.",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Provides only welcoming French sign text for aquarium visitors.",
+      "Explains that photography is allowed without flash because flashes can frighten the fish.",
+      "Asks visitors to keep the passage in front of the tanks clear.",
+      "States that tripods are allowed only on the mezzanine."
+    ]
+  }
+]

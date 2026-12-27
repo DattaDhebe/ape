@@ -1,0 +1,104 @@
+[
+  {
+    "id": "code-07",
+    "language": "en",
+    "workload": "code",
+    "request": "The water meter in our garden rolls over from 9999 to 0. My usage tracker sometimes reports a negative number. Fix solve(x) to return the total liters used between the first and last readings. The array x holds readings in time order as integers from 0 to 9999. We use less than 10000 liters between any two consecutive readings. With fewer than two readings, return 0. Keep x intact. Send just the corrected JavaScript function solve(x) without Markdown or an explanation.\n\nfunction solve(x) {\n  if (x.length < 2) return 0;\n  return x[x.length - 1] - x[0];\n}",
+    "reference": "function solve(x) {\n  let total = 0;\n  for (let i = 1; i < x.length; i++) {\n    total += (x[i] - x[i - 1] + 10000) % 10000;\n  }\n  return total;\n}",
+    "tests": [
+      { "input": [], "expected": 0, "preserveInput": true },
+      { "input": [809], "expected": 0, "preserveInput": true },
+      { "input": [34, 45, 80, 112], "expected": 78, "preserveInput": true },
+      { "input": [9999, 0], "expected": 1, "preserveInput": true },
+      { "input": [0, 0, 0], "expected": 0, "preserveInput": true },
+      { "input": [9980, 9980, 12, 40], "expected": 60, "preserveInput": true },
+      { "input": [375, 9211, 375], "expected": 10000, "preserveInput": true },
+      { "input": [9890, 300, 7510, 16, 900], "expected": 11010, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-08",
+    "language": "es",
+    "workload": "code",
+    "request": "Al imprimir las direcciones de entrega me sobran comas cuando falta algún dato. ¿Puedes arreglar esta función? Recibe en x un arreglo de cadenas, una por línea de la dirección. Quita los espacios en blanco de los extremos de cada línea y descarta las que queden vacías. Une las demás con una coma y un espacio, respetando el orden, las repeticiones y los espacios interiores. Si no queda nada, devuelve una cadena vacía. No modifiques x. Responde solo con la función JavaScript solve(x) corregida, sin formato Markdown ni comentarios.\n\nfunction solve(x) {\n  return x.filter(Boolean).join(', ').trim();\n}",
+    "reference": "function solve(x) {\n  return x.map(linea => linea.trim()).filter(linea => linea.length > 0).join(', ');\n}",
+    "tests": [
+      { "input": [], "expected": "", "preserveInput": true },
+      { "input": ["", "  ", "\t"], "expected": "", "preserveInput": true },
+      { "input": ["  Plaza Mayor 5  "], "expected": "Plaza Mayor 5", "preserveInput": true },
+      { "input": ["Calle Sur 1", "   ", "Málaga"], "expected": "Calle Sur 1, Málaga", "preserveInput": true },
+      { "input": [" Av.  del Mar  ", "  4.º B", " Cádiz "], "expected": "Av.  del Mar, 4.º B, Cádiz", "preserveInput": true },
+      { "input": ["", "\t28001\t", "Madrid", "Madrid", ""], "expected": "28001, Madrid, Madrid", "preserveInput": true },
+      { "input": ["Camino del Río", "0", "  "], "expected": "Camino del Río, 0", "preserveInput": true },
+      { "input": ["  ", "El Pinar, bloque C ", "", "  Local 03  ", "\tOviedo"], "expected": "El Pinar, bloque C, Local 03, Oviedo", "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-09",
+    "language": "fr",
+    "workload": "code",
+    "request": "Combien de casques faut-il prévoir à la patinoire pour honorer toutes les réservations de la journée ? Chaque réservation porte sur un seul casque. Le tableau x contient des paires [début, fin] dans un ordre quelconque. Les horaires sont des minutes entières depuis minuit, avec début < fin. Un casque rendu à une minute donnée peut être prêté à nouveau dès cette même minute. Deux réservations identiques comptent bien pour deux personnes. Corrige solve(x) pour renvoyer le nombre minimal de casques nécessaires, ou 0 si le tableau est vide. Laisse x et ses paires inchangés. Renvoie uniquement la fonction JavaScript solve(x) corrigée, sans explication ni balises Markdown.\n\nfunction solve(x) {\n  const groupes = [];\n  for (const [debut, fin] of x.sort((a, b) => a[0] - b[0])) {\n    const i = groupes.findIndex(retour => retour < debut);\n    if (i < 0) groupes.push(fin);\n    else groupes[i] = fin;\n  }\n  return groupes.length;\n}",
+    "reference": "function solve(x) {\n  const changements = [];\n  for (const [debut, fin] of x) {\n    changements.push([debut, 1], [fin, -1]);\n  }\n  changements.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n  let enCours = 0;\n  let maximum = 0;\n  for (const [, variation] of changements) {\n    enCours += variation;\n    maximum = Math.max(maximum, enCours);\n  }\n  return maximum;\n}",
+    "tests": [
+      { "input": [], "expected": 0, "preserveInput": true },
+      { "input": [[630, 675]], "expected": 1, "preserveInput": true },
+      { "input": [[480, 510], [510, 570], [570, 600]], "expected": 1, "preserveInput": true },
+      { "input": [[1000, 1030], [870, 920], [950, 995]], "expected": 1, "preserveInput": true },
+      { "input": [[560, 605], [560, 605], [560, 605]], "expected": 3, "preserveInput": true },
+      { "input": [[740, 801], [700, 860], [800, 830], [801, 815]], "expected": 3, "preserveInput": true },
+      { "input": [[900, 960], [960, 985], [930, 960], [960, 1050]], "expected": 2, "preserveInput": true },
+      { "input": [[660, 720], [500, 920], [690, 800], [850, 990], [600, 750], [720, 790]], "expected": 4, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-10",
+    "language": "en",
+    "workload": "code",
+    "request": "Our sign maker lets people type several lines in one text box. A single | starts a new line and || prints a literal | on the current line. The preview gets runs of bars wrong. Read the string x from left to right, taking a pair whenever possible. For example, A|||B should give [\"A|\", \"B\"]. Return an array of lines, preserving spaces and empty lines at either end. Even an empty string gives one empty line. Please fix the JavaScript below and reply with only the corrected function solve(x), without fences or notes.\n\nfunction solve(x) {\n  return x.split('|').filter(line => line.length);\n}",
+    "reference": "function solve(x) {\n  const lines = [''];\n  for (let i = 0; i < x.length; i++) {\n    if (x[i] === '|' && x[i + 1] !== '|') {\n      lines.push('');\n    } else {\n      lines[lines.length - 1] += x[i];\n      if (x[i] === '|') i++;\n    }\n  }\n  return lines;\n}",
+    "tests": [
+      { "input": "", "expected": [""], "preserveInput": true },
+      { "input": " Café  ", "expected": [" Café  "], "preserveInput": true },
+      { "input": "|", "expected": ["", ""], "preserveInput": true },
+      { "input": "|OPEN|10 to 6|", "expected": ["", "OPEN", "10 to 6", ""], "preserveInput": true },
+      { "input": "east || west", "expected": ["east | west"], "preserveInput": true },
+      { "input": "Stop|||Go||Now", "expected": ["Stop|", "Go|Now"], "preserveInput": true },
+      { "input": "|||||", "expected": ["||", ""], "preserveInput": true },
+      { "input": "||1| |2||||3|☀", "expected": ["|1", " ", "2||3", "☀"], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-11",
+    "language": "es",
+    "workload": "code",
+    "request": "En el puesto de zumos vendemos botellas sueltas y cajas de seis. Los clientes se llevan siempre la combinación más barata que cubra su pedido, aunque les sobren botellas. Mi cálculo falla con algunos precios. Corrige solve(x) para que devuelva el coste mínimo en céntimos de comprar al menos x.cantidad botellas. La cantidad es un entero entre 0 y 100000. Los precios x.suelta por botella y x.caja por caja son enteros positivos en céntimos, de hasta 10000. Hay existencias de sobra y se pueden combinar ambos formatos. Deja x tal como está. Envíame únicamente la función solve(x) corregida en JavaScript, sin explicaciones ni Markdown.\n\nfunction solve(x) {\n  const cajas = Math.floor(x.cantidad / 6);\n  return cajas * x.caja + (x.cantidad % 6) * x.suelta;\n}",
+    "reference": "function solve(x) {\n  const grupos = Math.floor(x.cantidad / 6);\n  const resto = x.cantidad % 6;\n  return grupos * Math.min(x.caja, 6 * x.suelta) + Math.min(x.caja, resto * x.suelta);\n}",
+    "tests": [
+      { "input": { "cantidad": 0, "suelta": 130, "caja": 600 }, "expected": 0, "preserveInput": true },
+      { "input": { "cantidad": 2, "suelta": 125, "caja": 620 }, "expected": 250, "preserveInput": true },
+      { "input": { "cantidad": 5, "suelta": 130, "caja": 600 }, "expected": 600, "preserveInput": true },
+      { "input": { "cantidad": 12, "suelta": 95, "caja": 490 }, "expected": 980, "preserveInput": true },
+      { "input": { "cantidad": 14, "suelta": 120, "caja": 570 }, "expected": 1380, "preserveInput": true },
+      { "input": { "cantidad": 17, "suelta": 140, "caja": 699 }, "expected": 2097, "preserveInput": true },
+      { "input": { "cantidad": 19, "suelta": 75, "caja": 460 }, "expected": 1425, "preserveInput": true },
+      { "input": { "cantidad": 100000, "suelta": 100, "caja": 400 }, "expected": 6666800, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-12",
+    "language": "fr",
+    "workload": "code",
+    "request": "Sur l’ardoise du café, certains plats épuisés restent affichés. Peux-tu réparer solve(x) ? Le tableau x contient les mises à jour du jour, de la plus ancienne à la plus récente. Chaque objet a un champ plat (nom du plat) et un champ portions (entier positif ou nul). Ce nombre remplace le stock précédent du plat. Les noms sont sensibles à la casse. Renvoie un tableau des noms des plats dont il reste au moins une portion, chacun une seule fois, dans l’ordre de leur toute première apparition, même si on a refait le plein entre-temps. Ne modifie ni x ni ses objets. Donne seulement la fonction JavaScript solve(x) corrigée, sans Markdown ni commentaire.\n\nfunction solve(x) {\n  return x.filter(ligne => ligne.portions > 0).map(ligne => ligne.plat);\n}",
+    "reference": "function solve(x) {\n  const stock = new Map();\n  for (const { plat, portions } of x) stock.set(plat, portions);\n  const noms = [];\n  for (const [plat, portions] of stock) {\n    if (portions > 0) noms.push(plat);\n  }\n  return noms;\n}",
+    "tests": [
+      { "input": [], "expected": [], "preserveInput": true },
+      { "input": [{ "plat": "Flan", "portions": 0 }], "expected": [], "preserveInput": true },
+      { "input": [{ "plat": "Velouté", "portions": 1 }, { "plat": "Croque", "portions": 5 }], "expected": ["Velouté", "Croque"], "preserveInput": true },
+      { "input": [{ "plat": "Salade", "portions": 4 }, { "plat": "Salade", "portions": 0 }], "expected": [], "preserveInput": true },
+      { "input": [{ "plat": "Tarte", "portions": 6 }, { "plat": "Tarte", "portions": 3 }, { "plat": "Tarte", "portions": 1 }], "expected": ["Tarte"], "preserveInput": true },
+      { "input": [{ "plat": "Riz", "portions": 0 }, { "plat": "Soupe", "portions": 8 }, { "plat": "Riz", "portions": 3 }], "expected": ["Riz", "Soupe"], "preserveInput": true },
+      { "input": [{ "plat": "Quiche", "portions": 2 }, { "plat": "quiche", "portions": 4 }, { "plat": "Quiche", "portions": 0 }], "expected": ["quiche"], "preserveInput": true },
+      { "input": [{ "plat": "Omelette", "portions": 2 }, { "plat": "Gratin", "portions": 1 }, { "plat": "Omelette", "portions": 0 }, { "plat": "Pâtes", "portions": 5 }, { "plat": "Gratin", "portions": 0 }, { "plat": "Omelette", "portions": 6 }], "expected": ["Omelette", "Pâtes"], "preserveInput": true }
+    ]
+  }
+]

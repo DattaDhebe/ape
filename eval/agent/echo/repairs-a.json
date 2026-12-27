@@ -1,0 +1,104 @@
+[
+  {
+    "id": "code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "My photo editor mangles filenames that contain several dots. Fix solve(x) so it returns a name for each edited copy in the original order, including duplicates. Each item in x is a filename with no directory path. Insert the literal text -edit before the last dot if that dot has at least one character on each side. Otherwise append -edit to the full name. Keep all other characters exactly as they are and leave x unchanged. Send only the corrected JavaScript function solve(x), without Markdown or explanation.\n\nfunction solve(x) {\n  const names = [];\n  for (const name of x) {\n    const dot = name.indexOf('.');\n    names.push(name.slice(0, dot) + '-edit' + name.slice(dot));\n  }\n  return names;\n}",
+    "reference": "function solve(x) {\n  const names = [];\n  for (const name of x) {\n    const dot = name.lastIndexOf('.');\n    const cut = dot > 0 && dot < name.length - 1 ? dot : name.length;\n    names.push(name.slice(0, cut) + '-edit' + name.slice(cut));\n  }\n  return names;\n}",
+    "tests": [
+      {"input": [], "expected": [], "preserveInput": true},
+      {"input": ["IMG_043.JPG"], "expected": ["IMG_043-edit.JPG"], "preserveInput": true},
+      {"input": ["draft", "a"], "expected": ["draft-edit", "a-edit"], "preserveInput": true},
+      {"input": ["garden.v2.raw.jpg"], "expected": ["garden.v2.raw-edit.jpg"], "preserveInput": true},
+      {"input": [".cover", ".cover.png"], "expected": [".cover-edit", ".cover-edit.png"], "preserveInput": true},
+      {"input": ["proof.", "proof.jpg."], "expected": ["proof.-edit", "proof.jpg.-edit"], "preserveInput": true},
+      {"input": ["fête 3..tif", "雨.png"], "expected": ["fête 3.-edit.tif", "雨-edit.png"], "preserveInput": true},
+      {"input": ["x.gif", "x-edit.gif", "x.gif"], "expected": ["x-edit.gif", "x-edit-edit.gif", "x-edit.gif"], "preserveInput": true}
+    ]
+  },
+  {
+    "id": "code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "El temporizador de cocina marca cero cuando todavía queda una fracción de segundo. Corrige solve(x). El número entero x indica cuántos milisegundos faltan para que suene la alarma. Si es cero o negativo, devuelve la cadena \"00:00\". Si es positivo, redondea el tiempo hacia arriba al segundo entero más cercano y devuelve los minutos totales y los segundos separados por dos puntos. Usa al menos dos cifras para los minutos y exactamente dos para los segundos. No conviertas los minutos en horas. Responde solo con la función de JavaScript solve(x) corregida, sin bloques de código ni explicaciones.\n\nfunction solve(x) {\n  const total = Math.floor(x / 1000);\n  const minutos = Math.floor(total / 60) % 60;\n  return minutos + ':' + String(total % 60).padStart(2, '0');\n}",
+    "reference": "function solve(x) {\n  const total = Math.ceil(Math.max(0, x) / 1000);\n  const minutos = Math.floor(total / 60);\n  return String(minutos).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');\n}",
+    "tests": [
+      {"input": -1501, "expected": "00:00", "preserveInput": true},
+      {"input": 0, "expected": "00:00", "preserveInput": true},
+      {"input": 1, "expected": "00:01", "preserveInput": true},
+      {"input": 59000, "expected": "00:59", "preserveInput": true},
+      {"input": 59001, "expected": "01:00", "preserveInput": true},
+      {"input": 604999, "expected": "10:05", "preserveInput": true},
+      {"input": 3600000, "expected": "60:00", "preserveInput": true},
+      {"input": 7402001, "expected": "123:23", "preserveInput": true}
+    ]
+  },
+  {
+    "id": "code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "La caisse de mon café applique parfois la remise une tasse trop tôt. Peux-tu corriger solve(x) ? La carte de fidélité porte déjà x.tampons tampons, de 0 à 5. La commande contient x.cafes cafés, un nombre entier positif ou nul. Traite les cafés un par un. Si la carte a déjà cinq tampons au moment de servir un café, ce café est offert et la carte revient à zéro. Sinon, le client paie le café et reçoit un tampon. Une carte pleine en fin de commande reste pleine. Renvoie un objet {payants, tampons} avec le nombre de cafés facturés pour cette commande et le nombre final de tampons. Ne modifie pas x. Renvoie uniquement la fonction JavaScript solve(x) corrigée, sans balises Markdown ni explications.\n\nfunction solve(x) {\n  const total = x.tampons + x.cafes;\n  return {payants: x.cafes - Math.floor(total / 5), tampons: total % 5};\n}",
+    "reference": "function solve(x) {\n  const total = x.tampons + x.cafes;\n  const offerts = Math.floor(total / 6);\n  return {payants: x.cafes - offerts, tampons: total % 6};\n}",
+    "tests": [
+      {"input": {"tampons": 5, "cafes": 0}, "expected": {"payants": 0, "tampons": 5}, "preserveInput": true},
+      {"input": {"tampons": 1, "cafes": 2}, "expected": {"payants": 2, "tampons": 3}, "preserveInput": true},
+      {"input": {"tampons": 0, "cafes": 5}, "expected": {"payants": 5, "tampons": 5}, "preserveInput": true},
+      {"input": {"tampons": 5, "cafes": 1}, "expected": {"payants": 0, "tampons": 0}, "preserveInput": true},
+      {"input": {"tampons": 4, "cafes": 3}, "expected": {"payants": 2, "tampons": 1}, "preserveInput": true},
+      {"input": {"tampons": 0, "cafes": 12}, "expected": {"payants": 10, "tampons": 0}, "preserveInput": true},
+      {"input": {"tampons": 2, "cafes": 15}, "expected": {"payants": 13, "tampons": 5}, "preserveInput": true},
+      {"input": {"tampons": 5, "cafes": 16}, "expected": {"payants": 13, "tampons": 3}, "preserveInput": true}
+    ]
+  },
+  {
+    "id": "code-04",
+    "language": "en",
+    "workload": "code",
+    "request": "Our cinema kiosk keeps putting groups at the far end of the row. Please fix solve(x). The string x.row shows one row from left to right, with a dot for each free seat and X for each occupied seat. We need exactly x.size consecutive free seats, where x.size is a positive integer. Pick the block whose midpoint is closest to the midpoint of the whole row, including occupied seats. If two blocks tie, pick the one farther left. Return the number of the first seat in the block, counting from 1 on the left, or null if no block fits. Leave x unchanged. Reply with just the corrected JavaScript function solve(x), no explanation or code fences.\n\nfunction solve(x) {\n  const start = x.row.indexOf('.'.repeat(x.size));\n  return start + 1;\n}",
+    "reference": "function solve(x) {\n  let run = 0;\n  let best = null;\n  let distance = Infinity;\n  for (let i = 0; i < x.row.length; i++) {\n    run = x.row[i] === '.' ? run + 1 : 0;\n    if (run < x.size) continue;\n    const start = i - x.size + 1;\n    const d = Math.abs(start + i - (x.row.length - 1));\n    if (d < distance) {\n      best = start + 1;\n      distance = d;\n    }\n  }\n  return best;\n}",
+    "tests": [
+      {"input": {"row": "", "size": 1}, "expected": null, "preserveInput": true},
+      {"input": {"row": "...", "size": 4}, "expected": null, "preserveInput": true},
+      {"input": {"row": "..X..X..", "size": 3}, "expected": null, "preserveInput": true},
+      {"input": {"row": "....", "size": 4}, "expected": 1, "preserveInput": true},
+      {"input": {"row": ".......", "size": 3}, "expected": 3, "preserveInput": true},
+      {"input": {"row": ".....", "size": 2}, "expected": 2, "preserveInput": true},
+      {"input": {"row": "...XXX...", "size": 2}, "expected": 2, "preserveInput": true},
+      {"input": {"row": "..XX...X", "size": 2}, "expected": 5, "preserveInput": true}
+    ]
+  },
+  {
+    "id": "code-05",
+    "language": "es",
+    "workload": "code",
+    "request": "En la biblioteca vecinal, el lector a veces registra el mismo préstamo dos veces. Arregla solve(x) para saber qué ejemplares siguen prestados. Al principio todos están en la biblioteca. El array x contiene movimientos en orden cronológico. Cada movimiento es un par [acción, código]. La acción es \"sale\" o \"vuelve\" y el código es una cadena que distingue mayúsculas de minúsculas. Ignora las salidas de ejemplares que ya están prestados y las devoluciones de ejemplares que están en la biblioteca. Devuelve un array con los códigos de los préstamos vigentes en el orden en que comenzaron, del más antiguo al más reciente. Si un libro vuelve a salir tras una devolución, cuenta como un préstamo nuevo. No cambies x ni sus pares. Entrega únicamente la función de JavaScript solve(x) corregida, sin Markdown ni comentarios.\n\nfunction solve(x) {\n  const fuera = [];\n  for (const [accion, codigo] of x) {\n    if (accion === 'sale') fuera.push(codigo);\n    else fuera.splice(fuera.indexOf(codigo), 1);\n  }\n  return fuera;\n}",
+    "reference": "function solve(x) {\n  const fuera = new Set();\n  for (const [accion, codigo] of x) {\n    if (accion === 'sale') fuera.add(codigo);\n    else fuera.delete(codigo);\n  }\n  return Array.from(fuera);\n}",
+    "tests": [
+      {"input": [], "expected": [], "preserveInput": true},
+      {"input": [["sale", "Z8"], ["sale", "A1"]], "expected": ["Z8", "A1"], "preserveInput": true},
+      {"input": [["sale", "K"], ["sale", "K"], ["vuelve", "K"]], "expected": [], "preserveInput": true},
+      {"input": [["sale", "C"], ["sale", "B"], ["sale", "C"]], "expected": ["C", "B"], "preserveInput": true},
+      {"input": [["vuelve", "P"], ["sale", "L"], ["vuelve", "N"]], "expected": ["L"], "preserveInput": true},
+      {"input": [["sale", "2"], ["sale", "10"], ["vuelve", "2"], ["sale", "2"]], "expected": ["10", "2"], "preserveInput": true},
+      {"input": [["sale", "a"], ["sale", "A"], ["vuelve", "a"], ["vuelve", "a"]], "expected": ["A"], "preserveInput": true},
+      {"input": [["sale", "R"], ["sale", "S"], ["sale", "T"], ["vuelve", "S"], ["sale", "S"], ["vuelve", "R"], ["sale", "T"]], "expected": ["T", "S"], "preserveInput": true}
+    ]
+  },
+  {
+    "id": "code-06",
+    "language": "fr",
+    "workload": "code",
+    "request": "Mon carnet de jardinage regroupe des jours de pluie séparés par une panne du capteur. Corrige solve(x). Le tableau x donne, dans l’ordre des jours, la quantité de pluie en millimètres entiers. La valeur null indique une mesure manquante. Chaque série de jours consécutifs avec une quantité strictement positive forme un épisode de pluie. Un zéro ou une mesure manquante interrompt l’épisode. Renvoie la liste des épisodes dans l’ordre, chacun sous la forme [premier jour, dernier jour, cumul en millimètres]. Les jours sont numérotés à partir de 1 et les deux bornes sont incluses. Garde aussi les épisodes d’un seul jour et celui qui se poursuit jusqu’à la fin du tableau. Ne modifie pas x. Donne uniquement la fonction JavaScript solve(x) corrigée, sans explication ni mise en forme Markdown.\n\nfunction solve(x) {\n  const episodes = [];\n  let debut = 0;\n  let cumul = 0;\n  for (let i = 0; i < x.length; i++) {\n    if (x[i] === null) continue;\n    if (x[i] > 0) {\n      if (!cumul) debut = i + 1;\n      cumul += x[i];\n    } else if (cumul) {\n      episodes.push([debut, i, cumul]);\n      cumul = 0;\n    }\n  }\n  return episodes;\n}",
+    "reference": "function solve(x) {\n  const episodes = [];\n  let debut = 0;\n  let cumul = 0;\n  for (let i = 0; i <= x.length; i++) {\n    if (i < x.length && x[i] > 0) {\n      if (!cumul) debut = i + 1;\n      cumul += x[i];\n    } else if (cumul) {\n      episodes.push([debut, i, cumul]);\n      cumul = 0;\n    }\n  }\n  return episodes;\n}",
+    "tests": [
+      {"input": [], "expected": [], "preserveInput": true},
+      {"input": [null, 0, 0, null], "expected": [], "preserveInput": true},
+      {"input": [7], "expected": [[1, 1, 7]], "preserveInput": true},
+      {"input": [2, 3, 8, 1], "expected": [[1, 4, 14]], "preserveInput": true},
+      {"input": [0, 4, 0, 2, 5, 0], "expected": [[2, 2, 4], [4, 5, 7]], "preserveInput": true},
+      {"input": [3, null, 3, 0], "expected": [[1, 1, 3], [3, 3, 3]], "preserveInput": true},
+      {"input": [null, 9, 2, null, null], "expected": [[2, 3, 11]], "preserveInput": true},
+      {"input": [1, 0, null, 2, 2, null, 6, 0, 1, 3], "expected": [[1, 1, 1], [4, 5, 4], [7, 7, 6], [9, 10, 4]], "preserveInput": true}
+    ]
+  }
+]
