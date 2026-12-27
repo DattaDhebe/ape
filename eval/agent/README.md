@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Verifying code after a save
+
+[Compare 112 sessions in three languages](https://dattadhebe.github.io/ape/reporter/aftersave.html) with local Qwen3 4B Instruct. Codex delivered 5 of 28 tasks correctly, up from 0, while producing three fewer working repairs. Claude Code went from 5 to 12 correct deliveries but confirmed an incorrect fix twice. The [full study](aftersave/README.md) separates working files, completed requests, usage and estimated cost per success.
+
 ## Fixed answer formats in six languages
 
 [Compare 480 new sessions](https://dattadhebe.github.io/ape/languages/constraints.html) with identical prompts on local Qwen3 4B Instruct. Constraining output to labels or IDs reduced estimated cost per correct answer by 23.2% in Codex and 6.7% in Claude Code. Some tasks lost correct answers. The [study and public measurements](constrained/README.md) include both pricing assumptions and all failures.

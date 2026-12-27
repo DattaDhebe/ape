@@ -1,0 +1,43 @@
+.legend,.legend span{display:flex;align-items:center;gap:7px}
+.legend{gap:16px;font-size:14px}
+.legend span:before{content:"";width:12px;height:12px;border-radius:3px;background:#727994}
+.legend span+span:before{background:var(--purple)}
+.filters{margin:18px 0 12px}
+.filters label{flex:1 1 140px}
+.filters label:first-child{flex:2 1 210px}
+.filters select{min-height:44px}
+#comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:20px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#comparison article{min-width:0}
+#comparison h3{font-size:20px;margin:0}
+.headline{margin-top:6px;min-height:45px;color:var(--ink)}
+.headline strong{display:block;color:var(--purple);font-size:18px}
+.headline .higher{color:#9b3a26}
+.metric{border-top:1px solid var(--line);padding:10px 0;margin-top:6px}
+.metric h4{font-size:14px;margin:0 0 8px}
+.track{display:grid;grid-template-columns:48px 1fr 106px;gap:10px;align-items:center}
+.track b{text-align:right;font-weight:600}
+.track+.track{margin-top:4px}
+.track progress{margin:0;min-width:0}
+.track+.track progress{--fill:var(--purple)}
+.unavailable{visibility:hidden}
+#comparison .pairs{margin-top:8px;background:#f3f0ff;color:#372488;padding:10px 12px;border-radius:10px}
+#comparison details{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+#comparison summary{cursor:pointer;color:var(--purple);font-weight:650}
+#comparison table{font-size:13px;margin-top:10px}
+#comparison td{white-space:nowrap}
+#method li{font-size:15px;margin-top:9px}
+#method ol{padding-left:20px}
+@media(max-width:760px){
+  #comparison{grid-template-columns:minmax(0,1fr)}
+  #comparison article+article{border-top:2px solid var(--line);padding-top:18px}
+  .filters label:first-child{flex-basis:100%}
+  .headline{min-height:0}
+}
+@media(max-width:480px){
+  .panel{padding:14px 10px}
+  .filters label{flex-basis:100%}
+  #comparison table{font-size:12px}
+  #comparison th,#comparison td{padding:7px 2px}
+  #comparison th{overflow-wrap:anywhere}
+  .track{gap:6px}
+}

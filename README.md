@@ -38,12 +38,29 @@ In another terminal, run [APE’s local launcher](examples/savings.md#try-a-repe
 | Recorded example · two local sessions | Latest session | This week | This month |
 |---|---:|---:|---:|
 | Calls skipped by reusing an approved answer | 1 | 2 | 2 |
+| Tokens used | 1,671 | 7,118 | 7,118 |
+| Estimated spend | $0.001677 | $0.007130 | $0.007130 |
 | Estimated tokens saved | **1,671** | **7,118** | **7,118** |
 | Estimated cost avoided | **$0.001677** | **$0.007130** | **$0.007130** |
 
-Both clients answered a short question and reused the approved answer once on the same day. APE estimates the skipped cost from the original call. It shows provider cache discounts separately and leaves savings unpriced without a matching call. [How the estimates work](examples/savings.md#what-the-numbers-mean)
+Each client generated one answer and reused it once. That’s why the **estimated savings match the recorded usage** here. Both sessions ran on the same day, so the week and month overlap. APE prices each skip using the original call and shows provider cache discounts separately. [How the estimates work](examples/savings.md#what-the-numbers-mean)
 
 ## Agent benchmark
+
+### Code repairs in three languages
+
+[Explore the 112-session comparison](https://dattadhebe.github.io/ape/reporter/aftersave.html) · [See the grading and failures](eval/agent/aftersave/README.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/aftersave.csv)
+
+We tested whether APE could return test results immediately after a verified save. Both clients used local Qwen3 4B Instruct on repairs, extraction, classification and writing in English, French and Spanish. The figures below use example token rates.
+
+| Before → after | Correct first try | Tokens | Estimated spend | Cost per success | Savings per success |
+|---|---:|---:|---:|---:|---:|
+| Codex | 0/28 → 5/28 | 607,967 → 574,531 | $0.150359 → $0.143593 | No passes → $0.028719 | Undefined |
+| Claude Code | 5/28 → 12/28 | 299,030 → 232,934 | $0.169210 → $0.144994 | $0.033842 → $0.012083 | 64.3% |
+
+**Why this stays off by default** · Codex used 5.5% fewer tokens but produced three fewer working files. Its baseline had no fully correct deliveries, so percentage savings are undefined. Claude Code used 22.1% fewer tokens but confirmed an incorrect fix twice. Neither client met the full accuracy and savings requirements.
+
+### Fixed answer formats in six languages
 
 **Estimated cost per correct answer fell 23.2% in Codex and 6.7% in Claude Code.** Total tokens fell by less than 0.5% on each client. Both got more answers right on the first try.
 

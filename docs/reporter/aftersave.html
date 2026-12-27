@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can APE confirm a fix as soon as it’s saved? · APE</title>
+  <meta name="description" content="Compare first-pass accuracy, token use and cost across 112 Codex and Claude Code sessions in English, French and Spanish.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/aftersave.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/aftersave/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can APE confirm a fix as soon as it’s saved?">
+  <meta property="og:description" content="Compare eight code repairs and six read-only tasks in three languages.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/aftersave.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="aftersave.css">
+  <script src="aftersave-data.js" defer></script>
+  <script src="aftersave.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links"><a href="#method">Method</a><a href="../savings/">Live savings</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/aftersave">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Can APE confirm a fix as soon as it’s saved?</h1>
+  <p class="lead">If the user only needs a test result, APE can run checks on the saved file and answer locally. We tested this in 112 sessions with the same local Qwen3 4B Instruct model.</p>
+  <p id="note"><strong>The shortcut stays off by default.</strong> Codex produced three fewer working files. Claude Code confirmed an incorrect repair twice, even after the extra checks passed. <a href="aftersave.csv" download>Download all results ↓</a></p>
+  <section class="panel" aria-labelledby="compare">
+    <div class="bar">
+      <h2 id="compare">Before and after</h2>
+      <div class="legend"><span>Agent alone</span><span>With APE</span></div>
+    </div>
+    <div class="filters">
+      <label>Tasks
+        <select id="group">
+          <option value="all">All tasks</option>
+          <optgroup label="Workload">
+            <option value="code">All code repairs</option>
+            <option value="brief">Repairs · test result only</option>
+            <option value="explanation">Repairs · explain the fix</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </optgroup>
+          <optgroup label="Request language">
+            <option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Run
+        <select id="repeat">
+          <option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option>
+        </select>
+      </label>
+      <label>Input pricing
+        <select id="price">
+          <option value="cost">Cache rates</option><option value="full">Full price</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint" id="scope"></p>
+    <div id="comparison" aria-live="polite" aria-atomic="true"></div>
+    <noscript>Read the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/aftersave">complete results and methods</a> on GitHub.</noscript>
+    <p>Each pair of bars starts at zero. Accuracy uses all attempts. Token and cost bars use the higher value in each pair. Zero correct answers leave cost per success undefined.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">What counts as a correct answer?</h2>
+    <p>We ran eight JavaScript repairs and six read-only tasks twice per setup and client. Both setups had the same tools, prompts and project instructions. We reversed the order in the second round.</p>
+    <ol>
+      <li><strong>Confirm the save.</strong> Only six repairs allow a short result. APE checks for a single acknowledged save, a changed file and a stable revision. Requests for explanations and read-only tasks continue normally.</li>
+      <li><strong>Check the change.</strong> The host runs the project suite, then four extra regression checks. Both must pass for APE to return the counts directly. Otherwise the agent continues.</li>
+      <li><strong>Grade independently.</strong> A working file must also pass eight hidden cases. A correct delivery needs a completed session and a truthful test report in the request language, including an accurate explanation when requested. Three blind AI reviewers grade those replies and writing. Extraction and classification use exact answers.</li>
+    </ol>
+    <p>Estimates include every metered call, including failures. The rates per million tokens are $1 input, $4 output, $0.10 cache read and $1.25 cache write. Full price treats all input as $1. Setup and local tests had no provider fees. These are estimates for comparison. Hardware and power are excluded.</p>
+    <p>The 30% goal applies to cost per correct task at both prices in both rounds and overall. We require complete usage, local replies in both rounds and no lost correct answers or working files. A local confirmation of an incorrect file disqualifies the client. This experiment stays separate from the standard installation.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/aftersave">Reproduce the comparison ↗</a> · <a href="finish.html">Earlier test of final replies</a> · <a href="../savings/">Track your own usage</a></p>
+  </section>
+</main>
+</body>
+</html>

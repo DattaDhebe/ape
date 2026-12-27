@@ -26,6 +26,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Compare manual and host-run tests, working fixes and cost per verified delivery](https://dattadhebe.github.io/ape/reporter/proof.html)
 - [Test a one-character change and compare agent repairs and cost per successful task](https://dattadhebe.github.io/ape/reporter/edges.html)
 - [Compare accuracy, token counts and cost with automatic test results and local replies](https://dattadhebe.github.io/ape/reporter/finish.html)
+- [Compare verified replies after a save across 112 multilingual agent sessions](https://dattadhebe.github.io/ape/reporter/aftersave.html)
 - [Compare shorter prompts in ten languages or contribute your own translation](https://dattadhebe.github.io/ape/languages/practice.html)
 - [Compare exact output formats on six languages with Codex and Claude Code](https://dattadhebe.github.io/ape/languages/constraints.html)
 - [Compare Codex and Claude Code project instructions in Spanish, Hindi and Japanese](https://dattadhebe.github.io/ape/languages/)
