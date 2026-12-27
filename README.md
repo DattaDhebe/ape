@@ -15,7 +15,7 @@
 **[Test prompts in ten languages](https://dattadhebe.github.io/ape/languages/practice.html)** · [Join the global challenge](https://github.com/DattaDhebe/ape/issues/1) · [Run the multilingual examples](eval/global/README.md)<br>
 Bring a task in any language. Test whether a shorter instruction still handles every exception.
 
-[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe)
+[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe) · [Brave Rewards](https://github.com/DattaDhebe#brave-rewards)
 
 **The community-run [Claude Skills Registry](https://majiayu000.github.io/claude-skill-registry/?q=agent-prompt-engineer) published APE’s [`agent-prompt-engineer` skill](skills/agent-prompt-engineer/SKILL.md).**<br>
 [Maintainer’s confirmation · 26 Dec 2026](https://github.com/majiayu000/claude-skill-registry-core/issues/631#issuecomment-8095683047) · [Archived skill and MIT license](https://github.com/majiayu000/claude-skill-registry-data/tree/4583b86b710c326b55b9ba914c14c44e315d78e5/development/agent-prompt-engineer) · [Created by Datta Dhebe](https://github.com/DattaDhebe)
@@ -967,7 +967,7 @@ These are development examples from one model. The optimizer requires every cand
 
 ## Contribute
 
-**Sponsor APE** · [Monthly](https://github.com/sponsors/DattaDhebe) · [One-time](https://github.com/sponsors/DattaDhebe?frequency=one-time)
+**Sponsor APE** · [Monthly](https://github.com/sponsors/DattaDhebe) · [One-time](https://github.com/sponsors/DattaDhebe?frequency=one-time) · [Brave Rewards (BAT)](https://github.com/DattaDhebe#brave-rewards)
 
 Help fund [benchmarks](https://dattadhebe.github.io/ape/agents/) that track first-attempt accuracy, token usage and cost per correct result.
 
