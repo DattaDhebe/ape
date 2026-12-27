@@ -1,0 +1,146 @@
+[
+  {
+    "language": "ar",
+    "task": "classification",
+    "baseline": "ساعدني في توجيه تذكرة الدعم هذه إلى القسم المناسب. استخدم billing لمشكلة في خصم مبلغ أو استرداده، واستخدم shipping لمشكلة في التوصيل، واستخدم other لأي مسألة أخرى. تجاهل المشكلات التي ينفي العميل وجودها صراحةً. إذا انطبق التصنيفان billing و shipping معًا، فاختر billing. أعد التصنيف وحده بأحرف صغيرة.",
+    "candidate": "تجاهل ما ينفيه العميل. أعد فقط أول تصنيف ينطبق، بأحرف صغيرة، وفق هذا الترتيب. لمشكلة الخصم أو الاسترداد billing، ولمشكلة التوصيل shipping، وفيما عدا ذلك other.",
+    "cases": [
+      { "id": "parcel", "input": "المبلغ المخصوم صحيح، لكن طردي متأخر أسبوعًا عن موعده.", "expected": "shipping" },
+      { "id": "duplicate", "input": "تأخر طردي وخُصم المبلغ مني مرتين.", "expected": "billing" },
+      { "id": "colour", "input": "تم التوصيل دون مشكلة. كيف أبدّل الكوب الأزرق بآخر أخضر؟", "expected": "other" },
+      { "id": "refund", "input": "أعدت الحذاء الشهر الماضي. لماذا لم يصلني المبلغ المسترد بعد؟", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "ar",
+    "task": "extraction",
+    "baseline": "ابحث عن معرّف الطلب في هذه الرسالة. المعرّف الصحيح رمز مستقل يتكوّن من «ORD-» بأحرف كبيرة تليها أربعة أرقام بالضبط. إذا تكرر المعرّف نفسه، فاحسبه مرة واحدة فقط. إذا وجدت معرّفًا صحيحًا واحدًا بعد حذف التكرار، فأعد ذلك المعرّف وحده. إذا لم تجد أي معرّف صحيح أو وجدت أكثر من معرّف مختلف، فأعد NONE فقط.",
+    "candidate": "استخرج الرموز المستقلة المكوّنة من «ORD-» بأحرف كبيرة تليها أربعة أرقام بالضبط. بعد حذف التكرار، أعد الرمز الوحيد، أو NONE فقط إذا لم يوجد أي رمز أو وُجد أكثر من واحد.",
+    "cases": [
+      { "id": "tracking", "input": "رقم التتبع هو TRK-2156. رقم طلبي هو ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "يرجى التحقق من ORD-3710. يظهر على الإيصال أيضًا ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "هل يمكنكم شحن ORD-5301 و ORD-5302 معًا؟", "expected": "NONE" },
+      { "id": "missing", "input": "ليس لدي سوى رقم التتبع TRK-9001.", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "zh-Hans",
+    "task": "classification",
+    "baseline": "请帮我分派这张客服工单。扣款或退款问题用 billing，配送问题用 shipping，其他问题用 other。忽略客户明确表示不存在的问题。如果 billing 和 shipping 都适用，选择 billing。只返回小写标签。",
+    "candidate": "忽略客户已排除的问题。按顺序只返回首个匹配的小写标签。扣款或退款问题用 billing，配送问题用 shipping，其余用 other。",
+    "cases": [
+      { "id": "parcel", "input": "扣款金额没错，但我的包裹已经晚了一周。", "expected": "shipping" },
+      { "id": "duplicate", "input": "我的包裹晚了，还被扣了两次款。", "expected": "billing" },
+      { "id": "colour", "input": "配送没问题。怎么把蓝色的马克杯换成绿色的？", "expected": "other" },
+      { "id": "refund", "input": "我上个月就把鞋退了。为什么退款还没到账？", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "zh-Hans",
+    "task": "extraction",
+    "baseline": "请在这条消息中查找订单号。有效的订单号是一段独立的代码，由大写的 ORD- 加上恰好四位数字组成。同一个订单号出现多次只算一次。如果去重后恰好有一个有效订单号，只返回该订单号。如果没有有效订单号或有多个不同的有效订单号，只返回 NONE。",
+    "candidate": "提取由大写 ORD- 和恰好四位数字组成的独立代码。去重后若只有一个代码，只返回该代码，否则只返回 NONE。",
+    "cases": [
+      { "id": "tracking", "input": "物流单号是 TRK-2156。我的订单号是 ORD-0042。", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "请查一下 ORD-3710。收据上写的也是 ORD-3710。", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "可以把 ORD-5301 和 ORD-5302 一起发货吗？", "expected": "NONE" },
+      { "id": "missing", "input": "我只有物流单号 TRK-9001。", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "sw",
+    "task": "classification",
+    "baseline": "Nisaidie kuelekeza ombi hili la msaada kwenye idara inayofaa. Tumia billing kwa tatizo la kutozwa au kurejeshewa pesa, shipping kwa tatizo la kufikishiwa mzigo na other kwa jambo lingine lolote. Puuza matatizo ambayo mteja amesema wazi kuwa hayapo. Ikiwa billing na shipping zote zinafaa, chagua billing. Rudisha lebo pekee kwa herufi ndogo.",
+    "candidate": "Puuza matatizo ambayo mteja amesema hayapo. Rudisha lebo ya kwanza inayofaa pekee kwa herufi ndogo, kwa mpangilio huu. Tatizo la kutozwa au kurejeshewa pesa → billing. Tatizo la kufikishiwa mzigo → shipping. Mengine → other.",
+    "cases": [
+      { "id": "parcel", "input": "Kiasi nilichotozwa ni sahihi, lakini kifurushi changu kimechelewa kwa wiki moja.", "expected": "shipping" },
+      { "id": "duplicate", "input": "Kifurushi changu kimechelewa na nimetozwa mara mbili.", "expected": "billing" },
+      { "id": "colour", "input": "Nilipokea mzigo bila tatizo. Ninawezaje kubadilisha kikombe cha buluu nipate cha kijani?", "expected": "other" },
+      { "id": "refund", "input": "Nilirudisha viatu mwezi uliopita. Kwa nini bado sijarejeshewa pesa zangu?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "sw",
+    "task": "extraction",
+    "baseline": "Tafuta nambari ya oda katika ujumbe huu. Nambari halali ya oda ni msimbo unaojitegemea unaoundwa na ORD- kwa herufi kubwa ikifuatiwa na tarakimu nne kamili. Ikiwa nambari ileile imetajwa zaidi ya mara moja, ihesabu mara moja tu. Ikiwa kuna nambari moja tu halali baada ya kuondoa marudio, rudisha nambari hiyo pekee. Ikiwa hakuna au kuna zaidi ya nambari moja tofauti, rudisha NONE pekee.",
+    "candidate": "Tafuta misimbo inayojitegemea yenye ORD- kwa herufi kubwa ikifuatiwa na tarakimu nne kamili. Ondoa marudio. Rudisha msimbo pekee uliobaki au NONE tu ikiwa hakuna msimbo au kuna zaidi ya mmoja.",
+    "cases": [
+      { "id": "tracking", "input": "Nambari ya kufuatilia mzigo ni TRK-2156. Nambari ya oda yangu ni ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Tafadhali angalia ORD-3710. Risiti pia inaonyesha ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "Mnaweza kutuma ORD-5301 na ORD-5302 pamoja?", "expected": "NONE" },
+      { "id": "missing", "input": "Nina nambari ya kufuatilia mzigo tu, TRK-9001.", "expected": "NONE" }
+    ]
+  },
+{
+    "language": "fr",
+    "task": "classification",
+    "baseline": "Aidez-moi à orienter cette demande d’assistance. Choisissez billing pour un problème de facturation ou de remboursement, shipping pour un problème de livraison et other dans les autres cas. Ignorez les problèmes que le client exclut explicitement. Si billing et shipping s’appliquent tous les deux, choisissez billing. Renvoyez uniquement l’étiquette en minuscules.",
+    "candidate": "Ignorez les problèmes que le client exclut. Renvoyez uniquement la première étiquette qui convient, en minuscules, dans cet ordre. Problème de facturation ou de remboursement → billing. Problème de livraison → shipping. Sinon → other.",
+    "cases": [
+      { "id": "parcel", "input": "Le montant facturé est correct, mais mon colis a une semaine de retard.", "expected": "shipping" },
+      { "id": "duplicate", "input": "Mon colis est en retard et on m’a facturé deux fois la même commande.", "expected": "billing" },
+      { "id": "colour", "input": "La livraison s’est bien passée. Comment échanger la tasse bleue contre une verte ?", "expected": "other" },
+      { "id": "refund", "input": "J’ai renvoyé les chaussures le mois dernier. Pourquoi n’ai-je toujours pas reçu mon remboursement ?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "fr",
+    "task": "extraction",
+    "baseline": "Trouvez le numéro de commande dans ce message. Un numéro valide est un code isolé formé du préfixe ORD- en majuscules suivi d’exactement quatre chiffres. Si le même numéro apparaît plusieurs fois, ne le comptez qu’une fois. S’il y a un seul numéro valide distinct, renvoyez uniquement ce numéro. S’il n’y en a aucun ou s’il y en a plusieurs, renvoyez uniquement NONE.",
+    "candidate": "Relevez les codes isolés où le préfixe ORD- en majuscules est suivi d’exactement quatre chiffres. Après dédoublonnage, renvoyez uniquement le code s’il en reste un seul, sinon NONE.",
+    "cases": [
+      { "id": "tracking", "input": "Le numéro de suivi est TRK-2156. Mon numéro de commande est ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Merci de vérifier ORD-3710. Le reçu indique aussi ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "Pouvez-vous expédier ORD-5301 et ORD-5302 ensemble ?", "expected": "NONE" },
+      { "id": "missing", "input": "Je n’ai que le numéro de suivi TRK-9001.", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "pt-BR",
+    "task": "classification",
+    "baseline": "Ajude-me a encaminhar este chamado de suporte. Use billing para problemas com cobranças ou reembolsos, shipping para problemas com a entrega e other para os demais casos. Ignore os problemas que o cliente descarta explicitamente. Se tanto billing quanto shipping se aplicarem, escolha billing. Retorne apenas o rótulo em letras minúsculas.",
+    "candidate": "Ignore os problemas que o cliente descarta. Retorne apenas o primeiro rótulo aplicável, em minúsculas, nesta ordem. Problema com cobrança ou reembolso → billing. Problema na entrega → shipping. Caso contrário → other.",
+    "cases": [
+      { "id": "parcel", "input": "A cobrança está correta, mas minha encomenda está uma semana atrasada.", "expected": "shipping" },
+      { "id": "duplicate", "input": "Minha encomenda está atrasada e me cobraram duas vezes.", "expected": "billing" },
+      { "id": "colour", "input": "Deu tudo certo com a entrega. Como faço para trocar a caneca azul por uma verde?", "expected": "other" },
+      { "id": "refund", "input": "Devolvi os sapatos no mês passado. Por que ainda não recebi o reembolso?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "pt-BR",
+    "task": "extraction",
+    "baseline": "Encontre o código do pedido nesta mensagem. Um código válido aparece isolado e consiste no prefixo ORD- em maiúsculas seguido de exatamente quatro dígitos. Se o mesmo código aparecer várias vezes, conte-o apenas uma vez. Se houver exatamente um código válido distinto, retorne apenas esse código. Se não houver nenhum ou houver mais de um, retorne apenas NONE.",
+    "candidate": "Extraia os códigos isolados com o prefixo ORD- em maiúsculas seguido de exatamente quatro dígitos. Retorne apenas o único código distinto ou NONE se houver zero ou mais de um.",
+    "cases": [
+      { "id": "tracking", "input": "O código de rastreamento é TRK-2156. Meu pedido é ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Por favor, verifique ORD-3710. No recibo também consta ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "Vocês podem enviar ORD-5301 e ORD-5302 juntos?", "expected": "NONE" },
+      { "id": "missing", "input": "Só tenho o código de rastreamento TRK-9001.", "expected": "NONE" }
+    ]
+  },
+  {
+    "language": "de",
+    "task": "classification",
+    "baseline": "Hilf mir, diese Supportanfrage an die richtige Stelle weiterzuleiten. Wähle billing bei Problemen mit einer Abbuchung oder Rückerstattung, shipping bei Lieferproblemen und other in allen anderen Fällen. Ignoriere Probleme, die der Kunde ausdrücklich ausschließt. Wenn sowohl billing als auch shipping zutreffen, wähle billing. Gib nur die Bezeichnung in Kleinbuchstaben aus.",
+    "candidate": "Ignoriere Probleme, die der Kunde ausschließt. Gib nur die erste passende Bezeichnung in Kleinbuchstaben aus. Problem mit Abbuchung oder Rückerstattung → billing. Lieferproblem → shipping. Sonst → other.",
+    "cases": [
+      { "id": "parcel", "input": "Der abgebuchte Betrag stimmt, aber mein Paket ist eine Woche überfällig.", "expected": "shipping" },
+      { "id": "duplicate", "input": "Mein Paket verspätet sich und der Betrag wurde zweimal abgebucht.", "expected": "billing" },
+      { "id": "colour", "input": "Die Lieferung hat gut geklappt. Wie kann ich die blaue Tasse gegen eine grüne umtauschen?", "expected": "other" },
+      { "id": "refund", "input": "Ich habe die Schuhe letzten Monat zurückgeschickt. Warum habe ich meine Rückerstattung noch nicht erhalten?", "expected": "billing" }
+    ]
+  },
+  {
+    "language": "de",
+    "task": "extraction",
+    "baseline": "Finde die Bestellnummer in dieser Nachricht. Eine gültige Bestellnummer ist ein freistehender Code aus dem großgeschriebenen Präfix ORD- und genau vier anschließenden Ziffern. Zähle dieselbe Nummer auch bei mehrfacher Nennung nur einmal. Bleibt genau eine gültige Bestellnummer übrig, gib nur diese aus. Gibt es keine oder mehrere verschiedene, gib nur NONE aus.",
+    "candidate": "Erfasse freistehende Codes mit dem großgeschriebenen Präfix ORD- und genau vier anschließenden Ziffern. Zähle jeden Code einmal. Gib nur den einzigen Code aus, bei keinem oder mehreren nur NONE.",
+    "cases": [
+      { "id": "tracking", "input": "Die Sendungsnummer ist TRK-2156. Meine Bestellnummer ist ORD-0042.", "expected": "ORD-0042" },
+      { "id": "repeat", "input": "Bitte prüfen Sie ORD-3710. Auf dem Beleg steht ebenfalls ORD-3710.", "expected": "ORD-3710" },
+      { "id": "multiple", "input": "Können Sie ORD-5301 und ORD-5302 zusammen verschicken?", "expected": "NONE" },
+      { "id": "missing", "input": "Ich habe nur die Sendungsnummer TRK-9001.", "expected": "NONE" }
+    ]
+  }
+]
