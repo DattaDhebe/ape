@@ -1,8 +1,43 @@
 # Can a shorter prompt keep the same meaning in your language?
 
+**[Compare ten languages and add yours](https://dattadhebe.github.io/ape/languages/practice.html)** · [Six-language extension](INTERNATIONAL.md) · [Agent study](../agent/languages/README.md)
+
 [Join the challenge](https://github.com/DattaDhebe/ape/issues/1) · [Read the examples](practice.json) · [Check the protocol](PLAN.md) · [Contribute](../../CONTRIBUTING.md)
 
 Anyone can contribute in any language, from anywhere, year-round. Start with one example or a review. The project welcomes translators, developers, researchers, teachers and open-source groups. No event registration, paid API or model is needed to start.
+
+## Ten languages, two local models
+
+[English](https://dattadhebe.github.io/ape/languages/practice.html?lang=en) · [العربية](https://dattadhebe.github.io/ape/languages/practice.html?lang=ar) · [简体中文](https://dattadhebe.github.io/ape/languages/practice.html?lang=zh-Hans) · [Français](https://dattadhebe.github.io/ape/languages/practice.html?lang=fr) · [Deutsch](https://dattadhebe.github.io/ape/languages/practice.html?lang=de) · [हिन्दी](https://dattadhebe.github.io/ape/languages/practice.html?lang=hi) · [日本語](https://dattadhebe.github.io/ape/languages/practice.html?lang=ja) · [Português do Brasil](https://dattadhebe.github.io/ape/languages/practice.html?lang=pt-BR) · [Español](https://dattadhebe.github.io/ape/languages/practice.html?lang=es) · [Kiswahili](https://dattadhebe.github.io/ape/languages/practice.html?lang=sw)
+
+[Choose your language](https://dattadhebe.github.io/ape/languages/practice.html) or [add a translation](https://dattadhebe.github.io/ape/languages/practice.html#translate). The editor pairs your translated instructions and messages with the English originals, preserves the answer key and checks repeated order codes. Download the JSON to run offline. You can submit a review in your own language.
+
+**German and French illustrate why the model matters.** Short instructions raised the number of German tasks passed on both models. In French, Qwen2.5 Coder improved from 8 to 12 passes and Qwen3 fell from 14 to 6. In Kiswahili, Qwen3 had zero correct replies on either instruction. The exact answers and failed cases are useful starting points for contributors.
+
+Each cell shows **passes out of 16 · previous passes lost · total tokens · change in estimated cost per success**. Arrows go from original to short. A minus sign means cheaper. A dash marks zero successes. Each language has eight distinct messages tested twice.
+
+| Language | Qwen2.5 Coder 7B | Qwen3 4B Instruct |
+|---|---:|---:|
+| English | 14 → 12 · 4 · 1,476 → 1,026 · −17.0% | 14 → 14 · 0 · 1,512 → 1,050 · −29.2% |
+| Spanish | 12 → 12 · 2 · 1,892 → 1,450 · −22.7% | 12 → 10 · 2 · 2,289 → 1,934 · +15.9% |
+| Hindi | 6 → 10 · 0 · 5,706 → 3,806 · −59.4% | 12 → 6 · 6 · 6,176 → 4,784 · +103.1% |
+| Japanese | 14 → 14 · 0 · 1,960 → 1,392 · −26.8% | 10 → 8 · 2 · 2,433 → 2,337 · +66.2% |
+| Arabic | 12 → 14 · 0 · 2,462 → 1,556 · −44.6% | 10 → 6 · 4 · 3,116 → 2,544 · +79.3% |
+| Simplified Chinese | 8 → 14 · 0 · 1,502 → 1,028 · −59.9% | 14 → 10 · 4 · 1,623 → 1,422 · +77.9% |
+| Kiswahili | 4 → 2 · 2 · 3,796 → 2,647 · +47.0% | 0 → 0 · 0 · 4,514 → 3,990 · — |
+| French | 8 → 12 · 0 · 2,146 → 1,568 · −50.7% | 14 → 6 · 8 · 2,260 → 2,453 · +340.6% |
+| Brazilian Portuguese | 12 → 14 · 0 · 2,006 → 1,484 · −35.9% | 14 → 14 · 0 · 2,092 → 1,494 · −33.8% |
+| German | 10 → 12 · 0 · 2,192 → 1,486 · −42.5% | 8 → 12 · 0 · 2,552 → 1,700 · −56.4% |
+
+The [first four languages](PLAN.md) used 256 model calls. A [separate extension](INTERNATIONAL.md) added 384 calls under the same settings. The two models kept their original digests. These are public prompt examples with shared labels. They cannot establish a language ranking or predict a coding agent's cost. We priced all input at $1 and output at $4 per million tokens, with no provider invoice.
+
+Recalculate the six-language extension from the public results with the command below.
+
+```sh
+node eval/global/report.mjs --cases eval/global/international.json eval/global/international-coder.json eval/global/international-qwen3.json --rounds
+```
+
+## Original four-language starter set
 
 - **Español** · [Revisa un ejemplo](practice.json#L26-L49) y comenta en tu idioma si la versión corta cambia el sentido.
 - **हिन्दी** · [एक उदाहरण देखें](practice.json#L50-L73) और अपनी भाषा में बताएं कि छोटे निर्देश से अर्थ बदलता है या नहीं।
@@ -97,5 +132,7 @@ Use a new output filename for each run. Add `--json` to the report for numeric a
 ## Extend the benchmark
 
 The wider challenge includes tested code repairs in any programming language and writing tasks graded against a blinded rubric. Use the [agent evaluation guide](../agent/README.md) for those workloads. This starter runner supports exact text answers only.
+
+**Try the [agent comparison](https://dattadhebe.github.io/ape/languages/).** See what happened when the project guide matched the language of each request. The [study](../agent/languages/README.md) compares three setups in Codex and Claude Code on one local model. A useful next contribution is to repeat it with a different model, new tasks or another language.
 
 For a full study, predeclare fresh held-out cases in three or more languages using at least two scripts. Include two or more distinct local models and report each one separately. Match the agent version, model, reasoning, tools, project contents and cache conditions across both sides. Keep user requirements fixed. Price setup, optimization, cache reads and writes, tools, retries and failures once each. Publish only reviewed, nonprivate evidence. Flag losses per task even when pooled accuracy rises. The [30% goal](../../GOAL.md) concerns correctly completed tasks. **A well-documented failure is a useful result.**

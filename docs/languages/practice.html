@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Test prompts in ten languages · APE</title>
+  <meta name="description" content="Try multilingual examples offline, compare two local models, and build an English and local language test set in your own language."
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/practice.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="practice.css">
+  <script src="practice-data.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#translate">Add a language</a><a href="./">Agent study</a><a href="https://github.com/DattaDhebe/ape/issues/1">Join on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does a shorter prompt still work in your language?</h1>
+  <p class="lead">Read the same task in ten languages. See where a shorter instruction changed the answer, then build a test in your own language. Everything on this page works offline.</p>
+  <section class="panel" aria-labelledby="try">
+    <div class="bar">
+      <h2 id="try">Explore the examples</h2>
+      <a href="#translate">My language is missing ↓</a>
+    </div>
+    <noscript><p>View the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/global">public examples and model results</a> or enable JavaScript to use the editor.</p></noscript>
+    <div class="filters">
+      <label>Language<select id="language"></select></label>
+      <label>Task<select id="task">
+        <option value="classification">Route a support ticket</option>
+        <option value="extraction">Find an order ID</option>
+      </select></label>
+      <label>Round<select id="round">
+        <option value="0">Both orders</option>
+        <option value="1">Original first</option>
+        <option value="2">Short first</option>
+      </select></label>
+    </div>
+    <div class="guides">
+      <div><h3>Original</h3><p id="long" dir="auto"></p></div>
+      <div><h3>Short</h3><p id="short" dir="auto"></p></div>
+    </div>
+    <div id="examples"></div>
+    <p id="caseHint">Answers are literal labels and IDs shared across languages. Each model received only the instruction and the message. Extra text and truncated replies fail.</p>
+  </section>
+  <section class="panel" aria-labelledby="measured">
+    <h2 id="measured">What changed on these four examples?</h2>
+    <p id="summary" role="status"></p>
+    <div id="models"></div>
+    <p>Each pair compares the original and shorter instructions on the same message. Lost and gained counts track individual changes. A repeated ID indicates a change in both rounds. Cost per success includes failed attempts. A dash means zero passes.</p>
+    <p>Both models ran locally without provider charges. We priced input at $1 and output at $4 per million tokens, without cache discounts. Each case got one attempt per instruction per round. The second round reversed both orders. These small examples test supplied prompts. See the <a href="./">agent study</a> for tool use and code repairs.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/global">Reproduce both comparisons ↗</a></p>
+  </section>
+  <section class="panel" aria-labelledby="translate">
+    <h2 id="translate">Add a translation in any language</h2>
+    <p>Pick a task above. Translate the two English instructions and four messages below. Leave machine labels and IDs unchanged. Keep negatives, exceptions and priorities intact. Please use invented examples only.</p>
+    <label class="languageTag">Language tag<input id="tag" maxlength="80" dir="ltr" placeholder="e.g. id, ko, ur or fr-CA" autocomplete="off" spellcheck="false"></label>
+    <div id="editor"></div>
+    <p>Your draft stays in this tab until you close or refresh it. The download includes English and your translation with the same answer key. Nothing is uploaded.</p>
+    <div class="actions">
+      <button id="export" type="button">Download paired examples</button>
+      <span id="message" role="status"></span>
+    </div>
+    <p>Save the download as <code>translation.local.json</code> in the APE repository. Validate it with Node.js 22 or 24. No model or account is needed.</p>
+    <div class="command"><code>node eval/global/run.mjs --cases translation.local.json</code></div>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/global#run-your-own-comparison">Run your own model ↗</a> · <a href="https://github.com/DattaDhebe/ape/issues/1">Share a language review ↗</a></p>
+  </section>
+</main>
+</body>
+</html>

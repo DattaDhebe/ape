@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Project instructions across languages
+
+[Compare Spanish, Hindi and Japanese](https://dattadhebe.github.io/ape/languages/) in [168 matched sessions](languages/README.md) using local Qwen3 4B Instruct. Translating the project guide preserved the two Spanish Codex passes but raised estimated cost per success by 52.3%. Claude Code lost a Spanish repair and a Japanese classification. Only Spanish completed both rounds. The [interruption report](languages/interruption.md) accounts for 34 unmatched starts. See the [ten-language practice set](../global/README.md) for direct prompt trials on two models.
+
 ## Delivering test counts without another model call
 
 [144 matched sessions](finish/README.md) separate automatic test evidence from direct delivery of approved counts. Claude Code delivered 7 → 12 correct tasks out of 24, used 11.5% fewer tokens and spent an estimated 47.2% less per success. One locally reported repair still failed independent tests. Codex delivered 0 → 7 and used 4.7% more tokens. Its baseline cost per success is undefined. [Try the stopping rule](https://dattadhebe.github.io/ape/reporter/finish.html#example), [compare three setups](https://dattadhebe.github.io/ape/reporter/finish.html#comparison) or [download the CSV](https://dattadhebe.github.io/ape/reporter/finish.csv).

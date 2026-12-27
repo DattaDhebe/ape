@@ -10,7 +10,7 @@
 
 **Turn rough requests into reusable prompts and test the code your agent writes.**
 
-**[Join the global prompt challenge](https://github.com/DattaDhebe/ape/issues/1)** · [Run the multilingual examples](eval/global/README.md)<br>
+**[Test prompts in ten languages](https://dattadhebe.github.io/ape/languages/practice.html)** · [Join the global challenge](https://github.com/DattaDhebe/ape/issues/1) · [Run the multilingual examples](eval/global/README.md)<br>
 Bring a task in any language. Test whether a shorter instruction still handles every exception.
 
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe)
@@ -567,6 +567,10 @@ For a single integration, append one of these options to the command. Use the sa
 ---
 
 ## What reduced cost per correct task?
+
+**[Do shorter prompts work in every language?](https://dattadhebe.github.io/ape/languages/practice.html)** The [ten-language comparison](eval/global/README.md) covers 640 local model calls. In the six added languages, Qwen2.5 Coder went from 54 to 68 passes out of 96 and estimated cost per success fell 43.2%. Qwen3 went from 60 to 48 and cost per success rose 35.0%. Both used fewer tokens.
+
+**[Does translating the installed guide help?](https://dattadhebe.github.io/ape/languages/)** In [168 matched agent sessions](eval/agent/languages/README.md), the translated guide gained no passes and lost two against the existing project rules alone. Spanish completed both rounds. The [interruption log](eval/agent/languages/interruption.md) accounts for 34 additional attempts in Hindi and Japanese. The installer still uses English.
 
 **[Can verified test counts replace the last model call?](https://dattadhebe.github.io/ape/reporter/finish.html#comparison)** · [144 local sessions](eval/agent/finish/README.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/finish.csv)
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Do translated instructions help coding agents? · APE</title>
+  <meta name="description" content="Explore matched local Codex and Claude Code sessions in Spanish, Hindi and Japanese. Compare accuracy, token counts and estimated cost per correct task.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="practice.html">Ten-language practice</a><a href="#rules">Review the translations</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/languages">View evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Do translated instructions help coding agents?</h1>
+  <p class="lead">We asked Codex and Claude Code to do the same eight tasks in Spanish, Hindi and Japanese. We changed the project instructions and kept each user’s request intact. Both agents used local Qwen3 4B Instruct.</p>
+  <section class="panel" aria-labelledby="compare">
+    <div class="bar">
+      <h2 id="compare">Compare 168 matched sessions</h2>
+      <a href="comparison.csv" download>Download all results ↓</a>
+    </div>
+    <div class="filters">
+      <label>Agent<select id="agent">
+        <option value="codex">Codex</option>
+        <option value="claude">Claude Code</option>
+      </select></label>
+      <label>Task<select id="workload">
+        <option value="all">All tasks</option>
+        <option value="code">Code repair</option>
+        <option value="extraction">Extraction</option>
+        <option value="classification">Classification</option>
+        <option value="writing">Writing</option>
+      </select></label>
+      <label>Rounds<select id="repeat">
+        <option value="0">All available</option>
+        <option value="1">First</option>
+        <option value="2">Second</option>
+      </select></label>
+      <label>Project instructions<select id="pair">
+        <option value="1">Original → Translated</option>
+        <option value="0">Original → English</option>
+        <option value="2">English → Translated</option>
+      </select></label>
+      <label>Input price<select id="price">
+        <option value="discounted">Cache discount</option>
+        <option value="full">Full price</option>
+      </select></label>
+    </div>
+    <p>Original keeps the existing project rules. English adds APE’s released guide. Translated adds the same guide in the language of the request. We chose one language per project at setup.</p>
+    <p role="status" id="selection">Loading local results…</p>
+    <noscript><p>Read the comparison in the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/languages">study report</a> or download the CSV.</p></noscript>
+    <div id="cards"></div>
+    <p><strong>Hindi and Japanese results are incomplete.</strong> The table includes only groups with all three setups. The <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/languages/interruption.md">interruption report</a> accounts for unmatched calls. An unavailable comparison has no score.</p>
+    <p>Prices are estimates in US dollars. Cost per success includes failures and every model call. A dash means no successes or missing usage. Each task had one attempt, so first and eventual pass counts are identical.</p>
+    <p><a href="#method">How we measured accuracy and cost ↓</a></p>
+  </section>
+  <section class="panel" id="rules" aria-labelledby="review">
+    <h2 id="review">Review the translations</h2>
+    <p>Would you interpret an instruction differently in your language? Choose a translation and compare it with the English original. The installer still uses the English rule.</p>
+    <label>Translation<select id="locale">
+      <option value="es" lang="es">Español</option>
+      <option value="hi" lang="hi">हिन्दी</option>
+      <option value="ja" lang="ja">日本語</option>
+    </select></label>
+    <div class="guides">
+      <div><h3>English</h3><p id="original"></p></div>
+      <div><h3 id="native"></h3><p id="translation"></p></div>
+    </div>
+    <p><a href="https://github.com/DattaDhebe/ape/issues/1">Share a translation, exception or test in any language ↗</a> Include the expected outcome and use invented examples to protect private data.</p>
+  </section>
+  <section class="panel" id="method">
+    <h2>How we measured accuracy and cost</h2>
+    <p>We planned two rounds in opposite task order. Each language had two distinct tasks per category. Repeats show variability on those tasks. The three languages share the same eight underlying projects. One complete round is insufficient to establish savings.</p>
+    <p>Each repair needed a saved change, two public tests, eight independent tests and a passing test result seen after the last edit. One repair also required a failing test before editing. A working file can pass all tests even when the agent skipped a required step.</p>
+    <p>Extraction required exact typed JSON and classification required an exact label. For writing, three blinded AI reviewers voted on four criteria. Every criterion needed a majority. In each of these categories, one task required evidence that the agent consulted the named project document.</p>
+    <p>Each setup began with a cold cache for eight sessions. Within a session the agent could make up to eight calls. The model ran locally without a provider bill. Our illustrative rates per million tokens are $1 for new input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full price uses $1 for every input token. Tools and local setup over 200 uses added no provider fees. We excluded hardware, electricity and evaluation.</p>
+    <p>We looked for at least 30% lower cost per success for each agent, language and task category. Both rounds and the combined result must qualify at both prices, with complete usage and no lost passes or working fixes. A better average alone cannot meet that test.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/e725e560bcb93e16af734a2d2b95e193fc112fc5/eval/agent/languages/plan.json">Read the frozen plan ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/languages">Reproduce the study ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/global">Try the two-model challenge ↗</a></p>
+  </section>
+</main>
+</body>
+</html>

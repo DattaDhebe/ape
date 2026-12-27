@@ -24,6 +24,8 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Compare manual and host-run tests, working fixes and cost per verified delivery](https://dattadhebe.github.io/ape/reporter/proof.html)
 - [Test a one-character change and compare agent repairs and cost per successful task](https://dattadhebe.github.io/ape/reporter/edges.html)
 - [Compare accuracy, token counts and cost with automatic test results and local replies](https://dattadhebe.github.io/ape/reporter/finish.html)
+- [Compare shorter prompts in ten languages or contribute your own translation](https://dattadhebe.github.io/ape/languages/practice.html)
+- [Compare Codex and Claude Code project instructions in Spanish, Hindi and Japanese](https://dattadhebe.github.io/ape/languages/)
 - [Preview one trusted foreground agent with focused and optional regression tests](https://raw.githubusercontent.com/DattaDhebe/ape/main/examples/proof.md)
 - [Compare repair costs and accuracy when the first file list includes approved code and a failing test](https://dattadhebe.github.io/ape/reporter/preview.html)
 - [Check a draft against a word range and compare accuracy with first-draft reminders](https://dattadhebe.github.io/ape/length/target.html)

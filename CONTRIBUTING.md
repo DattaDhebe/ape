@@ -2,6 +2,8 @@
 
 ## Join the global challenge
 
+[Review prompts in ten languages](https://dattadhebe.github.io/ape/languages/practice.html) or [add your own language](https://dattadhebe.github.io/ape/languages/practice.html#translate). The offline editor pairs your translation with English examples and keeps the expected answers identical. You can contribute a single correction or test a new language without running a model.
+
 APE welcomes contributions year-round, from every country and in any language. [Issue #1](https://github.com/DattaDhebe/ape/issues/1) is open to individuals, classrooms, local meetups and international open-source communities. A single example or translation review is useful. No event registration, paid API or model is required.
 
 - **Know a language?** Read [a ticket and its shorter instruction](eval/global/practice.json). Check whether the same user would receive the same answer. Comment on the issue with the language, case ID and one phrasing that changes the decision.
