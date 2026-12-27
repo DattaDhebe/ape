@@ -1,0 +1,148 @@
+[
+  {
+    "task": "classification",
+    "instructions": {
+      "en": "Classify the build report using only confirmed failures in the latest run. Ignore earlier runs, suspected causes and problems the report rules out. Choose code if the source code contains an error or a test result differs from what was expected, even if the build infrastructure also failed. Otherwise choose infra if the build machine, network or artifact store failed. In all other cases choose review. Return just the lowercase label without quotes or explanation.",
+      "ar": "صنّف تقرير بناء البرنامج وفق الأعطال المؤكدة في آخر محاولة بناء فقط. تجاهل المحاولات السابقة والأسباب المحتملة والمشكلات التي يستبعدها التقرير. اختر code إذا وُجد خطأ في الشيفرة المصدرية أو اختلفت نتيجة أحد الاختبارات عن النتيجة المتوقعة، حتى لو تعطلت البنية التحتية للبناء أيضًا. إن لم يتحقق أي من هذين الشرطين، فاختر infra إذا تعطل جهاز البناء أو الشبكة أو مستودع نواتج البناء. اختر review في سائر الحالات. أعد اسم الفئة وحده بأحرف صغيرة، من دون علامات اقتباس أو شرح.",
+      "fr": "Classe le rapport de compilation en tenant compte uniquement des défaillances confirmées lors de la dernière exécution. Ignore les exécutions précédentes, les causes supposées et les problèmes que le rapport exclut. Choisis code si le code source contient une erreur ou si le résultat d’un test diffère du résultat attendu, même si l’infrastructure de compilation a aussi connu une panne. Sinon, choisis infra en cas de panne de la machine de compilation, du réseau ou du dépôt d’artefacts. Dans tous les autres cas, choisis review. Réponds uniquement par le libellé en minuscules, sans guillemets ni explication.",
+      "zh-Hans": "请根据最近一次构建中已确认的故障给构建报告分类。忽略之前的构建、尚未证实的原因以及报告中已排除的问题。如果源代码有误或测试结果与预期不符，即使构建基础设施也出现了故障，仍选 code。否则，如果构建机、网络或制品库发生故障，选 infra。其他情况选 review。只输出小写标签，不加引号，也不作解释。",
+      "sw": "Ainisha ripoti ya uundaji wa programu kwa kuzingatia matatizo yaliyothibitishwa katika jaribio la mwisho la kuunda programu pekee. Puuza majaribio ya awali, sababu zinazoshukiwa na matatizo ambayo ripoti imethibitisha hayakutokea. Chagua code ikiwa kuna kosa katika msimbo chanzo au matokeo ya kipimo cha programu yametofautiana na yaliyotarajiwa, hata kama miundombinu ya kuunda programu pia ilipata hitilafu. Vinginevyo, chagua infra ikiwa kompyuta ya kuunda programu, mtandao au hifadhi ya faili zinazotokana na uundaji wa programu ilipata hitilafu. Katika hali nyingine zote chagua review. Jibu kwa jina la kundi pekee kwa herufi ndogo, bila alama za kunukuu wala maelezo.",
+      "pt-BR": "Classifique o relatório de build considerando apenas as falhas confirmadas na execução mais recente. Ignore as execuções anteriores, as causas suspeitas e os problemas que o relatório descarta. Escolha code se houver um erro no código-fonte ou se o resultado de um teste for diferente do esperado, mesmo que a infraestrutura de build também tenha falhado. Caso contrário, escolha infra se houver falha na máquina de build, na rede ou no repositório de artefatos. Nos demais casos, escolha review. Responda apenas com o rótulo em letras minúsculas, sem aspas nem explicações."
+    },
+    "cases": [
+      {
+        "id": "build-01",
+        "input": {
+          "en": "The compiler rejected a function call because an argument was missing. The build machine also ran out of disk space while saving the logs.",
+          "ar": "رفض المترجم استدعاء دالة بسبب نقص إحدى الوسيطات. ونفدت أيضًا مساحة القرص على جهاز البناء أثناء حفظ السجلات.",
+          "fr": "Le compilateur a rejeté un appel de fonction parce qu’il manquait un argument. La machine de compilation a aussi manqué d’espace disque lors de l’enregistrement des journaux.",
+          "zh-Hans": "有一处函数调用少传了一个参数，编译器报错。保存日志时，构建机的磁盘空间也耗尽了。",
+          "sw": "Kikusanyaji kilikataa mwito wa kitendakazi kwa sababu hoja moja ilikosekana. Nafasi ya diski ya kompyuta ya kuunda programu pia iliisha wakati wa kuhifadhi kumbukumbu.",
+          "pt-BR": "O compilador rejeitou uma chamada de função porque faltava um argumento. A máquina de build também ficou sem espaço em disco ao salvar os logs."
+        },
+        "expected": "code"
+      },
+      {
+        "id": "build-02",
+        "input": {
+          "en": "Yesterday a test returned the wrong total. Today the network went down before any tests could start.",
+          "ar": "أعطى أحد الاختبارات أمس مجموعًا خاطئًا. أما اليوم فانقطعت الشبكة قبل بدء أي اختبار.",
+          "fr": "Hier, un test a renvoyé un total incorrect. Aujourd’hui, le réseau est tombé en panne avant le lancement du moindre test.",
+          "zh-Hans": "昨天有个测试返回的总数不对。今天还没开始跑测试，网络就断了。",
+          "sw": "Jana kipimo kimoja kilitoa jumla isiyo sahihi. Leo mtandao ulikatika kabla ya kipimo chochote kuanza.",
+          "pt-BR": "Ontem, um teste retornou um total incorreto. Hoje, a rede caiu antes que qualquer teste pudesse começar."
+        },
+        "expected": "infra"
+      },
+      {
+        "id": "build-03",
+        "input": {
+          "en": "The build stopped. We suspect an error in the source code, but we haven’t confirmed it. The build machine didn’t crash.",
+          "ar": "توقفت عملية البناء. نشتبه في وجود خطأ في الشيفرة المصدرية، لكننا لم نتأكد من ذلك. لم يتعطل جهاز البناء.",
+          "fr": "La compilation s’est arrêtée. On soupçonne une erreur dans le code source, mais on n’a pas pu la confirmer. La machine de compilation n’a pas planté.",
+          "zh-Hans": "构建中断了。我们怀疑源代码有问题，但还没证实。构建机没有死机。",
+          "sw": "Uundaji wa programu ulisimama. Tunashuku kuwa kuna kosa katika msimbo chanzo, lakini hatujathibitisha hilo. Kompyuta ya kuunda programu haikukwama.",
+          "pt-BR": "O build parou. Suspeitamos de um erro no código-fonte, mas ainda não confirmamos essa hipótese. A máquina de build não travou."
+        },
+        "expected": "review"
+      },
+      {
+        "id": "build-04",
+        "input": {
+          "en": "The network stayed up throughout the run. The item count test expected 3 items and got 2.",
+          "ar": "ظلت الشبكة تعمل طوال عملية البناء. كان العدد المتوقع في اختبار عدّ العناصر 3، لكن النتيجة كانت 2.",
+          "fr": "Le réseau a fonctionné sans interruption. Le test de comptage des éléments en attendait 3 et en a trouvé 2.",
+          "zh-Hans": "整个构建过程中网络一直正常。检查条目数量的测试预期有 3 条，实际只有 2 条。",
+          "sw": "Mtandao ulifanya kazi bila kukatika muda wote. Kipimo cha idadi ya vipengee kilitarajia vipengee 3 lakini kilipata 2.",
+          "pt-BR": "A rede funcionou durante toda a execução. O teste de contagem esperava 3 itens e encontrou 2."
+        },
+        "expected": "code"
+      },
+      {
+        "id": "build-05",
+        "input": {
+          "en": "The compiler found no errors. The artifact store went offline, so the tests never started.",
+          "ar": "لم يجد المترجم أي أخطاء. توقف مستودع نواتج البناء عن العمل، لذلك لم تبدأ الاختبارات.",
+          "fr": "Le compilateur n’a détecté aucune erreur. Le dépôt d’artefacts est tombé en panne, ce qui a empêché le démarrage des tests.",
+          "zh-Hans": "编译器没有发现错误。制品库宕机了，导致测试没能启动。",
+          "sw": "Kikusanyaji hakikupata makosa yoyote. Hifadhi ya faili zinazotokana na uundaji wa programu iliacha kufanya kazi, kwa hiyo vipimo havikuanza.",
+          "pt-BR": "O compilador não encontrou erros. O repositório de artefatos ficou fora do ar, por isso os testes nem começaram."
+        },
+        "expected": "infra"
+      }
+    ]
+  },
+  {
+    "task": "extraction",
+    "instructions": {
+      "en": "Read the dispatch handover. Keep only IDs explicitly confirmed as active. Ignore proposals and any ID that was cancelled or replaced, even if it was active earlier. A valid ID consists of uppercase DX- followed by exactly four ASCII digits (0–9). Count repeated mentions of the same ID only once. If exactly one valid active ID remains, return it unchanged. If none or more than one remain, return NONE. Give only the result without quotes or explanation.",
+      "ar": "اقرأ رسالة تسليم مهام الشحن بين المناوبين. احتفظ فقط بالمعرّفات التي تؤكد الرسالة صراحة أنها سارية. تجاهل المعرّفات المقترحة وأي معرّف أُلغي أو حلّ غيره محلّه، حتى لو كان ساريًا من قبل. يتكوّن المعرّف الصحيح من البادئة DX- بحرفين كبيرين تليها أربعة أرقام من مجموعة ASCII (0–9) بالضبط. احسب المعرّف مرة واحدة مهما تكرر. إذا بقي معرّف واحد صحيح وسارٍ، فأعده كما هو. إذا لم يبقَ أي معرّف أو بقي أكثر من واحد، فأعد NONE. أعد النتيجة وحدها من دون علامات اقتباس أو شرح.",
+      "fr": "Lis les consignes de relève de l’équipe d’expédition. Ne retiens que les identifiants explicitement confirmés comme actifs. Ignore les propositions et tout identifiant annulé ou remplacé, même s’il était actif auparavant. Un identifiant valide se compose du préfixe DX- en majuscules suivi d’exactement quatre chiffres ASCII (0–9). Ne compte qu’une fois chaque identifiant, même s’il est répété. S’il reste un seul identifiant valide et actif, renvoie-le tel quel. S’il n’en reste aucun ou s’il en reste plusieurs, renvoie NONE. Donne uniquement le résultat, sans guillemets ni explication.",
+      "zh-Hans": "阅读发货交接记录，只保留记录中明确确认当前生效的编号。忽略提议使用的编号，以及已取消或已被替换的编号，即使它们之前生效过。编号必须由大写前缀 DX- 和紧随其后的恰好四位 ASCII 数字（0–9）组成。同一个编号重复出现只算一次。如果只剩一个格式正确且当前生效的编号，原样输出该编号。如果一个也没有或有多个，输出 NONE。只输出结果，不加引号，也不作解释。",
+      "sw": "Soma ujumbe wa makabidhiano ya zamu ya timu ya kutuma mizigo. Zingatia tu vitambulisho ambavyo ujumbe unathibitisha wazi kuwa vinatumika sasa. Puuza vitambulisho vilivyopendekezwa, vilivyofutwa au vilivyobadilishwa na vingine, hata kama vilitumika awali. Kitambulisho sahihi kina kiambishi awali DX- kwa herufi kubwa kikifuatiwa na tarakimu nne tu za ASCII (0–9). Hesabu kila kitambulisho mara moja hata kikitajwa tena. Kikibaki kitambulisho kimoja tu kilicho sahihi na kinachotumika, kiandike bila kukibadilisha. Ikiwa hakuna kilichobaki au vimebaki zaidi ya kimoja, andika NONE. Andika jibu pekee bila alama za kunukuu wala maelezo.",
+      "pt-BR": "Leia a mensagem de passagem de turno da equipe de expedição. Considere apenas os identificadores que a mensagem confirma explicitamente como ativos. Ignore os que foram apenas sugeridos e os que foram cancelados ou substituídos, mesmo que estivessem ativos antes. Um identificador válido é formado pelo prefixo DX- em letras maiúsculas seguido de exatamente quatro dígitos ASCII (0–9). Conte cada identificador uma única vez, mesmo que ele apareça várias vezes. Se restar um único identificador válido e ativo, devolva-o sem alterações. Se não restar nenhum ou se restar mais de um, devolva NONE. Responda apenas com o resultado, sem aspas nem explicações."
+    },
+    "cases": [
+      {
+        "id": "dispatch-01",
+        "input": {
+          "en": "DX-7041 was active this morning. DX-0083 has replaced it and is confirmed active. The next proposal is DX-4729.",
+          "ar": "كان المعرّف DX-7041 ساريًا هذا الصباح. حلّ محلّه DX-0083 وتأكدنا أنه سارٍ الآن. المعرّف المقترح بعد ذلك هو DX-4729.",
+          "fr": "DX-7041 était actif ce matin. DX-0083 l’a remplacé et l’équipe confirme qu’il est actif. La prochaine proposition est DX-4729.",
+          "zh-Hans": "今天早上生效的是 DX-7041。现在已换成 DX-0083，并已确认生效。下一个建议用 DX-4729。",
+          "sw": "DX-7041 ilikuwa ikitumika asubuhi ya leo. DX-0083 imechukua nafasi yake na tumethibitisha kuwa inatumika sasa. Pendekezo linalofuata ni DX-4729.",
+          "pt-BR": "DX-7041 estava ativo hoje de manhã. DX-0083 entrou no lugar dele e a equipe confirmou que está ativo. A próxima sugestão é DX-4729."
+        },
+        "expected": "DX-0083"
+      },
+      {
+        "id": "dispatch-02",
+        "input": {
+          "en": "Both DX-4816 and DX-5370 are confirmed active for tonight’s shift. The team printed the paperwork for DX-4816 first.",
+          "ar": "تأكدنا أن المعرّف DX-4816 سارٍ في مناوبة الليلة، وكذلك المعرّف DX-5370. طبع الفريق أوراق DX-4816 أولًا.",
+          "fr": "DX-4816 et DX-5370 sont tous les deux confirmés actifs pour le service de ce soir. L’équipe a imprimé les documents de DX-4816 en premier.",
+          "zh-Hans": "已确认 DX-4816 和 DX-5370 在今晚的班次都生效。团队先打印了 DX-4816 的单据。",
+          "sw": "Tumethibitisha kuwa DX-4816 na DX-5370 zote mbili zinatumika katika zamu ya usiku wa leo. Timu ilichapisha nyaraka za DX-4816 kwanza.",
+          "pt-BR": "Confirmamos que DX-4816 e DX-5370 estão ativos para o turno desta noite. A equipe imprimiu primeiro a documentação de DX-4816."
+        },
+        "expected": "NONE"
+      },
+      {
+        "id": "dispatch-03",
+        "input": {
+          "en": "DX-9620 was active but has just been cancelled. We proposed DX-1417 as a replacement. It’s still awaiting approval.",
+          "ar": "كان المعرّف DX-9620 ساريًا لكنه أُلغي للتو. اقترحنا DX-1417 بديلًا له وما زلنا ننتظر الموافقة عليه.",
+          "fr": "DX-9620 était actif mais vient d’être annulé. On a proposé DX-1417 pour le remplacer. On attend toujours le feu vert.",
+          "zh-Hans": "之前生效的 DX-9620 刚刚取消了。我们提议改用 DX-1417，还在等审批。",
+          "sw": "DX-9620 ilikuwa ikitumika lakini imefutwa sasa hivi. Tulipendekeza DX-1417 ichukue nafasi yake. Bado tunasubiri idhini.",
+          "pt-BR": "DX-9620 estava ativo, mas acabou de ser cancelado. Sugerimos DX-1417 para substituí-lo. Ainda estamos aguardando a aprovação."
+        },
+        "expected": "NONE"
+      },
+      {
+        "id": "dispatch-04",
+        "input": {
+          "en": "The board shows DX-2164 as active. The night team confirmed that DX-2164 is still active.",
+          "ar": "تُظهر اللوحة أن المعرّف DX-2164 سارٍ. وأكد فريق المناوبة الليلية أن DX-2164 لا يزال ساريًا.",
+          "fr": "Le tableau indique que DX-2164 est actif. L’équipe de nuit a confirmé que DX-2164 est toujours actif.",
+          "zh-Hans": "看板显示 DX-2164 已生效。夜班同事确认 DX-2164 仍然有效。",
+          "sw": "Ubao unaonyesha kuwa DX-2164 inatumika. Timu ya zamu ya usiku imethibitisha kuwa DX-2164 bado inatumika.",
+          "pt-BR": "O quadro mostra DX-2164 como ativo. A equipe da noite confirmou que DX-2164 continua ativo."
+        },
+        "expected": "DX-2164"
+      },
+      {
+        "id": "dispatch-05",
+        "input": {
+          "en": "The shift log lists DX-38401, dx-1958 and DX-6392 as active.",
+          "ar": "بحسب سجل المناوبة، هذه المعرّفات سارية (DX-38401، dx-1958، DX-6392).",
+          "fr": "Le registre de l’équipe indique que DX-38401, dx-1958 et DX-6392 sont actifs.",
+          "zh-Hans": "交接记录显示 DX-38401、dx-1958 和 DX-6392 均已生效。",
+          "sw": "Daftari la zamu linaonyesha kuwa DX-38401, dx-1958 na DX-6392 zinatumika.",
+          "pt-BR": "O registro do turno indica que DX-38401, dx-1958 e DX-6392 estão ativos."
+        },
+        "expected": "DX-6392"
+      }
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "diagnostics": [
+    {
+      "wire": "ollama",
+      "style": "plain",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 2
+    },
+    {
+      "wire": "ollama",
+      "style": "enum",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 6
+    },
+    {
+      "wire": "ollama",
+      "style": "pattern",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 9
+    },
+    {
+      "wire": "responses",
+      "style": "plain",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 2
+    },
+    {
+      "wire": "responses",
+      "style": "enum",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 6
+    },
+    {
+      "wire": "responses",
+      "style": "pattern",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 16,
+      "output": 9
+    },
+    {
+      "wire": "messages",
+      "style": "plain",
+      "status": 200,
+      "valid": true,
+      "ignored": false,
+      "input": 1,
+      "output": 2
+    },
+    {
+      "wire": "messages",
+      "style": "enum",
+      "status": 200,
+      "valid": false,
+      "ignored": true,
+      "input": 1,
+      "output": 2
+    },
+    {
+      "wire": "messages",
+      "style": "pattern",
+      "status": 200,
+      "valid": false,
+      "ignored": true,
+      "input": 1,
+      "output": 2
+    }
+  ]
+}

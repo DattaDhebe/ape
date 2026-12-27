@@ -1,0 +1,87 @@
+{
+  "question": "On trusted, terminal text-only multilingual workflows, can constraining the local decoder save 30% per correct response without a lost pass?",
+  "scope": "Synthetic build triage and dispatch extraction. Six languages, five distinct tasks each per workload. Independent challenge author and translation review. Hold the cases out until the comparison is frozen. The same application supplies both prompts and contracts. Treat inputs as data. No reference answer, reference-derived option list, per-case schema or extra model call.",
+  "baseline": "Usual text response from the local Responses backend, through the same read-only native client, with the same project rules, settings and request.",
+  "optimized": "Set text.format using the application's fixed output type only. Unwrap exactly one valid JSON string. No task rewriting, shortened text, language detection or additional messages. Outside this literal response mode decline the optimization. Never infer a schema from user-supplied examples.",
+  "adapter": "Fresh native Codex and Claude Code processes with isolated Git state, no exposed project tools or extensions. Verify the loaded project instruction and unchanged language-specific user request. Use the same fixed loopback adapter for both setups. Map Claude system and user text blocks to Responses in their original order. Fold only initial Codex developer messages into instructions. Ignore session metadata, pin native calendar and check the provider input before text.format by hash. Check client settings on every session. Verify successful CLI delivery and reconcile charges. No claims about hosted models or general tool use.",
+  "order": "One fresh cold Ollama cache per 60-task block, warm reuse within it. Four matched pairs. First round runs Codex baseline then optimized, Claude optimized then baseline. Reverse client, setup and case order in the second round. Interleave workloads, keep each language together. One call per session at temperature zero. No retries. Collect 480 sessions. Abort on usage, infrastructure or pairing errors. Retain interrupted charges separately. Resume only at complete two-block boundaries.",
+  "grading": "Return exactly the case-sensitive machine label or code after trimming surrounding whitespace. Extra prose, truncation at or above 128 generated tokens, invalid decoding or a failed delivery are failures. Record original provider input, cache reads, writes and output even for failed sessions. First and eventual pass counts are identical.",
+  "prices": "Illustrative USD per million tokens. Report observed cache discounts and a full-price comparison charging all input $1. No additional setup or tool fees over 200 uses. Exclude evaluation probes, electricity and hardware costs. No actual provider bill.",
+  "decision": "Compare each language, agent and workload separately. Report paired losses and gains, two repeats and pooled. Require positive success counts, no lost passes and at least 30% cost reduction per correct task at both prices in each round and pooled for a group to meet the target. Stretch 50%. Zero successes have undefined cost per success. No default change based on a partial pass. This experiment cannot establish savings on coding, writing or other workflows.",
+  "contracts": {
+    "classification": {
+      "labels": [
+        "code",
+        "infra",
+        "review"
+      ]
+    },
+    "extraction": {
+      "prefix": "DX-",
+      "digits": 4,
+      "absent": "NONE"
+    }
+  },
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "versions": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "5796d121a1dec3774255f961030630e4a39e06d082b4bcbc67fb245ec2901b78",
+    "claude": "d89708431cfd10dbcb319608ee04a604cfbcbcbefed75194b3ba31ab7180dbb1"
+  },
+  "uses": 200,
+  "repeats": 2,
+  "output": 128,
+  "context": 12288,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "sources": {
+    "run.mjs": "26142b1d4424f0142f8953de8fba98e22c56db4cad27c15fc21fc70ba7ba70ee",
+    "tasks.json": "63d6d39df77e9edc709796476dc8569159289a4e4fc5bf8220669151cc53bf77",
+    "support.mjs": "8ad1c8bb38bed34aebea661dde5340acf9e72f8da01932296639b4f11abe3def",
+    "support.json": "f84e1d531848ca5cbedd9cceaa81edfa7ec4d5ee660bee60c9fcad233ad062fe",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "native.mjs": "2e505600de6c5722106abd5c2cb0a2e2149040a080500c93a2e74efe9c373cba",
+    "probe.mjs": "590898c4b868a5f3bd29d33c421b43a2347076b9a98ef6249803f2cedcc916ff",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../../../profiles/constrained.mjs": "502cefa8491fcf145723e931ea5d3805184e99ca38251ac420313a92e58c93f6",
+    "../../../profiles/select.mjs": "8d5a702e57de5f1d5873c4013d91a14b0268565af0cf73e98fb31a0d1fef3083",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../volume/transport.mjs": "8b956973bbbcf6a6af627bb182bc83e7b697fd9b2b732941da7f2bf1f0796765",
+    "../readback/receipt.mjs": "b2c83d7c906333eea1117dbe484494672fa84720feab87a5c96c261e0439b9e6",
+    "../steady/mock.mjs": "d8b0160206a3713ad4bc685a9ee8f4a46ccbaf9b43aa06f59370924a089afc14",
+    "../steady/transport.mjs": "24bbd03eaec9d6a493757c186189964b95a7feb5ef2f3d4c58935e4439042d17",
+    "../volume/receipt.mjs": "573e1ee3ca9c60ec61c523a4f934a3c387075bc03f0e9ea1a0d5c7b0f08ed3ca",
+    "../steady/client.mjs": "eea1ec3f15d974eac5237bc8b545daa40654d515ead113449165a8388299988f",
+    "../../../profiles/steady.mjs": "daeeb139daee48b0c776f2cc3ba1005d75fe1bc373574d35efca75f8b668032b",
+    "../../../profiles/guide.mjs": "ed506ece7f1b94e2efa58741ff5f41f16b636c5030a4e96ed975f658325cfeaf",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/answer-object.mjs": "2246057629722d657159f3be42953c7ca191b2cc13a5531aaeaff3e20409ebd0",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6"
+  }
+}
