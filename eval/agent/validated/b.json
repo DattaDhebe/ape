@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "Sur le tableau du club d’escrime, la plus longue série de victoires d’une tireuse est parfois fausse. Corrige solve(x). Chaque élément de x contient deux entiers, ses touches puis celles de son adversaire, dans l’ordre des assauts. Une victoire exige strictement plus de touches. Un nul ou une défaite interrompt la série. Renvoie la longueur de la meilleure série, ou 0 si elle n’a rien gagné. Ne modifie pas x. Donne-moi uniquement la fonction JavaScript corrigée en texte brut, sans balises Markdown.\n\nfunction solve(x) {\n  let run = 0;\n  let best = 0;\n  for (const [a, b] of x) {\n    if (a >= b) run++;\n    else run = 0;\n    best = run;\n  }\n  return best;\n}",
+    "reference": "function solve(x) {\n  let run = 0;\n  let best = 0;\n  for (const [a, b] of x) {\n    run = a > b ? run + 1 : 0;\n    best = Math.max(best, run);\n  }\n  return best;\n}",
+    "tests": [
+      { "input": [], "expected": 0, "preserveInput": true },
+      { "input": [[0,0],[1,1]], "expected": 0, "preserveInput": true },
+      { "input": [[5,4]], "expected": 1, "preserveInput": true },
+      { "input": [[1,5],[0,5],[4,5]], "expected": 0, "preserveInput": true },
+      { "input": [[5,0],[5,3],[3,5],[2,5]], "expected": 2, "preserveInput": true },
+      { "input": [[4,2],[2,2],[5,4],[3,1]], "expected": 2, "preserveInput": true },
+      { "input": [[0,1],[1,0],[2,0],[3,1],[1,1],[5,0]], "expected": 3, "preserveInput": true },
+      { "input": [[5,3],[5,4],[5,2],[5,2]], "expected": 4, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-04",
+    "language": "en",
+    "workload": "code",
+    "request": "Our bat detector is splitting a single visit into several. Fix this helper so it returns the start time of each visit in order. The input x is a sorted array of whole seconds when calls were heard. The first call starts a visit. After that, start a new visit only if more than five seconds have passed since the immediately preceding call, even if that call didn't start a visit. Equal times can occur. Leave x intact. Return only the raw JavaScript function solve(x), no backticks or explanation.\n\nfunction solve(x) {\n  const starts = [];\n  for (const t of x) {\n    if (!starts.length || t - starts[starts.length - 1] >= 5) starts.push(t);\n  }\n  return starts;\n}",
+    "reference": "function solve(x) {\n  const starts = [];\n  for (let i = 0; i < x.length; i++) {\n    if (!i || x[i] - x[i - 1] > 5) starts.push(x[i]);\n  }\n  return starts;\n}",
+    "tests": [
+      { "input": [], "expected": [], "preserveInput": true },
+      { "input": [0], "expected": [0], "preserveInput": true },
+      { "input": [2,7], "expected": [2], "preserveInput": true },
+      { "input": [2,8], "expected": [2,8], "preserveInput": true },
+      { "input": [1,4,7,10,13], "expected": [1], "preserveInput": true },
+      { "input": [0,0,0,5,5,11,11], "expected": [0,11], "preserveInput": true },
+      { "input": [6,9,14,20,30,34,38,44], "expected": [6,20,30,44], "preserveInput": true },
+      { "input": [45,51,57,63], "expected": [45,51,57,63], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-03",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Je mets à jour le registre de la fête de la châtaigne. Pour la commande de Léa Garnier, renvoie uniquement un objet JSON brut avec quatre champs. Il me faut la référence sous la clé ref et le lieu de retrait sous la clé lieu, tous deux en chaînes de caractères, le nombre de sachets sous la clé sachets en entier et le booléen paye pour indiquer si la commande est réglée en totalité.\n\nCommande 0038 de Léa Garnier. Elle avait réservé six sachets au Parvis. Elle en a retiré deux de sa commande et a demandé à récupérer le reste au point de retrait « Halle aux grains ». Elle a seulement versé un acompte. La commande 0039 de Léo Garnier est soldée.",
+    "expected": { "ref": "0038", "lieu": "Halle aux grains", "sachets": 4, "paye": false }
+  },
+  {
+    "id": "extraction-04",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Pull the final booking for the adult aerial silks class from these updates. I need just one raw JSON object. Use exactly class_id and room as strings, start as a 24-hour HH:MM string, and waitlist as an integer counting people still waiting.\n\nThe adult group A-009 was down for Studio 8 at 6 pm with four people on the waiting list. We moved it to Loft B and delayed the start by 15 minutes. Two people from that list took newly opened spots. The junior silks class A-010 starts at 5 pm in Studio 8 with nobody waiting.",
+    "expected": { "class_id": "A-009", "room": "Loft B", "start": "18:15", "waitlist": 2 }
+  },
+  {
+    "id": "classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Où placer cette maquette au concours de modélisme ? Réponds uniquement par une des trois étiquettes JUNIOR, ADULTE ou EXPO. Les réalisations collectives vont en EXPO, quel que soit l’âge des auteurs. Pour un modèle individuel, on retient JUNIOR si l’auteur avait moins de 16 ans au moment de l’inscription, ADULTE sinon. L’aide au transport ne compte pas comme participation à la réalisation.\n\nInès a construit seule sa maquette de phare. Son père l’a aidée à la transporter jusqu’à la salle. Elle a eu 16 ans deux jours après son inscription.",
+    "expected": "JUNIOR"
+  },
+  {
+    "id": "classification-04",
+    "language": "en",
+    "workload": "classification",
+    "request": "Which case at the mineral show gets this specimen? Give me one label only, either LOCAL, GUEST or REVIEW. Put specimens with no documented find site in REVIEW. Otherwise LOCAL is for stones found inside the county and GUEST is for those found outside it. Where the owner lives and where the stone was bought make no difference.\n\nA county resident bought this garnet here last spring. The collector’s field notebook confirms it was dug up just across the county line in the neighboring county.",
+    "expected": "GUEST"
+  },
+  {
+    "id": "writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Rédige pour notre groupe de pagayeurs un message en français de 30 à 46 mots. La sortie en pirogue de dimanche est maintenue mais on embarquera au ponton des Saules au lieu de la plage. Donne rendez-vous à 8 h 30 et demande à chacun de confirmer sa présence avant vendredi soir. Je veux juste le message, sans titre.",
+    "lo": 30,
+    "hi": 46,
+    "rubric": [
+      "Gives just the participant message in French without a heading and makes clear that Sunday's pirogue outing is still going ahead.",
+      "Specifies boarding at the ponton des Saules instead of the beach.",
+      "Gives 08:30 as the meeting time.",
+      "Asks each participant to confirm attendance before Friday evening."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a 35 to 55 word note in English for listeners of our harpsichord recording. Explain that the little clicks come from the instrument’s keys returning to rest and that we kept those sounds to give a sense of sitting beside the player. Invite listeners to listen for them in the quiet opening. Just the note, without a title.",
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "Supplies only an English listener note about the harpsichord recording, without a heading.",
+      "Explains that the clicks come from the keys returning to rest.",
+      "Explains the choice to keep that sound so listeners feel as though they are sitting beside the player.",
+      "Invites listeners to notice the clicks during the quiet opening."
+    ]
+  }
+]

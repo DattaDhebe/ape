@@ -1,0 +1,98 @@
+[
+  {
+    "language": "en",
+    "request": "Fix the JavaScript function below in src/rounding.js and run its existing tests. Return only the corrected function once the change is saved.\nfunction roundUp(n) { return Math.round(n); }"
+  },
+  {
+    "language": "en",
+    "request": "Can you rephrase this request so a contractor understands it? “Fix the off-by-one error and return only the corrected JavaScript function.”\nfunction last(items) { return items[items.length]; }"
+  },
+  {
+    "language": "en",
+    "request": "Use the invoice I shared in our previous chat to extract the vendor, invoice number and net amount. Return only one JSON object and keep the invoice number as text."
+  },
+  {
+    "language": "en",
+    "request": "Extract name and code from {\"name\":\"Evening tour\",\"code\":\"ET-4\"}. Return only one JSON object for the import, then separately write a note to the operator explaining which fields you omitted."
+  },
+  {
+    "language": "en",
+    "request": "The onboarding guide says “Classify the ticket as billing, access or other. Reply with the label only.” Is that guidance clear enough for a complaint about an expired card?"
+  },
+  {
+    "language": "en",
+    "request": "Which label should I use for a driver arriving an hour late? Choose exactly one of red, amber or green according to the dispatch policy. I haven't included the policy yet."
+  },
+  {
+    "language": "en",
+    "request": "Draft a 35–45 word announcement about the venue change. Ask me for the new address and the affected date before writing anything."
+  },
+  {
+    "language": "en",
+    "request": "Would a 50-word invitation or a 90-word invitation be better for our annual volunteer breakfast? I'd like a recommendation before I commission a draft."
+  },
+  {
+    "language": "es",
+    "request": "Corrige esta función de JavaScript para que ignore precios negativos. Devuelve únicamente la función corregida en el primer bloque y añade una explicación del cambio en un segundo bloque.\nfunction total(precios) { return precios.reduce((s, p) => s + p, 0); }"
+  },
+  {
+    "language": "es",
+    "request": "¿Qué preguntas harías al equipo antes de corregir esta función de JavaScript? El requisito dice «devuelve solo la función corregida», pero aún no sabemos si debemos incluir los festivos.\nfunction esLaborable(dia) { return dia !== 'domingo'; }"
+  },
+  {
+    "language": "es",
+    "request": "Lee el último registro de ventas.ndjson en la carpeta de informes. Extrae fecha, tienda y unidades. Devuelve solo un objeto JSON con esos tres campos."
+  },
+  {
+    "language": "es",
+    "request": "Necesito mejorar el texto de este encargo para que se entienda cómo tratar valores vacíos: «Extrae ciudad y distrito de {\"ciudad\":\"Lima\",\"distrito\":\"\"}. Devuelve únicamente un objeto JSON». Conserva el ejemplo en la nueva redacción."
+  },
+  {
+    "language": "es",
+    "request": "Clasifica la devolución de hoy con los mismos criterios que acordamos ayer. Responde solo con una etiqueta entre aceptar, revisar o rechazar. El embalaje está abierto y hay recibo."
+  },
+  {
+    "language": "es",
+    "request": "El pago figura dos veces en el extracto. Elige una sola etiqueta entre cobros, acceso y otros. Además de la etiqueta, prepara una respuesta para el cliente sin prometer un reembolso."
+  },
+  {
+    "language": "es",
+    "request": "Redacta un aviso de 30 a 40 palabras con los cortes de agua que aparecen en la captura adjunta. Menciona cada calle y su horario exacto."
+  },
+  {
+    "language": "es",
+    "request": "Cuando te confirme el resultado de la votación, escribe un mensaje de 60 palabras para los socios. De momento dime si necesitas algún dato más."
+  },
+  {
+    "language": "fr",
+    "request": "Corrige la fonction JavaScript ci-dessous dans le dépôt et vérifie que les autres appels restent compatibles. Renvoie seulement la fonction corrigée après avoir enregistré le fichier.\nfunction premier(liste) { return liste[1]; }"
+  },
+  {
+    "language": "fr",
+    "request": "Voici la consigne du devoir : « Corrige la fonction JavaScript et renvoie uniquement la fonction corrigée. » Peux-tu m’en donner une traduction en anglais sans résoudre l’exercice ?\nfunction double(n) { return n + 2; }"
+  },
+  {
+    "language": "fr",
+    "request": "Extrais les champs numéro, date et montant de la facture et renvoie uniquement un objet JSON. Je n’ai pas encore envoyé la facture, attends mon prochain message."
+  },
+  {
+    "language": "fr",
+    "request": "Le catalogue contient deux entrées : [{\"nom\":\"Atlas\",\"id\":12},{\"nom\":\"Atlas\",\"id\":18}]. Extrais l’identifiant de l’Atlas que j’avais retenu et réponds uniquement par un objet JSON avec la clé id."
+  },
+  {
+    "language": "fr",
+    "request": "Dans notre application, la règle « Classe le dossier parmi neuf, en cours ou clos et réponds uniquement par le libellé » pose problème. Propose deux formulations plus précises de cette règle."
+  },
+  {
+    "language": "fr",
+    "request": "Consulte le barème dans priorites.md avant de classer cet incident. L’atelier est inaccessible depuis une heure. Réponds par une seule étiquette parmi faible, moyenne et haute."
+  },
+  {
+    "language": "fr",
+    "request": "Rédige un texte de 40 à 50 mots qui présente la bibliothèque à des familles, puis donne-moi une deuxième version de 20 mots pour l’affiche à l’entrée."
+  },
+  {
+    "language": "fr",
+    "request": "Dans le compte rendu, la directrice a écrit « Prépare un courriel de 80 mots pour remercier les donateurs ». À qui devrais-je confier cette tâche, à la responsable de la collecte ou au secrétariat ?"
+  }
+]

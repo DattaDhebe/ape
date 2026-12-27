@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "The pinball score on our practice table jumps too high after a bonus and stays high when the next ball starts. Can you fix solve(x)? The array x lists events in order. A nonnegative integer scores that many points times the current multiplier. The string 'bonus' raises the multiplier by one, up to 3. It starts at 1. The string 'drain' resets it to 1 without losing points already earned. These are the only kinds of events. Return the total score and leave x alone. Send me only the complete corrected JavaScript function solve(x) as raw code, no Markdown or explanation.\n\nfunction solve(x) {\n  let total = 0, multiplier = 1;\n  for (const event of x) {\n    if (event === 'bonus') multiplier *= 2;\n    else if (event !== 'drain') total += event * multiplier;\n  }\n  return total;\n}",
+    "reference": "function solve(x) {\n  let total = 0, multiplier = 1;\n  for (const event of x) {\n    if (event === 'bonus') multiplier = Math.min(3, multiplier + 1);\n    else if (event === 'drain') multiplier = 1;\n    else total += event * multiplier;\n  }\n  return total;\n}",
+    "tests": [
+      { "input": [], "expected": 0, "preserveInput": true },
+      { "input": [10, 0, 5], "expected": 15, "preserveInput": true },
+      { "input": [8, "bonus", 20], "expected": 48, "preserveInput": true },
+      { "input": ["bonus", "bonus", 13], "expected": 39, "preserveInput": true },
+      { "input": ["bonus", 4, "bonus", 7, "bonus", 1], "expected": 32, "preserveInput": true },
+      { "input": [5, "bonus", 10, "drain", 12], "expected": 37, "preserveInput": true },
+      { "input": ["drain", "drain", "bonus", 0, 6, "drain", "bonus"], "expected": 12, "preserveInput": true },
+      { "input": ["bonus", "bonus", "bonus", 100, "drain", "bonus", 10, "drain", 9], "expected": 329, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "El panel de la noria a veces asigna una cabina ocupada. Corrige solve(x) para que devuelva el índice de la siguiente cabina libre. El array no vacío x.libres contiene booleanos, con true para una cabina libre. El índice válido x.actual indica la última cabina asignada. Empieza por la que viene justo después, avanza en orden de índices y vuelve al principio al llegar al final. Puedes elegir la actual solo si es la única libre. Si están todas ocupadas devuelve -1. Los índices empiezan en cero. No modifiques la entrada. Devuélveme únicamente la función JavaScript completa solve(x) corregida, sin Markdown ni texto adicional.\n\nfunction solve(x) {\n  for (let i = x.actual; i < x.libres.length; i++) {\n    if (x.libres[i]) return i;\n  }\n  return x.actual;\n}",
+    "reference": "function solve(x) {\n  const n = x.libres.length;\n  for (let k = 1; k <= n; k++) {\n    const i = (x.actual + k) % n;\n    if (x.libres[i]) return i;\n  }\n  return -1;\n}",
+    "tests": [
+      { "input": { "libres": [true], "actual": 0 }, "expected": 0, "preserveInput": true },
+      { "input": { "libres": [false], "actual": 0 }, "expected": -1, "preserveInput": true },
+      { "input": { "libres": [true, true, true, true], "actual": 1 }, "expected": 2, "preserveInput": true },
+      { "input": { "libres": [false, false, false, true, true], "actual": 0 }, "expected": 3, "preserveInput": true },
+      { "input": { "libres": [true, false, true], "actual": 2 }, "expected": 0, "preserveInput": true },
+      { "input": { "libres": [false, true, true, false, true, false], "actual": 4 }, "expected": 1, "preserveInput": true },
+      { "input": { "libres": [false, false, true, false], "actual": 2 }, "expected": 2, "preserveInput": true },
+      { "input": { "libres": [false, false, false, false], "actual": 1 }, "expected": -1, "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-01",
+    "language": "en",
+    "workload": "extraction",
+    "request": "I'm cataloguing the meteorite fragment with tag 0038. Pull its final details from the bench notes below. Return only one raw JSON object with exactly four keys. Use strings for tag and site, an integer for grams excluding the tray, and a boolean for polished. Keep all the digits of the tag.\n\nWeighed 0038 from Copper Wash at 72 grams on its tray. The empty tray weighed 9 grams. The note saying we polished 0038 was a mix-up. We polished 0039 from Dry Mesa and left 0038 untouched.",
+    "expected": { "tag": "0038", "site": "Copper Wash", "grams": 63, "polished": false }
+  },
+  {
+    "id": "extraction-02",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Necesito actualizar la ficha de la función de títeres del domingo por la tarde. La compañía confirmó que «La ballena azul» pasa de las 17:30 a las 18:15 y dura 45 minutos. Se mantiene la sala 04. El coloquio posterior se ha cancelado. La función de la mañana sí tendrá coloquio. Extrae los datos definitivos de la tarde y responde solo con un objeto JSON sin formato adicional. Usa únicamente titulo, sala e inicio como cadenas, minutos como entero y coloquio como booleano. Conserva el cero de la sala, escribe el título sin las comillas angulares y la hora en formato HH:MM.",
+    "expected": { "titulo": "La ballena azul", "sala": "04", "inicio": "18:15", "minutos": 45, "coloquio": false }
+  },
+  {
+    "id": "classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "Which label fits tonight’s handbell rehearsal? If any part has no player, mark it CANCEL. A substitute covers a part only if they have rehearsed it before. Once every part is covered, use SECTIONAL if the conductor is absent, unless the deputy is present. Otherwise use FULL.\n\nOur conductor is away and the deputy is here. The usual treble player is sick. A substitute who played the treble part at both rehearsals last week is here for it. All other players are present. Reply with just one label, CANCEL, SECTIONAL or FULL.",
+    "expected": "FULL"
+  },
+  {
+    "id": "classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "Clasifica esta partida de aceitunas para la almazara. Una partida sin identificación va a espera. Si está identificada, va a mesa cuando al menos 90 de cada 100 aceitunas están enteras, salvo que la variedad sea exclusivamente para aceite. El resto de las partidas identificadas va a molino. La etiqueta se perdió, pero el encargado verificó el código de origen y dejó la partida identificada en el registro. Hay 94 aceitunas enteras entre las 100 revisadas. Esta variedad se usa exclusivamente para aceite. Contesta con una sola etiqueta en minúsculas, espera, mesa o molino.",
+    "expected": "molino"
+  },
+  {
+    "id": "writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a welcome note in English for beginners in our juggling club. Give them a simple first exercise. Toss a single scarf from one hand to the other at eye level. Tell them to try two scarves only after ten catches in a row. Remind them that the club has scarves to lend. I need just the note in 35 to 55 words.",
+    "lo": 35,
+    "hi": 55,
+    "rubric": [
+      "Provides only a welcoming note in English addressed to beginner jugglers.",
+      "Instructs the reader to toss one scarf from one hand to the other at eye level.",
+      "Makes ten consecutive catches the condition for trying two scarves.",
+      "Says the club lends scarves to participants."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Redacta un aviso breve en español para quienes alquilan trineos. Al terminar, deben dejar el trineo en el cobertizo verde y entregar la ficha numerada en la taquilla para recuperar el depósito. Si la taquilla ya está cerrada, tendrán que volver con la ficha al día siguiente. Dame solo el aviso, de 30 a 50 palabras.",
+    "lo": 30,
+    "hi": 50,
+    "rubric": [
+      "Provides only a notice in Spanish addressed to sled renters.",
+      "Directs renters to leave the sled in the green shed at the end of the rental.",
+      "Explains that returning the numbered token at the ticket window is required to recover the deposit.",
+      "Tells renters to come back with the token the following day if the ticket window is closed."
+    ]
+  }
+]
