@@ -42,7 +42,7 @@ export async function protocol() {
   assert.equal(new Set([...items, ...controls].map(t => t.request)).size, 52);
   const screen = {
     selected: items.filter(t => tail.select(t.request)).length,
-    wrong: items.filter(t => tail.select(t.request) && tail.select(t.request).topic !== t.workload).length,
+    wrong: items.filter(t => tail.select(t.request) && tail.select(t.request) !== t.workload).length,
     falseSelections: controls.filter(t => tail.select(t.request)).length,
   };
   const blocks = [];
