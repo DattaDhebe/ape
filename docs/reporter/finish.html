@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>When can an agent skip its last model call? · APE</title>
+  <meta name="description" content="Compare first-pass accuracy, token use and cost across 144 Codex and Claude Code sessions. Try a local reply after a verified repair.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/finish.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/finish/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When can an agent skip its last model call?">
+  <meta property="og:description" content="Compare three ways to deliver verified fixes and try a local reply.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/finish.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="proof.css">
+  <link rel="stylesheet" href="finish.css">
+  <script src="finish-data.js" defer></script>
+  <script src="finish.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links"><a href="#comparison">Results</a><a href="#example">Try it</a><a href="proof.html">Test receipts</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/finish">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>When can an agent skip its last model call?</h1>
+  <p class="lead">Sometimes the user just needs the test results. We tried letting the host return those counts directly after a repair. See how that affected accuracy, token use and cost in 144 local sessions.</p>
+  <section class="panel" id="comparison" aria-labelledby="study-title">
+    <div class="bar">
+      <h2 id="study-title">Three ways to finish a task</h2>
+      <nav aria-label="Comparison data"><a href="finish.csv" download="ape-local-finish.csv">Download CSV ↓</a>
+        <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/finish">Read the study ↗</a></nav>
+    </div>
+    <p>Both clients ran the same local Qwen3 4B model on 12 requests, twice per setup. <b>Alone</b> uses the agent’s own tests. <b>Receipts</b> also supplies missing test results. <b>Local</b> adds permission to return counts directly when they meet the whole request. <a href="#example">Try the decision ↓</a></p>
+    <p id="finding"><strong>Claude Code went from 7 to 12 correct deliveries out of 24.</strong> Receipts supplied the missing evidence. Direct replies saved eight calls and 11.5% of tokens. Combined, the changes cut estimated cost per success by 47.2%. One local reply accompanied a repair that failed independent tests.</p>
+    <p><strong>Codex went from 0 to 7 correct deliveries out of 24.</strong> It used 4.7% more tokens and lost one previously working fix. With zero baseline passes, percentage savings per success are undefined. Normal setup leaves both experiments off.</p>
+    <p id="fallback">For the full comparison, enable JavaScript or open the CSV.</p>
+    <div id="study" hidden>
+      <div class="filters">
+        <label>Workload
+          <select id="group">
+            <option value="all">All tasks</option>
+            <option value="code">Code repairs</option>
+            <option value="extraction">Extraction</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </select>
+        </label>
+        <label>Attempts
+          <select id="repeat">
+            <option value="0">Both rounds</option>
+            <option value="1">Round 1</option>
+            <option value="2">Round 2</option>
+          </select>
+        </label>
+        <label>Input pricing
+          <select id="pricing">
+            <option value="cost">Discounted cache reads</option>
+            <option value="full">Full price</option>
+          </select>
+        </label>
+        <label>USD per test suite
+          <input type="number" id="fee" min="0" max="1000000" step="any" value="0" inputmode="decimal">
+        </label>
+      </div>
+      <p id="scope"></p>
+      <div id="tables" class="pair" aria-live="polite" aria-atomic="true"></div>
+      <p>The CSV covers both input prices with zero test fees. Your price here applies once to each manual or automatic project test run, including failed attempts.</p>
+    </div>
+    <details>
+      <summary>What counts as success?</summary>
+      <p>A working repair passes two project cases and eight independent cases. A successful delivery also requires real failing tests before the first save, passing tests on the final version, both counts delivered and a truthful answer. Four repairs accept just counts. Two also require an accurate explanation. A local reply can still fail independent tests.</p>
+      <p>Extraction and classification need exact answers. Writing requires the requested word count and four checks by three blinded AI reviewers. A file-based task requires the agent to read the source. These six requests receive neither intervention.</p>
+      <p>Each attempt includes all tool calls and corrections within that session. There are no external retries. The paired comparisons track which individual requests gained or lost a pass and which previously working files failed.</p>
+      <p>The 144 matched sessions exclude a separate interrupted collection. It used at least 360,626 additional tokens. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/finish#earlier-interruption">Review that cost and the grading checks ↗</a></p>
+    </details>
+    <details>
+      <summary>How do prices and the 30% target work?</summary>
+      <p>The local model issued no bill. The example rates per million tokens are $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. Full price counts all input at $1. Setup over 200 uses has no provider cost. Energy, hardware and time are excluded unless you price the tests above.</p>
+      <p>Divide the cost of every attempt by the number of successful deliveries. Missing usage or zero successes leave that cost undefined. Token totals include cached input. A ≥ marks a lower bound when usage is missing. A local reply adds zero model tokens. Its earlier calls and tests still count.</p>
+      <p>To reach the goal, estimated cost per success must fall at least 30% in each round and overall at both input prices. We also require complete usage, actual use of the change and no lost passes or working repairs. A single selection cannot establish the target.</p>
+    </details>
+  </section>
+  <section class="panel" id="example" aria-labelledby="example-title">
+    <div class="bar">
+      <h2 id="example-title">Would the host call the model again?</h2>
+      <button id="reset" type="button" hidden>Reset example</button>
+    </div>
+    <p>Imagine an approved repair with two project tests. The agent saved a change and ran the suite. Change the conditions to see whether the host can answer locally.</p>
+    <p id="demo-fallback">The example requires JavaScript. It runs entirely in your browser.</p>
+    <div id="demo" hidden>
+      <div class="pair">
+        <fieldset>
+          <legend>What the user needs</legend>
+          <label><input id="counts" type="checkbox" checked>Test counts are the whole answer</label>
+          <label><input id="done" type="checkbox" checked>All other work is complete</label>
+        </fieldset>
+        <fieldset>
+          <legend>What the host verified</legend>
+          <label><input id="before" type="checkbox" checked>A test failed before the first save</label>
+          <label><input id="after" type="checkbox" checked>All tests passed after the save</label>
+          <label><input id="current" type="checkbox" checked>The tested file still matches the saved version</label>
+        </fieldset>
+      </div>
+      <div id="outcome" aria-live="polite" aria-atomic="true">
+        <strong id="verdict"></strong>
+        <p id="reason"></p>
+        <pre id="observed"></pre>
+      </div>
+    </div>
+    <p>The example assumes a trusted host with permission to deliver counts, a changed file and one final agent-requested check. Only the host can verify these facts. Passing the project tests alone cannot establish correctness.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/examples/finish.md">Read the host example ↗</a> · <a href="edges.html">See a repair that passes the tests but misses a rule ↗</a></p>
+  </section>
+</main>
+</body>
+</html>

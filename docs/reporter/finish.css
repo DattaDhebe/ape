@@ -1,0 +1,35 @@
+#demo fieldset{align-content:start;gap:4px;padding:10px 14px}
+#demo fieldset label{flex-basis:100%;flex-wrap:nowrap}
+#demo input{flex-shrink:0}
+#outcome{margin-top:16px;background:#f7f8fc;border-radius:10px;padding:14px 16px}
+#outcome strong{font-size:17px}
+#reason{margin-top:4px}
+#tables article{padding:14px}
+#tables caption{font-size:19px;margin:0 0 8px}
+#tables th,#tables td{padding:7px 2px}
+#tables th:first-child{width:32%}
+#tables tbody tr:last-child,#tables tbody tr:last-child th{font-weight:400;color:var(--ink)}
+#tables tr.key td,#tables tr.key th{font-weight:650}
+#tables tr.key:last-child td,#tables tr.key:last-child th{color:#392689}
+#tables details{margin-top:12px;padding-top:10px}
+#tables details table{font-size:13px;margin-top:8px}
+#tables details caption{font-size:14px}
+.change{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;padding:9px 2px}
+.change b{font-weight:600}
+.change p{font-size:13px;flex-basis:100%;margin:0}
+.change+details{margin-top:0}
+@media(min-width:801px) and (max-width:960px){
+  #tables table{font-size:13px}
+  #tables article{padding:10px}
+}
+@media(max-width:540px){
+  #tables article{padding:12px 8px}
+  #tables th:first-child{width:29%}
+  #tables th,#tables td{padding:6px 1px}
+}
+@media(max-width:400px){
+  #tables table,#tables details table{font-size:12px;letter-spacing:-.25px}
+  #tables th:first-child{width:27%}
+  #tables article{padding:10px 4px}
+  #comparison{padding:14px 9px}
+}

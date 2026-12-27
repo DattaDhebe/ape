@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Delivering test counts without another model call
+
+[144 matched sessions](finish/README.md) separate automatic test evidence from direct delivery of approved counts. Claude Code delivered 7 → 12 correct tasks out of 24, used 11.5% fewer tokens and spent an estimated 47.2% less per success. One locally reported repair still failed independent tests. Codex delivered 0 → 7 and used 4.7% more tokens. Its baseline cost per success is undefined. [Try the stopping rule](https://dattadhebe.github.io/ape/reporter/finish.html#example), [compare three setups](https://dattadhebe.github.io/ape/reporter/finish.html#comparison) or [download the CSV](https://dattadhebe.github.io/ape/reporter/finish.csv).
+
 ## Testing a comparison change on a copy
 
 In [96 local sessions](edges/README.md), experiments with comparison suggestions and automatic test results took Codex from 4 to 8 correct deliveries out of 24 and Claude Code from 4 to 9. Estimated cost per successful delivery fell 49.4% and 55.0% respectively. Both clients spent more overall. Working repairs fell in Codex and stayed flat in Claude Code. [Compare accuracy, tokens and cost](https://dattadhebe.github.io/ape/reporter/edges.html#comparison) or [download both rounds](https://dattadhebe.github.io/ape/reporter/edges.csv).

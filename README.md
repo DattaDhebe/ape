@@ -568,6 +568,15 @@ For a single integration, append one of these options to the command. Use the sa
 
 ## What reduced cost per correct task?
 
+**[Can verified test counts replace the last model call?](https://dattadhebe.github.io/ape/reporter/finish.html#comparison)** · [144 local sessions](eval/agent/finish/README.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/finish.csv)
+
+| Agent alone → automatic test results and eligible local replies | First passes | Tokens | Estimated spend | Cost per success |
+|---|---:|---:|---:|---:|
+| Codex | 0/24 → 7/24 | 388,225 → 406,329 | $0.09217 → $0.09628 | Undefined → $0.01375 |
+| Claude Code | 7/24 → 12/24 | 282,844 → 250,191 | $0.14868 → $0.13453 | $0.02124 → $0.01121 |
+
+Both clients used local Qwen3 4B Instruct. In Claude Code, supplying missing test evidence accounted for the five extra passes. Returning approved counts directly saved eight calls. Estimated cost per success fell 47.2% with both changes. Codex lost a previously working repair and its baseline had no fully verified successes. These results apply to this task mix and host. The [experimental callback](examples/finish.md) stays off in normal setup.
+
 **[Before and after APE in 96 local sessions](https://dattadhebe.github.io/ape/reporter/edges.html#comparison)** · [Download the CSV](https://dattadhebe.github.io/ape/reporter/edges.csv)
 
 | Agent | First-pass accuracy | Tokens | Estimated spend | Cost per success |
