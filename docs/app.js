@@ -28,10 +28,11 @@ function navigate() {
   if (current === 'savings') selectBenchmark(item => '#savings/' + item.run === location.hash);
   for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== current;
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
+    if (link.hash === '#' + current && !['#practice', '#practice/es'].includes(location.hash)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   document.title = el(current + '-title').textContent + ' · Agent Prompt Engineer';
+  renderPractice();
   if (location.hash === '#setup' && !el('setup').open) openSetup();
   if (location.hash === '#rule-check') {
     el('rule-check').open = true;
@@ -176,12 +177,157 @@ function renderStart() {
     : mode === 'Rule' ? (item.downloads.length === 1 ? 'Use ' : 'Choose one active file from ') + item.files + '. Remove the paragraph to undo.'
     : item.canInherit ? 'Requires Node.js 22 or 24 and Git. Setup can reuse a verified parent rule for ' + item.files + ' even with project skills. If all rules are inherited, no files change.'
     : 'Requires Node.js 22 or 24 and Git. Setup preserves existing instructions in ' + item.files + '. See More options for downloads, checks and undo.');
-  text('practiceDifference', custom ? 'Apply project-rule.txt manually'
-    : item.downloads.length === 1 ? 'Includes ' + item.files : 'Includes ' + item.downloads.length + ' instruction files');
-  text('practiceAdvice', custom
-    ? 'Open each folder separately. Apply project-rule.txt only to ape/. In fresh sessions, give both projects this request.'
-    : 'Open each folder separately in the same agent. Check that project instructions are on. Give each fresh session the same request.');
+  renderPractice();
 }
+
+// Only these two public routes are ever included in a result. No location,
+// file, prompt, selected agent or setup data goes into the image or text.
+function practiceResult(es) {
+  const route = es ? '#practice/es' : '#practice';
+  const url = 'https://dattadhebe.github.io/ape/' + route;
+  const headline = es ? 'Dos clics, un solo envío' : 'Two clicks, one save';
+  const post = es
+    ? 'Completé el reto de APE. Probé la corrección con y sin la regla de APE. Ambas versiones evitan envíos duplicados y permiten reintentar si algo falla.'
+    : 'I completed the APE challenge. I tested the fix with and without the APE rule. Both versions prevent duplicate saves and allow retries after failure.';
+  return { url, headline, post: post + '\n' + url };
+}
+
+function paintPracticeCard(canvas, es, result) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+  const ink = '#f9f8ff', mint = '#91f1ce', lavender = '#c4b8ff';
+  const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+  gradient.addColorStop(0, '#18172e');
+  gradient.addColorStop(1, '#332565');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1200, 630);
+  function shape(x, y, w, h, radius, fill) {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, radius);
+    else ctx.rect(x, y, w, h);
+    ctx.fill();
+  }
+  function stroke(points, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (const [x, y] of points) ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+  function label(value, x, y, size, weight, color, width, align = 'left') {
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.font = weight + ' ' + size + 'px system-ui, Arial, sans-serif';
+    ctx.fillText(value, x, y, width);
+  }
+  shape(68, 48, 64, 64, 16, '#674be0');
+  stroke([[93,66],[79,80],[93,94]], ink, 6);
+  stroke([[107,66],[121,80],[107,94]], ink, 6);
+  label('APE   /   Agent Prompt Engineer', 156, 91, 31, 700, lavender, 610);
+  label(es ? 'RETO COMPLETADO' : 'CHALLENGE COMPLETE', 1132, 90, 26, 700, mint, 340, 'right');
+  label(result.headline, 64, 221, 84, 800, ink, 1068);
+  label(es ? 'Si falla el guardado, puedes volver a intentarlo.' : 'A failed request still leaves the button ready for a retry.',
+    68, 291, 35, 400, ink, 1064);
+  ['standard/', 'ape/'].forEach((folder, i) => {
+    const x = 68 + 544 * i;
+    shape(x, 358, 520, 105, 22, '#ffffff14');
+    stroke([[x + 345,412],[x + 354,421],[x + 374,399]], mint, 6);
+    label(folder, x + 35, 424, 38, 600, ink, 275);
+    label('PASS', x + 485, 424, 35, 700, mint, 96, 'right');
+  });
+  stroke([[68,502],[1132,502]], '#ffffff30', 2);
+  label(result.url.slice('https://'.length), 68, 559, 28, 600, lavender, 640);
+  label(es ? 'Resultado autodeclarado' : 'Self-reported result', 1132, 559, 25, 400, ink, 375, 'right');
+  return true;
+}
+
+function showPracticeResult() {
+  const confirmed = el('practicePassed').checked;
+  el('practiceResult').hidden = !confirmed;
+  if (!confirmed) {
+    text('practicePost', '');
+    return;
+  }
+  const es = el('exercise').lang === 'es';
+  const result = practiceResult(es);
+  text('practicePost', result.post);
+  const canvas = el('practiceCard');
+  canvas.hidden = el('savePractice').hidden = !paintPracticeCard(canvas, es, result);
+}
+
+function renderPractice() {
+  const es = location.hash === '#practice/es';
+  const focused = es || location.hash === '#practice';
+  el('start').classList.toggle('challenge', focused);
+  el('practiceChoice').hidden = !focused;
+  el('exercise').lang = es ? 'es' : 'en';
+  el('practiceLink').href = es ? '#practice/es' : '#practice';
+  const language = el('practiceLanguage');
+  language.href = es ? '#practice' : '#practice/es';
+  language.lang = language.hreflang = es ? 'en' : 'es';
+  language.textContent = es ? 'English' : 'Español';
+  for (const node of el('exercise').querySelectorAll('[data-es]')) {
+    node.dataset.en ??= node.textContent;
+    node.textContent = es ? node.dataset.es : node.dataset.en;
+  }
+  if (focused) {
+    el('start').setAttribute('aria-labelledby', 'practiceTitle');
+    el('practiceTitle').setAttribute('aria-level', '1');
+    document.title = el('practiceTitle').textContent + ' · APE';
+  } else {
+    el('start').setAttribute('aria-labelledby', 'start-title');
+    el('practiceTitle').removeAttribute('aria-level');
+  }
+  const copy = el('copyPractice');
+  copy.title = es ? 'Copiar solicitud de ejemplo' : 'Copy example request';
+  copy.setAttribute('aria-label', copy.title);
+  const agent = el('startAgent').value;
+  const select = el('practiceAgent');
+  const titles = {
+    all: 'Todos los agentes compatibles',
+    agents: 'Compatible con AGENTS.md',
+    custom: 'Otro / instrucciones propias',
+  };
+  select.replaceChildren(...Array.from(el('startAgent').options, option => {
+    const clone = option.cloneNode(true);
+    if (es && titles[clone.value]) clone.textContent = titles[clone.value];
+    return clone;
+  }));
+  select.value = agent;
+  const item = codingSetupFor(agent);
+  if (es) {
+    text('practiceDifference', !item.command ? 'Aplica project-rule.txt manualmente'
+      : item.downloads.length === 1 ? 'Incluye ' + item.files : 'Incluye ' + item.downloads.length + ' archivos de instrucciones');
+    text('practiceAdvice', !item.command
+      ? 'Abre las carpetas por separado. Aplica project-rule.txt solo a ape/. Inicia una sesión nueva en cada carpeta con la misma solicitud.'
+      : 'Abre las carpetas por separado con el mismo agente. Activa las instrucciones del proyecto e inicia una sesión nueva en cada carpeta con esta solicitud.');
+  } else {
+    text('practiceDifference', !item.command ? 'Apply project-rule.txt manually'
+      : item.downloads.length === 1 ? 'Includes ' + item.files : 'Includes ' + item.downloads.length + ' instruction files');
+    text('practiceAdvice', !item.command
+      ? 'Open each folder separately. Apply project-rule.txt only to ape/. In fresh sessions, give both projects this request.'
+      : 'Open each folder separately in the same agent. Check that project instructions are on. Give each fresh session the same request.');
+  }
+  showPracticeResult();
+}
+
+el('practiceAgent').onchange = () => {
+  el('startAgent').value = el('practiceAgent').value;
+  el('startAgent').onchange();
+};
+el('practicePassed').onchange = showPracticeResult;
+el('copyPracticePost').onclick = () => copyFrom('practicePost');
+el('savePractice').onclick = () => {
+  if (!el('practicePassed').checked) return;
+  const es = el('exercise').lang === 'es';
+  el('practiceCard').toBlob(blob => {
+    if (blob) downloadFile('ape-' + (es ? 'reto' : 'challenge') + '.png', blob, 'image/png');
+    else notify(es ? 'No se pudo crear el PNG. Copia el texto.' : 'PNG unavailable. Copy the text instead.');
+  }, 'image/png');
+};
+
 for (const name of modes) {
   el('via' + name).onclick = () => {
     mode = name;
@@ -202,6 +348,7 @@ el('downloadPractice').onclick = () => {
 };
 
 el('codingAgent').onchange = () => {
+  el('practicePassed').checked = false;
   el('codingOperation').value = 'command';
   showCodingSetup();
   renderStart();
@@ -249,15 +396,16 @@ el('dismissThanks').onclick = () => { el('thanks').hidden = true; };
 
 async function copyFrom(id) {
   const target = el(id);
+  const es = id.startsWith('practice') && el('exercise').lang === 'es';
   if (!target.textContent) return;
   try {
     await navigator.clipboard.writeText(target.textContent);
-    notify('Copied to clipboard');
+    notify(es ? 'Texto copiado' : 'Copied to clipboard');
     if (id !== 'sampleText') offerSupport();
   } catch {
     target.focus();
     window.getSelection().selectAllChildren(target);
-    notify('Text selected. Use your device’s Copy command.');
+    notify(es ? 'Texto seleccionado. Usa la opción Copiar de tu dispositivo.' : 'Text selected. Use your device’s Copy command.');
   }
 }
 el('copyResult').onclick = () => copyFrom('result');

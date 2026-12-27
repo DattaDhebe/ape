@@ -104,24 +104,45 @@
             <p class="hint">In a Git subfolder, choose <code>codex</code>, <code>claude</code> or <code>both</code> to <a href="https://github.com/DattaDhebe/ape#pin-a-specific-build">reuse a verified parent rule</a>. Setup checks each folder up to the Git root. Use <code>setup --agent both --check</code> for both clients to check for duplicate rules and the default 32 KiB Codex limit. Start a fresh session and confirm one active copy. A parent import can be missing even if a direct rule works.</p>
           </details>
       </div>
-      <div class="practicePanel">
+      <div class="practicePanel" id="exercise" lang="en">
         <div class="exercise">
-          <div class="practiceLabel"><svg aria-hidden="true"><use href="#grid"/></svg>Practice project</div>
-          <h2>Fix a double-click bug</h2>
-          <p>Try APE before changing your own project. The ZIP contains two copies of a broken Save button.</p>
+          <div class="practiceLabel">
+            <svg aria-hidden="true"><use href="#grid"/></svg>
+            <a href="#practice" id="practiceLink" data-es="Reto de programación">Practice project</a>
+            <a href="#practice/es" id="practiceLanguage" lang="es" hreflang="es">Español</a>
+          </div>
+          <h2 id="practiceTitle" data-es="Corrige un fallo de doble clic">Fix a double-click bug</h2>
+          <p data-es="Prueba APE sin modificar tu proyecto. El ZIP contiene dos copias del mismo botón Guardar con un fallo.">Try APE before changing your own project. The ZIP contains two copies of a broken Save button.</p>
+          <div class="startChoice" id="practiceChoice" hidden>
+            <label for="practiceAgent" data-es="Tu agente de programación">Your coding agent</label>
+            <select id="practiceAgent"></select>
+          </div>
           <div class="folderPair">
-            <div><code>standard/</code><span>Original project</span></div>
+            <div><code>standard/</code><span data-es="Proyecto original">Original project</span></div>
             <div><code>ape/</code><span id="practiceDifference"></span></div>
           </div>
-          <button class="btn" id="downloadPractice"><svg aria-hidden="true"><use href="#download"/></svg>Download both projects</button>
+          <button class="btn" id="downloadPractice"><svg aria-hidden="true"><use href="#download"/></svg><span data-es="Descargar ambos proyectos">Download both projects</span></button>
         </div>
         <div class="practiceTask">
           <p id="practiceAdvice"></p>
           <div class="exampleRequest">
-            <p id="practicePrompt" tabindex="0">Fix the Save button so a double-click sends just one request. Let me retry if saving fails.</p>
+            <p id="practicePrompt" tabindex="0" data-es="Corrige el botón Guardar para que un doble clic envíe una sola solicitud. Si falla el guardado, permíteme volver a intentarlo.">Fix the Save button so a double-click sends just one request. Let me retry if saving fails.</p>
             <button class="quiet" id="copyPractice" aria-label="Copy example request" title="Copy example request"><svg aria-hidden="true"><use href="#copy"/></svg></button>
           </div>
-          <p>Run <code>node check.mjs</code> before and after each fix with Node.js 22 or 24. Both starters should fail first.</p>
+          <p class="practiceCheck"><span data-es="Con Node.js 22 o 24, ejecuta">With Node.js 22 or 24, run</span> <code>node check.mjs</code> <span data-es="en cada carpeta antes y después de corregir solo">in each folder before and after fixing only</span> <code>save.mjs</code>. <span data-es="Ambas pruebas deben fallar al principio.">Both starters should fail first.</span></p>
+          <label class="practiceConfirm">
+            <input type="checkbox" id="practicePassed" aria-controls="practiceResult" autocomplete="off">
+            <span data-es="Ya ejecuté la prueba y obtuve PASS en ambas carpetas.">I ran the check and got PASS in both folders.</span>
+          </label>
+          <div id="practiceResult" hidden>
+            <canvas id="practiceCard" width="1200" height="630" aria-hidden="true"></canvas>
+            <p id="practicePost" tabindex="0"></p>
+            <div class="startActions">
+              <button class="btn primary" id="savePractice" data-es="Descargar tarjeta PNG">Download PNG card</button>
+              <button class="quiet" id="copyPracticePost" data-es="Copiar texto y enlace">Copy text and link</button>
+            </div>
+            <p class="hint" data-es="Tú confirmas el resultado. La página no lee tus archivos ni publica nada.">You report the result. This page never reads your project files or posts anything.</p>
+          </div>
         </div>
       </div>
     </div>
