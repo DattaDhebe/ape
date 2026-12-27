@@ -2,6 +2,8 @@
 
 A shorter draft can omit a rule, increase output length or cost more to produce than it saves. Compare complete answers on identical inputs and count the setup work.
 
+[Compare prompts across languages](global/README.md) on support tickets and order messages. Replay the local results offline or add a language to the [open contributor challenge](https://github.com/DattaDhebe/ape/issues/1).
+
 For full CLI sessions, see the [Codex and Claude Code comparison](agent/README.md). It measures first-attempt accuracy and estimates cost per successful task with and without cache discounts.
 
 ## Results from one local model

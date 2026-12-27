@@ -10,6 +10,9 @@
 
 **Turn rough requests into reusable prompts and test the code your agent writes.**
 
+**[Join the global prompt challenge](https://github.com/DattaDhebe/ape/issues/1)** · [Run the multilingual examples](eval/global/README.md)<br>
+Bring a task in any language. Test whether a shorter instruction still handles every exception.
+
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Check a JSON reply](https://dattadhebe.github.io/ape/accept/) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe)
 
 **The community-run [Claude Skills Registry](https://majiayu000.github.io/claude-skill-registry/?q=agent-prompt-engineer) published APE’s [`agent-prompt-engineer` skill](skills/agent-prompt-engineer/SKILL.md).**<br>

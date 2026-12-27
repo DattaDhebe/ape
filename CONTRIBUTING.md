@@ -1,5 +1,15 @@
 # Contributing
 
+## Join the global challenge
+
+APE welcomes contributions year-round, from every country and in any language. [Issue #1](https://github.com/DattaDhebe/ape/issues/1) is open to individuals, classrooms, local meetups and international open-source communities. A single example or translation review is useful. No event registration, paid API or model is required.
+
+- **Know a language?** Read [a ticket and its shorter instruction](eval/global/practice.json). Check whether the same user would receive the same answer. Comment on the issue with the language, case ID and one phrasing that changes the decision.
+- **Want to add a case?** Follow the [starter guide](eval/global/README.md#add-a-language-or-task). Send a small pull request with a synthetic example and its grading rule. You can write the explanation in your preferred language.
+- **Have a local model?** [Run both versions](eval/global/README.md#run-your-own-comparison). Include the model digest, settings, cases, losses and usage. Redact private information before sharing.
+
+## Other prompts and benchmarks
+
 A useful contribution shows the decision a model gets wrong and supplies a small test that would catch it. Try a different language, a boundary case, or a prompt you use repeatedly.
 
 1. Fork the repo and create a branch. Use invented or public examples. Remove customer text, secrets, paths, account IDs and other private details.
