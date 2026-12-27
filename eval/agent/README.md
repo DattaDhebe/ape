@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Selecting shorter instructions after setup
+
+[Compare 128 additional local calls](https://dattadhebe.github.io/ape/validated/) from a [paired trial in English, French and Spanish](validated/README.md). Estimated cost per success fell 27.5% in Codex and 29.3% in Claude Code. Estimated spend rose 8.8% in Codex and fell 8.1% in Claude Code. The selector activated on only 3 of 16 tasks and on 3 of 24 controls. A [second screen](intent-check/README.md) failed on fresh requests. Neither version ships in the launcher.
+
 ## Avoiding a JSON retry
 
 In a [replay of 107 extraction calls](object-retry/README.md), a program requiring a single JSON object could have avoided 43 retries. Estimated cost per success fell 25.7% in Codex and 83.4% in Claude Code. Two unwrapped replies had wrong values, and one skipped retry had recovered a correct answer. This reuses [existing sessions](installed/README.md). The application must verify the facts before accepting a result.

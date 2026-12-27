@@ -51,6 +51,21 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
+### Do shorter instructions pay off?
+
+**[Explore 128 local runs by task, language and cache price](https://dattadhebe.github.io/ape/validated/)** · [Inspect both rounds](eval/agent/validated/README.md) · [Track your own savings](#live-savings)
+
+After project setup, we tested an experimental rule that picks shorter instructions from an ordinary request. Both agents used local Qwen3 4B Instruct on the same 16 English, French and Spanish tasks twice. No retries fired, so first and final scores match.
+
+| Standard → experiment | Correct first try | Total tokens | Est. spend | Est. cost per success | Cost per success fell by |
+|---|---:|---:|---:|---:|---:|
+| Codex | 6 → 9 / 32 | 178,220 → 157,197 | $0.041909 → $0.045604 | $0.006985 → $0.005067 | 27.5% |
+| Claude Code | 10 → 13 / 32 | 56,838 → 51,684 | $0.061649 → $0.056627 | $0.006165 → $0.004356 | 29.3% |
+
+Codex used **11.8% fewer tokens** but spent an estimated **8.8% more** as it reused less cached input. Claude Code used **9.1% fewer tokens** and spent an estimated **8.1% less**. These are estimates at example prices.
+
+**The experiment stays off.** Removing one French extraction from both rounds reduces the estimated savings per success to 7.8% for Codex and 14.2% for Claude Code. One Codex repair regressed with unchanged instructions. The rule missed every repair and classification and activated on 3 of 24 unsuitable requests. A [revised rule](eval/agent/intent-check/README.md) also failed before model testing.
+
 ### Can a local JSON check avoid a retry?
 
 [Try the checker](https://dattadhebe.github.io/ape/accept/) · [See the comparison](https://dattadhebe.github.io/ape/accept/#object-retry) · [Inspect both rounds and mistakes](eval/agent/object-retry/README.md)

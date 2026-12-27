@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Do shorter instructions pay off? · APE</title>
+  <meta name="description" content="Explore 128 local Codex and Claude Code runs by task, language, round and cache price. Check the experimental request selector offline.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/validated/">
+  <link rel="stylesheet" href="../savings/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./intent.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../">
+      <svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>
+      Agent Prompt Engineer
+    </a>
+    <nav aria-label="Results">
+      <a href="#preview">Try the selector</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/validated">Method &amp; data</a>
+      <a class="primary" href="../savings/">Track live savings</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <h1>Do shorter instructions pay off?</h1>
+    <span class="tag">Experiment · Off by default</span>
+  </div>
+  <p>We compared standard instructions with automatic selection of a shorter role for the same 16 requests. Each agent ran both versions twice on local Qwen3 4B Instruct. All 128 calls count, including mistakes.</p>
+  <noscript>Enable JavaScript to compare the results or read the linked report.</noscript>
+  <section class="panel" aria-label="Filter results">
+    <div class="filters">
+      <label>Task
+        <select id="workload">
+          <option value="all">All tasks</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Language
+        <select id="language">
+          <option value="all">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="repeat">
+          <option value="all">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label><span>Cache read <output for="cache" id="rate"></output></span>
+        <input type="range" id="cache" min="0" max="100" value="10" step="1" aria-describedby="prices">
+      </label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="hint" id="prices">Illustrative USD per million tokens. Input $1, output $4, cache write $1.25. Slide to $1 to charge full input price for reads. Setup and local checks incurred no provider fees.</p>
+  </section>
+  <div id="results" aria-live="polite" aria-atomic="true"></div>
+  <section class="panel">
+    <h2>Why the experiment stays off</h2>
+    <p><strong>Across the full study,</strong> the selector recognized only 3 of 16 requests. It missed every code repair and classification and activated on 3 of 24 requests that needed standard handling. Neither agent met the 30% cost target consistently across workloads and rounds.</p>
+    <p>Both agents gained two correct extractions on the same French request. Omitting that one request from both rounds at the original prices brings the estimated savings per success down to <strong>7.8% for Codex and 14.2% for Claude Code</strong>. This calculation keeps the other recorded charges unchanged.</p>
+    <p>One Codex repair regressed and one writing result improved even though their instructions stayed the same. The checks never removed a code fence or triggered a retry. These small samples cannot predict future savings.</p>
+    <details>
+      <summary>How to read the comparison</summary>
+      <p>Before uses the standard role after project setup. After changes only the default role when a request qualifies. Both use the original request and project rules. Tests check code, exact answers check JSON and labels, and three blinded AI reviewers assess writing. First and final passes match because each request used one call.</p>
+      <p>Cost per success divides total estimated spend by final passes. A dash means no passes or an undefined comparison. Bar lengths compare each pair on its own scale. Token totals include cached reads. When a shorter role changes a cached prefix, the model can process more fresh input at a higher price. Running locally produced no provider bill.</p>
+      <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/validated/evidence.json">Inspect the anonymized usage and grades on GitHub →</a></p>
+    </details>
+  </section>
+  <section class="panel" id="preview">
+    <div class="bar">
+      <h2>Try the revised selector</h2>
+      <span class="tag">Separate test · No model calls</span>
+    </div>
+    <p>A second version looked for the sentence that describes the answer format. On fresh examples it recognized 5 of 16 requests and wrongly selected 2 of 45 controls. We stopped before running either agent.</p>
+    <div class="examples" id="examples">
+      <button type="button">English repair</button>
+      <button type="button">French extraction</button>
+      <button type="button">Spanish writing</button>
+      <button type="button">Missing information</button>
+    </div>
+    <label for="request">Choose an example or type a request</label>
+    <textarea id="request" rows="6" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="local"></textarea>
+    <p id="local" class="hint">This check runs in the page. It sends and saves nothing. The prototype considers requests from 100 to 8,192 characters.</p>
+    <div id="decision" role="status" aria-atomic="true"></div>
+    <details id="instructions" hidden>
+      <summary>Read the proposed role</summary>
+      <p id="role"></p>
+    </details>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/intent-check">Review the missed tasks and false selections →</a></p>
+  </section>
+  <aside class="bar">
+    <div><h2>How much have you saved?</h2><p>Track your own tokens, estimated savings and cost per success by session, week and month.</p></div>
+    <a class="primary" href="../savings/">Open the savings dashboard →</a>
+  </aside>
+</main>
+</body>
+</html>
