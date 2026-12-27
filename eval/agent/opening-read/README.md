@@ -35,6 +35,8 @@ The estimator counts each model call once, including failures. Rates in USD per 
 
 The [release check](decision.mjs) enforces the frozen coverage requirement in addition to the numerical comparisons. It also requires a matching read receipt on the first metered call. A later read of identical content can make that timing uncertain. Neither a positive overall average nor passing a subset of workloads can qualify the selector.
 
+Use [summary.mjs](summary.mjs) for the release decision once a complete anonymous evidence file exists. It reconciles all three comparisons at both prices, including both repeats for each workload. The original verifier checks the records and numerical thresholds but can miss a workload with no selections. It also groups the host's initial read with model lookups. The [display calculation](views.mjs) counts successful host reads and model-requested reads or searches separately. Interrupted sessions have no verified tool history. Prior metered charges still count, and the affected spend is a lower bound. Full input pricing uses the same calls and cache history.
+
 ## Reproduce the screen
 
 Use Node.js 22 or 24 at the repository root. These commands need no model.

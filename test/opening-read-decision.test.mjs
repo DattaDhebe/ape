@@ -5,6 +5,8 @@ import { decision } from '../eval/agent/opening-read/decision.mjs';
 import { select } from '../eval/agent/opening-read/dispatch.mjs';
 import { verify } from '../eval/agent/opening-read/report.mjs';
 import { protocol } from '../eval/agent/opening-read/run.mjs';
+import { summarize } from '../eval/agent/opening-read/summary.mjs';
+import { comparison } from '../eval/agent/opening-read/views.mjs';
 
 const frozen = await protocol();
 const receipt = receivedAt => ({ received: true, receivedAt });
@@ -84,4 +86,62 @@ test('every selected file must reach the first paid call in both repeats on each
   assert.equal(decision(study, data).release, false);
   read.bytes++;
   assert.throws(() => decision(study, data), /invalid initial read/);
+});
+
+test('opening report separates host reads, model lookups and real calls across all three comparisons', () => {
+  const data = evidence(frozen);
+  const row = data.blocks.find(b => b.agent === 'codex' && b.arm === 'optimized' && b.repeat === 1)
+    .trials.find(t => t.id === 'suite-extraction-03');
+  row.calls[0] = { input: 100, output: 1, cacheRead: 1000, cacheWrite: 40, extraCost: 0 };
+  row.tools.splice(1); // The host alone supplied this source.
+  const result = summarize(frozen, data);
+  assert.equal(result.release, false);
+  assert.equal(result.pairs.length, 48);
+  const select = { agent: 'codex', workload: 'extraction', language: 'es', repeat: 1 };
+  const { after } = comparison(result, select);
+  assert.equal(after.first, 1);
+  assert.equal(after.calls, 2);
+  assert.equal(after.modelReads, 0);
+  assert.equal(after.hostReads, 1);
+  assert.equal(after.firstReceipts, 1);
+  assert.equal(after.tokens, 2261);
+  assert.equal(after.costPerSuccess, 1434 / 1e6);
+  assert.equal(comparison(result, { ...select, price: 'full' }).after.costPerSuccess, 2324 / 1e6);
+  const guide = comparison(result, { ...select, before: 'counts' }).before;
+  assert.equal(guide.hostReads, 0);
+  assert.equal(guide.modelReads, 1);
+  assert.equal(comparison(result, { agent: 'claude', language: 'fr' }).before.attempts, 8);
+  assert.throws(() => comparison(result, { agent: 'other' }));
+  assert.throws(() => comparison(result, { agent: 'codex', before: 'counts', after: 'counts' }));
+  row.answer = 'should never be exported';
+  assert.throws(() => summarize(frozen, data));
+});
+
+test('failed deliveries retain costs, missing charges suppress totals and only interrupt matched histories', () => {
+  const data = evidence(frozen);
+  const block = data.blocks.find(b => b.agent === 'claude' && b.arm === 'counts' && b.repeat === 2);
+  const index = block.trials.findIndex(t => t.id === 'suite-classification-02');
+  const { id, calls } = block.trials[index];
+  block.trials[index] = { id, status: 'unmetered', calls: calls.slice(0, 1), problem: 'no-final' };
+  const other = block.trials.find(t => t.id === 'suite-extraction-02');
+  other.tools = [];
+  other.pass = false; // A correct answer without a receipt fails.
+  const result = summarize(frozen, data);
+  const filter = { agent: 'claude', after: 'counts', repeat: 2 };
+  const affected = comparison(result, filter);
+  assert.equal(affected.after.first, 10);
+  assert.equal(affected.after.unknown, 1);
+  assert.equal(affected.lost, 2);
+  assert.equal(affected.after.costPerSuccess, null);
+  assert.equal(affected.savings, null);
+  assert.equal(affected.interrupted, true);
+  assert.equal(affected.after.knownCost, (30 - 1) * 3580 / 1e6);
+  const missed = comparison(result, { ...filter, workload: 'extraction', language: 'fr' });
+  assert.equal(missed.after.first, 0);
+  assert.equal(missed.after.costPerSuccess, null);
+  assert.equal(missed.after.knownCost, 7160 / 1e6);
+  assert.equal(missed.interrupted, true);
+  assert.equal(comparison(result, { ...filter, repeat: 1 }).interrupted, false);
+  assert.equal(comparison(result, { agent: 'claude' }).interrupted, false);
+  assert.equal(comparison(result, { agent: 'codex', after: 'counts' }).interrupted, false);
 });
