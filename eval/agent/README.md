@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Reading a named file before the first model call
+
+The [revised selector](opening-read/README.md) found 4 of 9 named files and left 30 controls alone. It missed both writing sources. [Try the 42 requests](https://dattadhebe.github.io/ape/opening-read/) without sharing any files. Selection alone cannot establish a saving.
+
 ## Retrying an unchanged repair
 
 The [interrupted retry trial](echo/README.md) recorded 84 calls across the two clients. None triggered a retry. One further start has unknown usage. Two of 24 separate controls would have triggered an unwanted retry, so the experiment stays off. The trial provides no estimate of accuracy or savings.

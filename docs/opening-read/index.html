@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Which file would APE read first? · APE</title>
+  <meta name="description" content="Test APE's experimental file selection in English, Spanish and French. Explore 12 projects and 30 requests where the agent should wait.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/opening-read/">
+  <link rel="stylesheet" href="../savings/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="screen.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Project tools"><a href="#try">Try a request</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/opening-read">Method</a><a class="primary" href="../savings/">Live savings</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="kicker">Project files · Experimental</div>
+  <h1>Which file would APE read first?</h1>
+  <p class="lead">If you name a file, a local tool could open it before the model asks. Test how often APE recognizes the request and when it waits for the agent.</p>
+  <section aria-labelledby="summary">
+    <h2 id="summary">What happened on 12 new projects?</h2>
+    <div class="grid">
+      <article><h3>Named files selected</h3><strong>4 of 9</strong>
+        <progress aria-label="Named files selected" value="4" max="9"></progress>
+        <p>Two repairs, one extraction and one classification. Five files were missed.</p>
+      </article>
+      <article><h3>Self-contained tasks left alone</h3><strong>3 of 3</strong>
+        <progress aria-label="Self-contained tasks left alone" value="3" max="3"></progress>
+        <p>Each task supplied its own facts, so it needed no project file.</p>
+      </article>
+      <article><h3>Separate controls left alone</h3><strong>30 of 30</strong>
+        <progress aria-label="Separate controls left alone" value="30" max="30"></progress>
+        <p>These included quotes, requests to wait and references to older versions.</p>
+      </article>
+    </div>
+    <p class="context">All four selections matched the intended file. Both writing tasks with a source were missed. This measures file selection alone. Reading a file can also add tokens if the agent would have answered without it.</p>
+  </section>
+  <section class="panel" id="try" aria-labelledby="tryTitle">
+    <div class="bar"><h2 id="tryTitle">Try the selector</h2><span class="tag">Runs in this tab</span></div>
+    <p>Choose an example, then edit the request. The page uses only filenames and sizes. It cannot open your files, save text or send requests.</p>
+    <noscript><p>Enable JavaScript to try the selector.</p></noscript>
+    <div class="inputs" id="interactive" hidden>
+      <div>
+        <label for="example">Example</label>
+        <select id="example"></select>
+        <div class="bar row"><label for="request">Request</label><button type="button" id="restore">Restore example</button></div>
+        <textarea id="request" rows="8" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div>
+        <h3>Approved filenames</h3>
+        <ul id="files"></ul>
+        <label class="consent"><input type="checkbox" checked id="approval"> Allow a full read of these sample files</label>
+        <div id="verdict" role="status" aria-atomic="true"></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="limits">
+    <h2 id="limits">Why automatic reads stay off</h2>
+    <p>The <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/first-read/">first version</a> selected one of nine named files and missed an instruction to wait. The revised selector looks for a direct request, checks the rest for restrictions and requires one exact match in the approved list. Each file must fit within 4,096 bytes.</p>
+    <p>The two versions used different examples. This small test cannot guarantee a correct decision on new wording. In the experiment a trusted host grants access to the synthetic project files. The normal installer leaves file decisions to your coding agent.</p>
+  </section>
+</main>
+</body>
+</html>

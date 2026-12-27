@@ -87,6 +87,7 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 [**Read the benchmark reports →**](docs/benchmarks.md) · [Compare results by language](https://dattadhebe.github.io/ape/languages/constraints.html) · [Explore agent runs](https://dattadhebe.github.io/ape/agents/)
 
+- [Which file would APE read first?](https://dattadhebe.github.io/ape/opening-read/) Try 42 examples in English, Spanish and French. The selector found 4 of 9 named files and stays off.
 - <a name="does-a-shared-opening-improve-results"></a>[Does a shared opening improve results?](docs/benchmarks.md#does-a-shared-opening-improve-results)
 - <a name="do-shorter-instructions-pay-off"></a>[Do shorter instructions pay off?](docs/benchmarks.md#do-shorter-instructions-pay-off)
 - <a name="can-a-local-json-check-avoid-a-retry"></a>[Can a local JSON check avoid a retry?](docs/benchmarks.md#can-a-local-json-check-avoid-a-retry)
