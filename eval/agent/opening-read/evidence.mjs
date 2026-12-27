@@ -8,7 +8,7 @@ import { blind } from '../report.mjs';
 import { reviewPanel } from '../prefix/report.mjs';
 import { protocol, readBlock, source } from './run.mjs';
 import { record, verify } from './report.mjs';
-const forms = [1, 2, 3].map(n => join(local, 'first-read-review-' + n + '.local.json'));
+const forms = [1, 2, 3].map(n => join(local, 'opening-read-review-' + n + '.local.json'));
 
 export async function published() {
   return verify(await protocol(), JSON.parse(await source('evidence.json')));
@@ -72,7 +72,7 @@ async function main(action) {
     return;
   }
   if (action === 'replicate') {
-    await writeFile(join(local, 'first-read-replication.local.json'), JSON.stringify({ data, reports }) + '\n',
+    await writeFile(join(local, 'opening-read-replication.local.json'), JSON.stringify({ data, reports }) + '\n',
       { flag: 'wx', mode: 0o600 });
     console.log('Stored replication privately. All workloads qualified', reports.qualifies);
     return;

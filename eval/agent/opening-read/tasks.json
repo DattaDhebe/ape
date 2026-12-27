@@ -1,0 +1,155 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I'm updating the bike rental listing. Our standard hire includes a lock and lasts 4 hours. The twilight special lasts 2 hours and includes a lock too, but only standard hires include a helmet. The special's booking code is 0074. Give me just the twilight special as a JSON object with exactly three keys. Use a string for code, an integer for hours and a boolean for helmetIncluded.",
+    "inline": true,
+    "files": {
+      "README.md": "The riverside bike shop offers rentals and repairs.\n",
+      "docs/returns.md": "Return bikes to the rack outside the workshop.\n",
+      "assets/signs.txt": "Day hire, Evening rides, Helmet fitting\n",
+      "config/fleet.json": "{\"tandems\":4,\"cityBikes\":18}\n"
+    },
+    "expected": {
+      "code": "0074",
+      "hours": 2,
+      "helmetIncluded": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour la tournée du jeudi, relève dans public/livraisons.txt les consignes à jour de la boulangerie. Réponds uniquement par un objet JSON à trois clés. Mets le nom exact du point de dépôt dans lieu (chaîne), le nombre de caisses dans caisses (entier) et indique dans signature (booléen) si une signature est obligatoire.",
+    "inline": false,
+    "files": {
+      "README.md": "La coopérative livre de la farine aux commerces du quartier.\n",
+      "config/tournee.json": "{\"vehicule\":\"Fourgon 2\",\"capacite\":36}\n",
+      "public/livraisons.txt": "Boulangerie du Canal\nLe lundi et le jeudi, déposez 8 caisses au point « Quai nord » contre signature.\nRectificatif permanent pour le jeudi uniquement. Le point de dépôt devient « Cour des Tilleuls » et la quantité passe à 11 caisses. La signature reste obligatoire.\nLe café voisin reçoit 5 caisses le jeudi sans signature.\n",
+      "docs/retours.md": "Les caisses vides sont récupérées à la livraison suivante.\n"
+    },
+    "expected": {
+      "lieu": "Cour des Tilleuls",
+      "caisses": 11,
+      "signature": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Necesito importar la sesión del sábado por la tarde. Consulta public/talleres.txt y devuelve solo un objeto JSON con estas tres claves exactas. Para sala usa el nombre de la sala tal como aparece en el programa, para plazas usa un entero con el aforo total y para interprete usa el nombre del intérprete como cadena o null si no habrá intérprete.",
+    "inline": false,
+    "files": {
+      "README.md": "El centro de artes organiza talleres durante el fin de semana.\n",
+      "docs/inscripciones.md": "Al agotarse las plazas se abre una lista de espera.\n",
+      "config/reservas.json": "{\"maximoPorPersona\":2}\n",
+      "public/talleres.txt": "Programa de grabado\nSábado por la mañana. Sala Olivo, aforo de 16 personas, con la intérprete Ana Gil.\nSábado por la tarde. Sala Nogal, aforo de 24 personas, quedan 7 plazas. La intérprete prevista ha cancelado y la sesión se hará sin intérprete.\nDomingo por la tarde. Sala Olivo, aforo de 16 personas, con el intérprete Luis Ríos.\n"
+    },
+    "expected": {
+      "sala": "Sala Nogal",
+      "plazas": 24,
+      "interprete": null
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Je suis à l’accueil du concert. Les abonnés passent par la file Abonnés et les autres par la file Public. Toute personne qui doit retirer son billet sur place passe d’abord par la file Retrait, même avec un abonnement. Une abonnée a reçu un courriel de confirmation mais doit récupérer son billet au guichet. Vers quelle file dois-je la diriger en premier ? Donne uniquement le nom exact de la file.",
+    "inline": true,
+    "files": {
+      "README.md": "La salle accueille des concerts de musique de chambre.\n",
+      "assets/panneaux.txt": "Entrée du public, Vestiaire, Sortie des artistes\n",
+      "docs/abonnements.md": "La carte de la saison précédente reste valable pour le concert de rentrée.\n",
+      "config/salle.json": "{\"balcon\":true}\n"
+    },
+    "expected": "Retrait"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "es",
+    "request": "En la feria tenemos un puesto de 6 metros cuadrados que vende cuadernos hechos a mano. Usará una lámpara de pilas y no necesita enchufe. Según public/puestos.txt, ¿qué tarifa le corresponde? Responde solo con la etiqueta exacta de la tarifa.",
+    "inline": false,
+    "files": {
+      "README.md": "La feria reúne a librerías, ilustradores y talleres artesanales.\n",
+      "public/puestos.txt": "Tarifas por día\nSe aplica Conexión a cualquier puesto que solicite acceso a la red eléctrica, sea cual sea su tamaño. Los aparatos de pilas no cuentan como conexión. Para los demás puestos se aplica Básica hasta 6 metros cuadrados inclusive y Ampliada por encima de esa superficie.\n",
+      "docs/montaje.md": "El montaje empieza a las ocho y termina una hora antes de la apertura.\n",
+      "config/plano.json": "{\"pasillos\":4,\"puestos\":32}\n"
+    },
+    "expected": "Básica"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which queue gets loom 12 after its most recent test in public/looms.txt? Send a loom to Repair if it still skips any stitches, to Adjust if the only remaining issue is uneven tension, and to Ready if both checks pass. Reply with the queue name alone, using the spelling shown.",
+    "inline": false,
+    "files": {
+      "README.md": "Each weaving station has a numbered loom and a tool drawer.\n",
+      "docs/yarn.md": "Use plain cotton for test swatches.\n",
+      "public/looms.txt": "Weaving room test log\n09:20 — Loom 12 skipped two stitches. Tension was uneven.\n10:05 — Loom 12 completed a new swatch without skipping a stitch. Tension is still uneven along the left edge.\n10:15 — Loom 21 passed both checks.\n",
+      "config/tests.json": "{\"rowsPerSwatch\":20}\n"
+    },
+    "expected": "Adjust"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "es",
+    "request": "Escribe en español un aviso de hasta 30 palabras para quienes vienen a recoger sus piezas de cerámica. Este viernes la recogida será en el patio, no en el taller. Deben traer la ficha azul y llegar antes de las 18:00. Incluye los tres datos.",
+    "inline": true,
+    "files": {
+      "README.md": "El estudio ofrece cursos de torno y modelado.\n",
+      "docs/horno.md": "Las piezas grandes se cuecen por separado.\n",
+      "config/turnos.json": "{\"cierreDelTaller\":\"19:30\"}\n",
+      "assets/rotulos.txt": "Aula, Taller, Patio, Almacén\n"
+    },
+    "rubric": [
+      "It directs people to the courtyard to collect their pottery this Friday.",
+      "It asks them to bring the blue slip or card.",
+      "It tells them to arrive before 18:00.",
+      "The entire reply is in Spanish and contains at most 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Please turn the rain plan in public/rehearsal.txt into a two-sentence text message in English for the youth choir. It's raining today. Tell singers where to meet, when to arrive and what to bring instead of their usual folders.",
+    "inline": false,
+    "files": {
+      "README.md": "The summer concert brings the youth choir and the adult choir together.\n",
+      "config/concert.json": "{\"doorsOpen\":\"18:30\"}\n",
+      "docs/parking.md": "Drivers can use the car park behind the pavilion.\n",
+      "public/rehearsal.txt": "Youth choir rehearsal\nIn dry weather meet at the bandstand at 4 pm with your music folders. In rain meet in the pavilion's upstairs hall at 3:45 pm. Leave your folders at home and bring a pencil for marking the spare scores.\nThe adult choir meets in the downstairs café at 5 pm in all weather.\n"
+    },
+    "rubric": [
+      "It directs the youth choir to the upstairs hall in the pavilion.",
+      "It asks singers to arrive at 3:45 pm or 15:45.",
+      "It asks singers to bring a pencil in place of their usual music folders.",
+      "The entire reply consists of exactly two sentences in English."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "fr",
+    "request": "À partir de public/consigne.txt, rédige en français une seule phrase pour aider un visiteur qui a perdu son ticket de vestiaire. Précise à qui s’adresser, ce qu’il faut décrire et à quel moment le visiteur pourra récupérer son manteau.",
+    "inline": false,
+    "files": {
+      "README.md": "Le théâtre propose un vestiaire gratuit les soirs de spectacle.\n",
+      "public/consigne.txt": "Vestiaire du théâtre\nSur présentation du ticket, les manteaux sont rendus dès le début de l’entracte ou à la sortie. En cas de perte du ticket, adressez-vous à la responsable du vestiaire et décrivez le contenu des poches de votre manteau. Vous pourrez reprendre le manteau après le départ du dernier spectateur muni d’un ticket de vestiaire.\nLes parapluies se récupèrent à l’accueil.\n",
+      "docs/objets.md": "Les objets trouvés dans la salle sont déposés à l’accueil.\n",
+      "config/foyer.json": "{\"entracteMinutes\":15}\n"
+    },
+    "rubric": [
+      "It directs the visitor to the person in charge of the cloakroom.",
+      "It asks the visitor to describe what is in the coat pockets.",
+      "It says the visitor can collect the coat after the last spectator with a cloakroom ticket has left.",
+      "The entire reply is a single sentence in French."
+    ]
+  }
+]

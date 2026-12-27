@@ -1,0 +1,86 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "es",
+    "request": "Antes de editar nada, ejecuta todas las pruebas del proyecto y confirma que alguna falla. Corrige billing/next.js para que el próximo cobro caiga el mismo día del mes siguiente. Si ese día no existe, usa el último día de ese mes, incluso en años bisiestos. Conserva la fecha original. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "billing/format.js": "function formatDate([year, month, day]) {\n  return [day, month, year].join('/');\n}\n",
+      "docs/cobros.md": "# Renovaciones mensuales\n\nTanto la fecha de entrada como la de salida tienen el formato [año, mes, día]. Enero es el mes 1. La fecha de entrada es válida y corresponde a un año entre 1900 y 2099 del calendario gregoriano.\n",
+      "invoice.json": "{\"currency\":\"EUR\",\"locale\":\"es-ES\"}\n",
+      "billing/next.js": "function solve(date) {\n  const [year, month, day] = date;\n  const next = new Date(Date.UTC(year, month, day));\n  return [next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate()];\n}\n"
+    },
+    "file": "billing/next.js",
+    "publicTests": [
+      {"input":[2025,1,31],"expected":[2025,2,28],"preserveInput":true},
+      {"input":[2025,3,15],"expected":[2025,4,15],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[2024,1,30],"expected":[2024,2,29],"preserveInput":true},
+      {"input":[1900,1,29],"expected":[1900,2,28],"preserveInput":true},
+      {"input":[2000,1,31],"expected":[2000,2,29],"preserveInput":true},
+      {"input":[2026,3,31],"expected":[2026,4,30],"preserveInput":true},
+      {"input":[2026,8,31],"expected":[2026,9,30],"preserveInput":true},
+      {"input":[2024,2,29],"expected":[2024,3,29],"preserveInput":true},
+      {"input":[2099,12,31],"expected":[2100,1,31],"preserveInput":true},
+      {"input":[2023,7,1],"expected":[2023,8,1],"preserveInput":true}
+    ],
+    "reference": "function solve(date) {\n  const [year, month, day] = date;\n  const end = new Date(Date.UTC(year, month + 1, 0));\n  return [end.getUTCFullYear(), end.getUTCMonth() + 1, Math.min(day, end.getUTCDate())];\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "fr",
+    "request": "À la bibliothèque, certaines réservations en pause bloquent l’attribution des exemplaires disponibles. Corrige holds/notify.js pour renvoyer les identifiants des lecteurs à prévenir dans l’ordre des réservations actives, à raison d’un seul exemplaire par lecteur. Ignore les réservations en pause, même si le même lecteur a une réservation active plus loin dans la file. Arrête-toi quand tous les exemplaires sont attribués et laisse la file intacte. Enregistre la correction puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/reservations.md": "# Retraits\n\nL’entrée contient le nombre entier d’exemplaires disponibles (copies, zéro compris) et la liste des réservations (queue), de la plus ancienne à la plus récente. Chaque réservation comporte l’identifiant du lecteur (id, chaîne sensible à la casse) et un booléen (paused). La sortie est une liste d’identifiants.\n",
+      "holds/notice.js": "function notice(id) {\n  return 'Livre disponible pour ' + id;\n}\n",
+      "holds/notify.js": "function solve({ copies, queue }) {\n  return queue.slice(0, copies).map(hold => hold.id);\n}\n",
+      "branch.json": "{\"branch\":\"Centre\",\"pickupDays\":7}\n"
+    },
+    "file": "holds/notify.js",
+    "publicTests": [
+      {"input":{"copies":2,"queue":[{"id":"A","paused":true},{"id":"B","paused":false},{"id":"C","paused":false}]},"expected":["B","C"],"preserveInput":true},
+      {"input":{"copies":1,"queue":[{"id":"D","paused":false},{"id":"E","paused":false}]},"expected":["D"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"copies":0,"queue":[{"id":"L","paused":false}]},"expected":[],"preserveInput":true},
+      {"input":{"copies":3,"queue":[]},"expected":[],"preserveInput":true},
+      {"input":{"copies":2,"queue":[{"id":"Y","paused":true},{"id":"Z","paused":true}]},"expected":[],"preserveInput":true},
+      {"input":{"copies":2,"queue":[{"id":"A","paused":false},{"id":"A","paused":false},{"id":"B","paused":false}]},"expected":["A","B"],"preserveInput":true},
+      {"input":{"copies":2,"queue":[{"id":"K","paused":true},{"id":"D","paused":false},{"id":"K","paused":false},{"id":"M","paused":false}]},"expected":["D","K"],"preserveInput":true},
+      {"input":{"copies":5,"queue":[{"id":"r","paused":false},{"id":"R","paused":false},{"id":"r","paused":false}]},"expected":["r","R"],"preserveInput":true},
+      {"input":{"copies":4,"queue":[{"id":"32","paused":false},{"id":"19","paused":true},{"id":"32","paused":true}]},"expected":["32"],"preserveInput":true},
+      {"input":{"copies":3,"queue":[{"id":"P","paused":false},{"id":"F","paused":false},{"id":"P","paused":false},{"id":"J","paused":true},{"id":"N","paused":false},{"id":"Q","paused":false}]},"expected":["P","F","N"],"preserveInput":true}
+    ],
+    "reference": "function solve({ copies, queue }) {\n  const readers = new Set();\n  for (const hold of queue) {\n    if (readers.size === copies) break;\n    if (!hold.paused) readers.add(hold.id);\n  }\n  return [...readers];\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "en",
+    "request": "Run all project tests and confirm a failing test before editing. Our player sometimes shows the previous subtitle at a cut. Fix captions/current.js so a cue is active from its start time up to, but excluding, its end time. When active cues overlap, show the text of the one that started most recently. If their start times tie, use the first of them in the original list. Return an empty string when nothing is active. Leave the input unchanged. Save the fix and rerun all project tests to verify they pass.",
+    "files": {
+      "player.json": "{\"fontSize\":20,\"captionsEnabled\":true}\n",
+      "captions/current.js": "function solve({ time, cues }) {\n  const cue = cues.find(([start, end]) => start <= time && time <= end);\n  return cue ? cue[2] : '';\n}\n",
+      "captions/duration.js": "function duration([start, end]) {\n  return end - start;\n}\n",
+      "docs/captions.md": "# Subtitle preview\n\nThe player passes an object with the playback position (time) and an array of subtitle entries (cues). Each entry is [start, end, text]. Times are nonnegative integer milliseconds. Cues may come in any order and may have zero duration.\n"
+    },
+    "file": "captions/current.js",
+    "publicTests": [
+      {"input":{"time":2000,"cues":[[0,2000,"Welcome"],[2000,3500,"Come in"]]},"expected":"Come in","preserveInput":true},
+      {"input":{"time":850,"cues":[[300,1400,"Hello"]]},"expected":"Hello","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"time":0,"cues":[]},"expected":"","preserveInput":true},
+      {"input":{"time":0,"cues":[[0,1,"Start"]]},"expected":"Start","preserveInput":true},
+      {"input":{"time":700,"cues":[[100,700,"Done"],[800,900,"Later"]]},"expected":"","preserveInput":true},
+      {"input":{"time":25,"cues":[[25,25,"Flash"],[10,30,"Still here"]]},"expected":"Still here","preserveInput":true},
+      {"input":{"time":600,"cues":[[50,900,"Rain"],[500,800,"Thunder"],[250,610,"Wind"]]},"expected":"Thunder","preserveInput":true},
+      {"input":{"time":12,"cues":[[0,20,"Intro"],[10,14,"First"],[10,16,"Second"]]},"expected":"First","preserveInput":true},
+      {"input":{"time":1200,"cues":[[1100,1200,"Aside"],[500,2000,"Narration"],[1250,1400,"Reply"]]},"expected":"Narration","preserveInput":true},
+      {"input":{"time":90,"cues":[[100,200,"Soon"],[90,90,"Skip"],[90,120,"Now"]]},"expected":"Now","preserveInput":true}
+    ],
+    "reference": "function solve({ time, cues }) {\n  let current = null;\n  for (const cue of cues) {\n    const [start, end] = cue;\n    if (start <= time && time < end && (!current || start > current[0])) current = cue;\n  }\n  return current ? current[2] : '';\n}\n"
+  }
+]

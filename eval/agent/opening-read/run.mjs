@@ -82,7 +82,7 @@ async function validateFixtures({ items }) {
   }
 }
 
-const path = b => join(local, ['first-read', b.agent, b.arm, b.repeat].join('-') + '.jsonl');
+const path = b => join(local, ['opening-read', b.agent, b.arm, b.repeat].join('-') + '.jsonl');
 const line = row => JSON.stringify(row) + '\n';
 export const readBlock = async (study, b) => readLedger(study, b, await readFile(path(b), 'utf8'));
 function version(plan, agent) {
