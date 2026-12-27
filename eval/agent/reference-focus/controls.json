@@ -1,0 +1,182 @@
+[
+  {
+    "language": "en",
+    "reason": "mixed",
+    "request": "Can you turn the setup steps for DUNE-9 and ORBIT-25 into a single checklist? Flag any steps that have to happen in a particular order."
+  },
+  {
+    "language": "en",
+    "reason": "mixed",
+    "request": "SPRUCE-18 is already in use. We're moving one team to RIVER-60 and leaving the rest where they are. What will the support desk need to know about both setups?"
+  },
+  {
+    "language": "en",
+    "reason": "global",
+    "request": "Where does MOSAIC-72 fit in the full range? Give me one sentence per option on when to choose it."
+  },
+  {
+    "language": "en",
+    "reason": "global",
+    "request": "Please audit the terminology across the whole guide. In particular, is the wording in QUARTZ-31 consistent with the other sections?"
+  },
+  {
+    "language": "en",
+    "reason": "data",
+    "request": "Polish this line for the minutes, keeping the decision exactly as recorded: “We agreed to postpone ORBIT-25 until next month.”"
+  },
+  {
+    "language": "en",
+    "reason": "data",
+    "request": "Here’s a row from the import file:\n2026-05-22 | RIVER-60 | Pending | Lee\nWhich fields would you use as column headings?"
+  },
+  {
+    "language": "en",
+    "reason": "restricted",
+    "request": "Give me a short overview of DUNE-9. Keep the entire guide in context while you write it."
+  },
+  {
+    "language": "en",
+    "reason": "restricted",
+    "request": "Don't narrow the source material to the section I mention. What should a first-time user know about SPRUCE-18?"
+  },
+  {
+    "language": "en",
+    "reason": "unclear",
+    "request": "I jotted down QUARTZ-31, but that might have been the example the trainer ruled out. How can I tell which option we actually picked?"
+  },
+  {
+    "language": "en",
+    "reason": "unclear",
+    "request": "We're still deciding. Is MOSAIC-72 the one we need for a small team, or should we be looking at something else?"
+  },
+  {
+    "language": "en",
+    "reason": "unknown",
+    "request": "Can you explain the prerequisites for ORBIT-2?"
+  },
+  {
+    "language": "en",
+    "reason": "unknown",
+    "request": "I'm preparing a handover for XRIVER-60. Which details should the outgoing team document?"
+  },
+  {
+    "language": "es",
+    "reason": "mixed",
+    "request": "Necesito dos fichas breves, una para MOSAIC-72 y otra para QUARTZ-31. Incluye en cada una los requisitos y un ejemplo de uso."
+  },
+  {
+    "language": "es",
+    "reason": "mixed",
+    "request": "¿Qué cambia al pasar de ORBIT-25 a DUNE-9? Me interesa saber qué pasos tendría que repetir."
+  },
+  {
+    "language": "es",
+    "reason": "global",
+    "request": "Toma RIVER-60 como punto de partida y arma una tabla con las ventajas y los límites de todas las opciones de la guía."
+  },
+  {
+    "language": "es",
+    "reason": "global",
+    "request": "Revisa el índice completo y dime si hay instrucciones repetidas en otros apartados que podamos reunir en SPRUCE-18."
+  },
+  {
+    "language": "es",
+    "reason": "data",
+    "request": "Traduce al inglés este aviso para el equipo: «La sesión sobre DUNE-9 se ha trasladado al aula de al lado»."
+  },
+  {
+    "language": "es",
+    "reason": "data",
+    "request": "Asunto: Consulta sobre MOSAIC-72\nDe: Marta\nMensaje: ¿Me puedes llamar mañana por la tarde?\n\nExtrae el nombre de la remitente y la franja horaria que propone."
+  },
+  {
+    "language": "es",
+    "reason": "restricted",
+    "request": "Consulta la guía íntegra antes de responder. ¿Qué errores conviene evitar con ORBIT-25?"
+  },
+  {
+    "language": "es",
+    "reason": "restricted",
+    "request": "Quiero una explicación sencilla de QUARTZ-31 para una persona que acaba de incorporarse. No limites la consulta a ese apartado."
+  },
+  {
+    "language": "es",
+    "reason": "unclear",
+    "request": "¿Era RIVER-60 el que nos enseñaron para trabajar por turnos? No me acuerdo del nombre y tengo dos opciones en mente. Ayúdame a distinguirlas."
+  },
+  {
+    "language": "es",
+    "reason": "unclear",
+    "request": "Todavía no hemos elegido producto. Alguien sugirió SPRUCE-18 en la reunión. ¿Qué nos preguntarías antes de recomendar uno?"
+  },
+  {
+    "language": "es",
+    "reason": "unknown",
+    "request": "¿Por dónde empiezo para configurar dune-9?"
+  },
+  {
+    "language": "es",
+    "reason": "unknown",
+    "request": "El pedido que acaba de llegar corresponde a CEDAR-48. ¿Qué indicaciones de la guía le paso al equipo?"
+  },
+  {
+    "language": "fr",
+    "reason": "mixed",
+    "request": "Pour la formation de jeudi, prépare un exercice sur RIVER-60, puis un autre sur MOSAIC-72. Prévois un corrigé pour chacun."
+  },
+  {
+    "language": "fr",
+    "reason": "mixed",
+    "request": "QUARTZ-31 et SPRUCE-18 peuvent-ils être utilisés en parallèle ? Précise les contraintes propres à chacun."
+  },
+  {
+    "language": "fr",
+    "reason": "global",
+    "request": "J’aimerais un panorama de toutes les solutions du guide, avec un peu plus de détails sur ORBIT-25."
+  },
+  {
+    "language": "fr",
+    "reason": "global",
+    "request": "La rubrique DUNE-9 emploie le mot « profil ». Relève les sens de ce terme dans le reste du guide et signale les incohérences éventuelles."
+  },
+  {
+    "language": "fr",
+    "reason": "data",
+    "request": "« Le dossier SPRUCE-18 est prêt. Peux-tu prévenir Luc quand tu auras cinq minutes ? »\nRéécris ce message en vouvoyant le destinataire."
+  },
+  {
+    "language": "fr",
+    "reason": "data",
+    "request": "Voici un extrait du registre :\nLyon ; QUARTZ-31 ; 14 unités\nNice ; lot B ; 8 unités\nCombien d’unités a-t-on reçues au total ?"
+  },
+  {
+    "language": "fr",
+    "reason": "restricted",
+    "request": "Pour répondre à ma question sur MOSAIC-72, garde l’intégralité du guide sous les yeux. Quels sont les prérequis ?"
+  },
+  {
+    "language": "fr",
+    "reason": "restricted",
+    "request": "Ne restreins pas tes recherches à une seule rubrique, même si ma question est très précise. Comment vérifier que RIVER-60 est prêt à l’emploi ?"
+  },
+  {
+    "language": "fr",
+    "reason": "unclear",
+    "request": "Je ne sais plus si la référence était DUNE-9 ou celle du modèle présenté juste après. De quels renseignements as-tu besoin pour retrouver le bon modèle ?"
+  },
+  {
+    "language": "fr",
+    "reason": "unclear",
+    "request": "On hésite encore entre plusieurs produits pour la rentrée. ORBIT-25 fait partie des pistes. Comment départager les candidats ?"
+  },
+  {
+    "language": "fr",
+    "reason": "unknown",
+    "request": "Quelles consignes s’appliquent à la version SPRUCE-18B ?"
+  },
+  {
+    "language": "fr",
+    "reason": "unknown",
+    "request": "Le bon de livraison indique seulement MOSAIC. Peux-tu me retrouver la procédure de mise en service ?"
+  }
+]

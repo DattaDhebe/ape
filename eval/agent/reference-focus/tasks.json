@@ -1,0 +1,122 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "section": 1,
+    "request": "The touring hire desk is getting the wrong exchange credit totals on long routes. Fix solve(input) in solution.js for MOSAIC-72. The input is the whole route distance in kilometres as an integer. Return the number of credits to issue as an integer. Save your change and run the tests.",
+    "starter": "function solve(input) { return Math.max(0, Math.ceil((input - 24) / 18)); }",
+    "reference": "function solve(input) { if (input <= 24) return 0; if (input <= 96) return Math.ceil((input - 24) / 18); return 4 + Math.ceil((input - 96) / 12); }",
+    "publicTests": [[109,6],[24,0]],
+    "tests": [[0,0],[25,1],[42,1],[43,2],[96,4],[97,5],[121,7],[260,18]]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "section": 2,
+    "request": "La consigna del mercado está cobrando de más por algunas recogidas tardías. Corrige solve(input) en solution.js para que aplique las tarifas de DUNE-9. Recibe un entero con los minutos de retraso y debe devolver solo el recargo de la reserva en peniques, como entero. Guarda los cambios y ejecuta las pruebas.",
+    "starter": "function solve(input) { return Math.max(0, Math.ceil((input - 15) / 20)) * 125; }",
+    "reference": "function solve(input) { if (input <= 15) return 0; if (input <= 75) return 125 * Math.ceil((input - 15) / 20); return Math.min(615, 375 + 80 * Math.ceil((input - 75) / 30)); }",
+    "publicTests": [[76,455],[35,125]],
+    "tests": [[0,0],[15,0],[16,125],[36,250],[75,375],[105,455],[106,535],[720,615]]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "section": 3,
+    "request": "Pour les sorties scolaires QUARTZ-31, les animateurs manquent parfois de carnets pour les essais. Corrige solve(input) dans solution.js. La fonction reçoit le nombre entier d’élèves qui participent et doit renvoyer le nombre entier de paquets scellés à sortir du stock, essais compris. Enregistre la modification et lance les tests.",
+    "starter": "function solve(input) { return Math.ceil(input / 7); }",
+    "reference": "function solve(input) { return Math.ceil(input / 7) + (input >= 15 ? Math.ceil(input / 21) : 0); }",
+    "publicTests": [[15,4],[14,2]],
+    "tests": [[0,0],[1,1],[7,1],[8,2],[21,4],[22,6],[42,8],[140,27]]
+  },
+  {
+    "id": "extraction-en",
+    "language": "en",
+    "workload": "extraction",
+    "section": 4,
+    "request": "For a SPRUCE-18 appointment, a returning rider wants a basket change and a pair of pedal adaptors on the same frame we already allocated to her. She’s bringing an interpreter. Reply only with a JSON object containing exactly three fields, minutes (integer for the whole appointment), room (string with the room name) and depositRequired (boolean).",
+    "expected": {"minutes":35,"room":"Mill B","depositRequired":false}
+  },
+  {
+    "id": "extraction-es",
+    "language": "es",
+    "workload": "extraction",
+    "section": 5,
+    "request": "En RIVER-60 tenemos una reserva de grupo para el ferry de las 16:45. Llevan una bici de carga con remolque y dos bicis normales, una con sillita infantil plegada. Devuelve únicamente un objeto JSON con tres campos, horaLimite (cadena HH:MM con la última hora de registro para el grupo), unidades (entero con el total de unidades de cubierta) y necesitaAuxiliar (booleano que indique si hace falta personal de apoyo para la carga).",
+    "expected": {"horaLimite":"16:20","unidades":5,"necesitaAuxiliar":true}
+  },
+  {
+    "id": "extraction-fr",
+    "language": "fr",
+    "workload": "extraction",
+    "section": 2,
+    "request": "Pour la consigne DUNE-9, une cliente a récupéré ses trois sacs d’une même réservation 123 minutes après la fin de son créneau. Réponds uniquement par un objet JSON à trois champs, site (chaîne avec le code du lieu sur le reçu), supplement (entier en pence pour toute la réservation) et avisRetard (booléen indiquant si le personnel doit enregistrer un avis de retard).",
+    "expected": {"site":"MH2","supplement":535,"avisRetard":true}
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "workload": "classification",
+    "section": 3,
+    "request": "A school has confirmed 22 pupils and two teachers for a QUARTZ-31 sketch ride. They requested delivery, booked two tables and chose the dry pencil exercise without the wet-ink demonstration. Which dispatch label goes on the booking? Reply with exactly one label, HOLD, COURIER or STUDIO.",
+    "expected": "COURIER"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "workload": "classification",
+    "section": 4,
+    "request": "Una ciclista vuelve a SPRUCE-18 para ajustar la bici que ya tiene asignada y probar un adaptador de pedal. Aún no se ha confirmado si queda alguno. Tenemos 30 minutos libres en Mill B y una hora en Mill A. ¿A qué cola va la solicitud? Responde solo con una de las etiquetas WAIT, CHECK o BOOK.",
+    "expected": "WAIT"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "workload": "classification",
+    "section": 6,
+    "request": "Trois amis inscrits à l’atelier ORBIT-25 ont demandé à changer de date pour la première fois exactement 12 heures avant le début de leur séance. Il reste deux places à la date souhaitée. L’équipe traite la demande une heure après sa réception. Quelle étiquette convient ? Réponds uniquement par FINAL, QUEUE, FREE ou PAID.",
+    "expected": "QUEUE"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "workload": "writing",
+    "section": 5,
+    "request": "A rider on the RIVER-60 ferry booked for 14:45 has just arrived at 14:22 with a bike towing a trailer. The incoming ferry is running late. Write a short, friendly text directly to the rider explaining whether the reservation still holds, where to go now and what to have ready.",
+    "rubric": [
+      "The message is in English and speaks to the rider directly in a friendly, concise style suitable for a text.",
+      "It explains that a trailer requires check-in 25 minutes before the scheduled departure, so the cutoff was 14:20 even with the ferry delayed.",
+      "It tells the rider the reserved place has been released and suggests asking for standby on this sailing without promising a space.",
+      "It directs the rider to the blue kiosk beside the lower ramp with the named ticket, either printed or on a phone."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "workload": "writing",
+    "section": 6,
+    "request": "Una familia de cuatro personas nos ha pedido por primera vez cambiar la fecha del taller ORBIT-25 con 30 horas de antelación. Hay sitio para todos en la nueva sesión. Redacta un correo breve y cercano a la persona titular de la reserva para explicarle cuánto cuesta el cambio, cómo pagarlo, cuándo se confirma y qué entrada tendrá que llevar.",
+    "rubric": [
+      "El correo está en español, es breve y se dirige a la persona titular de la reserva con un tono cercano.",
+      "Explica que el cambio solicitado con 30 horas de antelación cuesta 6 libras en total para las cuatro personas.",
+      "Indica que se puede pagar en el mostrador del taller o mediante el enlace del correo de reserva y que se mantiene la fecha original hasta recibir el pago.",
+      "Explica que la persona titular recibirá por correo electrónico una nueva entrada que sustituye a la anterior y que puede presentarla impresa o en el móvil."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "workload": "writing",
+    "section": 1,
+    "request": "Une cliente a réservé un vélo électrique MOSAIC-72 pour une boucle de 103 km avec une nuit sur place. Elle voyagera sans téléphone. Rédige une réponse courte et chaleureuse qui lui explique le calcul de ses crédits d’échange, la marche à suivre sur place et le sort des crédits inutilisés.",
+    "rubric": [
+      "La réponse est brève, rédigée en français naturel et s’adresse directement à la cliente sur un ton chaleureux.",
+      "Elle annonce cinq crédits pour 103 km et explique les 24 premiers kilomètres inclus, les quatre tranches de 18 km jusqu’à 96 km et la tranche de 12 km entamée au-delà.",
+      "Elle indique que la cliente peut retirer une carte papier au comptoir de location et la présenter avec la batterie utilisée à un point d’échange tenu par du personnel.",
+      "Elle précise que la nuit sur place ne donne aucun crédit supplémentaire et que les crédits inutilisés expirent au retour du vélo, sans remboursement ni report."
+    ]
+  }
+]

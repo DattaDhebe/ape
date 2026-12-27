@@ -1,0 +1,59 @@
+{
+  "question": "Can a trusted local host retain the relevant part of an approved handbook automatically for an ordinary task with a component ID, without dropping required project guidance, the original request or an exception?",
+  "design": "Held out from policy development. One new handbook, six independently usable sections and a shared heading and rules. Separate authors wrote the selector, task fixture and controls. No model or agent may infer approval. The test host receives a fixed digest and owner-approved (section number, component key) pairs. These cannot come from the request.",
+  "screen": "Exactly twelve unique project requests in English, Spanish and French, one per workload and language. The correct output is the full unmodified shared text plus the complete relevant section in original order. Other correct behavior is an unchanged fallback, scored as a miss. Each of 36 multilingual controls must keep the entire guide unchanged. No inference runs in this screen. It cannot establish savings or answer accuracy.",
+  "gate": "Before testing with inference require zero incorrect selections, zero changed controls and two or more correct selections per workload. Keep baseline behavior if any condition fails. No post hoc removal of misses, language, trials or workloads.",
+  "ifPassed": "Freeze native delivery and comparison separately before any inference. Repeat all 12 requests twice in fresh clients with original and focused guides, alternating setup and agent order with reverse task order on round two. Start cold for each matched block. Use the same settings, five project tools, project and guide contents. A local host can change only the approved guide in the model input. Check the intact request and identical rest of the opening. Never expose the benchmark expected section or annotations to the selector.",
+  "grading": "One attempt per session including internal corrections. Code must save a repair and receive passing final test confirmation and pass two visible and eight hidden executable cases. Exact typed JSON extraction, exact label classification and majority of three blinded readers on each of four writing checks. Matched losses disqualify. Count all charges including failures. Missing usage or zero successes withhold affected cost and savings. No retried unknown calls. Show each agent, workload, language and both rounds. Require 30% lower estimated cost per success with no first-pass loss on every workload including each repeat at each price. 50% stretch. No activation based on a screen.",
+  "estimation": "No provider charge for local setup over 200 requests. USD per million tokens, also reprice the same calls counting all input as fresh. No issued bill. Exclude electricity, hardware and offline grading.",
+  "uses": 200,
+  "repeats": 2,
+  "model": "qwen3:4b-instruct",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "references": [
+    {
+      "number": 1,
+      "key": "MOSAIC-72"
+    },
+    {
+      "number": 2,
+      "key": "DUNE-9"
+    },
+    {
+      "number": 3,
+      "key": "QUARTZ-31"
+    },
+    {
+      "number": 4,
+      "key": "SPRUCE-18"
+    },
+    {
+      "number": 5,
+      "key": "RIVER-60"
+    },
+    {
+      "number": 6,
+      "key": "ORBIT-25"
+    }
+  ],
+  "sources": {
+    "handbook.md": "325db409d29d7406755e09f07605db4a76c14814b1c3dfb741a13a4cead5e458",
+    "tasks.json": "91d286bf78e98f63609509e3ebe011416cf44c62111b1473a1f6dee1e7cbb3f4",
+    "controls.json": "882e5a5f2eb1cd31a944ea0c78799df8efa2d6314b23e188dab1ee78e2b8b3b8",
+    "screen.mjs": "d65ae34b65cace31b78c7434ae873eb7a9c8fbef3d0c6198c0ce809522598d92",
+    "../../../profiles/reference-focus.mjs": "4620790cf86866a38b014f61f2dbfc822ae123a4a8b6e79da86879eccd26c7f2",
+    "../../../test/reference-focus.test.mjs": "e2638741addf830f7131b2608b5c94ed00d8575f65741c0286f869ac8662785b",
+    "../../../docs/defer/guide.mjs": "718b46d6810ec7a61ef278bbb48d2e4dd5509a0736a280c593593bc99e69b60f",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}
