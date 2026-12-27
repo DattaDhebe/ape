@@ -1,0 +1,13 @@
+{
+  "population": "Two independent authors supplied 16 new tasks in English, Spanish and French. A third supplied 45 fresh requests that should keep the stock instructions. Earlier validated cases are development data for this revision. Screen only once after freezing.",
+  "question": "Can a selector identify a single explicit answer requirement from the request in isolation, disregarding incidental words in task material?",
+  "gate": "Require at least 12 correct selections among the 16 tasks, at least two per workload, no wrong topics and no selections on 45 controls. Only a passing screen may advance to a separate frozen native comparison using the same validation, fallback and charging rules. Otherwise stop before model inference, keep the ordinary launcher, report every miss and do not claim savings.",
+  "sources": {
+    "screen.mjs": "a900fcb63d9aa353bc78e45715a9a00fc119a817629db44c57af9ee4259ffbfe",
+    "../../../docs/validated/intent.js": "242a0b2cf916c1523db76c4104a4e720fd037de026a4a1da0354cbe77d15f69c",
+    "en.json": "21a33eb78b6e4df1adce6687310677046ae9052c7d955eb9e896827143403c42",
+    "global.json": "d3cb585644cf4c0f9029cb2baff792df97515dcc111500647aa11dc390337e56",
+    "controls.json": "5cee83081808ac00ad456fdc89004cd5d23e053e1f8d1e2b146f0eb2b3992b81",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf"
+  }
+}

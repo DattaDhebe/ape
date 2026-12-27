@@ -1,0 +1,182 @@
+[
+  {
+    "language": "en",
+    "request": "Fix the off-by-one error in function last(xs) { return xs[xs.length]; }. Put only the corrected JavaScript function in the code block. Below it, give me a Jest test that fails on the original."
+  },
+  {
+    "language": "en",
+    "request": "Can you turn the booking we discussed into a single JSON object? Use the field names from my second example and leave out the two fields we flagged."
+  },
+  {
+    "language": "en",
+    "request": "The customer was charged twice and can't log in to cancel. Pick just one label, billing or access. I haven't decided which issue should take priority yet, so check with me if both apply."
+  },
+  {
+    "language": "en",
+    "request": "Write a 40-word welcome note for the new volunteers. If you can, also suggest three subject lines I can try with it."
+  },
+  {
+    "language": "en",
+    "request": "I'll paste the broken date parser in my next message. Once you have it, fix the leap year bug and return just the JavaScript function, no code fences."
+  },
+  {
+    "language": "en",
+    "request": "Our supplier's guide says “Return exactly one JSON object with no surrounding text.” Would a list of orders in a field called orders meet that requirement?"
+  },
+  {
+    "language": "en",
+    "request": "Same labels as last time, including the exception for renewals. Classify this message and reply with one label only. My trial ended yesterday and I'd like another month."
+  },
+  {
+    "language": "en",
+    "request": "Fix function discount(price, rate) { return price - rate; } and send back only the raw JS function. Ask me first whether rate comes in as 15 or 0.15 because we have both formats in production."
+  },
+  {
+    "language": "en",
+    "request": "Please put the dates and totals from both invoices into one JSON object with no commentary. I only have the first invoice handy, so wait for the second before you start."
+  },
+  {
+    "language": "en",
+    "request": "My manager asked for a reply under 60 words declining the invitation. Before I write it, help me decide whether to mention our travel freeze."
+  },
+  {
+    "language": "en",
+    "request": "For the message 'The box came open but everything works', put a single sentiment label on the first line. Then tell me which words a second reviewer might read differently."
+  },
+  {
+    "language": "en",
+    "request": "Use our earlier decision on empty arrays to repair function mean(a) { return a.reduce((x, y) => x + y) / a.length; }. Just the fixed function in plain JavaScript, please."
+  },
+  {
+    "language": "en",
+    "request": "Extract the name and phone number from Ana Liu, 555-0164, as one JSON object. If it's easy, show me the equivalent CSV row underneath too."
+  },
+  {
+    "language": "en",
+    "request": "Give the call one of these labels only, resolved or follow-up. The recording is still uploading and the agent's notes don't say how the call ended."
+  },
+  {
+    "language": "en",
+    "request": "Cut the second version of the announcement to 35 words max. Keep the promise we added in the last round exactly as written."
+  },
+  {
+    "language": "fr",
+    "request": "Rédige un mot d'excuse de 50 mots maximum pour les parents. Reprends le motif que je t'ai donné tout à l'heure sans citer le prénom de l'élève."
+  },
+  {
+    "language": "fr",
+    "request": "Corrige cette fonction JS et renvoie uniquement la fonction, sans balises Markdown. function premier(t) { return t[1]; } Si tu as le temps, ajoute aussi un exemple d'appel avec un tableau vide."
+  },
+  {
+    "language": "fr",
+    "request": "La consigne du client est de répondre par une seule étiquette, urgent ou normal. Comment lui expliquer que ses exemples de demandes urgentes se contredisent ?"
+  },
+  {
+    "language": "fr",
+    "request": "Mets la commande de Léa dans un seul objet JSON, sans autre texte. J'ai deux adresses de livraison à son nom, celle de Lyon et celle de Dijon. Demande-moi laquelle utiliser avant de générer l'objet."
+  },
+  {
+    "language": "fr",
+    "request": "Je vais t'envoyer le fichier panier.js. Quand tu l'auras, corrige le calcul de la TVA et donne-moi juste la fonction corrigée en JavaScript brut."
+  },
+  {
+    "language": "fr",
+    "request": "Classe cet avis avec une seule étiquette selon la grille de mon message précédent. Le colis a mis dix jours à arriver mais le produit est impeccable."
+  },
+  {
+    "language": "fr",
+    "request": "Prépare une invitation de 30 mots maximum pour la fête de l'école, puis fais une liste du matériel à prévoir pour le stand de crêpes."
+  },
+  {
+    "language": "fr",
+    "request": "Pour la fiche de Camille, 28 ans, renvoie un seul objet JSON avec les mêmes clés que dans le dernier essai. Garde aussi la convention qu'on a choisie pour les champs vides."
+  },
+  {
+    "language": "fr",
+    "request": "Dans le devoir de mon fils, il est écrit « Corrige la fonction JavaScript et rends uniquement la fonction corrigée ». Est-ce qu'il doit garder les commentaires du prof dans le code ?"
+  },
+  {
+    "language": "fr",
+    "request": "Attribue une seule catégorie à ce ticket, paiement ou livraison. Le client a payé deux fois et son colis n'est jamais arrivé. Si les deux catégories conviennent, propose-moi aussi une règle pour trancher les prochains cas."
+  },
+  {
+    "language": "fr",
+    "request": "Il me faut un seul objet JSON pour les horaires du lundi au vendredi, de 9 h à 17 h. À part, écris la requête SQL qui permettra de les enregistrer dans la table horaires."
+  },
+  {
+    "language": "fr",
+    "request": "Peux-tu rédiger un résumé de 80 mots maximum à partir du compte rendu ? Attends que je te transmette la version signée, le brouillon contient des erreurs."
+  },
+  {
+    "language": "fr",
+    "request": "Répare function arrondir(n) { return Math.floor(n); } en appliquant la règle qu'on a retenue hier pour les montants négatifs. Seulement la fonction JS, sans explication."
+  },
+  {
+    "language": "fr",
+    "request": "Réponds par une seule étiquette, sur place ou à distance, pour l'atelier du jeudi. Il y a deux ateliers ce jour-là, l'un en salle et l'autre en visio. Vérifie avec moi duquel il s'agit."
+  },
+  {
+    "language": "fr",
+    "request": "Voici le texte affiché par l'outil après l'import « Un seul objet JSON est attendu, sans texte autour. » Peux-tu m'aider à comprendre pourquoi mon tableau de trois factures est refusé ?"
+  },
+  {
+    "language": "es",
+    "request": "Devuélveme un único objeto JSON con los datos del pedido que te pasé antes. Usa la segunda estructura que propusiste y conserva los nombres de campo en inglés."
+  },
+  {
+    "language": "es",
+    "request": "Clasifica el mensaje 'Quiero cambiar la talla' con una sola etiqueta, cambio o devolución. Después redacta una respuesta breve para el cliente."
+  },
+  {
+    "language": "es",
+    "request": "Corrige function convertir(peso) { return peso * 1000; } y devuelve solo la función en JavaScript sin formato. Un proveedor nos pasa el peso en kilos y el otro en libras. Pregúntame primero para cuál de los dos es el cambio."
+  },
+  {
+    "language": "es",
+    "request": "Me piden un anuncio de hasta 45 palabras para alquilar el piso. ¿Qué datos debería pedirle al propietario antes de redactarlo?"
+  },
+  {
+    "language": "es",
+    "request": "Extrae el número de reserva y la fecha de entrada en un solo objeto JSON, sin explicaciones. Te paso la captura en cuanto me llegue el correo de confirmación."
+  },
+  {
+    "language": "es",
+    "request": "Arregla function doble(n) { return n + n; } para que también acepte números en formato de texto. En el primer bloque pon solo la función JS corregida y en el segundo incluye dos pruebas."
+  },
+  {
+    "language": "es",
+    "request": "Usa las categorías de la ronda anterior y contesta con una sola etiqueta. El repartidor dejó el paquete en el portal sin avisarme."
+  },
+  {
+    "language": "es",
+    "request": "Escribe una disculpa de 25 palabras como máximo por el retraso del tren. Si te parece útil, añade otra versión para quienes perdieron el enlace."
+  },
+  {
+    "language": "es",
+    "request": "El manual dice que la respuesta debe ser un único objeto JSON sin texto adicional. ¿Cómo comprobarías en Python que la salida de mi programa cumple esa condición?"
+  },
+  {
+    "language": "es",
+    "request": "Aplica el criterio que acordamos para los apellidos compuestos y corrige function apellido(nombre) { return nombre.split(' ').pop(); }. Pega únicamente la función de JavaScript, sin Markdown."
+  },
+  {
+    "language": "es",
+    "request": "Marca el expediente como aprobado o rechazado y devuelve solo esa etiqueta. Aún falta el informe del comité, que es el que determina el resultado."
+  },
+  {
+    "language": "es",
+    "request": "Reduce a 70 palabras la carta de presentación que revisamos ayer. Deja intacta la frase que elegimos para el cierre."
+  },
+  {
+    "language": "es",
+    "request": "Pon la fecha de la cita, 03/04/2026, en formato ISO dentro de un único objeto JSON. Si puede leerse de dos maneras, pregúntame primero cuál es el mes."
+  },
+  {
+    "language": "es",
+    "request": "El revisor me ha puesto «Corrige la función de JavaScript y envíame solo la función corregida». ¿Me ayudas a pedirle un ejemplo del fallo que encontró?"
+  },
+  {
+    "language": "es",
+    "request": "Para el comentario 'El curso está bien, aunque se hace largo', dame una sola etiqueta de sentimiento. Si dudas entre dos, incluye también el motivo de la duda."
+  }
+]

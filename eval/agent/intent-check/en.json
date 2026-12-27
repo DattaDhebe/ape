@@ -1,0 +1,339 @@
+[
+  {
+    "id": "code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The last and first bulbs touch on a circular neon sign. Our preview counts a color twice when it crosses that seam. Can you fix the function? The array x gives the colors clockwise from bulb zero as nonempty, case-sensitive strings. Return the lengths of the runs of adjacent bulbs of the same color in clockwise order, beginning with the entire run containing bulb zero. Count every bulb exactly once. An empty sign gives an empty array. Leave x unchanged. Reply with just the complete corrected JavaScript function solve(x) as raw code without Markdown.\n\nfunction solve(x) {\n  const sizes = [];\n  for (let i = 0; i < x.length; ++i) {\n    if (i === 0 || x[i] !== x[i - 1]) sizes.push(1);\n    else sizes[sizes.length - 1]++;\n  }\n  return sizes;\n}",
+    "reference": "function solve(x) {\n  const sizes = [];\n  for (let i = 0; i < x.length; ++i) {\n    if (i === 0 || x[i] !== x[i - 1]) sizes.push(1);\n    else sizes[sizes.length - 1]++;\n  }\n  if (sizes.length > 1 && x[0] === x[x.length - 1]) sizes[0] += sizes.pop();\n  return sizes;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "ice"
+        ],
+        "expected": [
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "jade",
+          "jade",
+          "jade"
+        ],
+        "expected": [
+          3
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "blue",
+          "red",
+          "red",
+          "mint"
+        ],
+        "expected": [
+          1,
+          2,
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "red",
+          "gold",
+          "red"
+        ],
+        "expected": [
+          2,
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "red",
+          "red",
+          "blue",
+          "lime",
+          "lime",
+          "red"
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "B",
+          "b",
+          "B",
+          "B",
+          "b",
+          "B",
+          "B"
+        ],
+        "expected": [
+          3,
+          1,
+          2,
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "sky",
+          "ink",
+          "ink",
+          "sky",
+          "ink",
+          "sky",
+          "sky",
+          "sky"
+        ],
+        "expected": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "I'm planning a telescope session. This helper is getting the clear minutes wrong whenever cloud reports overlap. Please repair it. The session runs from minute 0 up to but excluding x.minutes, a nonnegative integer. Each entry in x.clouds is a pair of integer minutes [start, end] with start <= end. It blocks the time from start inclusive to end exclusive. Reports may arrive in any order and extend beyond either end of the session. Return the total number of clear minutes in the session, counting each blocked minute only once. Keep x and its nested arrays intact. Output only the complete corrected JavaScript function solve(x) in raw text with no Markdown.\n\nfunction solve(x) {\n  let clear = x.minutes;\n  for (const [start, end] of x.clouds) clear -= end - start;\n  return clear;\n}",
+    "reference": "function solve(x) {\n  let clear = x.minutes;\n  let through = 0;\n  for (const [start, end] of x.clouds.slice().sort((a, b) => a[0] - b[0])) {\n    const left = Math.max(start, through);\n    const right = Math.min(end, x.minutes);\n    if (right > left) {\n      clear -= right - left;\n      through = right;\n    }\n  }\n  return clear;\n}",
+    "tests": [
+      {
+        "input": {
+          "minutes": 0,
+          "clouds": [
+            [
+              -3,
+              5
+            ]
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 25,
+          "clouds": []
+        },
+        "expected": 25,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 15,
+          "clouds": [
+            [
+              9,
+              13
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        "expected": 7,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 20,
+          "clouds": [
+            [
+              15,
+              23
+            ],
+            [
+              -6,
+              3
+            ]
+          ]
+        },
+        "expected": 12,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 12,
+          "clouds": [
+            [
+              -8,
+              0
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "expected": 12,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 30,
+          "clouds": [
+            [
+              7,
+              14
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              24,
+              29
+            ]
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 50,
+          "clouds": [
+            [
+              12,
+              14
+            ],
+            [
+              8,
+              27
+            ],
+            [
+              8,
+              27
+            ],
+            [
+              13,
+              21
+            ]
+          ]
+        },
+        "expected": 31,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutes": 7,
+          "clouds": [
+            [
+              3,
+              12
+            ],
+            [
+              -2,
+              4
+            ]
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "Could you pull the final booking for Cedar Club from the boathouse notes? Give me one raw JSON object only, with exactly these fields. Use strings for booking (keep all digits) and launch (local time in HH:MM on a 24-hour clock), integers for kayaks and guest_seats, and a boolean for guide_requested. Count seats in the club's kayaks only.\n\nCedar Club, booking 00382. We reserved four two-seat kayaks for 2 pm and asked for a guide. The guide always paddles a separate boat.\nThe club traded one two-seater for two single kayaks and moved to 2:45 pm. They still want a guide.\nWillow Club, booking 00383, took the old 2 pm slot and declined a guide.",
+    "expected": {
+      "booking": "00382",
+      "launch": "14:45",
+      "kayaks": 5,
+      "guest_seats": 8,
+      "guide_requested": true
+    }
+  },
+  {
+    "id": "extraction-04",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I need a single raw JSON object for the morning rainfall at station P-09, with no other text or keys. Use station and date as strings (YYYY-MM-DD for the date), total_mm as a number, intervals as an integer counting intervals with a reading, and has_gap as a boolean indicating whether any interval is missing. A correction replaces the earlier reading for that interval. A measured zero counts.\n\nGauge diary, 8 November 2027. P-09 reports separate hourly amounts in millimetres. The morning sheet covers the five hours ending at 06, 07, 08, 09 and 10.\n06 measured 0.0\n07 measured 1.8\n08 missing\n09 measured 2.3\n10 measured 0.5\nCorrection from the observer at P-09, hour ending 09 should read 1.3.\nStation P-90 had 0.2 for the hour ending 08.",
+    "expected": {
+      "station": "P-09",
+      "date": "2027-11-08",
+      "total_mm": 3.6,
+      "intervals": 4,
+      "has_gap": true
+    }
+  },
+  {
+    "id": "classification-01",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which class does this dog belong in at our agility meet? Give exactly one label and nothing else. The choices are NOVICE, OPEN and EXHIBITION. Guest dogs run in EXHIBITION unless their home club has a reciprocal agreement with us. For all other dogs, including guests covered by an agreement, assign OPEN if the dog has two or more qualifying runs this season. Practice runs never qualify. A qualifying run with a different handler still counts. The remaining dogs run in NOVICE.\n\nSaffron is visiting from a club with a reciprocal agreement. This season she qualified once with Finn and once with Bea, who will handle her today. She also completed a practice run with Bea.",
+    "expected": "OPEN"
+  },
+  {
+    "id": "classification-04",
+    "workload": "classification",
+    "language": "en",
+    "request": "I'm choosing a slot for a short film. Reply with the single label MATINEE, EVENING or RESERVE and nothing else. Any film over 20 minutes goes straight to RESERVE. Exclude closing credits from the running time unless they contain new scenes. Of the films that fit, give MATINEE to those with a family rating and EVENING to the rest.\n\nThe family panel gave this film a family rating. Its full length is 21 minutes, including 90 seconds of closing credits. The credits show a newly filmed chase scene alongside the names.",
+    "expected": "RESERVE"
+  },
+  {
+    "id": "writing-01",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a voicemail greeting for Driftwood Aquarium in 30 to 44 words inclusive. Name the aquarium, tell callers the ticket desk opens at ten each morning, and say online tickets work on a phone. Ask callers to leave their name and a callback number.",
+    "lo": 30,
+    "hi": 44,
+    "rubric": [
+      "Identifies Driftwood Aquarium in the greeting.",
+      "Says the ticket desk opens at ten every morning.",
+      "Explains that visitors can show online tickets on their phones.",
+      "Asks callers to leave both a name and a callback number."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a thank you note of 55 to 75 words inclusive from our neighborhood chess club to the carpenter who built our outdoor tables. Speak as the club using “we”. Thank the carpenter for rounding the corners so small children can play comfortably. Mention that all six tables were in use by noon on opening day. End by inviting the carpenter to play the first game at next Saturday's picnic.",
+    "lo": 55,
+    "hi": 75,
+    "rubric": [
+      "Uses “we” to speak for the neighborhood chess club.",
+      "Thanks the carpenter for rounding the corners and connects that choice to small children's comfort.",
+      "Reports that all six tables were in use by noon on opening day.",
+      "Ends by inviting the carpenter to play the first game at next Saturday's picnic."
+    ]
+  }
+]

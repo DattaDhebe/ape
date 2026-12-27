@@ -1,0 +1,104 @@
+[
+  {
+    "id": "code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "¿Puedes corregir esta función del registro de viento? El array x contiene una lectura por minuto, en orden. Cada lectura es un entero de 0 a 100 o null si faltó el dato. Buscamos el tramo más largo de minutos consecutivos con viento entre 12 y 20, ambos incluidos. Una lectura fuera de ese intervalo o un dato ausente corta el tramo. Devuelve [inicio, fin] con índices desde cero e incluyendo el último minuto válido. Si hay empate, elige el primer tramo. Si no hay ninguno, devuelve []. Deja x intacto. Responde solo con la función JavaScript completa y corregida, con la firma solve(x), sin Markdown.\n\nfunction solve(x) {\n  const inicio = x.findIndex(v => v >= 12 && v <= 20);\n  const fin = x.findLastIndex(v => v >= 12 && v <= 20);\n  return [inicio, fin];\n}",
+    "reference": "function solve(x) {\n  let inicio = 0, longitud = 0;\n  let resultado = [];\n  for (let i = 0; i < x.length; i++) {\n    const v = x[i];\n    if (v === null || v < 12 || v > 20) {\n      inicio = i + 1;\n    } else if (i - inicio + 1 > longitud) {\n      longitud = i - inicio + 1;\n      resultado = [inicio, i];\n    }\n  }\n  return resultado;\n}",
+    "tests": [
+      { "input": [], "expected": [], "preserveInput": true },
+      { "input": [11, 21, null, 0, 100], "expected": [], "preserveInput": true },
+      { "input": [15], "expected": [0, 0], "preserveInput": true },
+      { "input": [12, 15, 20], "expected": [0, 2], "preserveInput": true },
+      { "input": [14, null, 13, 18, 12], "expected": [2, 4], "preserveInput": true },
+      { "input": [11, 12, 20, 21, 16, 17], "expected": [1, 2], "preserveInput": true },
+      { "input": [13, 8, 19, 15, 14, 11, 20, 18], "expected": [2, 4], "preserveInput": true },
+      { "input": [18, 16, null, null, 12, 24], "expected": [0, 1], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le chariot de la pépinière suit un parcours en zigzag. Peux-tu corriger cette fonction qui donne la liste des pots à ramasser dans l’ordre de passage ? Le tableau x contient les rangées, de longueurs variables. Chaque case contient le numéro entier d’un pot, zéro compris, ou null pour une place vide. Lis la première rangée de gauche à droite, la deuxième de droite à gauche et ainsi de suite. Change de sens après chaque rangée, même si elle est vide. Renvoie un seul tableau de numéros en sautant les places vides et en gardant les doublons. Ne modifie ni x ni ses rangées. Donne uniquement la fonction JavaScript complète et corrigée, de signature solve(x), sans Markdown.\n\nfunction solve(x) {\n  return x.flat().filter(Boolean);\n}",
+    "reference": "function solve(x) {\n  const pots = [];\n  for (let i = 0; i < x.length; i++) {\n    const rangee = x[i];\n    for (let j = 0; j < rangee.length; j++) {\n      const pot = rangee[i % 2 === 0 ? j : rangee.length - 1 - j];\n      if (pot !== null) pots.push(pot);\n    }\n  }\n  return pots;\n}",
+    "tests": [
+      { "input": [], "expected": [], "preserveInput": true },
+      { "input": [[null], [], [null, null]], "expected": [], "preserveInput": true },
+      { "input": [[1, 0, null, 2]], "expected": [1, 0, 2], "preserveInput": true },
+      { "input": [[1, 2], [3, 4], [5, 6]], "expected": [1, 2, 4, 3, 5, 6], "preserveInput": true },
+      { "input": [[], [1, 2, 3], [], [4, 5]], "expected": [3, 2, 1, 5, 4], "preserveInput": true },
+      { "input": [[9], [null, null], [8, 7, 6]], "expected": [9, 8, 7, 6], "preserveInput": true },
+      { "input": [[4, 4], [0, null, 3, 3], [0]], "expected": [4, 4, 3, 3, 0, 0], "preserveInput": true },
+      { "input": [[6], [1, 2, 3, 4], [5, null], [7, null, 8]], "expected": [6, 4, 3, 2, 1, 5, 8, 7], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "extraction-02",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Pasa el parte de la cuadrilla del faro a un único objeto JSON sin Markdown ni texto adicional. Usa exactamente estas claves. turno es una cadena que conserva los ceros iniciales, responsable es una cadena con el nombre completo de quien cerró el parte, minutos es un entero con el tiempo efectivo de limpieza, sacos es un entero con los sacos llenos y recogida_pendiente es un booleano que indica si queda algún saco lleno por retirar.\n\nTurno 0042, zona del faro. Empezamos a limpiar a las 9:15 y terminamos a las 11:10, con una pausa de 20 minutos. Llevamos 18 sacos vacíos y llenamos todos menos tres. El camión se llevó doce de los llenos. Los demás se quedaron junto al portón para mañana. Abrió el parte Joel Ríos y lo cerró Inés Lago. En la zona del muelle se retiraron otros siete sacos.",
+    "expected": {
+      "turno": "0042",
+      "responsable": "Inés Lago",
+      "minutos": 95,
+      "sacos": 15,
+      "recogida_pendiente": true
+    }
+  },
+  {
+    "id": "extraction-03",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Je dois importer la recette définitive de la confiture de poires dans mon carnet. Renvoie uniquement un objet JSON brut, sans Markdown, avec ces cinq clés exactement. lot et variete sont des chaînes de caractères, poires_g et sucre_g des entiers indiquant les masses réellement ajoutées en grammes, et vanille un booléen indiquant si la préparation contient de la vanille.\n\nEssai P-06 avec des Williams et une gousse de vanille. Pour le lot définitif P-07, on a choisi la variété Conférence. Des 3 kg de poires pesées avant épluchage, il reste 2,35 kg de chair, entièrement versée dans la bassine. On ajoute d’abord 800 g de sucre puis encore 150 g en fin de cuisson. On a laissé la gousse de vanille dans le placard.",
+    "expected": {
+      "lot": "P-07",
+      "variete": "Conférence",
+      "poires_g": 2350,
+      "sucre_g": 950,
+      "vanille": false
+    }
+  },
+  {
+    "id": "classification-02",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿Qué destino le corresponde a este libro en el mercadillo solidario? Contesta solo con una de las tres etiquetas VENTA, TALLER o RECICLAJE. Si faltan páginas, va a RECICLAJE, salvo que todas las páginas que faltan sean hojas en blanco para notas. En ese caso seguimos con la revisión normal. Si el lomo está suelto o hay al menos tres páginas con desgarros sin reparar, va a TALLER. El resto va a VENTA.\n\nEs un atlas con el lomo firme. Le arrancaron dos hojas en blanco de la sección de notas. De las cuatro páginas rasgadas, una ya está reparada.",
+    "expected": "TALLER"
+  },
+  {
+    "id": "classification-03",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Pour cette balade en barque, donne uniquement le code du tarif à appliquer parmi GROUPE, FAMILLE et NORMAL. Le tarif GROUPE est prioritaire à partir de six passagers, mais les guides de la base ne comptent jamais dans les effectifs. Sinon, une réservation avec au moins deux enfants de moins de douze ans et au moins un adulte accompagnateur relève du tarif FAMILLE, sauf le dimanche à partir de 12 h. Dans tous les autres cas, on applique le tarif NORMAL.\n\nDépart dimanche à 14 h 30. À bord, il y aura deux parents, leurs trois enfants de 6, 9 et 12 ans, et une guide de la base.",
+    "expected": "NORMAL"
+  },
+  {
+    "id": "writing-02",
+    "workload": "writing",
+    "language": "es",
+    "request": "Escribe en español un mensaje de entre 35 y 50 palabras, ambos límites incluidos, para el chat del coro. Avisa de que el ensayo del jueves se traslada al salón del ayuntamiento. Recuerda que seguimos empezando a las siete de la tarde. Pide que cada cantante lleve una pinza para sujetar las partituras. Termina con la frase exacta «Nos vemos el jueves.»",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Anuncia el traslado del ensayo del jueves al salón del ayuntamiento.",
+      "Indica que la hora de inicio sigue siendo las siete de la tarde.",
+      "Pide a cada cantante que lleve una pinza para sujetar las partituras.",
+      "Termina con la frase exacta «Nos vemos el jueves.»"
+    ]
+  },
+  {
+    "id": "writing-03",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Rédige en français un mot de 45 à 65 mots, limites comprises, à glisser dans les colis de notre savonnerie. Remercie les clients de nous avoir renvoyé leurs boîtes métalliques. Explique que nous les lavons avant de les réutiliser. Présente le petit savon au romarin offert dans ce colis et invite les clients à nous donner leur avis sur son parfum par courriel.",
+    "lo": 45,
+    "hi": 65,
+    "rubric": [
+      "Remercie les clients pour le retour de leurs boîtes métalliques.",
+      "Explique que la savonnerie lave les boîtes avant de les réutiliser.",
+      "Présente le petit savon au romarin inclus dans le colis comme un cadeau.",
+      "Invite les clients à donner leur avis sur le parfum du savon par courriel."
+    ]
+  }
+]
