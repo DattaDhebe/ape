@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="proof.css">
   <script src="proof-data.js" defer></script>
   <script src="proof.js" defer></script>
+  <script src="regression-data.js" defer></script>
+  <script src="strict.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -83,6 +85,60 @@
       <p>Automatic checks require a trusted host that approves the target file and test suite in advance. Ordinary APE setup leaves them off.</p>
       <p>To try a real edit, <a href="https://github.com/DattaDhebe/ape/blob/main/examples/proof.md#wrap-one-foreground-agent">preview a foreground agent and a Node test</a>. The command runs local code with your permissions. Use a trusted checkout. This simpler wrapper can repeat manual tests because it only sees the program start and exit.</p>
     </details>
+  </section>
+
+  <section class="panel" id="launch" aria-labelledby="launch-title">
+    <div class="bar">
+      <h2 id="launch-title">Should the agent start?</h2>
+      <a href="https://github.com/DattaDhebe/ape/blob/main/eval/reporter/regression/launch.md">How we checked ↗</a>
+    </div>
+    <p>APE can require a failing assertion before starting a repair. On 18 fixed revisions, focused tests missed six of 12 defects. Running both suites first missed one. A skipped launch leaves the request unresolved.</p>
+    <div id="launch-view" hidden>
+      <div class="filters">
+        <label>Before launch
+          <select id="launch-mode">
+            <option value="both">Require failure · both suites</option>
+            <option value="focused">Require failure · focused only</option>
+            <option value="before">Run focused suite · allow a pass</option>
+          </select>
+        </label>
+        <label>Projects
+          <select id="launch-group">
+            <option value="all">All three projects</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="pair">
+          <article><h3>Revisions with a defect</h3>
+            <strong id="caught"></strong><progress id="caught-bar" aria-labelledby="caught"></progress>
+          </article>
+          <article><h3>Revisions passing independent tests</h3>
+            <strong id="avoided"></strong><progress id="avoided-bar" aria-labelledby="avoided"></progress>
+          </article>
+        </div>
+        <p id="launch-tally"></p>
+        <p id="missed" class="warning"></p>
+      </div>
+      <p>These checks used a placeholder command. They show when APE would launch a program. They measure neither model accuracy nor savings.</p>
+      <details>
+        <summary>Preview this choice on the Save button project</summary>
+        <p>Use the <a href="https://github.com/DattaDhebe/ape/blob/main/examples/proof.md#require-a-failing-test-before-launch">full example in a disposable Git checkout</a>. It has different tests from the three projects above. The preview below starts no agent or tests.</p>
+        <div class="filters">
+          <label>Foreground program
+            <select id="launch-agent">
+              <option value="codex">Codex</option>
+              <option value="claude">Claude Code</option>
+            </select>
+          </label>
+        </div>
+        <pre class="command" id="launch-command" aria-live="polite"></pre>
+        <p>Review every file and program first. Execution requires a separate <code>--yes</code> before <code>--</code> and runs code with your permissions. Agent usage may incur charges.</p>
+      </details>
+    </div>
   </section>
 
   <section class="panel" id="comparison" aria-labelledby="study-title">

@@ -37,6 +37,8 @@ Give your agent the same request in two sample projects, one with the coding rul
 
 When both folders pass, confirm the results in the exercise to download a PNG card or copy a short message. The result is self-reported. The card uses only the public challenge text and link.
 
+**Want to reproduce the bug before starting the agent?** In the [full Save button example](examples/proof.md#require-a-failing-test-before-launch), `ape-proof run --require-failure` waits for a failing assertion and checks the same tests after the edit. Use `--guard` for helpers. In a replay, focused tests would have blocked 6 of 12 needed repairs. Checking both suites first reduced that to 1 of 12. [Try the comparison](https://dattadhebe.github.io/ape/reporter/proof.html#launch). A skipped launch leaves the task open.
+
 <details>
 <summary>How we checked that the rule loaded in the practice projects</summary>
 

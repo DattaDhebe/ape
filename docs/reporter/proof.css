@@ -29,6 +29,9 @@ summary{font-weight:600;color:var(--purple);cursor:pointer}
 #fee{font:inherit;color:inherit;font-weight:400;border:1px solid #c7cada;background:#fff;padding:8px;border-radius:8px;min-width:0;width:100%}
 #scope{margin-top:16px;background:#f0edfe;color:#392689;padding:12px 14px;border-radius:10px}
 #tables table{table-layout:fixed}
+#launch progress{--fill:var(--purple);margin:10px 0 4px}
+#launch .command{display:block;user-select:all}
+#launch-tally{font-weight:600;color:var(--ink)}
 #tables th:first-child{width:44%}
 #tables tbody tr:last-child{color:#392689;font-weight:700}
 #tables tbody tr:last-child th{font-weight:700}

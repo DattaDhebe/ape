@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Before starting an agent
+
+[Requiring a failing test](../reporter/regression/launch.md) stopped launches on six independently passing revisions but also on one defective revision with both suites enabled. The same report separates saved files, working code and delivered results across 144 earlier attempts.
+
+[Selecting an approved document](documents/README.md) missed all nine requests that needed a file. The other 45 requests stayed intact. Separate scripted probes verified delivery in both clients. Neither check establishes a model cost saving.
+
 ## Verification after a source edit
 
 In [180 new sessions](after-edit/README.md) with identical opening instructions, a reminder alone raised cost per success in both clients. With the reminder and reporter, Claude Code improved from 6 to 8 of 30 passes and Codex fell from 10 to 5. Estimated cost per success fell 29.0% in Claude Code and rose 83.2% in Codex. Neither configuration qualified. [Compare setups and rounds](https://dattadhebe.github.io/ape/reporter/after-edit.html).
