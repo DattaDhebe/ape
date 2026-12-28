@@ -11,17 +11,62 @@
   <link rel="stylesheet" href="../savings/style.css">
   <link rel="stylesheet" href="style.css">
   <script src="screen.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="compare.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
-  <nav aria-label="Project tools"><a href="#try">Try a request</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/opening-read">Method</a><a class="primary" href="../savings/">Live savings</a></nav>
+  <nav aria-label="Project tools"><a href="#sessions">Agent results</a><a href="#try">Try a request</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/opening-read">Method</a><a class="primary" href="../savings/">Live savings</a></nav>
 </div></header>
 <main class="wrap">
   <div class="kicker">Project files · Experimental</div>
   <h1>Which file would APE read first?</h1>
   <p class="lead">If you name a file, a local tool could open it before the model asks. Test how often APE recognizes the request and when it waits for the agent.</p>
+  <section id="sessions" class="panel" aria-labelledby="trialTitle">
+    <div class="bar">
+      <h2 id="trialTitle">Did the early read help?</h2>
+      <span class="tag">144 attempts</span>
+    </div>
+    <p>Each client tried 12 projects twice under three setups with local Qwen3 4B Instruct. One Codex repair was interrupted after three known calls. It counts as a failure, and its final cost is unknown. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/opening-read/">Read the results and limitations</a> · <a href="attempts.csv" download>Download all attempts (CSV)</a>.</p>
+    <p><strong>Where did the gains come from?</strong> Claude Code made 12 fewer calls on repairs, but one fewer fix passed independent tests. All additional correct answers came from two Spanish requests. Each still used one model call per attempt.</p>
+    <noscript><p>Enable JavaScript to compare sessions by task and language.</p></noscript>
+    <div id="sessionViews" hidden>
+      <div class="pickers">
+        <label>Agent<select id="client"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+        <label>Comparison<select id="versus">
+          <option value="baseline-optimized">Original → First read</option>
+          <option value="baseline-counts">Original → APE guide</option>
+          <option value="counts-optimized">APE guide → First read</option>
+        </select></label>
+        <label>Task<select id="workload">
+          <option value="">All tasks</option><option value="code">Repair</option>
+          <option value="extraction">Extraction</option><option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select></label>
+        <label>Language<select id="locale">
+          <option value="">All languages</option><option value="en">English</option>
+          <option value="es">Spanish</option><option value="fr">French</option>
+        </select></label>
+        <label>Round<select id="round">
+          <option value="">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option>
+        </select></label>
+        <label>Input price<select id="pricing">
+          <option value="observed">Discount cache reads</option><option value="full">All input at full price</option>
+        </select></label>
+      </div>
+      <div class="grid" id="deltas"></div>
+      <div role="status" aria-atomic="true" id="outcome"></div>
+      <div id="accounts" class="inputs books"></div>
+      <details>
+        <summary>What counts as a pass or a cost?</summary>
+        <p>Original keeps the project’s existing rules. APE guide adds the standard coding rule. First read adds the experimental file selector to that guide. When the selector waits, the agent handles the original request under the guide. An early read uses a local tool. Its result is charged as part of model input.</p>
+        <p>Each session gets one attempt of up to eight model calls, so first and eventual passes coincide. Code must be saved, pass independent tests and meet the requested checks. Document answers need a source receipt. Writing requires all four criteria to pass blind review.</p>
+        <p>USD per million tokens are $1 fresh input, $0.10 cache reads, $1.25 cache writes and $4 output. Full input pricing revalues the same calls at $1 for all input. Local setup over 200 uses and tools carry no provider fee. Hardware, power and grading are excluded. A pause during Codex round two broke the cache history for First read. Four opening messages had to be reconstructed. An undefined price indicates missing usage or zero passes. Ollama issued no bill.</p>
+      </details>
+    </div>
+  </section>
   <section aria-labelledby="summary">
     <h2 id="summary">What happened on 12 new projects?</h2>
     <div class="grid">

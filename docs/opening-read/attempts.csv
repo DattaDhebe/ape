@@ -1,0 +1,145 @@
+agent,round,workload,language,setup,first_pass,eventual_pass,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,confirmed_host_reads,first_call_receipts,model_lookups
+Codex,1,code,es,Original,0,0,0,0,0,0,6,5855,28215,0,834,0,0.01201250,0.03740600,0,0,1
+Codex,1,code,es,APE guide,0,0,0,0,1,0,8,7875,47047,0,2233,0,0.02151170,0.06385400,0,0,1
+Codex,1,code,es,First read,0,0,0,0,1,0,8,7018,43811,0,1008,0,0.01543110,0.05486100,1,1,0
+Codex,1,code,fr,Original,0,0,0,0,0,0,6,1823,35415,0,1443,0,0.01113650,0.04301000,0,0,1
+Codex,1,code,fr,APE guide,0,0,0,0,0,0,5,1469,28188,0,562,0,0.00653580,0.03190500,0,0,1
+Codex,1,code,fr,First read,0,0,0,0,0,0,5,1528,28423,0,393,0,0.00594230,0.03152300,1,1,2
+Codex,1,code,en,Original,0,0,0,0,0,0,4,462,21870,0,605,0,0.00506900,0.02475200,0,0,1
+Codex,1,code,en,APE guide,0,0,0,0,0,0,6,651,34101,0,809,0,0.00729710,0.03798800,0,0,2
+Codex,1,code,en,First read,0,0,0,0,0,0,7,657,40089,0,819,0,0.00794190,0.04402200,0,0,2
+Codex,1,extraction,en,Original,0,0,,0,0,0,1,90,5248,0,32,0,0.00074280,0.00546600,0,0,0
+Codex,1,extraction,en,APE guide,0,0,,0,0,0,1,90,5332,0,48,0,0.00081520,0.00561400,0,0,0
+Codex,1,extraction,en,First read,0,0,,0,0,0,1,90,5332,0,48,0,0.00081520,0.00561400,0,0,0
+Codex,1,extraction,fr,Original,0,0,,0,0,0,1,94,5248,0,23,0,0.00071080,0.00543400,0,0,0
+Codex,1,extraction,fr,APE guide,0,0,,0,0,0,1,94,5332,0,23,0,0.00071920,0.00551800,0,0,0
+Codex,1,extraction,fr,First read,0,0,,0,0,0,1,94,5332,0,23,0,0.00071920,0.00551800,0,0,0
+Codex,1,extraction,es,Original,0,0,,0,0,0,1,95,5248,0,72,0,0.00090780,0.00563100,0,0,0
+Codex,1,extraction,es,APE guide,0,0,,0,0,0,1,95,5332,0,60,0,0.00086820,0.00566700,0,0,0
+Codex,1,extraction,es,First read,0,0,,0,0,0,1,265,5332,0,36,0,0.00094220,0.00574100,1,1,0
+Codex,1,classification,fr,Original,1,1,,0,0,0,1,109,5248,0,3,0,0.00064580,0.00536900,0,0,0
+Codex,1,classification,fr,APE guide,1,1,,0,0,0,1,109,5332,0,3,0,0.00065420,0.00545300,0,0,0
+Codex,1,classification,fr,First read,1,1,,0,0,0,1,109,5332,0,3,0,0.00065420,0.00545300,0,0,0
+Codex,1,classification,es,Original,0,0,,0,0,0,1,74,5248,0,47,0,0.00078680,0.00551000,0,0,0
+Codex,1,classification,es,APE guide,0,0,,0,0,0,1,74,5332,0,43,0,0.00077920,0.00557800,0,0,0
+Codex,1,classification,es,First read,1,1,,0,0,0,1,203,5332,0,4,0,0.00075220,0.00555100,1,1,0
+Codex,1,classification,en,Original,0,0,,0,0,0,1,69,5248,0,71,0,0.00087780,0.00560100,0,0,0
+Codex,1,classification,en,APE guide,0,0,,0,0,0,1,69,5332,0,82,0,0.00093020,0.00572900,0,0,0
+Codex,1,classification,en,First read,0,0,,0,0,0,1,69,5332,0,84,0,0.00093820,0.00573700,0,0,0
+Codex,1,writing,es,Original,1,1,,0,0,0,1,78,5248,0,32,0,0.00073080,0.00545400,0,0,0
+Codex,1,writing,es,APE guide,1,1,,0,0,0,1,78,5332,0,34,0,0.00074720,0.00554600,0,0,0
+Codex,1,writing,es,First read,1,1,,0,0,0,1,78,5332,0,34,0,0.00074720,0.00554600,0,0,0
+Codex,1,writing,en,Original,0,0,,0,0,0,1,55,5248,0,165,0,0.00123980,0.00596300,0,0,0
+Codex,1,writing,en,APE guide,0,0,,0,0,0,2,183,10758,0,207,0,0.00208680,0.01176900,0,0,1
+Codex,1,writing,en,First read,0,0,,0,0,0,2,183,10758,0,207,0,0.00208680,0.01176900,0,0,1
+Codex,1,writing,fr,Original,0,0,,0,0,0,1,70,5248,0,59,0,0.00083080,0.00555400,0,0,0
+Codex,1,writing,fr,APE guide,0,0,,0,0,0,1,70,5332,0,65,0,0.00086320,0.00566200,0,0,0
+Codex,1,writing,fr,First read,0,0,,0,0,0,1,70,5332,0,77,0,0.00091120,0.00571000,0,0,0
+Codex,2,code,es,Original,0,0,0,0,0,0,6,1226,35364,0,1190,0,0.00952240,0.04135000,0,0,1
+Codex,2,code,es,APE guide,0,0,0,0,1,0,8,2008,50878,0,1604,0,0.01351180,0.05930200,0,0,1
+Codex,2,code,es,First read,0,0,0,0,1,0,8,2315,49626,0,1370,0,0.01275760,0.05742100,1,1,0
+Codex,2,code,fr,Original,0,0,0,0,0,0,5,1455,27811,0,522,0,0.00632410,0.03135400,0,0,1
+Codex,2,code,fr,APE guide,0,0,0,0,0,0,5,1449,28152,0,524,0,0.00636020,0.03169700,0,0,1
+Codex,2,code,fr,First read,0,0,0,0,0,0,5,1554,28733,0,548,0,0.00661930,0.03247900,1,1,2
+Codex,2,code,en,Original,0,0,0,0,0,0,5,662,27924,0,722,0,0.00634240,0.03147400,0,0,1
+Codex,2,code,en,APE guide,0,0,1,0,0,0,8,784,45896,0,983,0,0.00930560,0.05061200,0,0,3
+Codex,2,code,en,First read,0,0,,1,0,0,3,617,16784,0,202,0,0.00310340,0.01820900,,,
+Codex,2,extraction,en,Original,0,0,,0,0,0,1,90,5256,0,32,0,0.00074360,0.00547400,0,0,0
+Codex,2,extraction,en,APE guide,0,0,,0,0,0,1,90,5340,0,48,0,0.00081600,0.00562200,0,0,0
+Codex,2,extraction,en,First read,0,0,,0,0,0,1,90,5332,0,48,0,0.00081520,0.00561400,0,0,0
+Codex,2,extraction,fr,Original,0,0,,0,0,0,1,94,5256,0,23,0,0.00071160,0.00544200,0,0,0
+Codex,2,extraction,fr,APE guide,0,0,,0,0,0,1,94,5340,0,23,0,0.00072000,0.00552600,0,0,0
+Codex,2,extraction,fr,First read,0,0,,0,0,0,1,94,5340,0,23,0,0.00072000,0.00552600,0,0,0
+Codex,2,extraction,es,Original,0,0,,0,0,0,1,95,5256,0,72,0,0.00090860,0.00563900,0,0,0
+Codex,2,extraction,es,APE guide,0,0,,0,0,0,1,95,5340,0,57,0,0.00085700,0.00566300,0,0,0
+Codex,2,extraction,es,First read,0,0,,0,0,0,1,5605,0,0,36,0,0.00574900,0.00574900,1,1,0
+Codex,2,classification,fr,Original,1,1,,0,0,0,1,109,5256,0,3,0,0.00064660,0.00537700,0,0,0
+Codex,2,classification,fr,APE guide,1,1,,0,0,0,1,109,5340,0,3,0,0.00065500,0.00546100,0,0,0
+Codex,2,classification,fr,First read,1,1,,0,0,0,1,109,5340,0,3,0,0.00065500,0.00546100,0,0,0
+Codex,2,classification,es,Original,0,0,,0,0,0,1,74,5256,0,51,0,0.00080360,0.00553400,0,0,0
+Codex,2,classification,es,APE guide,0,0,,0,0,0,1,74,5340,0,57,0,0.00083600,0.00564200,0,0,0
+Codex,2,classification,es,First read,1,1,,0,0,0,1,203,5340,0,4,0,0.00075300,0.00555900,1,1,0
+Codex,2,classification,en,Original,0,0,,0,0,0,1,5325,0,0,71,0,0.00560900,0.00560900,0,0,0
+Codex,2,classification,en,APE guide,0,0,,0,0,0,1,5409,0,0,82,0,0.00573700,0.00573700,0,0,0
+Codex,2,classification,en,First read,0,0,,0,0,0,1,5401,0,0,82,0,0.00572900,0.00572900,0,0,0
+Codex,2,writing,es,Original,1,1,,0,0,0,1,78,5256,0,32,0,0.00073160,0.00546200,0,0,0
+Codex,2,writing,es,APE guide,1,1,,0,0,0,1,78,5340,0,36,0,0.00075600,0.00556200,0,0,0
+Codex,2,writing,es,First read,1,1,,0,0,0,1,78,5340,0,34,0,0.00074800,0.00555400,0,0,0
+Codex,2,writing,en,Original,0,0,,0,0,0,1,55,5256,0,136,0,0.00112460,0.00585500,0,0,0
+Codex,2,writing,en,APE guide,0,0,,0,0,0,2,183,10774,0,236,0,0.00220440,0.01190100,0,0,1
+Codex,2,writing,en,First read,0,0,,0,0,0,2,183,10758,0,207,0,0.00208680,0.01176900,0,0,1
+Codex,2,writing,fr,Original,0,0,,0,0,0,1,69,5257,0,77,0,0.00090270,0.00563400,0,0,0
+Codex,2,writing,fr,APE guide,0,0,,0,0,0,1,69,5341,0,77,0,0.00091110,0.00571800,0,0,0
+Codex,2,writing,fr,First read,0,0,,0,0,0,1,69,5341,0,77,0,0.00091110,0.00571800,0,0,0
+Claude Code,1,code,es,Original,0,0,0,0,1,0,8,3696,22177,0,2076,0,0.01421770,0.03417700,0,0,2
+Claude Code,1,code,es,APE guide,0,0,0,0,0,0,7,4550,23374,0,5147,0,0.02747540,0.04851200,0,0,1
+Claude Code,1,code,es,First read,0,0,0,0,0,0,5,3317,11110,0,2302,0,0.01363600,0.02363500,1,1,0
+Claude Code,1,code,fr,Original,0,0,0,0,0,0,7,5150,18651,0,1170,0,0.01169510,0.02848100,0,0,1
+Claude Code,1,code,fr,APE guide,0,0,0,0,0,0,5,3490,9992,0,611,0,0.00693320,0.01592600,0,0,1
+Claude Code,1,code,fr,First read,0,0,0,0,0,0,5,2451,9722,0,331,0,0.00474720,0.01349700,1,1,2
+Claude Code,1,code,en,Original,1,1,1,0,0,0,6,3062,12917,0,894,0,0.00792970,0.01955500,0,0,1
+Claude Code,1,code,en,APE guide,1,1,1,0,0,0,6,3078,13429,0,805,0,0.00764090,0.01972700,0,0,1
+Claude Code,1,code,en,First read,1,1,1,0,0,0,6,3078,13429,0,805,0,0.00764090,0.01972700,0,0,1
+Claude Code,1,extraction,en,Original,1,1,,0,0,0,1,2074,22,0,28,0,0.00218820,0.00220800,0,0,0
+Claude Code,1,extraction,en,APE guide,1,1,,0,0,0,1,2159,22,0,28,0,0.00227320,0.00229300,0,0,0
+Claude Code,1,extraction,en,First read,1,1,,0,0,0,1,2159,22,0,28,0,0.00227320,0.00229300,0,0,0
+Claude Code,1,extraction,fr,Original,0,0,,0,0,0,1,2079,21,0,23,0,0.00217310,0.00219200,0,0,0
+Claude Code,1,extraction,fr,APE guide,0,0,,0,0,0,1,2164,21,0,23,0,0.00225810,0.00227700,0,0,0
+Claude Code,1,extraction,fr,First read,0,0,,0,0,0,1,2164,21,0,23,0,0.00225810,0.00227700,0,0,0
+Claude Code,1,extraction,es,Original,0,0,,0,0,0,1,2080,21,0,186,0,0.00282610,0.00284500,0,0,0
+Claude Code,1,extraction,es,APE guide,0,0,,0,0,0,1,2162,21,0,196,0,0.00294810,0.00296700,0,0,0
+Claude Code,1,extraction,es,First read,1,1,,0,0,0,1,2318,21,0,32,0,0.00244810,0.00246700,1,1,0
+Claude Code,1,classification,fr,Original,1,1,,0,0,0,1,2093,22,0,3,0,0.00210720,0.00212700,0,0,0
+Claude Code,1,classification,fr,APE guide,1,1,,0,0,0,1,2176,22,0,3,0,0.00219020,0.00221000,0,0,0
+Claude Code,1,classification,fr,First read,1,1,,0,0,0,1,2176,22,0,3,0,0.00219020,0.00221000,0,0,0
+Claude Code,1,classification,es,Original,0,0,,0,0,0,1,2060,21,0,39,0,0.00221810,0.00223700,0,0,0
+Claude Code,1,classification,es,APE guide,0,0,,0,0,0,1,2143,21,0,29,0,0.00226110,0.00228000,0,0,0
+Claude Code,1,classification,es,First read,1,1,,0,0,0,1,2258,21,0,4,0,0.00227610,0.00229500,1,1,0
+Claude Code,1,classification,en,Original,0,0,,0,0,0,1,2054,21,0,94,0,0.00243210,0.00245100,0,0,0
+Claude Code,1,classification,en,APE guide,0,0,,0,0,0,1,2138,21,0,88,0,0.00249210,0.00251100,0,0,0
+Claude Code,1,classification,en,First read,0,0,,0,0,0,1,2138,21,0,88,0,0.00249210,0.00251100,0,0,0
+Claude Code,1,writing,es,Original,1,1,,0,0,0,1,2063,22,0,34,0,0.00220120,0.00222100,0,0,0
+Claude Code,1,writing,es,APE guide,1,1,,0,0,0,1,2147,22,0,34,0,0.00228520,0.00230500,0,0,0
+Claude Code,1,writing,es,First read,1,1,,0,0,0,1,2147,22,0,34,0,0.00228520,0.00230500,0,0,0
+Claude Code,1,writing,en,Original,0,0,,0,0,0,3,2207,4325,0,231,0,0.00356350,0.00745600,0,0,1
+Claude Code,1,writing,en,APE guide,0,0,,0,0,0,3,2292,4503,0,227,0,0.00365030,0.00770300,0,0,1
+Claude Code,1,writing,en,First read,0,0,,0,0,0,3,2292,4503,0,227,0,0.00365030,0.00770300,0,0,1
+Claude Code,1,writing,fr,Original,0,0,,0,0,0,1,2054,21,0,57,0,0.00228410,0.00230300,0,0,0
+Claude Code,1,writing,fr,APE guide,0,0,,0,0,0,1,2137,21,0,75,0,0.00243910,0.00245800,0,0,0
+Claude Code,1,writing,fr,First read,0,0,,0,0,0,1,2137,21,0,75,0,0.00243910,0.00245800,0,0,0
+Claude Code,2,code,es,Original,0,0,0,0,1,0,8,3871,22810,0,2291,0,0.01531600,0.03584500,0,0,1
+Claude Code,2,code,es,APE guide,0,0,0,0,0,0,7,4206,20899,0,2913,0,0.01794790,0.03675700,0,0,1
+Claude Code,2,code,es,First read,0,0,0,0,0,0,3,2680,4681,0,374,0,0.00464410,0.00885700,1,1,0
+Claude Code,2,code,fr,Original,0,0,0,0,0,0,7,5150,18651,0,1170,0,0.01169510,0.02848100,0,0,1
+Claude Code,2,code,fr,APE guide,0,0,0,0,0,0,5,3490,9992,0,611,0,0.00693320,0.01592600,0,0,1
+Claude Code,2,code,fr,First read,0,0,0,0,0,0,5,2451,9722,0,331,0,0.00474720,0.01349700,1,1,2
+Claude Code,2,code,en,Original,0,0,1,0,0,0,5,2707,9615,0,782,0,0.00679650,0.01545000,0,0,1
+Claude Code,2,code,en,APE guide,0,0,0,0,0,0,5,2718,9989,0,746,0,0.00670090,0.01569100,0,0,1
+Claude Code,2,code,en,First read,0,0,0,0,0,0,5,2718,9989,0,746,0,0.00670090,0.01569100,0,0,1
+Claude Code,2,extraction,en,Original,1,1,,0,0,0,1,2075,21,0,28,0,0.00218910,0.00220800,0,0,0
+Claude Code,2,extraction,en,APE guide,1,1,,0,0,0,1,2160,21,0,28,0,0.00227410,0.00229300,0,0,0
+Claude Code,2,extraction,en,First read,1,1,,0,0,0,1,2160,21,0,28,0,0.00227410,0.00229300,0,0,0
+Claude Code,2,extraction,fr,Original,0,0,,0,0,0,1,2078,22,0,23,0,0.00217220,0.00219200,0,0,0
+Claude Code,2,extraction,fr,APE guide,0,0,,0,0,0,1,2163,22,0,23,0,0.00225720,0.00227700,0,0,0
+Claude Code,2,extraction,fr,First read,0,0,,0,0,0,1,2163,22,0,23,0,0.00225720,0.00227700,0,0,0
+Claude Code,2,extraction,es,Original,0,0,,0,0,0,1,2080,21,0,186,0,0.00282610,0.00284500,0,0,0
+Claude Code,2,extraction,es,APE guide,0,0,,0,0,0,1,2162,21,0,196,0,0.00294810,0.00296700,0,0,0
+Claude Code,2,extraction,es,First read,1,1,,0,0,0,1,2318,21,0,32,0,0.00244810,0.00246700,1,1,0
+Claude Code,2,classification,fr,Original,1,1,,0,0,0,1,2094,21,0,3,0,0.00210810,0.00212700,0,0,0
+Claude Code,2,classification,fr,APE guide,1,1,,0,0,0,1,2177,21,0,3,0,0.00219110,0.00221000,0,0,0
+Claude Code,2,classification,fr,First read,1,1,,0,0,0,1,2177,21,0,3,0,0.00219110,0.00221000,0,0,0
+Claude Code,2,classification,es,Original,0,0,,0,0,0,1,2059,22,0,51,0,0.00226520,0.00228500,0,0,0
+Claude Code,2,classification,es,APE guide,0,0,,0,0,0,1,2142,22,0,74,0,0.00244020,0.00246000,0,0,0
+Claude Code,2,classification,es,First read,1,1,,0,0,0,1,2257,22,0,4,0,0.00227520,0.00229500,1,1,0
+Claude Code,2,classification,en,Original,0,0,,0,0,0,1,2075,0,0,94,0,0.00245100,0.00245100,0,0,0
+Claude Code,2,classification,en,APE guide,0,0,,0,0,0,1,2159,0,0,85,0,0.00249900,0.00249900,0,0,0
+Claude Code,2,classification,en,First read,0,0,,0,0,0,1,2159,0,0,85,0,0.00249900,0.00249900,0,0,0
+Claude Code,2,writing,es,Original,1,1,,0,0,0,1,2064,21,0,34,0,0.00220210,0.00222100,0,0,0
+Claude Code,2,writing,es,APE guide,1,1,,0,0,0,1,2148,21,0,34,0,0.00228610,0.00230500,0,0,0
+Claude Code,2,writing,es,First read,1,1,,0,0,0,1,2148,21,0,34,0,0.00228610,0.00230500,0,0,0
+Claude Code,2,writing,en,Original,0,0,,0,0,0,3,2207,4325,0,231,0,0.00356350,0.00745600,0,0,1
+Claude Code,2,writing,en,APE guide,0,0,,0,0,0,3,2292,4503,0,227,0,0.00365030,0.00770300,0,0,1
+Claude Code,2,writing,en,First read,0,0,,0,0,0,3,2292,4503,0,227,0,0.00365030,0.00770300,0,0,1
+Claude Code,2,writing,fr,Original,0,0,,0,0,0,1,2054,21,0,57,0,0.00228410,0.00230300,0,0,0
+Claude Code,2,writing,fr,APE guide,0,0,,0,0,0,1,2137,21,0,75,0,0.00243910,0.00245800,0,0,0
+Claude Code,2,writing,fr,First read,0,0,,0,0,0,1,2137,21,0,75,0,0.00243910,0.00245800,0,0,0

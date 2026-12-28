@@ -6,7 +6,7 @@
 
 ## Reading a named file before the first model call
 
-The [revised selector](opening-read/README.md) found 4 of 9 named files and left 30 controls alone. It missed both writing sources. [Try the 42 requests](https://dattadhebe.github.io/ape/opening-read/) without sharing any files. Selection alone cannot establish a saving.
+In [144 fresh attempts](opening-read/README.md), Codex first passes rose from 4 to 6 of 24 and Claude Code from 7 to 11. One paused Codex repair has incomplete usage. Claude Code used 29.5% fewer tokens and its estimated cost per success fell 50.6%. It produced one fewer working repair, and writing cost more. Only two Spanish tasks gained passes. The selector remains off. [Inspect all three setups](https://dattadhebe.github.io/ape/opening-read/#sessions) or [try the 42 requests](https://dattadhebe.github.io/ape/opening-read/#try).
 
 ## Selecting an optional handbook section
 

@@ -33,3 +33,21 @@ input{margin:4px 0 0;accent-color:var(--purple);width:16px;height:16px;flex-shri
   progress,.grid article p{grid-column:1/-1}
   .lead{font-size:16px}
 }
+#sessions{margin-bottom:26px}
+#sessions .pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:20px}
+#sessions label{min-width:0}
+#deltas article{padding:16px;box-shadow:none}
+#deltas p{margin-top:13px}
+#deltas b{display:block;font-weight:650;font-size:21px;overflow-wrap:anywhere}
+#deltas progress{margin-top:6px;accent-color:#737993}
+#deltas progress:last-child{accent-color:var(--purple)}
+#outcome{margin:18px 0;padding:16px;border-radius:12px;background:var(--soft)}
+#outcome[data-review="true"]{background:#fff3e6}
+#outcome p{color:var(--ink);margin-top:5px}
+#accounts{gap:24px}
+#accounts dl{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:14px;margin:9px 0}
+#accounts dd{font-variant-numeric:tabular-nums;margin:0;font-weight:650;text-align:right}
+#accounts dt{color:var(--muted)}
+#sessions summary{font-weight:600;cursor:pointer;color:var(--purple)}
+@media(max-width:800px){#sessions .pickers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#sessions .pickers{grid-template-columns:1fr}#sessions{padding:16px}#accounts dl{font-size:13px}}

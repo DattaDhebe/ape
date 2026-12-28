@@ -87,7 +87,18 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 [**Read the benchmark reports →**](docs/benchmarks.md) · [Compare results by language](https://dattadhebe.github.io/ape/languages/constraints.html) · [Explore agent runs](https://dattadhebe.github.io/ape/agents/)
 
-- [Which file would APE read first?](https://dattadhebe.github.io/ape/opening-read/) Try 42 examples in English, Spanish and French. The selector found 4 of 9 named files and stays off.
+**What if the agent reads a named file before its first model call?** In [144 local attempts](eval/agent/opening-read/README.md), we compared the original project, APE’s guide alone and the guide with an experimental first read. Each setup ran 12 tasks twice per client on Qwen3 4B Instruct. The table compares the original project with the experiment.
+
+| Client | First passes | Tokens | Estimated spend | Estimated cost per pass |
+|---|---:|---:|---:|---:|
+| Codex | 4/24 → 6/24 | 290,403 → ≥335,723 | $0.070062 → ≥$0.078529 | $0.017516 → unknown |
+| Claude Code | 7/24 → 11/24 | 184,762 → 130,188 | $0.111705 → $0.086749 | $0.015958 → $0.007886 |
+
+**Automatic reads stay off.** Claude Code’s estimated cost per pass fell 50.6% overall but rose 4.0% for writing. It also produced one fewer working repair. All gains came from two Spanish requests. A paused Codex repair leaves its total cost unknown. The guide alone kept pass counts unchanged and raised estimated cost per pass for both clients.
+
+[Explore before and after results](https://dattadhebe.github.io/ape/opening-read/#sessions) · [Compare all three setups](eval/agent/opening-read/results.md) · [Download attempts (CSV)](https://dattadhebe.github.io/ape/opening-read/attempts.csv)
+
+- [Try the file selector](https://dattadhebe.github.io/ape/opening-read/#try) on 42 public examples.
 - <a name="does-a-shared-opening-improve-results"></a>[Does a shared opening improve results?](docs/benchmarks.md#does-a-shared-opening-improve-results)
 - <a name="do-shorter-instructions-pay-off"></a>[Do shorter instructions pay off?](docs/benchmarks.md#do-shorter-instructions-pay-off)
 - <a name="can-a-local-json-check-avoid-a-retry"></a>[Can a local JSON check avoid a retry?](docs/benchmarks.md#can-a-local-json-check-avoid-a-retry)

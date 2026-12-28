@@ -1,8 +1,46 @@
 # Can a local first read save a model call?
 
-[Try the file selector](https://dattadhebe.github.io/ape/opening-read/) · [Frozen protocol](plan.json) · [First screen](../first-read/README.md)
+[Explore both rounds](https://dattadhebe.github.io/ape/opening-read/#sessions) · [Workload tables](results.md) · [Anonymous evidence](evidence.json) · [CSV](../../../docs/opening-read/attempts.csv) · [Protocol](plan.json)
 
-**The selector stays off.** It chose the intended file on 4 of 9 requests that needed one. It missed both writing sources. A missed selection leaves the normal agent in charge. This screen alone measures neither agent accuracy nor cost.
+**Keep automatic reads off.** Claude Code used 29.5% fewer tokens, spent an estimated 22.3% less and completed four more tasks correctly. Its estimated cost per success fell 50.6%. But only two Spanish tasks gained passes, writing became more expensive and fewer repairs passed independent tests. Codex gained two passes with higher token use and incomplete billing data. These results use local Qwen3 4B Instruct and illustrative prices. Ollama issued no bill.
+
+## What changed across 144 attempts?
+
+Each client used the same 12 projects twice per setup. Each session had one attempt, including any correction within the session. First and eventual success counts are equal. The calls column counts metered model calls, excluding the host's local decision. The ≥ symbol marks a lower bound.
+
+| Client | Setup | First passes | Calls | Tokens | Estimated USD | USD per pass |
+|---|---|---:|---:|---:|---:|---:|
+| Codex | Original | 4/24 | 50 | 290,403 | $0.0700620 | $0.017516 |
+| Codex | APE guide | 4/24 | 60 | 365,029 | $0.0864781 | $0.021620 |
+| Codex | First read | 6/24 | ≥56 | ≥335,723 | ≥$0.0785291 | Unknown |
+| Claude Code | Original | 7/24 | 63 | 184,762 | $0.1117051 | $0.015958 |
+| Claude Code | APE guide | 7/24 | 57 | 169,872 | $0.1194141 | $0.017059 |
+| Claude Code | First read | 11/24 | 51 | 130,188 | $0.0867489 | $0.007886 |
+
+The guide alone increased estimated cost per success by 23.4% for Codex and 6.9% for Claude Code. Adding the early read to that guide lowered Claude Code's estimate by 53.8%. Compared with the original project, Claude Code saved 42.3% per pass in round one and 58.7% in round two. The first Codex round saved 29.2%. The second Codex round cannot establish a percentage.
+
+**The pause matters.** Of 144 attempts, 137 completed normally, six reached the eight-call limit and one Codex repair was interrupted. All 337 known charges count. The [continuation](continuation.md) preserved the interrupted repair's three known charges and graded it as a failure. The 32 untouched sessions ran separately. Four opening comparisons used reconstructed messages. Codex round two and pooled comparisons involving First read are inconclusive. At six passes the 30% target would allow $0.0735651 in total. The known charges already exceed that budget.
+
+## Did a saved call explain the extra passes?
+
+All 12 fewer Claude Code calls came from repairs (41 → 29). Repairs used 56,603 fewer tokens, while the other three workloads combined used 2,029 more. Fewer calls on repairs did not improve the number of verified fixes, and one fewer saved solution passed the independent tests. The total 54,574-token reduction alone gives an incomplete picture.
+
+The requests that gained passes used **one model call per attempt in every setup**. In Original and Guide the model answered without the required source and got the answer wrong. First read put the source in that same call. Both the answer and its supporting evidence improved. Codex received the same early source on the Spanish extraction but still gave the wrong answer twice.
+
+## Where did accuracy change?
+
+Each cell shows correct deliveries with Original → First read out of eight attempts for that language. No previously passing delivery was lost. A working repair can still fail delivery if a required test report is missing.
+
+| Client | English | Spanish | French |
+|---|---:|---:|---:|
+| Codex | 0 → 0 | 2 → 4 | 2 → 2 |
+| Claude Code | 3 → 3 | 2 → 6 | 2 → 2 |
+
+Both clients gained the Spanish classification twice. Claude Code also gained the Spanish extraction twice. Each client received the selected source on its first metered call in all eight selected sessions. The gains involve only two distinct requests. Language and task difficulty vary together here, so the results cannot establish an advantage for Spanish in general.
+
+Claude Code's extraction and classification passed the numerical checks against both other setups. Its writing cost per pass rose 4.0% against Original. It delivered one verified repair in each setup, while repairs passing the independent tests fell from two to one against Original. Codex delivered no verified repair and no successful extraction under Original or First read. Codex writing cost per pass rose 34.7% on the recorded calls. All three blinded AI reviewers agreed on all four criteria for each of 17 distinct writing responses.
+
+The experiment missed both writing sources. Both agents fail the [release decision](decision.mjs). Users of normal project setup keep the original behavior.
 
 ## What selected a file?
 
@@ -21,7 +59,7 @@ The [host](dispatch.mjs) passes the intact request and a list of previously appr
 
 ## How the native comparison works
 
-Each client gets the same 12 [projects](repairs.json) and [read-only tasks](tasks.json) twice in three setups. The planned comparison contains 144 sessions. Each session has a fresh Git tree, the same project permissions and the same five MCP tools.
+Each client gets the same 12 [projects](repairs.json) and [read-only tasks](tasks.json) twice in three setups. The comparison covers 144 scheduled sessions. Each session has a fresh Git tree, the same project permissions and the same five MCP tools.
 
 1. **Original** keeps the project's existing guidance.
 2. **Guide** installs APE's current coding rule and checks it with the normal installer.
@@ -35,15 +73,18 @@ The estimator counts each model call once, including failures. Rates in USD per 
 
 The [release check](decision.mjs) enforces the frozen coverage requirement in addition to the numerical comparisons. It also requires a matching read receipt on the first metered call. A later read of identical content can make that timing uncertain. Neither a positive overall average nor passing a subset of workloads can qualify the selector.
 
-Use [summary.mjs](summary.mjs) for the release decision once a complete anonymous evidence file exists. It reconciles all three comparisons at both prices, including both repeats for each workload. The original verifier checks the records and numerical thresholds but can miss a workload with no selections. It also groups the host's initial read with model lookups. The [display calculation](views.mjs) counts successful host reads and model-requested reads or searches separately. Interrupted sessions have no verified tool history. Prior metered charges still count, and the affected spend is a lower bound. Full input pricing uses the same calls and cache history.
+Use [summary.mjs](summary.mjs) for the release decision on the public observations. It reconciles all three comparisons at both prices, including both repeats for each workload. The original verifier checks the records and numerical thresholds but can miss a workload with no selections. It also groups the host's initial read with model lookups. The [display calculation](views.mjs) counts successful host reads and model-requested reads or searches separately. Interrupted sessions have no verified tool history. Prior metered charges still count, and the affected spend is a lower bound. Full input pricing uses the same calls and cache history.
 
-## Reproduce the screen
+## Reproduce the calculations
 
 Use Node.js 22 or 24 at the repository root. These commands need no model.
 
 ```sh
 node eval/agent/opening-read/run.mjs audit
-node --test test/first-read.test.mjs test/opening-read.test.mjs test/opening-read-decision.test.mjs test/opening-read-demo.test.mjs
+node eval/agent/opening-read/summary.mjs
+node --test test/first-read.test.mjs "test/opening-read*.test.mjs"
 ```
+
+The published run used [the continuation adapter](publication.mjs) to combine the preserved records for grading. The adapter's replay reproduced the anonymized observations. Private logs and responses are excluded. Use the public evidence to check costs, results and votes. Regrading generated text requires a new run.
 
 To reproduce the native comparison, use the pinned client, Ollama and model versions from the plan in a fresh checkout with Git and Node.js 24.22.3. Run `node eval/agent/opening-read/run.mjs mock` to check tool delivery without inference. The `collect` action repeats those checks and runs local inference. Keep the ignored records private. A start with an unknown charge is never retried. After a complete collection, `node eval/agent/opening-read/evidence.mjs blind` prepares three private review forms. Reviewers fill only the four-bit `checks` field in rubric order. The `replicate` action computes a separate private report without overwriting public evidence.
