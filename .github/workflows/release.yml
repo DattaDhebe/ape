@@ -1,0 +1,46 @@
+name: Publish versioned APE release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Match the tag to a reviewed version on main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          test "v$(node -p "require('./.claude-plugin/plugin.json').version")" = "$GITHUB_REF_NAME"
+          test -s "releases/$GITHUB_REF_NAME.md"
+      - name: Check the release and prepare public downloads
+        run: |
+          node --test --test-reporter=./reporter.mjs
+          node scripts/release-assets.mjs "$RUNNER_TEMP/downloads"
+          cd "$RUNNER_TEMP/downloads"
+          sha256sum --check SHA256SUMS
+          test -s clients.csv
+          test -s feedback.csv
+      - name: Publish the tagged version with its step-by-step guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="releases/$GITHUB_REF_NAME.md"
+          title=$(head -n 1 "$notes" | sed 's/^# //')
+          tail -n +3 "$notes" > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/downloads/"* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
