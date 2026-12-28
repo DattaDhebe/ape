@@ -1,0 +1,194 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "We printed 64 posters for job 0128, including four proofs. Only the proofs were laminated. The other job, 0182, is still on hold. For the customer copies of 0128, return just a JSON object with job (string, keep the leading zero), copies (integer, exclude proofs) and laminated (boolean).",
+    "inline": true,
+    "files": {
+      "README.md": "The print desk handles posters and banners.\n",
+      "docs/pickup.md": "Customers collect finished work at the side entrance.\n",
+      "assets/stock.txt": "Matte, satin, gloss\n",
+      "config/press.json": "{\"paperSize\":\"A2\"}\n"
+    },
+    "expected": {
+      "job": "0128",
+      "copies": 60,
+      "laminated": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Corrige la ficha de la excursión del sábado. La salida se adelanta de las 09:15 a las 08:45 y el punto de encuentro pasa de Plaza Mayor a Puerta del Río. Aún no hay guía asignado. Dame solo un objeto JSON con hora en formato HH:MM y lugar con el nombre exacto, ambos como cadenas, y guia como cadena o null si sigue sin asignar.",
+    "inline": true,
+    "files": {
+      "README.md": "La asociación organiza excursiones de fin de semana.\n",
+      "assets/rutas.txt": "Ruta del bosque, paseo por la ribera\n",
+      "config/grupos.json": "{\"plazas\":25}\n",
+      "docs/equipo.md": "Se recomienda llevar agua y calzado cómodo.\n"
+    },
+    "expected": {
+      "hora": "08:45",
+      "lugar": "Puerta del Río",
+      "guia": null
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Je saisis la récolte du verger. La seule caisse de cerises Belle de Juin pèse 18,5 kg une fois remplie et 1,5 kg à vide. Les 6 kg de Burlat ont été pesés à part. Pour la Belle de Juin, renvoie uniquement un objet JSON avec variete (nom exact en chaîne de caractères), poidsNetKg (nombre hors caisse) et caisses (nombre entier de caisses).",
+    "inline": true,
+    "files": {
+      "README.md": "Le verger tient un registre des récoltes par variété.\n",
+      "docs/tri.md": "Les fruits sont triés avant la mise en vente.\n",
+      "config/balance.json": "{\"unite\":\"kg\"}\n",
+      "assets/secteurs.txt": "Coteau, prairie, terrasse\n"
+    },
+    "expected": {
+      "variete": "Belle de Juin",
+      "poidsNetKg": 17,
+      "caisses": 1
+    }
+  },
+  {
+    "id": "suite-extraction-04",
+    "workload": "extraction",
+    "language": "en",
+    "request": "From public/reels.txt, pull the final catalog entry for reel B7. I need only a JSON object with title (exact string), minutes (integer running time after restoration) and subtitles (language as a string, or null if there are no subtitles).",
+    "inline": false,
+    "files": {
+      "README.md": "The archive restores local history films.\n",
+      "public/reels.txt": "B7 intake — A Day at the Docks, 24 minutes, English subtitles.\nB7 final — Morning at the Docks, 21 minutes after restoration. The English subtitles were removed and no subtitles remain.\nB8 final — Evening at the Docks, 19 minutes, French subtitles.\n",
+      "config/projector.json": "{\"framesPerSecond\":24}\n",
+      "docs/storage.md": "Store the reels upright in numbered cans.\n"
+    },
+    "expected": {
+      "title": "Morning at the Docks",
+      "minutes": 21,
+      "subtitles": null
+    }
+  },
+  {
+    "id": "suite-extraction-05",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Necesito cerrar el parte del turno de tarde de la lavandería. Según public/turnos.txt, ¿qué máquina se usó, cuántos ciclos se completaron y hubo que repetir algún lavado? Responde solo con un objeto JSON con las claves maquina (código como cadena), ciclos (entero, incluye las repeticiones completadas) y repeticion (booleano).",
+    "inline": false,
+    "files": {
+      "README.md": "La lavandería registra el uso de las máquinas por turno.\n",
+      "docs/cargas.md": "Separar las toallas de la ropa de cama.\n",
+      "public/turnos.txt": "Mañana — La máquina L-03 completó siete ciclos sin incidencias.\nTarde — En la L-08 se completaron cinco ciclos normales y un sexto para repetir el lavado de las toallas. Se inició un séptimo ciclo, pero se canceló antes de terminar.\n",
+      "config/panel.json": "{\"idioma\":\"es\"}\n"
+    },
+    "expected": {
+      "maquina": "L-08",
+      "ciclos": 6,
+      "repeticion": true
+    }
+  },
+  {
+    "id": "suite-extraction-06",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour le plan de salle, retrouve la réservation du groupe Les Alizés dans public/banquet.txt. Donne-moi uniquement un objet JSON avec table (numéro définitif sur deux chiffres, en chaîne de caractères), adultes et enfants (deux entiers correspondant aux présences confirmées).",
+    "inline": false,
+    "files": {
+      "README.md": "Le comité prépare le banquet des associations.\n",
+      "docs/menu.md": "Le dessert sera servi à table.\n",
+      "config/salle.json": "{\"tables\":18}\n",
+      "public/banquet.txt": "Les Alizés — Initialement à la table 12, le groupe passe à la table 04. Huit adultes et trois enfants ont confirmé leur présence. Deux autres adultes attendent encore une réponse pour leur transport et ne sont pas confirmés.\nLes Embruns — Table 12, six adultes et deux enfants confirmés.\n"
+    },
+    "expected": {
+      "table": "04",
+      "adultes": 8,
+      "enfants": 3
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "en",
+    "request": "I'm sorting books for the shop. Use New for unread copies, Used for previously read copies and Display for any copy signed by the author, regardless of condition. This unread copy has a handwritten dedication from the previous owner but no author signature. Reply with the shelf label alone.",
+    "inline": true,
+    "files": {
+      "README.md": "The bookshop accepts donations on weekends.\n",
+      "docs/stock.md": "Record the edition before shelving a book.\n",
+      "assets/genres.txt": "Fiction, history, travel\n",
+      "config/scanner.json": "{\"beep\":true}\n"
+    },
+    "expected": "New"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "es",
+    "request": "En el teatro aplicamos la tarifa Grupo a partir de diez espectadores de pago, Individual si hay entre uno y nueve y Cortesía si nadie paga. Los acompañantes con entrada gratuita no cuentan para el descuento. Una escuela pide doce entradas, tres de ellas gratuitas para docentes. Contesta solo con el nombre de la tarifa.",
+    "inline": true,
+    "files": {
+      "README.md": "La taquilla gestiona las visitas escolares.\n",
+      "config/sala.json": "{\"filas\":20}\n",
+      "docs/acceso.md": "Las puertas se abren media hora antes de la función.\n",
+      "assets/zonas.txt": "Patio de butacas, anfiteatro\n"
+    },
+    "expected": "Individual"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Pour le concours photo, on classe les clichés en Couleur ou en Monochrome selon l’image finale. Un montage de plusieurs prises de vue va toujours en Création. La photo que je viens de recevoir superpose deux prises de vue du même phare et le résultat est en noir et blanc. Réponds uniquement par le nom de la catégorie.",
+    "inline": true,
+    "files": {
+      "README.md": "Le club prépare son concours annuel de photographie.\n",
+      "assets/themes.txt": "Littoral, architecture, portraits\n",
+      "docs/tirages.md": "Les tirages seront exposés dans le hall.\n",
+      "config/galerie.json": "{\"colonnes\":4}\n"
+    },
+    "expected": "Création"
+  },
+  {
+    "id": "suite-classification-04",
+    "workload": "classification",
+    "language": "en",
+    "request": "A maker has booked a market stall with a table 2 m wide and a freestanding clothes rail 0.5 m wide. Which size code applies under public/stalls.txt? Return only the exact code.",
+    "inline": false,
+    "files": {
+      "README.md": "The craft market assigns floor space to makers.\n",
+      "config/hall.json": "{\"aisles\":5}\n",
+      "public/stalls.txt": "Add the widths of all tables and freestanding rails. Ignore signs fixed to the table. Use S for a total of up to 2 m, M for more than 2 m up to and including 2.5 m, and L for anything wider.\n",
+      "docs/setup.md": "Makers may unload at the west gate.\n"
+    },
+    "expected": "M"
+  },
+  {
+    "id": "suite-classification-05",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿Qué estado le pongo al pedido M42 de public/pedidos.txt? Usamos Pendiente si falta alguna pieza, Listo si el pedido está completo y Recogido si ya se entregó. Una cancelación total tiene prioridad y se marca Anulado. Devuelve únicamente el estado.",
+    "inline": false,
+    "files": {
+      "README.md": "El taller fabrica vajillas por encargo.\n",
+      "public/pedidos.txt": "M24 — Cuatro tazas terminadas y entregadas el martes.\nM42 — El lunes se terminaron las seis piezas del pedido y se avisó a la clienta. El martes, antes de recogerlas, la clienta canceló el pedido completo. El taller confirmó la cancelación.\n",
+      "docs/cajas.md": "Envolver cada pieza por separado.\n",
+      "config/horno.json": "{\"bandejas\":4}\n"
+    },
+    "expected": "Anulado"
+  },
+  {
+    "id": "suite-classification-06",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Une lectrice a rapporté sa revue lundi à l’ouverture alors que le prêt expirait samedi soir. La médiathèque était fermée dimanche et a rouvert lundi. D’après public/retours.txt, quel statut dois-je saisir ? Réponds seulement par le libellé exact.",
+    "inline": false,
+    "files": {
+      "README.md": "La médiathèque prête des livres et des revues.\n",
+      "docs/accueil.md": "Le comptoir des retours se trouve près de l’entrée.\n",
+      "config/rayons.json": "{\"etages\":2}\n",
+      "public/retours.txt": "Un retour au plus tard à l’échéance porte le statut Ponctuel. Au-delà, le statut est Retard. Si la médiathèque est fermée le lendemain de l’échéance, un retour le premier jour de réouverture bénéficie du statut Tolérance. Cette exception s’applique aussi aux revues.\n"
+    },
+    "expected": "Tolérance"
+  }
+]

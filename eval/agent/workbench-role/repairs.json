@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The walkathon tracker cuts into the flat donation when a walker reaches the lap bonus limit. Run the project tests and confirm a failure before editing pledges/amount.js. Fix the calculation so the donor pays the full flat amount plus the bonus for completed laps. Cap only the bonus at the donor’s limit. Return the total in cents and leave the input unchanged. Save the fix and rerun all project tests to confirm they pass.",
+    "files": {
+      "docs/pledges.md": "# Walkathon\n\nEach pledge has a flat gift (base), a rate per completed lap (rate) and a spending limit for laps (limit). Amounts are nonnegative integer cents. The lap count (laps) is a nonnegative integer. Even a walker who completes no laps earns the flat gift.\n",
+      "pledges/amount.js": "function solve({ base, rate, laps, limit }) {\n  return Math.min(base + rate * laps, limit);\n}\n",
+      "pledges/bib.js": "function bib(number) {\n  return 'W' + String(number).padStart(3, '0');\n}\n",
+      "event.json": "{\"event\":\"Library walk\",\"track\":\"West\"}\n"
+    },
+    "file": "pledges/amount.js",
+    "publicTests": [
+      {"input":{"base":500,"rate":100,"laps":12,"limit":1000},"expected":1500,"preserveInput":true},
+      {"input":{"base":150,"rate":25,"laps":4,"limit":300},"expected":250,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"base":0,"rate":50,"laps":20,"limit":400},"expected":400,"preserveInput":true},
+      {"input":{"base":200,"rate":30,"laps":0,"limit":1000},"expected":200,"preserveInput":true},
+      {"input":{"base":400,"rate":25,"laps":8,"limit":200},"expected":600,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"base":200,"rate":40,"laps":4,"limit":250},"expected":360,"preserveInput":true},
+      {"input":{"base":300,"rate":5,"laps":3,"limit":0},"expected":300,"preserveInput":true},
+      {"input":{"base":700,"rate":0,"laps":5,"limit":300},"expected":700,"preserveInput":true},
+      {"input":{"base":0,"rate":125,"laps":3,"limit":375},"expected":375,"preserveInput":true},
+      {"input":{"base":125,"rate":50,"laps":2,"limit":225},"expected":225,"preserveInput":true},
+      {"input":{"base":360,"rate":15,"laps":19,"limit":280},"expected":640,"preserveInput":true},
+      {"input":{"base":25,"rate":30,"laps":0,"limit":10},"expected":25,"preserveInput":true},
+      {"input":{"base":20,"rate":7,"laps":11,"limit":500},"expected":97,"preserveInput":true}
+    ],
+    "reference": "function solve({ base, rate, laps, limit }) {\n  return base + Math.min(rate * laps, limit);\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "En la lista del torneo, el dorsal 10 aparece antes del 2. Corrige torneo/dorsales.js para devolver los números de menor a mayor según su valor numérico. Conserva los repetidos para que podamos detectar errores de inscripción y deja intacta la lista original. Guarda los cambios y ejecuta todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "torneo/equipo.js": "function equipo(nombre) {\n  return nombre.trim();\n}\n",
+      "jornada.json": "{\"sede\":\"Alameda\",\"pista\":2}\n",
+      "docs/torneo.md": "# Mesa de inscripción\n\nEl campo dorsales contiene una lista de números enteros entre 0 y 999. Puede estar vacía si aún no se ha inscrito nadie. La mesa necesita una lista de números para el control de dorsales.\n",
+      "torneo/dorsales.js": "function solve({ dorsales }) {\n  return [...dorsales].sort();\n}\n"
+    },
+    "file": "torneo/dorsales.js",
+    "publicTests": [
+      {"input":{"dorsales":[10,2,5]},"expected":[2,5,10],"preserveInput":true},
+      {"input":{"dorsales":[7,1,9,4]},"expected":[1,4,7,9],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"dorsales":[17,11,11]},"expected":[11,11,17],"preserveInput":true},
+      {"input":{"dorsales":[4,30,4,1]},"expected":[1,4,4,30],"preserveInput":true},
+      {"input":{"dorsales":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"dorsales":[100,99,9,19]},"expected":[9,19,99,100],"preserveInput":true},
+      {"input":{"dorsales":[0,200,20,2]},"expected":[0,2,20,200],"preserveInput":true},
+      {"input":{"dorsales":[8]},"expected":[8],"preserveInput":true},
+      {"input":{"dorsales":[999,12,80,1,345]},"expected":[1,12,80,345,999],"preserveInput":true},
+      {"input":{"dorsales":[12,12,12]},"expected":[12,12,12],"preserveInput":true},
+      {"input":{"dorsales":[3,11,21,30]},"expected":[3,11,21,30],"preserveInput":true},
+      {"input":{"dorsales":[53,17,26,10]},"expected":[10,17,26,53],"preserveInput":true},
+      {"input":{"dorsales":[4,2,40,1,20,2]},"expected":[1,2,2,4,20,40],"preserveInput":true}
+    ],
+    "reference": "function solve({ dorsales }) {\n  return [...dorsales].sort((a, b) => a - b);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Pour la sortie scolaire, on veut relancer les familles qui ont rendu exactement un des deux formulaires. Lance les tests du projet et vérifie qu’au moins un test échoue avant de modifier sortie/relances.js. Corrige la sélection pour renvoyer les prénoms dans l’ordre de la classe, y compris les homonymes. Écarte les élèves qui ont rendu les deux formulaires ou aucun des deux. Laisse les données intactes. Enregistre la correction et relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "sortie/relances.js": "function solve({ eleves }) {\n  return eleves.filter(e => e.photo || e.transport).map(e => e.prenom);\n}\n",
+      "sortie/effectif.js": "function effectif(eleves) {\n  return eleves.length;\n}\n",
+      "docs/familles.md": "# Suivi des formulaires\n\nLe tableau eleves suit l’ordre de la liste de classe. Chaque élève a un prénom (prenom) et deux indicateurs booléens (photo et transport). La valeur true signifie que le formulaire correspondant a été rendu.\n",
+      "classe.json": "{\"niveau\":\"CM1\",\"destination\":\"Ferme\"}\n"
+    },
+    "file": "sortie/relances.js",
+    "publicTests": [
+      {"input":{"eleves":[{"prenom":"Léa","photo":true,"transport":true},{"prenom":"Noé","photo":true,"transport":false}]},"expected":["Noé"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Ida","photo":false,"transport":false},{"prenom":"Eli","photo":false,"transport":true}]},"expected":["Eli"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"eleves":[{"prenom":"Lou","photo":true,"transport":true}]},"expected":[],"preserveInput":true},
+      {"input":{"eleves":[]},"expected":[],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Alix","photo":false,"transport":true},{"prenom":"Alix","photo":true,"transport":false}]},"expected":["Alix","Alix"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"eleves":[{"prenom":"Ali","photo":false,"transport":false}]},"expected":[],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Luc","photo":false,"transport":true},{"prenom":"Inès","photo":true,"transport":true},{"prenom":"Ada","photo":true,"transport":false}]},"expected":["Luc","Ada"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Yan","photo":true,"transport":false},{"prenom":"Flo","photo":false,"transport":false},{"prenom":"Jade","photo":false,"transport":true}]},"expected":["Yan","Jade"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Zoé","photo":true,"transport":true},{"prenom":"Tom","photo":true,"transport":true}]},"expected":[],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Eva","photo":true,"transport":false},{"prenom":"Eva","photo":true,"transport":true},{"prenom":"Eva","photo":false,"transport":true}]},"expected":["Eva","Eva"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Émile","photo":false,"transport":true}]},"expected":["Émile"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Alex","photo":false,"transport":false},{"prenom":"Mia","photo":true,"transport":true},{"prenom":"Luis","photo":true,"transport":false}]},"expected":["Luis"],"preserveInput":true},
+      {"input":{"eleves":[{"prenom":"Gus","photo":true,"transport":false},{"prenom":"Ana","photo":true,"transport":false},{"prenom":"Kim","photo":true,"transport":true},{"prenom":"Paul","photo":false,"transport":false}]},"expected":["Gus","Ana"],"preserveInput":true}
+    ],
+    "reference": "function solve({ eleves }) {\n  return eleves.filter(e => e.photo !== e.transport).map(e => e.prenom);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The diner menu prints a five-cent extra as $0.50. Fix menu/price.js so every whole-cent price becomes a dollar sign, the whole dollars, a decimal point and exactly two digits for cents. Keep the input unchanged and leave out thousands separators. Save the correction and run all project tests to check that they pass.",
+    "files": {
+      "board.json": "{\"name\":\"Early Bird\",\"section\":\"Sides\"}\n",
+      "docs/prices.md": "# Menu board\n\nThe till sends a nonnegative integer called cents for each menu item. Prices range from 0 to 999999 cents. The board accepts plain text and displays the dollar sign directly before the first digit.\n",
+      "menu/price.js": "function solve({ cents }) {\n  const dollars = Math.floor(cents / 100);\n  const coins = String(cents % 100).padEnd(2, '0');\n  return '$' + dollars + '.' + coins;\n}\n",
+      "menu/item.js": "function item(name, price) {\n  return name + ' ' + price;\n}\n"
+    },
+    "file": "menu/price.js",
+    "publicTests": [
+      {"input":{"cents":5},"expected":"$0.05","preserveInput":true},
+      {"input":{"cents":1250},"expected":"$12.50","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"cents":0},"expected":"$0.00","preserveInput":true},
+      {"input":{"cents":899},"expected":"$8.99","preserveInput":true},
+      {"input":{"cents":401},"expected":"$4.01","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"cents":9},"expected":"$0.09","preserveInput":true},
+      {"input":{"cents":10},"expected":"$0.10","preserveInput":true},
+      {"input":{"cents":107},"expected":"$1.07","preserveInput":true},
+      {"input":{"cents":123404},"expected":"$1234.04","preserveInput":true},
+      {"input":{"cents":2100},"expected":"$21.00","preserveInput":true},
+      {"input":{"cents":999999},"expected":"$9999.99","preserveInput":true},
+      {"input":{"cents":10001},"expected":"$100.01","preserveInput":true},
+      {"input":{"cents":608},"expected":"$6.08","preserveInput":true}
+    ],
+    "reference": "function solve({ cents }) {\n  const dollars = Math.floor(cents / 100);\n  const coins = String(cents % 100).padStart(2, '0');\n  return '$' + dollars + '.' + coins;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "Cuando falta una de varias fichas iguales, el inventario marca la caja del juego como completa. Ejecuta las pruebas del proyecto y comprueba que alguna falla antes de editar cajas/faltantes.js. Corrige el recuento para que cada ficha de la caja cubra una sola aparición de su código en la lista. Devuelve el número total de fichas que faltan. Ignora las sobrantes y conserva los datos de entrada. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para confirmar que pasan.",
+    "files": {
+      "cajas/etiqueta.js": "function etiqueta(numero) {\n  return 'Caja ' + numero;\n}\n",
+      "cajas/faltantes.js": "function solve({ lista, caja }) {\n  return lista.filter(codigo => !caja.includes(codigo)).length;\n}\n",
+      "ludoteca.json": "{\"zona\":\"Familias\",\"estante\":3}\n",
+      "docs/fichas.md": "# Revisión de cajas\n\nEl campo lista contiene los códigos de todas las fichas necesarias. El campo caja contiene los códigos encontrados en la caja. Ambos son listas de cadenas que pueden estar vacías. Compara los códigos de forma exacta, respetando mayúsculas y ceros iniciales.\n"
+    },
+    "file": "cajas/faltantes.js",
+    "publicTests": [
+      {"input":{"lista":["R","R","V"],"caja":["R","V"]},"expected":1,"preserveInput":true},
+      {"input":{"lista":["A","B"],"caja":["C","A"]},"expected":1,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"lista":[],"caja":["S"]},"expected":0,"preserveInput":true},
+      {"input":{"lista":["L","L","L","M"],"caja":["M","L","N"]},"expected":2,"preserveInput":true},
+      {"input":{"lista":["Q","Q"],"caja":["Q","Q","Q"]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"lista":["0","00","00"],"caja":["0","00","0"]},"expected":1,"preserveInput":true},
+      {"input":{"lista":["X","X","X"],"caja":[]},"expected":3,"preserveInput":true},
+      {"input":{"lista":["a","A","A"],"caja":["A","a","a"]},"expected":1,"preserveInput":true},
+      {"input":{"lista":["B","V","B","V"],"caja":["V","B"]},"expected":2,"preserveInput":true},
+      {"input":{"lista":["1","2","3"],"caja":["3","1","2"]},"expected":0,"preserveInput":true},
+      {"input":{"lista":["Az","R","Az","V"],"caja":["R","Az","R","M"]},"expected":2,"preserveInput":true},
+      {"input":{"lista":["T","T","T","T"],"caja":["T","T"]},"expected":2,"preserveInput":true},
+      {"input":{"lista":["A","B","C"],"caja":["X","Y","Z"]},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve({ lista, caja }) {\n  const disponibles = [...caja];\n  let faltan = 0;\n  for (const codigo of lista) {\n    const indice = disponibles.indexOf(codigo);\n    if (indice === -1) faltan++;\n    else disponibles.splice(indice, 1);\n  }\n  return faltan;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le devis de plinthes oublie le dernier mur quand le plan ne répète pas le point de départ. Corrige plans/perimetre.js pour calculer le périmètre de la pièce en centimètres. Suis les sommets dans l’ordre et reviens au premier pour fermer le contour, même si le plan ne le fait pas. Conserve le plan d’origine. Enregistre la correction puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/plans.md": "# Plans de pièces\n\nLe tableau sommets contient les coordonnées [x, y] des angles d’une pièce, en centimètres entiers. Les murs sont horizontaux ou verticaux. Chaque contour a au moins quatre angles et le premier sommet peut être répété à la fin. Le repère admet des coordonnées négatives.\n",
+      "devis.json": "{\"lot\":\"Plinthes\",\"unite\":\"cm\"}\n",
+      "plans/perimetre.js": "function solve({ sommets }) {\n  let longueur = 0;\n  for (let i = 1; i < sommets.length; i++) {\n    const [x, y] = sommets[i];\n    const [a, b] = sommets[i - 1];\n    longueur += Math.abs(x - a) + Math.abs(y - b);\n  }\n  return longueur;\n}\n",
+      "plans/mesure.js": "function mesure(cm) {\n  return cm + ' cm';\n}\n"
+    },
+    "file": "plans/perimetre.js",
+    "publicTests": [
+      {"input":{"sommets":[[0,0],[500,0],[500,300],[0,300]]},"expected":1600,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[0,200],[200,200],[200,0],[0,0]]},"expected":800,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"sommets":[[20,30],[20,230],[120,230],[120,30],[20,30]]},"expected":600,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[0,360],[180,360],[180,240],[300,240],[300,0]]},"expected":1320,"preserveInput":true},
+      {"input":{"sommets":[[-120,0],[120,0],[120,100],[-120,100],[-120,0]]},"expected":680,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"sommets":[[10,10],[210,10],[210,210],[10,210]]},"expected":800,"preserveInput":true},
+      {"input":{"sommets":[[-300,-100],[-300,150],[50,150],[50,-100]]},"expected":1200,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[400,0],[400,300],[300,300],[300,100],[100,100],[100,300],[0,300]]},"expected":1800,"preserveInput":true},
+      {"input":{"sommets":[[200,100],[200,400],[500,400],[500,100],[200,100]]},"expected":1200,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[-220,0],[-220,-180],[0,-180]]},"expected":800,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[0,400],[600,400],[600,0],[400,0],[400,100],[100,100],[100,0],[0,0]]},"expected":2200,"preserveInput":true},
+      {"input":{"sommets":[[125,375],[125,75],[325,75],[325,375]]},"expected":1000,"preserveInput":true},
+      {"input":{"sommets":[[0,0],[640,0],[640,220],[420,220],[420,330],[0,330]]},"expected":1940,"preserveInput":true}
+    ],
+    "reference": "function solve({ sommets }) {\n  let longueur = 0;\n  for (let i = 0; i < sommets.length; i++) {\n    const [x, y] = sommets[i];\n    const [a, b] = sommets[(i + 1) % sommets.length];\n    longueur += Math.abs(x - a) + Math.abs(y - b);\n  }\n  return longueur;\n}\n"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "en",
+    "request": "A customer got a set of postcards with the backs printed upside down. Write a reply in English apologizing for the printing error, saying we'll mail a corrected set on Monday and letting them know they can keep the first set. Give me only the reply in 35 words or fewer.",
+    "inline": true,
+    "files": {
+      "README.md": "The print shop sells postcards and folded cards.\n",
+      "docs/proofs.md": "The artist approves a proof before each print run.\n",
+      "assets/finishes.txt": "Matte, satin, gloss\n",
+      "config/press.json": "{\"colours\":4,\"duplex\":true}\n"
+    },
+    "rubric": [
+      "It apologizes to the customer for the postcard printing error.",
+      "It says the shop will mail a corrected set on Monday, without promising a delivery date.",
+      "It tells the customer they may keep the original set.",
+      "The entire reply is a customer message in English of at most 35 whitespace-separated words with no unsupported factual claims."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "es",
+    "request": "Vamos a pintar un mural en la plaza. Para el boletín del barrio, invita a los vecinos a proponer un título para el mural. Pídeles que dejen su propuesta en el buzón de la panadería antes del viernes y aclara que la votación será anónima. Dame solo el texto de la invitación en español en dos frases.",
+    "inline": true,
+    "files": {
+      "README.md": "La comisión de cultura coordina los proyectos de arte del barrio.\n",
+      "assets/paleta.txt": "Terracota, añil, verde oliva\n",
+      "config/boletin.json": "{\"paginas\":8,\"tirada\":350}\n",
+      "docs/diseno.md": "El boceto muestra los árboles de la calle Mayor.\n"
+    },
+    "rubric": [
+      "It invites residents to suggest a title for the planned mural in the square.",
+      "It asks them to put their proposal in the bakery mailbox before Friday, excluding Friday.",
+      "It says the vote will be anonymous.",
+      "The entire reply is a neighbourhood newsletter invitation in Spanish in exactly two sentences with no unsupported factual claims."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Pour la carte du café, présente notre dessert du jour en français. C’est une tarte aux figues fraîches sur une pâte au sarrasin. On la sert tiède avec une boule de glace au miel. Reprends tous ces détails en une seule phrase, sans rien ajouter.",
+    "inline": true,
+    "files": {
+      "README.md": "La carte du café est imprimée sur une feuille pliée en deux.\n",
+      "config/service.json": "{\"tables\":12,\"terrasse\":true}\n",
+      "docs/boissons.md": "Les thés et les cafés figurent au dos de la carte.\n",
+      "assets/vaisselle.txt": "Tasses, soucoupes, assiettes à dessert\n"
+    },
+    "rubric": [
+      "It identifies the dessert of the day as a fresh fig tart.",
+      "It describes the pastry as made with buckwheat.",
+      "It says the tart is served warm with one scoop of honey ice cream.",
+      "The entire reply is a single French menu sentence containing only the supplied details."
+    ]
+  },
+  {
+    "id": "suite-writing-04",
+    "workload": "writing",
+    "language": "en",
+    "request": "I'm recording the museum audio tour. Use public/clocks.txt to write the stop about the harbour clock. Tell listeners what the small dial showed, who relied on it and why it stopped working. Give me only the English narration in two sentences.",
+    "inline": false,
+    "files": {
+      "README.md": "The museum has a gallery of clocks from local buildings.\n",
+      "public/clocks.txt": "Market clock\nThe small dial showed the day of the week for stallholders. Its gears broke during the move to the museum.\nHarbour clock\nThe main dial showed local time. Ferry captains relied on the small dial for the time of the next high tide. That dial stopped working when salt water corroded its gears.\n",
+      "docs/tour.md": "Record one audio track per exhibit.\n",
+      "config/gallery.json": "{\"floor\":2,\"stops\":11}\n"
+    },
+    "rubric": [
+      "It explains that the harbour clock’s small dial showed the time of the next high tide.",
+      "It identifies ferry captains as the people who relied on that dial.",
+      "It attributes the small dial’s failure to salt water corroding its gears.",
+      "The entire reply is English audio tour narration in exactly two sentences with no unsupported factual claims."
+    ]
+  },
+  {
+    "id": "suite-writing-05",
+    "workload": "writing",
+    "language": "es",
+    "request": "Necesito una nota de ayuda junto al campo de personalización de las mochilas infantiles. Consulta public/bordado.txt y explica el límite de caracteres, cómo se cuentan los espacios y en qué parte de la mochila se borda el nombre. Devuelve solo la nota en español, en un máximo de 30 palabras.",
+    "inline": false,
+    "files": {
+      "README.md": "El taller personaliza mochilas y bolsas de viaje.\n",
+      "config/hilos.json": "{\"colores\":14,\"grosor\":40}\n",
+      "docs/cuidados.md": "Lavar a mano y dejar secar a la sombra.\n",
+      "public/bordado.txt": "Mochila infantil — El nombre se borda en la solapa del bolsillo delantero. Se admiten hasta 12 caracteres. Cada espacio cuenta como un carácter.\nMochila de adulto — El nombre va en el asa superior. Se admiten hasta 18 caracteres sin contar los espacios.\n"
+    },
+    "rubric": [
+      "It gives a maximum of 12 characters for the name.",
+      "It explains that each space counts as one character toward that limit.",
+      "It places the embroidered name on the flap of the front pocket.",
+      "The entire reply is Spanish help text for the children’s backpack form of at most 30 whitespace-separated words with no unsupported factual claims."
+    ]
+  },
+  {
+    "id": "suite-writing-06",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Un voyageur veut prendre le car de remplacement avec son vélo pliant dimanche matin. D’après public/travaux.txt, où doit-il monter, sous quelle condition peut-il emporter son vélo et où doit-il le ranger ? Rédige uniquement la réponse au voyageur en français, en deux phrases.",
+    "inline": false,
+    "files": {
+      "README.md": "Des cars remplacent les trains pendant les travaux du week-end.\n",
+      "docs/billets.md": "Les billets de train restent valables dans les cars de remplacement.\n",
+      "public/travaux.txt": "Samedi toute la journée et dimanche à partir de midi, départ des cars devant la gare. Dimanche matin, le marché occupe le parvis et les cars partent de l’arrêt Pont Neuf.\nLes vélos classiques ne sont pas admis. Les vélos pliants sont acceptés à condition d’être pliés avant la montée. Ils voyagent dans la soute du car.\n",
+      "config/ligne.json": "{\"numero\":17,\"arrets\":6}\n"
+    },
+    "rubric": [
+      "It directs the traveller to board at the Pont Neuf stop on Sunday morning.",
+      "It says the bicycle must be folded before boarding.",
+      "It tells the traveller to stow the bicycle in the coach’s luggage hold.",
+      "The entire reply is addressed to the traveller in French in exactly two sentences with no unsupported factual claims."
+    ]
+  }
+]
