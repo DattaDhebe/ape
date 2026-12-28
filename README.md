@@ -98,6 +98,7 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 [Explore before and after results](https://dattadhebe.github.io/ape/opening-read/#sessions) · [Compare all three setups](eval/agent/opening-read/results.md) · [Download attempts (CSV)](https://dattadhebe.github.io/ape/opening-read/attempts.csv)
 
+- [Check a second suite during the same test call](https://dattadhebe.github.io/ape/reporter/#regression). On 18 fixed revisions the extra tests caught five of six false passes. APE printed 26.1% fewer tokens than running both suites normally and 38.5% more than focused tests alone. [Test output study and setup](eval/reporter/regression/README.md)
 - [Try the file selector](https://dattadhebe.github.io/ape/opening-read/#try) on 42 public examples.
 - <a name="does-a-shared-opening-improve-results"></a>[Does a shared opening improve results?](docs/benchmarks.md#does-a-shared-opening-improve-results)
 - <a name="do-shorter-instructions-pay-off"></a>[Do shorter instructions pay off?](docs/benchmarks.md#do-shorter-instructions-pay-off)

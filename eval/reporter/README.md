@@ -25,7 +25,15 @@ Use single spaces. An optional `--test-concurrency=N` with N from 1 to 999 can p
 
 Other flags, quoted arguments, command chains, parent paths, duplicate JSON keys and occupied paths block automatic setup. Use the manual option below for other Node test scripts.
 
-Keep the receipt `.ape-reporter.json` for undo. It stores the version and three checksums. Preview with `reporter --undo` and restore with `reporter --undo --yes` using the same APE version. Later changes to the manifest, reporter or receipt stop automatic undo. Review those changes before removing the reporter flag and files manually. For a trusted checkout of APE, substitute `node /path/to/ape/ape.mjs` for the npx command.
+Keep the receipt `.ape-reporter.json` for undo. It stores the version and three checksums. The optional regression mode also records the approved suite path, its checksum and the sample setting. Preview with `reporter --undo` and restore with `reporter --undo --yes` using the same APE version. Later changes to the manifest, reporter or receipt stop automatic undo. Review those changes before removing the reporter flag and files manually. For a trusted checkout of APE, substitute `node /path/to/ape/ape.mjs` for the npx command.
+
+### Check a second suite during the same turn
+
+Use `reporter --regression checks/extra.mjs` to preview running a reviewed Node suite after a complete focused pass. Empty, skipped, filtered and incomplete runs fail. Keep the extra file outside automatic discovery. Use plain `npm test` without appended arguments or `NODE_OPTIONS`. Each selected file must register tests. Review the file and its imports because they execute with your permissions. The static download above includes only the compact reporter.
+
+[Setup, undo and limits](regression/README.md#use-it-locally) · [Compare 18 fixed revisions](https://dattadhebe.github.io/ape/reporter/#regression)
+
+On Node 22.23.5 and 24.22.3 the setup and reporting checks passed. Node 22.12.0 delivered the extra failure but omitted the event type used for compacting passes. That version printed ordinary passing lines in two existing setup tests.
 
 ### Keep small reports intact
 

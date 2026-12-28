@@ -9,6 +9,9 @@
   <meta name="description" content="Give any coding agent shorter Node.js test reports. Download APE’s offline reporter and compare output tokens on passing and failing tests.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/">
   <link rel="stylesheet" href="style.css?v=recovery">
+  <link rel="stylesheet" href="regression.css">
+  <script src="regression-data.js" defer></script>
+  <script src="regression.js" defer></script>
   <script src="results.js" defer></script>
   <script src="view.js?v=sample" defer></script>
   <script src="tasks-data.js" defer></script>
@@ -47,10 +50,11 @@
       <button type="button" id="copy-sample" hidden>Copy sample preview</button>
     </div>
     <p id="sample-status" role="status" hidden></p>
+    <p><a href="#regression">Add a regression suite to the same test call ↓</a> Compare 18 revisions and see which bugs the focused tests missed.</p>
     <p>Choose one preview. Add <code>--yes</code> to apply, then replace it with <code>--check</code> to verify. Everyone running <code>npm test</code> in this checkout sees the selected report. Undo before switching modes.</p>
     <details>
       <summary>How to undo or use a pinned version</summary>
-      <p>Setup adds <code>ape-reporter.mjs</code>, saves three checksums in <code>.ape-reporter.json</code> and edits the test script in <code>package.json</code>. Keep all three files. Use <code>reporter --undo</code> to preview restoration and <code>reporter --undo --yes</code> to restore. Later edits block automatic undo.</p>
+      <p>Setup adds <code>ape-reporter.mjs</code>, saves setup details in <code>.ape-reporter.json</code> and edits the test script in <code>package.json</code>. Keep all three files. Use <code>reporter --undo</code> to preview restoration and <code>reporter --undo --yes</code> to restore. Later edits block automatic undo.</p>
       <p>For the same version throughout setup and undo, start with this pinned preview. This earlier version supports only the compact reporter.</p>
       <div class="command">
         <code id="pinned">npx --ignore-scripts github:DattaDhebe/ape#917e316c4dc985cd5831905b005af3437dc378d9 reporter</code>
@@ -106,6 +110,43 @@
       <p id="note"></p>
     </div>
     <p>Each run produced two reports from the same tests on Windows. We counted the text with <code>o200k_base</code>. For the cost of the whole task, <a href="#tasks">compare agent sessions</a>.</p>
+  </section>
+
+  <section class="panel" id="regression" aria-labelledby="regression-title">
+    <div class="bar">
+      <h2 id="regression-title">Which passing repairs still had bugs?</h2>
+      <a href="regression.csv" download>Download CSV ↓</a>
+    </div>
+    <p>We tested 18 fixed versions of three projects. A false pass means the public tests passed and a separate suite found a bug. APE ran a second public suite in the same test command after a focused pass.</p>
+    <div class="filters">
+      <label>Project
+        <select id="repair-project">
+          <option value="">All three projects</option>
+          <option value="en">Studio calendar · English</option>
+          <option value="es">Catalogue parser · Spanish</option>
+          <option value="fr">Parcel tracking · French</option>
+        </select>
+      </label>
+      <label>Revisions
+        <select id="repair-versions">
+          <option value="all">All versions</option>
+          <option value="edits">Synthetic edits only</option>
+          <option value="controls">Starting and reference versions</option>
+          <option value="passing">Independent passes only</option>
+        </select>
+      </label>
+    </div>
+    <div role="status" aria-atomic="true" id="repair-findings"></div>
+    <div id="repair-bars"></div>
+    <p id="repair-comparison"></p>
+    <p>APE and the full public test run agreed on every verdict. One Spanish edit accepted an unfinished escape sequence. Only the independent suite caught it. We counted tokens in normalized Node test output with <code>o200k_base</code>. This replay used fixed files and made no model calls.</p>
+    <details>
+      <summary>Try an extra check in your project</summary>
+      <p>Use an existing, trusted Node suite outside normal discovery. Replace <code>checks/extra.mjs</code> with its path. Review the suite and its imports. They run with your permissions.</p>
+      <div class="command"><code>npx --ignore-scripts DattaDhebe/ape reporter --regression checks/extra.mjs</code></div>
+      <p>Preview first. Add <code>--yes</code> to install, then use <code>reporter --check</code>. Run plain <code>npm test</code> without <code>NODE_OPTIONS</code>. Every selected file must register tests. Skipped, incomplete or filtered runs fail. Use <code>reporter --undo --yes</code> to restore the original script.</p>
+    </details>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/reporter/regression">View cases, results and limitations ↗</a></p>
   </section>
 
   <section id="tasks" class="panel" aria-labelledby="task-title">
