@@ -75,6 +75,8 @@ npx --ignore-scripts DattaDhebe/ape ask codex --4b --track --reuse
 
 Use `/keep` only after checking the answer. Repeat the same question, then rate the replay. The dashboard refreshes every three seconds. A rejected replay still skipped a call, and the cost of any retry counts toward the task.
 
+**Check the source before accepting an answer.** The read-only `ape ask --track` launcher has no file-reading tools. Mention a document such as `orders.csv` and APE reminds you once per session to include any text the agent needs. The reminder stays on stderr and costs no model tokens. [How the check works](eval/agent/reading/README.md#what-ships-in-the-read-only-launcher)
+
 [Pipe usage from another agent](examples/savings.md#track-native-coding-sessions) to track tokens and estimated spend. Project rules alone cannot read usage. APE keeps counters and ratings on your computer, without saving prompts or replies in the dashboard history.
 
 **Check before accepting a fix.** With `--track`, APE flags a reply that repeats a supplied code snippet unchanged. In a [replay of 256 calls](eval/agent/tail/README.md#unchanged-code), it identified 18 of 55 failed repairs without another model call. Test the code even when no notice appears. [Try the local check](https://dattadhebe.github.io/ape/tail/#unchanged).
@@ -98,7 +100,7 @@ In [180 new sessions](eval/agent/tool-guide/README.md) we added four lines to th
 
 **The tool guide stays off.** Codex used 24.7% more tokens. Its estimated cost per success rose 9.6% in round one and fell 25.9% in round two. Each client lost one previously passing task. An interrupted Claude Code baseline makes its original totals lower bounds (≥). Neither setup established the 30% target.
 
-With the combined setup both clients passed all six self-contained requests. When a document was required, Codex passed 0 of 12 and Claude Code passed 2 of 12.
+With the combined setup both clients passed all six self-contained requests. When a document was required, Codex passed 0 of 12 and Claude Code passed 2 of 12. Across all three setups, [none of the 57 answers without the required source passed](eval/agent/reading/README.md#why-source-delivery-matters). Two follow-up rules missed most files, so automatic attachment stays off. [Explore the 108 selection checks](https://dattadhebe.github.io/ape/reporter/source-check.html).
 
 [Compare Codex](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined) · [Compare Claude Code](https://dattadhebe.github.io/ape/reporter/tool-guide.html#claude-combined) · [Tool guide alone](https://dattadhebe.github.io/ape/reporter/tool-guide.html) · [Results by workload and language](eval/agent/tool-guide/results.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/tool-guide.csv)
 

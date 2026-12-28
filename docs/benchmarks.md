@@ -17,6 +17,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[Can a filename identify the right document?](https://dattadhebe.github.io/ape/reporter/source-check.html) Inspect two local checks covering 108 requests in English, Spanish and French. Automatic attachment remains off. A [replay of the earlier tool guide trial](../eval/agent/reading/README.md#why-source-delivery-matters) shows how many failed answers lacked a source receipt.
+
 [Does naming tools in project rules help?](../eval/agent/tool-guide/README.md) With the guide and reporter, Codex went from 7 to 10 correct deliveries in 30 attempts and Claude Code from 12 to 13. Codex used 24.7% more tokens and cost an estimated 8.7% less per success. Missing usage rules out a Claude Code savings estimate. [Compare accuracy, document use and cost by round](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined).
 
 [Should the agent start?](../eval/reporter/regression/launch.md) Requiring a failure in two focused tests blocked six of 12 necessary repairs in a fixed replay. Testing all five public cases first blocked one. [Explore the launch decisions](https://dattadhebe.github.io/ape/reporter/proof.html#launch). In a separate [multilingual document check](../eval/agent/documents/README.md), the selector missed nine of nine required sources. Neither experiment used a model or established savings.

@@ -56,6 +56,12 @@ Paste a request ending in a named JavaScript function, or pipe a multiline reque
 
 The notice uses no extra model call, saves no code and never runs it. Omit `--track` or use `--full` to suppress it. The full mode also keeps the original references and reply, and cannot be combined with `--reuse`. [Try the check locally in the browser](https://dattadhebe.github.io/ape/tail/#unchanged).
 
+### Check the context before rating a file-based answer
+
+The local `ask` launcher has no file-reading tools. When a tracked request first mentions a document name such as `data/orders.csv`, APE prints a reminder on stderr. Include the relevant public text if the answer depends on it. Check the answer before using `/pass` or `/keep`.
+
+The reminder works with both clients and in `--reuse` mode. It can also appear for a quoted filename or an instruction to leave a file alone. It opens no files, remembers only whether it appeared and leaves the answer and usage totals unchanged. Omit `--track` or use `--full` to suppress it. [Inspect the checks and limitations](../eval/agent/reading/README.md).
+
 ## Track native coding sessions
 
 Project instruction files have no access to a provider’s billing records. To track work outside the launcher, pipe one of these native event streams to APE. These examples run your usual agent, with its own permissions and provider costs. Substitute your task.
