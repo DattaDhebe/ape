@@ -1,5 +1,9 @@
 (() => {
   'use strict';
+  const afterEdit = typeof afterEditStudy !== 'undefined';
+  if (typeof comparison !== 'function') return;
+  if (!afterEdit && (typeof suiteFeedback === 'undefined' || typeof extraClients === 'undefined')) return;
+  const mainStudy = afterEdit ? afterEditStudy : suiteFeedback;
   const byId = id => document.getElementById(id);
   const filters = byId('filters');
   const selects = [...filters.querySelectorAll('select')];
@@ -8,14 +12,20 @@
   const allSetups = [...byId('versus').options];
   let short = false;
   let study;
-  const names = { baseline: 'Original', counts: 'Guide only', optimized: 'Guide + reporter' };
-  const setups = {
+  const names = afterEdit ?
+    { baseline: 'Original', counts: 'Reminder only', optimized: 'Reminder + reporter' } :
+    { baseline: 'Original', counts: 'Guide only', optimized: 'Guide + reporter' };
+  const setups = afterEdit ? {
+    'baseline-counts': 'Only the reminder changes. Each requested check runs both test suites.',
+    'baseline-optimized': 'Add the reminder and the APE reporter, which runs the extra suite after the focused tests pass.',
+    'counts-optimized': 'Keep the reminder and add the APE reporter. The agent still has to request a check.',
+  } : {
     'baseline-optimized': 'Compare the original project with the APE coding guide and staged test reports.',
     'baseline-counts': 'Only the coding guide changes. Both setups return the same style of test report.',
     'counts-optimized': 'Keep the coding guide and change how the tests run and how the agent sees the results.',
   };
   const number = n => n.toLocaleString('en-US');
-  const usd = n => '$' + n.toFixed(6);
+  const usd = n => '$' + (Math.round(n * 1e6) / 1e6).toFixed(6);
   const percentage = n => (100 * n).toFixed(1) + '%';
   const relative = saving => Math.abs(saving) < 1e-10 ? 'No change' :
     (Math.abs(saving) < .0005 ? '<0.1%' : percentage(Math.abs(saving))) + (saving > 0 ? ' lower' : ' higher');
@@ -53,6 +63,11 @@
     byId('headline').textContent = (view.inconclusive ? 'Inconclusive · ' : '') + change;
     byId('matched').textContent = label('client') + ' · ' + count(a.attempts, 'matched pair') + ' · ' +
       count(gained, 'pass gained', 'passes gained') + ' · ' + count(lost, 'pass lost', 'passes lost') + '.';
+    if (afterEdit) {
+      const pair = key => [a, b].map(r => minimum(r, number(r[key]))).join(' → ');
+      byId('reminders').textContent = 'Reminders received ' + pair('reminders') +
+        ' · Sessions with a reminder ' + pair('reminded') + ' of ' + number(a.attempts) + '.';
+    }
     byId('caution').textContent = warnings.join(' ');
     byId('caution').hidden = !warnings.length;
     byId('outcome').toggleAttribute('data-warning', !!warnings.length || !!lost || savings < 0);
@@ -129,6 +144,7 @@
       ['Model calls', 'calls', true], ['Fresh input tokens', 'input', true],
       ['Cache read tokens', 'cacheRead', true], ['Cache write tokens', 'cacheWrite', true],
       ['Output tokens', 'output', true], ['Successful reads and searches', 'modelReads', true],
+      ...(afterEdit ? [['Reminders received', 'reminders', true], ['Sessions with a reminder', 'reminded', true]] : []),
       ['Checks run', 'checks', true],
       ['Extra suites run', 'extraSuites', true], ['Reports received', 'receivedChecks', true],
       ['Report bytes returned', 'reportBytes', true], ['Call limits reached', 'limits'],
@@ -206,7 +222,7 @@
 
   function render() {
     const client = byId('client').value;
-    const limited = !['codex', 'claude'].includes(client);
+    const limited = !afterEdit && !['codex', 'claude'].includes(client);
     if (short !== limited) {
       short = limited;
       const prior = byId('workload').value;
@@ -216,11 +232,13 @@
       byId('versus').selectedIndex = 0;
       byId('versus').disabled = short;
     }
-    study = short ? extraClients : suiteFeedback;
+    study = short ? extraClients : mainStudy;
     for (const pick of picks) pick.setAttribute('aria-pressed', pick.dataset.agent === client ? 'true' : 'false');
     byId('check-note').hidden = short;
-    byId('download').href = short ? 'clients.csv' : 'feedback.csv';
-    byId('download').textContent = 'Download ' + (short ? '72' : '180') + ' attempts ↓';
+    if (!afterEdit) {
+      byId('download').href = short ? 'clients.csv' : 'feedback.csv';
+      byId('download').textContent = 'Download ' + (short ? '72' : '180') + ' attempts ↓';
+    }
     const options = readOptions();
     const titles = [names[options.before], names[options.after]];
     const result = comparison(study, options);
@@ -234,7 +252,12 @@
     repairs(result, titles);
   }
 
-  if (typeof suiteFeedback === 'undefined' || typeof extraClients === 'undefined' || typeof comparison !== 'function') return;
+  if (afterEdit && typeof mainStudy.reminder === 'boolean' && typeof mainStudy.combined === 'boolean') {
+    const verdict = met => met ? 'met all requirements.' : 'did not meet all requirements.';
+    byId('reminder-result').textContent = verdict(mainStudy.reminder);
+    byId('combined-result').textContent = verdict(mainStudy.combined);
+    byId('trial-results').hidden = false;
+  }
   filters.addEventListener('change', render);
   for (const button of picks) button.addEventListener('click', () => {
     byId('client').value = button.dataset.agent;
@@ -242,7 +265,11 @@
   });
   const selected = location.hash.slice(1);
   if (picks.some(button => button.dataset.agent === selected)) byId('client').value = selected;
-  if (selected === 'other-agents') byId('client').value = 'opencode';
+  if (afterEdit && ['codex-combined', 'claude-combined'].includes(selected)) {
+    byId('client').value = selected.split('-')[0];
+    byId('versus').value = 'baseline-optimized';
+  }
+  if (!afterEdit && selected === 'other-agents') byId('client').value = 'opencode';
   byId('reset').addEventListener('click', () => {
     for (const field of selects) field.selectedIndex = 0;
     render();

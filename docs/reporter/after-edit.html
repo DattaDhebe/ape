@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Do reminders after code edits help? · APE</title>
+  <meta name="description" content="Compare accuracy, tokens and estimated cost per success for Codex and Claude Code with a reminder after saving code, with and without the APE test reporter.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/after-edit.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/after-edit/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do reminders after code edits help?">
+  <meta property="og:description" content="Explore a trial with Codex and Claude Code on code repairs, extraction, classification and writing in three languages.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/after-edit.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedback.css">
+  <script src="after-edit-data.js" defer></script>
+  <script src="feedback.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="index.html#regression">Test output</a>
+    <a href="feedback.html">Five-agent comparison</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/after-edit">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Do reminders after code edits help?</h1>
+  <p class="lead">This trial tested a reminder to run checks after saving code. Compare accuracy and cost per success for Codex and Claude Code on repairs and on requests that needed no edits.</p>
+  <div class="client-picks" id="other-agents" aria-label="Choose a client" hidden>
+    <button type="button" data-agent="codex"><img src="icons/codex-color.svg" alt="">Codex</button>
+    <button type="button" data-agent="claude"><img src="icons/claudecode-color.svg" alt="">Claude Code</button>
+  </div>
+  <section id="results" class="panel" aria-labelledby="results-title">
+    <div class="bar">
+      <h2 id="results-title">Before and after</h2>
+      <a id="download" href="after-edit.csv" download>Download 180 attempts ↓</a>
+    </div>
+    <div id="missing">
+      <p>Enable JavaScript and load the results file to use the filters. You can also <a href="after-edit.csv">download the trial data as CSV</a>.</p>
+    </div>
+    <div id="filters" hidden>
+      <label>Agent
+        <select id="client">
+          <option value="codex">Codex</option>
+          <option value="claude">Claude Code</option>
+        </select>
+      </label>
+      <label>Setups
+        <select id="versus">
+          <option value="baseline-counts">Original → Reminder only</option>
+          <option value="baseline-optimized">Original → Reminder + reporter</option>
+          <option value="counts-optimized">Reminder → Reminder + reporter</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="workload">
+          <option value="">All workloads</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Request language
+        <select id="language">
+          <option value="">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="round">
+          <option value="">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label>Token prices
+        <select id="price">
+          <option value="observed">Cache rates</option>
+          <option value="full">Full input price</option>
+        </select>
+      </label>
+    </div>
+    <div id="output" hidden>
+      <div class="bar" id="setup-row">
+        <p id="setup-note"></p>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <div id="outcome" role="status" aria-atomic="true">
+        <strong id="headline"></strong>
+        <p id="matched"></p>
+        <p id="reminders"></p>
+        <p id="caution" hidden></p>
+      </div>
+      <div id="metrics"></div>
+      <p>Each session had one attempt. Accuracy changes use percentage points (pp). Each chart has its own scale. Costs are estimates in USD. The local model produced no provider bill.</p>
+      <details id="accounting">
+        <summary>Token counts, calls, reminders and test reports</summary>
+        <table id="ledger" aria-label="Calls, reminders and test reports by setup"></table>
+        <p id="check-note">Each reminder counts once when it first reaches a metered model call after a save. A session can receive several. A test report also has to reach a later call to count as received. Returned bytes include reports the model may never have seen. Token totals include reminders and reports sent to the model.</p>
+        <p id="rates"></p>
+      </details>
+    </div>
+  </section>
+  <section class="panel" id="detail" aria-labelledby="detail-title" hidden>
+    <h2 id="detail-title">Where did the results change?</h2>
+    <p id="selection"></p>
+    <div id="breakdown"></div>
+    <p>Each arrow compares the same requests and rounds. A gain means a failed attempt became a pass. A loss means a pass became a failure. Small groups can swing on one answer.</p>
+  </section>
+  <section class="panel" id="repairs" aria-labelledby="repair-title" hidden>
+    <h2 id="repair-title">Which repairs held up?</h2>
+    <p id="repair-note"></p>
+    <div id="stages"></div>
+    <p>The saved function had to preserve its inputs. Delivery also required a completed session and a passing report that reached the model after its final save. Three of the six repairs required a failing report before the first edit.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the trial worked</h2>
+    <div class="methods">
+      <div>
+        <h3>Three setups</h3>
+        <p><strong>Original</strong> kept the project rules. Each requested check ran both suites and returned the usual Node.js report.</p>
+        <p><strong>Reminder only</strong> kept both suites. After a confirmed source save, this note appeared automatically only in the trial’s temporary projects.</p>
+        <p><q>If allowed and still needed, run the focused checks on the saved change. Keep the requested reply format.</q></p>
+        <p><strong>Reminder + reporter</strong> kept the note. The agent still had to request a check. The APE reporter shortened the output and ran the extra suite only when every focused test passed.</p>
+      </div>
+      <div>
+        <h3>15 projects per round</h3>
+        <p>Each round included two JavaScript repairs, one extraction, one classification and one writing task in each of English, Spanish and French. Both clients used local Qwen3 4B Instruct with up to eight calls per attempt.</p>
+        <p>Extraction required exact typed JSON and classification required the exact label. Three blinded AI reviewers scored writing by majority vote on each of four criteria. Document tasks also required evidence that the model received the source.</p>
+      </div>
+    </div>
+    <h3>Did either setup meet the 30% target?</h3>
+    <p id="trial-results" hidden>Across the full trial, <strong>Reminder only</strong> <span id="reminder-result"></span> <strong>Reminder + reporter</strong> <span id="combined-result"></span></p>
+    <p>Each setup had to cut cost per success by at least 30% against the original. The combined setup also had to do so against the reminder alone. This had to hold for both clients at both prices, for each workload and overall, in each round and across rounds. No matched first pass could be lost, and the number of working repairs could not fall.</p>
+    <p>To estimate cost per success, divide total spend, including failed attempts and corrections, by successful deliveries. With missing usage or zero successes, the cost is undefined. Local setup and tools had no provider fees. Estimates exclude hardware, electricity and grading.</p>
+    <h3>Limits of the comparison</h3>
+    <p>The synthetic tasks differ from the <a href="feedback.html">earlier guide study</a>. Topics also differ by language. The second round reversed task and client order, but the reminder alone always ran in the middle. Shared cache within each 15-task block can affect costs.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/after-edit/plan.json">Trial protocol ↗</a> · <a href="icons/README.md">Icon credits</a> · <a href="#results">Back to results ↑</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Verification after a source edit
+
+In [180 new sessions](after-edit/README.md) with identical opening instructions, a reminder alone raised cost per success in both clients. With the reminder and reporter, Claude Code improved from 6 to 8 of 30 passes and Codex fell from 10 to 5. Estimated cost per success fell 29.0% in Claude Code and rose 83.2% in Codex. Neither configuration qualified. [Compare setups and rounds](https://dattadhebe.github.io/ape/reporter/after-edit.html).
+
 ## Test feedback and short requests in five clients
 
 In [180 fresh sessions](suite-feedback/README.md), Claude Code spent an estimated 24.7% less overall with the guide and reporter, but first passes fell from 8 to 4 of 30. Codex went from 3 to 2 of 30. Cost per success rose 50.6% in Claude Code and 51.3% in Codex. The reporter stays optional. [Inspect all setups and rounds](suite-feedback/results.md).

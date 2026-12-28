@@ -17,6 +17,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[Does an automatic reminder after an edit help?](../eval/agent/after-edit/README.md) With the reminder and shorter reports, Codex used 5.9% fewer tokens but lost five passes in 30 attempts. Claude Code used 6.2% fewer tokens and gained two passes. Its estimated cost per success improved in only one round. [Explore all three setups](https://dattadhebe.github.io/ape/reporter/after-edit.html).
+
 [Compare the original project, APE’s guide and an experimental first read](../eval/agent/opening-read/results.md). Claude Code completed 11 of 24 tasks correctly, up from 7. Codex went from 4 to 6. All additional passes came from two Spanish requests. A pause left the full Codex cost unknown. [Explore both rounds and cache prices](https://dattadhebe.github.io/ape/opening-read/#sessions).
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.

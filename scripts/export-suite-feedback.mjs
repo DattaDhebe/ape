@@ -9,9 +9,9 @@ const setups = { baseline: 'Original', counts: 'Guide only', optimized: 'Guide +
 const clients = { codex: 'Codex', claude: 'Claude Code' };
 const workloads = { code: 'Repair', extraction: 'Extraction', classification: 'Classification', writing: 'Writing' };
 
-function table(data, before, after) {
+export function table(data, before, after, labels = setups) {
   const rows = [
-    '## ' + setups[before] + ' → ' + setups[after],
+    '## ' + labels[before] + ' → ' + labels[after],
     '',
     '| Agent | Workload | Pairs | Passes | Lost / gained | Tokens | USD per pass | Saved | Full price | Saved in rounds 1 / 2 |',
     '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|',
@@ -56,10 +56,11 @@ function markdown(data) {
 
 // Export a single row per attempt, never one copy per comparison. A session
 // with a usage gap has only lower bounds, including for the known USD field.
-function csv(data) {
+export function csv(data, labels = setups, extra = []) {
   const lines = ['agent,round,task,workload,language,setup,first_pass,eventual_pass,saved_repair,visible_tests_passed,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,test_runs,extra_suites,reports_received,test_bytes,model_lookups'];
+  for (const [field] of extra) lines[0] += ',' + field;
   for (const p of data.pairs) {
-    for (const [key, label] of Object.entries(setups)) {
+    for (const [key, label] of Object.entries(labels)) {
       const row = p[key];
       const { input, output, cacheRead, cacheWrite, extraCost } = row;
       const r = data.rates;
@@ -72,7 +73,8 @@ function csv(data) {
       lines.push([clients[p.agent], p.repeat, p.id, p.workload, p.language, label, Number(row.pass), Number(row.pass),
         saved, visible, code, Number(row.unknown), Number(row.limit), Number(row.exit), row.calls, input, cacheRead, cacheWrite, output,
         extraCost, price(r.cacheRead, r.cacheWrite), price(r.input, r.input),
-        ...[row.checks, row.extraSuites, row.receivedChecks, row.reportBytes, row.modelReads].map(n => row.unknown ? '' : n)].join(','));
+        ...[row.checks, row.extraSuites, row.receivedChecks, row.reportBytes, row.modelReads,
+          ...extra.map(([, key]) => row[key])].map(n => row.unknown ? '' : n)].join(','));
     }
   }
   return lines.join('\n') + '\n';

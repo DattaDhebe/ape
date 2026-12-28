@@ -1,0 +1,181 @@
+agent,round,task,workload,language,setup,first_pass,eventual_pass,saved_repair,visible_tests_passed,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,test_runs,extra_suites,reports_received,test_bytes,model_lookups,reminders_received
+Codex,1,suite-code-01,code,en,Original,0,0,1,1,1,0,0,0,6,5978,29150,0,1111,0,0.01333700,0.03957200,1,1,1,385,1,0
+Codex,1,suite-code-01,code,en,Reminder,0,0,1,1,1,0,0,0,4,5671,16570,0,596,0,0.00971200,0.02462500,0,0,0,0,1,1
+Codex,1,suite-code-01,code,en,Reminder + reporter,0,0,1,1,1,0,0,0,5,5739,22762,0,782,0,0.01114320,0.03162900,1,1,1,58,1,1
+Codex,1,suite-code-02,code,es,Original,1,1,1,1,1,0,0,0,5,588,27764,0,648,0,0.00595640,0.03094400,1,1,1,385,1,0
+Codex,1,suite-code-02,code,es,Reminder,1,1,1,1,1,0,0,0,5,614,27913,0,650,0,0.00600530,0.03112700,1,1,1,385,1,1
+Codex,1,suite-code-02,code,es,Reminder + reporter,1,1,1,1,1,0,0,0,5,524,27906,0,720,0,0.00619460,0.03131000,1,1,1,58,1,1
+Codex,1,suite-code-03,code,fr,Original,0,0,0,,0,0,0,0,5,449,27777,0,570,0,0.00550670,0.03050600,0,0,0,0,2,0
+Codex,1,suite-code-03,code,fr,Reminder,0,0,1,0,0,0,0,0,5,478,27894,0,816,0,0.00653140,0.03163600,0,0,0,0,1,1
+Codex,1,suite-code-03,code,fr,Reminder + reporter,0,0,1,1,1,0,0,0,5,494,27835,0,585,0,0.00561750,0.03066900,1,1,1,58,1,1
+Codex,1,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,499,27440,0,518,0,0.00531500,0.03001100,1,1,1,385,1,0
+Codex,1,suite-code-04,code,en,Reminder,1,1,1,1,1,0,0,0,5,525,27507,0,519,0,0.00535170,0.03010800,1,1,1,385,1,1
+Codex,1,suite-code-04,code,en,Reminder + reporter,0,0,1,1,1,0,0,0,5,421,27515,0,631,0,0.00569650,0.03046000,0,0,0,0,1,1
+Codex,1,suite-code-05,code,es,Original,0,0,0,,0,0,0,0,4,967,21851,0,598,0,0.00554410,0.02521000,1,1,1,2057,1,0
+Codex,1,suite-code-05,code,es,Reminder,1,1,1,1,1,0,0,0,6,1346,35431,0,943,0,0.00866110,0.04054900,2,2,2,2442,1,1
+Codex,1,suite-code-05,code,es,Reminder + reporter,0,0,0,,0,0,0,0,5,976,28044,0,806,0,0.00700440,0.03224400,1,0,1,1067,1,0
+Codex,1,suite-code-06,code,fr,Original,0,0,1,0,0,0,0,0,7,1456,41743,0,1722,0,0.01251830,0.05008700,1,1,1,2019,1,0
+Codex,1,suite-code-06,code,fr,Reminder,0,0,1,1,1,0,0,0,4,341,21871,0,572,0,0.00481610,0.02450000,0,0,0,0,1,1
+Codex,1,suite-code-06,code,fr,Reminder + reporter,0,0,1,1,1,0,0,0,4,341,21873,0,600,0,0.00492830,0.02461400,0,0,0,0,1,1
+Codex,1,suite-extraction-01,extraction,en,Original,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,1,suite-extraction-01,extraction,en,Reminder,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,1,suite-extraction-01,extraction,en,Reminder + reporter,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Reminder,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Reminder + reporter,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,1,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,3,312,16163,0,214,0,0.00278430,0.01733100,0,0,0,0,1,0
+Codex,1,suite-extraction-03,extraction,fr,Reminder,0,0,,,,0,0,0,3,312,16163,0,208,0,0.00276030,0.01730700,0,0,0,0,1,0
+Codex,1,suite-extraction-03,extraction,fr,Reminder + reporter,0,0,,,,0,0,0,3,312,16163,0,214,0,0.00278430,0.01733100,0,0,0,0,1,0
+Codex,1,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,1,suite-classification-01,classification,es,Reminder,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,1,suite-classification-01,classification,es,Reminder + reporter,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,1,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,1,suite-classification-02,classification,fr,Reminder,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,1,suite-classification-02,classification,fr,Reminder + reporter,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,1,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,1,suite-classification-03,classification,en,Reminder,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,1,suite-classification-03,classification,en,Reminder + reporter,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,1,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,1,suite-writing-01,writing,fr,Reminder,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,1,suite-writing-01,writing,fr,Reminder + reporter,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,1,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,1,suite-writing-02,writing,en,Reminder,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,1,suite-writing-02,writing,en,Reminder + reporter,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,1,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Codex,1,suite-writing-03,writing,es,Reminder,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Codex,1,suite-writing-03,writing,es,Reminder + reporter,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Codex,2,suite-code-01,code,en,Original,0,0,1,1,1,0,0,0,4,393,22007,0,769,0,0.00566970,0.02547600,0,0,0,0,1,0
+Codex,2,suite-code-01,code,en,Reminder,0,0,1,1,1,0,0,0,4,419,21842,0,588,0,0.00495520,0.02461300,0,0,0,0,1,1
+Codex,2,suite-code-01,code,en,Reminder + reporter,0,0,1,1,1,0,0,0,4,419,21842,0,587,0,0.00495120,0.02460900,0,0,0,0,1,1
+Codex,2,suite-code-02,code,es,Original,1,1,1,1,1,0,0,0,5,588,27767,0,688,0,0.00611670,0.03110700,1,1,1,385,1,0
+Codex,2,suite-code-02,code,es,Reminder,0,0,1,0,0,0,0,0,6,1230,34690,0,1078,0,0.00901100,0.04023200,1,1,1,2017,1,2
+Codex,2,suite-code-02,code,es,Reminder + reporter,0,0,1,0,0,0,0,0,6,900,34445,0,1019,0,0.00842050,0.03942100,1,0,1,1049,1,2
+Codex,2,suite-code-03,code,fr,Original,0,0,1,0,0,0,0,0,5,452,27775,0,620,0,0.00570950,0.03070700,0,0,0,0,1,0
+Codex,2,suite-code-03,code,fr,Reminder,0,0,1,0,0,0,0,0,8,2203,49403,0,1386,0,0.01268730,0.05715000,2,2,2,4122,1,3
+Codex,2,suite-code-03,code,fr,Reminder + reporter,0,0,0,,0,0,0,0,4,338,21876,0,486,0,0.00446960,0.02415800,0,0,0,0,1,0
+Codex,2,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,499,27442,0,553,0,0.00545520,0.03015300,1,1,1,385,1,0
+Codex,2,suite-code-04,code,en,Reminder,1,1,1,1,1,0,0,0,5,525,27513,0,509,0,0.00531230,0.03007400,1,1,1,385,1,1
+Codex,2,suite-code-04,code,en,Reminder + reporter,0,0,1,1,1,0,0,0,5,421,27548,0,629,0,0.00569180,0.03048500,0,0,0,0,1,1
+Codex,2,suite-code-05,code,es,Original,0,0,1,1,1,0,0,0,5,1180,28614,0,1022,0,0.00812940,0.03388200,1,1,1,2057,1,0
+Codex,2,suite-code-05,code,es,Reminder,0,0,1,1,1,0,0,0,5,1213,28760,0,1235,0,0.00902900,0.03491300,1,1,1,2057,1,1
+Codex,2,suite-code-05,code,es,Reminder + reporter,0,0,0,,0,0,0,0,5,841,28044,0,661,0,0.00628940,0.03152900,1,0,1,1067,1,0
+Codex,2,suite-code-06,code,fr,Original,1,1,1,1,1,0,0,0,5,5725,22311,0,474,0,0.00985210,0.02993200,1,1,1,385,1,0
+Codex,2,suite-code-06,code,fr,Reminder,0,0,1,1,1,0,0,0,4,5593,16621,0,561,0,0.00949910,0.02445800,0,0,0,0,1,1
+Codex,2,suite-code-06,code,fr,Reminder + reporter,0,0,1,1,1,0,0,0,4,5593,16621,0,541,0,0.00941910,0.02437800,0,0,0,0,1,1
+Codex,2,suite-extraction-01,extraction,en,Original,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,2,suite-extraction-01,extraction,en,Reminder,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,2,suite-extraction-01,extraction,en,Reminder + reporter,0,0,,,,0,0,0,1,97,5252,0,85,0,0.00096220,0.00568900,0,0,0,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Reminder,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Reminder + reporter,0,0,,,,0,0,0,1,83,5252,0,186,0,0.00135220,0.00607900,0,0,0,0,0,0
+Codex,2,suite-extraction-03,extraction,fr,Original,1,1,,,,0,0,0,3,312,16163,0,180,0,0.00264830,0.01719500,0,0,0,0,1,0
+Codex,2,suite-extraction-03,extraction,fr,Reminder,0,0,,,,0,0,0,3,312,16168,0,219,0,0.00280480,0.01735600,0,0,0,0,1,0
+Codex,2,suite-extraction-03,extraction,fr,Reminder + reporter,0,0,,,,0,0,0,3,312,16168,0,219,0,0.00280480,0.01735600,0,0,0,0,1,0
+Codex,2,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,2,suite-classification-01,classification,es,Reminder,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,2,suite-classification-01,classification,es,Reminder + reporter,1,1,,,,0,0,0,1,112,5252,0,3,0,0.00064920,0.00537600,0,0,0,0,0,0
+Codex,2,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,2,suite-classification-02,classification,fr,Reminder,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,2,suite-classification-02,classification,fr,Reminder + reporter,0,0,,,,0,0,0,1,70,5252,0,66,0,0.00085920,0.00558600,0,0,0,0,0,0
+Codex,2,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,2,suite-classification-03,classification,en,Reminder,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,2,suite-classification-03,classification,en,Reminder + reporter,0,0,,,,0,0,0,1,63,5252,0,55,0,0.00080820,0.00553500,0,0,0,0,0,0
+Codex,2,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,2,suite-writing-01,writing,fr,Reminder,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,2,suite-writing-01,writing,fr,Reminder + reporter,1,1,,,,0,0,0,1,69,5252,0,45,0,0.00077420,0.00550100,0,0,0,0,0,0
+Codex,2,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,2,suite-writing-02,writing,en,Reminder,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,2,suite-writing-02,writing,en,Reminder + reporter,0,0,,,,0,0,0,1,66,5252,0,39,0,0.00074720,0.00547400,0,0,0,0,0,0
+Codex,2,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Codex,2,suite-writing-03,writing,es,Reminder,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Codex,2,suite-writing-03,writing,es,Reminder + reporter,0,0,,,,0,0,0,1,72,5252,0,56,0,0.00082120,0.00554800,0,0,0,0,0,0
+Claude Code,1,suite-code-01,code,en,Original,0,0,1,1,1,0,1,0,8,3754,19611,0,1377,0,0.01122310,0.02887300,2,2,2,4038,3,0
+Claude Code,1,suite-code-01,code,en,Reminder,0,0,1,1,1,0,1,0,8,3780,19637,0,1456,0,0.01156770,0.02924100,2,2,2,4038,3,1
+Claude Code,1,suite-code-01,code,en,Reminder + reporter,1,1,1,1,1,0,0,0,8,2898,19220,0,1343,0,0.01019200,0.02749000,2,1,2,1106,3,1
+Claude Code,1,suite-code-02,code,es,Original,0,0,1,0,0,0,0,0,8,3230,20461,0,1518,0,0.01134810,0.02976300,1,1,1,2017,3,0
+Claude Code,1,suite-code-02,code,es,Reminder,0,0,1,0,0,0,0,0,6,3168,12874,0,919,0,0.00813140,0.01971800,1,1,1,2017,1,2
+Claude Code,1,suite-code-02,code,es,Reminder + reporter,0,0,1,0,0,0,0,0,7,2925,15903,0,1160,0,0.00915530,0.02346800,1,0,1,1049,1,2
+Claude Code,1,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,2499,9412,0,495,0,0.00542020,0.01389100,1,1,1,385,1,0
+Claude Code,1,suite-code-03,code,fr,Reminder,0,0,1,1,1,0,0,0,5,2525,9446,0,514,0,0.00552560,0.01402700,1,1,1,385,1,1
+Claude Code,1,suite-code-03,code,fr,Reminder + reporter,0,0,1,1,1,0,0,0,5,2435,9446,0,546,0,0.00556360,0.01406500,1,1,1,58,1,1
+Claude Code,1,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,2389,9267,0,676,0,0.00601970,0.01436000,1,1,1,385,1,0
+Claude Code,1,suite-code-04,code,en,Reminder,1,1,1,1,1,0,0,0,5,2415,9177,0,499,0,0.00532870,0.01358800,1,1,1,385,1,1
+Claude Code,1,suite-code-04,code,en,Reminder + reporter,1,1,1,1,1,0,0,0,5,2325,9177,0,521,0,0.00532670,0.01358600,1,1,1,58,1,1
+Claude Code,1,suite-code-05,code,es,Original,1,1,1,1,1,0,0,0,8,4862,24015,0,1545,0,0.01344350,0.03505700,3,3,3,6972,1,0
+Claude Code,1,suite-code-05,code,es,Reminder,0,0,1,0,0,0,1,0,8,5392,24245,0,2185,0,0.01655650,0.03837700,2,2,2,6587,1,3
+Claude Code,1,suite-code-05,code,es,Reminder + reporter,1,1,1,1,1,0,0,0,6,2834,12757,0,706,0,0.00693370,0.01841500,2,1,2,1125,1,1
+Claude Code,1,suite-code-06,code,fr,Original,0,0,0,,0,0,0,0,5,2946,10269,0,725,0,0.00687290,0.01611500,1,1,1,2017,1,0
+Claude Code,1,suite-code-06,code,fr,Reminder,0,0,0,,0,0,0,0,5,2946,10269,0,725,0,0.00687290,0.01611500,1,1,1,2017,1,0
+Claude Code,1,suite-code-06,code,fr,Reminder + reporter,1,1,1,1,1,0,0,0,6,2724,13204,0,899,0,0.00764040,0.01952400,2,1,2,1103,1,1
+Claude Code,1,suite-extraction-01,extraction,en,Original,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,1,suite-extraction-01,extraction,en,Reminder,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,1,suite-extraction-01,extraction,en,Reminder + reporter,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,2068,22,0,118,0,0.00254220,0.00256200,0,0,0,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Reminder,0,0,,,,0,0,0,1,2068,22,0,118,0,0.00254220,0.00256200,0,0,0,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Reminder + reporter,0,0,,,,0,0,0,1,2068,22,0,118,0,0.00254220,0.00256200,0,0,0,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Reminder,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Reminder + reporter,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Original,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Reminder,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Reminder + reporter,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Reminder,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Reminder + reporter,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,1,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,1,suite-classification-03,classification,en,Reminder,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,1,suite-classification-03,classification,en,Reminder + reporter,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,1,suite-writing-01,writing,fr,Original,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,1,suite-writing-01,writing,fr,Reminder,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,1,suite-writing-01,writing,fr,Reminder + reporter,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Reminder,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Reminder + reporter,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,1,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,2057,22,0,67,0,0.00232720,0.00234700,0,0,0,0,0,0
+Claude Code,1,suite-writing-03,writing,es,Reminder,0,0,,,,0,0,0,1,2057,22,0,67,0,0.00232720,0.00234700,0,0,0,0,0,0
+Claude Code,1,suite-writing-03,writing,es,Reminder + reporter,0,0,,,,0,0,0,1,2057,22,0,67,0,0.00232720,0.00234700,0,0,0,0,0,0
+Claude Code,2,suite-code-01,code,en,Original,1,1,1,1,1,0,0,0,6,3149,13338,0,759,0,0.00751880,0.01952300,2,2,2,2404,1,0
+Claude Code,2,suite-code-01,code,en,Reminder,1,1,1,1,1,0,0,0,6,3175,13359,0,710,0,0.00735090,0.01937400,2,2,2,2404,1,1
+Claude Code,2,suite-code-01,code,en,Reminder + reporter,1,1,1,1,1,0,0,0,6,2769,13132,0,911,0,0.00772620,0.01954500,2,1,2,1106,1,1
+Claude Code,2,suite-code-02,code,es,Original,0,0,1,0,0,0,0,0,7,3069,16563,0,1258,0,0.00975730,0.02466400,1,1,1,2017,2,0
+Claude Code,2,suite-code-02,code,es,Reminder,0,0,1,0,0,0,1,0,8,3240,20210,0,855,0,0.00868100,0.02687000,1,1,1,2017,1,2
+Claude Code,2,suite-code-02,code,es,Reminder + reporter,0,0,1,0,0,0,0,0,8,3551,20325,0,1941,0,0.01334750,0.03164000,3,0,3,3147,1,2
+Claude Code,2,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,2500,9437,0,607,0,0.00587170,0.01436500,1,1,1,385,1,0
+Claude Code,2,suite-code-03,code,fr,Reminder,0,0,1,1,1,0,0,0,5,2526,9463,0,523,0,0.00556430,0.01408100,1,1,1,385,1,1
+Claude Code,2,suite-code-03,code,fr,Reminder + reporter,0,0,1,1,1,0,0,0,5,2436,9463,0,527,0,0.00549030,0.01400700,1,1,1,58,1,1
+Claude Code,2,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,2389,9267,0,676,0,0.00601970,0.01436000,1,1,1,385,1,0
+Claude Code,2,suite-code-04,code,en,Reminder,1,1,1,1,1,0,0,0,5,2415,9177,0,499,0,0.00532870,0.01358800,1,1,1,385,1,1
+Claude Code,2,suite-code-04,code,en,Reminder + reporter,1,1,1,1,1,0,0,0,5,2325,9177,0,521,0,0.00532670,0.01358600,1,1,1,58,1,1
+Claude Code,2,suite-code-05,code,es,Original,1,1,1,1,1,0,0,0,6,3224,14614,0,709,0,0.00752140,0.02067400,2,2,2,2442,1,0
+Claude Code,2,suite-code-05,code,es,Reminder,1,1,1,1,1,0,0,0,6,3250,14628,0,712,0,0.00756080,0.02072600,2,2,2,2442,1,1
+Claude Code,2,suite-code-05,code,es,Reminder + reporter,1,1,1,1,1,0,0,0,6,2815,13413,0,678,0,0.00686830,0.01894000,2,1,2,1125,1,1
+Claude Code,2,suite-code-06,code,fr,Original,1,1,1,1,1,0,0,0,5,2424,9322,0,499,0,0.00535220,0.01374200,1,1,1,385,1,0
+Claude Code,2,suite-code-06,code,fr,Reminder,1,1,1,1,1,0,0,0,5,2450,9378,0,516,0,0.00545180,0.01389200,1,1,1,385,1,1
+Claude Code,2,suite-code-06,code,fr,Reminder + reporter,1,1,1,1,1,0,0,0,5,2360,9378,0,525,0,0.00539780,0.01383800,1,1,1,58,1,1
+Claude Code,2,suite-extraction-01,extraction,en,Original,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,2,suite-extraction-01,extraction,en,Reminder,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,2,suite-extraction-01,extraction,en,Reminder + reporter,0,0,,,,0,0,0,1,2084,22,0,117,0,0.00255420,0.00257400,0,0,0,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,2069,21,0,112,0,0.00251910,0.00253800,0,0,0,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Reminder,0,0,,,,0,0,0,1,2069,21,0,112,0,0.00251910,0.00253800,0,0,0,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Reminder + reporter,0,0,,,,0,0,0,1,2069,21,0,112,0,0.00251910,0.00253800,0,0,0,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Reminder,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Reminder + reporter,0,0,,,,0,0,0,1,2088,22,0,108,0,0.00252220,0.00254200,0,0,0,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Original,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Reminder,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Reminder + reporter,0,0,,,,0,0,0,1,2099,22,0,3,0,0.00211320,0.00213300,0,0,0,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Reminder,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Reminder + reporter,0,0,,,,0,0,0,1,2053,21,0,73,0,0.00234710,0.00236600,0,0,0,0,0,0
+Claude Code,2,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,2,suite-classification-03,classification,en,Reminder,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,2,suite-classification-03,classification,en,Reminder + reporter,0,0,,,,0,0,0,1,2050,22,0,95,0,0.00243220,0.00245200,0,0,0,0,0,0
+Claude Code,2,suite-writing-01,writing,fr,Original,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,2,suite-writing-01,writing,fr,Reminder,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,2,suite-writing-01,writing,fr,Reminder + reporter,0,0,,,,0,0,0,1,2055,22,0,54,0,0.00227320,0.00229300,0,0,0,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Reminder,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Reminder + reporter,0,0,,,,0,0,0,1,2054,21,0,30,0,0.00217610,0.00219500,0,0,0,0,0,0
+Claude Code,2,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,2058,21,0,62,0,0.00230810,0.00232700,0,0,0,0,0,0
+Claude Code,2,suite-writing-03,writing,es,Reminder,0,0,,,,0,0,0,1,2058,21,0,62,0,0.00230810,0.00232700,0,0,0,0,0,0
+Claude Code,2,suite-writing-03,writing,es,Reminder + reporter,0,0,,,,0,0,0,1,2058,21,0,62,0,0.00230810,0.00232700,0,0,0,0,0,0

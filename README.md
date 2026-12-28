@@ -85,6 +85,19 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Can a reminder after an edit cut costs?
+
+In [180 separate sessions](eval/agent/after-edit/README.md), we kept the opening instructions identical and tested a reminder to check saved code. Adding the reminder **with the regression reporter** used fewer tokens in both clients. Only Claude Code completed more requests correctly.
+
+| Original → reminder + reporter | First passes | Tokens | Estimated spend | Cost per success | Change per success |
+|---|---:|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 6/30 → 8/30 | 251,782 → 236,197 | 5.3% lower | $0.023150 → $0.016438 | **29.0% lower** |
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 10/30 → 5/30 | 479,418 → 451,119 | 8.4% lower | $0.010849 → $0.019872 | **83.2% higher** |
+
+**The reminder stays off.** Claude Code’s estimated cost per success fell 56.3% in round one and rose 3.3% in round two. Codex lost four repairs and one extraction. The reminder alone raised cost per success in both clients. The trial used local Qwen3 4B Instruct and 15 new projects. Compare setups within this trial.
+
+**Explore the results** · [Claude Code](https://dattadhebe.github.io/ape/reporter/after-edit.html#claude-combined) · [Codex](https://dattadhebe.github.io/ape/reporter/after-edit.html#codex-combined) · [Reminder alone](https://dattadhebe.github.io/ape/reporter/after-edit.html) · [Workload results](eval/agent/after-edit/results.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/after-edit.csv)
+
 ### Original project → APE guide and regression reporter
 
 [![Estimated total spend fell 24.7% in Claude Code and rose 0.9% in Codex. Cost per successful task went up for both.](assets/agent-savings.svg)](https://dattadhebe.github.io/ape/reporter/feedback.html#claude)
@@ -110,7 +123,7 @@ The [other 72 attempts](eval/agent/extra-clients/README.md) used six classificat
 
 Pi gained one correct French extraction. Cost per success rose **1.1% for Pi**, **1.3% for OpenCode** and **2.9% for Qwen Code**. [Explore by language and round](eval/agent/extra-clients/results.md) · [Download 72 attempts](https://dattadhebe.github.io/ape/reporter/clients.csv)
 
-Both studies used local Qwen3 4B Instruct. The model issued no bill. Estimates count every attempt at example USD rates per million tokens of $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. The samples are small. [Methods and limitations](eval/agent/README.md) · [Agent icon credits](docs/reporter/icons/README.md)
+These studies used local Qwen3 4B Instruct. The model issued no bill. Estimates count every attempt at example USD rates per million tokens of $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. The samples are small. [Methods and limitations](eval/agent/README.md) · [Agent icon credits](docs/reporter/icons/README.md)
 
 [**Read the benchmark reports →**](docs/benchmarks.md) · [Compare results by language](https://dattadhebe.github.io/ape/languages/constraints.html) · [Explore agent runs](https://dattadhebe.github.io/ape/agents/)
 
