@@ -69,7 +69,11 @@
   <path d="M-48 -5 -17 20 48 -22" stroke-width="23" opacity=".18" class="pulse"/>
   <path d="M-48 -5 -17 20 48 -22" stroke-width="11"/>
 </g>
-<text x="46" y="185" font-weight="bold" font-size="144" letter-spacing="-6" fill="#102238">APE<tspan class="cursor" fill="#006c7c" font-size="102" dx="9" dy="-11">_</tspan></text>
+<g transform="translate(52 81) scale(2.88)" stroke="none">
+        <rect height="36" width="36" rx="10" fill="#5640cd" stroke="none"/>
+        <path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+      </g>
+<text x="172" y="185" font-weight="bold" font-size="144" letter-spacing="-6" fill="#102238">APE<tspan class="cursor" fill="#006c7c" font-size="102" dx="9" dy="-11">_</tspan></text>
 <text x="51" y="240" font-weight="bold" fill="#23435e" font-size="45" letter-spacing="-1.1">Agent Prompt Engineer</text>
 <g transform="translate(52 280)">
   <rect x="0" y="0" rx="8" width="522" height="49" fill="#aa4809" opacity=".08"/>
