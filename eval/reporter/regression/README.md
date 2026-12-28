@@ -6,6 +6,8 @@
 
 This is a replay of fixed JavaScript files. No model generated new answers during the comparison. These results do not measure agent accuracy, total task tokens, or dollar savings.
 
+The [separate 180-session study](../../agent/suite-feedback/README.md) measures what happened when live clients received this feedback while solving fresh tasks.
+
 ## What changed?
 
 A false pass is a public pass that failed the independent suite. No independently passing revision was rejected. We replayed all 18 files twice and got identical outcomes and output sizes. Each revision counts once.

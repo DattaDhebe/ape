@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="268" viewBox="0 0 912 268" role="img" aria-labelledby="title desc">
+<title id="title">Estimated spend and cost per successful task</title>
+<desc id="desc">Original project versus the guide and reporter. Each agent completed fewer requests. Codex went from 3 to 2 passes out of 30. Claude Code went from 8 to 4 passes out of 30.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#192740;font-size:17px}.muted{fill:#52637e;font-size:15px}.bold{font-weight:700}</style>
+<rect width="912" height="268" rx="18" fill="#f4f7fc"/>
+<rect x="24" y="21" width="15" height="15" rx="3" fill="#788ba6"/><text x="48" y="34">Original</text>
+<rect x="145" y="21" width="15" height="15" rx="3" fill="#5343b6"/><text x="169" y="34">Guide + reporter</text>
+<text x="887" y="34" class="muted" text-anchor="end">30 attempts per setup · Estimated USD</text>
+<path d="M24 53H888M24 160H888" stroke="#d8e0ee"/>
+<text x="24" y="81" class="bold">First passes</text>
+<text x="24" y="116" class="bold">Codex</text>
+<text x="24" y="140">3 → 2 of 30</text>
+<text x="24" y="200" class="bold">Claude Code</text>
+<text x="24" y="224">8 → 4 of 30</text>
+<text class="bold" x="205" y="81">Total spend</text>
+<rect x="205" y="101" width="125.42" height="12" rx="4" fill="#788ba6"/>
+<rect x="205" y="121" width="126.51" height="12" rx="4" fill="#5343b6"/>
+<text x="422" y="123" class="bold" style="fill:#933413">0.9% higher</text>
+<rect x="205" y="185" width="205.00" height="12" rx="4" fill="#788ba6"/>
+<rect x="205" y="205" width="154.33" height="12" rx="4" fill="#5343b6"/>
+<text x="422" y="207" class="bold" style="fill:#03664c">24.7% lower</text>
+<text class="bold" x="555" y="81">Cost per success</text>
+<rect x="555" y="101" width="135.49" height="12" rx="4" fill="#788ba6"/>
+<rect x="555" y="121" width="205.00" height="12" rx="4" fill="#5343b6"/>
+<text x="772" y="123" class="bold" style="fill:#933413">51.3% higher</text>
+<rect x="555" y="185" width="83.05" height="12" rx="4" fill="#788ba6"/>
+<rect x="555" y="205" width="125.04" height="12" rx="4" fill="#5343b6"/>
+<text x="772" y="207" class="bold" style="fill:#933413">50.6% higher</text>
+</svg>

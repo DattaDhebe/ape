@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>What did APE save? Five coding agents · APE</title>
+  <meta name="description" content="Compare first-pass accuracy, total tokens and estimated cost per success across 180 test feedback sessions and 72 short tasks in three more clients.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/feedback.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/suite-feedback/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What did APE save in five coding agents?">
+  <meta property="og:description" content="Two separate studies with the same local model. Explore 252 attempts in English, Spanish and French.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/feedback.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedback.css">
+  <script src="feedback-data.js" defer></script>
+  <script src="clients-data.js" defer></script>
+  <script src="feedback.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="index.html#regression">Test output</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/suite-feedback">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>What did APE save?</h1>
+  <p class="lead">Compare the same agent before and after setup. Five clients used local Qwen3 4B Instruct in English, Spanish and French. The two studies used different tasks.</p>
+  <div class="client-picks" id="other-agents" aria-label="Choose a client" hidden>
+    <button type="button" data-agent="codex"><img src="icons/codex-color.svg" alt="">Codex</button>
+    <button type="button" data-agent="claude"><img src="icons/claudecode-color.svg" alt="">Claude Code</button>
+    <button type="button" data-agent="opencode"><img src="icons/opencode-logo-light.svg" alt="">OpenCode</button>
+    <button type="button" data-agent="pi"><img src="icons/pi.svg" alt="">Pi</button>
+    <button type="button" data-agent="qwen"><img src="icons/qwen-color.svg" alt="">Qwen Code</button>
+  </div>
+  <section id="results" class="panel" aria-labelledby="results-title">
+    <div class="bar">
+      <h2 id="results-title">Before and after</h2>
+      <a id="download" href="feedback.csv" download>Download 180 attempts ↓</a>
+    </div>
+    <div id="missing">
+      <p>Open this page with JavaScript and the accompanying results files to use the filters. Download <a href="feedback.csv">180 test feedback attempts</a> or <a href="clients.csv">72 short requests</a> as CSV.</p>
+    </div>
+    <div id="filters" hidden>
+      <label>Agent
+        <select id="client">
+          <option value="codex">Codex</option>
+          <option value="claude">Claude Code</option>
+          <option value="opencode">OpenCode</option>
+          <option value="pi">Pi</option>
+          <option value="qwen">Qwen Code</option>
+        </select>
+      </label>
+      <label>Setups
+        <select id="versus">
+          <option value="baseline-optimized">Original → Guide + reporter</option>
+          <option value="baseline-counts">Original → Guide only</option>
+          <option value="counts-optimized">Guide only → Guide + reporter</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="workload">
+          <option value="">All workloads</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Request language
+        <select id="language">
+          <option value="">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="round">
+          <option value="">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label>Token prices
+        <select id="price">
+          <option value="observed">Cache rates</option>
+          <option value="full">Full input price</option>
+        </select>
+      </label>
+    </div>
+    <div id="output" hidden>
+      <div class="bar" id="setup-row">
+        <p id="setup-note"></p>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <div id="outcome" role="status" aria-atomic="true">
+        <strong id="headline"></strong>
+        <p id="matched"></p>
+        <p id="caution" hidden></p>
+      </div>
+      <div id="metrics"></div>
+      <p>Each session had one attempt, so first and eventual success counts are equal. Accuracy changes use percentage points (pp). Each chart has its own scale. Costs are estimates in USD. The local model produced no provider bill.</p>
+      <details id="accounting">
+        <summary>Token counts, calls and test reports</summary>
+        <table id="ledger" aria-label="Calls and test reports by setup"></table>
+        <p id="check-note">A check counts as received only if its output reached a later model call. Returned bytes include reports the model may never have seen. The token totals already include any test feedback sent to the model.</p>
+        <p id="rates"></p>
+      </details>
+    </div>
+  </section>
+  <section class="panel" id="detail" aria-labelledby="detail-title" hidden>
+    <h2 id="detail-title">Where did the results change?</h2>
+    <p id="selection"></p>
+    <div id="breakdown"></div>
+    <p>Each arrow compares the same requests and rounds. A gain means a failed attempt became a pass. A loss means a pass became a failure. Small groups can swing on one answer.</p>
+  </section>
+  <section class="panel" id="repairs" aria-labelledby="repair-title" hidden>
+    <h2 id="repair-title">Which repairs held up?</h2>
+    <p id="repair-note"></p>
+    <div id="stages"></div>
+    <p>Delivery also required a completed session and evidence that a passing test report reached the agent after its final save. Three of the six repair projects required proof of an initial failure before editing.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the two studies work</h2>
+    <h3>180 sessions with Codex and Claude Code</h3>
+    <div class="methods">
+      <div>
+        <h3>Three setups</h3>
+        <p><strong>Original</strong> kept the existing project rules. <strong>Guide only</strong> added the standard APE coding instructions. Both returned the normal Node.js report for both suites in one run.</p>
+        <p><strong>Guide + reporter</strong> kept the same guide and tests. It shortened the report and ran the extra suite only after a complete focused pass. The agent still had to ask for a check.</p>
+        <p>Each attempt started in a fresh project and client session. The local server started cold for each 15-task block. The second round reversed the task order.</p>
+      </div>
+      <div>
+        <h3>Correct deliveries</h3>
+        <p>Each language had two JavaScript repairs, one extraction, one classification and one writing request per round. Repairs had five public cases, eight independent cases and a check that inputs stayed unchanged. Extraction required exact typed JSON. Classification required the requested label.</p>
+        <p>For writing, three blinded AI reviewers voted on four criteria. Each criterion required a majority. Document-based requests also required evidence that the agent consulted the right source.</p>
+        <p>The projects are synthetic. Topics differ by language, so the filters cannot isolate language effects. Results can change with another model or tool setup.</p>
+      </div>
+    </div>
+    <p>The two clients could make up to eight calls per attempt, including tool turns and corrections.</p>
+    <h3>72 short requests with OpenCode, Pi and Qwen Code</h3>
+    <p>Six self-contained requests per round tested exact JSON extraction and classification. Each client ran twice with and without the guide. Each attempt started with the model unloaded and had one call. There was no test reporter or file editing. Tool requests failed. Compare setups within a client. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/extra-clients">See the separate method and results ↗</a></p>
+    <h3>Estimated cost per success</h3>
+    <p>Divide total estimated spend by successful deliveries. Count failures, tool turns and internal corrections. Savings compare that cost with the earlier setup. Zero successes or missing usage leave the affected cost per success undefined.</p>
+    <p>The plan spreads local setup over 200 uses. Setup and local tools incurred no provider fees. Estimates exclude hardware, electricity and grading. The 30% target requires checking both clients, every workload, both rounds and both prices for savings and any loss of accuracy.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/suite-feedback/plan.json">Test feedback protocol ↗</a> · <a href="index.html#regression">Fixed-file replay</a> · <a href="icons/README.md">Icon credits</a> · <a href="#results">Back to results ↑</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -11,7 +11,7 @@
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
-**[See live savings by turn, session, week and month](#live-savings)** · [Before and after benchmarks](#agent-benchmark)
+**[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
 
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [MIT license](LICENSE) · [Contribute](#contribute) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe) · [Brave Rewards](https://github.com/DattaDhebe#brave-rewards)
 
@@ -81,9 +81,36 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
-**Does it cost less?** We haven’t established the [30% cost target](GOAL.md). In our [216-session comparison](https://dattadhebe.github.io/ape/grounded/), the current rule raised estimated cost per success on the local task mix for both clients. [Try the same small task with and without APE](#try-it-on-a-tiny-project) or [compare your own runs](https://dattadhebe.github.io/ape/compare/).
+**Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional.
 
-[Compare the measured results by agent](eval/agent/README.md). Test with the same projects, model and cache conditions. Count failed attempts and retries. A shorter prompt can cost more when an agent has to repeat the work.
+[**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Original project → APE guide and regression reporter
+
+[![Estimated total spend fell 24.7% in Claude Code and rose 0.9% in Codex. Cost per successful task went up for both.](assets/agent-savings.svg)](https://dattadhebe.github.io/ape/reporter/feedback.html#claude)
+
+Each setup ran 15 projects twice per client in English, French and Spanish. The tasks covered code repairs, extraction, classification and writing. The [180 attempts](eval/agent/suite-feedback/README.md) also include a third setup with just the guide.
+
+| Agent | First passes | Tokens | Estimated spend | Cost per success |
+|---|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 8/30 → 4/30 | 395,786 → 324,926 | $0.240103 → $0.180758 | $0.030013 → $0.045189 |
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 3/30 → 2/30 | 581,783 → 612,376 | $0.146895 → $0.148169 | $0.048965 → $0.074085 |
+
+Claude Code used **17.9% fewer tokens**. It lost six previously passing attempts and gained two. Codex used **5.3% more tokens**. It gained two verified repairs and lost three extractions. [See all three setups by task and round](eval/agent/suite-feedback/results.md) · [Download 180 attempts](https://dattadhebe.github.io/ape/reporter/feedback.csv)
+
+### Original project → APE guide on short requests
+
+The [other 72 attempts](eval/agent/extra-clients/README.md) used six classification and extraction requests, each run twice. Each session started with an unloaded model and allowed one call. These clients did not run a test reporter. Compare each agent with itself.
+
+| Agent | First passes | Tokens | Estimated spend | Cost per success |
+|---|---:|---:|---:|---:|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/reporter/icons/opencode-logo-dark.svg"><img src="./docs/reporter/icons/opencode-logo-light.svg" alt="" width="17" height="21"></picture> OpenCode | 6/12 → 6/12 | 74,394 → 75,406 | $0.075036 → $0.076048 | $0.012506 → $0.012675 |
+| <img src="./docs/reporter/icons/pi.svg" alt="" width="21"> Pi | 8/12 → 9/12 | 7,022 → 8,035 | $0.007562 → $0.008602 | $0.000945 → $0.000956 |
+| <img src="./docs/reporter/icons/qwen-color.svg" alt="" width="22"> Qwen Code | 10/12 → 10/12 | 38,516 → 39,662 | $0.039080 → $0.040226 | $0.003908 → $0.004023 |
+
+Pi gained one correct French extraction. Cost per success rose **1.1% for Pi**, **1.3% for OpenCode** and **2.9% for Qwen Code**. [Explore by language and round](eval/agent/extra-clients/results.md) · [Download 72 attempts](https://dattadhebe.github.io/ape/reporter/clients.csv)
+
+Both studies used local Qwen3 4B Instruct. The model issued no bill. Estimates count every attempt at example USD rates per million tokens of $1 for fresh input, $0.10 for cache reads, $1.25 for cache writes and $4 for output. The samples are small. [Methods and limitations](eval/agent/README.md) · [Agent icon credits](docs/reporter/icons/README.md)
 
 [**Read the benchmark reports →**](docs/benchmarks.md) · [Compare results by language](https://dattadhebe.github.io/ape/languages/constraints.html) · [Explore agent runs](https://dattadhebe.github.io/ape/agents/)
 

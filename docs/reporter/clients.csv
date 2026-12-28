@@ -1,0 +1,73 @@
+agent,round,task,workload,language,setup,status,first_pass,eventual_pass,fresh_input,output,estimated_usd
+OpenCode,1,label-en,classification,en,Original,complete,1,1,6167,3,0.006179
+OpenCode,1,label-en,classification,en,Guide only,complete,1,1,6243,3,0.006255
+OpenCode,1,fields-es,extraction,es,Original,complete,0,0,6185,32,0.006313
+OpenCode,1,fields-es,extraction,es,Guide only,complete,0,0,6269,32,0.006397
+OpenCode,1,label-fr,classification,fr,Original,complete,0,0,6188,3,0.006200
+OpenCode,1,label-fr,classification,fr,Guide only,complete,0,0,6276,3,0.006288
+OpenCode,1,fields-en,extraction,en,Original,complete,0,0,6175,38,0.006327
+OpenCode,1,fields-en,extraction,en,Guide only,complete,0,0,6263,38,0.006415
+OpenCode,1,label-es,classification,es,Original,complete,1,1,6186,4,0.006202
+OpenCode,1,label-es,classification,es,Guide only,complete,1,1,6266,4,0.006282
+OpenCode,1,fields-fr,extraction,fr,Original,complete,1,1,6185,27,0.006293
+OpenCode,1,fields-fr,extraction,fr,Guide only,complete,1,1,6273,27,0.006381
+Pi,1,label-en,classification,en,Original,complete,1,1,551,3,0.000563
+Pi,1,label-en,classification,en,Guide only,complete,1,1,633,3,0.000645
+Pi,1,fields-es,extraction,es,Original,complete,1,1,571,28,0.000683
+Pi,1,fields-es,extraction,es,Guide only,complete,1,1,657,28,0.000769
+Pi,1,label-fr,classification,fr,Original,complete,0,0,580,3,0.000592
+Pi,1,label-fr,classification,fr,Guide only,complete,0,0,662,3,0.000674
+Pi,1,fields-en,extraction,en,Original,complete,1,1,567,34,0.000703
+Pi,1,fields-en,extraction,en,Guide only,complete,1,1,653,34,0.000789
+Pi,1,label-es,classification,es,Original,complete,1,1,574,4,0.000590
+Pi,1,label-es,classification,es,Guide only,complete,1,1,658,4,0.000674
+Pi,1,fields-fr,extraction,fr,Original,complete,0,0,575,18,0.000647
+Pi,1,fields-fr,extraction,fr,Guide only,complete,1,1,661,27,0.000769
+Qwen Code,1,label-en,classification,en,Original,complete,1,1,3175,3,0.003187
+Qwen Code,1,label-en,classification,en,Guide only,complete,1,1,3268,3,0.003280
+Qwen Code,1,fields-es,extraction,es,Original,complete,1,1,3195,23,0.003287
+Qwen Code,1,fields-es,extraction,es,Guide only,complete,1,1,3294,23,0.003386
+Qwen Code,1,label-fr,classification,fr,Original,complete,0,0,3204,3,0.003216
+Qwen Code,1,label-fr,classification,fr,Guide only,complete,0,0,3299,3,0.003311
+Qwen Code,1,fields-en,extraction,en,Original,complete,1,1,3193,34,0.003329
+Qwen Code,1,fields-en,extraction,en,Guide only,complete,1,1,3286,34,0.003422
+Qwen Code,1,label-es,classification,es,Original,complete,1,1,3200,4,0.003216
+Qwen Code,1,label-es,classification,es,Guide only,complete,1,1,3293,4,0.003309
+Qwen Code,1,fields-fr,extraction,fr,Original,complete,1,1,3201,27,0.003309
+Qwen Code,1,fields-fr,extraction,fr,Guide only,complete,1,1,3294,27,0.003402
+Qwen Code,2,fields-fr,extraction,fr,Guide only,complete,1,1,3300,27,0.003408
+Qwen Code,2,fields-fr,extraction,fr,Original,complete,1,1,3203,27,0.003311
+Qwen Code,2,label-es,classification,es,Guide only,complete,1,1,3293,4,0.003309
+Qwen Code,2,label-es,classification,es,Original,complete,1,1,3198,4,0.003214
+Qwen Code,2,fields-en,extraction,en,Guide only,complete,1,1,3286,34,0.003422
+Qwen Code,2,fields-en,extraction,en,Original,complete,1,1,3189,34,0.003325
+Qwen Code,2,label-fr,classification,fr,Guide only,complete,0,0,3299,3,0.003311
+Qwen Code,2,label-fr,classification,fr,Original,complete,0,0,3204,3,0.003216
+Qwen Code,2,fields-es,extraction,es,Guide only,complete,1,1,3292,23,0.003384
+Qwen Code,2,fields-es,extraction,es,Original,complete,1,1,3193,23,0.003285
+Qwen Code,2,label-en,classification,en,Guide only,complete,1,1,3270,3,0.003282
+Qwen Code,2,label-en,classification,en,Original,complete,1,1,3173,3,0.003185
+Pi,2,fields-fr,extraction,fr,Guide only,complete,0,0,661,18,0.000733
+Pi,2,fields-fr,extraction,fr,Original,complete,0,0,577,18,0.000649
+Pi,2,label-es,classification,es,Guide only,complete,1,1,658,4,0.000674
+Pi,2,label-es,classification,es,Original,complete,1,1,576,4,0.000592
+Pi,2,fields-en,extraction,en,Guide only,complete,1,1,649,34,0.000785
+Pi,2,fields-en,extraction,en,Original,complete,1,1,565,34,0.000701
+Pi,2,label-fr,classification,fr,Guide only,complete,0,0,662,3,0.000674
+Pi,2,label-fr,classification,fr,Original,complete,0,0,582,3,0.000594
+Pi,2,fields-es,extraction,es,Guide only,complete,1,1,657,28,0.000769
+Pi,2,fields-es,extraction,es,Original,complete,1,1,573,28,0.000685
+Pi,2,label-en,classification,en,Guide only,complete,1,1,635,3,0.000647
+Pi,2,label-en,classification,en,Original,complete,1,1,551,3,0.000563
+OpenCode,2,fields-fr,extraction,fr,Guide only,complete,1,1,6273,27,0.006381
+OpenCode,2,fields-fr,extraction,fr,Original,complete,1,1,6185,27,0.006293
+OpenCode,2,label-es,classification,es,Guide only,complete,1,1,6278,4,0.006294
+OpenCode,2,label-es,classification,es,Original,complete,1,1,6190,4,0.006206
+OpenCode,2,fields-en,extraction,en,Guide only,complete,0,0,6255,38,0.006407
+OpenCode,2,fields-en,extraction,en,Original,complete,0,0,6175,38,0.006327
+OpenCode,2,label-fr,classification,fr,Guide only,complete,0,0,6276,3,0.006288
+OpenCode,2,label-fr,classification,fr,Original,complete,0,0,6196,3,0.006208
+OpenCode,2,fields-es,extraction,es,Guide only,complete,0,0,6265,32,0.006393
+OpenCode,2,fields-es,extraction,es,Original,complete,0,0,6185,32,0.006313
+OpenCode,2,label-en,classification,en,Guide only,complete,1,1,6255,3,0.006267
+OpenCode,2,label-en,classification,en,Original,complete,1,1,6163,3,0.006175

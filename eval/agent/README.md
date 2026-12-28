@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Test feedback and short requests in five clients
+
+In [180 fresh sessions](suite-feedback/README.md), Claude Code spent an estimated 24.7% less overall with the guide and reporter, but first passes fell from 8 to 4 of 30. Codex went from 3 to 2 of 30. Cost per success rose 50.6% in Claude Code and 51.3% in Codex. The reporter stays optional. [Inspect all setups and rounds](suite-feedback/results.md).
+
+A [second comparison](extra-clients/README.md) used 72 first responses from OpenCode, Pi and Qwen Code on six self-contained requests. Its scope and cache conditions differ. [Explore both studies by agent](https://dattadhebe.github.io/ape/reporter/feedback.html).
+
 ## Reading a named file before the first model call
 
 In [144 fresh attempts](opening-read/README.md), Codex first passes rose from 4 to 6 of 24 and Claude Code from 7 to 11. One paused Codex repair has incomplete usage. Claude Code used 29.5% fewer tokens and its estimated cost per success fell 50.6%. It produced one fewer working repair, and writing cost more. Only two Spanish tasks gained passes. The selector remains off. [Inspect all three setups](https://dattadhebe.github.io/ape/opening-read/#sessions) or [try the 42 requests](https://dattadhebe.github.io/ape/opening-read/#try).
