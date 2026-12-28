@@ -15,8 +15,11 @@ export function comparison(data, options) {
   const { agent, workload, language, repeat, before = 'baseline', after = 'optimized' } = options;
   const pairs = data.pairs.filter(p => p.agent === agent && (!workload || p.workload === workload) &&
     (!language || p.language === language) && (!repeat || p.repeat === repeat));
-  result.lostWorking = pairs.filter(p => p[before].executable && !p[after].executable).length;
+  // A missing observation fails delivery, but leaves the code grade unknown.
+  result.lostWorking = pairs.filter(p => p[before].executable && !p[after].unknown && !p[after].executable).length;
   for (const [side, arm] of [['before', before], ['after', after]]) {
+    result[side].unknownRepairs = pairs.filter(p => p.workload === 'code' && p[arm].unknown).length;
+    result[side].unknownSources = pairs.filter(p => p[arm].needsSource && p[arm].unknown).length;
     for (const key of ['needsSource', 'sourceReceived', 'readFirst', 'verified']) {
       result[side][key] = pairs.filter(p => p[arm][key]).length;
     }

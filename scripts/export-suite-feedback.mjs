@@ -25,7 +25,10 @@ export function table(data, before, after, labels = setups) {
       const view = comparison(data, options);
       const { before: a, after: b } = view;
       const full = comparison(data, { ...options, price: 'full' });
-      const repeats = [1, 2].map(repeat => pct(comparison(data, { ...options, repeat }).savings));
+      const repeats = [1, 2].map(repeat => {
+        const round = comparison(data, { ...options, repeat });
+        return pct(round.savings) + (round.interrupted ? ' †' : '');
+      });
       const cells = [client, workloads[workload] ?? '**All**', a.attempts,
         a.first + ' → ' + b.first, view.lost + ' / ' + view.gained, tokens(a) + ' → ' + tokens(b),
         money(a.costPerSuccess) + ' → ' + money(b.costPerSuccess), pct(view.savings) + (view.inconclusive ? ' †' : ''),

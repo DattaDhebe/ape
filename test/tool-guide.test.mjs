@@ -8,6 +8,7 @@ import { summarize, comparison } from '../eval/agent/tool-guide/summary.mjs';
 import { record } from '../eval/agent/suite-feedback/report.mjs';
 import { blind } from '../eval/agent/report.mjs';
 import { reviewPanel } from '../eval/agent/prefix/report.mjs';
+import { table } from '../scripts/export-suite-feedback.mjs';
 
 test('the tool guide is a fixed instruction for the approved project capabilities', () => {
   assert.equal(toolGuide([...names].reverse()), guide);
@@ -90,6 +91,27 @@ test('a lookup alone cannot satisfy a source request, nor can a public pass cert
   const forged = structuredClone(data);
   forged.blocks[1].trials[0].pass = true;
   assert.throws(() => summarize(study, forged));
+  const missingBill = structuredClone(data);
+  const first = missingBill.blocks[1].trials[0];
+  missingBill.blocks[1].trials[0] = { id: first.id, status: 'unmetered', calls: first.calls.slice(0, 2), problem: 'tool-json' };
+  const partial = summarize(study, missingBill);
+  const total = comparison(partial, opts);
+  assert.equal(total.after.first, 1);
+  assert.equal(total.after.attempts, 15);
+  assert.equal(total.after.calls, 17);
+  assert.equal(total.after.unknown, 1);
+  assert.equal(total.after.unknownRepairs, 1);
+  assert.equal(total.after.unknownSources, 0);
+  assert.equal(total.after.costPerSuccess, null);
+  assert.equal(total.savings, null);
+  assert.equal(total.interrupted, true);
+  // Even if another workload has complete usage, do not attribute cache
+  // variation to the new guide once a restart affected that round.
+  assert.equal(comparison(partial, { ...opts, workload: 'classification' }).interrupted, true);
+  assert.equal(comparison(partial, { ...opts, repeat: 2 }).interrupted, false);
+  assert.equal(comparison(partial, { ...opts, after: 'optimized' }).interrupted, false);
+  const affected = table(partial, 'baseline', 'counts').split('\n').find(s => s.startsWith('| Codex | Classification'));
+  assert.ok(affected.endsWith('— † / — |'));
   data.blocks[0].trials[0].answer = 'private';
   assert.throws(() => summarize(study, data));
 });
