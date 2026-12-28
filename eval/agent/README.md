@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## First replies and retries in three languages
+
+[Shortening the first output limit](ceiling/README.md) kept both clients at 24 first passes and 28 final passes out of 36. Cost per success fell 7.47% for Codex and 10.43% for Claude Code. A [separate Kiswahili instruction test](gloss/README.md) improved first passes to 28 and 26 respectively but lost two previous final passes per client. Both remain experimental. [Inspect all rounds and charges](https://dattadhebe.github.io/ape/languages/ceiling.html).
+
+The [six-language delivery replay](labels/README.md) used 240 existing calls. Removing a single Markdown wrapper recovered no correct answers. A [local format check](https://dattadhebe.github.io/ape/accept/labels.html) accepted 31 plain values that were wrong.
+
 ## Before starting an agent
 
 Two follow-up tests checked whether APE could select the right source automatically. A [source phrase](approved/README.md) found 2 of 9 required documents and left 45 other requests alone. On a separate set, a [rule based on the requested answer](reading/README.md) found 3 of 9 and made one unwanted selection. Neither qualified for inference. [Explore both tests](https://dattadhebe.github.io/ape/reporter/source-check.html).

@@ -10,6 +10,8 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#can-shorter-replies-or-bilingual-instructions-lower-cost)
+
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
 
@@ -88,6 +90,23 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Can shorter replies or bilingual instructions lower cost?
+
+**Both clients used fewer tokens. Neither met the 30% goal across workloads.** We tested support labels and pickup IDs in English, Arabic and Kiswahili using local Qwen3 4B Instruct. Each row compares 36 attempts per setup across two rounds. The estimates include all 288 initial calls and 84 retries at illustrative rates with discounted cache reads. [See the current goal and next tests](GOAL.md).
+
+| Separate experiments | Client | First correct | Final correct | Total tokens | Estimated USD per success | Savings |
+|---|---|---:|---:|---:|---:|---:|
+| 128 → 16 output tokens | Codex | 24 → 24 | 28 → 28 | 236,052 → 235,302 | 0.0014334 → 0.0013262 | 7.47% |
+| 128 → 16 output tokens | Claude Code | 24 → 24 | 28 → 28 | 78,626 → 77,682 | 0.0012926 → 0.0011578 | 10.43% |
+| Add a Kiswahili task note | Codex | 24 → 28 | 28 → 30 | 235,953 → 206,492 | 0.0014427 → 0.0013098 | 9.21% |
+| Add a Kiswahili task note | Claude Code | 24 → 26 | 28 → 29 | 78,379 → 68,520 | 0.0012660 → 0.0012415 | 1.94% |
+
+The two trials used different cases. The shorter limit saved tokens on failed Kiswahili replies. The bilingual note halved retries from 12 to 6 per client, but **each client lost two previously correct final answers**. With the note, pickup extraction cost 17.55% more per success in Codex and 8.78% more in Claude Code. Both changes stay off by default. These text-only trials cannot predict coding costs or hosted bills.
+
+[**Compare limits and retries**](https://dattadhebe.github.io/ape/languages/ceiling.html#limits) · [**Explore the Kiswahili results**](https://dattadhebe.github.io/ape/languages/ceiling.html#gloss) · [Limit study](eval/agent/ceiling/README.md) · [Bilingual study](eval/agent/gloss/README.md)
+
+**Does your application require one label or ID?** [Try the local checker](https://dattadhebe.github.io/ape/accept/labels.html) or [pipe a complete reply to `ape accept --label` or `--id`](eval/agent/labels/README.md). In a separate replay of 240 answers, 31 incorrect values passed the format check. Verify the facts before skipping a retry.
 
 ### Does naming project tools help?
 
@@ -429,6 +448,7 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 | Task | Start here | What to check |
 | :--- | :--- | :--- |
 | Check a JSON reply | [Validate a reply](https://dattadhebe.github.io/ape/accept/) | Did the answer meet the requested format? |
+| Check one label or ID | [Try the checker](https://dattadhebe.github.io/ape/accept/labels.html) · [CLI examples](docs/tools.md#check-a-label-or-id-before-retrying) | Does the accepted value agree with the source? |
 | Look up exact fields | [Try a JSON lookup](https://dattadhebe.github.io/ape/fields/) | Can the approved file answer the question directly? |
 | Verify a repair | [Compare tests before and after](https://dattadhebe.github.io/ape/reporter/proof.html) | Which tests ran and which results did the agent see? |
 | Shorten a project guide | [Preview the sections](https://dattadhebe.github.io/ape/defer/) | Are the necessary exceptions still available? |
@@ -447,6 +467,7 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 - <a name="send-shorter-test-reports-to-any-coding-agent"></a>[Send shorter test reports to any coding agent](docs/tools.md#send-shorter-test-reports-to-any-coding-agent)
 - <a name="shorten-json-attachments"></a>[Shorten JSON attachments](docs/tools.md#shorten-json-attachments)
 - <a name="check-a-word-limit-without-a-model-call"></a>[Check a word limit without a model call](docs/tools.md#check-a-word-limit-without-a-model-call)
+- <a name="check-a-label-or-id-before-retrying"></a>[Check a label or ID before retrying](docs/tools.md#check-a-label-or-id-before-retrying)
 - <a name="check-a-json-reply-before-retrying"></a>[Check a JSON reply before retrying](docs/tools.md#check-a-json-reply-before-retrying)
 - <a name="optional-local-launcher"></a>[Optional local launcher](docs/tools.md#optional-local-launcher)
 - <a name="with-the-coding-setup"></a>[With the coding setup](docs/tools.md#with-the-coding-setup)

@@ -13,6 +13,7 @@ Choose the tool you need. The basic project rule works on its own. Commands that
 - [Send shorter test reports to any coding agent](#send-shorter-test-reports-to-any-coding-agent)
 - [Shorten JSON attachments](#shorten-json-attachments)
 - [Check a word limit without a model call](#check-a-word-limit-without-a-model-call)
+- [Check a label or ID before retrying](#check-a-label-or-id-before-retrying)
 - [Check a JSON reply before retrying](#check-a-json-reply-before-retrying)
 - [Optional local launcher](#optional-local-launcher)
 - [With the coding setup](#with-the-coding-setup)
@@ -187,6 +188,36 @@ npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988
 Exit 0 returns the exact input, including line breaks. Exit 1 leaves standard output empty. For a measurable miss, standard error gives the count and how far it fell outside the range. Exit 2 indicates invalid usage or a processing error. Keep the original draft on any nonzero exit. The check never sends a retry or verifies facts.
 
 Use inclusive bounds from 1 to 10,000. For exactly 50 words use `50-50`. The check counts whitespace-separated pieces containing a letter or number. It takes up to 64 KiB of UTF-8 and rejects hidden formatting controls. After cloning, use `node entry.mjs accept --words 25-35` for offline use.
+
+## Check a label or ID before retrying
+
+[Try the checker offline in your browser](https://dattadhebe.github.io/ape/accept/labels.html) · [Review the six-language replay](../eval/agent/labels/README.md)
+
+Use this optional check when your application already expects a single label or a fixed-width ID. Configure the allowed values once. The user can keep asking in ordinary language. The check runs locally without a model call. The first use of npx downloads APE.
+
+Pipe the complete final reply to the checker. Try these examples in PowerShell.
+
+```powershell
+Write-Output 'billing' | npx.cmd --ignore-scripts DattaDhebe/ape accept --label "access/billing/display"
+Write-Output 'PK-0042' | npx.cmd --ignore-scripts DattaDhebe/ape accept --id "PK-/4/NONE"
+```
+
+On macOS or Linux, use the same options with `npx`.
+
+```sh
+printf '%s\n' 'billing' | npx --ignore-scripts DattaDhebe/ape accept --label "access/billing/display"
+printf '%s\n' 'PK-0042' | npx --ignore-scripts DattaDhebe/ape accept --id "PK-/4/NONE"
+```
+
+The first command returns `billing`. The second requires `PK-` followed by four ASCII digits or the exact value `NONE`. It returns `PK-0042` with the leading zeros intact. Use slash-separated, case-sensitive labels. APE accepts surrounding spaces, tabs and line endings and can remove a single inline code, bold or plain-text code fence wrapper.
+
+| Exit | What the application receives | How to handle it |
+|---|---|---|
+| 0 | One allowed value on stdout, without a newline | Verify it against the source before using it. |
+| 1 | No value | Keep the original reply for the usual fallback. |
+| 2 | No value | Check the command and processing error before retrying. |
+
+Supply only a complete UTF-8 reply up to 64 KiB. Keep logs and partial streams out of stdin. A valid label can still be wrong. In [240 earlier calls](../eval/agent/labels/README.md), 31 incorrect values passed this check. The [output limit](../eval/agent/ceiling/README.md) and [Kiswahili note](../eval/agent/gloss/README.md) were separate experiments. Running the checker never changes a model limit, injects instructions or starts a retry.
 
 ## Check a JSON reply before retrying
 

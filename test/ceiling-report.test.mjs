@@ -18,6 +18,8 @@ test('all 192 calls and retried tasks count exactly once for the applicable agen
     [[236052,235302,1128,378], [78626,77682,1328,384]]);
   assert.deepEqual(totals.map(r => [r.savings, r.fullSavings].map(n => (n * 100).toFixed(2))),
     [['7.47','1.25'], ['10.43','4.57']]);
+  assert.deepEqual(totals.map(({ baseline }) =>
+    (100 * baseline.output * study.plan.rates.output / 1e6 / baseline.spend).toFixed(2)), ['11.24','14.68']);
   for (const r of totals) for (const arm of ['baseline','optimized']) {
     const a = r[arm];
     assert.deepEqual([a.attempts,a.first,a.success,a.retries,a.recovered,a.retryWrongValue,a.calls], [36,24,28,12,4,8,48]);

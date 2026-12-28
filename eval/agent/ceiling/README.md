@@ -19,6 +19,10 @@ Each setup made 36 initial attempts and 12 retries per client. Both clients got 
 
 Output fell 66.5% and 71.1% respectively. **Total tokens fell just 0.32% and 1.20%.** The clients used far more tokens on input. Codex had 13,478 fresh input tokens and 221,446 cache reads per setup. Claude Code had 25,724 fresh and 51,574 cached. Neither recorded cache writes. Retry costs are already in the totals, including 59,172 tokens and $0.0063102 per Codex setup and 19,770 tokens and $0.0023934 per Claude Code setup.
 
+### Why output alone cannot reach 30% on these calls
+
+Hold every input, cache charge, retry and correct result fixed. Even if **all output were free**, the 128-token setup would save only **11.24% for Codex** and **14.68% for Claude Code** at discounted rates. For Codex, 1,128 output tokens at $4 per million account for $0.004512 of the $0.0401346 total. For Claude Code, 1,328 account for $0.005312 of $0.0361934. This is an arithmetic upper bound on output-only savings with those conditions held fixed. Reaching 30% on this mix requires fewer input charges, fewer calls or more correct results.
+
 ### Workloads and variation
 
 Both rounds had six first passes and seven final passes in nine attempts per client, workload and setup. The round columns give estimated savings per success at discounted prices. Full input prices use the same calls. Each client saw the same three scenarios per workload in three languages twice. Repetition checks sensitivity to order and cache history. It does not provide independent new scenarios.

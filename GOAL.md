@@ -8,6 +8,34 @@ Make this work across human languages, writing systems and programming languages
 
 **Target a 30% reduction in cost per successful task, with 50% as the stretch goal.** Match or improve first-attempt accuracy for each supported agent and workload. These are targets. The [existing measurements](eval/README.md) cover narrower tasks and do not establish an end-to-end saving.
 
+## Current status
+
+**The overall goal remains open as of 29 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
+
+Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
+
+### Latest matched comparisons
+
+Each experiment tested two workloads, support classification and pickup ID extraction, in English, Arabic and Kiswahili. Each client attempted 18 requests twice per setup. We measured 288 first calls and 84 retries across both experiments. The experiments used different cases. Compare each change with its own original setup.
+
+| Change | Client | First correct / 36 | Final correct / 36 | Retries | Savings per success |
+|---|---|---:|---:|---:|---:|
+| [128 → 16 output tokens](eval/agent/ceiling/results.md) | Codex | 24 → 24 | 28 → 28 | 12 → 12 | 7.47% |
+| 128 → 16 output tokens | Claude Code | 24 → 24 | 28 → 28 | 12 → 12 | 10.43% |
+| [Kiswahili task note](eval/agent/gloss/results.md) | Codex | 24 → 28 | 28 → 30 | 12 → 6 | 9.21% |
+| Kiswahili task note | Claude Code | 24 → 26 | 28 → 29 | 12 → 6 | 1.94% |
+
+These are estimates for local Qwen3 4B Instruct with discounted cache reads and one setup over 200 uses. [Explore both prices and rounds](https://dattadhebe.github.io/ape/languages/ceiling.html). The clients used no coding tools in these trials. The [repair and writing study](eval/agent/tool-guide/README.md) uses a different protocol.
+
+- **Shorter replies.** First and final passes held. Even free output would save only 11.24% for Codex and 14.68% for Claude Code if inputs, calls and correct results stayed fixed. [See the calculation](eval/agent/ceiling/README.md#why-output-alone-cannot-reach-30-on-these-calls).
+- **Bilingual instructions.** The application knew the locale and task in advance. Each client lost two final passes when wrong labels passed the format check and prevented a retry. Codex classification saved 31.42% when pooled, but only 28.01% in the first round. [The note stays off](eval/agent/gloss/README.md#where-the-note-failed).
+
+### Next measurement priorities
+
+1. Measure whether stable project context reduces fresh input charges without removing rules, tool results or evidence the agent needs.
+2. Test how to catch wrong but well-formed answers using independent source evidence. Count the extra checks and any fallback work. Use new multilingual cases.
+3. Retest promising changes on held-out repairs with executable tests and open-ended work with blinded review before making broader claims.
+
 ## Work in order
 
 1. **Measure a baseline.** Freeze representative held-out tasks, pass criteria, run counts and expected reuse volume. Include code fixes with executable tests, extraction and classification with exact answers, and open-ended requests with a review rubric. Keep these cases separate from prompt tuning.
