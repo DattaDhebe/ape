@@ -1,0 +1,13 @@
+{
+  "original": "389671d50b366b77182dafce17520c80d77554b966bff68182fa8db3a66602fa",
+  "design": "Retrospective delivery replay. Include all four baseline blocks of the fixed-format study. No new inference, retries, changes to the request or model. Setup and local checks have zero provider charges at 200 uses. Retain measured tokens, illustrative discounted and full rates and all failures.",
+  "eligibility": "Use the original application contracts for every language. Only a complete response may yield one literal. Strip at most one simple Markdown wrapper. No substring matching or prose. The expected value is available only to the grader. Check 42 independent synthetic label controls separately.",
+  "report": "For each client, workload, language and round, identify newly accepted wrong values separately from plain wrong values. Report exact first and final passes, costs and savings per exact success. A zero count leaves that price and the comparison undefined. No automatic changes to agent setup from a replay.",
+  "sources": {
+    "replay.mjs": "4e7b531fc9c5a69e62d204a200f6edb0f854973f5e4d9bcdddf32ea34672f19f",
+    "controls.json": "f7d77c6967541f4363f1c5187e197126d64aaa97672bb5137b23c2fb999afe12",
+    "../../../profiles/accept-literal.mjs": "bdf7baab41d7b592cff52cc89a4d818ee52cec4df94614a9af0c5b02abdf48cc",
+    "../constrained/evidence.json": "d14d96008d627970f29bb0a509a3d55b833b44d9fe2adbc5b97fde3a3929584c",
+    "../constrained/report.mjs": "bf04bb41d71bc8e40e2de35351131096548a2708f083f339bfb766285de088bc"
+  }
+}
