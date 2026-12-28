@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Which document should the agent use? · APE</title>
+  <meta name="description" content="Compare two local rules for choosing a project document. Inspect missed files and a false positive across independent English, Spanish and French examples.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/source-check.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which document should the agent use?">
+  <meta property="og:description" content="Inspect two independent tests of how a local rule chooses a project file or leaves it alone.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/source-check.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="source-check.css">
+  <script src="source-check-data.js" defer></script>
+  <script src="source-check.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="tool-guide.html#codex-combined">Tool guide results</a>
+    <a href="#examples">Examples</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/reading">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Which document should the agent use?</h1>
+  <p class="lead">An email attachment and a project file can share a name. Can a local rule tell when to select the project file using just the request and a list of filenames?</p>
+  <p id="note"><strong>Neither rule qualified for a model trial.</strong> Both missed most required files. The second also picked a project file when the request referred to an attachment. These tests measured file selection without running a model.</p>
+  <p id="missing">The interactive comparison needs JavaScript and the local examples. See the <a href="#method">method and results</a> below.</p>
+  <section id="results" class="panel" aria-labelledby="results-title" hidden>
+    <div class="bar">
+      <h2 id="results-title">Two independent tests</h2>
+      <label>Language for tables and examples
+        <select id="language">
+          <option value="">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+    </div>
+    <p>Each set has 54 different synthetic requests. Compare the two rules within a table. The source phrase rule appears in both tables because it served as the starting point for the second test.</p>
+    <div id="metrics"></div>
+    <p>Correct, missed and wrong choices count against requests that needed one document. Extra choices count against requests that needed none.</p>
+  </section>
+  <section id="examples" class="panel" aria-labelledby="examples-title" hidden>
+    <div class="bar">
+      <h2 id="examples-title">Inspect a request</h2>
+      <button id="reset" type="button">Reset all filters</button>
+    </div>
+    <div id="filters">
+      <label>Test set
+        <select id="screen">
+          <option value="reading">2 · Requested answer</option>
+          <option value="approved">1 · Source phrase</option>
+        </select>
+      </label>
+      <label>New rule’s choice
+        <select id="result">
+          <option value="">All outcomes</option>
+          <option value="correct">Correct file</option>
+          <option value="missed">Missed file</option>
+          <option value="wrong">Wrong file</option>
+          <option value="extra">Extra file</option>
+          <option value="none">Correctly chose no file</option>
+        </select>
+      </label>
+      <label>Request type
+        <select id="group">
+          <option value="">All types</option>
+          <option value="document">Needs a document</option>
+          <option value="control">Negative control</option>
+          <option value="inline">Inline data</option>
+          <option value="repair">Code repair</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar" id="setup-row">
+      <p id="matched" role="status" aria-atomic="true"></p>
+      <div class="bar">
+        <button id="previous" type="button">← Previous</button>
+        <button id="next" type="button">Next →</button>
+      </div>
+    </div>
+    <div id="cases">
+      <blockquote id="request"></blockquote>
+      <dl id="choices"></dl>
+      <p id="attachment" hidden>The French request asks about a file attached to Luc’s email. Choosing a local project file with the same name is a false positive.</p>
+    </div>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">What would qualify a rule for a model trial?</h2>
+    <p>Each rule had to pick the exact path for at least six of nine document requests on its full set. It needed at least one correct choice in each language and in each task type (extraction, classification and writing). A single wrong path or extra selection disqualified it.</p>
+    <p>Each set also included 36 negative controls, six code repairs and three requests with the data supplied inline. For these 45 requests, the rule should select no whole project document. The selectors never opened files.</p>
+    <div class="methods">
+      <div>
+        <h3>Set 1 · Source phrase</h3>
+        <p>This rule looked for words linking the task to a filename. It found <strong>2 of 9</strong> required files, both in French. It missed all three files needed for classification and made no extra selections.</p>
+        <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/approved">Inspect the first test ↗</a></p>
+      </div>
+      <div>
+        <h3>Set 2 · Requested answer</h3>
+        <p>This rule also checked the kind of answer requested and looked for conflicting instructions. It found <strong>3 of 9</strong> required files, one per language. It missed all three files needed for writing and selected one extra file.</p>
+        <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/reading">Inspect the second test ↗</a></p>
+      </div>
+    </div>
+    <p>Both tests used fixed requests and criteria. They provide no evidence about task success or cost savings. See the <a href="tool-guide.html#codex-combined">separate tool guide trial</a> for measured agent results.</p>
+  </section>
+</main>
+</body>
+</html>
