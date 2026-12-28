@@ -135,3 +135,21 @@ test('any interrupted setup prevents a full-trial endorsement of a comparison th
   if (gaps.some(r => r.arm !== 'optimized')) assert.equal(guide, false);
   if (gaps.length) assert.equal(release, false);
 });
+
+test('README shows both clients and retains lower bounds on interrupted totals', async () => {
+  const text = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const section = text.split('### Does naming project tools help?')[1].split('### ')[0];
+  for (const [agent, name] of Object.entries(clients)) {
+    const { before, after, savings, inconclusive } = published({ agent });
+    const pair = fn => [before, after].map(fn).join(' → ');
+    const total = (r, n) => (r.unknown ? '≥' : '') + n;
+    const change = inconclusive ? 'Inconclusive' :
+      (Math.abs(savings) * 100).toFixed(1) + (savings > 0 ? '% lower' : '% higher');
+    const line = [name, pair(r => r.first + '/' + r.attempts), pair(r => total(r, r.tokens.toLocaleString('en-US'))),
+      pair(r => total(r, '$' + r.knownCost.toFixed(7))),
+      pair(r => r.costPerSuccess === null ? 'Undefined' : '$' + r.costPerSuccess.toFixed(6)), '**' + change + '**'];
+    assert.ok(section.includes(line.join(' | ')));
+    assert.ok(section.includes('tool-guide.html#' + agent + '-combined'));
+    assert.ok(section.includes(name + ' passed ' + after.documentPasses + ' of ' + after.needsSource));
+  }
+});

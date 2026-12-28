@@ -83,9 +83,24 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
-**Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional.
+In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Does naming project tools help?
+
+In [180 new sessions](eval/agent/tool-guide/README.md) we added four lines to the project rules naming the tools for reading files, saving changes and running tests. The table compares the original project with **the tool guide and shorter test reports**. Both clients used local Qwen3 4B Instruct. Prices are estimates.
+
+| Original → tool guide + reporter | First passes | Tokens | Estimated USD | Cost per success | Change per success |
+|---|---:|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 7/30 → 10/30 | 517,899 → 645,832 | $0.1168215 → $0.1524397 | $0.016689 → $0.015244 | **8.7% lower** |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 12/30 → 13/30 | ≥263,109 → 313,615 | ≥$0.1425504 → $0.1779022 | Undefined → $0.013685 | **Inconclusive** |
+
+**The tool guide stays off.** Codex used 24.7% more tokens. Its estimated cost per success rose 9.6% in round one and fell 25.9% in round two. Each client lost one previously passing task. An interrupted Claude Code baseline makes its original totals lower bounds (≥). Neither setup established the 30% target.
+
+With the combined setup both clients passed all six self-contained requests. When a document was required, Codex passed 0 of 12 and Claude Code passed 2 of 12.
+
+[Compare Codex](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined) · [Compare Claude Code](https://dattadhebe.github.io/ape/reporter/tool-guide.html#claude-combined) · [Tool guide alone](https://dattadhebe.github.io/ape/reporter/tool-guide.html) · [Results by workload and language](eval/agent/tool-guide/results.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/tool-guide.csv)
 
 ### Can a reminder after an edit cut costs?
 

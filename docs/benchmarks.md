@@ -17,6 +17,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[Does naming tools in project rules help?](../eval/agent/tool-guide/README.md) With the guide and reporter, Codex went from 7 to 10 correct deliveries in 30 attempts and Claude Code from 12 to 13. Codex used 24.7% more tokens and cost an estimated 8.7% less per success. Missing usage rules out a Claude Code savings estimate. [Compare accuracy, document use and cost by round](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined).
+
 [Should the agent start?](../eval/reporter/regression/launch.md) Requiring a failure in two focused tests blocked six of 12 necessary repairs in a fixed replay. Testing all five public cases first blocked one. [Explore the launch decisions](https://dattadhebe.github.io/ape/reporter/proof.html#launch). In a separate [multilingual document check](../eval/agent/documents/README.md), the selector missed nine of nine required sources. Neither experiment used a model or established savings.
 
 [Does an automatic reminder after an edit help?](../eval/agent/after-edit/README.md) With the reminder and shorter reports, Codex used 5.9% fewer tokens but lost five passes in 30 attempts. Claude Code used 6.2% fewer tokens and gained two passes. Its estimated cost per success improved in only one round. [Explore all three setups](https://dattadhebe.github.io/ape/reporter/after-edit.html).

@@ -10,6 +10,12 @@
 
 [Selecting an approved document](documents/README.md) missed all nine requests that needed a file. The other 45 requests stayed intact. Separate scripted probes verified delivery in both clients. Neither check establishes a model cost saving.
 
+## Naming the project tools
+
+In [180 sessions with a four-line tool guide](tool-guide/README.md), Codex passed 7 of 30 original requests and 10 with the guide and reporter. Its estimated price per success fell 8.7% while total tokens rose 24.7%. Claude Code passed 12 and 13. A missing original usage record prevents a cost comparison. Each client lost one previous pass. [Compare source use, verified repairs and cost](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined).
+
+In a [separate scripted check](tool-guide/hook-delivery.md), both clients exited normally when a submission hook stopped the request. None of eight stops delivered the exact JSON answer.
+
 ## Verification after a source edit
 
 In [180 new sessions](after-edit/README.md) with identical opening instructions, a reminder alone raised cost per success in both clients. With the reminder and reporter, Claude Code improved from 6 to 8 of 30 passes and Codex fell from 10 to 5. Estimated cost per success fell 29.0% in Claude Code and rose 83.2% in Codex. Neither configuration qualified. [Compare setups and rounds](https://dattadhebe.github.io/ape/reporter/after-edit.html).
