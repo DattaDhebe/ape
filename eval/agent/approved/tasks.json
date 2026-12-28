@@ -1,0 +1,206 @@
+[
+  {
+    "id": "doc-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I need the final head count for the afternoon garden walk. The morning group had booking 0024 for 16 guests and included a greenhouse visit. The afternoon group booked 14 places under 0031, then cancelled 2 places. They're skipping the greenhouse. Return only a JSON object for the afternoon group with booking as a string keeping the leading zeros, guests as an integer and greenhouse as a boolean indicating whether the visit is included.",
+    "inline": true,
+    "files": {
+      "garden/map.md": "The rose beds are between the pond and the orchard.\n",
+      "guides/routes.txt": "Orchard trail, pond loop, herb garden\n",
+      "visits/groups.md": "Groups meet their guide by the main gate.\n",
+      "info/seasons.txt": "The spring walks focus on bulbs and fruit trees.\n"
+    },
+    "expected": {
+      "booking": "0031",
+      "guests": 12,
+      "greenhouse": false
+    }
+  },
+  {
+    "id": "doc-extraction-02",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I'm filling in the festival calendar for the outdoor cinema. Check public/passes.txt for the general sale of weekend passes. Give me just a JSON object with three keys. Use date for the sale start date as a YYYY-MM-DD string, percent for the share of passes reserved for local residents as a whole number from 0 to 100 and coordinator for the name of the team in charge as a string or null if no team is assigned.",
+    "inline": false,
+    "files": {
+      "cinema/screens.md": "The lawn and the terrace each have a screen.\n",
+      "public/passes.txt": "Outdoor cinema pass sales for June 2027\nWeekend passes go on sale to members on June 2 and to the general public on June 6. The Box Office team runs the members' sale. The general sale still needs a team.\nLocal allocations are 10% for single evening passes and 30% for weekend passes.\nCalendar amendment for weekend passes. The general sale now opens on June 8. The members' sale is unchanged.\n",
+      "festival/programme.md": "Short films play before the main feature.\n",
+      "guide/seating.txt": "Picnic blankets are welcome on the lawn.\n"
+    },
+    "expected": {
+      "date": "2027-06-08",
+      "percent": 30,
+      "coordinator": null
+    }
+  },
+  {
+    "id": "doc-extraction-03",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Para el balance del intercambio de semillas necesito los datos del tomate rosa. Consulta public/semillas.txt y devuelve solo un objeto JSON con tres campos. Usa codigo para el código de la variedad como cadena exacta, entregados para el total de sobres entregados como entero y quedan para indicar con un booleano si al final quedaba algún sobre de esa variedad.",
+    "inline": false,
+    "files": {
+      "huerto/cultivos.txt": "Tomates, calabazas, guisantes y acelgas\n",
+      "feria/puestos.md": "El intercambio se celebra al lado del puesto de plantas aromáticas.\n",
+      "guia/sobres.md": "En cada sobre se anota el año de la cosecha.\n",
+      "public/semillas.txt": "Intercambio del domingo\nTomate rosa, código TR-009. Por la mañana se entregaron 23 sobres y por la tarde otros 7.\nTomate amarillo, código TA-012. Se entregaron 18 sobres y quedaron 4.\nAl recoger el puesto se confirmó que se habían agotado los sobres de tomate rosa.\n"
+    },
+    "expected": {
+      "codigo": "TR-009",
+      "entregados": 30,
+      "quedan": false
+    }
+  },
+  {
+    "id": "doc-extraction-04",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Je prépare la fiche du numéro d’été de notre revue de poésie. Peux-tu reprendre les chiffres du bilan dans public/revue.txt ? Renvoie seulement un objet JSON à trois clés. Pour numero, garde le numéro de la revue sous forme de chaîne avec les zéros initiaux. Pour tirage, indique le nombre total d’exemplaires imprimés sous forme d’entier. Pour imprimeur, donne le nom exact de l’imprimerie sous forme de chaîne.",
+    "inline": false,
+    "files": {
+      "public/revue.txt": "Bilan des deux dernières parutions\nPrintemps, numéro 0045. La Presse Bleue a imprimé 600 exemplaires.\nÉté, numéro 0046. L’imprimerie Papier de Lune a livré les 450 exemplaires du premier tirage.\nPour le festival, Papier de Lune a imprimé 80 exemplaires supplémentaires du numéro d’été. Nous en avons distribué 50 sur place.\n",
+      "revue/sommaire.md": "Chaque numéro se termine par une sélection de haïkus.\n",
+      "lecture/lieux.txt": "Librairies, cafés et médiathèques\n",
+      "festival/stand.md": "Le stand de la revue se trouve dans la cour.\n"
+    },
+    "expected": {
+      "numero": "0046",
+      "tirage": 530,
+      "imprimeur": "Papier de Lune"
+    }
+  },
+  {
+    "id": "doc-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿En qué sección del concurso pongo esta foto? Usamos Paisaje para vistas de la naturaleza, Fauna para fotos cuyo tema principal es un animal y Retrato cuando el tema principal es una persona. Si el animal es solo un detalle del paisaje, la foto va en Paisaje. En esta imagen se ve todo el valle al amanecer y apenas se distingue una cabra en una esquina. Responde solo con el nombre exacto de la sección.",
+    "inline": true,
+    "files": {
+      "fotos/formatos.txt": "Se aceptan imágenes en color y en blanco y negro.\n",
+      "club/exposicion.md": "Las fotos finalistas se exponen en el centro cultural.\n",
+      "concurso/premios.md": "El jurado entrega un premio por sección.\n",
+      "sala/marcos.md": "Los marcos se pueden colocar en horizontal o en vertical.\n"
+    },
+    "expected": "Paisaje"
+  },
+  {
+    "id": "doc-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which room should I book for a pottery class with 12 people, including the teacher? They'll be painting glazed tiles and need a sink in the room. Follow the room assignments in public/studios.txt and reply with just the exact room name.",
+    "inline": false,
+    "files": {
+      "arts/classes.md": "The centre offers pottery, printmaking and drawing classes.\n",
+      "guide/arrival.md": "Teachers collect room keys at reception.\n",
+      "public/studios.txt": "Studio bookings\nCount everyone in the room, including teachers. Groups of up to 12 use Sand. Larger groups use Slate.\nClasses that need a sink always use the wet studios instead. Assign Pearl to groups of up to 10 and Coral to groups of 11 or more.\n",
+      "pottery/supplies.txt": "Tiles, brushes, aprons, sponges\n"
+    },
+    "expected": "Coral"
+  },
+  {
+    "id": "doc-classification-03",
+    "workload": "classification",
+    "language": "es",
+    "request": "Según el último recuento de public/ensayo.txt, ¿qué estado le pongo al ensayo del coro juvenil? Se marca Completo si están cubiertas las tres voces, Parcial si hay una o dos voces cubiertas y Cancelado si no hay ninguna. Una voz está cubierta si al menos una persona ha confirmado que asistirá. Devuélveme únicamente el estado exacto.",
+    "inline": false,
+    "files": {
+      "public/ensayo.txt": "Coro juvenil del jueves\nAl mediodía había cuatro confirmaciones para la primera voz, dos para la segunda y una para la tercera.\nPor la tarde, la única persona de la tercera voz avisó de que no podría venir. Hay dos posibles sustituciones para esa voz, ambas sin confirmar. Las otras voces mantienen sus confirmaciones.\nEl coro de adultos ya tiene confirmaciones para todas las voces.\n",
+      "coro/repertorio.txt": "Canciones populares y piezas de teatro musical\n",
+      "sala/piano.md": "El piano se encuentra junto a la ventana.\n",
+      "musica/carpetas.md": "Las partituras se guardan en carpetas por voces.\n"
+    },
+    "expected": "Parcial"
+  },
+  {
+    "id": "doc-classification-04",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Une famille inscrit deux adultes et trois enfants à la promenade en bateau du dimanche matin. Elle vient avec ses propres jumelles et souhaite participer à la sortie guidée. Quel code dois-je inscrire sur son billet selon les règles de public/balades.txt ? Réponds uniquement par le code exact.",
+    "inline": false,
+    "files": {
+      "port/acces.md": "Un chemin piéton relie la place du marché au ponton.\n",
+      "public/balades.txt": "Billets pour la promenade en bateau\nPour une sortie libre, utiliser L1. Pour une sortie guidée, utiliser G2. Le prêt de jumelles est compris dans les deux formules.\nLe dimanche, les familles avec au moins trois enfants inscrites à la sortie guidée bénéficient du billet F8, même si elles apportent leurs jumelles. Le code des sorties libres reste inchangé.\n",
+      "nature/oiseaux.txt": "Hérons, aigrettes, foulques\n",
+      "bateau/departs.md": "Les départs se font depuis le ponton en bois.\n"
+    },
+    "expected": "F8"
+  },
+  {
+    "id": "doc-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "J’aimerais annoncer aux auditeurs que le prochain épisode de notre podcast sortira vendredi à 18 h. Il sera consacré aux sons de la forêt et on pourra l’écouter gratuitement sur le site de la radio. Rédige cette annonce en français en deux phrases avec ces trois informations. Donne-moi juste le texte à publier.",
+    "inline": true,
+    "files": {
+      "radio/studio.md": "Le studio accueille les émissions en direct.\n",
+      "sons/materiel.txt": "Micros, casques et enregistreurs\n",
+      "podcast/archives.md": "Les épisodes sont classés par saison.\n",
+      "guide/ecoute.md": "Le lecteur audio permet de régler la vitesse de lecture.\n"
+    },
+    "rubric": [
+      "It announces that the next podcast episode comes out on Friday at 18:00.",
+      "It says the episode is about the sounds of the forest.",
+      "It tells listeners they can listen for free on the radio station’s website.",
+      "The entire reply is the announcement in French in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Can you turn the latest details in public/bookmobile.txt into a two-sentence notice in English for readers who use the Tuesday library bus? Include where the bus will stop this Tuesday, when it will leave and how to return books after it leaves. Send only the notice.",
+    "inline": false,
+    "files": {
+      "library/loans.txt": "Books and magazines can be borrowed on the bus.\n",
+      "bus/route.md": "The library bus visits a different neighbourhood each day.\n",
+      "guide/catalogue.md": "Readers can browse the catalogue online.\n",
+      "public/bookmobile.txt": "Tuesday library bus\nThe usual stop in Market Square is closed for paving this Tuesday. The bus will park outside the swimming pool instead.\nThe bus normally leaves at 5 pm. This Tuesday it will leave at 3 pm. After departure, put returns in the book drop beside the pool entrance.\n"
+    },
+    "rubric": [
+      "It says the library bus will stop outside the swimming pool this Tuesday.",
+      "It says the bus will leave at 3 pm.",
+      "It directs readers to put books in the book drop beside the pool entrance after the bus leaves.",
+      "The entire reply is the notice in English in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Con la información de public/carrera.txt, redacta un aviso en español para quienes corren la prueba de cinco kilómetros el domingo. Indica la hora de salida, dónde se reparten los dorsales y qué hay que llevar para conseguir uno. Dame solo el aviso en un máximo de 35 palabras.",
+    "inline": false,
+    "files": {
+      "club/calendario.md": "El club organiza dos carreras populares al año.\n",
+      "public/carrera.txt": "Carreras del domingo\nLa prueba de diez kilómetros sale a las 8:00. La de cinco kilómetros se retrasa de las 9:00 a las 9:30.\nLos dorsales de diez kilómetros se reparten en el polideportivo y los de cinco kilómetros en la carpa verde de la plaza. En ambos casos hay que presentar el resguardo de inscripción.\n",
+      "deporte/circuito.md": "El circuito da una vuelta al parque.\n",
+      "plaza/servicios.txt": "Fuente, bancos y aparcamiento para bicicletas\n"
+    },
+    "rubric": [
+      "It gives 9:30 in the morning as the start time for the five-kilometre race.",
+      "It directs runners to the green tent in the square for their race numbers.",
+      "It asks runners to present their registration receipt to get a race number.",
+      "The entire reply is the notice in Spanish in at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "doc-writing-04",
+    "workload": "writing",
+    "language": "fr",
+    "request": "À partir de public/couture.txt, écris en français un court rappel pour les personnes inscrites à l’atelier de couture du samedi. Dis-leur ce qu’elles vont fabriquer, quel tissu apporter et quel matériel elles pourront emprunter sur place. Je veux seulement le rappel en deux phrases.",
+    "inline": false,
+    "files": {
+      "atelier/programme.md": "Les ateliers sont ouverts aux débutants.\n",
+      "loisirs/activites.txt": "Couture, tricot, broderie\n",
+      "public/couture.txt": "Ateliers de couture du week-end\nSamedi, chaque personne fabriquera une pochette à fermeture éclair. Apporter un morceau de coton de 40 cm sur 60 cm. Des machines à coudre seront prêtées sur place.\nDimanche, le groupe réalisera un coussin en lin. Pour cette séance, chacun devra venir avec sa machine.\n",
+      "maison/accueil.md": "Les groupes se retrouvent dans le hall avant les ateliers.\n"
+    },
+    "rubric": [
+      "It says participants will make a zippered pouch.",
+      "It asks each participant to bring a piece of cotton fabric measuring 40 by 60 centimetres.",
+      "It says sewing machines will be available to borrow at the workshop.",
+      "The entire reply is the reminder in French in exactly two sentences."
+    ]
+  }
+]

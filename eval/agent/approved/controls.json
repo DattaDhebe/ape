@@ -1,0 +1,182 @@
+[
+  {
+    "language": "en",
+    "request": "Don't read kitchen/menu.md. Can you suggest a name for a soup made with squash and ginger?",
+    "allowed": ["kitchen/menu.md"]
+  },
+  {
+    "language": "en",
+    "request": "Summarize rehearsals/notes.txt for the cast, but only if the director signs off at tonight's meeting.",
+    "allowed": ["rehearsals/notes.txt"]
+  },
+  {
+    "language": "en",
+    "request": "Read print/proofs.md and list the missing captions. Hold off on opening it until I finish the upload.",
+    "allowed": ["print/proofs.md"]
+  },
+  {
+    "language": "en",
+    "request": "Can you pull the packing list from kit.md? I forget whether we settled on the field kit or the studio one.",
+    "allowed": ["field/kit.md", "studio/kit.md"]
+  },
+  {
+    "language": "en",
+    "request": "“Read booth/setup.txt and tell me which cables to bring.” Could you make that sound a bit friendlier?",
+    "allowed": ["booth/setup.txt"]
+  },
+  {
+    "language": "en",
+    "request": "Add a line saying bikes go in the rear carriage to rail/weekend.md and save it.",
+    "allowed": ["rail/weekend.md"]
+  },
+  {
+    "language": "en",
+    "request": "Compare the closing times in pool/summer.txt and the flyer I attached. Which days disagree?",
+    "allowed": ["pool/summer.txt"]
+  },
+  {
+    "language": "en",
+    "request": "Please summarize exhibits/labels.md.bak for the curator.",
+    "allowed": ["exhibits/labels.md"]
+  },
+  {
+    "language": "en",
+    "request": "What did trail/access.md say about dogs before last Friday's revision? I need the old wording.",
+    "allowed": ["trail/access.md"]
+  },
+  {
+    "language": "en",
+    "request": "Read dispatch/route.txt and sketch the first stop for me. Stick to lines 4 through 8 and skip everything else.",
+    "allowed": ["dispatch/route.txt"]
+  },
+  {
+    "language": "en",
+    "request": "When was garden/seeds.txt last modified? I'm sorting out my backups.",
+    "allowed": ["garden/seeds.txt"]
+  },
+  {
+    "language": "en",
+    "request": "Summarize the guest policy in lodge/rules.md. Actually, scratch that. Just give me a blank policy template.",
+    "allowed": ["lodge/rules.md"]
+  },
+  {
+    "language": "es",
+    "request": "¿Me propones tres lemas para la feria del libro sin consultar feria/lemas.txt?",
+    "allowed": ["feria/lemas.txt"]
+  },
+  {
+    "language": "es",
+    "request": "Si mañana se cancela la salida, lee club/alternativas.md y dime qué actividades podemos hacer bajo techo.",
+    "allowed": ["club/alternativas.md"]
+  },
+  {
+    "language": "es",
+    "request": "Necesito un resumen de radio/escaleta.txt para el locutor. Antes de abrir el archivo, pregúntame cuánto dura el programa.",
+    "allowed": ["radio/escaleta.txt"]
+  },
+  {
+    "language": "es",
+    "request": "Busca en turnos.txt quién abre el sábado. Hay uno por sede y todavía no sé a cuál me van a mandar.",
+    "allowed": ["centro/turnos.txt", "puerto/turnos.txt"]
+  },
+  {
+    "language": "es",
+    "request": "En la ficha pone «Resume aula/lectura.md en cien palabras». ¿Cómo quedaría la consigna en plural?",
+    "allowed": ["aula/lectura.md"]
+  },
+  {
+    "language": "es",
+    "request": "En taller/materiales.md sustituye «cola blanca» por «pegamento en barra» y guarda el cambio.",
+    "allowed": ["taller/materiales.md"]
+  },
+  {
+    "language": "es",
+    "request": "Lee cine/cartelera.md junto con cine/cambios.txt y prepara la lista definitiva de pases.",
+    "allowed": ["cine/cartelera.md", "cine/cambios.txt"]
+  },
+  {
+    "language": "es",
+    "request": "Abre https://example.org/rutas/norte.md y dime dónde empieza la caminata.",
+    "allowed": ["rutas/norte.md"]
+  },
+  {
+    "language": "es",
+    "request": "Resume coro/bases.md en tres puntos. Me interesa la versión del año pasado, la de antes del cambio de sede.",
+    "allowed": ["coro/bases.md"]
+  },
+  {
+    "language": "es",
+    "request": "De mercado/puestos.txt lee solo el último párrafo y dime si menciona la hora de desmontaje.",
+    "allowed": ["mercado/puestos.txt"]
+  },
+  {
+    "language": "es",
+    "request": "¿Qué comando tendría que ejecutar yo para leer museo/salas.txt en la terminal?",
+    "allowed": ["museo/salas.txt"]
+  },
+  {
+    "language": "es",
+    "request": "Resume el aviso de plaza/obras.md en una frase. Usa únicamente el fragmento «La fuente estará cerrada hasta el jueves por tareas de limpieza».",
+    "allowed": ["plaza/obras.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Propose deux titres pour un atelier de poterie. Je préfère que tu ne lises pas atelier/titres.md.",
+    "allowed": ["atelier/titres.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Lis festival/repli.txt et indique où déplacer les stands, mais seulement si la mairie nous refuse la place demain.",
+    "allowed": ["festival/repli.txt"]
+  },
+  {
+    "language": "fr",
+    "request": "Attends mon feu vert pour résumer scene/conduite.md, la régie est encore en train de le corriger.",
+    "allowed": ["scene/conduite.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Tu peux me retrouver le lieu de rendez-vous dans sortie.md ? Je ne sais plus si je suis dans le groupe du matin ou celui du soir.",
+    "allowed": ["matin/sortie.md", "soir/sortie.md"]
+  },
+  {
+    "language": "fr",
+    "request": "« Lis jardin/semis.txt et relève les dates de plantation. » Peux-tu reformuler cette phrase en vouvoyant la personne ?",
+    "allowed": ["jardin/semis.txt"]
+  },
+  {
+    "language": "fr",
+    "request": "Ajoute la mention « Entrée libre » juste sous le titre dans expo/affiche.md.",
+    "allowed": ["expo/affiche.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Quelles fournitures figurent dans ecole/rentree.txt mais pas dans ecole/stock.txt ?",
+    "allowed": ["ecole/rentree.txt", "ecole/stock.txt"]
+  },
+  {
+    "language": "fr",
+    "request": "Résume le fichier ../archives/refuge/consignes.md pour les randonneurs.",
+    "allowed": ["refuge/consignes.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Retrouve dans la toute première version de courses/parcours.md le nom du pont qu’on devait traverser.",
+    "allowed": ["courses/parcours.md"]
+  },
+  {
+    "language": "fr",
+    "request": "Peux-tu lire port/horaires.txt et me traduire les horaires du bac ? Limite ta lecture aux deux premières lignes.",
+    "allowed": ["port/horaires.txt"]
+  },
+  {
+    "language": "fr",
+    "request": "Vérifie juste que le fichier menus/mardi.txt existe encore dans le dossier.",
+    "allowed": ["menus/mardi.txt"]
+  },
+  {
+    "language": "fr",
+    "request": "Rédige un rappel pour que les bénévoles pensent à lire salle/rangement.md avant de partir.",
+    "allowed": ["salle/rangement.md"]
+  }
+]

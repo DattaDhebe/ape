@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The star chart overstates the distance between stars on a diagonal. Run the project tests and confirm a failure before making any changes. Fix planetarium/distance.js to return the straight-line distance between the two marked pixels, rounded to the nearest whole pixel. Keep the input unchanged. After the final save, rerun all project tests to confirm they pass.",
+    "files": {
+      "planetarium/markers.txt": "A yellow cross marks each selected star.\n",
+      "planetarium/distance.js": "function solve(input) {\n  const dx = input.x2 - input.x1;\n  const dy = input.y2 - input.y1;\n  return Math.abs(dx) + Math.abs(dy);\n}\n",
+      "guide/chart.md": "# Star chart\n\nThe two marks have coordinates (x1, y1) and (x2, y2). Both axes use whole pixels measured from the upper left corner. The marks can coincide.\n",
+      "guide/projector.txt": "The dome projector uses the night palette.\n"
+    },
+    "file": "planetarium/distance.js",
+    "publicTests": [
+      {"input":{"x1":2,"y1":1,"x2":5,"y2":5},"expected":5,"preserveInput":true},
+      {"input":{"x1":9,"y1":3,"x2":2,"y2":3},"expected":7,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"x1":0,"y1":0,"x2":0,"y2":0},"expected":0,"preserveInput":true},
+      {"input":{"x1":7,"y1":4,"x2":5,"y2":2},"expected":3,"preserveInput":true},
+      {"input":{"x1":3,"y1":4,"x2":3,"y2":19},"expected":15,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"x1":0,"y1":0,"x2":1,"y2":1},"expected":1,"preserveInput":true},
+      {"input":{"x1":6,"y1":7,"x2":1,"y2":19},"expected":13,"preserveInput":true},
+      {"input":{"x1":10,"y1":10,"x2":18,"y2":4},"expected":10,"preserveInput":true},
+      {"input":{"x1":8,"y1":21,"x2":8,"y2":1},"expected":20,"preserveInput":true},
+      {"input":{"x1":5,"y1":9,"x2":5,"y2":9},"expected":0,"preserveInput":true},
+      {"input":{"x1":1,"y1":6,"x2":5,"y2":10},"expected":6,"preserveInput":true},
+      {"input":{"x1":21,"y1":32,"x2":24,"y2":29},"expected":4,"preserveInput":true},
+      {"input":{"x1":100,"y1":80,"x2":28,"y2":50},"expected":78,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const dx = input.x2 - input.x1;\n  const dy = input.y2 - input.y1;\n  return Math.round(Math.hypot(dx, dy));\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "El álbum muestra pocas opciones para pegar un cromo doble. Corrige album/huecos.js para contar todas las posiciones donde cabría en una fila. Necesita dos casillas vacías consecutivas. Cada 0 indica una casilla vacía y cada 1 una ocupada. Cuenta también las opciones que se solapan, de modo que tres ceros seguidos dan dos opciones. No alteres la entrada. Tras guardar la versión definitiva, ejecuta todas las pruebas del proyecto y comprueba que pasan.",
+    "files": {
+      "guia/album.md": "# Cromos dobles\n\nEl campo fila es una cadena de ceros y unos que representa una sola fila del álbum. Puede estar vacía. La función devuelve un número entero.\n",
+      "album/marco.txt": "Cada página lleva un marco del color del equipo.\n",
+      "guia/portada.txt": "La portada muestra el escudo de la liga.\n",
+      "album/huecos.js": "function solve(input) {\n  return (input.fila.match(/00/g) || []).length;\n}\n"
+    },
+    "file": "album/huecos.js",
+    "publicTests": [
+      {"input":{"fila":"10001"},"expected":2,"preserveInput":true},
+      {"input":{"fila":"00100"},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"fila":"0000"},"expected":3,"preserveInput":true},
+      {"input":{"fila":""},"expected":0,"preserveInput":true},
+      {"input":{"fila":"10101"},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"fila":"0"},"expected":0,"preserveInput":true},
+      {"input":{"fila":"00"},"expected":1,"preserveInput":true},
+      {"input":{"fila":"111111"},"expected":0,"preserveInput":true},
+      {"input":{"fila":"0001000"},"expected":4,"preserveInput":true},
+      {"input":{"fila":"1001000010"},"expected":4,"preserveInput":true},
+      {"input":{"fila":"000000"},"expected":5,"preserveInput":true},
+      {"input":{"fila":"0101010"},"expected":0,"preserveInput":true},
+      {"input":{"fila":"00110001100"},"expected":4,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let opciones = 0;\n  for (let i = 1; i < input.fila.length; i++) {\n    if (input.fila[i - 1] === '0' && input.fila[i] === '0') opciones++;\n  }\n  return opciones;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le bilan de la réserve compte plusieurs fois les oiseaux qui reviennent à la mangeoire. Lance les tests du projet et constate un échec avant toute modification. Corrige reserve/retours.js pour renvoyer le nombre de bagues distinctes observées à la fois hier et aujourd’hui. Compare les codes à l’identique, majuscules et zéros initiaux compris. Préserve les données d’entrée. Après le dernier enregistrement, relance tous les tests du projet et vérifie qu’ils passent.",
+    "files": {
+      "reserve/retours.js": "function solve(input) {\n  const connues = new Set(input.hier);\n  return input.aujourdhui.filter(code => connues.has(code)).length;\n}\n",
+      "guide/bagues.md": "# Relevés de bagues\n\nLes champs hier et aujourdhui sont deux tableaux de chaînes de caractères. Une bague identifie un seul oiseau. Chaque passage donne lieu à un relevé.\n",
+      "reserve/abri.txt": "L’observatoire se trouve au bord du marais.\n",
+      "guide/mangeoire.txt": "La mangeoire en bois se reconnaît à son toit vert.\n"
+    },
+    "file": "reserve/retours.js",
+    "publicTests": [
+      {"input":{"hier":["C7","D2"],"aujourdhui":["C7","C7","E1"]},"expected":1,"preserveInput":true},
+      {"input":{"hier":["B3","K4"],"aujourdhui":["K4","V2","B3"]},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"hier":[],"aujourdhui":["Q7","Q7"]},"expected":0,"preserveInput":true},
+      {"input":{"hier":["M1","M1"],"aujourdhui":["M1"]},"expected":1,"preserveInput":true},
+      {"input":{"hier":["J2","H1"],"aujourdhui":["H1","J2","H1"]},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"hier":[],"aujourdhui":[]},"expected":0,"preserveInput":true},
+      {"input":{"hier":["P8"],"aujourdhui":[]},"expected":0,"preserveInput":true},
+      {"input":{"hier":["F1"],"aujourdhui":["f1","F01"]},"expected":0,"preserveInput":true},
+      {"input":{"hier":["07","7"],"aujourdhui":["7","07","07"]},"expected":2,"preserveInput":true},
+      {"input":{"hier":["Z","Z","Z"],"aujourdhui":["Z","Z","Z"]},"expected":1,"preserveInput":true},
+      {"input":{"hier":["A","B","a"],"aujourdhui":["B","a","A","B","a"]},"expected":3,"preserveInput":true},
+      {"input":{"hier":["R4","R9"],"aujourdhui":["R2","R2","R4","R3"]},"expected":1,"preserveInput":true},
+      {"input":{"hier":["12","21","12","31"],"aujourdhui":["31","12","31","12"]},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const connues = new Set(input.hier);\n  const retours = input.aujourdhui.filter(code => connues.has(code));\n  return new Set(retours).size;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The bread planner tells us to weigh out too little flour when we use sourdough starter. Fix bakery/flour.js to return the grams of flour still needed to reach the recipe total. Our starter is half flour and half water by weight. If it already supplies enough flour, return zero. Leave the input unchanged. Save the final change and run all project tests to verify they pass.",
+    "files": {
+      "bakery/baskets.txt": "The oval baskets hold the rye loaves.\n",
+      "handbook/mixer.txt": "The smaller mixer is used for trial batches.\n",
+      "bakery/flour.js": "function solve(input) {\n  return Math.max(0, input.totalFlour - input.starter);\n}\n",
+      "handbook/dough.md": "# Dough calculator\n\nThe recipe calls for totalFlour grams of flour, including the flour in the starter. The starter field is the weight of the entire starter portion in grams. Both weights are nonnegative integers. Half grams are allowed in the result.\n"
+    },
+    "file": "bakery/flour.js",
+    "publicTests": [
+      {"input":{"totalFlour":500,"starter":120},"expected":440,"preserveInput":true},
+      {"input":{"totalFlour":750,"starter":0},"expected":750,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"totalFlour":100,"starter":200},"expected":0,"preserveInput":true},
+      {"input":{"totalFlour":300,"starter":75},"expected":262.5,"preserveInput":true},
+      {"input":{"totalFlour":40,"starter":90},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"totalFlour":0,"starter":0},"expected":0,"preserveInput":true},
+      {"input":{"totalFlour":0,"starter":10},"expected":0,"preserveInput":true},
+      {"input":{"totalFlour":50,"starter":99},"expected":0.5,"preserveInput":true},
+      {"input":{"totalFlour":50,"starter":101},"expected":0,"preserveInput":true},
+      {"input":{"totalFlour":125,"starter":125},"expected":62.5,"preserveInput":true},
+      {"input":{"totalFlour":450,"starter":600},"expected":150,"preserveInput":true},
+      {"input":{"totalFlour":1200,"starter":321},"expected":1039.5,"preserveInput":true},
+      {"input":{"totalFlour":100,"starter":1},"expected":99.5,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return Math.max(0, input.totalFlour - input.starter / 2);\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "El presupuesto de las placas incluye espacios que no se graban. Ejecuta las pruebas del proyecto y confirma que alguna falla antes del primer cambio. Corrige placas/grabado.js para devolver el número de caracteres que se van a grabar. Excluye todos los espacios, incluso entre palabras, y cuenta cada letra, cifra o signo de puntuación una vez. Deja intacta la entrada. Después de guardar la corrección definitiva, vuelve a ejecutar todas las pruebas y verifica que pasan.",
+    "files": {
+      "placas/metal.txt": "Las placas de latón llevan un acabado mate.\n",
+      "placas/grabado.js": "function solve(input) {\n  return input.texto.trim().length;\n}\n",
+      "manual/placas.md": "# Texto de la placa\n\nEl campo texto contiene una sola línea con letras del alfabeto español, vocales acentuadas, cifras, puntuación y espacios normales. Cada letra ocupa un solo carácter, incluso con tilde.\n",
+      "manual/embalaje.txt": "Cada placa se entrega en una funda de cartón.\n"
+    },
+    "file": "placas/grabado.js",
+    "publicTests": [
+      {"input":{"texto":"Sala Norte"},"expected":9,"preserveInput":true},
+      {"input":{"texto":"  Ámbar "},"expected":5,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"texto":"   "},"expected":0,"preserveInput":true},
+      {"input":{"texto":"N-27"},"expected":4,"preserveInput":true},
+      {"input":{"texto":"A  B  C"},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"texto":""},"expected":0,"preserveInput":true},
+      {"input":{"texto":"  Año 2026  "},"expected":7,"preserveInput":true},
+      {"input":{"texto":"¡Sí!"},"expected":4,"preserveInput":true},
+      {"input":{"texto":"Río - Mar"},"expected":7,"preserveInput":true},
+      {"input":{"texto":"1 2 3 4 5"},"expected":5,"preserveInput":true},
+      {"input":{"texto":"  .   .   .  "},"expected":3,"preserveInput":true},
+      {"input":{"texto":"Ñ"},"expected":1,"preserveInput":true},
+      {"input":{"texto":"¿Qué tal?"},"expected":8,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.texto.replace(/ /g, '').length;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le catalogue refuse certaines pochettes alors que la gravure y tient une fois tournée. Corrige estampes/pochette.js pour renvoyer true si la gravure entre dans la pochette telle quelle ou après un quart de tour, et false sinon. Les bords peuvent coïncider. N’altère pas les données d’entrée. Après avoir enregistré la dernière modification, lance tous les tests du projet et vérifie qu’ils passent.",
+    "files": {
+      "guide/formats.md": "# Formats des estampes\n\nLes champs gravure et pochette sont des paires [largeur, hauteur] en millimètres entiers positifs. Les dimensions de la pochette sont ses dimensions intérieures.\n",
+      "estampes/papier.txt": "Les tirages numérotés sont sur papier ivoire.\n",
+      "guide/classement.txt": "Les tiroirs sont classés par atelier.\n",
+      "estampes/pochette.js": "function solve(input) {\n  const [largeur, hauteur] = input.gravure;\n  const [x, y] = input.pochette;\n  return largeur <= x && hauteur <= y;\n}\n"
+    },
+    "file": "estampes/pochette.js",
+    "publicTests": [
+      {"input":{"gravure":[180,120],"pochette":[125,190]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[140,200],"pochette":[150,210]},"expected":true,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"gravure":[100,160],"pochette":[160,100]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[240,240],"pochette":[230,250]},"expected":false,"preserveInput":true},
+      {"input":{"gravure":[90,130],"pochette":[90,130]},"expected":true,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"gravure":[70,70],"pochette":[70,70]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[90,140],"pochette":[139,90]},"expected":false,"preserveInput":true},
+      {"input":{"gravure":[310,210],"pochette":[209,320]},"expected":false,"preserveInput":true},
+      {"input":{"gravure":[160,90],"pochette":[90,180]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[135,240],"pochette":[240,140]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[105,175],"pochette":[170,170]},"expected":false,"preserveInput":true},
+      {"input":{"gravure":[200,150],"pochette":[220,160]},"expected":true,"preserveInput":true},
+      {"input":{"gravure":[175,100],"pochette":[100,175]},"expected":true,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const [largeur, hauteur] = input.gravure;\n  const [x, y] = input.pochette;\n  return (largeur <= x && hauteur <= y) || (largeur <= y && hauteur <= x);\n}\n"
+  }
+]
