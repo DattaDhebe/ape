@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Does naming tools in project rules help? · APE</title>
+  <meta name="description" content="Compare source reads, verified repairs, first-pass accuracy, tokens and estimated cost per success in Codex and Claude Code with a project-specific tool guide.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/tool-guide.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/tool-guide/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does naming tools in project rules help?">
+  <meta property="og:description" content="Explore how often two coding agents read a required document, verified a fix and delivered the requested result.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/tool-guide.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="tool-guide.css">
+  <script src="tool-guide-data.js" defer></script>
+  <script src="tool-guide.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="after-edit.html">Edit reminders</a>
+    <a href="feedback.html">Five-agent comparison</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/tool-guide">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Does naming tools in project rules help?</h1>
+  <p class="lead">A four-line guide tells the agent which tools can read files, save changes and run tests. See whether the agent used the right source, verified its edits and completed more tasks per dollar on local Qwen3 4B Instruct.</p>
+  <section id="results" class="panel" aria-labelledby="results-title">
+    <div class="bar">
+      <h2 id="results-title">Before and after</h2>
+      <a id="download" href="tool-guide.csv" download>Download attempts as CSV ↓</a>
+    </div>
+    <p id="missing">The interactive charts require JavaScript and the study data. You can also <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/tool-guide">read the published results</a>.</p>
+    <div class="client-picks" id="clients" role="group" aria-label="Choose a coding agent" hidden>
+      <button type="button" data-agent="codex"><img src="icons/codex-color.svg" alt="">Codex</button>
+      <button type="button" data-agent="claude"><img src="icons/claudecode-color.svg" alt="">Claude Code</button>
+    </div>
+    <div id="filters" hidden>
+      <label>Setups
+        <select id="versus">
+          <option value="baseline-counts">Original → Tool guide</option>
+          <option value="baseline-optimized">Original → Guide + reporter</option>
+          <option value="counts-optimized">Tool guide → Guide + reporter</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="workload">
+          <option value="">All workloads</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Request language
+        <select id="language">
+          <option value="">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="round">
+          <option value="">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label>Token prices
+        <select id="price">
+          <option value="observed">Discounted cache reads</option>
+          <option value="full">Full input price</option>
+        </select>
+      </label>
+    </div>
+    <div id="output" hidden>
+      <div class="bar" id="setup-row">
+        <p id="setup-note"></p>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <div id="outcome" role="status" aria-atomic="true">
+        <strong id="headline"></strong>
+        <p id="matched"></p>
+        <p id="caution" hidden></p>
+      </div>
+      <div id="metrics"></div>
+      <p>Each chart has its own scale. Accuracy changes use percentage points (pp). The local model produced no provider bill. All dollar amounts are estimates in USD.</p>
+      <details id="accounting">
+        <summary>Token prices, model calls and tool activity</summary>
+        <p id="rates"></p>
+        <table id="ledger" aria-label="Usage and task outcomes by setup"></table>
+        <p>Each session had one attempt with up to eight calls, including corrections. First and eventual passes therefore match. Input tokens already include any tool output the model saw.</p>
+      </details>
+    </div>
+  </section>
+  <section class="panel" id="evidence" aria-labelledby="evidence-title" hidden>
+    <h2 id="evidence-title">Did the agent get the evidence it needed?</h2>
+    <p id="scope"></p>
+    <div id="stages"></div>
+    <p id="source-note">For requests that needed a document, the first action could be a direct read. The required content could also arrive later through a read or search. A receipt counts only when a model call included the result.</p>
+    <p id="repair-note">Passing project tests can still miss a defect. Working repairs passed five public and eight independent cases. Delivery also required a completed session, a passing report after the final save and, when requested, a failure before the first edit.</p>
+  </section>
+  <section class="panel" id="detail" aria-labelledby="detail-title" hidden>
+    <h2 id="detail-title">Where did results change?</h2>
+    <p id="selection"></p>
+    <p>Each table varies one filter and keeps the others fixed. Highlighted rows show your selection. A gain means a previously failed task passed. A loss means a previously correct task failed.</p>
+    <div id="breakdown"></div>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the trial worked</h2>
+    <div class="methods">
+      <div>
+        <h3>What changed between setups?</h3>
+        <p><strong>Original</strong> kept the project rules. Each check ran both suites with the usual Node.js output.</p>
+        <p><strong>Tool guide</strong> appended the same <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/tool-guide.mjs">four lines</a> to <code>AGENTS.md</code> or <code>CLAUDE.md</code> in a temporary project. The guide named the available tools. The agent chose when to use them.</p>
+        <p><strong>Guide + reporter</strong> kept those instructions and added shorter test output. The extra tests ran only after the focused tests passed.</p>
+      </div>
+      <div>
+        <h3>What counted as correct?</h3>
+        <p>Each round included two JavaScript repairs, one extraction, one classification and one writing task in each of English, Spanish and French. Repairs had to meet both code and test evidence requirements.</p>
+        <p>Extraction required exact typed JSON. Classification required an exact label. Three blinded AI reviewers voted on each of four writing criteria. A document request also required a source receipt.</p>
+      </div>
+    </div>
+    <h3>Did either setup meet all the requirements?</h3>
+    <p id="verdict" hidden></p>
+    <p>The trial required at least 30% lower cost per successful task, complete usage, no lost first passes and no reduction in working repairs. Each candidate had to qualify against the original, and the combined setup also against the guide alone. This had to hold for both agents and prices, on every workload and overall, in each round and across rounds.</p>
+    <p>Cost per success divides total spend across all attempts, including failures, by correct deliveries. A setup with missing usage or zero successes has no defined cost per success. Setup over 200 uses and local tools had no provider fees. Estimates exclude energy, hardware and grading.</p>
+    <h3>What can change these results?</h3>
+    <p>Both clients used the same local model. The second round reversed task and client order, while the guide alone always ran in the middle. Each group of 15 projects shared a model cache. Individual tasks differed across languages. A single case can change a small group dramatically.</p>
+    <p>A Codex interruption broke cache continuity in the first round with the guide alone. A rejected Claude Code request stopped collection at attempt 105. The remaining 75 sessions used a new temporary path. In round two we could match the two installed Claude Code setups to each other, but could no longer check their openings against the original. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/tool-guide/SUPPLEMENT.md">Read the interruption record ↗</a></p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/tool-guide/plan.json">Study protocol ↗</a> · <a href="icons/README.md">Icon credits</a> · <a href="#results">Back to results ↑</a></p>
+  </section>
+</main>
+</body>
+</html>

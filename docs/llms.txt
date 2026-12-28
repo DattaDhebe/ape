@@ -36,6 +36,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Compare Codex and Claude Code project instructions in Spanish, Hindi and Japanese](https://dattadhebe.github.io/ape/languages/)
 - [Preview one trusted foreground agent with focused and optional regression tests](https://raw.githubusercontent.com/DattaDhebe/ape/main/examples/proof.md)
 - [Compare agent accuracy, tokens and cost per success with shorter test reports in 180 attempts](https://dattadhebe.github.io/ape/reporter/feedback.html)
+- [Compare project instructions that name the available tools in Codex and Claude Code](https://dattadhebe.github.io/ape/reporter/tool-guide.html)
 - [Compare a reminder after an edit with and without shorter reports in 180 separate attempts](https://dattadhebe.github.io/ape/reporter/after-edit.html)
 - [Compare repair costs and accuracy when the first file list includes approved code and a failing test](https://dattadhebe.github.io/ape/reporter/preview.html)
 - [Check a draft against a word range and compare accuracy with first-draft reminders](https://dattadhebe.github.io/ape/length/target.html)

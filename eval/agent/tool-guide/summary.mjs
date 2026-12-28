@@ -20,6 +20,7 @@ export function comparison(data, options) {
   for (const [side, arm] of [['before', before], ['after', after]]) {
     result[side].unknownRepairs = pairs.filter(p => p.workload === 'code' && p[arm].unknown).length;
     result[side].unknownSources = pairs.filter(p => p[arm].needsSource && p[arm].unknown).length;
+    result[side].documentPasses = pairs.filter(p => p[arm].needsSource && p[arm].pass).length;
     for (const key of ['needsSource', 'sourceReceived', 'readFirst', 'verified']) {
       result[side][key] = pairs.filter(p => p[arm][key]).length;
     }

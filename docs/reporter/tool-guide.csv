@@ -1,0 +1,181 @@
+agent,round,task,workload,language,setup,first_pass,eventual_pass,saved_repair,visible_tests_passed,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,test_runs,extra_suites,reports_received,test_bytes,model_lookups,needs_source,read_source_first,source_received,final_pass_received
+Codex,1,suite-code-01,code,en,Original,0,0,0,,0,0,0,0,5,6341,22805,0,621,0,0.01110550,0.03163000,1,1,1,2027,1,0,0,0,0
+Codex,1,suite-code-01,code,en,Tool guide,0,0,1,0,0,0,1,0,8,7958,48843,0,1492,0,0.01881030,0.06276900,4,4,2,8108,1,0,0,0,0
+Codex,1,suite-code-01,code,en,Guide + reporter,0,0,1,0,0,0,0,1,8,7098,45340,0,3094,0,0.02400800,0.06481400,3,0,3,3159,1,0,0,0,0
+Codex,1,suite-code-02,code,es,Original,1,1,1,1,1,0,0,0,5,496,27573,0,455,0,0.00507330,0.02988900,1,1,1,385,1,0,0,0,1
+Codex,1,suite-code-02,code,es,Tool guide,0,0,0,,0,0,1,0,8,1313,48199,0,1048,0,0.01032490,0.05370400,1,1,1,2084,2,0,0,0,0
+Codex,1,suite-code-02,code,es,Guide + reporter,0,0,0,,0,0,1,0,8,1348,48704,0,1464,0,0.01207440,0.05590800,2,0,2,2194,1,0,0,0,0
+Codex,1,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,583,27972,0,696,0,0.00616420,0.03133900,1,1,1,385,1,0,0,0,1
+Codex,1,suite-code-03,code,fr,Tool guide,1,1,1,1,1,0,0,0,6,1235,35950,0,570,0,0.00711000,0.03946500,2,2,2,2404,1,0,0,0,1
+Codex,1,suite-code-03,code,fr,Guide + reporter,1,1,1,1,1,0,0,0,6,854,35183,0,603,0,0.00678430,0.03844900,2,1,2,1107,1,0,0,0,1
+Codex,1,suite-code-04,code,en,Original,0,0,1,0,0,0,0,0,4,356,21849,0,561,0,0.00478490,0.02444900,0,0,0,0,1,0,0,0,0
+Codex,1,suite-code-04,code,en,Tool guide,1,1,1,1,1,0,0,0,5,605,28239,0,696,0,0.00621290,0.03162800,1,1,1,385,1,0,0,0,1
+Codex,1,suite-code-04,code,en,Guide + reporter,1,1,1,1,1,0,0,0,6,896,35614,0,1375,0,0.00995740,0.04201000,2,1,2,1103,1,0,0,0,1
+Codex,1,suite-code-05,code,es,Original,0,0,0,,0,0,1,0,8,2771,50972,0,1374,0,0.01336420,0.05923900,3,3,3,6372,1,0,0,0,0
+Codex,1,suite-code-05,code,es,Tool guide,0,0,,,,1,0,0,3,288,16469,0,212,0,0.00278290,0.01760500,,,,,,,,,
+Codex,1,suite-code-05,code,es,Guide + reporter,0,0,1,1,1,0,1,0,8,1853,50077,0,1143,0,0.01143270,0.05650200,3,1,2,3143,2,0,0,0,0
+Codex,1,suite-code-06,code,fr,Original,0,0,1,0,0,0,1,0,8,2519,50386,0,1364,0,0.01301360,0.05836100,2,2,2,5656,1,0,0,0,0
+Codex,1,suite-code-06,code,fr,Tool guide,1,1,1,1,1,0,0,0,7,1368,42044,0,942,0,0.00934040,0.04718000,2,2,2,2400,1,0,0,0,1
+Codex,1,suite-code-06,code,fr,Guide + reporter,0,0,1,0,0,0,0,0,7,981,41554,0,1061,0,0.00938040,0.04677900,1,0,1,1051,1,0,0,0,0
+Codex,1,suite-extraction-01,extraction,en,Original,1,1,,,,0,0,0,1,98,5260,0,28,0,0.00073600,0.00547000,0,0,0,0,0,0,0,0,0
+Codex,1,suite-extraction-01,extraction,en,Tool guide,1,1,,,,0,0,0,1,98,5355,0,28,0,0.00074550,0.00556500,0,0,0,0,0,0,0,0,0
+Codex,1,suite-extraction-01,extraction,en,Guide + reporter,1,1,,,,0,0,0,1,98,5355,0,28,0,0.00074550,0.00556500,0,0,0,0,0,0,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,96,5260,0,49,0,0.00081800,0.00555200,0,0,0,0,0,1,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Tool guide,0,0,,,,0,0,0,1,96,5355,0,66,0,0.00089550,0.00571500,0,0,0,0,0,1,0,0,0
+Codex,1,suite-extraction-02,extraction,es,Guide + reporter,0,0,,,,0,0,0,1,96,5355,0,66,0,0.00089550,0.00571500,0,0,0,0,0,1,0,0,0
+Codex,1,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,84,5260,0,98,0,0.00100200,0.00573600,0,0,0,0,0,1,0,0,0
+Codex,1,suite-extraction-03,extraction,fr,Tool guide,0,0,,,,0,0,0,1,5439,0,0,47,0,0.00562700,0.00562700,0,0,0,0,0,1,0,0,0
+Codex,1,suite-extraction-03,extraction,fr,Guide + reporter,0,0,,,,0,0,0,1,84,5355,0,55,0,0.00083950,0.00565900,0,0,0,0,0,1,0,0,0
+Codex,1,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,109,5260,0,5,0,0.00065500,0.00538900,0,0,0,0,0,0,0,0,0
+Codex,1,suite-classification-01,classification,es,Tool guide,1,1,,,,0,0,0,1,109,5355,0,5,0,0.00066450,0.00548400,0,0,0,0,0,0,0,0,0
+Codex,1,suite-classification-01,classification,es,Guide + reporter,1,1,,,,0,0,0,1,109,5355,0,5,0,0.00066450,0.00548400,0,0,0,0,0,0,0,0,0
+Codex,1,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,83,5260,0,4,0,0.00062500,0.00535900,0,0,0,0,0,1,0,0,0
+Codex,1,suite-classification-02,classification,fr,Tool guide,0,0,,,,0,0,0,1,83,5355,0,82,0,0.00094650,0.00576600,0,0,0,0,0,1,0,0,0
+Codex,1,suite-classification-02,classification,fr,Guide + reporter,0,0,,,,0,0,0,1,83,5355,0,82,0,0.00094650,0.00576600,0,0,0,0,0,1,0,0,0
+Codex,1,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,73,5260,0,68,0,0.00087100,0.00560500,0,0,0,0,0,1,0,0,0
+Codex,1,suite-classification-03,classification,en,Tool guide,0,0,,,,0,0,0,3,237,16438,0,229,0,0.00279680,0.01759100,0,0,0,0,1,1,0,1,0
+Codex,1,suite-classification-03,classification,en,Guide + reporter,0,0,,,,0,0,0,3,237,16438,0,219,0,0.00275680,0.01755100,0,0,0,0,1,1,0,1,0
+Codex,1,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,78,5260,0,45,0,0.00078400,0.00551800,0,0,0,0,0,0,0,0,0
+Codex,1,suite-writing-01,writing,fr,Tool guide,1,1,,,,0,0,0,1,78,5355,0,45,0,0.00079350,0.00561300,0,0,0,0,0,0,0,0,0
+Codex,1,suite-writing-01,writing,fr,Guide + reporter,1,1,,,,0,0,0,1,78,5355,0,45,0,0.00079350,0.00561300,0,0,0,0,0,0,0,0,0
+Codex,1,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,61,5260,0,31,0,0.00071100,0.00544500,0,0,0,0,0,1,0,0,0
+Codex,1,suite-writing-02,writing,en,Tool guide,0,0,,,,0,0,0,1,61,5355,0,24,0,0.00069250,0.00551200,0,0,0,0,0,1,0,0,0
+Codex,1,suite-writing-02,writing,en,Guide + reporter,0,0,,,,0,0,0,1,61,5355,0,24,0,0.00069250,0.00551200,0,0,0,0,0,1,0,0,0
+Codex,1,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,76,5260,0,39,0,0.00075800,0.00549200,0,0,0,0,0,1,0,0,0
+Codex,1,suite-writing-03,writing,es,Tool guide,0,0,,,,0,0,0,1,76,5355,0,59,0,0.00084750,0.00566700,0,0,0,0,0,1,0,0,0
+Codex,1,suite-writing-03,writing,es,Guide + reporter,0,0,,,,0,0,0,1,76,5355,0,59,0,0.00084750,0.00566700,0,0,0,0,0,1,0,0,0
+Codex,2,suite-code-01,code,en,Original,0,0,1,0,0,0,0,0,5,1062,29369,0,696,0,0.00678290,0.03321500,1,1,1,2027,1,0,0,0,0
+Codex,2,suite-code-01,code,en,Tool guide,0,0,1,0,0,0,1,0,8,2602,52554,0,1592,0,0.01422540,0.06152400,3,3,3,6081,1,0,0,0,0
+Codex,2,suite-code-01,code,en,Guide + reporter,0,0,1,0,0,0,0,0,6,1128,35474,0,1500,0,0.01067540,0.04260200,2,0,2,2106,1,0,0,0,0
+Codex,2,suite-code-02,code,es,Original,0,0,0,,0,0,0,0,6,1210,34557,0,1139,0,0.00922170,0.04032300,1,1,1,2084,1,0,0,0,0
+Codex,2,suite-code-02,code,es,Tool guide,0,0,0,,0,0,0,0,7,1915,42109,0,1242,0,0.01109390,0.04899200,2,2,2,4168,1,0,0,0,0
+Codex,2,suite-code-02,code,es,Guide + reporter,1,1,1,1,1,0,0,0,5,406,28130,0,483,0,0.00515100,0.03046800,1,1,1,58,1,0,0,0,1
+Codex,2,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,582,27786,0,573,0,0.00565260,0.03066000,1,1,1,385,1,0,0,0,1
+Codex,2,suite-code-03,code,fr,Tool guide,0,0,1,1,1,0,0,0,5,583,28229,0,498,0,0.00539790,0.03080400,1,1,1,385,1,0,0,0,1
+Codex,2,suite-code-03,code,fr,Guide + reporter,0,0,1,1,1,0,0,0,5,493,28252,0,562,0,0.00556620,0.03099300,1,1,1,58,1,0,0,0,1
+Codex,2,suite-code-04,code,en,Original,0,0,1,1,1,0,0,0,4,421,21744,0,540,0,0.00475540,0.02432500,0,0,0,0,1,0,0,0,0
+Codex,2,suite-code-04,code,en,Tool guide,0,0,1,1,1,0,0,0,4,403,22211,0,628,0,0.00513610,0.02512600,0,0,0,0,1,0,0,0,0
+Codex,2,suite-code-04,code,en,Guide + reporter,0,0,1,0,0,0,0,0,7,876,42089,0,1552,0,0.01129290,0.04917300,1,0,1,1045,1,0,0,0,0
+Codex,2,suite-code-05,code,es,Original,0,0,1,1,0,0,0,0,6,1301,35316,0,875,0,0.00833260,0.04011700,2,2,2,2509,1,0,0,0,1
+Codex,2,suite-code-05,code,es,Tool guide,0,0,1,1,1,0,1,0,8,2801,52773,0,1313,0,0.01333030,0.06082600,2,2,2,6721,1,0,0,0,0
+Codex,2,suite-code-05,code,es,Guide + reporter,1,1,1,1,1,0,0,0,8,1779,49966,0,1181,0,0.01149960,0.05646900,3,1,3,3143,1,0,0,0,1
+Codex,2,suite-code-06,code,fr,Original,0,0,1,1,1,0,0,0,7,6607,36432,0,1130,0,0.01477020,0.04755900,1,1,1,2015,1,0,0,0,0
+Codex,2,suite-code-06,code,fr,Tool guide,1,1,1,1,1,0,0,0,5,5915,23006,0,587,0,0.01056360,0.03126900,1,1,1,385,1,0,0,0,1
+Codex,2,suite-code-06,code,fr,Guide + reporter,0,0,1,0,0,0,1,0,8,7286,43801,0,1115,0,0.01612610,0.05554700,2,0,2,3778,1,0,0,0,0
+Codex,2,suite-extraction-01,extraction,en,Original,1,1,,,,0,0,0,1,98,5256,0,28,0,0.00073560,0.00546600,0,0,0,0,0,0,0,0,0
+Codex,2,suite-extraction-01,extraction,en,Tool guide,1,1,,,,0,0,0,1,98,5351,0,28,0,0.00074510,0.00556100,0,0,0,0,0,0,0,0,0
+Codex,2,suite-extraction-01,extraction,en,Guide + reporter,1,1,,,,0,0,0,1,98,5351,0,28,0,0.00074510,0.00556100,0,0,0,0,0,0,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,96,5256,0,59,0,0.00085760,0.00558800,0,0,0,0,0,1,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Tool guide,0,0,,,,0,0,0,1,96,5351,0,66,0,0.00089510,0.00571100,0,0,0,0,0,1,0,0,0
+Codex,2,suite-extraction-02,extraction,es,Guide + reporter,0,0,,,,0,0,0,1,96,5351,0,66,0,0.00089510,0.00571100,0,0,0,0,0,1,0,0,0
+Codex,2,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,84,5256,0,77,0,0.00091760,0.00564800,0,0,0,0,0,1,0,0,0
+Codex,2,suite-extraction-03,extraction,fr,Tool guide,0,0,,,,0,0,0,1,84,5351,0,55,0,0.00083910,0.00565500,0,0,0,0,0,1,0,0,0
+Codex,2,suite-extraction-03,extraction,fr,Guide + reporter,0,0,,,,0,0,0,1,84,5351,0,55,0,0.00083910,0.00565500,0,0,0,0,0,1,0,0,0
+Codex,2,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,109,5256,0,5,0,0.00065460,0.00538500,0,0,0,0,0,0,0,0,0
+Codex,2,suite-classification-01,classification,es,Tool guide,1,1,,,,0,0,0,1,109,5351,0,5,0,0.00066410,0.00548000,0,0,0,0,0,0,0,0,0
+Codex,2,suite-classification-01,classification,es,Guide + reporter,1,1,,,,0,0,0,1,109,5351,0,5,0,0.00066410,0.00548000,0,0,0,0,0,0,0,0,0
+Codex,2,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,83,5256,0,13,0,0.00066060,0.00539100,0,0,0,0,0,1,0,0,0
+Codex,2,suite-classification-02,classification,fr,Tool guide,0,0,,,,0,0,0,1,83,5351,0,99,0,0.00101410,0.00583000,0,0,0,0,0,1,0,0,0
+Codex,2,suite-classification-02,classification,fr,Guide + reporter,0,0,,,,0,0,0,1,83,5351,0,99,0,0.00101410,0.00583000,0,0,0,0,0,1,0,0,0
+Codex,2,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,1,73,5256,0,44,0,0.00077460,0.00550500,0,0,0,0,0,1,0,0,0
+Codex,2,suite-classification-03,classification,en,Tool guide,0,0,,,,0,0,0,3,237,16387,0,244,0,0.00285170,0.01760000,0,0,0,0,1,1,0,1,0
+Codex,2,suite-classification-03,classification,en,Guide + reporter,0,0,,,,0,0,0,3,237,16387,0,241,0,0.00283970,0.01758800,0,0,0,0,1,1,0,1,0
+Codex,2,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,78,5256,0,45,0,0.00078360,0.00551400,0,0,0,0,0,0,0,0,0
+Codex,2,suite-writing-01,writing,fr,Tool guide,1,1,,,,0,0,0,1,78,5351,0,45,0,0.00079310,0.00560900,0,0,0,0,0,0,0,0,0
+Codex,2,suite-writing-01,writing,fr,Guide + reporter,1,1,,,,0,0,0,1,78,5351,0,45,0,0.00079310,0.00560900,0,0,0,0,0,0,0,0,0
+Codex,2,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,61,5256,0,28,0,0.00069860,0.00542900,0,0,0,0,0,1,0,0,0
+Codex,2,suite-writing-02,writing,en,Tool guide,0,0,,,,0,0,0,1,61,5351,0,41,0,0.00076010,0.00557600,0,0,0,0,0,1,0,0,0
+Codex,2,suite-writing-02,writing,en,Guide + reporter,0,0,,,,0,0,0,1,61,5351,0,41,0,0.00076010,0.00557600,0,0,0,0,0,1,0,0,0
+Codex,2,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,76,5256,0,39,0,0.00075760,0.00548800,0,0,0,0,0,1,0,0,0
+Codex,2,suite-writing-03,writing,es,Tool guide,0,0,,,,0,0,0,1,76,5351,0,37,0,0.00075910,0.00557500,0,0,0,0,0,1,0,0,0
+Codex,2,suite-writing-03,writing,es,Guide + reporter,0,0,,,,0,0,0,1,76,5351,0,37,0,0.00075910,0.00557500,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-code-01,code,en,Original,0,0,1,0,0,0,1,0,8,3945,22975,0,1561,0,0.01248650,0.03316400,2,2,2,4054,1,0,0,0,0
+Claude Code,1,suite-code-01,code,en,Tool guide,1,1,1,1,1,0,0,0,8,4053,28732,0,2886,0,0.01847020,0.04432900,3,3,3,4439,1,0,0,0,1
+Claude Code,1,suite-code-01,code,en,Guide + reporter,0,0,1,0,0,0,1,0,8,3247,30409,0,7542,0,0.03645590,0.06382400,2,0,2,2106,1,0,0,0,0
+Claude Code,1,suite-code-02,code,es,Original,0,0,1,0,0,0,1,0,8,3124,18323,0,937,0,0.00870430,0.02519500,1,1,1,2084,3,0,0,0,0
+Claude Code,1,suite-code-02,code,es,Tool guide,1,1,1,1,1,0,0,0,6,2505,12052,0,386,0,0.00525420,0.01610100,1,1,1,385,2,0,0,0,1
+Claude Code,1,suite-code-02,code,es,Guide + reporter,1,1,1,1,1,0,0,0,6,2415,12052,0,378,0,0.00513220,0.01597900,1,1,1,58,2,0,0,0,1
+Claude Code,1,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,2515,9714,0,707,0,0.00631440,0.01505700,1,1,1,385,1,0,0,0,1
+Claude Code,1,suite-code-03,code,fr,Tool guide,0,0,1,1,1,0,0,0,5,2610,9890,0,469,0,0.00547500,0.01437600,1,1,1,385,1,0,0,0,1
+Claude Code,1,suite-code-03,code,fr,Guide + reporter,0,0,1,1,1,0,0,0,5,2520,9890,0,509,0,0.00554500,0.01444600,1,1,1,58,1,0,0,0,1
+Claude Code,1,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,2535,9519,0,676,0,0.00619090,0.01475800,1,1,1,385,1,0,0,0,1
+Claude Code,1,suite-code-04,code,en,Tool guide,1,1,1,1,1,0,0,0,7,2743,15533,0,984,0,0.00823230,0.02221200,1,1,1,385,1,0,0,0,1
+Claude Code,1,suite-code-04,code,en,Guide + reporter,1,1,1,1,1,0,0,0,7,2653,15533,0,984,0,0.00814230,0.02212200,1,1,1,58,1,0,0,0,1
+Claude Code,1,suite-code-05,code,es,Original,1,1,1,1,1,0,0,0,6,3180,14423,0,1268,0,0.00969430,0.02267500,2,2,2,2509,1,0,0,0,1
+Claude Code,1,suite-code-05,code,es,Tool guide,0,0,1,0,0,0,1,0,8,3275,23214,0,1125,0,0.01009640,0.03098900,2,2,1,5875,1,0,0,0,0
+Claude Code,1,suite-code-05,code,es,Guide + reporter,0,0,1,0,0,0,1,0,8,3686,21510,0,1213,0,0.01068900,0.03004800,3,0,0,3321,1,0,0,0,0
+Claude Code,1,suite-code-06,code,fr,Original,0,0,1,0,0,0,0,0,8,3763,22073,0,1908,0,0.01360230,0.03346800,1,1,1,2828,1,0,0,0,0
+Claude Code,1,suite-code-06,code,fr,Tool guide,0,0,1,0,0,0,0,0,8,3985,21853,0,1828,0,0.01348230,0.03315000,2,2,2,4030,1,0,0,0,0
+Claude Code,1,suite-code-06,code,fr,Guide + reporter,0,0,1,0,0,0,1,0,8,3419,20391,0,1395,0,0.01103810,0.02939000,2,0,2,2102,2,0,0,0,0
+Claude Code,1,suite-extraction-01,extraction,en,Original,1,1,,,,0,0,0,1,2089,21,0,28,0,0.00220310,0.00222200,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-extraction-01,extraction,en,Tool guide,1,1,,,,0,0,0,1,2183,21,0,28,0,0.00229710,0.00231600,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-extraction-01,extraction,en,Guide + reporter,1,1,,,,0,0,0,1,2183,21,0,28,0,0.00229710,0.00231600,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,2087,22,0,186,0,0.00283320,0.00285300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Tool guide,0,0,,,,0,0,0,1,2181,22,0,55,0,0.00240320,0.00242300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-extraction-02,extraction,es,Guide + reporter,0,0,,,,0,0,0,1,2181,22,0,55,0,0.00240320,0.00242300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,2074,22,0,57,0,0.00230420,0.00232400,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Tool guide,0,0,,,,0,0,0,1,2169,22,0,86,0,0.00251520,0.00253500,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-extraction-03,extraction,fr,Guide + reporter,0,0,,,,0,0,0,1,2169,22,0,86,0,0.00251520,0.00253500,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,2098,21,0,5,0,0.00212010,0.00213900,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Tool guide,1,1,,,,0,0,0,1,2195,21,0,5,0,0.00221710,0.00223600,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-classification-01,classification,es,Guide + reporter,1,1,,,,0,0,0,1,2195,21,0,5,0,0.00221710,0.00223600,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,2072,21,0,105,0,0.00249410,0.00251300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Tool guide,0,0,,,,0,0,0,1,2168,21,0,86,0,0.00251410,0.00253300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-classification-02,classification,fr,Guide + reporter,0,0,,,,0,0,0,1,2168,21,0,86,0,0.00251410,0.00253300,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,3,2199,4378,0,241,0,0.00360080,0.00754100,0,0,0,0,1,1,0,1,0
+Claude Code,1,suite-classification-03,classification,en,Tool guide,0,0,,,,0,0,0,3,2295,4529,0,183,0,0.00347990,0.00755600,0,0,0,0,1,1,0,1,0
+Claude Code,1,suite-classification-03,classification,en,Guide + reporter,0,0,,,,0,0,0,3,2295,4529,0,183,0,0.00347990,0.00755600,0,0,0,0,1,1,0,1,0
+Claude Code,1,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,2068,23,0,46,0,0.00225430,0.00227500,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-writing-01,writing,fr,Tool guide,1,1,,,,0,0,0,1,2162,23,0,46,0,0.00234830,0.00236900,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-writing-01,writing,fr,Guide + reporter,1,1,,,,0,0,0,1,2162,23,0,46,0,0.00234830,0.00236900,0,0,0,0,0,0,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,2053,21,0,33,0,0.00218710,0.00220600,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Tool guide,0,0,,,,0,0,0,1,2148,21,0,17,0,0.00221810,0.00223700,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-writing-02,writing,en,Guide + reporter,0,0,,,,0,0,0,1,2148,21,0,17,0,0.00221810,0.00223700,0,0,0,0,0,1,0,0,0
+Claude Code,1,suite-writing-03,writing,es,Original,1,1,,,,0,0,0,3,2185,4281,0,99,0,0.00300910,0.00686200,0,0,0,0,1,1,0,1,0
+Claude Code,1,suite-writing-03,writing,es,Tool guide,1,1,,,,0,0,0,3,2280,4471,0,99,0,0.00312310,0.00714700,0,0,0,0,1,1,0,1,0
+Claude Code,1,suite-writing-03,writing,es,Guide + reporter,1,1,,,,0,0,0,3,2280,4471,0,99,0,0.00312310,0.00714700,0,0,0,0,1,1,0,1,0
+Claude Code,2,suite-code-01,code,en,Original,0,0,,,,1,0,0,3,2773,4973,0,180,0,0.00399030,0.00846600,,,,,,,,,
+Claude Code,2,suite-code-01,code,en,Tool guide,0,0,1,0,0,0,1,0,8,4015,21845,0,2844,0,0.01757550,0.03723600,2,2,2,4054,1,0,0,0,0
+Claude Code,2,suite-code-01,code,en,Guide + reporter,0,0,1,0,0,0,1,0,8,3431,21191,0,2057,0,0.01377810,0.03285000,2,0,2,2106,1,0,0,0,0
+Claude Code,2,suite-code-02,code,es,Original,0,0,1,0,0,0,1,0,8,3124,18323,0,937,0,0.00870430,0.02519500,1,1,1,2084,3,0,0,0,0
+Claude Code,2,suite-code-02,code,es,Tool guide,0,0,1,0,0,0,1,0,8,3696,19614,0,1159,0,0.01029340,0.02794600,2,2,2,4168,1,0,0,0,0
+Claude Code,2,suite-code-02,code,es,Guide + reporter,0,0,1,0,0,0,1,0,8,2770,22427,0,2511,0,0.01505670,0.03524100,2,0,0,2194,1,0,0,0,0
+Claude Code,2,suite-code-03,code,fr,Original,0,0,1,1,1,0,0,0,5,2515,9714,0,707,0,0.00631440,0.01505700,1,1,1,385,1,0,0,0,1
+Claude Code,2,suite-code-03,code,fr,Tool guide,0,0,1,1,1,0,0,0,5,2609,9975,0,561,0,0.00585050,0.01482800,1,1,1,385,1,0,0,0,1
+Claude Code,2,suite-code-03,code,fr,Guide + reporter,0,0,1,1,1,0,0,0,5,2519,9975,0,607,0,0.00594450,0.01492200,1,1,1,58,1,0,0,0,1
+Claude Code,2,suite-code-04,code,en,Original,1,1,1,1,1,0,0,0,5,2535,9519,0,676,0,0.00619090,0.01475800,1,1,1,385,1,0,0,0,1
+Claude Code,2,suite-code-04,code,en,Tool guide,0,0,1,0,0,0,1,0,8,4208,25403,0,5103,0,0.02716030,0.05002300,2,2,2,4803,1,0,0,0,0
+Claude Code,2,suite-code-04,code,en,Guide + reporter,1,1,1,1,1,0,0,0,6,2895,13241,0,802,0,0.00742710,0.01934400,2,1,2,1103,1,0,0,0,1
+Claude Code,2,suite-code-05,code,es,Original,1,1,1,1,1,0,0,0,6,3180,14423,0,1268,0,0.00969430,0.02267500,2,2,2,2509,1,0,0,0,1
+Claude Code,2,suite-code-05,code,es,Tool guide,0,0,1,1,1,0,1,0,8,3241,21818,0,749,0,0.00841880,0.02805500,1,1,1,2124,2,0,0,0,0
+Claude Code,2,suite-code-05,code,es,Guide + reporter,1,1,1,1,1,0,0,0,6,2876,13913,0,590,0,0.00662730,0.01914900,2,1,2,1165,1,0,0,0,1
+Claude Code,2,suite-code-06,code,fr,Original,1,1,1,1,1,0,0,0,5,2518,9474,0,565,0,0.00572540,0.01425200,1,1,1,385,1,0,0,0,1
+Claude Code,2,suite-code-06,code,fr,Tool guide,1,1,1,1,1,0,0,0,5,2616,9855,0,549,0,0.00579750,0.01466700,1,1,1,385,1,0,0,0,1
+Claude Code,2,suite-code-06,code,fr,Guide + reporter,1,1,1,1,1,0,0,0,5,2526,9855,0,568,0,0.00578350,0.01465300,1,1,1,58,1,0,0,0,1
+Claude Code,2,suite-extraction-01,extraction,en,Original,1,1,,,,0,0,0,1,2089,21,0,28,0,0.00220310,0.00222200,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-extraction-01,extraction,en,Tool guide,1,1,,,,0,0,0,1,2181,21,0,28,0,0.00229510,0.00231400,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-extraction-01,extraction,en,Guide + reporter,1,1,,,,0,0,0,1,2181,21,0,28,0,0.00229510,0.00231400,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Original,0,0,,,,0,0,0,1,2088,21,0,95,0,0.00247010,0.00248900,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Tool guide,0,0,,,,0,0,0,1,2180,21,0,55,0,0.00240210,0.00242100,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-extraction-02,extraction,es,Guide + reporter,0,0,,,,0,0,0,1,2180,21,0,55,0,0.00240210,0.00242100,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Original,0,0,,,,0,0,0,1,2074,22,0,57,0,0.00230420,0.00232400,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Tool guide,0,0,,,,0,0,0,1,2167,22,0,82,0,0.00249720,0.00251700,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-extraction-03,extraction,fr,Guide + reporter,0,0,,,,0,0,0,1,2167,22,0,82,0,0.00249720,0.00251700,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Original,1,1,,,,0,0,0,1,2096,23,0,5,0,0.00211830,0.00213900,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Tool guide,1,1,,,,0,0,0,1,2191,23,0,5,0,0.00221330,0.00223400,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-classification-01,classification,es,Guide + reporter,1,1,,,,0,0,0,1,2191,23,0,5,0,0.00221330,0.00223400,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Original,0,0,,,,0,0,0,1,2072,21,0,105,0,0.00249410,0.00251300,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Tool guide,0,0,,,,0,0,0,1,2166,21,0,75,0,0.00246810,0.00248700,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-classification-02,classification,fr,Guide + reporter,0,0,,,,0,0,0,1,2166,21,0,75,0,0.00246810,0.00248700,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-classification-03,classification,en,Original,0,0,,,,0,0,0,3,2199,4378,0,241,0,0.00360080,0.00754100,0,0,0,0,1,1,0,1,0
+Claude Code,2,suite-classification-03,classification,en,Tool guide,0,0,,,,0,0,0,3,2293,4576,0,214,0,0.00360660,0.00772500,0,0,0,0,1,1,0,1,0
+Claude Code,2,suite-classification-03,classification,en,Guide + reporter,0,0,,,,0,0,0,3,2293,4576,0,214,0,0.00360660,0.00772500,0,0,0,0,1,1,0,1,0
+Claude Code,2,suite-writing-01,writing,fr,Original,1,1,,,,0,0,0,1,2069,22,0,46,0,0.00225520,0.00227500,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-writing-01,writing,fr,Tool guide,1,1,,,,0,0,0,1,2161,22,0,46,0,0.00234720,0.00236700,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-writing-01,writing,fr,Guide + reporter,1,1,,,,0,0,0,1,2161,22,0,46,0,0.00234720,0.00236700,0,0,0,0,0,0,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Original,0,0,,,,0,0,0,1,2052,22,0,33,0,0.00218620,0.00220600,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Tool guide,0,0,,,,0,0,0,1,2145,22,0,17,0,0.00221520,0.00223500,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-writing-02,writing,en,Guide + reporter,0,0,,,,0,0,0,1,2145,22,0,17,0,0.00221520,0.00223500,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-writing-03,writing,es,Original,0,0,,,,0,0,0,1,2066,21,0,58,0,0.00230010,0.00231900,0,0,0,0,0,1,0,0,0
+Claude Code,2,suite-writing-03,writing,es,Tool guide,1,1,,,,0,0,0,3,2279,4466,0,99,0,0.00312160,0.00714100,0,0,0,0,1,1,0,1,0
+Claude Code,2,suite-writing-03,writing,es,Guide + reporter,1,1,,,,0,0,0,3,2279,4466,0,99,0,0.00312160,0.00714100,0,0,0,0,1,1,0,1,0

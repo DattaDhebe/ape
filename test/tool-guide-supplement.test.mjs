@@ -70,11 +70,11 @@ test('a settings interruption retains every persisted charge and never retries',
 });
 
 test('unmatched openings, missing charges, exhausted limits and other errors stop collection', async () => {
-  for (const [opened, count, message] of [
-    [false, 1, settings], [true, 0, settings], [true, 8, settings],
-    [true, 1, settings + ' More detail.'], [true, 1, 'Client tools or reasoning settings changed.'],
+  for (const [opened, count, error] of [
+    [false, 1, new Error(settings)], [true, 0, new Error(settings)], [true, 8, new Error(settings)],
+    [true, 1, { message: settings }], [true, 1, new Error(settings + ' More detail.')],
+    [true, 1, new Error('Client tools or reasoning settings changed.')],
   ]) {
-    const error = new Error(message);
     await assert.rejects(attempt(params, async ({ firstInput, onCharge }) => {
       if (opened) firstInput('paired', null);
       for (let i = 0; i < count; i++) await onCharge(usage);
