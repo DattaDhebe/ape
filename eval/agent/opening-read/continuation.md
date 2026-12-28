@@ -1,0 +1,11 @@
+# Resuming the paused comparison
+
+The original collection stopped during Codex round two, with 111 sessions closed and one started repair lacking a final record. Nine blocks finished with 255 measured calls. The next block recorded three complete sessions with four calls, then three calls for `suite-code-03` before the pause. Keep all 262 charges. The number and cost of any further calls on that repair are unknown.
+
+The [frozen plan](plan.json) allows ordinary resumption only between complete sets of three blocks. This separate [continuation](recovery.mjs) handles the pause as a protocol deviation. Freeze it before any further inference. Preserve the original private records and open a fresh file exclusively for the last eight tasks of the affected block. Start with a cold server. Then run the other two blocks in the original order with identical client versions, setup, model, tools, pricing, scoring and workload. Only the 32 untouched sessions may run. No retries of started tasks.
+
+**The interrupted repair counts as a failure.** The record uses the existing `unmetered` status and `no-final` category for a missing final receipt. This represents one session with incomplete usage. It does not establish a provider timeout or a specific number of additional calls. Show known charges as a minimum, with no price per success or savings where this attempt contributes.
+
+The original opening digests for the four started tasks existed only in memory. Reconstruct these openings against a rejecting local endpoint, with no inference or project tools. The reconstruction cannot establish what reached the original process. Codex round two and pooled comparisons involving the first read are inconclusive, including groups whose prices can be calculated. Keep the round one and Claude Code comparisons separate. Neither agent can qualify for release because of missing writing coverage.
+
+`node eval/agent/opening-read/recovery.mjs audit` validates the private prefix. `node eval/agent/opening-read/recovery.mjs remaining` checks client activation and refuses any existing continuation file. These commands are for this paused collection only. For a new replication use the original complete study.
