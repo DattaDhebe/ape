@@ -45,6 +45,7 @@
     "docs/rows/codec.mjs",
     "reporter.mjs",
     "profiles/sample-reporter.mjs",
+    "profiles/regression-reporter.mjs",
     "profiles/repair-checks.mjs",
     "profiles/repair-feedback.mjs",
     "profiles/repair-example.mjs",

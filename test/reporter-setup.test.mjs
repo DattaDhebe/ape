@@ -296,3 +296,173 @@ test('real test script suppresses ordinary passes and preserves failures, diagno
   await run('--undo', '--yes');
   assert.match(execute(1), /ordinary example/);
 });
+
+const focusFile = 'orders.test.mjs';
+const other = 'extra.mjs';
+const include = ['--regression', other];
+const check = "import test from 'node:test';\nimport fs from 'node:fs';\n";
+const pass = check + "test('accepted order', () => {});\n";
+const extra = check + "fs.appendFileSync('runs', 'extra\\n');\n" +
+  "test('two orders', t => t.diagnostic('order total'));\n";
+
+function exercise({ cwd, snapshot }, expected, ...args) {
+  const env = { ...process.env, NO_COLOR: '1' };
+  delete env.NODE_TEST_CONTEXT;
+  delete env.FORCE_COLOR;
+  delete env.NODE_OPTIONS;
+  const cmd = JSON.parse(snapshot()[pkg]).scripts.test;
+  const child = spawnSync(process.execPath, [...cmd.split(' ').slice(1), ...args], {
+    cwd, env, encoding: 'utf8', windowsHide: true, timeout: 35000,
+  });
+  assert.ifError(child.error);
+  const text = child.stdout + child.stderr;
+  assert.equal(child.status, expected, text);
+  return text;
+}
+
+test('regression mode runs the reviewed suite on a clean pass and preserves focused selection and undo', async t => {
+  const f = fixture(t);
+  const { put, run, snapshot, log, refuses } = f;
+  const selection = ' --test-concurrency=1 orders.test.mjs';
+  put(pkg, plain.replace('node --test', 'node --test' + selection));
+  put(focusFile, pass);
+  put('omit.test.mjs', "throw Error('outside original selection')");
+  put(other, extra);
+  const original = snapshot();
+  await run(...include);
+  assert.match(log.join(' '), /extra\.mjs with your permissions/);
+  assert.deepEqual(snapshot(), original);
+  await run(...include, '--yes');
+  await run('--check');
+  await run(...include, '--check');
+  await refuses('--regression', 'different.mjs', '--yes');
+  await refuses('--sample', '--yes');
+  assert.equal(JSON.parse(snapshot()[pkg]).scripts.test, installed + selection);
+  assert.equal(snapshot().runs, undefined);
+  const text = exercise(f, 0);
+  assert.match(text, /1\/1 passed[\s\S]*APE regression · extra\.mjs[\s\S]*order total[\s\S]*1\/1 passed/);
+  assert.doesNotMatch(text, /outside original selection/);
+  assert.equal(String(snapshot().runs), 'extra\n');
+  await run('--undo', '--yes');
+  assert.deepEqual(snapshot(), { ...original, runs: Buffer.from('extra\n') });
+});
+
+test('a false green becomes a visible failure in the same test call and the next revision can pass', async t => {
+  const f = fixture(t);
+  const { put, run } = f;
+  put(pkg, plain);
+  put(focusFile, pass);
+  put(other, extra + "test('rounded refunds', () => { if (!fs.existsSync('fixed')) throw Error('wrong tax'); });");
+  assert.doesNotMatch(exercise(f, 0), /wrong tax/);
+  await run('--sample', ...include, '--yes');
+  await run('--check');
+  assert.match(exercise(f, 1), /accepted order[\s\S]*APE regression[\s\S]*rounded refunds[\s\S]*wrong tax/);
+  put('fixed', 'ok');
+  assert.match(exercise(f, 0), /2\/2 passed/);
+  assert.equal(String(f.snapshot().runs), 'extra\nextra\n');
+});
+
+test('empty suites, TODO, skipped tests and failures prevent a clean receipt at either stage', async t => {
+  const f = fixture(t);
+  const { put, run } = f;
+  put(pkg, plain);
+  const invalid = ['// no cases', pass + "test.describe.skip('forgotten', () => {});",
+    pass + "test.describe.todo('eventually', () => {});", pass + "test.todo('implement');", pass + "test.skip('later',()=>{});",
+    pass + "test('broken', () => { throw Error('wrong input'); });"];
+  put(other, extra);
+  await run(...include, '--yes');
+  for (const source of invalid) {
+    put(focusFile, source);
+    assert.match(exercise(f, 1), /APE regression skipped/);
+    assert.equal(f.snapshot().runs, undefined);
+  }
+  await run('--undo', '--yes');
+  put(focusFile, pass);
+  for (const source of invalid) {
+    put(other, source);
+    await run(...include, '--yes');
+    assert.match(exercise(f, 1), /APE regression failed or incomplete/);
+    await run('--undo', '--yes');
+  }
+});
+
+test('refuse collisions, automatic discovery, ambiguous paths and altered approvals', async t => {
+  const f = fixture(t);
+  const { put, cwd, file, run, snapshot, refuses } = f;
+  put(pkg, plain);
+  put(focusFile, pass);
+  put(other, extra);
+  for (const name of ['test.js', 'test-live.mjs', 'x_test.cjs', 'x-test.js', 'x.spec.mjs']) {
+    put(name, pass);
+    await refuses('--regression', name, '--yes');
+  }
+  fs.mkdirSync(join(cwd, 'test'));
+  put('test/hidden.mjs', pass);
+  for (const name of ['', '../extra.mjs', 'extra.MJS', 'test/hidden.mjs', '/extra.mjs', 'x*.mjs',
+    'missing.mjs', 'extra.mjs\n', 'extra.mjs --test', focusFile]) {
+    await refuses('--regression=' + name, '--yes');
+  }
+  fs.linkSync(file(other), file('alias.mjs'));
+  await refuses(...include, '--yes');
+  fs.unlinkSync(file('alias.mjs'));
+  await run('--yes');
+  await refuses(...include, '--yes');
+  await run('--undo', '--yes');
+  await run(...include, '--yes');
+  const applied = snapshot();
+  put(receipt, JSON.stringify({ ...JSON.parse(applied[receipt]), regression: '../bad.mjs' }));
+  await refuses('--undo', '--yes');
+  put(receipt, applied[receipt]);
+  put(copy, 'changed');
+  await refuses('--undo', '--yes');
+});
+
+test('changed suites cannot run and stale approvals remain reversible', async t => {
+  const f = fixture(t);
+  const { put, run, snapshot, refuses } = f;
+  put(pkg, plain);
+  put(focusFile, pass);
+  put(other, extra);
+  await run(...include, '--yes');
+  put(other, extra + '// unreviewed');
+  await refuses('--check');
+  assert.match(exercise(f, 1), /regression unavailable/);
+  put(other, extra);
+  put(focusFile, pass + "fs.appendFileSync('extra.mjs', '// unreviewed');");
+  assert.match(exercise(f, 1), /regression unavailable/);
+  assert.equal(snapshot().runs, undefined);
+  await run('--undo', '--yes');
+  put(focusFile, pass);
+  put(other, extra + "fs.appendFileSync('extra.mjs', '// changed');");
+  await run(...include, '--yes');
+  assert.match(exercise(f, 1), /regression failed or incomplete/);
+  await run('--undo', '--yes');
+  assert.equal(String(snapshot()[pkg]), plain);
+});
+
+test('a name filter or narrower invocation cannot silently omit an approved test', async t => {
+  const f = fixture(t);
+  f.put(pkg, plain);
+  f.put(focusFile, pass);
+  f.put(other, pass + "test('second order', () => { throw Error('bad refund'); });");
+  await f.run(...include, '--yes');
+  for (const arg of ['--test-name-pattern=accepted', focusFile]) {
+    assert.match(exercise(f, 1, arg), /regression skipped.*without extra arguments/);
+  }
+  assert.match(exercise(f, 1), /bad refund/);
+});
+
+test('nested approvals work with native or expanded file patterns, including globstar', async t => {
+  const f = fixture(t);
+  fs.mkdirSync(f.file('checks'));
+  fs.mkdirSync(f.file('specs'));
+  f.put('specs/orders.test.mjs', pass);
+  f.put('checks/extra.mjs', extra);
+  for (const pattern of ['specs/*.test.mjs', 'specs/**/*.test.mjs']) {
+    f.put(pkg, plain.replace('node --test', 'node --test ' + pattern));
+    await f.run('--regression', 'checks/extra.mjs', '--yes');
+    assert.match(exercise(f, 0), /APE regression · checks\/extra\.mjs/);
+    assert.match(exercise(f, 0, 'specs/orders.test.mjs'), /APE regression · checks\/extra\.mjs/);
+    await f.run('--undo', '--yes');
+  }
+});

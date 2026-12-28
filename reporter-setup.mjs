@@ -1,3 +1,4 @@
+import { regressionHash, regressionPath } from './profiles/regression-reporter.mjs';
 import { isUtf8 } from 'node:buffer';
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ const command = 'node --test';
 const flag = ' --test-reporter=./' + reporter;
 const sizeLimit = 1024 * 1024;
 const help = [
-  'Usage: ape reporter [--sample] [--target DIR] [--dry-run | --check | --yes]',
+  'Usage: ape reporter [--sample] [--regression checks/extra.mjs] [--target DIR] [--dry-run | --check | --yes]',
   '       ape reporter --undo [--target DIR] [--dry-run | --yes]',
   '',
   'Use a trusted project with "node --test", optionally followed by --test-concurrency=N',
@@ -20,6 +21,9 @@ const help = [
   'This changes npm test for everyone using this checkout. Setup runs no project scripts.',
   'The compact reporter hides ordinary pass lines. Keep full output if you need them.',
   'Use --sample to show the first 12 ordinary passes and a notice when more are hidden.',
+  'Optional --regression FILE runs a trusted second Node suite after a complete pass.',
+  'Review the file and everything it loads. Tests run with your permissions on npm test.',
+  'Keep it outside normal discovery, for example checks/extra.mjs. Empty, skipped or TODO runs fail.',
   'Both modes keep failures, diagnostics and totals. Undo before changing modes.',
   'Use the same APE version for undo. Avoid concurrent edits to the project.',
 ].join('\n');
@@ -103,7 +107,9 @@ function directory(root) {
   }
 }
 
-const same = (a, b) => a.dev === b.dev && a.ino === b.ino;
+// Node 22.12 on Windows can omit the volume ID from lstat.
+const same = (a, b) => a.ino === b.ino &&
+  (a.dev === b.dev || process.platform === 'win32' && a.dev === 0n);
 function regular(stat, name) {
   if (!stat.isFile() || stat.nlink !== 1n || stat.size > sizeLimit) {
     throw new Error('Expected a regular file without links up to 1 MiB at ' + name);
@@ -184,7 +190,7 @@ const sha = data => createHash('sha256').update(data).digest('hex');
 
 export async function setupReporter(args) {
   const { values, tokens } = parseArgs({ args, tokens: true, options: {
-    sample: { type: 'boolean' },
+    sample: { type: 'boolean' }, regression: { type: 'string' },
     target: { type: 'string' }, 'dry-run': { type: 'boolean' }, check: { type: 'boolean' },
     yes: { type: 'boolean' }, undo: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   } });
@@ -210,18 +216,49 @@ export async function setupReporter(args) {
   const licensed = path => Buffer.from(content(path) + '\n\n/*\n' + content('./LICENSE') + '\n*/\n');
   const compact = licensed('./reporter.mjs');
   // Match a known, bundled file before accepting an existing installation.
-  // A receipt never supplies a module path or triggers a dynamic import.
-  const sampled = values.sample || (prior && !copy?.data.equals(compact));
-  const source = sampled ? licensed('./profiles/sample-reporter.mjs') : compact;
+  // Receipts are data only. No module is ever imported from the project.
+  let saved;
+  if (prior) {
+    try { saved = JSON.parse(prior.data); } catch { /* checked below */ }
+    if (![1, 2].includes(saved?.version) || (saved.version === 2 &&
+        (!regressionPath(saved.regression) || typeof saved.sample !== 'boolean' ||
+         typeof saved.suite !== 'string' || !/^[a-f0-9]{64}$/.test(saved.suite)))) {
+      throw new Error('Reporter setup changed. Review local edits and verify the APE version.');
+    }
+  }
+  const extra = prior ? saved.version === 2 ? saved.regression : undefined : values.regression;
+  if (values.regression !== undefined && values.regression !== extra) {
+    throw new Error('Undo the existing reporter setup before changing its regression suite.');
+  }
+  const sampled = !!(values.sample || (prior && (extra ? saved.sample : !copy?.data.equals(compact))));
+  const mode = sampled ? './profiles/sample-reporter.mjs' : './reporter.mjs';
+  let source = sampled ? licensed(mode) : compact;
+  let policy;
+  if (extra !== undefined) {
+    const suite = prior ? saved.suite : regressionHash(root, extra);
+    policy = { regression: extra, suite, sample: sampled };
+    // Bundle a standalone, reviewable reporter with the exact approved path
+    // and digest. The runtime never reads a path from the receipt or argv.
+    const render = content(mode).replace('export default async function* report(', 'async function* report(');
+    source = Buffer.from(render + '\n\n' + content('./profiles/regression-reporter.mjs') +
+      '\n\nexport default regressionReporter(report, ' + JSON.stringify(extra) + ', ' + JSON.stringify(suite) +
+      ', ' + JSON.stringify(suffix) + ');\n\n/*\n' + content('./LICENSE') + '\n*/\n');
+  }
   const record = Buffer.from(JSON.stringify({
-    version: 1, original: sha(original), installed: sha(installed), reporter: sha(source),
+    version: policy ? 2 : 1, original: sha(original), installed: sha(installed), reporter: sha(source), ...policy,
   }, null, 2) + '\n');
   if (prior) {
     if (!copy?.data.equals(source) || !prior.data.equals(record)) {
       throw new Error('Reporter setup changed. Review local edits and verify the APE version.');
     }
-    if (!values.undo) return console.log('Verified the reporter, receipt and npm test script.',
-      sampled ? 'Showing the first 12 ordinary passes.' : 'Hiding ordinary passes.');
+    if (!values.undo) {
+      if (policy && regressionHash(root, extra) !== policy.suite) {
+        throw new Error('Regression file changed. Review it before undoing and setting up again.');
+      }
+      if (policy) console.log('Verified regression file', extra);
+      return console.log('Verified the reporter, receipt and npm test script.',
+        sampled ? 'Showing the first 12 ordinary passes.' : 'Hiding ordinary passes.');
+    }
   }
   const plan = values.undo ? [
     [manifest, pkg, { data: original }], [reporter, copy, null], [receipt, prior, null],
@@ -238,6 +275,11 @@ export async function setupReporter(args) {
   if (!values.undo) console.log(sampled
     ? 'Show the first 12 ordinary passes, then hide additional ones for everyone running npm test here.'
     : 'This hides ordinary passing test lines for everyone running npm test here.');
+  if (!values.undo && policy) {
+    console.log('After a complete pass, npm test also runs', extra, 'with your permissions.');
+    console.log('Review this file and its imports first. Every selected file must register tests.');
+    console.log('Empty, skipped, TODO or filtered runs fail. Use npm test without extra arguments or NODE_OPTIONS.');
+  }
   if (!values.yes) return console.log('Preview only. Pass --yes to apply.');
   const done = [];
   try {
@@ -245,6 +287,7 @@ export async function setupReporter(args) {
       done.push([name, change(root, name, before, after), before]);
     }
     for (const [name, expected] of done) verify(root, name, expected);
+    if (!values.undo && policy && regressionHash(root, extra) !== policy.suite) throw new Error('Regression file changed during setup.');
   } catch (error) {
     for (const step of done.reverse()) {
       try { change(root, ...step); }

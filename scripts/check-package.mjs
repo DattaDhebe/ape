@@ -287,6 +287,23 @@ try {
   run('reporter', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), ['package.json']);
   assert.equal(await readFile(packageFile, 'utf8'), scoped);
+  // Ensure the bundled reporter works in an ordinary project without APE.
+  await writeFile(packageFile, plain);
+  await writeFile(join(cwd, 'receipt.test.mjs'), "import test from 'node:test';test('receipt', () => {});");
+  await writeFile(join(cwd, 'extra.mjs'), "import test from 'node:test';test('refund', () => {throw Error('bad tax')});");
+  run('reporter', '--regression', 'extra.mjs', '--yes');
+  assert.match(run('reporter', '--check'), /Verified regression/);
+  const configured = JSON.parse(await readFile(packageFile, 'utf8')).scripts.test;
+  const clean = { ...process.env };
+  delete clean.NODE_TEST_CONTEXT;
+  delete clean.NODE_OPTIONS;
+  const checked = spawnSync(process.execPath, configured.split(' ').slice(1),
+    { cwd, env: clean, encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  assert.ifError(checked.error);
+  assert.equal(checked.status, 1, checked.stderr);
+  assert.match(checked.stdout, /APE regression · extra.mjs[\s\S]*bad tax/);
+  run('reporter', '--undo', '--yes');
+  assert.equal(await readFile(packageFile, 'utf8'), plain);
   // Exercise package resolution using the README's project command.
   const project = await mkdtemp(join(dir, 'node tests-'));
   const modules = join(project, 'node_modules');
