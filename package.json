@@ -61,6 +61,7 @@
     "profiles/repair-proof.mjs",
     "proof.mjs",
     "proof-run.mjs",
+    "proof-reporter.mjs",
     "fields.mjs",
     "profiles/approved-files.mjs",
     "profiles/field-source.mjs",

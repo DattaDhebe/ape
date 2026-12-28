@@ -8,6 +8,8 @@ This is a replay of fixed JavaScript files. No model generated new answers durin
 
 The [separate 180-session study](../../agent/suite-feedback/README.md) measures what happened when live clients received this feedback while solving fresh tasks.
 
+[What if the agent starts only after a failed test?](launch.md) We replayed all 18 revisions before launch and checked how often each suite would have blocked a necessary repair.
+
 ## What changed?
 
 A false pass is a public pass that failed the independent suite. No independently passing revision was rejected. We replayed all 18 files twice and got identical outcomes and output sizes. Each revision counts once.

@@ -174,5 +174,17 @@ for (const [label, candidate] of [
     assert.match(err, /before save\) FAIL\. 1 total, 0 passed/);
     assert.match(err, /after save\) PASS\. 1 total, 1 passed/);
     assert.match(err, correct ? /Regression.*PASS\. 3 total, 3 passed/ : /Regression.*FAIL\. 3 total, 2 passed, 1 failed/);
+
+    // Every candidate passes the focused suite. The combined check must
+    // still launch for each broken candidate and skip the correct one.
+    put('all.mjs', readFileSync(new URL('../examples/save-button/all.mjs', import.meta.url)));
+    const next = call(correct ? 1 : 0, '--target', 'save.mjs', '--test', 'all.mjs', '--require-failure',
+      '--guard', 'check.mjs', '--guard', 'suite.mjs', '--guard', 'regression.mjs',
+      '--yes', '--', process.execPath, '-e', "require('fs').writeFileSync('save.mjs', process.argv[1]);", solution);
+    if (correct) assert.match(next.err, /No failing assertion.*not launched/);
+    else {
+      assert.match(next.err, /before save\) FAIL\. 4 total, 3 passed/);
+      assert.match(next.err, /after save\) PASS\. 4 total, 4 passed/);
+    }
   }));
 }

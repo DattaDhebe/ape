@@ -6,14 +6,23 @@ import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { withEditFixture } from '../eval/agent/after-edit/client.mjs';
 import { localMessage } from '../eval/agent/finish/delivery.mjs';
 import { executable } from '../eval/agent/runtime.mjs';
 import { bridge } from '../eval/agent/workspace/bridge.mjs';
 import { reminder } from '../profiles/after-edit.mjs';
 
-const before = 'export const distance = d => d - 8;';
+const broken = 'export const distance = d => d - 8;';
+const alreadyCorrect = 'export const distance = d => 8 + d;';
 const after = 'export const distance = d => d + 8;';
+
+function program(agent, proof) {
+  if (!proof) return [executable(agent)];
+  const flags = proof.strict ? ['--require-failure', '--guard', 'helper.mjs'] : ['--before'];
+  return [process.execPath, fileURLToPath(new URL('../proof.mjs', import.meta.url)), 'run',
+    '--target', 'distance.js', '--test', 'distance.test.mjs', ...flags, '--yes', '--', executable(agent)];
+}
 
 function respond(res, agent, index, { tool, args, changes }) {
   res.writeHead(200, { 'content-type': 'text/event-stream' });
@@ -46,14 +55,16 @@ function respond(res, agent, index, { tool, args, changes }) {
 // advertise apply_patch. A bundled profile supplies its wire schema here.
 // On Windows the server may ask permission even for a workspace write.
 // Approve only the exact, single synthetic change from this test.
-async function patchClient(url, { cwd, env }, { file, model, prompt, add }) {
-  const args = ['app-server', '--stdio', ...[
+async function patchClient(url, { cwd, env }, { file, model, prompt, add, before, proof }) {
+  const [cli, ...args] = [...program('codex', proof), 'app-server', '--stdio', ...[
     'model_provider="ollama"', 'analytics.enabled=false', 'features.shell_tool=false',
     'features.multi_agent=false', 'features.goals=false', 'web_search="disabled"', 'features.apps=false',
   ].flatMap(setting => ['-c', setting])];
-  const child = spawn(executable('codex'), args, {
-    cwd, env: { ...env, CODEX_OSS_BASE_URL: url + '/v1' }, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'],
+  const child = spawn(cli, args, {
+    cwd, env: { ...env, CODEX_OSS_BASE_URL: url + '/v1' }, windowsHide: true, stdio: 'pipe',
   });
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', part => { stderr = (stderr + part).slice(-4096); });
   const timer = setTimeout(() => child.kill('SIGKILL'), 60000);
   const closed = once(child, 'close');
   const send = data => child.stdin.write(JSON.stringify(data) + '\n');
@@ -90,35 +101,38 @@ async function patchClient(url, { cwd, env }, { file, model, prompt, add }) {
       }
     }
     const [code] = await closed;
-    return { ok: finished && code === 0 };
+    return { ok: finished && code === 0, code, stderr, started: !!threadId };
   } finally {
     clearTimeout(timer);
     if (child.exitCode === null && !child.signalCode) child.kill('SIGKILL');
   }
 }
 
-function editClient(url, { cwd, env }, { name, tool, model, prompt }) {
+function editClient(url, { cwd, env }, { name, tool, model, prompt, proof }) {
   const allowed = './' + name;
-  const args = ['-p', '--model', model, '--output-format', 'json', '--no-session-persistence', '--tools', 'Read', tool,
+  const [cli, ...args] = [...program('claude', proof), '-p', '--model', model, '--output-format', 'json',
+    '--no-session-persistence', '--tools', 'Read', tool,
     '--strict-mcp-config', '--allowedTools', 'Read(' + allowed + ')', 'Edit(' + allowed + ')', 'Write(' + allowed + ')',
     '--setting-sources', 'project', '--permission-mode', 'dontAsk', '--disable-slash-commands', '--max-turns', '3'];
   return new Promise(resolve => {
-    const child = execFile(executable('claude'), args, { cwd, windowsHide: true, timeout: 60000,
+    const child = execFile(cli, args, { cwd, windowsHide: true, timeout: 60000,
       env: { ...env, ANTHROPIC_BASE_URL: url, ANTHROPIC_MODEL: model,
         ANTHROPIC_DEFAULT_HAIKU_MODEL: model, CLAUDE_CODE_SUBAGENT_MODEL: model },
-    }, err => resolve({ ok: !err }));
+    }, (err, stdout, stderr) => resolve({ ok: !err, code: err ? err.code : 0, stderr, started: !!stdout }));
     child.stdin.on('error', () => {});
     child.stdin.end(prompt);
   });
 }
 
-async function check(fixture, tool, add, document) {
+async function check(fixture, tool, add, document, proof) {
   const codex = tool === 'apply_patch';
   const agent = codex ? 'codex' : 'claude';
   const model = codex ? 'gpt-5.5' : 'qwen3:4b-instruct';
   const name = document ? 'example.md' : 'distance.js';
   const file = join(fixture.cwd, name);
-  const prompt = (add ? 'Add the example to ' : 'Change subtraction to addition in ') + name;
+  const before = proof?.passing ? alreadyCorrect : broken;
+  const prompt = proof ? 'Fix distance.js if needed so distance adds eight to a number.' :
+    (add ? 'Add the example to ' : 'Change subtraction to addition in ') + name;
   if (!add) await writeFile(file, before + '\n', { flag: 'wx' });
   const steps = [];
   if (codex) {
@@ -131,24 +145,52 @@ async function check(fixture, tool, add, document) {
     steps.push({ tool, args: { file_path: file, ...edit } });
   }
   const client = codex ? patchClient : editClient;
-  const run = url => client(url, fixture, { name, file, tool, model, prompt, add });
+  let outcome;
+  const run = async url => {
+    outcome = await client(url, fixture, { name, file, tool, model, prompt, add, before, proof });
+    return outcome;
+  };
   const observed = [];
   const result = await bridge({ agent, model, limit: steps.length + 1, run }, async ({ packet, res, index }) => {
     const messages = codex ? packet.input : packet.messages;
-    const hits = JSON.stringify(messages).split(reminder).length - 1;
+    const text = JSON.stringify(messages);
+    assert.ok(!text.includes('Host · Project tests'));
+    if (proof) assert.ok(text.includes(prompt));
+    const hits = text.split(reminder).length - 1;
     observed.push(hits);
     if (hits) assert.ok(messages.some(m => m.role === (codex ? 'developer' : 'system') && JSON.stringify(m).includes(reminder)));
     if (index === steps.length) return localMessage(res, agent, 'Finished.', model);
     assert.ok(packet.tools.some(t => t.name === steps[index].tool));
     respond(res, agent, index, steps[index]);
+  }).catch(error => {
+    // The bridge normally treats zero model requests as a broken client.
+    if (proof?.strict && proof.passing && !observed.length && outcome?.code === 1 && !outcome.started &&
+        error.message === agent + ' never reached the local provider.') return { ...outcome, count: 0 };
+    throw error;
   });
+  if (proof?.strict && proof.passing) {
+    assert.equal(result.count, 0);
+    assert.equal(await readFile(file, 'utf8'), before + '\n');
+    return result;
+  }
   assert.ok(result.ok && !result.capped && result.count === steps.length + 1, 'Unexpected session result.');
   assert.equal((await readFile(file, 'utf8')).replaceAll('\r\n', '\n'), after + '\n', 'Fixture edit failed.');
   assert.deepEqual(observed, [...steps.map(() => 0), document ? 0 : 1]);
+  if (proof) return result;
   console.log(agent, tool, add ? 'add' : 'update', name, 'reminders per request', observed.join(' → '));
 }
 
-await withEditFixture(async open => {
+// No caller-supplied paths, executables or edits. All commands, file contents
+// and approval checks are bound to a fresh disposable project.
+export function withNativeRepair(agent, passing, strict, verify) {
+  assert.ok(['codex', 'claude'].includes(agent) && typeof passing === 'boolean' && typeof strict === 'boolean');
+  return withEditFixture(open => open(agent, fixture => {
+    const run = () => check(fixture, agent === 'codex' ? 'apply_patch' : 'Edit', false, false, { passing, strict });
+    return verify({ cwd: fixture.cwd, env: { ...fixture.env }, run });
+  }));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await withEditFixture(async open => {
   for (const [tool, add, document] of [
     ['apply_patch', false], ['apply_patch', true], ['apply_patch', false, true],
     ['Edit', false], ['Write', false], ['Write', true], ['Edit', false, true], ['Write', true, true],

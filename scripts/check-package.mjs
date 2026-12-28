@@ -71,11 +71,18 @@ try {
     "test('one edit', () => assert.equal(readFileSync('item.txt', 'utf8'), 'after'));",
   ].join('\n'));
   const tested = spawnSync(process.execPath, [proof, 'run', '--target', 'item.txt', '--test', 'checks.mjs',
-    '--before', '--yes', '--', process.execPath, '-e', "require('node:fs').writeFileSync('item.txt', 'after')"],
+    '--require-failure', '--guard', 'package.json', '--yes', '--', process.execPath, '-e', "require('node:fs').writeFileSync('item.txt', 'after')"],
     { cwd: proofProject, encoding: 'utf8', windowsHide: true });
   assert.ifError(tested.error);
   assert.equal(tested.status, 0, tested.stderr);
   assert.match(tested.stderr, /before save\) FAIL\. 1 total[\s\S]+after save\) PASS\. 1 total/);
+  const skipped = spawnSync(process.execPath, [proof, 'run', '--target', 'item.txt', '--test', 'checks.mjs',
+    '--require-failure', '--guard', 'package.json', '--yes', '--', process.execPath, '-e', "require('node:fs').writeFileSync('item.txt', 'unexpected')"],
+    { cwd: proofProject, encoding: 'utf8', windowsHide: true });
+  assert.ifError(skipped.error);
+  assert.equal(skipped.status, 1, skipped.stderr);
+  assert.match(skipped.stderr, /No failing assertion in the starting tests\. Agent not launched\./);
+  assert.equal(await readFile(join(proofProject, 'item.txt'), 'utf8'), 'after');
   const retry = join(root, manifest.bin['ape-retries']);
   const exercise = execFileSync(process.execPath, [retry, '--preview'], { cwd, encoding: 'utf8', windowsHide: true });
   const { advice } = await import(pathToFileURL(join(root, 'profiles/repeated-failure.mjs')));

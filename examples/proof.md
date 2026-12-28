@@ -44,11 +44,33 @@ Host · Project tests (after save) PASS. 1 total, 1 passed, 0 failed, 0 skipped,
 
 - For your own project, replace the file paths and request. Use ordinary unlinked files up to 4 MiB in a standard Git root. Use forward slashes, exact capitalization and simple names. Git must see every named file. Choose distinct `.js`, `.mjs` or `.cjs` suites with registered Node tests.
 - Omit `--before` for a final check only. With `--before`, an unreadable result blocks launch. A passing starting suite is allowed. Check the first line yourself if reproducing a bug matters.
-- APE starts the final test only when the program exits successfully, the target bytes change and the named test files stay unchanged. It checks those files at checkpoints. Other dependencies, test contents loaded through imports and intermediate edits are outside that check.
-- The wrapper uses `node --test --test-reporter=tap --test-timeout=20000 -- FILE` with a 30-second process limit and a 1 MiB combined output limit per test run. It suppresses test output except the counts. Cancellation stops the direct child. Descendant processes can outlive it.
+- APE starts the final test only when the program exits successfully, the target bytes change and the named tests and guards stay unchanged at checkpoints. Imported helpers must be named with `--guard` to be checked. Other dependencies and intermediate edits are outside that check.
+- The default wrapper uses `node --test --test-reporter=tap --test-timeout=20000 -- FILE` with a 30-second process limit and a 1 MiB combined output limit per test run. It suppresses test output except the counts. Cancellation stops the direct child. Descendant processes can outlive it.
 - A verified final pass exits 0. Missing evidence, failed or incomplete tests, changed test totals or no change exit 1. Invalid setup exits 2. The wrapper passes through a nonzero program exit. Review the diff and run the full suite before merging.
 
 The wrapper sees the process start and exit. It cannot see tests the agent ran on its own, so it can duplicate them. It makes no claim about what the model saw. The [comparison](../eval/agent/boundary/README.md) measures a host with direct access to edit and test tools. Its cost results apply to that integration only.
+
+## Require a failing test before launch
+
+Use this option for a reproducible repair. If you need the agent to investigate a bug that has no failing test yet, keep `--before`. A passing suite can miss the bug.
+
+1. Copy the [full example](save-button) from the current repository as described above. The shorter browser exercise omits the extra suites. Review [all.mjs](save-button/all.mjs), both suites and their helper. Run `node --test all.mjs` in the disposable project. The original has **two failures out of four**.
+2. Preview one command. [Choose the suite and client in the browser](https://dattadhebe.github.io/ape/reporter/proof.html#launch) or copy a line below. The preview runs neither the tests nor the agent.
+3. After reviewing the paths and permissions, insert `--yes` immediately before `--`. The trusted program and tests can change local files. Review the diff even if verification fails.
+
+```sh
+npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof run --target save.mjs --test all.mjs --require-failure --guard suite.mjs --guard regression.mjs --guard check.mjs -- codex exec "Fix duplicate saves in save.mjs. Keep retries and independent buttons working."
+```
+
+```sh
+npx --ignore-scripts --package=github:DattaDhebe/ape ape-proof run --target save.mjs --test all.mjs --require-failure --guard suite.mjs --guard regression.mjs --guard check.mjs -- claude -p "Fix duplicate saves in save.mjs. Keep retries and independent buttons working."
+```
+
+`--require-failure` includes the starting run. APE looks for a failing Node assertion inside a registered test. It requires complete counts from the Node test runner and the TAP report. A green suite, ordinary exception, incomplete run, skipped test or missing evidence stops the launch with exit 1. A refusal leaves the request unresolved. Check the suite and reproduce the bug before trying again.
+
+After a successful program exit and a changed target, the same registered tests must pass. APE compares names, types, paths, source locations, nesting and order. A changed set fails verification even if the total stayed the same. Use one `--guard PATH` per helper or fixture, with or without strict mode. APE checks file identity, metadata and contents at checkpoints. This cannot detect every intermediate change, prove which assertions ran or guarantee test coverage.
+
+**Which tests should run first?** The combined `all.mjs` runs all four cases before and after. Using `--test suite.mjs --regression regression.mjs` runs only one case before launch. If it passes, strict mode stops without running the other three. [See how often each strategy missed a defect](../eval/reporter/regression/launch.md).
 
 ## Check a second suite
 
