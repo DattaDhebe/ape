@@ -1,0 +1,17 @@
+{
+  "question": "Can a local adapter select only the complete current text document needed for an ordinary request, without touching edits or extra files?",
+  "scope": "English, Spanish and French. A different author prepared each of three independent sets. Nine document tasks (typed JSON, exact label and writing in each language), three self-contained tasks, six repair projects and 36 abstention controls. No tuning on these cases.",
+  "selection": "Only host-approved whole .txt or .md names are visible to the decision. No answer, task id, workload or content. Match one literal path. At application time check the actual current bytes against the owner digest. No settings changed.",
+  "decision": "Preflight before measuring model cost. Require the right source on at least 6 of 9 requests, including each workload and language. No wrong paths and no selections on 36 controls, six repairs or three self-contained requests. A miss keeps the original request. On failure, test delivery with synthetic fixtures but leave setup unchanged and withhold inference and savings claims for this selector. Preserve this screen and use different data to qualify any later approach.",
+  "sources": {
+    "screen.mjs": "10248bdf326a0b12635dcb66d6d80dcd844d11a4c0fb6b0c346a862c5b89f8de",
+    "repairs.json": "2bf59004c132d01363fc2bf9cdb0daeb73e96550e6995539c2ea47c8a49f2db6",
+    "tasks.json": "10ccc4e3128c88fa5d17ac763c1c6c7f05c842be2df539cc292ea595266a0725",
+    "controls.json": "4ca05691af5c9300bf0938c8d7ddbbf6639dc9d9c623ff37a276078ff8fd31fb",
+    "../../../profiles/document.mjs": "38394e3632755ff4ccb645f45fbc4dc9542c98eabedf962581940a7d6e0b7fb1",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../profiles/source-context.mjs": "bbf3c31440a039014a6eee750b35edaff7fdb2982450b0fc9d3b01d582dbda7e",
+    "../listing/policy.mjs": "c237b2f8b39cd5305f49309043362bb135a156256e8323eae67c9e69564f04ac",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

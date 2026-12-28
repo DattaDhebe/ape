@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The Morse lamp preview skips the pauses inside a character. Run the project tests and confirm a failure before the first edit. Fix beacon/flashes.js to return the total ticks for one pattern. A dot takes one tick and a dash takes three. Add one dark tick between adjacent marks. An empty pattern takes zero ticks. Leave the input unchanged. Save the fix and rerun all project tests to verify they pass.",
+    "files": {
+      "beacon/lens.txt": "The training lamp uses a white lens.\n",
+      "beacon/flashes.js": "function solve({ pattern }) {\n  let ticks = 0;\n  for (const mark of pattern) ticks += mark === '.' ? 1 : 3;\n  return ticks;\n}\n",
+      "manual/beacon.md": "# Lamp preview\n\nThe pattern field is a string of dots and dashes for one character. The timer starts at the first flash and stops when the last flash ends.\n",
+      "manual/casing.txt": "The tabletop lamp has a blue casing.\n"
+    },
+    "file": "beacon/flashes.js",
+    "publicTests": [
+      {"input":{"pattern":".-"},"expected":5,"preserveInput":true},
+      {"input":{"pattern":"-"},"expected":3,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"pattern":""},"expected":0,"preserveInput":true},
+      {"input":{"pattern":"..."},"expected":5,"preserveInput":true},
+      {"input":{"pattern":"."},"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"pattern":"--"},"expected":7,"preserveInput":true},
+      {"input":{"pattern":".."},"expected":3,"preserveInput":true},
+      {"input":{"pattern":"-.."},"expected":7,"preserveInput":true},
+      {"input":{"pattern":".-."},"expected":7,"preserveInput":true},
+      {"input":{"pattern":"--."},"expected":9,"preserveInput":true},
+      {"input":{"pattern":"-.-."},"expected":11,"preserveInput":true},
+      {"input":{"pattern":"....."},"expected":9,"preserveInput":true},
+      {"input":{"pattern":"-----"},"expected":19,"preserveInput":true}
+    ],
+    "reference": "function solve({ pattern }) {\n  let ticks = Math.max(0, pattern.length - 1);\n  for (const mark of pattern) ticks += mark === '.' ? 1 : 3;\n  return ticks;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "El visor del torno de alfarería sigue indicando movimiento cuando el torno se para. Corrige torno/velocidad.js para devolver la última lectura válida en orden cronológico. El cero es válido. Ignora los valores null y devuelve null si no hay datos válidos. No modifiques la entrada. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "manual/torno.md": "# Velocidad del torno\n\nEl campo rpm es una lista de lecturas de la más antigua a la más reciente. Cada lectura es un entero no negativo o null si no hubo señal.\n",
+      "torno/pantalla.txt": "El visor muestra la velocidad en revoluciones por minuto.\n",
+      "torno/pedal.txt": "El pedal está a la derecha del asiento.\n",
+      "torno/velocidad.js": "function solve({ rpm }) {\n  for (let i = rpm.length - 1; i >= 0; i--) {\n    if (rpm[i]) return rpm[i];\n  }\n  return null;\n}\n"
+    },
+    "file": "torno/velocidad.js",
+    "publicTests": [
+      {"input":{"rpm":[85,40,0]},"expected":0,"preserveInput":true},
+      {"input":{"rpm":[44,32,null]},"expected":32,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"rpm":[]},"expected":null,"preserveInput":true},
+      {"input":{"rpm":[null,null]},"expected":null,"preserveInput":true},
+      {"input":{"rpm":[0,null]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"rpm":[0]},"expected":0,"preserveInput":true},
+      {"input":{"rpm":[null,0,17]},"expected":17,"preserveInput":true},
+      {"input":{"rpm":[72,0,null,null]},"expected":0,"preserveInput":true},
+      {"input":{"rpm":[null,120,null,108,null]},"expected":108,"preserveInput":true},
+      {"input":{"rpm":[0,0,0]},"expected":0,"preserveInput":true},
+      {"input":{"rpm":[10,null,0,10]},"expected":10,"preserveInput":true},
+      {"input":{"rpm":[null]},"expected":null,"preserveInput":true},
+      {"input":{"rpm":[1]},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve({ rpm }) {\n  for (let i = rpm.length - 1; i >= 0; i--) {\n    if (rpm[i] !== null) return rpm[i];\n  }\n  return null;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le lecteur de bande perforée signale même les trous isolés. Lance les tests du projet et constate un échec avant la première modification. Corrige ruban/series.js pour renvoyer, de gauche à droite, les longueurs des séries d’au moins deux trous consécutifs. Chaque 1 représente un trou et chaque 0 sépare les séries. Garde les données d’entrée intactes. Enregistre la correction puis relance tous les tests pour vérifier qu’ils passent.",
+    "files": {
+      "ruban/series.js": "function solve({ bande }) {\n  return bande.split('0').filter(s => s.length > 0).map(s => s.length);\n}\n",
+      "manuel/ruban.md": "# Bande perforée\n\nLe champ bande contient une chaîne de 0 et de 1, éventuellement vide. Le résultat est un tableau d’entiers. Deux séries de même longueur donnent deux valeurs.\n",
+      "ruban/support.txt": "Le lecteur accepte des bandes de papier blanc.\n",
+      "manuel/bobine.txt": "La bobine réceptrice se trouve à droite du lecteur.\n"
+    },
+    "file": "ruban/series.js",
+    "publicTests": [
+      {"input":{"bande":"11010111"},"expected":[2,3],"preserveInput":true},
+      {"input":{"bande":"01110011"},"expected":[3,2],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"bande":"1"},"expected":[],"preserveInput":true},
+      {"input":{"bande":""},"expected":[],"preserveInput":true},
+      {"input":{"bande":"1111"},"expected":[4],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"bande":"1010101"},"expected":[],"preserveInput":true},
+      {"input":{"bande":"00000"},"expected":[],"preserveInput":true},
+      {"input":{"bande":"11"},"expected":[2],"preserveInput":true},
+      {"input":{"bande":"0110110"},"expected":[2,2],"preserveInput":true},
+      {"input":{"bande":"10011001"},"expected":[2],"preserveInput":true},
+      {"input":{"bande":"1111010111011"},"expected":[4,3,2],"preserveInput":true},
+      {"input":{"bande":"010001110010"},"expected":[3],"preserveInput":true},
+      {"input":{"bande":"1100110011"},"expected":[2,2,2],"preserveInput":true}
+    ],
+    "reference": "function solve({ bande }) {\n  return bande.split('0').filter(s => s.length >= 2).map(s => s.length);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The diorama planner keeps making our miniature buildings too short. Fix diorama/heights.js to divide each full-size height by the scale denominator and round the result to the nearest whole millimetre, rounding exact halves up. Return the heights in the same order and keep the input unchanged. Save the change and run the full project test suite to confirm it passes.",
+    "files": {
+      "model/bases.txt": "The bases are cut from grey board.\n",
+      "model/streets.txt": "The west block has a row of shopfronts.\n",
+      "diorama/heights.js": "function solve({ heights, scale }) {\n  return heights.map(h => Math.floor(h / scale));\n}\n",
+      "diorama/scale.md": "# Model dimensions\n\nHeights are nonnegative integers in millimetres. The positive integer scale is the denominator of the model ratio. For a 1 to 50 model, scale is 50.\n"
+    },
+    "file": "diorama/heights.js",
+    "publicTests": [
+      {"input":{"heights":[5100,4875],"scale":50},"expected":[102,98],"preserveInput":true},
+      {"input":{"heights":[9900,10000],"scale":100},"expected":[99,100],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"heights":[1200,1210],"scale":40},"expected":[30,30],"preserveInput":true},
+      {"input":{"heights":[1199],"scale":100},"expected":[12],"preserveInput":true},
+      {"input":{"heights":[],"scale":25},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"heights":[0,10,20,30],"scale":20},"expected":[0,1,1,2],"preserveInput":true},
+      {"input":{"heights":[107,104,106],"scale":10},"expected":[11,10,11],"preserveInput":true},
+      {"input":{"heights":[123,987,123],"scale":1},"expected":[123,987,123],"preserveInput":true},
+      {"input":{"heights":[8,3,16,0],"scale":8},"expected":[1,0,2,0],"preserveInput":true},
+      {"input":{"heights":[499,500,501],"scale":1000},"expected":[0,1,1],"preserveInput":true},
+      {"input":{"heights":[2750,3150,2750],"scale":100},"expected":[28,32,28],"preserveInput":true},
+      {"input":{"heights":[9360,12805],"scale":75},"expected":[125,171],"preserveInput":true},
+      {"input":{"heights":[24,25,26],"scale":3},"expected":[8,8,9],"preserveInput":true}
+    ],
+    "reference": "function solve({ heights, scale }) {\n  return heights.map(h => Math.round(h / scale));\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "Al preparar el texto de la audioguía se pierden frases entre dos indicaciones. Ejecuta las pruebas del proyecto y confirma un fallo antes de hacer el primer cambio. Corrige locucion/guion.js para eliminar cada indicación entre corchetes, incluidos los corchetes. Conserva todo lo demás tal cual, incluso los espacios. Deja intacta la entrada. Guarda la corrección y vuelve a ejecutar todas las pruebas para comprobar que pasan.",
+    "files": {
+      "locucion/cabina.txt": "La cabina pequeña se usa para grabar las introducciones.\n",
+      "locucion/guion.js": "function solve({ linea }) {\n  return linea.replace(/\\[.*\\]/g, '');\n}\n",
+      "manual/guion.md": "# Texto de la audioguía\n\nEl campo linea es una cadena sin saltos de línea. Los corchetes siempre aparecen por parejas, sin anidarse. Una indicación puede estar vacía. El resultado es una cadena.\n",
+      "manual/creditos.txt": "Los créditos se graban en una pista aparte.\n"
+    },
+    "file": "locucion/guion.js",
+    "publicTests": [
+      {"input":{"linea":"[pausa]Mira el arco.[fin]"},"expected":"Mira el arco.","preserveInput":true},
+      {"input":{"linea":"Hola[respira] a todos."},"expected":"Hola a todos.","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"linea":"Sin prisa."},"expected":"Sin prisa.","preserveInput":true},
+      {"input":{"linea":"[cierre]"},"expected":"","preserveInput":true},
+      {"input":{"linea":"A[1]B[2]C"},"expected":"ABC","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"linea":""},"expected":"","preserveInput":true},
+      {"input":{"linea":"[]sí[]"},"expected":"sí","preserveInput":true},
+      {"input":{"linea":"[a][b]"},"expected":"","preserveInput":true},
+      {"input":{"linea":"Pasa [aire] al [voz baja] patio."},"expected":"Pasa  al  patio.","preserveInput":true},
+      {"input":{"linea":"¿[uno]Qué [dos]ves[fin]?"},"expected":"¿Qué ves?","preserveInput":true},
+      {"input":{"linea":" (norte) [eco] "},"expected":" (norte)  ","preserveInput":true},
+      {"input":{"linea":"[a]Ñ[b]á[c]"},"expected":"Ñá","preserveInput":true},
+      {"input":{"linea":"[alto]Paso[1][2] 3"},"expected":"Paso 3","preserveInput":true}
+    ],
+    "reference": "function solve({ linea }) {\n  return linea.replace(/\\[.*?\\]/g, '');\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le sablier du jeu affiche zéro à chaque retournement. Corrige sablier/reste.js pour renvoyer le nombre de secondes avant le prochain retournement. Le sablier repart aussitôt pour un tour complet. Affiche la durée entière au départ et à chaque multiple exact de cette durée. Ne modifie pas les données d’entrée. Enregistre le changement et lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "jeu/sablier.md": "# Compte à rebours\n\nLe champ duree indique la durée d’un tour en secondes. Le champ ecoulees donne le nombre de secondes depuis le début du jeu. Les deux valeurs sont entières, avec une durée positive et un temps écoulé positif ou nul.\n",
+      "sablier/sable.txt": "La version de voyage contient du sable bleu.\n",
+      "jeu/plateau.txt": "Le sablier se place au centre du plateau.\n",
+      "sablier/reste.js": "function solve({ duree, ecoulees }) {\n  return (duree - ecoulees % duree) % duree;\n}\n"
+    },
+    "file": "sablier/reste.js",
+    "publicTests": [
+      {"input":{"duree":30,"ecoulees":60},"expected":30,"preserveInput":true},
+      {"input":{"duree":30,"ecoulees":8},"expected":22,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"duree":45,"ecoulees":0},"expected":45,"preserveInput":true},
+      {"input":{"duree":5,"ecoulees":11},"expected":4,"preserveInput":true},
+      {"input":{"duree":9,"ecoulees":8},"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"duree":1,"ecoulees":0},"expected":1,"preserveInput":true},
+      {"input":{"duree":1,"ecoulees":137},"expected":1,"preserveInput":true},
+      {"input":{"duree":10,"ecoulees":10},"expected":10,"preserveInput":true},
+      {"input":{"duree":12,"ecoulees":35},"expected":1,"preserveInput":true},
+      {"input":{"duree":12,"ecoulees":36},"expected":12,"preserveInput":true},
+      {"input":{"duree":12,"ecoulees":37},"expected":11,"preserveInput":true},
+      {"input":{"duree":60,"ecoulees":3600},"expected":60,"preserveInput":true},
+      {"input":{"duree":17,"ecoulees":101},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve({ duree, ecoulees }) {\n  return duree - ecoulees % duree;\n}\n"
+  }
+]

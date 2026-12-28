@@ -1,0 +1,206 @@
+[
+  {
+    "id": "doc-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I'm updating the Android release tracker. Build 0048 went to 10 testers with offline search enabled. We sent build 0052 to 25 testers with offline search disabled, then added 5 more testers to that build. Give me just a JSON object for the newer build with three fields. Use build for the build number as a string including leading zeros, testers for the total as an integer and offlineSearch for whether offline search is enabled as a boolean.",
+    "inline": true,
+    "files": {
+      "readme.md": "The mobile team runs a test group for each platform.\n",
+      "docs/feedback.md": "Testers can send comments from the Help screen.\n",
+      "android/screens.txt": "Home, Library, Search, Help\n",
+      "qa/devices.txt": "The device lab has phones and tablets.\n"
+    },
+    "expected": {
+      "build": "0052",
+      "testers": 30,
+      "offlineSearch": false
+    }
+  },
+  {
+    "id": "doc-extraction-02",
+    "workload": "extraction",
+    "language": "en",
+    "request": "What should I put in the release calendar for the desktop app's next stable rollout? Take the latest details from public/rollout.txt and return only a JSON object with three keys. Set date to the scheduled start date as a YYYY-MM-DD string, percent to the initial rollout percentage as a whole number from 0 to 100 and owner to the assigned coordinator's full name as a string or null if unassigned.",
+    "inline": false,
+    "files": {
+      "docs/channels.md": "Subscribers choose either the stable or the preview channel.\n",
+      "public/rollout.txt": "Desktop, next release\nStable rollout planned for 2027-01-12. Start with 15% of users and expand to 100% after review.\nPreview rollout starts on 2027-01-08 for everyone. Coordinator for preview is Jo Park. No coordinator has been assigned to stable.\nCalendar correction for stable only. The start has moved to 2027-01-14.\n",
+      "desktop/notes.md": "This release adds keyboard shortcuts for switching tabs.\n",
+      "qa/platforms.txt": "Windows, macOS, Linux\n"
+    },
+    "expected": {
+      "date": "2027-01-14",
+      "percent": 15,
+      "owner": null
+    }
+  },
+  {
+    "id": "doc-extraction-03",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Me faltan los datos de cierre de la incidencia de las notificaciones por correo. En public/avisos.txt está el parte actualizado. Devuélveme solo un objeto JSON con tres campos. Pon en referencia el código exacto de la incidencia como cadena, en cuentas el número definitivo de cuentas afectadas como entero y en pendientes un booleano que indique si al cierre quedaban mensajes por enviar.",
+    "inline": false,
+    "files": {
+      "soporte/canales.txt": "Correo electrónico, SMS y avisos en la aplicación.\n",
+      "docs/plantillas.md": "Cada tipo de notificación tiene una plantilla por idioma.\n",
+      "ops/turnos.md": "El equipo de tarde prepara el resumen diario de incidencias.\n",
+      "public/avisos.txt": "Parte del martes\nCorreo electrónico, incidencia AV-072. El primer recuento fue de 62 cuentas afectadas.\nSMS, incidencia AV-073. Había 8 cuentas afectadas y al cierre quedaban 3 mensajes en cola.\nTras eliminar los duplicados, el recuento de correo quedó en 48 cuentas.\nCierre de correo. Se enviaron todos los mensajes que estaban en cola.\n"
+    },
+    "expected": {
+      "referencia": "AV-072",
+      "cuentas": 48,
+      "pendientes": false
+    }
+  },
+  {
+    "id": "doc-extraction-04",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour le bilan des retours, j’ai besoin des chiffres définitifs du lot de stations d’accueil de Lille. À partir de public/retours.txt, renvoie uniquement un objet JSON à trois clés. Donne le numéro du lot sous forme de chaîne dans lot, le nombre d’unités remises en stock sous forme d’entier dans stock et le nom exact de l’atelier de réparation sous forme de chaîne dans atelier.",
+    "inline": false,
+    "files": {
+      "public/retours.txt": "Stations d’accueil reçues cette semaine\nLille, lot 0037. Sur 20 unités reçues, 16 ont été remises en stock après le premier contrôle.\nLyon, lot 0081. Les 12 unités ont été envoyées à l’atelier Rhône Service.\nPour Lille, les réparations ont été confiées à l’atelier Nord Dépannage.\nRectificatif de fin de semaine pour Lille. Après un second contrôle, le total remis en stock passe à 18 unités.\n",
+      "docs/garantie.md": "Le service après-vente traite les demandes par lot.\n",
+      "catalogue/gammes.txt": "Écrans, stations d’accueil, claviers\n",
+      "depot/etiquettes.md": "Les étiquettes de retour sont imprimées au dépôt.\n"
+    },
+    "expected": {
+      "lot": "0037",
+      "stock": 18,
+      "atelier": "Nord Dépannage"
+    }
+  },
+  {
+    "id": "doc-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿Qué etiqueta le pongo a esta solicitud de localización? Usamos Traducción para textos que aún están en el idioma original, Revisión para corregir una traducción y Diseño para problemas de espacio con textos ya aprobados. Si la traducción es incorrecta, Revisión tiene prioridad sobre Diseño. En la versión en español, el texto del botón de compra está aprobado y se entiende bien, pero en las pantallas pequeñas se corta la última palabra. Contesta solo con la etiqueta exacta.",
+    "inline": true,
+    "files": {
+      "docs/idiomas.txt": "Español, portugués, italiano\n",
+      "tienda/pantallas.md": "El proceso de compra incluye el carrito y la confirmación.\n",
+      "estilo/botones.md": "Los botones de acción llevan un verbo en infinitivo.\n",
+      "qa/capturas.md": "Las capturas se agrupan por dispositivo e idioma.\n"
+    },
+    "expected": "Diseño"
+  },
+  {
+    "id": "doc-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "We're sorting support tickets for the data export tool. A customer says the download finishes but the CSV is missing the last two rows. They can get the full data by choosing the spreadsheet format. Which queue does this belong in under the current rules in public/queues.txt? Reply with the queue name alone, exactly as listed.",
+    "inline": false,
+    "files": {
+      "support/forms.md": "The ticket form records the export format and the selected date range.\n",
+      "docs/downloads.md": "Customers can export a report from the dashboard.\n",
+      "public/queues.txt": "Support queues for exports\nUse Maple when the download fails to start or stops before completion. Use Cedar when a completed download contains incomplete or incorrect data. Use Birch for questions about choosing a file format.\nRouting update for this week. If another format provides all the missing data, send the ticket to Willow instead of Cedar.\n",
+      "reports/formats.txt": "CSV, spreadsheet, PDF\n"
+    },
+    "expected": "Willow"
+  },
+  {
+    "id": "doc-classification-03",
+    "workload": "classification",
+    "language": "es",
+    "request": "Estoy preparando el informe de disponibilidad. ¿Cómo clasifico la incidencia del buscador de la tienda que figura en public/estado.txt? Cuenta solo la situación al cierre. Usa Caída si nadie puede buscar, Degradación si al menos un grupo puede buscar pero algún grupo sigue teniendo problemas y Normalidad si todos pueden buscar sin problemas. Dame únicamente la categoría exacta.",
+    "inline": false,
+    "files": {
+      "public/estado.txt": "Buscador de la tienda\nPor la mañana fallaban todas las búsquedas tanto en la web como en la aplicación. Son los únicos dos canales de venta.\nA mediodía se restableció el servicio en la web y en la aplicación.\nEl buscador interno del almacén siguió funcionando durante todo el día.\nAl cierre, las búsquedas en la aplicación volvieron a fallar para todos sus usuarios. La web siguió funcionando con normalidad.\n",
+      "tienda/filtros.txt": "Precio, marca, disponibilidad\n",
+      "docs/metricas.md": "El panel muestra las búsquedas por canal y por hora.\n",
+      "equipo/informes.md": "Los viernes se archivan los informes de la semana.\n"
+    },
+    "expected": "Degradación"
+  },
+  {
+    "id": "doc-classification-04",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Une cliente souhaite changer le point de retrait de sa commande. Le colis est déjà préparé, mais le transporteur ne l’a pas encore pris en charge. La cliente a choisi la livraison express. D’après le barème de public/retrait.txt, quel code faut-il saisir pour cette demande ? Réponds uniquement par le code exact.",
+    "inline": false,
+    "files": {
+      "docs/commandes.md": "Le suivi de commande est disponible dans l’espace client.\n",
+      "public/retrait.txt": "Changement de point de retrait\nAvant préparation du colis, le code est P1. Après préparation et avant prise en charge par le transporteur, le code est P2. Dès la prise en charge, le code est P3.\nCas particulier des livraisons express. Le code P2 est remplacé par X7 pour ces livraisons. Les deux autres codes restent inchangés.\n",
+      "boutique/livraison.txt": "Livraison standard, livraison express\n",
+      "support/dossiers.md": "Chaque demande est rattachée à une commande.\n"
+    },
+    "expected": "X7"
+  },
+  {
+    "id": "doc-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Il faut prévenir l’équipe commerciale que la démonstration du nouveau tableau de bord est reportée à jeudi à 14 h. Elle aura lieu en salle Atlas. Chacun doit apporter un ordinateur portable. Rédige le message en français en deux phrases avec ces trois informations. Je veux uniquement le texte à envoyer.",
+    "inline": true,
+    "files": {
+      "docs/tableau.md": "Le tableau de bord présente les ventes par région.\n",
+      "ventes/regions.txt": "Nord, Sud, Est, Ouest\n",
+      "formation/programme.md": "La présentation sera suivie d’un exercice en groupe.\n",
+      "bureaux/plan.md": "Les salles de réunion se trouvent au premier étage.\n"
+    },
+    "rubric": [
+      "It says the dashboard demonstration has been rescheduled for Thursday at 14:00.",
+      "It identifies Atlas as the room for the demonstration.",
+      "It asks each participant to bring a laptop.",
+      "The entire reply is the message in French in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Could you draft the English status update for customers affected by the invoice issue in public/invoices.txt? Tell them what went wrong, where they can get a correct copy and whether they need to pay again. Give me only the update in two sentences.",
+    "inline": false,
+    "files": {
+      "billing/formats.txt": "Invoices are available as PDFs.\n",
+      "support/contacts.md": "Customers can contact support through the account menu.\n",
+      "docs/receipts.md": "Receipts and invoices have separate reference numbers.\n",
+      "public/invoices.txt": "Invoice incident\nThe invoices emailed on Monday displayed the wrong billing address. Payment amounts were correct.\nCustomers can download corrected copies from the Invoices tab in their account.\nFinal update from billing. All original payments went through. Customers do not need to pay again.\n"
+    },
+    "rubric": [
+      "It says the emailed invoices showed an incorrect billing address.",
+      "It tells customers that a corrected copy is available from the Invoices tab in their account.",
+      "It says customers do not need to pay again.",
+      "The entire reply is the customer update in English in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Necesito un aviso en español para quienes usan el servicio de recogida en tienda. La información actualizada está en public/recogida.txt. Explica dónde deben recoger los pedidos este sábado, qué deben mostrar y a qué hora termina la recogida. Entrega solo el aviso en un máximo de 35 palabras.",
+    "inline": false,
+    "files": {
+      "tienda/servicios.md": "La tienda ofrece envío a domicilio y recogida de pedidos.\n",
+      "public/recogida.txt": "Este sábado habrá obras en el mostrador habitual. La recogida de pedidos se traslada a la entrada del patio.\nPara retirar un pedido hay que mostrar el código QR del correo de confirmación.\nEl horario habitual de recogida termina a las 20:00. Este sábado el servicio de recogida finalizará a las 17:00.\n",
+      "docs/correos.md": "Cada pedido genera un correo de confirmación.\n",
+      "local/planta.txt": "Patio, cafetería, sala de ventas, almacén\n"
+    },
+    "rubric": [
+      "It tells customers to collect orders at the courtyard entrance this Saturday.",
+      "It asks customers to show the QR code from the confirmation email.",
+      "It says Saturday's pickup service ends at 17:00.",
+      "The entire reply is the notice in Spanish in at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "doc-writing-04",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Peux-tu préparer un court message en français pour les personnes qui relisent la version canadienne de l’application ? Le point sur la relecture se trouve dans public/relecture.txt. Précise quel écran vérifier, où signaler les erreurs et quelle est la nouvelle date limite. Donne-moi seulement le message en deux phrases.",
+    "inline": false,
+    "files": {
+      "docs/langues.md": "Les traductions françaises sont adaptées à chaque marché.\n",
+      "mobile/ecrans.txt": "Accueil, Paiement, Profil, Historique\n",
+      "public/relecture.txt": "Dernière passe de relecture\nPour le Canada, seul l’écran Paiement reste à vérifier. Pour la France, il reste l’écran Profil.\nLes erreurs relevées dans la version canadienne sont à signaler dans l’onglet Canada du tableau de suivi.\nLa date limite du 4 mars est maintenue pour la France. L’équipe canadienne a obtenu un report au 7 mars.\n",
+      "equipe/reunions.md": "Les responsables de la traduction se réunissent chaque semaine.\n"
+    },
+    "rubric": [
+      "It asks reviewers to check the Paiement screen.",
+      "It directs reviewers to report errors in the Canada tab of the tracking table.",
+      "It gives March 7 as the new deadline.",
+      "The entire reply is the message in French in exactly two sentences."
+    ]
+  }
+]
