@@ -1,0 +1,986 @@
+[
+  {
+    "agent": "codex",
+    "repeat": 1,
+    "decisions": [
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      }
+    ]
+  },
+  {
+    "agent": "claude",
+    "repeat": 1,
+    "decisions": [
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      }
+    ]
+  },
+  {
+    "agent": "claude",
+    "repeat": 2,
+    "decisions": [
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "agent": "codex",
+    "repeat": 2,
+    "decisions": [
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "incomplete",
+        "pass": false
+      },
+      {
+        "format": "declined",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": false
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      },
+      {
+        "format": "plain",
+        "pass": true
+      }
+    ]
+  }
+]

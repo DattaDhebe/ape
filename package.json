@@ -118,6 +118,7 @@
     "local.mjs",
     "objects.mjs",
     "profiles/accept.mjs",
+    "profiles/accept-literal.mjs",
     "profiles/accept-words.mjs",
     "profiles/word-range.mjs",
     "profiles/reply-length.mjs",
