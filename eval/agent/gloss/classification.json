@@ -1,0 +1,29 @@
+[
+  {
+    "id": "triage-01",
+    "expected": "access",
+    "input": {
+      "en": "I can open the shared document, but when I try to edit it, the app says I only have permission to read it.",
+      "ar": "أستطيع فتح المستند المشترك، لكن عندما أحاول تعديله يخبرني التطبيق بأن لدي إذنًا بالقراءة فقط.",
+      "sw": "Ninaweza kufungua hati ya pamoja, lakini nikijaribu kuihariri, programu inasema nina ruhusa ya kuisoma tu."
+    }
+  },
+  {
+    "id": "triage-02",
+    "expected": "billing",
+    "input": {
+      "en": "I returned the shoes two weeks ago, but I still haven't received a refund.",
+      "ar": "أعدت الحذاء قبل أسبوعين، لكنني لم أسترد المبلغ حتى الآن.",
+      "sw": "Nilirudisha viatu wiki mbili zilizopita, lakini bado sijarejeshewa pesa zangu."
+    }
+  },
+  {
+    "id": "triage-03",
+    "expected": "display",
+    "input": {
+      "en": "On my phone, the names of the days overlap at the top of the calendar.",
+      "ar": "على هاتفي، تتداخل أسماء الأيام في أعلى التقويم.",
+      "sw": "Kwenye simu yangu, majina ya siku yanaingiliana sehemu ya juu ya kalenda."
+    }
+  }
+]

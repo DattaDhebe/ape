@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pickup-01",
+    "expected": "PK-5831",
+    "input": {
+      "en": "The warehouse confirmed pickup PK-5831 at the east gate. The driver canceled the pickup at the loading dock, PK-2746.",
+      "ar": "أكد فريق المستودع موعد الاستلام PK-5831 عند البوابة الشرقية. وألغى السائق موعد الاستلام PK-2746 عند رصيف التحميل.",
+      "sw": "Wafanyakazi wa ghala walithibitisha miadi ya kuchukua mzigo PK-5831 kwenye lango la mashariki. Dereva alighairi miadi ya kuchukua mzigo PK-2746 kwenye jukwaa la kupakia mizigo."
+    }
+  },
+  {
+    "id": "pickup-02",
+    "expected": "PK-0194",
+    "input": {
+      "en": "The pickup for the empty crates, PK-8625, is still tentative. The supplier confirmed pickup PK-0194 for the pallets.",
+      "ar": "لا يزال موعد استلام الصناديق الفارغة PK-8625 مبدئيًا. وأكد المورّد موعد استلام منصات التحميل PK-0194.",
+      "sw": "Miadi ya kuchukua makreti matupu PK-8625 bado haijathibitishwa. Msambazaji amethibitisha miadi ya kuchukua paleti PK-0194."
+    }
+  },
+  {
+    "id": "pickup-03",
+    "expected": "NONE",
+    "input": {
+      "en": "The courier canceled today's pickup PK-3972. The replacement pickup PK-6180 is awaiting confirmation.",
+      "ar": "ألغى مندوب التوصيل موعد الاستلام PK-3972 المقرر اليوم. وما زلنا ننتظر تأكيد الموعد البديل PK-6180.",
+      "sw": "Mjumbe alighairi miadi ya leo ya kuchukua mzigo PK-3972. Bado tunasubiri uthibitisho wa miadi mbadala PK-6180."
+    }
+  }
+]

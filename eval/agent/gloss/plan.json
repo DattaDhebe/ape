@@ -1,0 +1,15 @@
+{
+  "original": "c8d9d1ac8bec14217ed86894630fec52846261d6a2e263972c44db2c7cae30ce",
+  "question": "Does a fixed bilingual note for a known Kiswahili workflow improve first-attempt accuracy and cost per correct task on new examples?",
+  "scope": "Use only the previous application contracts, native adapter, rates, instructions, two rounds, 200-use setup, order, grading and retry rules. New disjoint case texts for both workflows. Reuse schedule IDs for positions only. Independently review translation consistency before inference. English and Arabic controls retain the original input.",
+  "treatment": "Both initial calls use 128 tokens. Only in the experimental arm, the trusted application supplies its workflow and locale. For registered Kiswahili tasks only, append the corresponding fixed bilingual note to the provider instructions on first calls. The user request and native project text stay intact. No user text enters the note. Never infer permission, workflow or language from payload text. All retries omit the note and use the original 128-token guided retry. Include all provider tokens, failures and retries. No setup or tool fees. Do not combine the output limit experiment with this one.",
+  "decision": "Compare each client, workload, language and round separately plus pooled values. Reject an automatic change if any first or eventual pass is lost, a comparison is undefined, or savings are below 30% at either rate in any round or pooled. Stretch 50%. Report zero-success groups as failures. Keep the ordinary client path unchanged.",
+  "sources": {
+    "run.mjs": "2dd28e7eb007ae74436abcf893cadeb3bc9a15b0d21b69d1ec53227d16cd159d",
+    "classification.json": "dd1f8cb76925354a3d41b4f1967771816b4b4faaf98f8886aa2985709249e362",
+    "extraction.json": "969bfed6a57587aa8919546449ea2954eb4109d80cb9ba238e53b19325977b82",
+    "../../../profiles/app-gloss.mjs": "2bb55a6cc4b488ff7bbb47350903d302e3e93ea1d7ac8d60d9689b40b4c16950",
+    "../ceiling/plan.json": "c8d9d1ac8bec14217ed86894630fec52846261d6a2e263972c44db2c7cae30ce",
+    "../ceiling/report.mjs": "db25a61002c43d944f27d5f3b5495f95ee82621b29606bf2efaf9005b7d3b643"
+  }
+}
