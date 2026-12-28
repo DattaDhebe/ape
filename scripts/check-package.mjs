@@ -150,6 +150,16 @@ try {
   });
   assert.equal(object.status, 0, object.stderr);
   assert.equal(object.stdout, nestedReply);
+  for (const [mode, spec, input, expected] of [
+    ['--label', 'दोष/ठीक', '**ठीक**', 'ठीक'],
+    ['--id', 'PK-/4/NONE', 'PK-0030\r\n', 'PK-0030'],
+    ['--id', 'PK-/4/NONE', 'PK-30', ''],
+  ]) {
+    const checked = spawnSync(process.execPath, [cli, 'accept', mode, spec],
+      { cwd, input, encoding: 'utf8', windowsHide: true });
+    assert.equal(checked.status, expected ? 0 : 1);
+    assert.equal(checked.stdout, expected);
+  }
   const prose = (spec, input) => spawnSync(process.execPath, [cli, 'accept', '--words', spec],
     { cwd, input, encoding: 'utf8', windowsHide: true });
   const originalText = 'Library doors open at nine.\r\n';

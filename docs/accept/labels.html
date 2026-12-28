@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Check one label or ID · APE</title>
+  <meta name="description" content="Try an exact label list or ID pattern on an agent’s final reply. Check the format locally and compare the accepted value with your source.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/accept/labels.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labels.css">
+  <script src="literal-engine.js" defer></script>
+  <script src="labels.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="./">Check JSON</a><a href="../agents/">Published tests</a><a href="#evidence">Replay results</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Check one label or ID</h1>
+  <p class="lead">When your program expects one exact value, set the rule and paste the agent’s complete reply. Try <strong>Wrong label</strong> to see a mistake pass the format check. Your data stays in this tab.</p>
+  <noscript>This local check needs JavaScript. You can also use the command below.</noscript>
+  <div class="samples" role="group" aria-label="Load a sample rule, reply and source value">
+    <span>Try an example</span>
+    <div class="options">
+      <button type="button" id="wrapped">Wrapped label</button>
+      <button type="button" id="wrong-label">Wrong label</button>
+      <button type="button" id="hindi">Hindi label</button>
+      <button type="button" id="fenced-id">Fenced ID</button>
+      <button type="button" id="wrong-id">Wrong ID</button>
+      <button type="button" id="short-id">Short ID</button>
+    </div>
+  </div>
+  <div class="demo">
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">What does your program expect?</h2>
+      <div class="rules">
+        <label for="mode">One value
+          <select id="mode">
+            <option value="--label">Label</option>
+            <option value="--id">ID</option>
+          </select>
+        </label>
+        <label for="labels" id="label-rule">Allowed labels
+          <input id="labels" type="text" value="code/infra/review" aria-describedby="label-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <label for="pattern" id="id-rule" hidden>ID pattern
+          <input id="pattern" type="text" value="DX-/4/NONE" aria-describedby="id-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </label>
+      </div>
+      <p class="hint" id="label-hint">Separate 2–32 distinct Unicode labels with <code>/</code>. Spelling and case must match exactly.</p>
+      <p class="hint" id="id-hint" hidden>Enter the prefix, digit count and value for a missing ID. <code>DX-/4/NONE</code> accepts <code>DX-0042</code> or <code>NONE</code>.</p>
+      <div class="row"><label for="reply">Final reply</label><span class="hint" id="bytes"></span></div>
+      <textarea id="reply" rows="3" aria-describedby="bytes wrappers" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`infra`</textarea>
+      <p class="hint" id="wrappers">APE can remove one Markdown wrapper (backticks, bold or a code fence marked <code>text</code> or left unmarked). Extra prose and multiple answers fail.</p>
+    </section>
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title">Local format check</h2>
+      <div id="result" role="status" aria-atomic="true">
+        <strong id="decision">Waiting for the checker</strong>
+        <p id="reason">If the checker fails to load, keep your usual fallback.</p>
+      </div>
+      <h3>Output to your program</h3>
+      <pre id="output" tabindex="0" aria-label="Accepted value" dir="auto" hidden></pre>
+      <p id="empty" class="hint">No output</p>
+      <div class="row">
+        <label for="source">Source value (optional)</label>
+        <span id="comparison" role="status"></span>
+      </div>
+      <input id="source" type="text" value="infra" aria-describedby="source-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <p id="source-hint" class="hint">This page compares the output with a known answer. The command checks format alone.</p>
+    </section>
+  </div>
+  <section class="usage" aria-labelledby="cli-title">
+    <h2 id="cli-title">Use this rule in your program</h2>
+    <p>Pipe the complete final reply to this command as UTF-8, up to 65,536 bytes. The first use of npx downloads APE from GitHub.</p>
+    <pre id="cli" tabindex="0"><code id="command">npx --ignore-scripts DattaDhebe/ape accept --label "code/infra/review"</code></pre>
+    <p id="invalid-rule" hidden>Fix the rule above to get a command.</p>
+    <p>Exit <strong>0</strong> writes the accepted value to standard output. Verify it against your source. Keep the original for your fallback on exit <strong>1</strong> (declined) or <strong>2</strong> (usage or processing error).</p>
+    <details>
+      <summary>Label, ID and whitespace rules</summary>
+      <p>Start each label with a letter. Use up to 64 Unicode letters, marks, numbers, underscores or hyphens per label. Keep the list within 1,200 UTF-16 code units. APE compares labels exactly and rejects invisible formatting characters.</p>
+      <p>For <code>ape accept --id "DX-/4/NONE"</code>, start the prefix and missing value with an uppercase ASCII letter. Use uppercase ASCII letters and digits, up to 12 characters before the prefix dash and 24 in the missing value. The missing value can also contain underscores. Require 1–16 ASCII digits after the dash.</p>
+      <p>APE ignores ASCII spaces, tabs and line endings around the whole reply. Spaces inside a wrapper count as part of the value.</p>
+    </details>
+  </section>
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Did removing Markdown help?</h2>
+    <p>We replayed <strong>240 replies in six languages</strong>. Unwrapping added <strong>zero correct answers</strong>. The checker accepted <strong>31 incorrect values</strong> that were already plain text. Estimated spend and token use stayed the same.</p>
+    <div class="options">
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/labels">Review the replay ↗</a>
+      <a href="../languages/ceiling.html">Explore the output token limit study →</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

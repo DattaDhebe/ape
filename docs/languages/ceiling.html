@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Answer limits and bilingual instructions · APE</title>
+  <meta name="description" content="Compare shorter output limits and a bilingual Kiswahili note in separate Codex and Claude Code trials. See first attempts, retries and estimated costs.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/ceiling.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="ceiling.css">
+  <script src="ceiling-data.js" defer></script>
+  <script src="gloss-data.js" defer></script>
+  <script src="ceiling.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="constraints.html">Fixed formats</a><a href="../accept/labels.html">Try the checker</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>What does one correct answer cost?</h1>
+  <p class="lead">A support queue needs a single label. A pickup desk needs a single code. Explore two experiments with different requests. Compare results within each experiment.</p>
+  <section class="panel" aria-labelledby="compare">
+    <div class="bar"><h2 id="compare">Compare two setups</h2><a id="csv" href="ceiling.csv" download>Download study CSV ↓</a></div>
+    <div class="switch"><a href="#limits" id="choose-limits">Shorter output limit</a><a href="#gloss" id="choose-gloss">Kiswahili task note</a></div>
+    <p id="description"></p>
+    <div class="filters">
+      <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Task<select id="task"><option value="all">Both tasks</option><option value="classification">Support label</option><option value="extraction">Pickup ID</option></select></label>
+      <label>Language<select id="language"><option value="all">All languages</option><option value="en">English</option><option value="ar">Arabic</option><option value="sw">Kiswahili</option></select></label>
+      <label>Round<select id="repeat"><option value="0">Both rounds</option><option value="1">First</option><option value="2">Second</option></select></label>
+      <label>Input price<select id="price"><option value="discounted">Cache discount</option><option value="full">Full price</option></select></label>
+    </div>
+    <noscript><p>Enable JavaScript to compare the runs or read the <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/ceiling">study report</a>.</p></noscript>
+    <div id="headline" role="status" aria-atomic="true"></div>
+    <div class="charts" id="charts"></div>
+    <p id="pairs"></p>
+    <p id="verdict"></p>
+  </section>
+  <section class="panel" aria-labelledby="details">
+    <h2 id="details">Where the tokens went</h2>
+    <table>
+      <thead><tr><th scope="col">Per setup</th><th scope="col" id="before">128 tokens</th><th scope="col" id="after">16 tokens</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+    <p>Totals include every failed attempt. The retry rows show the part of each total spent on second calls. A dash means no correct deliveries on that side, so cost per success or savings cannot be calculated.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">What counted as success?</h2>
+    <p>Each study tested six synthetic scenarios in English, Arabic and Kiswahili. Both clients ran both setups twice in opposite orders. Each of the 144 initial calls per study had a fresh, read-only Codex or Claude Code session on local Qwen3 4B Instruct. Each 18-task block began with an empty cache and reused it internally.</p>
+    <p>The application already knows the answer format. A reply that hits its limit or fails the <a href="../accept/labels.html">format check</a> gets one fresh call with the same request, a fixed output format and a 128-token limit. A valid but incorrect answer fails without a retry. Only exact, case-sensitive matches count.</p>
+    <p>Estimated USD per success divides all spend by correct deliveries after retries. Rates per million tokens are $1 for fresh input, $0.10 for cache reads, $1.25 for writes and $4 for output. Full pricing charges $1 for all input. Setup over 200 uses and tools have zero provider charges. No bill was issued. These estimates exclude local hardware, electricity and grading.</p>
+    <p>The 30% target requires no lost first or eventual successes, in both rounds and pooled, under both prices. Small samples and translated repetitions limit what these results tell us about other tasks. The 16-token limit remains experimental. Ordinary agent setup stays unchanged.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/ceiling">Reproduce the limit study ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/gloss">Reproduce the bilingual study ↗</a></p>
+  </section>
+</main>
+</body>
+</html>
