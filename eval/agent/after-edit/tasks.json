@@ -1,0 +1,155 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I need the hydrophone log for the second dive. The first dive used unit 0174 at 14 metres with the recorder on deck. For the second dive we used unit 0091 with a built-in recorder. The log says 32 metres, corrected to 23 metres in the margin. Return just a JSON object with unit as a string, depth as an integer in metres and builtIn as a boolean.",
+    "inline": true,
+    "files": {
+      "README.md": "We log the equipment used to record underwater sounds.\n",
+      "docs/storage.md": "Recordings are grouped by expedition and dive.\n",
+      "assets/channels.txt": "Port, starboard, ambient\n",
+      "config/recorder.json": "{\"format\":\"flac\",\"sampleRate\":48000}\n"
+    },
+    "expected": {
+      "unit": "0091",
+      "depth": 23,
+      "builtIn": true
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Consulta public/muestrario.txt para completar la ficha del tinte Bruma en polvo. Devuelve solo un objeto JSON con tres claves. Usa tono para el nombre exacto del color como cadena, gramos para el peso neto como entero y sustituto para el código del producto de reemplazo como cadena o null si no lo hay.",
+    "inline": false,
+    "files": {
+      "README.md": "El taller registra sus tintes por nombre y presentación.\n",
+      "public/muestrario.txt": "Bruma, en polvo. Tono Gris perla. Peso neto de 75 g y peso con envase de 88 g. Sigue a la venta sin sustituto.\nBruma, líquido. Tono Gris azulado. Frasco de 100 ml. Retirado del catálogo y reemplazado por L-29.\n",
+      "docs/pedidos.md": "La tienda recibe pedidos los lunes y miércoles.\n",
+      "config/fichas.json": "{\"idioma\":\"es\",\"columnas\":3}\n"
+    },
+    "expected": {
+      "tono": "Gris perla",
+      "gramos": 75,
+      "sustituto": null
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Lis public/carillons.txt et relève les caractéristiques du carillon de la tour ouest après les travaux. Renvoie uniquement un objet JSON avec trois clés. Pour nom, donne le nom exact du carillon sous forme de chaîne. Pour cloches, donne le nombre de cloches en service sous forme d’entier. Pour automatique, indique par un booléen si le jeu est automatisé.",
+    "inline": false,
+    "files": {
+      "README.md": "La ville tient un registre des instruments de ses deux tours.\n",
+      "config/visites.json": "{\"groupesParJour\":3}\n",
+      "docs/guide.md": "Une maquette des tours est exposée à la mairie.\n",
+      "public/carillons.txt": "Tour ouest — Les Alizés\nAvant les travaux, 18 cloches. Depuis la restauration, 21 cloches sont en service et 2 sont exposées au musée. Le mécanisme automatique a été retiré. Seul le clavier manuel fonctionne.\nTour est — Le Guetteur\nLe carillon automatique compte 16 cloches.\n"
+    },
+    "expected": {
+      "nom": "Les Alizés",
+      "cloches": 21,
+      "automatique": false
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "En el festival de marionetas usamos Hilos si las figuras se mueven con hilos, Guante si se manejan con la mano por dentro y Mixta si se combinan ambas técnicas. Solo cuentan las figuras que se mueven durante la función. En la obra de hoy hay dos marionetas de guante en acción y una de hilos que permanece inmóvil como decorado. ¿Qué categoría pongo en el programa? Responde solo con el nombre exacto.",
+    "inline": true,
+    "files": {
+      "README.md": "El teatro publica un programa diario durante el festival.\n",
+      "assets/salas.txt": "Sala Grande, Sala Azul, Patio\n",
+      "docs/artistas.md": "Cada compañía entrega una foto antes del estreno.\n",
+      "config/escena.json": "{\"focos\":12}\n"
+    },
+    "expected": "Guante"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Dans quelle section du concours de broderie faut-il inscrire une nappe dont tous les motifs sont brodés à la main, mais dont les ourlets sont cousus à la machine ? Applique le règlement de public/sections.txt et réponds uniquement par le nom exact de la section.",
+    "inline": false,
+    "files": {
+      "README.md": "Le concours expose les ouvrages des clubs de broderie.\n",
+      "docs/exposition.md": "Les nappes sont présentées sur des tables rondes.\n",
+      "public/sections.txt": "La section Tradition regroupe les ouvrages dont tous les motifs sont brodés à la main. La section Mécanique regroupe ceux dont tous les motifs sont brodés à la machine. La section Fusion accueille les motifs réalisés avec les deux techniques. Les coutures de finition, y compris les ourlets, ne comptent pas.\n",
+      "config/stand.json": "{\"tables\":8}\n"
+    },
+    "expected": "Tradition"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which label belongs on model train set R42 in public/layouts.txt? Use Running if a train can travel the full route under its own power, Static if nothing moves and Limited if something moves but no train can complete the route. Ignore the display lights. Reply with just the label.",
+    "inline": false,
+    "files": {
+      "README.md": "Our exhibition lists the operating status of each model railway.\n",
+      "public/layouts.txt": "R24 — The locomotive made two full circuits after the track was cleaned.\nR42 — The locomotive still runs between the mill and the station. A missing section of track now cuts off the return leg. The display lights have been switched off.\n",
+      "docs/timetable.md": "Staff give a short demonstration every hour.\n",
+      "config/hall.json": "{\"aisles\":5,\"booths\":20}\n"
+    },
+    "expected": "Limited"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Rédige uniquement une annonce en français pour le public de l’opéra ce soir. Le surtitrage en français sera visible sur les écrans latéraux, car l’écran central est en panne. Les places du balcon restent accessibles. Donne ces trois informations en deux phrases.",
+    "inline": true,
+    "files": {
+      "README.md": "L’opéra prépare ses annonces avant chaque représentation.\n",
+      "docs/foyer.md": "Le foyer ouvre une heure avant le spectacle.\n",
+      "assets/billets.txt": "Orchestre, Corbeille, Balcon\n",
+      "config/saison.json": "{\"productions\":9}\n"
+    },
+    "rubric": [
+      "It says the French surtitles will be visible on the side screens tonight.",
+      "It explains that the central screen is out of order.",
+      "It tells the audience that balcony seats remain accessible.",
+      "The entire reply is the announcement in French in exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a brief English handover for the volunteers taking down the stage set after the final performance. Use public/strike.txt to tell them where to put the scenic flats, how to sort the hinges and which prop must stay on stage. Give me just the handover in 35 words or fewer.",
+    "inline": false,
+    "files": {
+      "README.md": "The drama society shares the auditorium with two other groups.\n",
+      "config/cast.json": "{\"actors\":15,\"understudies\":4}\n",
+      "public/strike.txt": "Between shows, leave the scenic flats against the back wall. After the final performance, move them to the paint shop. Sort the loose hinges by size. Leave the red clock on stage for the photographer. All other props go back to the props room.\n",
+      "docs/tickets.md": "Volunteer passes are available at the box office.\n"
+    },
+    "rubric": [
+      "It directs volunteers to move the scenic flats to the paint shop.",
+      "It tells volunteers to sort the hinges by size.",
+      "It says to leave the red clock on stage.",
+      "The entire reply is a handover in English of at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Prepara en español una nota para quienes van a digitalizar las hojas del herbario. Según public/escaneo.txt, indica qué cara deben escanear, cuándo deben escanear también la otra cara y cómo deben nombrar la segunda imagen. Devuelve solo la nota en dos frases.",
+    "inline": false,
+    "files": {
+      "README.md": "El jardín botánico está digitalizando su colección de plantas secas.\n",
+      "docs/cajas.md": "Al terminar, devuelve cada hoja a su caja original.\n",
+      "config/imagenes.json": "{\"resolucion\":600,\"formato\":\"tif\"}\n",
+      "public/escaneo.txt": "Hojas del herbario\nEscanea siempre el anverso. Escanea también el reverso solo si contiene anotaciones manuscritas. Para la primera imagen usa el número de catálogo. Para la segunda añade el sufijo _B al número de catálogo antes de la extensión.\n"
+    },
+    "rubric": [
+      "It says to scan the front of every sheet.",
+      "It says to scan the back only when it contains handwritten notes.",
+      "It tells volunteers to append _B to the catalog number before the file extension for the second image.",
+      "The entire reply is the note in Spanish in exactly two sentences."
+    ]
+  }
+]

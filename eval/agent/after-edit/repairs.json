@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The harbor monitor sends duplicate warnings when the tide lingers at the warning mark. Run the project tests and confirm a failure before editing tide/warnings.js. Count a warning only when the level rises from below the mark to the mark or higher. The initial reading never counts. Leave the readings intact. Save the fix and rerun all project tests to confirm they pass.",
+    "files": {
+      "docs/gauge.md": "# Tide gauge\n\nThe function receives the warning mark and a list of levels in chronological order. All readings are integer centimeters relative to the local datum and can be negative. Return the number of warnings.\n",
+      "tide/warnings.js": "function solve({ mark, levels }) {\n  let warnings = 0;\n  for (let i = 1; i < levels.length; i++) {\n    if (levels[i - 1] <= mark && levels[i] >= mark) warnings++;\n  }\n  return warnings;\n}\n",
+      "tide/units.js": "function unit(level) {\n  return level + ' cm';\n}\n",
+      "pier.json": "{\"station\":\"East pier\",\"mark\":142}\n"
+    },
+    "file": "tide/warnings.js",
+    "publicTests": [
+      {"input":{"mark":8,"levels":[5,8,9,7]},"expected":1,"preserveInput":true},
+      {"input":{"mark":6,"levels":[7,2,9,4,7]},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"mark":4,"levels":[2,4,4,4,1]},"expected":1,"preserveInput":true},
+      {"input":{"mark":0,"levels":[]},"expected":0,"preserveInput":true},
+      {"input":{"mark":15,"levels":[20]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"mark":0,"levels":[-3,0,0,2,0,-1,0]},"expected":2,"preserveInput":true},
+      {"input":{"mark":3,"levels":[3,7,11]},"expected":0,"preserveInput":true},
+      {"input":{"mark":-6,"levels":[-9,-8,-6,-4,-7,-5]},"expected":2,"preserveInput":true},
+      {"input":{"mark":1,"levels":[1,1,1]},"expected":0,"preserveInput":true},
+      {"input":{"mark":9,"levels":[2,9,2,9,2,9]},"expected":3,"preserveInput":true},
+      {"input":{"mark":10,"levels":[11,8,6,1,0]},"expected":0,"preserveInput":true},
+      {"input":{"mark":25,"levels":[24,25]},"expected":1,"preserveInput":true},
+      {"input":{"mark":12,"levels":[8,13,12,10,15,20,10,18,12]},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve({ mark, levels }) {\n  let warnings = 0;\n  for (let i = 1; i < levels.length; i++) {\n    if (levels[i - 1] < mark && levels[i] >= mark) warnings++;\n  }\n  return warnings;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "El lector del congelador recorta los números de serie que llevan guiones. Corrige viales/serie.js para quitar solo el prefijo del laboratorio y el primer guion. Si la etiqueta no tiene guion, devuelve la etiqueta completa. Conserva los ceros iniciales, los demás guiones y la entrada original. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "viales/ficha.js": "function ficha(serie) {\n  return 'Serie ' + serie;\n}\n",
+      "lector.json": "{\"modo\":\"congelador\",\"formato\":\"texto\"}\n",
+      "docs/etiquetas.md": "# Etiquetas de viales\n\nLa función recibe un objeto con la cadena etiqueta y devuelve la serie como texto. Si hay prefijo, consta de letras y termina en un guion. La serie puede contener letras, cifras y guiones consecutivos.\n",
+      "viales/serie.js": "function solve({ etiqueta }) {\n  const partes = etiqueta.split('-');\n  return partes.length > 1 ? partes[1] : etiqueta;\n}\n"
+    },
+    "file": "viales/serie.js",
+    "publicTests": [
+      {"input":{"etiqueta":"BIO-008-B"},"expected":"008-B","preserveInput":true},
+      {"input":{"etiqueta":"LAB-019"},"expected":"019","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"etiqueta":"0025"},"expected":"0025","preserveInput":true},
+      {"input":{"etiqueta":"A-7-B-C"},"expected":"7-B-C","preserveInput":true},
+      {"input":{"etiqueta":"X-000"},"expected":"000","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"etiqueta":"LAGO-03--N"},"expected":"03--N","preserveInput":true},
+      {"input":{"etiqueta":"F--4-Z"},"expected":"-4-Z","preserveInput":true},
+      {"input":{"etiqueta":"Q-0"},"expected":"0","preserveInput":true},
+      {"input":{"etiqueta":"M-07-A-1-S"},"expected":"07-A-1-S","preserveInput":true},
+      {"input":{"etiqueta":"R-sF2-00"},"expected":"sF2-00","preserveInput":true},
+      {"input":{"etiqueta":"Unica"},"expected":"Unica","preserveInput":true},
+      {"input":{"etiqueta":"lab-0009-"},"expected":"0009-","preserveInput":true},
+      {"input":{"etiqueta":"aa-Z--"},"expected":"Z--","preserveInput":true}
+    ],
+    "reference": "function solve({ etiqueta }) {\n  const partes = etiqueta.split('-');\n  return partes.length > 1 ? partes.slice(1).join('-') : etiqueta;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "La fiche du parfumeur répète certaines notes. Lance les tests du projet et constate un échec avant de modifier parfums/notes.js. Chaque nom doit figurer une seule fois, dans l’ordre de sa première apparition, même si les doublons sont éloignés. Respecte les majuscules et les accents. Garde la liste initiale intacte. Enregistre la correction et relance tous les tests pour vérifier qu’ils passent.",
+    "files": {
+      "parfums/notes.js": "function solve({ notes }) {\n  const liste = [];\n  for (const note of notes) {\n    if (liste.at(-1) !== note) liste.push(note);\n  }\n  return liste;\n}\n",
+      "docs/fiche.md": "# Notes du parfum\n\nLa fonction reçoit un objet dont le champ notes est un tableau de noms non vides. Elle renvoie un tableau de noms. Deux noms sont identiques si leurs chaînes sont strictement égales.\n",
+      "parfums/texte.js": "function texte(notes) {\n  return notes.join(', ');\n}\n",
+      "atelier.json": "{\"langue\":\"fr\",\"fiche\":\"parfum\"}\n"
+    },
+    "file": "parfums/notes.js",
+    "publicTests": [
+      {"input":{"notes":["rose","iris","rose"]},"expected":["rose","iris"],"preserveInput":true},
+      {"input":{"notes":["cèdre","cèdre","pin"]},"expected":["cèdre","pin"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"notes":[]},"expected":[],"preserveInput":true},
+      {"input":{"notes":["thé","Thé","the"]},"expected":["thé","Thé","the"],"preserveInput":true},
+      {"input":{"notes":["ambre","musc","ambre","musc"]},"expected":["ambre","musc"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"notes":["citron"]},"expected":["citron"],"preserveInput":true},
+      {"input":{"notes":["Oud","oud","Oud"]},"expected":["Oud","oud"],"preserveInput":true},
+      {"input":{"notes":["café","cafe","café","cafe"]},"expected":["café","cafe"],"preserveInput":true},
+      {"input":{"notes":["sel","sel","sel"]},"expected":["sel"],"preserveInput":true},
+      {"input":{"notes":["figue","cuir","pin","cuir","figue","anis"]},"expected":["figue","cuir","pin","anis"],"preserveInput":true},
+      {"input":{"notes":["miel","iris","rose"]},"expected":["miel","iris","rose"],"preserveInput":true},
+      {"input":{"notes":["fleur de sel","sel","fleur de sel"]},"expected":["fleur de sel","sel"],"preserveInput":true},
+      {"input":{"notes":["bois","bois","poivre","bois","poivre","poivre"]},"expected":["bois","poivre"],"preserveInput":true}
+    ],
+    "reference": "function solve({ notes }) {\n  const liste = [];\n  for (const note of notes) {\n    if (!liste.includes(note)) liste.push(note);\n  }\n  return liste;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "Our slide scanner flips images upside down in mirror mode. Fix darkroom/mirror.js so it mirrors the pixels left to right while keeping rows in their original order. The input frame must stay unchanged. Save the correction and run all project tests to verify they pass.",
+    "files": {
+      "scanner.json": "{\"mode\":\"mirror\",\"depth\":8}\n",
+      "docs/slides.md": "# Slide preview\n\nThe frame field is a rectangular array of rows, top to bottom. Each row holds pixel values from 0 to 255, left to right. Return the mirrored array with the same dimensions. Empty frames and empty rows are valid.\n",
+      "darkroom/mirror.js": "function solve({ frame }) {\n  return frame.slice().reverse();\n}\n",
+      "darkroom/invert.js": "function invert(pixel) {\n  return 255 - pixel;\n}\n"
+    },
+    "file": "darkroom/mirror.js",
+    "publicTests": [
+      {"input":{"frame":[[1,2,3],[4,5,6]]},"expected":[[3,2,1],[6,5,4]],"preserveInput":true},
+      {"input":{"frame":[[7]]},"expected":[[7]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"frame":[[1,0,1]]},"expected":[[1,0,1]],"preserveInput":true},
+      {"input":{"frame":[[50],[80]]},"expected":[[50],[80]],"preserveInput":true},
+      {"input":{"frame":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"frame":[[0,255]]},"expected":[[255,0]],"preserveInput":true},
+      {"input":{"frame":[[1,2],[0,4],[5,3]]},"expected":[[2,1],[4,0],[3,5]],"preserveInput":true},
+      {"input":{"frame":[[],[]]},"expected":[[],[]],"preserveInput":true},
+      {"input":{"frame":[[1],[1],[9]]},"expected":[[1],[1],[9]],"preserveInput":true},
+      {"input":{"frame":[[7,3,8,2,0]]},"expected":[[0,2,8,3,7]],"preserveInput":true},
+      {"input":{"frame":[[1,2],[2,1]]},"expected":[[2,1],[1,2]],"preserveInput":true},
+      {"input":{"frame":[[4,4,4],[1,1,1]]},"expected":[[4,4,4],[1,1,1]],"preserveInput":true},
+      {"input":{"frame":[[0,50,0,255],[7,7,2,1]]},"expected":[[255,0,50,0],[1,2,7,7]],"preserveInput":true}
+    ],
+    "reference": "function solve({ frame }) {\n  return frame.map(row => row.slice().reverse());\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "La vista previa de dos tintas ignora cuánto pesa cada una. Ejecuta las pruebas del proyecto y confirma un fallo antes de editar tintas/mezcla.js. Calcula el tono medio ponderado por los gramos de cada tinta. Redondea el resultado final al entero más cercano y, si queda justo a mitad, elige el mayor. Respeta los datos de entrada. Guarda la corrección y vuelve a ejecutar todas las pruebas para verificar que pasan.",
+    "files": {
+      "tintas/muestra.js": "function muestra(tono) {\n  return [tono, tono, tono];\n}\n",
+      "tintas/mezcla.js": "function solve({ tonoA, gramosA, tonoB, gramosB }) {\n  return Math.round((tonoA + tonoB) / 2);\n}\n",
+      "docs/tintas.md": "# Mezcla de grises\n\nLa entrada contiene los tonos tonoA y tonoB, entre 0 y 255, y sus masas gramosA y gramosB, entre 0 y 5000. Todos son enteros. Al menos una masa es positiva. La salida es un tono entero.\n",
+      "taller.json": "{\"escala\":\"gris\",\"masa\":\"g\"}\n"
+    },
+    "file": "tintas/mezcla.js",
+    "publicTests": [
+      {"input":{"tonoA":10,"gramosA":3,"tonoB":90,"gramosB":1},"expected":30,"preserveInput":true},
+      {"input":{"tonoA":40,"gramosA":2,"tonoB":70,"gramosB":2},"expected":55,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"tonoA":60,"gramosA":0,"tonoB":120,"gramosB":5},"expected":120,"preserveInput":true},
+      {"input":{"tonoA":8,"gramosA":1,"tonoB":9,"gramosB":1},"expected":9,"preserveInput":true},
+      {"input":{"tonoA":230,"gramosA":4,"tonoB":230,"gramosB":2},"expected":230,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"tonoA":255,"gramosA":5000,"tonoB":0,"gramosB":0},"expected":255,"preserveInput":true},
+      {"input":{"tonoA":0,"gramosA":1,"tonoB":255,"gramosB":2},"expected":170,"preserveInput":true},
+      {"input":{"tonoA":0,"gramosA":1,"tonoB":1,"gramosB":4},"expected":1,"preserveInput":true},
+      {"input":{"tonoA":11,"gramosA":7,"tonoB":28,"gramosB":3},"expected":16,"preserveInput":true},
+      {"input":{"tonoA":12,"gramosA":2,"tonoB":15,"gramosB":2},"expected":14,"preserveInput":true},
+      {"input":{"tonoA":100,"gramosA":20,"tonoB":0,"gramosB":1},"expected":95,"preserveInput":true},
+      {"input":{"tonoA":1,"gramosA":1,"tonoB":0,"gramosB":2},"expected":0,"preserveInput":true},
+      {"input":{"tonoA":255,"gramosA":4999,"tonoB":0,"gramosB":5000},"expected":127,"preserveInput":true}
+    ],
+    "reference": "function solve({ tonoA, gramosA, tonoB, gramosB }) {\n  return Math.round((tonoA * gramosA + tonoB * gramosB) / (gramosA + gramosB));\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le rapport du tram classe dix minutes de retard avant deux. Corrige tram/ecarts.js pour renvoyer les écarts en minutes dans l’ordre numérique croissant, des avances aux retards. Conserve les doublons et laisse le tableau fourni intact. Enregistre le changement puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/horaire.md": "# Écarts horaires\n\nLe champ delais contient des nombres entiers de minutes. Une avance est négative, une arrivée à l’heure vaut zéro et un retard est positif. La fonction renvoie un tableau de nombres.\n",
+      "tram/station.js": "function station(id) {\n  return 'Arrêt ' + id;\n}\n",
+      "reseau.json": "{\"unite\":\"minutes\",\"ligne\":\"T3\"}\n",
+      "tram/ecarts.js": "function solve({ delais }) {\n  return delais.slice().sort();\n}\n"
+    },
+    "file": "tram/ecarts.js",
+    "publicTests": [
+      {"input":{"delais":[2,10,1]},"expected":[1,2,10],"preserveInput":true},
+      {"input":{"delais":[3,0,1,1]},"expected":[0,1,1,3],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"delais":[-3,-12,-1]},"expected":[-12,-3,-1],"preserveInput":true},
+      {"input":{"delais":[]},"expected":[],"preserveInput":true},
+      {"input":{"delais":[12]},"expected":[12],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"delais":[-6,-2,-8]},"expected":[-8,-6,-2],"preserveInput":true},
+      {"input":{"delais":[100,20,9,0]},"expected":[0,9,20,100],"preserveInput":true},
+      {"input":{"delais":[0,-1,0,2,-1]},"expected":[-1,-1,0,0,2],"preserveInput":true},
+      {"input":{"delais":[5,5,5]},"expected":[5,5,5],"preserveInput":true},
+      {"input":{"delais":[-90,15,-11,8]},"expected":[-90,-11,8,15],"preserveInput":true},
+      {"input":{"delais":[10,9,10,2]},"expected":[2,9,10,10],"preserveInput":true},
+      {"input":{"delais":[2,3,4,5]},"expected":[2,3,4,5],"preserveInput":true},
+      {"input":{"delais":[11,-11,-111,111,0]},"expected":[-111,-11,0,11,111],"preserveInput":true}
+    ],
+    "reference": "function solve({ delais }) {\n  return delais.slice().sort((a, b) => a - b);\n}\n"
+  }
+]
