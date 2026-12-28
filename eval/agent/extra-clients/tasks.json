@@ -1,0 +1,59 @@
+[
+  {
+    "id": "label-en",
+    "language": "en",
+    "workload": "classification",
+    "request": "Triage a new bug report. Reply with only BLOCKER if every export fails, PARTIAL if some work, or CLEAR if no failures remain. Reports in PDF now work again, but CSV exports still fail.",
+    "expected": "PARTIAL"
+  },
+  {
+    "id": "fields-es",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Dame solo un objeto JSON con lote (texto), cajas (número) y urgente (booleano) del último envío. En el primer envío salieron 12 cajas. En el último, lote K09, salieron 7 cajas sin prioridad urgente.",
+    "expected": {
+      "lote": "K09",
+      "cajas": 7,
+      "urgente": false
+    }
+  },
+  {
+    "id": "label-fr",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Trie cette demande de maintenance. Réponds uniquement par RETARD si la date est dépassée, CLOS si la tâche est finie, sinon OUVERT. Une tâche finie est toujours classée CLOS. La réparation prévue pour mardi a été terminée mercredi. Nous sommes jeudi.",
+    "expected": "CLOS"
+  },
+  {
+    "id": "fields-en",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Return just the active release as a JSON object with tag (string), ports (array of numbers) and beta (boolean). Release t14 was retired. Active release t15 is in beta and listens on 8083 and 9050, in that order.",
+    "expected": {
+      "tag": "t15",
+      "ports": [
+        8083,
+        9050
+      ],
+      "beta": true
+    }
+  },
+  {
+    "id": "label-es",
+    "language": "es",
+    "workload": "classification",
+    "request": "Clasifica un cambio de configuración. Responde solo con REVISAR si se elimina una clave o cambia su tipo, NUEVA si se añade una clave sin otros cambios o IGUAL si nada cambia. La clave puerto pasa del texto \"443\" al número 443.",
+    "expected": "REVISAR"
+  },
+  {
+    "id": "fields-fr",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Renvoie uniquement un objet JSON avec ticket (chaîne), essais (nombre) et note (chaîne ou null) pour la dernière tentative. Le ticket R-38 a nécessité trois essais. Une note était jointe au premier essai. Il n’y a aucune note pour le dernier.",
+    "expected": {
+      "ticket": "R-38",
+      "essais": 3,
+      "note": null
+    }
+  }
+]

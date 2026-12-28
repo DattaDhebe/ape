@@ -1,0 +1,51 @@
+{
+  "question": "How often does the installed coding guide help three additional coding clients return the correct short answer? An independent check of inline tasks only, separate from the test-feedback study.",
+  "agents": {
+    "opencode": "OpenCode 2.6.7",
+    "pi": "Pi 1.12.0",
+    "qwen": "Qwen Code 0.33.1"
+  },
+  "scope": "Six new requests. One classification and one extraction in each of English, Spanish and French. No tuning. No editing, writing assessment, test reporter or cross-agent rankings. Measured first responses cannot establish a general saving.",
+  "setups": "A fresh temporary Git project with an existing identifier rule versus the same project after setup --agent agents --yes --verify, --check and undo. Each client loads AGENTS.md natively, once. The full project file, temporary roots, ISO day and extra installer manifest line in the Qwen Code directory listing are normalized for matching only. Require identical normalized messages, model settings and tools by agent and task across the two rounds.",
+  "schedule": "Two rounds of 6 per agent per setup, 72 starts total. Round 1 follows the listed agents and tasks, original then installed for each. Round 2 reverses all three orders. Each call has an unloaded model and a fresh client home. One call, no warmup or additional model requests. Verify the setup and answer path with a separate fixture before measuring.",
+  "modelSettings": "Native messages and tool schemas sent to a loopback Ollama chat completion, temperature 0, 192 output tokens maximum and 24576 context. Supply a neutral title in OpenCode for both setups. Pi and Qwen Code have no enabled tools. OpenCode retains native tool declarations in both arms. Reject any tool proposal before execution. Require the returned text to reach the native CLI unchanged apart from surrounding whitespace.",
+  "grading": "Successful client exit with exact label or deep equality of the entire parsed JSON object including types. No fences, partial credit or retries. Tool proposals, length stops, invalid replies and failed delivery are charged failures. First and eventual success coincide. Stop on unknown usage or unexpected inputs. Keep all attempted work locally. Publish only a fully paired ledger, without messages or model answers.",
+  "cost": "Local inference, no bill. Illustrative USD per million tokens. Cold server slot before every call, no cache charges. Zero provider cost for setup once per 200 uses, no tools executed, no hardware, electricity or evaluation charges. Estimated cost per success counts all calls and is undefined with no passes. Flag lost passes, divergent rounds and any increased cost. No change to default behavior from this limited scope.",
+  "uses": 200,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25,
+    "output": 4
+  },
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "node": "v24.22.3",
+  "sources": {
+    "../../../install.mjs": "629712e8dc5565bfb2802f2b49a95dd886f9450be8ecf287fed54beca62d3eaf",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../reporter-setup.mjs": "56eea07fc1358e44c394652e64dd6dbcddaf80c1fb4053cca1605d23f06abab5",
+    "../../../profiles/regression-reporter.mjs": "62526bcf014c163911cce7050e689d875b183140611297c0db71eb081895ae3d",
+    "../../../profiles/sample-reporter.mjs": "6b6519be091ac1ef7099c7c466e90b2f35914a86765c86a925ddcf0c0cd2cc63",
+    "../../../ape-entry.mjs": "73e5d590f5b56693a86288616865362980b1bab455bd2637d4daca34c1fa2af8",
+    "../../../ape-cli.mjs": "21da60e0be8d3d12fe0e15809e97ce5f27b197d1242e35d8bddecff6069a5d90",
+    "../../../ape.mjs": "ab447b63a3008526f33bae8721bd2b965b86bc4f7b86a40e6dc5b33509e4ae2a",
+    "../../../LICENSE": "12c3bf57cca363bbe484b54af5bdd7da29d584a5f5b0b1801227312d960e1c08",
+    "run.mjs": "6ea9267d6171d5bd859128a17bc4c171641e7e406061d7ca13aae36d584034dd",
+    "score.mjs": "74665785ff3d24270b12df5d6cdbb176c567d0200ce893a528d873f983f90d5d",
+    "tasks.json": "b116b682c3e3eb72d9b6f2b456086a98cbd1cf1f6ba93dfb947dc20c1f277d0f",
+    "opencode.mjs": "e08e20e744caf873753d14ef31b2f42754c420ce62968cb5419b2155af857695",
+    "pi.mjs": "e812ab05fa83758be4859baf3b5a791d452e058a4564f20dbdd33d501716b9fa",
+    "qwen.mjs": "bb9b9f9d14db230d435b83ec9cc7481bc5be3fb442ae832dfde212c243c83e25",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253"
+  }
+}
