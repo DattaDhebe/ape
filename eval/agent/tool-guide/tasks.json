@@ -1,0 +1,155 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I'm updating the climbing gym's route map. Wall 0046 has 12 routes and an overhang. Wall 0064 has a vertical face with no overhang. The crew set 15 routes on that wall but took down two before opening. For wall 0064 at opening, give me just a JSON object with wall as a four-digit string, routes as an integer and overhang as a boolean.",
+    "inline": true,
+    "files": {
+      "README.md": "Route setters maintain a map of the gym by wall number.\n",
+      "docs/colours.md": "The colour of the starting holds identifies the route.\n",
+      "assets/zones.txt": "Entrance, bouldering area, training room\n",
+      "config/map.json": "{\"scale\":100,\"units\":\"metres\"}\n"
+    },
+    "expected": {
+      "wall": "0064",
+      "routes": 13,
+      "overhang": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Para la reforma necesito la ficha del lote C8 de baldosas recuperadas. En public/lotes.txt figuran los resultados de la inspección. Devuelve solo un objeto JSON con el nombre exacto del dibujo en dibujo como cadena, la cantidad de piezas enteras en enteras como entero y el número de reserva en reserva como cadena o null si nadie ha reservado el lote.",
+    "inline": false,
+    "files": {
+      "README.md": "El almacén clasifica las baldosas por lote y por estado.\n",
+      "public/lotes.txt": "Lote C8 — Dibujo Estrella de mar. Se recibieron 90 piezas. La inspección confirmó 76 enteras y 14 rotas. El lote sigue disponible sin reserva.\nLote G8 — Dibujo Estrella del norte. Las 58 piezas están enteras. Reserva R-403.\n",
+      "docs/embalaje.md": "Cada caja lleva el código del lote en la tapa.\n",
+      "config/almacen.json": "{\"pasillos\":6,\"estantes\":24}\n"
+    },
+    "expected": {
+      "dibujo": "Estrella de mar",
+      "enteras": 76,
+      "reserva": null
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour le passage du satellite de 17 h 40, relève dans public/passages.txt le nom exact de la station, le nombre d’images reçues en entier et la présence éventuelle d’une liaison vidéo en direct. Renvoie uniquement un objet JSON avec station comme chaîne, images comme entier et direct comme booléen.",
+    "inline": false,
+    "files": {
+      "README.md": "Le réseau consigne les passages du satellite en heure locale.\n",
+      "config/antenne.json": "{\"diametre\":5,\"unite\":\"m\"}\n",
+      "docs/archives.md": "Les images sont classées par date de réception.\n",
+      "public/passages.txt": "Passage de 15 h 05 — Station du Cap. Huit images complètes, aucune liaison vidéo.\nPassage de 17 h 40 — Station des Îles. Sur les 18 images reçues, 16 sont complètes et les deux autres sont tronquées. Une liaison vidéo en direct a été établie pendant le passage.\n"
+    },
+    "expected": {
+      "station": "Station des Îles",
+      "images": 16,
+      "direct": true
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "Estoy catalogando juegos de mesa. Usamos Azar si solo influye la suerte, Estrategia si todo depende de las decisiones y Mixto si intervienen ambos factores. No cuenta el sorteo inicial para elegir quién empieza. En este juego se lanza una moneda para decidir el primer turno y desde entonces todo depende de las decisiones de los jugadores. ¿Qué etiqueta le corresponde? Responde solo con la etiqueta exacta.",
+    "inline": true,
+    "files": {
+      "README.md": "La ludoteca presta juegos para grupos de todas las edades.\n",
+      "assets/formatos.txt": "Caja grande, caja pequeña, bolsa de viaje\n",
+      "docs/prestamos.md": "Cada familia puede llevarse dos juegos por semana.\n",
+      "config/mesas.json": "{\"plazas\":36,\"mesas\":9}\n"
+    },
+    "expected": "Estrategia"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Une équipe a pris le départ du contre-la-montre avec quatre cyclistes. Deux ont franchi la ligne à vélo, une troisième l’a franchie à pied en poussant son vélo et le dernier a abandonné. Quel statut faut-il publier selon public/chrono.txt ? Réponds uniquement par le statut exact.",
+    "inline": false,
+    "files": {
+      "README.md": "Le club organise un contre-la-montre par équipes chaque printemps.\n",
+      "docs/parcours.md": "Le parcours traverse deux villages et se termine au vélodrome.\n",
+      "public/chrono.txt": "Le statut Complet exige que les quatre membres terminent le parcours. Avec trois arrivées, le statut est Classé. Avec moins de trois, le statut est Incomplet. Un membre qui pousse son vélo en franchissant la ligne compte parmi les arrivées.\n",
+      "config/departs.json": "{\"intervalleMinutes\":3}\n"
+    },
+    "expected": "Classé"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which bin label should I print for the empty takeaway bowls from vendor K17 in public/packaging.txt? Use Paper for uncoated fibre, Compost for certified compostable bowls and Waste for anything else. A plastic lining always sends a bowl to Waste, even if the outer shell is certified. Give me only the label.",
+    "inline": false,
+    "files": {
+      "README.md": "Market vendors supply samples of their takeaway containers for sorting.\n",
+      "public/packaging.txt": "K71 — The entire bowl is made from certified compostable palm leaf.\nK17 — The bowl has a certified compostable sugarcane shell with a thin plastic lining bonded to the inside.\n",
+      "docs/collection.md": "Collection crews empty the bins after the lunch rush.\n",
+      "config/signs.json": "{\"widthMm\":210,\"heightMm\":148}\n"
+    },
+    "expected": "Waste"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Le nettoyage de la plage commence samedi à neuf heures du matin. Le rendez-vous est déplacé du phare au kiosque du port et les gants seront fournis sur place. Rédige en français un rappel en deux phrases pour les bénévoles avec ces trois informations. Donne uniquement le rappel.",
+    "inline": true,
+    "files": {
+      "README.md": "L’association coordonne le nettoyage des plages de la baie.\n",
+      "docs/tri.md": "Les filets de pêche sont pesés séparément.\n",
+      "assets/secteurs.txt": "Dunes, digue, crique\n",
+      "config/groupes.json": "{\"benevolesParGroupe\":6}\n"
+    },
+    "rubric": [
+      "It states that the beach cleanup starts on Saturday at nine in the morning.",
+      "It tells volunteers that the meeting point has moved from the lighthouse to the harbour kiosk.",
+      "It says gloves will be provided on site.",
+      "The entire reply is the reminder in French in exactly two sentences."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a handover for the producer covering the community radio breakfast show. Using public/broadcast.txt, tell them which interview to air, when to play it and what to do if it runs long. Give me just the handover in English in 35 words or fewer.",
+    "inline": false,
+    "files": {
+      "README.md": "Hosts and producers share a running order for each show.\n",
+      "config/studio.json": "{\"microphones\":4,\"inputs\":12}\n",
+      "public/broadcast.txt": "Breakfast show revision\nReplace the baker interview with the ferry captain interview. Play it immediately after the weather forecast. If the interview runs long, drop the next song and keep the news on time. The afternoon show still features the baker.\n",
+      "docs/archive.md": "The afternoon producer saves each programme as a separate recording.\n"
+    },
+    "rubric": [
+      "It directs the producer to air the ferry captain interview.",
+      "It places the interview immediately after the weather forecast.",
+      "It tells the producer to skip the next song if the interview runs long and keep the news on time.",
+      "The entire reply is a handover in English of at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Necesito un cartel en español para la mesa de intercambio de semillas. Según public/intercambio.txt, explica qué datos debe llevar cada sobre, dónde se dejan los sobres sin identificar y cuántos sobres puede llevarse cada visitante. Dame solo el texto del cartel en dos frases.",
+    "inline": false,
+    "files": {
+      "README.md": "La feria del barrio organiza un intercambio de semillas cada otoño.\n",
+      "docs/puestos.md": "Las mesas de intercambio están junto a la fuente.\n",
+      "config/feria.json": "{\"puestos\":18,\"mesas\":14}\n",
+      "public/intercambio.txt": "Cada sobre debe indicar la variedad y el año de cosecha. Los sobres sin identificar se dejan en la bandeja amarilla. Cada visitante puede traer tantos sobres como quiera y llevarse un máximo de cuatro.\n"
+    },
+    "rubric": [
+      "It says every packet must specify the variety and harvest year.",
+      "It directs visitors to put unidentified packets in the yellow tray.",
+      "It states that each visitor may take at most four packets.",
+      "The entire reply is the sign text in Spanish in exactly two sentences."
+    ]
+  }
+]

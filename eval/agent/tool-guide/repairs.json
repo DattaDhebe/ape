@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our leather punch layout misses the last hole when it falls exactly on the far margin. Run the project tests and confirm a failure before editing straps/holes.js. Put the first hole at the near margin and space the rest by the pitch. Count every hole up to and including the far margin. Return zero if the two margins overlap. Keep the input intact. Save the fix and rerun all project tests to verify they pass.",
+    "files": {
+      "docs/press.md": "# Punch press\n\nAll dimensions are integer millimeters. The length and margin are nonnegative. The pitch is positive. Leave the same margin at both ends of the strap. Return the number of holes.\n",
+      "straps/holes.js": "function solve({ length, margin, pitch }) {\n  const span = length - margin * 2;\n  if (span < 0) return 0;\n  return Math.ceil(span / pitch);\n}\n",
+      "straps/size.js": "function size(length) {\n  return length + ' mm';\n}\n",
+      "press.json": "{\"preset\":\"wallet\",\"pitch\":4}\n"
+    },
+    "file": "straps/holes.js",
+    "publicTests": [
+      {"input":{"length":30,"margin":5,"pitch":4},"expected":6,"preserveInput":true},
+      {"input":{"length":29,"margin":5,"pitch":4},"expected":5,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"length":6,"margin":4,"pitch":1},"expected":0,"preserveInput":true},
+      {"input":{"length":12,"margin":6,"pitch":3},"expected":1,"preserveInput":true},
+      {"input":{"length":21,"margin":3,"pitch":7},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"length":16,"margin":0,"pitch":8},"expected":3,"preserveInput":true},
+      {"input":{"length":101,"margin":10,"pitch":9},"expected":10,"preserveInput":true},
+      {"input":{"length":9,"margin":3,"pitch":6},"expected":1,"preserveInput":true},
+      {"input":{"length":7,"margin":0,"pitch":1},"expected":8,"preserveInput":true},
+      {"input":{"length":22,"margin":11,"pitch":30},"expected":1,"preserveInput":true},
+      {"input":{"length":45,"margin":5,"pitch":4},"expected":9,"preserveInput":true},
+      {"input":{"length":35,"margin":18,"pitch":6},"expected":0,"preserveInput":true},
+      {"input":{"length":80,"margin":9,"pitch":2},"expected":32,"preserveInput":true}
+    ],
+    "reference": "function solve({ length, margin, pitch }) {\n  const span = length - margin * 2;\n  if (span < 0) return 0;\n  return Math.floor(span / pitch) + 1;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "Las invitaciones del planetario solo muestran el nombre de la sala en la primera línea. Corrige pases/sala.js para sustituir todas las apariciones exactas de {sala} por el nombre de la sala, incluso cuando estén juntas. Respeta las mayúsculas y conserva los demás caracteres y los datos originales. Guarda la corrección y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "pases/fecha.js": "function fecha(dia, mes) {\n  return dia + '/' + mes;\n}\n",
+      "sesion.json": "{\"turno\":\"tarde\",\"sala\":\"Luna\"}\n",
+      "docs/pases.md": "# Invitaciones\n\nLa función recibe dos cadenas, texto y sala, y devuelve el texto listo para imprimir. Los nombres de sala contienen letras, espacios o números. La plantilla puede incluir otros campos.\n",
+      "pases/sala.js": "function solve({ texto, sala }) {\n  return texto.replace('{sala}', sala);\n}\n"
+    },
+    "file": "pases/sala.js",
+    "publicTests": [
+      {"input":{"texto":"Sala {sala} / Acceso a {sala}","sala":"Sol"},"expected":"Sala Sol / Acceso a Sol","preserveInput":true},
+      {"input":{"texto":"Planta 2, {sala}","sala":"Marte"},"expected":"Planta 2, Marte","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"texto":"{SALA}","sala":"Norte"},"expected":"{SALA}","preserveInput":true},
+      {"input":{"texto":"{sala}{sala}","sala":"Vía"},"expected":"VíaVía","preserveInput":true},
+      {"input":{"texto":"Entrada libre","sala":"Orión"},"expected":"Entrada libre","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"texto":"","sala":"Cielo"},"expected":"","preserveInput":true},
+      {"input":{"texto":"{sala} {fecha} {sala}","sala":"Vía Láctea"},"expected":"Vía Láctea {fecha} Vía Láctea","preserveInput":true},
+      {"input":{"texto":"{Sala} y {sala}","sala":"A"},"expected":"{Sala} y A","preserveInput":true},
+      {"input":{"texto":"sala:sala","sala":"Saturno"},"expected":"sala:sala","preserveInput":true},
+      {"input":{"texto":"{sala}\n{sala}\n{sala}","sala":"A 2"},"expected":"A 2\nA 2\nA 2","preserveInput":true},
+      {"input":{"texto":"{{sala}} {sala}","sala":"Sol"},"expected":"{Sol} Sol","preserveInput":true},
+      {"input":{"texto":"{sala}{sala}{sala}","sala":"7"},"expected":"777","preserveInput":true},
+      {"input":{"texto":"{sala }/{ sala}/{sala}","sala":"Ío"},"expected":"{sala }/{ sala}/Ío","preserveInput":true}
+    ],
+    "reference": "function solve({ texto, sala }) {\n  return texto.replaceAll('{sala}', sala);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le simulateur du téléphérique laisse passer des groupes qui attendent derrière un groupe trop grand. Lance les tests du projet et constate un échec avant de modifier cabine/file.js. Fais monter les groupes entiers dans l’ordre de la file. Dès que le prochain groupe ne tient plus dans la cabine, arrête l’embarquement. Renvoie le nombre de personnes à bord sans modifier les données. Enregistre la correction et relance tous les tests pour vérifier qu’ils passent.",
+    "files": {
+      "cabine/file.js": "function solve({ places, groupes }) {\n  let total = 0;\n  for (const taille of groupes) {\n    if (total + taille > places) continue;\n    total += taille;\n  }\n  return total;\n}\n",
+      "docs/cabine.md": "# Embarquement\n\nLa cabine est vide au départ. Le champ places contient un entier positif ou nul. Le tableau groupes indique la taille de chaque groupe dans son ordre d’arrivée. Chaque taille est un entier strictement positif.\n",
+      "cabine/affiche.js": "function affiche(total) {\n  return total + ' à bord';\n}\n",
+      "gare.json": "{\"gare\":\"Sommet\",\"places\":8}\n"
+    },
+    "file": "cabine/file.js",
+    "publicTests": [
+      {"input":{"places":8,"groupes":[4,5,2]},"expected":4,"preserveInput":true},
+      {"input":{"places":8,"groupes":[3,3,2]},"expected":8,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"places":5,"groupes":[]},"expected":0,"preserveInput":true},
+      {"input":{"places":6,"groupes":[4,4]},"expected":4,"preserveInput":true},
+      {"input":{"places":4,"groupes":[6,1,2]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"places":0,"groupes":[2,1]},"expected":0,"preserveInput":true},
+      {"input":{"places":12,"groupes":[3,4,7,5]},"expected":7,"preserveInput":true},
+      {"input":{"places":6,"groupes":[6,3,1]},"expected":6,"preserveInput":true},
+      {"input":{"places":7,"groupes":[2,1,2,3,1,1]},"expected":5,"preserveInput":true},
+      {"input":{"places":9,"groupes":[1,1,1]},"expected":3,"preserveInput":true},
+      {"input":{"places":4,"groupes":[5,4]},"expected":0,"preserveInput":true},
+      {"input":{"places":10,"groupes":[1,4,1,5,1,3]},"expected":6,"preserveInput":true},
+      {"input":{"places":100,"groupes":[75,25]},"expected":100,"preserveInput":true}
+    ],
+    "reference": "function solve({ places, groupes }) {\n  let total = 0;\n  for (const taille of groupes) {\n    if (total + taille > places) break;\n    total += taille;\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The surf meet scoreboard drops every judge tied for the lowest score. Fix meet/total.js to discard exactly one lowest score and return the sum of the rest. An empty panel or a single judge scores zero. Keep the original scores in their original order. Save the change and run all project tests to confirm they pass.",
+    "files": {
+      "heat.json": "{\"event\":\"shortboard\",\"round\":2}\n",
+      "docs/panel.md": "# Surf scores\n\nThe scores array holds each judge’s mark in tenths of a point. Marks are integers between 0 and 100 inclusive. The returned total is also in tenths of a point.\n",
+      "meet/total.js": "function solve({ scores }) {\n  if (!scores.length) return 0;\n  const low = Math.min(...scores);\n  return scores.filter(n => n !== low).reduce((sum, n) => sum + n, 0);\n}\n",
+      "meet/show.js": "function show(score) {\n  return (score / 10).toFixed(1);\n}\n"
+    },
+    "file": "meet/total.js",
+    "publicTests": [
+      {"input":{"scores":[71,80,71,90]},"expected":241,"preserveInput":true},
+      {"input":{"scores":[64,78,56]},"expected":142,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"scores":[]},"expected":0,"preserveInput":true},
+      {"input":{"scores":[85]},"expected":0,"preserveInput":true},
+      {"input":{"scores":[60,60,60]},"expected":120,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"scores":[100,100]},"expected":100,"preserveInput":true},
+      {"input":{"scores":[0,0,98]},"expected":98,"preserveInput":true},
+      {"input":{"scores":[3,1,2,1,1]},"expected":7,"preserveInput":true},
+      {"input":{"scores":[9,55,100,9]},"expected":164,"preserveInput":true},
+      {"input":{"scores":[57,57,58,60,57]},"expected":232,"preserveInput":true},
+      {"input":{"scores":[0,98,100,100]},"expected":298,"preserveInput":true},
+      {"input":{"scores":[11,41,10,79]},"expected":131,"preserveInput":true},
+      {"input":{"scores":[47,47,92,47,95]},"expected":281,"preserveInput":true}
+    ],
+    "reference": "function solve({ scores }) {\n  if (!scores.length) return 0;\n  const low = Math.min(...scores);\n  return scores.reduce((sum, n) => sum + n, 0) - low;\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "El registro de encuadernación muestra el primer tratamiento de un libro en lugar del más reciente. Ejecuta las pruebas del proyecto y confirma un fallo antes de editar libros/ultimo.js. Devuelve el nombre del último tratamiento cuyo código coincida exactamente con el del libro solicitado. Distingue mayúsculas y ceros iniciales. Si no hay coincidencia, devuelve null. Conserva la entrada original. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "libros/ficha.js": "function ficha(codigo) {\n  return 'Libro ' + codigo;\n}\n",
+      "libros/ultimo.js": "function solve({ codigo, historial }) {\n  const ficha = historial.find(item => item[0] === codigo);\n  return ficha ? ficha[1] : null;\n}\n",
+      "docs/registro.md": "# Tratamientos\n\nEl historial contiene pares de cadenas [código, tratamiento] en orden cronológico, del más antiguo al más reciente. El código de consulta también es una cadena. Los nombres pueden incluir espacios y acentos.\n",
+      "taller.json": "{\"seccion\":\"libros\",\"turno\":2}\n"
+    },
+    "file": "libros/ultimo.js",
+    "publicTests": [
+      {"input":{"codigo":"B1","historial":[["B1","cosido"],["B2","lijado"],["B1","prensado"]]},"expected":"prensado","preserveInput":true},
+      {"input":{"codigo":"A","historial":[["Z","cera"],["A","encolado"]]},"expected":"encolado","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"codigo":"R","historial":[]},"expected":null,"preserveInput":true},
+      {"input":{"codigo":"007","historial":[["007","limpieza"],["007","refuerzo"]]},"expected":"refuerzo","preserveInput":true},
+      {"input":{"codigo":"J","historial":[["j","papel"]]},"expected":null,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"codigo":"2","historial":[["02","lavado"],["002","cosido"]]},"expected":null,"preserveInput":true},
+      {"input":{"codigo":"b","historial":[["b","pulido"],["B","cola"],["b","revisión"],["B","secado"]]},"expected":"revisión","preserveInput":true},
+      {"input":{"codigo":"Q","historial":[["Q","papel"],["Q","cola"],["Q","piel"]]},"expected":"piel","preserveInput":true},
+      {"input":{"codigo":"L","historial":[["L","papel japonés"],["F","piel"]]},"expected":"papel japonés","preserveInput":true},
+      {"input":{"codigo":"03","historial":[["03","unión"],["3","lavado"],["03","remate"],["3","cera"]]},"expected":"remate","preserveInput":true},
+      {"input":{"codigo":"K","historial":[["K","sellado"],["K","sellado"]]},"expected":"sellado","preserveInput":true},
+      {"input":{"codigo":"M","historial":[["A","corte"],["B","cosido"]]},"expected":null,"preserveInput":true},
+      {"input":{"codigo":"AB","historial":[["A","secado"],["AB","cosido"],["ABC","cera"],["AB","tapa dura"]]},"expected":"tapa dura","preserveInput":true}
+    ],
+    "reference": "function solve({ codigo, historial }) {\n  const ficha = historial.findLast(item => item[0] === codigo);\n  return ficha ? ficha[1] : null;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le graphique de production de notre éolienne efface les périodes où la puissance vaut zéro. Corrige parc/courbe.js pour remplacer chaque mesure null par la dernière valeur numérique connue, même si elle vaut zéro. Avant la première valeur connue, conserve les null. Renvoie la série complète dans le même ordre et garde le tableau initial intact. Enregistre la correction et lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/mesures.md": "# Puissance de la turbine\n\nLe tableau mesures contient les relevés successifs en kilowatts. Chaque élément est un entier positif ou nul, ou bien null si le relevé manque. La fonction renvoie un tableau de même longueur.\n",
+      "parc/legende.js": "function legende(valeur) {\n  return valeur + ' kW';\n}\n",
+      "turbine.json": "{\"intervalle\":15,\"unite\":\"kW\"}\n",
+      "parc/courbe.js": "function solve({ mesures }) {\n  let derniere = null;\n  return mesures.map(valeur => {\n    if (valeur) derniere = valeur;\n    return derniere;\n  });\n}\n"
+    },
+    "file": "parc/courbe.js",
+    "publicTests": [
+      {"input":{"mesures":[8,0,null,4]},"expected":[8,0,0,4],"preserveInput":true},
+      {"input":{"mesures":[null,5,null]},"expected":[null,5,5],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"mesures":[null,null]},"expected":[null,null],"preserveInput":true},
+      {"input":{"mesures":[0,null]},"expected":[0,0],"preserveInput":true},
+      {"input":{"mesures":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"mesures":[0]},"expected":[0],"preserveInput":true},
+      {"input":{"mesures":[null,0,null,null,9]},"expected":[null,0,0,0,9],"preserveInput":true},
+      {"input":{"mesures":[3,null,2,0,0]},"expected":[3,3,2,0,0],"preserveInput":true},
+      {"input":{"mesures":[5,3,7]},"expected":[5,3,7],"preserveInput":true},
+      {"input":{"mesures":[null,null,4,0]},"expected":[null,null,4,0],"preserveInput":true},
+      {"input":{"mesures":[0,null,1,null,0,null]},"expected":[0,0,1,1,0,0],"preserveInput":true},
+      {"input":{"mesures":[122,null,null,12,null]},"expected":[122,122,122,12,12],"preserveInput":true},
+      {"input":{"mesures":[null,3,0,null,6,null,2]},"expected":[null,3,0,0,6,6,2],"preserveInput":true}
+    ],
+    "reference": "function solve({ mesures }) {\n  let derniere = null;\n  return mesures.map(valeur => {\n    if (valeur !== null) derniere = valeur;\n    return derniere;\n  });\n}\n"
+  }
+]
