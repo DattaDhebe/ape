@@ -24,7 +24,7 @@ export async function publish(...args) {
 }
 
 async function run(action, name, base, { protocol, source, readBlock, record, summarize }) {
-  if (!['suite-feedback', 'after-edit'].includes(name)) throw Error('Unrecognized benchmark.');
+  if (!['suite-feedback', 'after-edit', 'tool-guide'].includes(name)) throw Error('Unrecognized benchmark.');
   const forms = [1, 2, 3].map(n => join(local, name + '-review-' + n + '.local.json'));
   if (!['blind', 'record', 'replay'].includes(action)) throw Error('Use blind, record or replay.');
   const study = await protocol();
