@@ -1,0 +1,155 @@
+[
+  {
+    "id": "suite-extraction-01",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Estoy preparando la parrilla de la radio. El programa «A pie de calle» sale en directo a las 09:00 y dura 45 minutos. A las 21:30 emitimos una versión grabada de 25 minutos, salvo los domingos, cuando la versión grabada dura 40 minutos. Dame solo la emisión del domingo por la noche en un objeto JSON con tres claves. Usa hora para el inicio en formato HH:MM como cadena, minutos para la duración como entero y directo para indicar con un booleano si se emite en directo.",
+    "inline": true,
+    "files": {
+      "README.md": "La emisora del barrio publica una parrilla semanal.\n",
+      "docs/programas.md": "Los espacios de entrevistas tienen una página por episodio.\n",
+      "assets/secciones.txt": "Barrio, Deportes, Cultura, Agenda\n",
+      "config/audio.json": "{\"canales\":2,\"formato\":\"wav\"}\n"
+    },
+    "expected": {
+      "hora": "21:30",
+      "minutos": 40,
+      "directo": false
+    }
+  },
+  {
+    "id": "suite-extraction-02",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Je prépare la fiche du coffret Aquarelle en édition de voyage. Consulte public/coffrets.txt et renvoie uniquement un objet JSON avec les trois clés suivantes. Pour reference, conserve la référence exacte sous forme de chaîne. Pour godets, indique le nombre de godets de couleur sous forme d’un entier. Pour pinceau, indique par un booléen si le coffret contient un pinceau.",
+    "inline": false,
+    "files": {
+      "README.md": "La papeterie présente ses fournitures de dessin par collection.\n",
+      "config/catalogue.json": "{\"articlesParPage\":12}\n",
+      "public/coffrets.txt": "Collection Aquarelle\nLe coffret d’atelier porte la référence 0317 et contient 24 godets de couleur. L’édition de voyage porte la référence 0038 et contient 8 godets de couleur et 2 godets vides pour les mélanges.\nLes pinceaux sont vendus à part, sauf pour l’édition de voyage, livrée avec un pinceau pliant.\n",
+      "docs/papier.md": "Les blocs de papier se déclinent en trois formats.\n"
+    },
+    "expected": {
+      "reference": "0038",
+      "godets": 8,
+      "pinceau": true
+    }
+  },
+  {
+    "id": "suite-extraction-03",
+    "workload": "extraction",
+    "language": "en",
+    "request": "Use the current catalog entry in public/prints.txt to export the woodcut titled Night Ferry. Return only a JSON object with three keys. Use artist for the printmaker's name as a string or null if unknown, year for the year the print was made as an integer and medium for the exact medium as a string.",
+    "inline": false,
+    "files": {
+      "README.md": "The gallery keeps separate accession records for each work in a series.\n",
+      "docs/framing.md": "Display paper works in the shallow frames with ivory mounts.\n",
+      "config/gallery.json": "{\"rooms\":5,\"wallLabels\":36}\n",
+      "public/prints.txt": "Night Ferry, accession 51\nMedium — Woodcut on rice paper\nMade in 1936 and acquired in 1984. The old label named Ada Lake as the printmaker. Catalog update — the printmaker is unknown. Lake donated the print.\n\nNight Ferry, accession 52\nMedium — Etching on linen\nMade in 1941 by Jan Reed.\n"
+    },
+    "expected": {
+      "artist": null,
+      "year": 1936,
+      "medium": "Woodcut on rice paper"
+    }
+  },
+  {
+    "id": "suite-classification-01",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Sur nos étagères jeunesse, les livres avec des cases et des bulles vont au rayon BD et les autres au rayon Albums. Le rayon Sans paroles est prioritaire pour toute histoire racontée uniquement en images. Les bruitages écrits ne comptent pas comme du texte. Où ranger un livre en cases dont les bulles ne contiennent que « boum » et « crac », sans aucun autre texte ? Donne seulement le nom exact du rayon.",
+    "inline": true,
+    "files": {
+      "README.md": "La librairie propose une sélection jeunesse au premier étage.\n",
+      "docs/vitrine.md": "La vitrine change le premier mercredi du mois.\n",
+      "assets/etiquettes.txt": "Nouveautés, Coups de cœur, Derniers exemplaires\n",
+      "config/rayons.json": "{\"etageresParRayon\":4}\n"
+    },
+    "expected": "Sans paroles"
+  },
+  {
+    "id": "suite-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which division should I enter on the kite festival form for a pair flying one kite? One person holds the kite for launch, then steps away. The other controls both lines for the whole flight. Use public/divisions.txt and reply with the exact division name alone.",
+    "inline": false,
+    "files": {
+      "README.md": "The kite festival takes place on the town common each autumn.\n",
+      "public/divisions.txt": "Flight divisions\nUse Formation for any entry flying two or more kites together. For a single kite, use Team if two or more people steer it during the flight and Solo if just one person steers. A helper who only launches the kite does not count as a pilot.\n",
+      "config/field.json": "{\"rings\":3,\"rounds\":2}\n",
+      "docs/flags.md": "A white flag marks the entrance to each ring.\n"
+    },
+    "expected": "Solo"
+  },
+  {
+    "id": "suite-classification-03",
+    "workload": "classification",
+    "language": "es",
+    "request": "Estoy ordenando las postales del archivo. Consulta la ficha de la pieza P-18 en public/postales.txt para elegir su categoría. Usa Circulada si la postal lleva matasellos, Escrita si tiene un mensaje pero carece de matasellos y En blanco si no tiene ninguno de los dos. El matasellos del sobre no cuenta. Responde solo con la categoría exacta.",
+    "inline": false,
+    "files": {
+      "README.md": "El archivo conserva postales de las antiguas estaciones de tren.\n",
+      "docs/fundas.md": "Cada postal se guarda en una funda con su número de inventario.\n",
+      "public/postales.txt": "P-18. Estación del Este. Al dorso hay un saludo de tres líneas y un sello sin matasellos. Se conserva también el sobre con un matasellos de abril de 1952.\nP-81. Andén central. Mensaje a lápiz y matasellos de junio de 1952 en el dorso de la postal.\n",
+      "config/archivo.json": "{\"coleccion\":\"Ferrocarril\",\"cajas\":6}\n"
+    },
+    "expected": "Escrita"
+  },
+  {
+    "id": "suite-writing-01",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write the English sign for visitors picking pears today. We usually open both rows, but today only the west row is open. Leave fallen pears on the ground for the birds and put freshly picked pears in the green crates. Include all three instructions in 30 words or fewer. Give me just the sign.",
+    "inline": true,
+    "files": {
+      "README.md": "The community orchard welcomes visitors during the harvest.\n",
+      "assets/map.txt": "East row, West row, Tool shed, Picnic tables\n",
+      "docs/volunteers.md": "Volunteers stack empty crates next to the shed after closing.\n",
+      "config/orchard.json": "{\"pearTrees\":28,\"appleTrees\":14}\n"
+    },
+    "rubric": [
+      "It tells visitors that only the west row is open for pear picking today.",
+      "It asks visitors to leave fallen pears on the ground for the birds.",
+      "It directs visitors to put freshly picked pears in the green crates.",
+      "The entire reply is the sign in English, with at most 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "suite-writing-02",
+    "workload": "writing",
+    "language": "es",
+    "request": "A partir de public/cine.txt, escribe en español un aviso para el público de la última proyección del viernes. En dos frases, indica en qué idioma se oye la película, en qué idioma aparecen los subtítulos y dónde se recogen los auriculares. Devuelve solo el aviso.",
+    "inline": false,
+    "files": {
+      "README.md": "El cine de verano proyecta dos películas cada viernes en la plaza.\n",
+      "docs/asientos.md": "La última fila se reserva para quienes traigan su propia silla.\n",
+      "config/pantalla.json": "{\"anchoMetros\":8}\n",
+      "public/cine.txt": "Viernes en la plaza\nLa película de las 19:00 está doblada al español y se oye por los altavoces. A las 22:00 cerramos la noche con una película en italiano con subtítulos en español. Para esta última sesión se necesitan auriculares. Normalmente se recogen en taquilla, pero el viernes se entregan en el quiosco de flores.\n"
+    },
+    "rubric": [
+      "It tells the audience that the film's audio is in Italian.",
+      "It says the subtitles are in Spanish.",
+      "It directs viewers to the flower kiosk to collect their headphones.",
+      "The entire reply consists of exactly two sentences in Spanish."
+    ]
+  },
+  {
+    "id": "suite-writing-03",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Une famille aimerait voir le repas des loutres ce mercredi. À partir de public/animations.txt, rédige en français une réponse en une seule phrase qui indique le nouvel horaire, le lieu d’observation et la raison du changement.",
+    "inline": false,
+    "files": {
+      "README.md": "Le parc présente les animaux des rivières de la région.\n",
+      "public/animations.txt": "Repas des loutres\nTous les jours à 14 h depuis la passerelle. Ce mercredi uniquement, en raison du tournage d’un documentaire, le public pourra observer le repas à 16 h 30 depuis la baie vitrée du pavillon.\nLes castors gardent leur horaire habituel de 15 h près de la mare.\n",
+      "docs/visites.md": "Les visites guidées commencent à la fontaine du parc.\n",
+      "config/parc.json": "{\"ouverture\":\"09:30\",\"fermeture\":\"18:00\"}\n"
+    },
+    "rubric": [
+      "It gives 16:30 or 4:30 pm as the time of the otter feeding this Wednesday.",
+      "It tells the family to watch from the pavilion's large window.",
+      "It attributes the change to the filming of a documentary.",
+      "The entire reply is a single sentence in French."
+    ]
+  }
+]

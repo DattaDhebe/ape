@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The pottery studio’s kiln planner starts a new row even when the next tile fits exactly. Run all project tests and confirm a failure before editing. Fix kiln/rows.js so each row takes as many tiles as will fit in order, with a gap only between neighbors. Leave the input unchanged. Save the fix and run all project tests again to check they pass.",
+    "files": {
+      "docs/tiles.md": "# Kiln shelves\n\nThe planner gets one object with a row width (span), the minimum spacing (gap) and an ordered list of tile widths (widths). All measurements are integer millimeters. Each tile is at least 1 mm wide and fits on its own. The gap can be zero. Return an array of rows, each a nonempty array of tile widths.\n",
+      "kiln/rows.js": "function solve({ span, gap, widths }) {\n  const rows = [];\n  let row = [];\n  let used = 0;\n  for (const width of widths) {\n    if (row.length && used + gap + width >= span) {\n      rows.push(row);\n      row = [];\n      used = 0;\n    }\n    used += (row.length ? gap : 0) + width;\n    row.push(width);\n  }\n  if (row.length) rows.push(row);\n  return rows;\n}\n",
+      "kiln/label.js": "function label(row) {\n  return row.join(' + ') + ' mm';\n}\n",
+      "shelf.json": "{\"span\":540,\"gap\":8,\"unit\":\"mm\"}\n"
+    },
+    "file": "kiln/rows.js",
+    "publicTests": [
+      {"input":{"span":100,"gap":10,"widths":[50,40,30]},"expected":[[50,40],[30]],"preserveInput":true},
+      {"input":{"span":100,"gap":5,"widths":[70,35,40]},"expected":[[70],[35,40]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"span":90,"gap":0,"widths":[30,30,30]},"expected":[[30,30,30]],"preserveInput":true},
+      {"input":{"span":120,"gap":15,"widths":[120]},"expected":[[120]],"preserveInput":true},
+      {"input":{"span":75,"gap":4,"widths":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"span":85,"gap":5,"widths":[25,25,25,25,25,25]},"expected":[[25,25,25],[25,25,25]],"preserveInput":true},
+      {"input":{"span":50,"gap":4,"widths":[50,20,26,50]},"expected":[[50],[20,26],[50]],"preserveInput":true},
+      {"input":{"span":60,"gap":0,"widths":[40,20,60,15,45]},"expected":[[40,20],[60],[15,45]],"preserveInput":true},
+      {"input":{"span":100,"gap":2,"widths":[49,50,48]},"expected":[[49],[50,48]],"preserveInput":true},
+      {"input":{"span":110,"gap":10,"widths":[80,90,10,35]},"expected":[[80],[90,10],[35]],"preserveInput":true},
+      {"input":{"span":10,"gap":10,"widths":[1,1,1]},"expected":[[1],[1],[1]],"preserveInput":true},
+      {"input":{"span":200,"gap":2,"widths":[50,30,45,15]},"expected":[[50,30,45,15]],"preserveInput":true},
+      {"input":{"span":111,"gap":3,"widths":[55,20,10,17,111,1]},"expected":[[55,20,10,17],[111],[1]],"preserveInput":true}
+    ],
+    "reference": "function solve({ span, gap, widths }) {\n  const rows = [];\n  let row = [];\n  let used = 0;\n  for (const width of widths) {\n    if (row.length && used + gap + width > span) {\n      rows.push(row);\n      row = [];\n      used = 0;\n    }\n    used += (row.length ? gap : 0) + width;\n    row.push(width);\n  }\n  if (row.length) rows.push(row);\n  return rows;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "Corrige alquiler/tramos.js para que cuente los tramos que hay que cobrar por un paseo en bici. Descuenta primero los minutos gratis. A partir de ahí se cobra cada tramo que se empieza, aunque solo se use un minuto. Si el paseo entra en el tiempo gratuito, devuelve cero. Conserva los datos de entrada. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "tarifas.json": "{\"urbana\":{\"gratis\":30,\"tramo\":15},\"paseo\":{\"gratis\":0,\"tramo\":30}}\n",
+      "alquiler/importe.js": "function importe(tramos, centimos) {\n  return tramos * centimos;\n}\n",
+      "docs/paseos.md": "# Alquiler de bicicletas\n\nLa función recibe la duración del paseo (minutos), los minutos incluidos (gratis) y la duración de cada tramo de pago (tramo). Los tres valores son minutos enteros. Tanto minutos como gratis pueden valer cero. El tramo dura al menos un minuto. El resultado es el número de tramos de pago.\n",
+      "alquiler/tramos.js": "function solve({ minutos, gratis, tramo }) {\n  const extra = Math.max(0, minutos - gratis);\n  return Math.floor(extra / tramo);\n}\n"
+    },
+    "file": "alquiler/tramos.js",
+    "publicTests": [
+      {"input":{"minutos":46,"gratis":30,"tramo":15},"expected":2,"preserveInput":true},
+      {"input":{"minutos":60,"gratis":30,"tramo":15},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"minutos":20,"gratis":20,"tramo":10},"expected":0,"preserveInput":true},
+      {"input":{"minutos":1,"gratis":0,"tramo":30},"expected":1,"preserveInput":true},
+      {"input":{"minutos":5,"gratis":15,"tramo":10},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"minutos":0,"gratis":0,"tramo":1},"expected":0,"preserveInput":true},
+      {"input":{"minutos":31,"gratis":30,"tramo":15},"expected":1,"preserveInput":true},
+      {"input":{"minutos":59,"gratis":0,"tramo":20},"expected":3,"preserveInput":true},
+      {"input":{"minutos":132,"gratis":12,"tramo":40},"expected":3,"preserveInput":true},
+      {"input":{"minutos":188,"gratis":7,"tramo":45},"expected":5,"preserveInput":true},
+      {"input":{"minutos":12,"gratis":4,"tramo":1},"expected":8,"preserveInput":true},
+      {"input":{"minutos":6,"gratis":10,"tramo":25},"expected":0,"preserveInput":true},
+      {"input":{"minutos":45,"gratis":11,"tramo":12},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve({ minutos, gratis, tramo }) {\n  const extra = Math.max(0, minutos - gratis);\n  return Math.ceil(extra / tramo);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le relevé de consommation d’eau sous-estime le volume quand le compteur repart de zéro. Lance tous les tests du projet et confirme qu’au moins un test échoue avant de modifier le code. Corrige eau/volume.js pour additionner les écarts entre relevés successifs en ignorant les valeurs null. Si l’index baisse, le compteur a été remis à zéro et on ajoute le nouvel index. Garde les relevés intacts. Enregistre la correction et relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "eau/volume.js": "function solve(releves) {\n  let precedent = null;\n  let total = 0;\n  for (const index of releves) {\n    if (index === null) continue;\n    if (precedent) total += index < precedent ? index : index - precedent;\n    precedent = index;\n  }\n  return total;\n}\n",
+      "eau/affichage.js": "function afficher(litres) {\n  return litres + ' L';\n}\n",
+      "collecte.json": "{\"unite\":\"L\",\"intervalleMinutes\":60}\n",
+      "docs/compteur.md": "# Relevés horaires\n\nLe tableau contient les index du compteur en litres par ordre chronologique. Chaque index est un entier positif ou nul. Une mesure absente vaut null. Le premier index disponible sert de point de départ. Avec moins de deux mesures disponibles, la consommation vaut zéro litre.\n"
+    },
+    "file": "eau/volume.js",
+    "publicTests": [
+      {"input":[0,12,19],"expected":19,"preserveInput":true},
+      {"input":[30,43,43,50],"expected":20,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":[null,10,null,14],"expected":4,"preserveInput":true},
+      {"input":[19,24,3,10],"expected":15,"preserveInput":true},
+      {"input":[41,45,0,null,7],"expected":11,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[null,null],"expected":0,"preserveInput":true},
+      {"input":[null,0,null],"expected":0,"preserveInput":true},
+      {"input":[0,0,3,3,5],"expected":5,"preserveInput":true},
+      {"input":[8,0,12,0,6],"expected":18,"preserveInput":true},
+      {"input":[72,80,null,9,14,2],"expected":24,"preserveInput":true},
+      {"input":[null,0,null,11,0,null,0,2,null],"expected":13,"preserveInput":true},
+      {"input":[10,15,0],"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve(releves) {\n  let precedent = null;\n  let total = 0;\n  for (const index of releves) {\n    if (index === null) continue;\n    if (precedent !== null) total += index < precedent ? index : index - precedent;\n    precedent = index;\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "Our loom preview drops the last few threads on some patterns. Fix loom/motif.js to return the shortest block of colors that reproduces the entire pattern when repeated a whole number of times. One copy is fine if nothing shorter works. Keep the original array intact. Save your changes and run all project tests to make sure they pass.",
+    "files": {
+      "loom/motif.js": "function solve(colors) {\n  for (let size = 1; size < colors.length; size++) {\n    if (colors.every((color, i) => color === colors[i % size])) {\n      return colors.slice(0, size);\n    }\n  }\n  return colors.slice();\n}\n",
+      "docs/patterns.md": "# Thread patterns\n\nInput and output are arrays of color codes, one string per thread, from the left edge of the cloth to the right. Codes are case-sensitive. Repeats start at the first thread. An empty pattern has an empty motif.\n",
+      "loom/preview.js": "function preview(motif, repeats) {\n  return Array.from({ length: repeats }, () => motif).flat();\n}\n",
+      "palette.json": "{\"R\":\"rust\",\"B\":\"blue\",\"G\":\"green\",\"C\":\"cream\"}\n"
+    },
+    "file": "loom/motif.js",
+    "publicTests": [
+      {"input":["R","B","R"],"expected":["R","B","R"],"preserveInput":true},
+      {"input":["G","C","G","C"],"expected":["G","C"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":["X","X","Y","X","X"],"expected":["X","X","Y","X","X"],"preserveInput":true},
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["B","B","B"],"expected":["B"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":["Z"],"expected":["Z"],"preserveInput":true},
+      {"input":["R","r","R","r"],"expected":["R","r"],"preserveInput":true},
+      {"input":["B","G","C","B","G","C","B"],"expected":["B","G","C","B","G","C","B"],"preserveInput":true},
+      {"input":["A","B","A","A","B","A"],"expected":["A","B","A"],"preserveInput":true},
+      {"input":["red","blue","green","blue","red"],"expected":["red","blue","green","blue","red"],"preserveInput":true},
+      {"input":["12","3","1","23"],"expected":["12","3","1","23"],"preserveInput":true},
+      {"input":["G","C","G","C","G","C","G","C"],"expected":["G","C"],"preserveInput":true},
+      {"input":["A","B","C","D","A","B"],"expected":["A","B","C","D","A","B"],"preserveInput":true}
+    ],
+    "reference": "function solve(colors) {\n  for (let size = 1; size < colors.length; size++) {\n    if (colors.length % size !== 0) continue;\n    if (colors.every((color, i) => color === colors[i % size])) {\n      return colors.slice(0, size);\n    }\n  }\n  return colors.slice();\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "Antes de tocar el código, ejecuta todas las pruebas del proyecto y confirma que alguna falla. Corrige bloque/clasificacion.js para ordenar a los participantes por número de bloques completados, de mayor a menor. A igualdad de bloques gana quien haya usado menos intentos. Si coinciden ambas cifras, conserva el orden de inscripción y asigna el mismo puesto. Tras dos primeros empatados viene el tercero. Deja intacta la lista original. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "docs/torneo.md": "# Torneo de escalada en bloque\n\nCada fila de entrada es [dorsal, bloques, intentos]. Los dorsales son cadenas únicas y las dos cifras son enteros no negativos. Las filas llegan en orden de inscripción. La clasificación es una lista de pares [dorsal, puesto] en orden de mejor a peor. El primer puesto es el 1.\n",
+      "torneo.json": "{\"disciplina\":\"bloque\",\"ronda\":\"final\"}\n",
+      "bloque/clasificacion.js": "function solve(filas) {\n  const orden = filas.slice().sort((a, b) => b[1] - a[1]);\n  return orden.map(([dorsal], i) => [dorsal, i + 1]);\n}\n",
+      "bloque/cartel.js": "function cartel([dorsal, puesto]) {\n  return puesto + ' · ' + dorsal;\n}\n"
+    },
+    "file": "bloque/clasificacion.js",
+    "publicTests": [
+      {"input":[["A",4,9],["B",4,6],["C",3,3]],"expected":[["B",1],["A",2],["C",3]],"preserveInput":true},
+      {"input":[["D",2,4],["E",5,8]],"expected":[["E",1],["D",2]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[["Z",5,7],["K",5,7],["M",2,3]],"expected":[["Z",1],["K",1],["M",3]],"preserveInput":true},
+      {"input":[["B2",0,2]],"expected":[["B2",1]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[["B",0,4],["A",0,4],["C",0,4]],"expected":[["B",1],["A",1],["C",1]],"preserveInput":true},
+      {"input":[["9",3,12],["1",2,4],["4",2,4],["7",1,2]],"expected":[["9",1],["1",2],["4",2],["7",4]],"preserveInput":true},
+      {"input":[["F",4,6],["G",4,5],["H",4,4],["I",4,7]],"expected":[["H",1],["G",2],["F",3],["I",4]],"preserveInput":true},
+      {"input":[["A",2,8],["B",3,6],["C",2,8],["D",3,6],["E",0,0]],"expected":[["B",1],["D",1],["A",3],["C",3],["E",5]],"preserveInput":true},
+      {"input":[["V",9,9],["W",10,22],["X",9,10]],"expected":[["W",1],["V",2],["X",3]],"preserveInput":true},
+      {"input":[["J",1,2],["K",1,1],["L",1,2],["M",1,2],["N",1,3]],"expected":[["K",1],["J",2],["L",2],["M",2],["N",5]],"preserveInput":true},
+      {"input":[["C2",1,4],["C1",0,0],["C3",0,1]],"expected":[["C2",1],["C1",2],["C3",3]],"preserveInput":true},
+      {"input":[["z",3,5],["a",5,9],["b",3,4],["m",3,5]],"expected":[["a",1],["b",2],["z",3],["m",3]],"preserveInput":true}
+    ],
+    "reference": "function solve(filas) {\n  const orden = filas.slice().sort((a, b) => b[1] - a[1] || a[2] - b[2]);\n  let puesto = 0;\n  return orden.map(([dorsal, bloques, intentos], i) => {\n    if (!i || orden[i - 1][1] !== bloques || orden[i - 1][2] !== intentos) puesto = i + 1;\n    return [dorsal, puesto];\n  });\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "On imprime des livrets recto verso et certaines pages sortent en double. Corrige zine/planches.js pour compléter le livret avec des pages blanches à la fin jusqu’au prochain multiple de quatre si nécessaire. Représente chaque page blanche par null. Garde l’ordre d’impression indiqué dans la doc et ne modifie pas les données reçues. Enregistre la correction puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "impression.json": "{\"papier\":\"A4\",\"reliure\":\"gauche\",\"rectoVerso\":true}\n",
+      "zine/planches.js": "function solve(pages) {\n  const faces = [];\n  for (let i = 0; i < pages / 4; i++) {\n    const debut = 1 + i * 2;\n    const fin = pages - i * 2;\n    faces.push([fin, debut], [debut + 1, fin - 1]);\n  }\n  return faces;\n}\n",
+      "docs/pliage.md": "# Livret plié en deux\n\nL’entrée est un nombre entier de pages, de 0 à 100. La première page porte le numéro 1. Une feuille reçoit quatre pages. Renvoyer une paire [gauche, droite] par face, recto puis verso, de la feuille extérieure à la feuille centrale. Pour chaque feuille, placer la dernière page restante à gauche et la première à droite au recto. Au verso, placer la deuxième à gauche et l’avant-dernière à droite. Les blancs occupent leur place dans cet ordre. Un livret vide ne nécessite aucune feuille.\n",
+      "zine/apercu.js": "function apercu(face) {\n  return face.map(page => page === null ? 'blanc' : String(page));\n}\n"
+    },
+    "file": "zine/planches.js",
+    "publicTests": [
+      {"input":6,"expected":[[null,1],[2,null],[6,3],[4,5]],"preserveInput":true},
+      {"input":4,"expected":[[4,1],[2,3]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":0,"expected":[],"preserveInput":true},
+      {"input":8,"expected":[[8,1],[2,7],[6,3],[4,5]],"preserveInput":true},
+      {"input":1,"expected":[[null,1],[null,null]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":2,"expected":[[null,1],[2,null]],"preserveInput":true},
+      {"input":3,"expected":[[null,1],[2,3]],"preserveInput":true},
+      {"input":5,"expected":[[null,1],[2,null],[null,3],[4,5]],"preserveInput":true},
+      {"input":7,"expected":[[null,1],[2,7],[6,3],[4,5]],"preserveInput":true},
+      {"input":9,"expected":[[null,1],[2,null],[null,3],[4,9],[8,5],[6,7]],"preserveInput":true},
+      {"input":10,"expected":[[null,1],[2,null],[10,3],[4,9],[8,5],[6,7]],"preserveInput":true},
+      {"input":11,"expected":[[null,1],[2,11],[10,3],[4,9],[8,5],[6,7]],"preserveInput":true},
+      {"input":16,"expected":[[16,1],[2,15],[14,3],[4,13],[12,5],[6,11],[10,7],[8,9]],"preserveInput":true}
+    ],
+    "reference": "function solve(pages) {\n  const faces = [];\n  const total = Math.ceil(pages / 4) * 4;\n  const page = n => n <= pages ? n : null;\n  for (let i = 0; i < total / 4; i++) {\n    const debut = 1 + i * 2;\n    const fin = total - i * 2;\n    faces.push([page(fin), page(debut)], [page(debut + 1), page(fin - 1)]);\n  }\n  return faces;\n}\n"
+  }
+]
