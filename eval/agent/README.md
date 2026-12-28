@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Shorter native roles in project sessions
+
+[Compare the stock role, short role and short role with test feedback](workbench-role/README.md) in 288 sessions across English, Spanish and French. Estimated cost per success with the combined setup fell 48.0% for Codex and 34.6% for Claude Code. They lost one and six previously passing tasks respectively. None of the 72 classification attempts passed. [Explore the rounds](https://dattadhebe.github.io/ape/reporter/workbench-role.html) or [inspect the 808 calls by setup](workbench-role/results.md#charges-including-failed-attempts).
+
 ## First replies and retries in three languages
 
 [Shortening the first output limit](ceiling/README.md) kept both clients at 24 first passes and 28 final passes out of 36. Cost per success fell 7.47% for Codex and 10.43% for Claude Code. A [separate Kiswahili instruction test](gloss/README.md) improved first passes to 28 and 26 respectively but lost two previous final passes per client. Both remain experimental. [Inspect all rounds and charges](https://dattadhebe.github.io/ape/languages/ceiling.html).

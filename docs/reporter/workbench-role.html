@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can a shorter agent role cut the cost of a correct answer? · APE</title>
+  <meta name="description" content="Compare the stock role, a short experimental role and optional test feedback across 288 local Codex and Claude Code sessions. Explore accuracy, evidence, tokens and estimated cost.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/workbench-role.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/workbench-role/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can a shorter agent role cut the cost of a correct answer?">
+  <meta property="og:description" content="Compare first passes, test evidence, source use and estimated cost per success for two clients on the same local model.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/workbench-role.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="tool-guide.css">
+  <script src="workbench-role-data.js" defer></script>
+  <script src="workbench-role.js" defer></script>
+  <script src="tool-guide.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="tool-guide.html">Project tool guide</a>
+    <a href="feedback.html">Five-agent comparison</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workbench-role">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Can a shorter agent role cut the cost of a correct answer?</h1>
+  <p class="lead">Codex and Claude Code each tried 24 tasks with three sets of instructions and test feedback over two rounds. Compare all 288 sessions on local Qwen3 4B Instruct. The experimental role ran only in disposable projects. Client defaults are unchanged.</p>
+  <section id="results" class="panel" aria-labelledby="results-title">
+    <div class="bar">
+      <h2 id="results-title">Compare two setups</h2>
+      <a id="download" href="workbench-role.csv" download>Download all attempts as CSV ↓</a>
+    </div>
+    <p id="missing">The charts need JavaScript and the study data. You can download the CSV above or <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workbench-role">read the study on GitHub</a>.</p>
+    <div class="client-picks" id="clients" role="group" aria-label="Choose a coding agent" hidden>
+      <button type="button" data-agent="codex"><img src="icons/codex-color.svg" alt="">Codex</button>
+      <button type="button" data-agent="claude"><img src="icons/claudecode-color.svg" alt="">Claude Code</button>
+    </div>
+    <div id="filters" hidden>
+      <label>Setups
+        <select id="versus">
+          <option value="baseline-counts">Stock → Short role</option>
+          <option value="baseline-optimized">Stock → Role + reporter</option>
+          <option value="counts-optimized">Short role → Role + reporter</option>
+        </select>
+      </label>
+      <label>Workload
+        <select id="workload">
+          <option value="">All workloads</option>
+          <option value="code">Code repair</option>
+          <option value="extraction">Extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label>Request language
+        <select id="language">
+          <option value="">All languages</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </label>
+      <label>Round
+        <select id="round">
+          <option value="">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+        </select>
+      </label>
+      <label>Token prices
+        <select id="price">
+          <option value="observed">Discounted cache reads</option>
+          <option value="full">Full input price</option>
+        </select>
+      </label>
+    </div>
+    <div id="output" hidden>
+      <div class="bar" id="setup-row">
+        <p id="setup-note"></p>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <div id="outcome" role="status" aria-atomic="true">
+        <strong id="headline"></strong>
+        <p id="matched"></p>
+        <p id="caution" hidden></p>
+      </div>
+      <div id="metrics"></div>
+      <p>Each chart has its own scale. Accuracy changes use percentage points (pp). Each session allowed one attempt with up to eight model calls, including corrections. First and final pass counts therefore match.</p>
+      <p>All prices are estimates in USD. Ollama issued no bill. Cost per success includes the cost of failed attempts.</p>
+      <details id="accounting">
+        <summary>Token prices, model calls and test reports</summary>
+        <p id="rates"></p>
+        <table id="ledger" aria-label="Usage and outcomes by setup"></table>
+        <p>Model input includes the tool results that reached the model. Local setup and tool use added no provider fees. Estimates exclude hardware, energy and grading.</p>
+      </details>
+    </div>
+  </section>
+  <section class="panel" id="evidence" aria-labelledby="evidence-title" hidden>
+    <h2 id="evidence-title">What evidence reached the agent?</h2>
+    <p id="scope"></p>
+    <div id="stages"></div>
+    <p id="source-note">A direct read can be the first tool action. A later read or search can also provide the source. The agent received a result only if a subsequent metered model call included it.</p>
+    <p id="repair-note">A working repair passed five public and eight independent cases. Delivery also required the agent to finish, receive a passing test report after the last save and, when requested, see a failure before editing.</p>
+  </section>
+  <section class="panel" id="detail" aria-labelledby="detail-title" hidden>
+    <h2 id="detail-title">Where did the results change?</h2>
+    <p id="selection"></p>
+    <p>Each table varies one filter and highlights your selection. A gain means the second setup passed a task the first one failed. A loss means the second setup failed a task the first one passed.</p>
+    <div id="breakdown"></div>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the trial worked</h2>
+    <div class="methods">
+      <div>
+        <h3>What changed?</h3>
+        <p><strong>Stock</strong> used the client’s standard system instructions. All setups kept the same user requests, project rules and five restricted tools.</p>
+        <p><strong>Short role</strong> replaced the native role with <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/workbench-role.mjs">four lines of instructions</a> for answering, reading files, editing and testing. Each attempt used a fresh temporary project and client home.</p>
+        <p><strong>Role + reporter</strong> kept the short role and added concise test feedback. Extra tests ran only after the focused tests passed.</p>
+      </div>
+      <div>
+        <h3>What counted as correct?</h3>
+        <p>Each round covered six JavaScript repairs, six extractions, six classifications and six writing tasks across English, Spanish and French. Three tasks in each non-code workload required a source document.</p>
+        <p>Repairs required working code and test evidence. Extraction required exact typed JSON and classification required the exact label. For writing, a majority of three blinded AI reviewers had to approve each of four criteria. Any required document had to reach the model.</p>
+      </div>
+    </div>
+    <h3>Did the setups qualify across the full trial?</h3>
+    <p id="verdict" hidden></p>
+    <p>Each candidate had to reduce estimated cost per success by at least 30% against stock, with complete usage records, no lost first passes and at least as many working repairs. The combined setup also had to qualify against the short role alone. The rule applied to both clients, both prices, each workload and the full set, in each round and across both rounds.</p>
+    <p>Cost per success divides estimated spend by correct deliveries. Zero deliveries or missing usage leave that setup’s cost per success and the comparison’s savings undefined. An incomplete attempt counts as failed. Known usage still counts toward totals.</p>
+    <h3>What affects the comparison?</h3>
+    <p>Claude Code omits its clean Git status reminder with a custom role. The study checked the initial project state and accounted for the reminder and a trailing newline when matching requests. Token counts include all text the model actually received.</p>
+    <p>The second round reversed task and client order. The short role alone always ran in the middle. Each block of 24 tasks shared a model cache. An interruption can affect other tasks in that round, so affected comparisons remain inconclusive even when a filter excludes the interrupted task. Different tasks in each language and small groups also limit what the results can tell us.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/workbench-role/plan.json">Study protocol ↗</a> · <a href="icons/README.md">Icon credits</a> · <a href="#results">Back to results ↑</a></p>
+  </section>
+</main>
+</body>
+</html>

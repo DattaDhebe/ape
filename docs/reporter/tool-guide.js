@@ -1,12 +1,14 @@
 (() => {
   'use strict';
-  if (typeof toolGuideStudy === 'undefined' || typeof comparison !== 'function' || !toolGuideStudy?.pairs?.length) return;
-  const data = toolGuideStudy;
+  // Both studies use the same attempt counters, filters and chart scales.
+  const page = typeof workbenchPage === 'undefined' ? null : workbenchPage;
+  const data = page ? page.data : typeof toolGuideStudy === 'undefined' ? null : toolGuideStudy;
+  if (!data?.pairs?.length || typeof comparison !== 'function') return;
   const get = id => document.getElementById(id);
   const buttons = [...document.querySelectorAll('[data-agent]')];
-  const labels = { baseline: 'Original', counts: 'Tool guide', optimized: 'Guide + reporter' };
+  const labels = page?.labels ?? { baseline: 'Original', counts: 'Tool guide', optimized: 'Guide + reporter' };
   const names = { codex: 'Codex', claude: 'Claude Code' };
-  const setups = {
+  const setups = page?.setups ?? {
     'baseline-counts': 'Only the tool guide changes. The agent gets the same kind of test report.',
     'baseline-optimized': 'Add the tool guide and run the extra tests only after a focused pass.',
     'counts-optimized': 'Keep the guide. Change when the extra tests run and shorten the report.',
@@ -39,12 +41,13 @@
     if (inconclusive && !warnings.length) warnings.push('Check each round below. A round lacked a comparison or the rounds disagreed on the target.');
     if (lostWorking) warnings.push(lostWorking === 1 ? 'One previously working repair was lost.' :
       lostWorking + ' previously working repairs were lost.');
+    if (lostWorking && !lost) warnings.push('The affected code passed tests but lacked a completed delivery with all required evidence.');
     const result = savings == null ? 'Cost per success cannot be compared' :
       Math.abs(savings) < 1e-10 ? 'Estimated cost per success was unchanged' :
         change(savings) + ' estimated cost per success';
     get('headline').textContent = (inconclusive ? 'Inconclusive · ' : '') + result;
     get('matched').textContent = names[agent] + ' · ' + selected('versus') + ' · ' + a.attempts +
-      (a.attempts === 1 ? ' matched pair' : ' matched pairs') + ' · ' + gained + ' gained · ' + lost + ' lost';
+      (a.attempts === 1 ? ' matched pair' : ' matched pairs') + ' · ' + gained + ' gained · ' + lost + ' lost (first attempts)';
     get('caution').textContent = warnings.join(' ');
     get('caution').hidden = !warnings.length;
     get('outcome').toggleAttribute('data-warning', !!warnings.length || !!lost || savings < 0);
@@ -59,7 +62,7 @@
     return el;
   }
 
-  function metrics({ before: a, after: b, savings }, titles) {
+  function metrics({ before: a, after: b, savings, inconclusive }, titles) {
     const reduction = key => a.unknown || b.unknown || !a[key] ? null : 1 - b[key] / a[key];
     const cards = [
       ['First-pass accuracy', 'first', b.first / b.attempts - a.first / a.attempts,
@@ -72,7 +75,7 @@
       const comparable = accuracy || (!a.unknown && !b.unknown && a[key] != null && b[key] != null);
       const max = accuracy ? a.attempts : Math.max(a[key], b[key]);
       const head = node('div', null, 'bar');
-      const neutral = shift == null || Math.abs(shift) < 1e-10;
+      const neutral = shift == null || Math.abs(shift) < 1e-10 || (key === 'costPerSuccess' && inconclusive);
       head.append(node('h3', title), node('span', change(shift, accuracy),
         neutral ? 'change' : 'change ' + (shift > 0 ? 'gain' : 'loss')));
       const card = node('article');
@@ -217,7 +220,7 @@
     const titles = [labels[before], labels[after]];
     const view = comparison(data, options);
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.agent === agent));
-    get('setup-note').textContent = setups[get('versus').value];
+    get('setup-note').textContent = setups[get('versus').value] + (page?.note(agent, before) ?? '');
     outcome(view, agent);
     metrics(view, titles);
     accounting(view, titles, options.price);
@@ -227,14 +230,14 @@
 
   if (typeof data.guide === 'boolean' && typeof data.release === 'boolean') {
     const verdict = met => met ? 'met all requirements.' : 'did not meet all requirements.';
-    get('verdict').textContent = 'Across the full trial, the tool guide alone ' + verdict(data.guide) +
-      ' The guide with the reporter ' + verdict(data.release);
+    get('verdict').textContent = 'Across the full trial, the ' + (page?.subject ?? 'tool guide') +
+      ' alone ' + verdict(data.guide) + ' The ' + (page?.subject ?? 'guide') + ' with the reporter ' + verdict(data.release);
     get('verdict').hidden = false;
   }
-  const choice = /^#(codex|claude)(-combined)?$/.exec(location.hash);
+  const choice = /^#(codex|claude)(-combined|-reporter)?$/.exec(location.hash);
   if (choice) {
     agent = choice[1];
-    if (choice[2]) get('versus').value = 'baseline-optimized';
+    if (choice[2]) get('versus').value = choice[2] === '-combined' ? 'baseline-optimized' : 'counts-optimized';
   }
   for (const button of buttons) button.addEventListener('click', () => {
     agent = button.dataset.agent;

@@ -14,7 +14,20 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
-### Latest matched comparisons
+### Latest matched project comparison
+
+**The experimental role stays off.** In [288 local sessions](eval/agent/workbench-role/README.md), Codex and Claude Code tried a shorter system role with and without the regression reporter. The original requests and project rules stayed in place. Claude Code also omitted its clean Git status reminder with the shorter role.
+
+| Stock → short role with reporter | First and final correct / 48 | Lost / gained | Token reduction | Estimated savings per success | Full input price |
+|---|---:|---:|---:|---:|---:|
+| Codex | 9 → 11 | 1 / 3 | 56.5% | 48.0% | 62.4% |
+| Claude Code | 14 → 15 | 6 / 7 | 26.4% | 34.6% | 29.7% |
+
+All 808 calls had usage records. These estimates include failures and internal corrections. The primary price discounts cache reads. The combined setup improved extraction, but Codex lost one previously passing repair. Claude Code lost two repairs and four writing tasks. All 72 classification attempts failed across the three setups. Savings on classification are undefined.
+
+With the short role alone, Codex saved an estimated 52.3% overall, but working fixes fell from four to three in round one. Claude Code's cost per success rose 0.1%. [Compare each setup, language and round](https://dattadhebe.github.io/ape/reporter/workbench-role.html) or [inspect all workloads and the cost of failures](eval/agent/workbench-role/results.md).
+
+### First replies and retries without coding tools
 
 Each experiment tested two workloads, support classification and pickup ID extraction, in English, Arabic and Kiswahili. Each client attempted 18 requests twice per setup. We measured 288 first calls and 84 retries across both experiments. The experiments used different cases. Compare each change with its own original setup.
 
@@ -32,9 +45,9 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Measure whether stable project context reduces fresh input charges without removing rules, tool results or evidence the agent needs.
-2. Test how to catch wrong but well-formed answers using independent source evidence. Count the extra checks and any fallback work. Use new multilingual cases.
-3. Retest promising changes on held-out repairs with executable tests and open-ended work with blinded review before making broader claims.
+1. Separate wrong choices from output-format failures on fresh multilingual classification tasks. Preserve exact scoring and count every retry.
+2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
+3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
 ## Work in order
 

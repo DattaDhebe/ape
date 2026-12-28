@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#can-shorter-replies-or-bilingual-instructions-lower-cost)
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-a-shorter-agent-role-lower-cost)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -90,6 +90,21 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Does a shorter agent role lower cost?
+
+**The combined setup cost less per success, but both clients lost previously correct answers.** We compared stock instructions with a shorter role, then added shorter test reports. The table shows stock → short role with reporter. Each client tried 24 projects twice per setup in English, Spanish and French. All 808 model calls across 288 sessions count, including failed attempts. First and final passes match because each session allowed one attempt.
+
+| Client | Correct / 48 | Lost / gained | Total tokens | Estimated USD per success | Savings | Round 1 / 2 |
+|---|---:|---:|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 9 → 11 | 1 / 3 | 648,544 → 282,248 | $0.014981 → $0.007784 | 48.0% | 58.2% / 35.7% |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 14 → 15 | 6 / 7 | 357,225 → 263,048 | $0.015310 → $0.010009 | 34.6% | 31.6% / 37.3% |
+
+Codex lost one repair. Claude Code lost two repairs and four writing tasks. Extraction improved in both clients, but **none of the 72 classification attempts passed**, so cost per successful classification is undefined. With full input prices the overall savings were 62.4% and 29.7%, respectively.
+
+The table uses illustrative rates with discounted cache reads on local Qwen3 4B Instruct. Claude Code also omitted its clean Git status reminder when the role changed. The experiment ran only in temporary projects. **Normal setup keeps the client's instructions.**
+
+[**Compare Codex**](https://dattadhebe.github.io/ape/reporter/workbench-role.html#codex-combined) · [**Compare Claude Code**](https://dattadhebe.github.io/ape/reporter/workbench-role.html#claude-combined) · [Short role alone](https://dattadhebe.github.io/ape/reporter/workbench-role.html) · [All workloads and prices](eval/agent/workbench-role/results.md) · [Method](eval/agent/workbench-role/README.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/workbench-role.csv)
 
 ### Can shorter replies or bilingual instructions lower cost?
 

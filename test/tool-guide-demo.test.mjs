@@ -34,7 +34,10 @@ function sample() {
     guide: true, release: false, inconclusive: [] };
 }
 
-function page(hash = '', data = sample()) {
+function page(hash = '', data = sample(), study = 'tool-guide') {
+  const role = study === 'workbench-role';
+  const file = ext => readFileSync(new URL('../docs/reporter/' + study + ext, import.meta.url), 'utf8');
+  const template = role ? file('.html') : html;
   function element(tag) {
     return {
       tag, children: [], dataset: {},
@@ -48,12 +51,12 @@ function page(hash = '', data = sample()) {
     };
   }
   const ui = {};
-  for (const [tag, id] of html.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)) {
+  for (const [tag, id] of template.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)) {
     assert.ok(!Object.hasOwn(ui, id), 'Duplicate ID ' + id);
     ui[id] = { ...element(tag), hidden: tag.includes(' hidden') };
   }
   const selects = [];
-  for (const [, id, choices] of html.matchAll(/<select id="([^"]+)">([\s\S]*?)<\/select>/g)) {
+  for (const [, id, choices] of template.matchAll(/<select id="([^"]+)">([\s\S]*?)<\/select>/g)) {
     const el = ui[id];
     el.options = [...choices.matchAll(/<option value="([^"]*)">([^<]+)<\/option>/g)]
       .map(([, value, textContent]) => ({ value, textContent }));
@@ -62,7 +65,7 @@ function page(hash = '', data = sample()) {
     Object.defineProperty(el, 'selectedOptions', { get() { return this.options.filter(o => o.value === this.value); } });
     selects.push(el);
   }
-  const buttons = [...html.matchAll(/data-agent="([^"]+)"/g)].map(([, agent]) => {
+  const buttons = [...template.matchAll(/data-agent="([^"]+)"/g)].map(([, agent]) => {
     const button = element('button');
     button.dataset.agent = agent;
     ui[agent] = button;
@@ -70,7 +73,12 @@ function page(hash = '', data = sample()) {
   });
   ui.filters.querySelectorAll = () => selects;
   const document = { getElementById: id => ui[id], createElement: element, querySelectorAll: () => buttons };
-  runInNewContext(script, { document, location: { hash }, comparison, toolGuideStudy: data });
+  const context = { document, location: { hash }, comparison };
+  if (role) {
+    context.workbenchStudy = data;
+    runInNewContext(file('.js'), context);
+  } else context.toolGuideStudy = data;
+  runInNewContext(script, context);
   return ui;
 }
 
@@ -145,4 +153,26 @@ test('the study falls back to the public CSV without sending any data', () => {
   assert.doesNotMatch(script, /innerHTML|fetch\(|localStorage|sessionStorage|sendBeacon/);
   assert.equal(page('', null).missing.hidden, false);
   assert.equal(page('', { pairs: [] }).filters.hidden, true);
+});
+
+test('the short role page reuses the charts and distinguishes the two Claude comparisons', () => {
+  const markup = readFileSync(new URL('../docs/reporter/workbench-role.html', import.meta.url), 'utf8');
+  assert.match(markup, /connect-src 'none'/);
+  assert.match(markup, /href="workbench-role\.csv" download/);
+  assert.deepEqual([...markup.matchAll(/<script src="([^"]+)" defer>/g)].map(m => m[1]),
+    ['workbench-role-data.js', 'workbench-role.js', 'tool-guide.js']);
+  const ui = page('#claude-reporter', sample(), 'workbench-role');
+  assert.equal(ui.claude['aria-pressed'], 'true');
+  assert.equal(ui.versus.value, 'counts-optimized');
+  assert.doesNotMatch(ui['setup-note'].textContent, /Git status/);
+  assert.match(ui.headline.textContent, /Inconclusive/);
+  assert.match(contents(ui.stages), /Short role 12\/12 Role \+ reporter 11\/12/);
+  ui.versus.value = 'baseline-counts';
+  ui.filters.change();
+  assert.match(ui['setup-note'].textContent, /Git status/);
+  assert.match(contents(ui.metrics), /Stock.*Short role/);
+  assert.match(ui.verdict.textContent, /short role alone met.*reporter did not meet/);
+  ui.codex.click();
+  assert.doesNotMatch(ui['setup-note'].textContent, /Git status/);
+  assert.equal(page('', null, 'workbench-role').missing.hidden, false);
 });

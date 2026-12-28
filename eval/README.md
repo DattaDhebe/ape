@@ -6,6 +6,8 @@ A shorter draft can omit a rule, increase output length or cost more to produce 
 
 For full CLI sessions, see the [Codex and Claude Code comparison](agent/README.md). It measures first-attempt accuracy and estimates cost per successful task with and without cache discounts.
 
+The [288-session project study](agent/workbench-role/README.md) compares the stock client instructions with a short role and optional test feedback. Both clients lost previously correct results despite lower estimated cost per success with the combined setup. [Inspect all four workloads](https://dattadhebe.github.io/ape/reporter/workbench-role.html).
+
 ## Results from one local model
 
 These are development measurements on synthetic data with `qwen2.5-coder:7b` and Ollama 0.40.22. The files below include model digest, settings, answers, counts and input hashes. Hardware, caching, model versions and sampling can change a run. The fixtures are small. They do not establish a general accuracy rate.
