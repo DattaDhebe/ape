@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our library cart list sends volunteers to shelf A-12 before A-2. Run the project tests and confirm a failure before the first edit. Fix stacks/cart.js to return all shelf labels in aisle order from A to Z, then by increasing shelf number within each aisle. Each label has one uppercase letter, a hyphen and a positive integer. Keep duplicate labels and leave the input unchanged. Save the fix and rerun all project tests to verify they pass.",
+    "files": {
+      "stacks/cart.txt": "The morning team collects the loaded cart at the returns desk.\n",
+      "stacks/cart.js": "function solve(input) {\n  return [...input.labels].sort();\n}\n",
+      "guide/shelves.md": "# Shelf labels\n\nThe scanner adds one entry to labels for each returned book. Shelf numbers have no leading zeros.\n",
+      "guide/aisles.txt": "Aisle markers hang above the ends of the shelves.\n"
+    },
+    "file": "stacks/cart.js",
+    "publicTests": [
+      {"input":{"labels":["A-12","A-2"]},"expected":["A-2","A-12"],"preserveInput":true},
+      {"input":{"labels":["D-4","B-5"]},"expected":["B-5","D-4"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"labels":[]},"expected":[],"preserveInput":true},
+      {"input":{"labels":["G-11","G-3","G-11"]},"expected":["G-3","G-11","G-11"],"preserveInput":true},
+      {"input":{"labels":["K-6","K-2","K-1"]},"expected":["K-1","K-2","K-6"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"labels":["A-9","B-2","A-108","B-12"]},"expected":["A-9","A-108","B-2","B-12"],"preserveInput":true},
+      {"input":{"labels":["Z-18"]},"expected":["Z-18"],"preserveInput":true},
+      {"input":{"labels":["J-99","J-101","J-1"]},"expected":["J-1","J-99","J-101"],"preserveInput":true},
+      {"input":{"labels":["W-4","A-26","W-4"]},"expected":["A-26","W-4","W-4"],"preserveInput":true},
+      {"input":{"labels":["D-10","D-2","D-1","D-20"]},"expected":["D-1","D-2","D-10","D-20"],"preserveInput":true},
+      {"input":{"labels":["R-200","R-21","R-201","R-22"]},"expected":["R-21","R-22","R-200","R-201"],"preserveInput":true},
+      {"input":{"labels":["N-2","N-2","N-12","M-23"]},"expected":["M-23","N-2","N-2","N-12"],"preserveInput":true},
+      {"input":{"labels":["F-17","C-72","C-8","F-3","A-31"]},"expected":["A-31","C-8","C-72","F-3","F-17"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return [...input.labels].sort((a, b) =>\n    a.charCodeAt(0) - b.charCodeAt(0) || Number(a.slice(2)) - Number(b.slice(2))\n  );\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "La pantalla del muelle deja de mostrar el ferry un minuto antes de tiempo. Corrige muelle/salida.js para devolver la primera salida del día que coincida con el minuto actual o sea posterior. Las salidas están ordenadas de menor a mayor en minutos desde medianoche. Devuelve null si no queda ninguna. No modifiques la entrada. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "guia/horario.md": "# Horario del ferry\n\nEl campo ahora y los valores de salidas son minutos enteros entre 0 y 1439. El horario solo incluye el día en curso.\n",
+      "muelle/rampa.txt": "La rampa de embarque está al lado de la taquilla.\n",
+      "guia/pantalla.txt": "La pantalla muestra el destino encima de la hora de salida.\n",
+      "muelle/salida.js": "function solve(input) {\n  return input.salidas.find(minuto => minuto > input.ahora) ?? null;\n}\n"
+    },
+    "file": "muelle/salida.js",
+    "publicTests": [
+      {"input":{"ahora":480,"salidas":[480,510,540]},"expected":480,"preserveInput":true},
+      {"input":{"ahora":494,"salidas":[470,500,530]},"expected":500,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"ahora":682,"salidas":[]},"expected":null,"preserveInput":true},
+      {"input":{"ahora":760,"salidas":[540,625,745]},"expected":null,"preserveInput":true},
+      {"input":{"ahora":910,"salidas":[850,910]},"expected":910,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"ahora":0,"salidas":[0,60]},"expected":0,"preserveInput":true},
+      {"input":{"ahora":0,"salidas":[20]},"expected":20,"preserveInput":true},
+      {"input":{"ahora":1439,"salidas":[600,1000,1439]},"expected":1439,"preserveInput":true},
+      {"input":{"ahora":960,"salidas":[960]},"expected":960,"preserveInput":true},
+      {"input":{"ahora":721,"salidas":[720,725,730]},"expected":725,"preserveInput":true},
+      {"input":{"ahora":854,"salidas":[855,910,960]},"expected":855,"preserveInput":true},
+      {"input":{"ahora":630,"salidas":[540,585,630,675]},"expected":630,"preserveInput":true},
+      {"input":{"ahora":1220,"salidas":[1219]},"expected":null,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.salidas.find(minuto => minuto >= input.ahora) ?? null;\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Il manque des sachets de perles à certaines tables de l’atelier. Lance les tests du projet et constate un échec avant la première modification. Corrige atelier/sachets.js pour calculer le nombre minimal de sachets à prévoir au total. Chaque personne reçoit une perle. Tous les sachets ont la même capacité et chaque sachet est réservé à une seule table. Une table vide ne reçoit rien. Garde les données d’entrée intactes. Enregistre la correction puis relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "atelier/sachets.js": "function solve(input) {\n  const personnes = input.tables.reduce((total, n) => total + n, 0);\n  return Math.ceil(personnes / input.capacite);\n}\n",
+      "atelier/perles.txt": "Les perles en bois sont rangées dans des sachets en papier.\n",
+      "atelier/plan.md": "# Répartition\n\nLa liste tables indique le nombre de personnes à chaque table. Le champ capacite donne le nombre de perles par sachet, un entier strictement positif.\n",
+      "accueil/salle.txt": "L’atelier se tient dans la salle du rez-de-chaussée.\n"
+    },
+    "file": "atelier/sachets.js",
+    "publicTests": [
+      {"input":{"tables":[2,3],"capacite":5},"expected":2,"preserveInput":true},
+      {"input":{"tables":[8,4],"capacite":4},"expected":3,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"tables":[0,0],"capacite":6},"expected":0,"preserveInput":true},
+      {"input":{"tables":[7,1,0],"capacite":6},"expected":3,"preserveInput":true},
+      {"input":{"tables":[9],"capacite":4},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"tables":[],"capacite":3},"expected":0,"preserveInput":true},
+      {"input":{"tables":[1,1,1,1],"capacite":4},"expected":4,"preserveInput":true},
+      {"input":{"tables":[3,0,2,7],"capacite":3},"expected":5,"preserveInput":true},
+      {"input":{"tables":[4,6,2],"capacite":1},"expected":12,"preserveInput":true},
+      {"input":{"tables":[6,6,6],"capacite":5},"expected":6,"preserveInput":true},
+      {"input":{"tables":[15,0,15,1],"capacite":10},"expected":5,"preserveInput":true},
+      {"input":{"tables":[8,8,8,8],"capacite":8},"expected":4,"preserveInput":true},
+      {"input":{"tables":[2,9,11,4],"capacite":10},"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.tables.reduce((total, n) => total + Math.ceil(n / input.capacite), 0);\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The shuttle log drops the final stop on a round trip back to the depot. Fix shuttle/stops.js to return the stop names in travel order. Collapse each run of consecutive identical names to a single entry, keeping later visits after another stop. Compare names exactly and leave the input unchanged. Save the change and run the full project test suite to confirm it passes.",
+    "files": {
+      "guide/trips.md": "# Trip log\n\nThe stops array contains the stop name from each sensor reading, starting with the earliest. The sensor may report the same stop several times while the doors are open.\n",
+      "shuttle/sign.txt": "The route sign sits above the front window.\n",
+      "shuttle/stops.js": "function solve(input) {\n  return [...new Set(input.stops)];\n}\n",
+      "guide/depot.txt": "The boarding bay is beside the depot office.\n"
+    },
+    "file": "shuttle/stops.js",
+    "publicTests": [
+      {"input":{"stops":["Depot","Hill","Depot"]},"expected":["Depot","Hill","Depot"],"preserveInput":true},
+      {"input":{"stops":["Pier","Pier","Park"]},"expected":["Pier","Park"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"stops":[]},"expected":[],"preserveInput":true},
+      {"input":{"stops":["Mill","Mill","Mill"]},"expected":["Mill"],"preserveInput":true},
+      {"input":{"stops":["Gate","Gate","Pool","Gate","Gate"]},"expected":["Gate","Pool","Gate"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"stops":["East"]},"expected":["East"],"preserveInput":true},
+      {"input":{"stops":["Bay","Oak","Bay","Oak"]},"expected":["Bay","Oak","Bay","Oak"],"preserveInput":true},
+      {"input":{"stops":["Court","Court","Hall","Hall","Court"]},"expected":["Court","Hall","Court"],"preserveInput":true},
+      {"input":{"stops":["Zoo","ZOO","Zoo"]},"expected":["Zoo","ZOO","Zoo"],"preserveInput":true},
+      {"input":{"stops":["Lake","Inn","Inn","Lake","Lake","Hill"]},"expected":["Lake","Inn","Lake","Hill"],"preserveInput":true},
+      {"input":{"stops":["West","North","South","North","West"]},"expected":["West","North","South","North","West"],"preserveInput":true},
+      {"input":{"stops":["Port","Port","Gate","Gate","Bay","Bay"]},"expected":["Port","Gate","Bay"],"preserveInput":true},
+      {"input":{"stops":["Arch","Arch","Arch","Elm","Elm","Arch","Elm","Elm"]},"expected":["Arch","Elm","Arch","Elm"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.stops.filter((name, index) => index === 0 || name !== input.stops[index - 1]);\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "En la biblioteca, al asignar un ejemplar se pierde el orden de las reservas empatadas. Ejecuta las pruebas del proyecto y confirma un fallo antes de hacer el primer cambio. Corrige prestamos/turno.js para devolver el código de la reserva con más días de espera. Si hay empate, elige la primera de esas reservas en la lista. Devuelve null si la lista está vacía. Deja intacta la entrada. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "prestamos/turno.js": "function solve(input) {\n  let elegida = null;\n  for (const reserva of input.reservas) {\n    if (!elegida || reserva.dias >= elegida.dias) elegida = reserva;\n  }\n  return elegida?.codigo ?? null;\n}\n",
+      "mostrador/cartel.txt": "Los ejemplares reservados se recogen en el mostrador de préstamos.\n",
+      "prestamos/reservas.md": "# Reservas de un título\n\nCada elemento de reservas contiene un codigo único y un campo dias con los días completos de espera. Las reservas de hoy llevan cero días.\n",
+      "mostrador/fichas.txt": "Las fichas impresas van en la bandeja azul.\n"
+    },
+    "file": "prestamos/turno.js",
+    "publicTests": [
+      {"input":{"reservas":[{"codigo":"M7","dias":4},{"codigo":"B2","dias":4}]},"expected":"M7","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"P8","dias":1},{"codigo":"C1","dias":6}]},"expected":"C1","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"reservas":[]},"expected":null,"preserveInput":true},
+      {"input":{"reservas":[{"codigo":"G5","dias":2},{"codigo":"S4","dias":9},{"codigo":"D3","dias":9}]},"expected":"S4","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"A4","dias":0}]},"expected":"A4","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"reservas":[{"codigo":"B3","dias":0},{"codigo":"C4","dias":0},{"codigo":"A2","dias":0}]},"expected":"B3","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"R8","dias":7},{"codigo":"P4","dias":3},{"codigo":"N2","dias":7}]},"expected":"R8","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"Z9","dias":1},{"codigo":"A7","dias":1},{"codigo":"F8","dias":12}]},"expected":"F8","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"D5","dias":10},{"codigo":"G9","dias":2},{"codigo":"H1","dias":2}]},"expected":"D5","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"K6","dias":3},{"codigo":"E1","dias":11},{"codigo":"A8","dias":6},{"codigo":"C2","dias":11}]},"expected":"E1","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"T4","dias":0},{"codigo":"M1","dias":1},{"codigo":"K2","dias":1},{"codigo":"H5","dias":0}]},"expected":"M1","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"W4","dias":16}]},"expected":"W4","preserveInput":true},
+      {"input":{"reservas":[{"codigo":"R3","dias":4},{"codigo":"T9","dias":5},{"codigo":"N6","dias":7},{"codigo":"G1","dias":7},{"codigo":"A1","dias":7}]},"expected":"N6","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let elegida = null;\n  for (const reserva of input.reservas) {\n    if (!elegida || reserva.dias > elegida.dias) elegida = reserva;\n  }\n  return elegida?.codigo ?? null;\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le planning accepte parfois deux réunions dans la même salle. Corrige salles/disponible.js pour renvoyer true si la salle est libre pendant tout le créneau demandé et false sinon. Les créneaux sont des paires [début, fin] en minutes. Deux réunions peuvent se suivre si l’une finit à la minute où l’autre commence. Ne modifie pas les données d’entrée. Enregistre le changement et lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "salles/plan.txt": "La salle de réunion se trouve au premier étage, à côté du patio.\n",
+      "guide/planning.md": "# Réservations\n\nLe champ demande désigne le créneau souhaité. La liste reunions regroupe les créneaux déjà pris pour cette salle le même jour, sans ordre particulier. Chaque fin est strictement postérieure au début.\n",
+      "salles/tableau.txt": "Le tableau près de la porte affiche les horaires de la journée.\n",
+      "salles/disponible.js": "function solve(input) {\n  const [debut, fin] = input.demande;\n  return !input.reunions.some(([a, b]) => a <= debut && debut < b);\n}\n"
+    },
+    "file": "salles/disponible.js",
+    "publicTests": [
+      {"input":{"demande":[540,600],"reunions":[[575,610]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[600,660],"reunions":[[540,600]]},"expected":true,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"demande":[480,510],"reunions":[]},"expected":true,"preserveInput":true},
+      {"input":{"demande":[780,840],"reunions":[[750,810]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[840,960],"reunions":[[890,900]]},"expected":false,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"demande":[540,600],"reunions":[[600,615],[500,540]]},"expected":true,"preserveInput":true},
+      {"input":{"demande":[630,720],"reunions":[[630,720]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[700,750],"reunions":[[690,780]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[720,770],"reunions":[[810,900],[769,800],[610,655]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[0,60],"reunions":[[30,60]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[940,965],"reunions":[[965,990],[720,900]]},"expected":true,"preserveInput":true},
+      {"input":{"demande":[540,555],"reunions":[[540,545],[570,580]]},"expected":false,"preserveInput":true},
+      {"input":{"demande":[400,450],"reunions":[[390,400],[420,425],[450,470]]},"expected":false,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const [debut, fin] = input.demande;\n  return !input.reunions.some(([a, b]) => a < fin && debut < b);\n}\n"
+  }
+]

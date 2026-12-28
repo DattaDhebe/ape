@@ -1,0 +1,22 @@
+{
+  "question": "Does checking the requested output and conflicts separately identify the approved source for multilingual requests?",
+  "inventory": "Three independent authors prepared 54 new synthetic cases in English, Spanish and French. Four tasks each of typed extraction, exact classification and open-ended writing. Three tasks per workload need one document, one supplies the data inline. Six repairs with five public and eight independent cases per project. Thirty-six negative controls. No tuning on these requests.",
+  "measure": "Compare the approved request selector and the answer-based decision on identical inputs. Supply the request and a list of owner-approved text paths only. No file reads during selection. Correct means the exact required path. For negative controls, inline tasks and repairs, any selection is an error. Recheck current bytes against a trusted digest before use.",
+  "advance": "At least six of nine correct documents, at least one in every language and non-code workload, zero wrong paths and zero extra reads on 45 other requests. Any failure leaves ordinary behavior enabled and disqualifies this candidate from inference. Use separate development examples for activation, never modify this rule to fit the screen.",
+  "comparison": "Only if the screen passes, freeze collection code and compare all 18 tasks per setup with the original behavior. Use two rounds reversed, with one attempt in a fresh project per task for each of Codex CLI 0.177.4 and Claude Code 2.1.351, both local Qwen3 4B Instruct on Ollama 0.40.22. Include all internal calls and failures. One setup over 200 uses. Matched clients, tools and cache schedules. Require at least 30% lower estimated cost per correct delivery in every workload and overall for both clients, rounds and pooled, with complete usage, no paired first-pass losses and no fewer working fixes. Measure with and without cache discounts. Keep experimental setup off on any failure.",
+  "sources": {
+    "screen.mjs": "4c97e9c0fcdd0b5625430a5fec2178ee2859e3aec1241bb6cf365fbffd0fbcc1",
+    "tasks.json": "bef66be076c2aa87296db33cf80bc776ec023d1030bc266f5ff8e9c2609bb16b",
+    "controls.json": "5f662ab805a3d515d35add1a03775c77d18e32185a052bbeea34f10c43ca0dcb",
+    "repairs.json": "74b7c0506fe0a0ee7fb28f3a67f9ba22d6954c12dd9245912ea98cce6dbd9f31",
+    "../../../profiles/reading.mjs": "7f3e671345c3977963926762cf9731a2ab73ca5d267d82e736d5b3e84e0549ab",
+    "../approved/screen.mjs": "c0d4aefd1d4a90006fd5233f7c7e2bf6581a8dc33eff470ec55213333c0dd9fb",
+    "../../../profiles/approved-request.mjs": "3fde37c468988844433108b897bbf27361f36d3190583f62135d09e138df9c9f",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../profiles/source-context.mjs": "bbf3c31440a039014a6eee750b35edaff7fdb2982450b0fc9d3b01d582dbda7e",
+    "../../../profiles/document.mjs": "38394e3632755ff4ccb645f45fbc4dc9542c98eabedf962581940a7d6e0b7fb1",
+    "../listing/policy.mjs": "c237b2f8b39cd5305f49309043362bb135a156256e8323eae67c9e69564f04ac",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

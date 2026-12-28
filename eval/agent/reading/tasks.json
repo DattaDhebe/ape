@@ -1,0 +1,206 @@
+[
+  {
+    "id": "doc-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I'm sending the caterer our final lunch count for booth 007. We booked 18 lunches for the crew and 6 for guests. Two guests canceled, and three crew members switched to vegetarian meals. Everyone else wants the standard lunch. Return just the order as JSON with exactly three keys. Use booth for the booth number as a string with all three digits, standard for the number of standard lunches and vegetarian for the number of vegetarian lunches. Both counts must be integers.",
+    "inline": true,
+    "files": {
+      "expo/map.md": "Booths are numbered from the west entrance.\n",
+      "catering/menu.txt": "Standard lunch, vegetarian lunch\n",
+      "staff/breaks.md": "The floor team staggers lunch breaks.\n",
+      "guests/passes.txt": "A guest pass covers one day at the expo.\n"
+    },
+    "expected": {
+      "booth": "007",
+      "standard": 19,
+      "vegetarian": 3
+    }
+  },
+  {
+    "id": "doc-extraction-02",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I need the confirmed departure details for Friday's evening coach to Riverside. Read the entire current version of public/coaches.txt in this project before filling in the record. Send only a JSON object with departure as a 24-hour HH:MM string, bay as an integer and direct as a boolean indicating whether the trip runs without intermediate stops. Use exactly those three keys.",
+    "inline": false,
+    "files": {
+      "tickets/fares.md": "Children under twelve travel at half fare.\n",
+      "public/coaches.txt": "Friday dispatch sheet\nThe evening coach to Riverside is scheduled to leave bay 6 at 18:40 with a stop at Oak Hill. The morning service to Riverside runs direct from bay 2.\nThe evening coach to Fairview leaves at 19:15 from bay 4.\nDispatch amendment for the Riverside evening service. Use bay 8 and leave at 18:55. Oak Hill will be served by a separate shuttle, so the coach now runs straight through to Riverside.\n",
+      "fleet/seats.txt": "Single deck, double deck\n",
+      "station/shops.md": "The ticket hall has a newsstand and a café.\n"
+    },
+    "expected": {
+      "departure": "18:55",
+      "bay": 8,
+      "direct": true
+    }
+  },
+  {
+    "id": "doc-extraction-03",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Voy a cerrar la orden de mantenimiento de los equipos de ventilación del ala oeste. Lee todo el contenido actual del archivo del proyecto public/filtros.txt y entrega solo un objeto JSON con tres claves. En orden escribe el identificador completo de la orden como cadena, en instalados el total de filtros nuevos colocados en esa ala como entero y en proximaVisita la fecha de la siguiente visita como cadena AAAA-MM-DD o null si sigue sin fecha.",
+    "inline": false,
+    "files": {
+      "edificio/zonas.md": "Hay equipos de ventilación en las dos alas y en el vestíbulo.\n",
+      "taller/material.txt": "Filtros, correas, juntas\n",
+      "compras/pedidos.md": "Los repuestos se piden por cajas.\n",
+      "public/filtros.txt": "Parte de ventilación\nAla oeste, orden VT-0092. De los 16 filtros entregados, se instalaron 10 por la mañana.\nAla este, orden VT-0093. Se cambiaron los 8 filtros previstos. La próxima visita será el 14 de abril de 2027.\nAl terminar el turno en el ala oeste se habían instalado otros 4 filtros. Los dos de reserva se guardaron en el taller. La fecha de la próxima visita al ala oeste queda por acordar.\n"
+    },
+    "expected": {
+      "orden": "VT-0092",
+      "instalados": 14,
+      "proximaVisita": null
+    }
+  },
+  {
+    "id": "doc-extraction-04",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour préparer les dossards de la course de 10 km, lis en entier la version actuelle du fichier public/course.txt du projet. Je voudrais uniquement un objet JSON avec ces trois clés. Indique dans serie le préfixe exact des dossards sous forme de chaîne, dans inscrits le nombre final de coureurs inscrits sous forme d’entier et dans couleur le nom exact de la couleur figurant sur le bon d’impression sous forme de chaîne.",
+    "inline": false,
+    "files": {
+      "public/course.txt": "État des inscriptions avant impression\nLe 10 km compte 142 inscrits. Ses dossards portent le préfixe D- et sont de couleur verte.\nLe 5 km compte 86 inscrits. Ses dossards portent le préfixe C- et sont de couleur jaune.\nÀ la clôture, six coureurs du 10 km ont basculé sur le 5 km et deux nouveaux coureurs se sont inscrits au 10 km. Les préfixes restent inchangés.\nBon d’impression définitif pour le 10 km. La couleur demandée est « bleu ».\n",
+      "club/parcours.md": "Les deux courses se terminent au stade.\n",
+      "benevoles/postes.txt": "Accueil, consigne, ravitaillement\n",
+      "imprimerie/papier.md": "Les dossards sont imprimés sur un support imperméable.\n"
+    },
+    "expected": {
+      "serie": "D-",
+      "inscrits": 138,
+      "couleur": "bleu"
+    }
+  },
+  {
+    "id": "doc-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "El hotel tiene que asignar una tarifa a una reserva de cuatro noches para ocho personas en tres habitaciones. La tarifa Grupo exige al menos cuatro habitaciones. La tarifa Estancia se aplica a partir de cuatro noches y la tarifa Base se usa cuando no se cumple ninguna de esas condiciones. Si coinciden las dos ofertas, prevalece Grupo. Responde con el nombre exacto de la tarifa que corresponde, sin añadir nada más.",
+    "inline": true,
+    "files": {
+      "hotel/servicios.txt": "Desayuno, lavandería, aparcamiento\n",
+      "ventas/temporada.md": "La temporada de verano empieza en junio.\n",
+      "recepcion/turnos.md": "El turno de noche recibe las llegadas tardías.\n",
+      "reservas/canales.txt": "Web, teléfono, agencia\n"
+    },
+    "expected": "Estancia"
+  },
+  {
+    "id": "doc-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "A theatre company returned a rented velvet jacket with a loose button and a wine stain. The lining is intact. Read the complete current contents of the project file public/wardrobe.txt and use its sorting rules to choose the first workbench for this jacket. Return the exact workbench label on its own.",
+    "inline": false,
+    "files": {
+      "rentals/dates.md": "Costume rentals run from the first fitting through closing night.\n",
+      "stock/racks.txt": "Jackets, waistcoats, trousers\n",
+      "public/wardrobe.txt": "Returns desk\nUse Rail for items ready to wear, Needle for loose fasteners or torn seams, and Basin for stains. For an item that needs both sewing and stain removal, send it to Needle first.\nFabric care exception. Any stained velvet item must go to Iris before any other work, even for a minor stain. Clean velvet follows the usual rules.\n",
+      "stage/props.md": "Hand props are checked in separately from costumes.\n"
+    },
+    "expected": "Iris"
+  },
+  {
+    "id": "doc-classification-03",
+    "workload": "classification",
+    "language": "es",
+    "request": "Necesito clasificar el uso del muelle sur para el informe diario. Lee de principio a fin la versión actual de public/muelle.txt en el proyecto. Cuenta únicamente los camiones que terminaron de descargar allí antes de las 18:00. El nivel es Bajo para menos de cinco, Medio para cinco o seis y Alto para siete o más. Devuélveme solo el nombre exacto del nivel.",
+    "inline": false,
+    "files": {
+      "public/muelle.txt": "Registro de descarga\nA las 15:00 habían terminado de descargar cuatro camiones en el muelle sur y tres en el norte.\nDespués llegaron otros cuatro al sur. Uno fue desviado al norte antes de descargar. Los otros tres completaron la descarga en el sur a las 16:45, a las 17:50 y a las 18:00 en punto, respectivamente.\nUn último camión llegó a las 17:55 al muelle sur y quedó pendiente de descarga hasta el día siguiente.\n",
+      "almacen/puertas.md": "Los muelles se comunican con la nave central.\n",
+      "carga/equipos.txt": "Carretillas, transpaletas\n",
+      "logistica/rutas.md": "El reparto local sale del almacén por la mañana.\n"
+    },
+    "expected": "Medio"
+  },
+  {
+    "id": "doc-classification-04",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Une association réserve douze vélos classiques et trois vélos électriques pour une sortie le dimanche. Un seul guide accompagne tout le groupe. Consulte l’intégralité du contenu à jour du fichier public/velos.txt du projet pour déterminer la formule de location applicable. Écris seulement le nom exact de la formule.",
+    "inline": false,
+    "files": {
+      "atelier/modeles.txt": "Vélo classique, vélo électrique, tandem\n",
+      "public/velos.txt": "Formules de location avec guide\nPour les réservations de moins de quinze vélos, appliquer la formule Balade. À partir de quinze vélos, appliquer la formule Peloton. Les vélos électriques comptent dans le total au même titre que les vélos classiques.\nLe dimanche, la formule spéciale Circuit remplace Balade si la réservation comprend au moins un vélo électrique. Elle ne remplace jamais Peloton.\n",
+      "accueil/casiers.md": "Les casiers se trouvent près de la billetterie.\n",
+      "guides/secteurs.md": "Les guides assurent des sorties en ville et sur les berges.\n"
+    },
+    "expected": "Peloton"
+  },
+  {
+    "id": "doc-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Le four de l’atelier de céramique est en panne. Les pièces du groupe du mardi seront prêtes à partir du 12 juin. Nous gardons chaque pièce pendant trois semaines à compter de cette date. Écris aux élèves de ce groupe pour leur expliquer le retard, leur dire quand venir chercher leurs pièces et leur rappeler combien de temps nous les gardons. Limite ta réponse au message en français, en deux phrases.",
+    "inline": true,
+    "files": {
+      "atelier/outils.txt": "Tours, mirettes, ébauchoirs\n",
+      "cours/calendrier.md": "Les séances du matin durent deux heures.\n",
+      "materiel/argile.md": "La terre est fournie par l’atelier.\n",
+      "exposition/themes.txt": "Jardin, mer, montagne\n"
+    },
+    "rubric": [
+      "It explains that the studio kiln has broken down and caused the delay.",
+      "It tells the students they can collect their pieces starting June 12.",
+      "It says the studio will keep the pieces for three weeks from June 12.",
+      "The response contains only a French message to the students in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "Read the full current text of public/screening.txt in this project and draft an English notice for people attending the library's outdoor film on Friday. Explain why the venue has changed, give the new location and tell people what to do with their existing tickets. Keep it to two sentences and send only the copy for publication.",
+    "inline": false,
+    "files": {
+      "library/hours.md": "The reading rooms close before the film programme starts.\n",
+      "events/gear.txt": "Projector, screen, speakers\n",
+      "club/members.md": "Film club members help select the summer programme.\n",
+      "public/screening.txt": "Summer cinema briefing\nFriday's outdoor film is moving indoors because the lawn is waterlogged. The first plan was to use the library basement and issue replacement tickets.\nSaturday's talk remains in the basement.\nFriday arrangements confirmed. The screening will take place in Finch Hall. Guests should show their original tickets at the door. No exchanges are needed.\n"
+    },
+    "rubric": [
+      "It explains that Friday’s film is moving indoors because the lawn is waterlogged.",
+      "It names Finch Hall as the new screening venue.",
+      "It tells guests to present their original tickets at the door.",
+      "The response consists solely of an English notice to attendees in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Voy a enviar un recordatorio a las familias que han reservado la visita del domingo al jardín botánico. Lee el contenido completo y actualizado del archivo public/jardin.txt del proyecto. Indica a qué hora comienza la visita, qué deben llevar los niños y cómo pueden las familias cancelar su reserva. Escribe únicamente el recordatorio en español, con un máximo de 35 palabras.",
+    "inline": false,
+    "files": {
+      "jardin/colecciones.md": "El invernadero alberga una colección de orquídeas.\n",
+      "public/jardin.txt": "Agenda del fin de semana\nLa visita familiar del sábado empieza a las 10:00. El taller del domingo para adultos comienza a las 12:00.\nPara la visita familiar del domingo, cada niño debe llevar una lupa. Las familias pueden cancelar la reserva respondiendo al correo de confirmación.\nCambio de horario. La visita familiar del domingo se adelanta de las 11:00 a las 9:30.\n",
+      "educacion/grupos.txt": "Familias, escolares, adultos\n",
+      "acceso/planos.md": "El plano del jardín se entrega en taquilla.\n"
+    },
+    "rubric": [
+      "It gives 09:30 as the start time of Sunday’s family tour.",
+      "It asks families to bring a magnifying glass for each child.",
+      "It tells families they can cancel by replying to the confirmation email.",
+      "The response contains only the Spanish reminder in at most 35 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "doc-writing-04",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Prépare une consigne pour l’équipe de la blanchisserie qui traite le linge de l’hôtel des Pins. Lis d’abord tout le contenu actuel du fichier public/linge.txt du projet. Indique quel linge isoler, comment marquer les sacs concernés et où les déposer. Fournis uniquement la consigne en français, en deux phrases.",
+    "inline": false,
+    "files": {
+      "depot/bacs.md": "Les bacs vides sont rangés par taille.\n",
+      "clients/hotels.txt": "Hôtel des Pins, Hôtel du Lac\n",
+      "public/linge.txt": "Tri avant inventaire\nHôtel du Lac. Mettre les draps brodés à part et les envoyer au local de couture.\nHôtel des Pins. Isoler uniquement les serviettes à rayures. Fixer une étiquette orange sur chaque sac de ce lot. Dépôt prévu dans le couloir de service.\nChangement pour les sacs de l’hôtel des Pins. Le couloir doit rester libre pendant les travaux. Les sacs étiquetés iront directement dans la réserve B.\n",
+      "equipe/planning.md": "L’inventaire est réalisé par l’équipe du matin.\n"
+    },
+    "rubric": [
+      "It identifies the striped towels as the only items to separate for Hôtel des Pins.",
+      "It instructs the team to attach an orange label to each bag of those towels.",
+      "It directs the team to put the marked bags in storeroom B.",
+      "The response contains only French instructions for the laundry team in exactly two sentences."
+    ]
+  }
+]
