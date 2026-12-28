@@ -5,6 +5,34 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 import { documentTurn, selectDocument } from '../profiles/document.mjs';
+import { selectSource } from '../profiles/source-context.mjs';
+import { audit, names } from '../eval/agent/documents/screen.mjs';
+import { targetFor } from '../eval/agent/listing/policy.mjs';
+import { gradeCode } from '../eval/agent/code-grade.mjs';
+
+test('the frozen document selector abstains on all 54 requests and stays out of setup', async () => {
+  const { tasks, controls, report } = await audit();
+  assert.deepEqual(report, {
+    selected: { extraction: 0, classification: 0, writing: 0 },
+    byLanguage: { en: 0, es: 0, fr: 0 }, total: 0,
+    rejected: { control: 36, repair: 6, inline: 3 }, wrong: 0, clean: true, ready: false,
+  });
+  // Diagnostic only. Matching a path does not authorize reading its contents.
+  const needed = tasks.filter(t => !t.inline);
+  assert.equal(needed.length, 9);
+  for (const t of needed) assert.equal(selectSource(t.request, names(t.files)), targetFor(t));
+  assert.equal(controls.filter(t => selectSource(t.request, t.allowed)).length, 29);
+});
+
+test('each repair control reproduces a failure and has a working reference', async () => {
+  for (const t of (await audit()).repairs) {
+    const cases = [...t.publicTests, ...t.extraTests, ...t.tests];
+    assert.equal(cases.length, 13);
+    assert.equal(await gradeCode(t.files[t.file], [t.publicTests[0]]), false, t.id);
+    assert.equal(await gradeCode(t.files[t.file], [t.publicTests[1]]), true, t.id);
+    assert.equal(await gradeCode(t.reference, cases), true, t.id);
+  }
+});
 
 test('only exact, approved source names and direct whole document requests can select', () => {
   const paths = ['facts.txt', 'docs/plan.md'];
