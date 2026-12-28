@@ -10,6 +10,7 @@ import { codingDelivery, codingRequest } from './profiles/coding-delivery.mjs';
 import { installedPolicy } from './profiles/installed-policy.mjs';
 import { session } from './profiles/session.mjs';
 import { withWordCount } from './profiles/reply-length.mjs';
+import { sourceReminder } from './profiles/source-notice.mjs';
 import comparison from './docs/tail/unchanged.js';
 import { send } from './eval/agent/route/native.mjs';
 
@@ -92,10 +93,11 @@ export async function standard4B({ agent, request, cwd, endpoint }) {
 export function trackedAsk(handle, full = false) {
   const ask = withWordCount(handle);
   if (full) return ask;
+  const fileNotice = sourceReminder();
   return async turn => {
     const result = await ask(turn);
-    const note = comparison.unchangedNotice(turn.request, result.text);
-    return note ? { ...result, status: result.status + '\n' + note } : result;
+    const notes = [fileNotice(turn.request), comparison.unchangedNotice(turn.request, result.text)].filter(Boolean);
+    return notes.length ? { ...result, status: [result.status, ...notes].join('\n') } : result;
   };
 }
 
@@ -110,7 +112,7 @@ export async function runAsk(args, command = 'node ask.mjs') {
     '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
     '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.\n' +
     'Tracked requests mentioning words show the full reply word count. Check the requested scope yourself.\n' +
-    'Tracking flags unchanged code snippets on stderr. --full disables that notice.\n' +
+    'Tracking flags unchanged code and notes the first document mention on stderr. --full disables both notices.\n' +
     '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.\n' +
     'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +

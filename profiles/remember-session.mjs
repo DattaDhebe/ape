@@ -8,6 +8,7 @@ import { terminalPrompt } from './session.mjs';
 import { replyStore } from './remember.mjs';
 import { ratedReplies } from './remember-ratings.mjs';
 import { wordNotice } from './reply-length.mjs';
+import { sourceReminder } from './source-notice.mjs';
 import comparison from '../docs/tail/unchanged.js';
 import { trackedSession } from './tracker.mjs';
 import { meter, ratedMeter, reuseMeter } from '../savings/meter.mjs';
@@ -65,6 +66,7 @@ export async function rememberSession(agent) {
     try {
       console.error('Local Qwen3 4B · one independent read-only request per line. Paste the relevant data.');
       console.error('Experimental reuse keeps up to 16 approved replies in memory. Each turn starts with a clean client home at the same path.');
+      const fileNotice = sourceReminder();
       const ask = async (request, options) => {
         if (version() !== initial) throw new Error('Client version changed. Start a fresh local session.');
         const result = await live.ask(store, request, options);
@@ -75,6 +77,8 @@ export async function rememberSession(agent) {
         }
         const notice = wordNotice(request, result.text);
         if (notice) console.error(notice);
+        const file = fileNotice(request);
+        if (file) console.error(file);
         const unchanged = comparison.unchangedNotice(request, result.text);
         if (unchanged) console.error(unchanged);
         process.stdout.write(result.text + '\n');
