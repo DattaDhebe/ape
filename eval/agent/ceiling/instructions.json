@@ -1,0 +1,12 @@
+{
+  "classification": {
+    "en": "Classify the report by the main problem. Sign-in or permissions → access. Invoicing or payments → billing. Wrong display of text or colors → display. Reply with only the exact label access, billing or display.",
+    "ar": "صنّف البلاغ حسب المشكلة الرئيسية. لتسجيل الدخول أو الأذونات اختر access. للفواتير أو المدفوعات اختر billing. لعرض النصوص أو الألوان بشكل خاطئ اختر display. أجب فقط بالتصنيف المطابق كما هو مكتوب: access أو billing أو display.",
+    "sw": "Ainisha ripoti kulingana na tatizo kuu. Kwa kuingia kwenye akaunti au ruhusa, chagua access. Kwa ankara au malipo, chagua billing. Kwa maandishi au rangi zinazoonyeshwa vibaya, chagua display. Jibu kwa lebo moja tu kama ilivyoandikwa: access, billing au display."
+  },
+  "extraction": {
+    "en": "Return the code for the confirmed pickup. Ignore canceled and tentative bookings. If no pickup is confirmed, return NONE. Reply with only the code (PK- followed by four digits) or NONE.",
+    "ar": "أعطِ رمز موعد الاستلام المؤكد. تجاهل الحجوزات الملغاة والمؤقتة. إذا لم يكن هناك موعد استلام مؤكد، فأجب بكلمة NONE. أجب بالرمز فقط (PK- متبوعًا بأربعة أرقام) أو بكلمة NONE.",
+    "sw": "Toa msimbo wa kuchukua mzigo kwa miadi iliyothibitishwa. Puuza miadi iliyofutwa na ile ya muda ambayo bado haijathibitishwa. Ikiwa hakuna miadi iliyothibitishwa, jibu NONE. Jibu kwa msimbo pekee (PK- ikifuatiwa na tarakimu nne) au NONE."
+  }
+}

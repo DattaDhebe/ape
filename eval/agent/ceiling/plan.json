@@ -1,0 +1,34 @@
+{
+  "original": "389671d50b366b77182dafce17520c80d77554b966bff68182fa8db3a66602fa",
+  "question": "When an application already needs one short label or pickup ID, does changing only the first response ceiling from 128 to 16 lower cost per completed task?",
+  "scope": "Two held-out sets of three synthetic scenarios prepared separately from implementation, each asked in English, Arabic and Kiswahili. Fixed instructions and contracts independent of the correct case answers. Review for translation consistency before inference. No code fixes, writing, project tools or hosted providers in this comparison.",
+  "pairing": "Use the original fixed-format study runtime, tool hashes, project rules, adapter, setup volume (200), illustrative rates and pinned sources. Fresh native CLI and isolated project each call. Compare input digests before the cap or retry schema. Hold all other settings fixed including temperature zero. Stop on unknown usage or pairing error. Preserve incomplete charges and resume only at complete pair boundaries.",
+  "schedule": "Two rounds per client. First round Codex then Claude Code. First client baseline then optimized, second client reversed. Reverse task and client order for round two. Each of eight blocks starts with an empty model cache, warm within its 18 alternating classification and extraction tasks. 144 initial calls, at most 144 retries.",
+  "policy": "Both arms require an exact application literal after native whitespace trimming and the same single-wrapper check. A capped, malformed or nonconforming answer gets one fresh same-model call with identical input, the fixed output schema and 128 tokens. No retry for syntactically valid but incorrect values or client exit failures. No inferred user intent. Never give a reference answer to the policy.",
+  "grading": "Compare case-sensitive exact value after delivery. Truncation (including reaching the limit), bad decoding and failed delivery fail. First accuracy excludes retries. Eventual includes the one allowed retry. Count input, read, write, output and extra charges for all failures and retries exactly once. Zero provider setup and tool charges. Report first calls separately as a diagnostic only, since earlier retries can affect cache history.",
+  "decision": "Report attempts, calls, losses, gains, usage, estimated spend, cost per success and savings per client and workload, also split by language and round. Undefined for zero successes. Require no first or eventual losses and at least 30% savings (50% stretch) in each round and pooled at both discounted and full input prices. No release from a partial pass. Small samples are exploratory only.",
+  "contracts": {
+    "classification": {
+      "labels": [
+        "access",
+        "billing",
+        "display"
+      ]
+    },
+    "extraction": {
+      "prefix": "PK-",
+      "digits": 4,
+      "absent": "NONE"
+    }
+  },
+  "sources": {
+    "run.mjs": "7648e9a508a0b6fd14a02a69cbd8bbdbe3bbcf9ea5acfa487351adf7f5e3627e",
+    "classification.json": "57e9ee28d18e6b0a093b8bac345b5d46eb5492d93de07377a3767e9c3e9c78e0",
+    "extraction.json": "8ae4133bc2c449f924c3ee695e6d24225b8910f00d08497ecaad041e3eaec8da",
+    "instructions.json": "b0c416f334fab7693b9590e0ea6e1502d2090d57474bdec569a0eff9cbd266cc",
+    "../../../profiles/literal-budget.mjs": "c0adcbef5fd55ce2ff2dccd531538f0475698096d4e074e896f5a05d3892152b",
+    "../../../profiles/accept-literal.mjs": "bdf7baab41d7b592cff52cc89a4d818ee52cec4df94614a9af0c5b02abdf48cc",
+    "../constrained/plan.json": "389671d50b366b77182dafce17520c80d77554b966bff68182fa8db3a66602fa",
+    "../constrained/run.mjs": "26142b1d4424f0142f8953de8fba98e22c56db4cad27c15fc21fc70ba7ba70ee"
+  }
+}

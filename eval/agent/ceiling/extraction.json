@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pickup-01",
+    "expected": "PK-0642",
+    "input": {
+      "en": "We canceled the morning pickup PK-7318. The afternoon pickup PK-0642 is confirmed.",
+      "ar": "ألغينا موعد الاستلام الصباحي PK-7318. موعد الاستلام بعد الظهر PK-0642 مؤكد.",
+      "sw": "Tumeghairi miadi ya kuchukua mzigo asubuhi PK-7318. Miadi ya kuchukua mzigo alasiri PK-0642 imethibitishwa."
+    }
+  },
+  {
+    "id": "pickup-02",
+    "expected": "NONE",
+    "input": {
+      "en": "The only pickup on today's list, PK-2853, is still tentative.",
+      "ar": "موعد الاستلام الوحيد في قائمة اليوم PK-2853 لا يزال مبدئيًا.",
+      "sw": "Miadi pekee ya kuchukua mzigo kwenye orodha ya leo, PK-2853, bado ni ya muda tu na haijathibitishwa."
+    }
+  },
+  {
+    "id": "pickup-03",
+    "expected": "PK-9517",
+    "input": {
+      "en": "Pickup PK-9517 is confirmed for Friday, but the Saturday pickup PK-4260 is still tentative.",
+      "ar": "تأكد موعد الاستلام PK-9517 ليوم الجمعة، لكن موعد الاستلام يوم السبت PK-4260 لا يزال مبدئيًا.",
+      "sw": "Miadi ya kuchukua mzigo PK-9517 imethibitishwa kwa siku ya Ijumaa, lakini miadi ya Jumamosi PK-4260 bado ni ya muda tu na haijathibitishwa."
+    }
+  }
+]

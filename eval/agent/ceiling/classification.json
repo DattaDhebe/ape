@@ -1,0 +1,29 @@
+[
+  {
+    "id": "triage-01",
+    "expected": "billing",
+    "input": {
+      "en": "I renewed my monthly subscription once, but my card was charged twice.",
+      "ar": "جددت اشتراكي الشهري مرة واحدة، لكن المبلغ خُصم من بطاقتي مرتين.",
+      "sw": "Nililipia upya usajili wangu wa kila mwezi mara moja, lakini pesa zilikatwa kwenye kadi yangu mara mbili."
+    }
+  },
+  {
+    "id": "triage-02",
+    "expected": "display",
+    "input": {
+      "en": "When I switch to dark mode, the text on the save button turns black and blends into the black background.",
+      "ar": "عندما أفعّل الوضع الداكن، يصبح نص زر الحفظ أسود ويصعب تمييزه عن الخلفية السوداء.",
+      "sw": "Nikiwasha hali ya giza, maandishi kwenye kitufe cha kuhifadhi yanakuwa meusi na ni vigumu kuyatofautisha na mandharinyuma meusi."
+    }
+  },
+  {
+    "id": "triage-03",
+    "expected": "access",
+    "input": {
+      "en": "Every time I enter the verification code, the app sends me back to the sign-in screen instead of opening my account.",
+      "ar": "كلما أدخلت رمز التحقق، يعيدني التطبيق إلى شاشة تسجيل الدخول بدلًا من فتح حسابي.",
+      "sw": "Kila ninapoingiza msimbo wa uthibitishaji, programu inanirudisha kwenye ukurasa wa kuingia badala ya kufungua akaunti yangu."
+    }
+  }
+]
