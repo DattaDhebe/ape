@@ -52,9 +52,26 @@
     add('Confirmed first reads', row.firstReceipts);
     add('Model reads or searches', row.modelReads);
     add('Call limits / exits', row.limits + ' / ' + row.exits);
-    add('Working repairs', row.executable);
+    if (row.repairs) add('Repair attempts', row.repairs);
     block.append(ledger);
     return block;
+  }
+
+  function repairSteps(name, row) {
+    const section = el('div');
+    section.append(el('strong', labels[name] + ' · ' + row.repairs + (row.repairs === 1 ? ' repair' : ' repairs')));
+    for (const [label, n] of [['Saved file', row.saved], ['Passed visible tests', row.visible],
+      ['Passed independent checks', row.executable], ['Met delivery requirements', row.delivered]]) {
+      const stat = el('div');
+      stat.append(el('span', label), el('strong', String(n)));
+      const progress = el('progress');
+      progress.max = row.repairs;
+      progress.value = n;
+      progress.setAttribute('aria-label', labels[name] + ' · ' + label);
+      progress.setAttribute('aria-valuetext', n + ' of ' + row.repairs);
+      section.append(stat, progress);
+    }
+    return section;
   }
 
   function render() {
@@ -98,6 +115,13 @@
     const count = a.attempts === 1 ? '1 matched pair' : a.attempts + ' matched pairs';
     notice.replaceChildren(el('strong', count + ' · ' + (options.repeat ? 'one round' : 'two rounds')),
       el('p', notes.join(' ')), el('p', 'Automatic reads stay off. The selector missed both writing sources. Small subgroups cannot qualify a release.'));
+    find('repairDetails').hidden = !a.repairs;
+    if (a.repairs) {
+      find('repairs').replaceChildren(repairSteps(before, a), repairSteps(after, b));
+      find('repairNote').textContent = a.unknown || b.unknown
+        ? 'Only confirmed outcomes count. The paused repair has no final file grade and counts as a failed delivery.'
+        : 'A passing file can still miss the required before or after test report.';
+    }
     find('accounts').replaceChildren(account(before, a), account(after, b));
   }
 

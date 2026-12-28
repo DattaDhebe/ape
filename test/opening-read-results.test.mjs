@@ -33,6 +33,19 @@ test('anonymous results, before and after tables and attempt CSV reproduce all 1
   assert.equal(stopped.first_pass, '0');
   assert.equal(stopped.known_calls, '3');
   assert.equal(stopped.executable_repair, '');
+  const code = rows.filter(r => r.workload === 'code');
+  assert.equal(code.length, 36);
+  assert.equal(code.filter(r => r.saved_repair === '1').length, 32);
+  assert.equal(code.filter(r => r.visible_tests_passed === '1').length, 21);
+  assert.equal(code.filter(r => r.executable_repair === '1').length, 5);
+  assert.equal(code.filter(r => r.first_pass === '1').length, 3);
+  for (const r of rows) {
+    if (r.workload !== 'code' || r.usage_gap === '1') {
+      assert.equal(r.saved_repair + r.visible_tests_passed + r.executable_repair, '');
+    }
+    if (r.saved_repair !== '1') assert.equal(r.visible_tests_passed, '');
+    if (r.executable_repair === '1') assert.equal(r.visible_tests_passed, '1');
+  }
   const all = evidence.blocks.flatMap(b => b.trials);
   const charges = all.flatMap(t => t.calls);
   assert.equal(rows.reduce((n, r) => n + Number(r.known_calls), 0), charges.length);
@@ -75,6 +88,10 @@ test('each browser filter preserves paired losses, usage gaps and undefined cost
               assert.equal(b.unknown, Number(gap));
               for (const r of [a, b]) {
                 assert.equal(r.success, r.first);
+                assert.equal(r.repairs, workload && workload !== 'code' ? 0 : (repeat ? 1 : 2) * (language ? 1 : 3));
+                assert.ok(r.repairs >= r.saved && r.saved >= r.visible &&
+                  r.visible >= r.executable && r.executable >= r.delivered);
+                if (workload === 'code') assert.equal(r.delivered, r.first);
                 assert.equal(r.costPerSuccess, r.unknown || !r.first ? null : r.knownCost / r.first);
               }
               assert.equal(result.savings, gap || !a.first || !b.first ? null : 1 - b.costPerSuccess / a.costPerSuccess);

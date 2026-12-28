@@ -27,6 +27,21 @@ All 12 fewer Claude Code calls came from repairs (41 → 29). Repairs used 56,60
 
 The requests that gained passes used **one model call per attempt in every setup**. In Original and Guide the model answered without the required source and got the answer wrong. First read put the source in that same call. Both the answer and its supporting evidence improved. Codex received the same early source on the Spanish extraction but still gave the wrong answer twice.
 
+## How often did a passing test mean the repair worked?
+
+Across both clients, the three setups and two rounds there were 36 repair attempts on three distinct projects. Thirty-two saved a file that could be graded. Three closed without a save, and the interrupted attempt had no final grade. We checked each saved file independently of the agent's report.
+
+| Requirement | Known successes |
+|---|---:|
+| Saved a gradeable file | 32 |
+| Passed both visible cases | 21 |
+| Passed the function check and all ten cases | 5 |
+| Also provided all required test reports | 3 |
+
+**16 of the 21 fixes that passed the visible cases failed independent checks.** Those checks require a runnable `solve` function, the two public and eight hidden cases, and preservation of the input. Two working files lacked a required test receipt. The cost calculation credits only the three fully delivered repairs. These are repeated attempts on a small set of projects.
+
+The [CSV](../../../docs/opening-read/attempts.csv) leaves repair fields blank for other workloads and interrupted attempts. A missing save leaves the visible-test result blank. Zero means an observed failure. The [interactive comparison](https://dattadhebe.github.io/ape/opening-read/#sessions) shows each stage by client and setup.
+
 ## Where did accuracy change?
 
 Each cell shows correct deliveries with Original → First read out of eight attempts for that language. No previously passing delivery was lost. A working repair can still fail delivery if a required test report is missing.

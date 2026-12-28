@@ -44,6 +44,10 @@ input{margin:4px 0 0;accent-color:var(--purple);width:16px;height:16px;flex-shri
 #outcome{margin:18px 0;padding:16px;border-radius:12px;background:var(--soft)}
 #outcome[data-review="true"]{background:#fff3e6}
 #outcome p{color:var(--ink);margin-top:5px}
+#repairDetails{padding:15px 0;border-block:1px solid var(--line)}
+#repairs>div>div{display:flex;justify-content:space-between;gap:4px;font-size:14px;margin:9px 0 4px}
+#repairs progress{height:9px;accent-color:var(--purple)}
+#repairs progress:last-child{accent-color:var(--green)}
 #accounts{gap:24px}
 #accounts dl{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:14px;margin:9px 0}
 #accounts dd{font-variant-numeric:tabular-nums;margin:0;font-weight:650;text-align:right}

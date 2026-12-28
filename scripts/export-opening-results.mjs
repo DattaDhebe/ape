@@ -56,7 +56,7 @@ function markdown(data) {
 // Export a single row per attempt, never one copy per comparison. A session
 // with a usage gap has only lower bounds, including for the known USD field.
 function csv(data) {
-  const lines = ['agent,round,workload,language,setup,first_pass,eventual_pass,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,confirmed_host_reads,first_call_receipts,model_lookups'];
+  const lines = ['agent,round,workload,language,setup,first_pass,eventual_pass,saved_repair,visible_tests_passed,executable_repair,usage_gap,hit_limit,exit,known_calls,known_fresh,known_cache_read,known_cache_write,known_output,known_extra_usd,known_usd,known_full_price_usd,confirmed_host_reads,first_call_receipts,model_lookups'];
   for (const p of data.pairs) {
     for (const [key, label] of Object.entries(setups)) {
       const row = p[key];
@@ -64,9 +64,12 @@ function csv(data) {
       const r = data.rates;
       const price = (read, write) => ((input * r.input + output * r.output +
         cacheRead * read + cacheWrite * write) / 1e6 + extraCost).toFixed(8);
-      const code = p.workload === 'code' && !row.unknown ? Number(row.executable) : '';
+      const graded = p.workload === 'code' && !row.unknown;
+      const code = graded ? Number(row.executable) : '';
+      const saved = graded ? Number(row.saved) : '';
+      const visible = graded && row.saved ? Number(row.visible) : '';
       lines.push([clients[p.agent], p.repeat, p.workload, p.language, label, Number(row.pass), Number(row.pass),
-        code, Number(row.unknown), Number(row.limit), Number(row.exit), row.calls, input, cacheRead, cacheWrite, output,
+        saved, visible, code, Number(row.unknown), Number(row.limit), Number(row.exit), row.calls, input, cacheRead, cacheWrite, output,
         extraCost, price(r.cacheRead, r.cacheWrite), price(r.input, r.input),
         ...[row.hostReads, row.firstReceipts, row.modelReads].map(n => row.unknown ? '' : n)].join(','));
     }

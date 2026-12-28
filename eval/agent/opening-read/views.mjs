@@ -29,6 +29,8 @@ export function comparison(data, { agent, before = 'baseline', after = 'optimize
     return { attempts: rows.length, first, success: first, input, cacheRead, cacheWrite, output, tokens,
       calls: sum('calls'), unknown, hostReads: sum('hostReads'), modelReads: sum('modelReads'),
       firstReceipts: sum('firstReceipts'), executable: sum('executable'), limits: sum('limit'), exits: sum('exit'),
+      repairs: count(p => p.workload === 'code'), saved: sum('saved'), visible: sum('visible'),
+      delivered: count(p => p.workload === 'code' && p[key].pass),
       knownCost, costPerSuccess: first && !unknown ? knownCost / first : null };
   }
   const a = total(before), b = total(after);

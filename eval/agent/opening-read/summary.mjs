@@ -15,6 +15,7 @@ function charge(t) {
   // lookup. Interrupted rows have no verified tool history.
   const reads = tools.filter(a => a.ok && a.bytes && ['read_file', 'search'].includes(a.tool));
   return { pass: t.pass === true, executable: t.executable === true, calls: t.calls.length,
+    saved: typeof t.publicPassed === 'boolean', visible: t.publicPassed === true,
     input: sum('input'), output: sum('output'), cacheRead: sum('cacheRead'),
     cacheWrite: sum('cacheWrite'), extraCost: sum('extraCost'),
     hostReads: reads.filter(a => a.at === 0).length, modelReads: reads.filter(a => a.at > 0).length,
