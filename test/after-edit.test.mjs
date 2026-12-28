@@ -5,6 +5,7 @@ import test from 'node:test';
 import { afterEdit, reminder, matcher } from '../profiles/after-edit.mjs';
 import { protocol } from '../eval/agent/after-edit/run.mjs';
 import { verify, record } from '../eval/agent/after-edit/verify.mjs';
+import { summarize, comparison } from '../eval/agent/after-edit/summary.mjs';
 import { blind } from '../eval/agent/report.mjs';
 import { reviewPanel } from '../eval/agent/prefix/report.mjs';
 
@@ -84,6 +85,13 @@ test('predeclared two-suite grades still reject false repair credits and misplac
   const data = await record(study, runs, panel);
   const { mixed, reminder, combined } = verify(study, data);
   assert.ok(!reminder && !combined);
+  const published = summarize(study, data);
+  const first = comparison(published, { agent: 'codex', after: 'counts', repeat: 1, workload: 'code' });
+  assert.equal(first.before.reminders, 0);
+  assert.equal(first.after.reminders, 1);
+  assert.equal(first.after.reminded, 1);
+  assert.equal(first.savings, null);
+  assert.equal(first.inconclusive, true);
   const v = mixed.find(r => r.agent === 'codex' && !r.repeat && r.band === 'observed' && r.pair === 'guide');
   assert.equal(v.after.reminded, 1);
   assert.equal(v.after.reminders, 1);

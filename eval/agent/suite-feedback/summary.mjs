@@ -45,7 +45,12 @@ function near(left, right) {
 // paths, source text, tool arguments, responses or private votes are exported.
 export function summarize(study, data) {
   assert.equal(study.planSha256, frozen);
-  const report = verify(study, data);
+  return summarizeVerified(study, data, verify(study, data));
+}
+
+// Both studies share the same three setups in the ledger and scorer.
+// Each entry point validates its own frozen protocol and evidence first.
+export function summarizeVerified(study, data, report) {
   const { plan } = study;
   const { rates, uses } = plan;
   const output = { rates, uses, pairs: [], qualifies: {}, inconclusive: [] };
