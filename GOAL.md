@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Test a proposed edit before showing it
+
+In a [local search over 18 new projects](eval/agent/patch-search/README.md), the earlier scanner found one correct edit. The Acorn search found five and declined 13. All five passed eight withheld checks. The [optional reader](integrations/patch-search/README.md) appends a suggestion only after checking copies. A [matched trial](eval/agent/patch-search/plan.json) measures whether agents actually deliver more verified repairs at lower cost.
+
+[Compare external tools](eval/agent/comparisons.md#which-tools-should-ape-use) using their own matched controls. The [TokenTrial reader](integrations/tokentrial/README.md) checked 1,188 reported runs. No comparison supported enabling an external compressor by default.
+
 ### Stable context across independent requests
 
 **Both clients lost previously correct answers.** The [288-session comparison](eval/agent/warm-path/README.md) tested 24 read-only requests twice per setup on local Qwen3 4B Instruct. First and eventual scores match. Ordinary setup alone increased estimated cost per success by 11.74% in Codex and 4.71% in Claude Code with discounted reads. The table compares the original project with the guide and experimental settings together.

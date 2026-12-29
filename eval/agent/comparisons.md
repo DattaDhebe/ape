@@ -1,6 +1,22 @@
 # What other agent optimizers actually measured
 
-Reviewed 17 December 2026. Use these studies to choose experiments. Models, workloads, prices, success criteria and reuse differ. None establishes a saving for [this project](README.md).
+Updated 29 December 2026. Use these studies to choose experiments. Models, workloads, prices, success criteria and reuse differ. None establishes a saving for [this project](README.md).
+
+## Which tools should APE use?
+
+APE now includes two independent, offline integrations. [Acorn](https://github.com/acornjs/acorn) parses a small JavaScript function to find edits worth testing on copies. The [repair experiment](patch-search/README.md) checks those edits on cases the search cannot see. The [TokenTrial reader](../../integrations/tokentrial/README.md) recalculates cost per solved task from published summaries while keeping each tool's matched control. Neither changes a user's installed agent.
+
+We used the reader on both [Haiku](https://github.com/bishtashish708/tokentrial/blob/3ae22864e90e5444940a9bf2bde29f9ba9427e29/results/v0.3-haiku/summary.json) and [Sonnet](https://github.com/bishtashish708/tokentrial/blob/3ae22864e90e5444940a9bf2bde29f9ba9427e29/results/v0.3-sonnet/summary.json) summaries from [TokenTrial v0.3](https://github.com/bishtashish708/tokentrial/blob/3ae22864e90e5444940a9bf2bde29f9ba9427e29/results/v0.3/FINDINGS.md). Those summaries cover 1,188 runs across all arms, including controls and older versions. The table selects the newer versions and converts changes in API-equivalent cost per solve to savings. Positive means less expensive. The range is the study's 95% bootstrap interval.
+
+| Tool | Reference | Haiku 5.5 solves | Savings and range | Sonnet 5.5 solves | Savings and range |
+|---|---|---:|---:|---:|---:|
+| RTK 1.2.0 | Baseline | 90 → 90 of 90 | −4.57% (−18.02 to 6.31%) | 53 → 53 of 54 | −4.66% (−21.15 to 7.88%) |
+| Caveman 4.1.0 | Empty hook | 89 → 90 of 90 | 7.89% (−5.47 to 18.83%) | 53 → 52 of 54 | −25.17% (−43.70 to −12.40%) |
+| Headroom 0.42.0 | Pass-through proxy | 90 → 89 of 90 | 5.97% (−8.35 to 18.63%) | 54 → 54 of 54 | 1.65% (−7.45 to 9.09%) |
+
+No interval supports 30% savings here. The [earlier RTK 1.1.0 test](https://github.com/rtk-ai/rtk/issues/5087) reported 36% higher cost per solve on a different mix. On the larger set the difference was smaller and inconclusive. The Haiku trial also changed Claude Code versions mid-run. Equal totals can hide losses. RTK 1.2.0 and baseline both solved 53 Sonnet runs, but one project's solve count fell.
+
+[Parsec's scoring option](https://github.com/daseinlabs/parsec#what-parsec-sends) can send text to a scoring service. The project describes self-hosting as an alternative. Keep scoring services outside the default local path. [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) is a candidate for a separate comparison of repository learning and repeated-error handling. Its judge calls and context changes need their own cost records. No global hooks, external scoring service or paid model were enabled in this review.
 
 ## Cost per solved coding task
 

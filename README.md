@@ -95,6 +95,14 @@ In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Can APE suggest a tested fix before the agent edits?
+
+**1 → 5 correct suggestions across 18 new JavaScript projects.** The earlier scanner found one. The local Acorn search found five that passed all 13 checks, including eight hidden from the search. It skipped the remaining 13 projects. This counts suggested edits. We still need to measure the effect on agent accuracy and cost.
+
+[**Try three edits in your browser →**](https://dattadhebe.github.io/ape/reporter/patch-lab.html) · [Study and limitations](eval/agent/patch-search/README.md) · [Optional local integration](integrations/patch-search/README.md)
+
+**Comparing other tools?** The [TokenTrial reader](integrations/tokentrial/README.md) checks cost per solve including failed runs. See [RTK, Caveman and Headroom results](eval/agent/comparisons.md#which-tools-should-ape-use) from two published TokenTrial reports. These results are separate from APE benchmarks.
+
 ### Does stable context lower cost per success?
 
 **The experimental settings stay off.** Keeping the start of a request consistent let the local model reuse more cached input. Total tokens rose and both clients lost some correct answers. We ran 288 fresh sessions on local Qwen3 4B Instruct with 24 English, Spanish and French tasks, three setups and two rounds. Each task had one attempt per setup and round.

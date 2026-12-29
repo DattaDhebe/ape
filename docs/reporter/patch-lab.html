@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Try a one-token code repair · APE</title>
+  <meta name="description" content="Try three small JavaScript repairs. Compare edits on five project tests, then see whether the same changes work on new inputs.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/patch-lab.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="patch-lab.css">
+  <script type="module" src="patch-lab.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Related pages">
+    <a href="#tests">Project tests</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/patch-search/">Study on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Would you trust this edit?</h1>
+  <p class="lead">Try a one-token change to a JavaScript function. See which edits pass five project tests, then try inputs the search never saw.</p>
+  <p id="fallback" role="status">This exercise needs JavaScript and the local APE modules. Open the page through a web server to load them.</p>
+
+  <div id="lab" hidden>
+    <section class="panel" aria-labelledby="problem">
+      <div class="choices" role="group" aria-label="Choose an example">
+        <button type="button" id="room" aria-pressed="true">1 · Seat limit</button>
+        <button type="button" id="band" aria-pressed="false">2 · Temperature</button>
+        <button type="button" id="fare" aria-pressed="false">3 · Minimum fare</button>
+      </div>
+      <h2 id="problem"></h2>
+      <div id="verdict" role="status" aria-atomic="true">
+        <strong id="decision"></strong>
+        <span id="reason"></span>
+      </div>
+      <div class="pair">
+        <div class="sample">
+          <div class="bar"><h3>Original</h3><span id="original-score"></span></div>
+          <pre><code id="original"></code></pre>
+        </div>
+        <div class="sample">
+          <div class="bar"><h3>Selected copy</h3><span id="copy-score"></span></div>
+          <pre><code id="copy"></code></pre>
+        </div>
+      </div>
+      <div class="bar">
+        <h3 id="inspect">Inspect a replacement</h3>
+        <span id="probes"></span>
+      </div>
+      <div class="choices" id="edits" role="group" aria-labelledby="inspect"></div>
+      <p id="change" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="tests">
+      <h2 id="tests">Which cases pass?</h2>
+      <p id="inputs"></p>
+      <table aria-labelledby="tests" aria-describedby="inputs">
+        <thead><tr><th scope="col">Input</th><th scope="col">Expected</th><th scope="col">Original</th><th scope="col">Copy</th></tr></thead>
+        <tbody id="focused"></tbody>
+        <tbody id="regression"></tbody>
+      </table>
+      <button type="button" id="reveal" aria-expanded="false" aria-controls="verification">Try 3 independent tests</button>
+      <div id="verification" hidden>
+        <table aria-label="Independent tests on new inputs" aria-describedby="inputs">
+          <thead><tr><th scope="col">Input</th><th scope="col">Expected</th><th scope="col">Original</th><th scope="col">Copy</th></tr></thead>
+          <tbody id="independent"></tbody>
+        </table>
+        <p id="lesson" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="scope">
+    <h2 id="scope">What happens in your browser?</h2>
+    <p>APE uses Acorn to parse three fixed examples. For each proposed edit, the page checks the exact source against a list of known copies and uses a built-in calculation for that copy. It never executes the displayed text, reads your files or calls a model.</p>
+    <p>The original must have a pass and a failure in each project suite. If exactly one edit passes all five tests, APE checks both versions again before suggesting it for review. The three independent tests are separate. No edit is applied.</p>
+    <p>These examples illustrate the search. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/patch-search/">See which edits passed on 18 new projects →</a></p>
+  </section>
+</main>
+</body>
+</html>

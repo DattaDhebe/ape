@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Test a possible repair before the first edit
+
+[Compare two searches](patch-search/README.md) on 18 new JavaScript projects. The earlier scanner found one passing edit and Acorn found five. [Try the examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html) to see why the optional reader skips ties. The [agent trial](patch-search/plan.json) measures delivery separately.
+
 ## Cache reuse across independent requests
 
 In [288 fresh sessions](warm-path/README.md), the standard guide alone raised estimated cost per success in both clients. With more stable opening instructions, Codex went from 14/48 to 13/48 correct and Claude Code from 16/48 to 18/48 against the original project. Claude Code lost four repairs. The experimental settings remain off. [Adjust the cache price](https://dattadhebe.github.io/ape/languages/warm-path.html) or [compare each workload and round](warm-path/results.md).
