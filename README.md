@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-a-shorter-agent-role-lower-cost)
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-a-reminder-help-agents-return-one-label)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -83,6 +83,8 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 **Check before accepting a fix.** With `--track`, APE flags a reply that repeats a supplied code snippet unchanged. In a [replay of 256 calls](eval/agent/tail/README.md#unchanged-code), it identified 18 of 55 failed repairs without another model call. Test the code even when no notice appears. [Try the local check](https://dattadhebe.github.io/ape/tail/#unchanged).
 
+**Before retrying a label**, check whether the agent supplied the right value inside Markdown. `ape ask` with `--track` flags a single formatted word from your request once per session on stderr. Verify the value yourself. The reply stays intact and the check uses no model tokens. [See what triggered the notice](eval/agent/label-hook/README.md#what-ships-in-tracking).
+
 </details>
 
 ## Agent benchmark
@@ -90,6 +92,19 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Does a reminder help agents return one label?
+
+**Accuracy stayed flat and estimated cost per correct label rose.** We compared the original clients with an automatic reminder on 24 English, Spanish and French requests. Each setup ran twice on local Qwen3 4B Instruct. First and final scores match. The estimates include failures and discount cache reads.
+
+| Client | Correct / 48 | Total tokens | Estimated USD per success | Change in cost |
+|---|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 20 → 20 | 254,864 → 255,010 | $0.0019926 → $0.0022891 | 14.88% higher |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 24 → 24 | 99,082 → 99,334 | $0.0041822 → $0.0041927 | 0.25% higher |
+
+The reminder matched only 3 of 24 requests and stays off. Codex used 6,850 more fresh input tokens. At full price for all input, its cost per success fell just 0.02%. Claude Code still cost 0.25% more. These estimates cover one local model.
+
+[**Compare both prices and try a request**](https://dattadhebe.github.io/ape/languages/label-hook.html) · [192 sessions by language and round](eval/agent/label-hook/results.md) · [Method and failures](eval/agent/label-hook/README.md) · [Download CSV](https://dattadhebe.github.io/ape/languages/label-hook.csv)
 
 ### Does a shorter agent role lower cost?
 

@@ -26,6 +26,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Check a single label or ID and compare it with a known answer](https://dattadhebe.github.io/ape/accept/labels.html)
 - [Compare 128 and 16 output tokens including retries for Codex and Claude Code](https://dattadhebe.github.io/ape/languages/ceiling.html)
 - [Inspect the separate Kiswahili task note trial and lost answers](https://dattadhebe.github.io/ape/languages/ceiling.html#gloss)
+- [Compare local classification reminders by client, language and round or try a request](https://dattadhebe.github.io/ape/languages/label-hook.html)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)
 - [Explore how many more tasks would have to pass to reach a cost target](https://dattadhebe.github.io/ape/fields/#budget)
 - [Check why two local classification rules stayed off](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/verdict/README.md)

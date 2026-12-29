@@ -193,6 +193,12 @@ Use inclusive bounds from 1 to 10,000. For exactly 50 words use `50-50`. The che
 
 [Try the checker offline in your browser](https://dattadhebe.github.io/ape/accept/labels.html) · [Review the six-language replay](../eval/agent/labels/README.md)
 
+**In a tracked chat**, a reply like `**billing**` may need only a formatting change. APE can show a [local reminder](../eval/agent/label-hook/README.md#what-ships-in-tracking) when the entire reply is one word from your request. It recognizes bold, inline code and code fences with no language or with `text`. The word must match exactly, including case.
+
+The reminder appears on stderr at most once per session with `--track`, including interactive `--reuse`. APE leaves the answer alone. Check the value and whether the request called for Markdown. To silence the reminder, omit `--reuse` and add `--full`.
+
+**For an application**, use the explicit checker below.
+
 Use this optional check when your application already expects a single label or a fixed-width ID. Configure the allowed values once. The user can keep asking in ordinary language. The check runs locally without a model call. The first use of npx downloads APE.
 
 Pipe the complete final reply to the checker. Try these examples in PowerShell.

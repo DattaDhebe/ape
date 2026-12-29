@@ -14,6 +14,19 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Automatic reminders for single labels
+
+**The reminder stays off.** In [192 fresh classification sessions](eval/agent/label-hook/README.md) on local Qwen3 4B Instruct, both clients kept exactly the same first and final passes in both rounds. The selector matched 3 of 24 requests and none of 36 controls.
+
+| Original → hook | Correct / 48 | Total tokens | Estimated USD per success | Change with discounted cache reads | Change at full input price |
+|---|---:|---:|---:|---:|---:|
+| Codex | 20 → 20 | 254,864 → 255,010 | $0.0019926 → $0.0022891 | 14.88% higher | 0.02% lower |
+| Claude Code | 24 → 24 | 99,082 → 99,334 | $0.0041822 → $0.0041927 | 0.25% higher | 0.25% higher |
+
+Even fixing both selected misses per client at the original spend would save only 9.09% for Codex and 7.69% for Claude Code. A [second selector](eval/agent/choice-screen/README.md) also missed the minimum coverage in English, Spanish and French. [Compare the results and test both rules locally](https://dattadhebe.github.io/ape/languages/label-hook.html).
+
+The optional [tracking notice](eval/agent/label-hook/README.md#what-ships-in-tracking) flags a single word in Markdown for review. It leaves the delivered text, accuracy and usage unchanged. We have no measured reduction in retries.
+
 ### Latest matched project comparison
 
 **The experimental role stays off.** In [288 local sessions](eval/agent/workbench-role/README.md), Codex and Claude Code tried a shorter system role with and without the regression reporter. The original requests and project rules stayed in place. Claude Code also omitted its clean Git status reminder with the shorter role.
@@ -45,7 +58,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Separate wrong choices from output-format failures on fresh multilingual classification tasks. Preserve exact scoring and count every retry.
+1. Test whether keeping the shared opening instructions stable reduces fresh input charges across mixed-language requests. Match cache conditions, reverse the sequence and include requests where no reminder fires.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

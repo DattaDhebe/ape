@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Automatic reminders for single labels · APE</title>
+  <meta name="description" content="Try a local request selector and compare exact labels, failures and estimated costs for Codex and Claude Code in English, Spanish and French.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/label-hook.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="label-hook.css">
+  <script src="label-hook-data.js" defer></script>
+  <script src="label-hook.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="ceiling.html">Answer limits</a><a href="#try">Try a request</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does a reminder help agents return one label?</h1>
+  <p class="lead">An experimental hook checks each request for a single-label task. When it finds a match, it adds a fixed reminder and leaves the original request intact.</p>
+  <p id="verdict">The hook stays off by default. It matched too few requests in each language.</p>
+  <section class="panel" aria-labelledby="compare">
+    <div class="bar"><h2 id="compare">Compare the same requests</h2><a id="csv" href="label-hook.csv" download>Download all results ↓</a></div>
+    <div class="filters">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Language<select id="language"><option value="all">All languages</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select></label>
+      <label>Round<select id="repeat"><option value="0">Both rounds</option><option value="1">First round</option><option value="2">Second round</option></select></label>
+      <label>Input price<select id="price"><option value="observed">Cache rates</option><option value="full">Full price</option></select></label>
+    </div>
+    <noscript><p>Enable JavaScript to filter results and try the selector, or download the CSV above.</p></noscript>
+    <div id="note" role="status" aria-atomic="true">
+      <strong id="headline"></strong>
+      <p id="pairs"></p>
+    </div>
+    <div class="split">
+      <table aria-label="Results by setup">
+        <thead><tr><th scope="col">Results</th><th scope="col">No hook</th><th scope="col">With hook</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+      <table aria-label="Failures by setup">
+        <thead><tr><th scope="col">Failures</th><th scope="col">No hook</th><th scope="col">With hook</th></tr></thead>
+        <tbody id="failures"></tbody>
+      </table>
+    </div>
+    <p id="silent"></p>
+    <p>Each request gets one attempt, so first and final passes coincide. Even a correct label wrapped in Markdown fails the exact match. A dash means zero passes or missing usage made an estimate unavailable.</p>
+    <details>
+      <summary>Calls and token breakdown</summary>
+      <table aria-label="Usage by setup">
+        <thead><tr><th scope="col">Usage</th><th scope="col">No hook</th><th scope="col">With hook</th></tr></thead>
+        <tbody id="usage"></tbody>
+      </table>
+    </details>
+  </section>
+  <section class="panel" id="try" aria-labelledby="practice">
+    <div class="bar"><h2 id="practice">Would either rule recognize your request?</h2><button id="reset" type="button">Reset example</button></div>
+    <p>Edit this practice request or add “Explain your choice.” The check runs in this tab without calling a model, sending text or saving it.</p>
+    <div class="split">
+      <label>Practice request<textarea id="request" rows="5" spellcheck="false" autocomplete="off">Sort a postcard by its largest shape. Use SUN for a circle, TENT for a triangle or BOX for a square. The largest shape is a triangle. Reply with the label only.</textarea></label>
+      <div>
+        <h3>Original hook</h3><p id="preview" role="status" aria-atomic="true"></p>
+        <h3>Second selector</h3><p id="candidate" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+    <p>On a <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/choice-screen">separate set of 24 requests</a>, the original rule matched none. Looking for a single answer and a list of choices matched seven. Neither triggered on 48 controls. The second selector missed the minimum in each language, so it stopped before model testing. The chart above uses only the original hook.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the study works</h2>
+    <p>Eight scenarios each have English, Spanish and French versions with three possible labels. Codex and Claude Code ran both setups twice on local Qwen3 4B Instruct, reversing the order in round two. The 36 separate controls test for unwanted reminders and stay out of the model scores.</p>
+    <p>Only the exact expected label passes after trimming outer whitespace. A gain means the hook setup passed where the original failed on the same request and round. A loss means the reverse. Each attempt allows up to three calls of 256 output tokens each, including tool use.</p>
+    <p>Each group of 24 sessions began cold and shared a cache. With this local model, the adapter placed the verified Codex reminder at the end of the existing developer instructions. Claude Code kept its usual placement. The clients retained their original roles and project rules.</p>
+    <p>Estimated cost per success divides total spend, including failures, by exact passes. Rates in USD per million tokens are $1 for fresh input, $0.10 for cache reads, $1.25 for writes and $4 for output. Full price charges $1 for all input. Setup, tools and selection have zero provider fees. Local runs incurred no model bill. Estimates exclude hardware, electricity and grading.</p>
+    <p>To qualify, the hook must match at least four requests per language and zero controls. Each client must have complete usage, at least 30% lower cost per success and no lost passes in every language and overall, in each round and both combined, at both prices.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/label-hook">Reproduce the study ↗</a> · <a href="../accept/labels.html">Try the label checker →</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -62,6 +62,10 @@ The local `ask` launcher has no file-reading tools. When a tracked request first
 
 The reminder works with both clients and in `--reuse` mode. It can also appear for a quoted filename or an instruction to leave a file alone. It opens no files, remembers only whether it appeared and leaves the answer and usage totals unchanged. Omit `--track` or use `--full` to suppress it. [Inspect the checks and limitations](../eval/agent/reading/README.md).
 
+### Check formatting before retrying
+
+If the entire answer is a single word from your request wrapped in Markdown, tracking can flag it once per session on stderr. Check whether the word is correct and the format matters before deciding to retry. The [notice](../eval/agent/label-hook/README.md#what-ships-in-tracking) leaves the raw reply intact. It never credits a saving or changes a rating. To suppress the notice, omit `--reuse` and add `--full`.
+
 ## Track native coding sessions
 
 Project instruction files have no access to a provider’s billing records. To track work outside the launcher, pipe one of these native event streams to APE. These examples run your usual agent, with its own permissions and provider costs. Substitute your task.

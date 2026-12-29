@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Automatic reminders for a single label
+
+In [192 matched sessions](label-hook/README.md), Codex stayed at 20/48 and Claude Code at 24/48 per setup. Estimated cost per correct label rose 14.88% and 0.25% respectively with discounted cache reads. The reminder matched 3 of 24 requests. A [second rule](choice-screen/README.md) missed its minimum on a separate offline screen. Both stay off. [Compare the two prices and try both rules](https://dattadhebe.github.io/ape/languages/label-hook.html) or [review the unsuccessful attempts](label-hook/results.md#failure-categories).
+
 ## Shorter native roles in project sessions
 
 [Compare the stock role, short role and short role with test feedback](workbench-role/README.md) in 288 sessions across English, Spanish and French. Estimated cost per success with the combined setup fell 48.0% for Codex and 34.6% for Claude Code. They lost one and six previously passing tasks respectively. None of the 72 classification attempts passed. [Explore the rounds](https://dattadhebe.github.io/ape/reporter/workbench-role.html) or [inspect the 808 calls by setup](workbench-role/results.md#charges-including-failed-attempts).

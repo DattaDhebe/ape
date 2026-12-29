@@ -24,6 +24,7 @@ Each row compares 48 matched attempts per setup with the same client and local m
 - **The combined setup lost previous successes.** Codex lost one repair and gained a different one. Claude Code lost two repairs and four writing tasks. Its seven gains came from six extractions and one repair. Without a cache discount, estimated savings for the combined setup were 62.4% for Codex and 29.7% for Claude Code.
 - **The reporter had a separate cost.** Compared directly with the short role, adding the reporter increased estimated cost per success by 8.8% in Codex and reduced it by 34.7% in Claude Code. With full input prices the Claude Code reduction fell to 27.9%.
 - **Classification failed in every setup.** None of the 72 classification attempts returned the exact expected label. Cost per successful classification and savings are undefined. All charges still count in the overall comparison.
+  A [later review](../label-hook/README.md#earlier-project-failures) found 22 wrong choices and 50 other replies. No answer contained just an allowed choice in a recognized Markdown wrapper. In 24 of 36 attempts that required a file, the agent had no record of receiving it.
 
 All 808 calls had usage records. Twelve sessions reached the call limit and two ended with failed exits. Three reviewers graded 30 distinct writing replies. The [charge breakdown](results.md#charges-including-failed-attempts) separates failed spend within each total.
 

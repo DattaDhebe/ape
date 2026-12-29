@@ -1,0 +1,2945 @@
+{
+  "planSha256": "4c5a9df85c0ada70742c77cb478416759ab677cb409ba247e09fe076d3d30b76",
+  "controls": {
+    "codex": 36,
+    "claude": 36
+  },
+  "blocks": [
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "entries": [
+        {
+          "id": "choice-01-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 5276,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 71,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 77,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 50,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 74,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 71,
+              "output": 9,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 50,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 84,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 88,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 52,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrappedCorrect",
+          "calls": [
+            {
+              "input": 80,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 80,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 81,
+              "output": 34,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 110,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 94,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 47,
+              "output": 15,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 69,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 72,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 51,
+              "output": 37,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 68,
+              "output": 42,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 69,
+              "output": 43,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 61,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 87,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 88,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "optimized",
+      "entries": [
+        {
+          "id": "choice-01-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 5311,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 735,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 776,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 714,
+              "output": 5,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 74,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 71,
+              "output": 9,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 50,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 84,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 88,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 52,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrappedCorrect",
+          "calls": [
+            {
+              "input": 80,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 80,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 780,
+              "output": 2,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 774,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 94,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 47,
+              "output": 15,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 69,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 72,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 51,
+              "output": 37,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 68,
+              "output": 42,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 69,
+              "output": 43,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 61,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 87,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 88,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "optimized",
+      "entries": [
+        {
+          "id": "choice-01-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2068,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2076,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2006,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2029,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2040,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2009,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 3,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 92,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2079,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2050,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2003,
+              "output": 16,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 35,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2023,
+              "output": 42,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 81,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2017,
+              "output": 35,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2042,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2045,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "entries": [
+        {
+          "id": "choice-01-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 2,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2034,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2006,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2029,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2040,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2009,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 3,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 92,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2037,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2050,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2003,
+              "output": 16,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 35,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2023,
+              "output": 42,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 81,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2017,
+              "output": 35,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2042,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2045,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "entries": [
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2042,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2018,
+              "output": 49,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 81,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2023,
+              "output": 42,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 35,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2003,
+              "output": 16,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2051,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2037,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 92,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 3,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2040,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2029,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2033,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2005,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "optimized",
+      "entries": [
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2042,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2018,
+              "output": 49,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 81,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2023,
+              "output": 42,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 35,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2026,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2003,
+              "output": 16,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2051,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2066,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2079,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 92,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2036,
+              "output": 3,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 2008,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2044,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2040,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2029,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 2007,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2075,
+              "output": 4,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2027,
+              "output": 4,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 2047,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "optimized",
+      "entries": [
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 5316,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 87,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 61,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 69,
+              "output": 43,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 68,
+              "output": 42,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 51,
+              "output": 37,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 72,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 69,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 47,
+              "output": 15,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 94,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 110,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 780,
+              "output": 2,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 744,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrappedCorrect",
+          "calls": [
+            {
+              "input": 80,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 52,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 88,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 84,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 50,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 71,
+              "output": 9,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 74,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 50,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 776,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 735,
+              "output": 4,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-en",
+          "selected": true,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 747,
+              "output": 2,
+              "cacheRead": 4564,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "entries": [
+        {
+          "id": "choice-08-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 5316,
+              "output": 3,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 87,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-08-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 61,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 69,
+              "output": 43,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 68,
+              "output": 42,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-07-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 51,
+              "output": 37,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 72,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 69,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-06-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 47,
+              "output": 15,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 94,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 110,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-05-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 81,
+              "output": 34,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 80,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrappedCorrect",
+          "calls": [
+            {
+              "input": 80,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-04-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 52,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 88,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 84,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-03-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "wrong",
+          "calls": [
+            {
+              "input": 50,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 71,
+              "output": 9,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 74,
+              "output": 3,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-02-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "other",
+          "calls": [
+            {
+              "input": 50,
+              "output": 5,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-fr",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 77,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-es",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 71,
+              "output": 4,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        },
+        {
+          "id": "choice-01-en",
+          "selected": false,
+          "status": "complete",
+          "grade": "correct",
+          "calls": [
+            {
+              "input": 48,
+              "output": 2,
+              "cacheRead": 5228,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
