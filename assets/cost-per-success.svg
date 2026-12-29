@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="900" height="366" viewBox="0 0 900 366">
+<title id="title">Estimated cost per success</title>
+<desc id="desc">Codex first passes 11 → 12 / 48, cost change with 10% reads −37.29% and full input price −6.48%. Claude Code first passes 22 → 22 / 48, cost change with 10% reads −42.00% and full input price +4.35%</desc>
+<style>
+svg{
+  --paper:#f5f8fc;--ink:#122943;--soft:#4d617b;--track:#dee7f1;--rule:#c4d3e3;
+  --old:#64799b;--new:#5b47d6;--gain:#00765b;--loss:#b4392c;
+  --surface:#ffffff;--edge:#617da1;--side:#c7d5eb;--blue:#2467ba;--blueTint:#dceaff;
+  --violetTint:#e8e5ff;--mint:#c2f2e2;--wire:#94a9c3;--dot:#c4d9ec;
+}
+@media(prefers-color-scheme:dark){
+  svg{
+    --paper:#0d1c30;--ink:#f0f6ff;--soft:#b7c9e0;--track:#273d56;--rule:#344b64;
+    --old:#98b2d3;--new:#ad9dff;--gain:#5de4c0;--loss:#ff9887;
+    --surface:#192f49;--edge:#94add2;--side:#2f5073;--blue:#79caff;--blueTint:#193e62;
+    --violetTint:#372e69;--mint:#0c524c;--wire:#6487ac;--dot:#335273;
+  }
+}
+text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums;fill:var(--ink)}
+.muted{fill:var(--soft)} .gain{fill:var(--gain)} .loss{fill:var(--loss)} .new{fill:var(--new)} .blue{fill:var(--blue)}
+.bold{font-weight:700} .paper{fill:var(--paper)} .rule{fill:var(--rule)}
+.old{fill:var(--old)} .track{fill:var(--track)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bar{transform-box:fill-box;transform-origin:left center;animation:rise 6s cubic-bezier(.24,.8,.3,1) infinite}
+.delta{transform-box:fill-box;transform-origin:center;animation:emphasize 6s ease-in-out infinite}
+@keyframes rise{0%{transform:scaleX(0)}18%,91%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes emphasize{0%,16%,63%,100%{transform:scale(1)}29%{transform:scale(1.06)}}
+
+#quiet:target ~ *, #quiet:target ~ * *{animation:none!important}</style>
+<g id="quiet"/>
+<rect class="paper" width="900" height="366" rx="18"/>
+<text x="28" y="40" font-size="25" class="bold" text-anchor="start">Estimated cost per success</text>
+<text x="872" y="40" font-size="17" class="muted" text-anchor="end">Qwen3 4B Instruct   /   288 sessions</text>
+<rect x="28" y="60" width="14" height="11" rx="3" class="old"/>
+<text x="48" y="71" font-size="16" class="muted" text-anchor="start">Original</text>
+<rect x="148" y="60" width="14" height="11" rx="3" class="new"/>
+<text x="168" y="71" font-size="16" class="muted" text-anchor="start">APE + stable context</text>
+<text x="28" y="111" font-size="17" class="muted bold" text-anchor="start">First passes</text>
+<text x="224" y="111" font-size="17" class="muted bold" text-anchor="start">10% read price</text>
+<text x="564" y="111" font-size="17" class="muted bold" text-anchor="start">Full input price</text>
+<rect x="28" y="124" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="164" font-size="21" class="bold" text-anchor="start">Codex</text>
+<text x="28" y="192" font-size="19" class="muted" text-anchor="start">11 → 12 / 48</text>
+<text x="494" y="179" font-size="20" class="bold delta gain" text-anchor="middle">−37.29%</text>
+<rect x="224" y="151" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0s" class="bar">
+<rect x="224" y="151" width="67.22" height="15" rx="4" class="old"/>
+</g>
+<text x="441" y="164" font-size="15" class="muted" text-anchor="end">$0.0142884</text>
+<rect x="224" y="177" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.25s" class="bar">
+<rect x="224" y="177" width="42.15" height="15" rx="4" class="new"/>
+</g>
+<text x="441" y="190" font-size="15" class="new bold" text-anchor="end">$0.0089607</text>
+<text x="834" y="179" font-size="20" class="bold delta gain" text-anchor="middle">−6.48%</text>
+<rect x="564" y="151" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.12s" class="bar">
+<rect x="564" y="151" width="118" height="15" rx="4" class="old"/>
+</g>
+<text x="781" y="164" font-size="15" class="muted" text-anchor="end">$0.0250838</text>
+<rect x="564" y="177" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.37s" class="bar">
+<rect x="564" y="177" width="110.35" height="15" rx="4" class="new"/>
+</g>
+<text x="781" y="190" font-size="15" class="new bold" text-anchor="end">$0.0234583</text>
+<rect x="28" y="222" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="262" font-size="21" class="bold" text-anchor="start">Claude Code</text>
+<text x="28" y="290" font-size="19" class="muted" text-anchor="start">22 → 22 / 48</text>
+<text x="494" y="277" font-size="20" class="bold delta gain" text-anchor="middle">−42.00%</text>
+<rect x="224" y="249" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.3s" class="bar">
+<rect x="224" y="249" width="19.08" height="15" rx="4" class="old"/>
+</g>
+<text x="441" y="262" font-size="15" class="muted" text-anchor="end">$0.0040559</text>
+<rect x="224" y="275" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.55s" class="bar">
+<rect x="224" y="275" width="11.07" height="15" rx="4" class="new"/>
+</g>
+<text x="441" y="288" font-size="15" class="new bold" text-anchor="end">$0.0023524</text>
+<text x="834" y="277" font-size="20" class="bold delta loss" text-anchor="middle">+4.35%</text>
+<rect x="564" y="249" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.42s" class="bar">
+<rect x="564" y="249" width="19.23" height="15" rx="4" class="old"/>
+</g>
+<text x="781" y="262" font-size="15" class="muted" text-anchor="end">$0.0040876</text>
+<rect x="564" y="275" width="118" height="15" rx="4" class="track"/>
+<g style="animation-delay:0.67s" class="bar">
+<rect x="564" y="275" width="20.07" height="15" rx="4" class="new"/>
+</g>
+<text x="781" y="288" font-size="15" class="new bold" text-anchor="end">$0.0042655</text>
+<text x="28" y="344" font-size="17" class="muted" text-anchor="start">Lower cost is better. Both prices count every attempt. The stable setting is experimental.</text>
+</svg>

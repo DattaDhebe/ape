@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-**[▶ Play the benchmarks](https://dattadhebe.github.io/ape/benchmarks/?play=1)** · **[Compare five models](https://dattadhebe.github.io/ape/languages/models.html)** · [What works today](GOAL.md#current-status) · [Read the results](#agent-benchmark)
+**[▶ Play the benchmarks](https://dattadhebe.github.io/ape/benchmarks/?play=1)** · **[▶ Compare five AI models](https://dattadhebe.github.io/ape/benchmarks/?play=1#models)** · [Architecture](#architecture) · [Read the results](#agent-benchmark)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](https://dattadhebe.github.io/ape/reporter/feedback.html) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -18,6 +18,32 @@
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [MIT license](LICENSE) · [Contribute](#contribute) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe) · [Brave Rewards](https://github.com/DattaDhebe#brave-rewards)
 
 </div>
+
+## Architecture
+
+<a href="https://github.com/DattaDhebe/ape#get-started-with-any-coding-agent">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="./assets/architecture-mobile.svg#quiet">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/architecture.svg#quiet">
+  <source media="(max-width: 680px)" srcset="./assets/architecture-mobile.svg">
+  <img width="100%" src="./assets/architecture.svg" alt="APE adds a coding rule to your existing project guides. Your coding agent loads the rule with your request, edits the files and runs checks.">
+</picture>
+</a>
+
+Run [setup](#get-started-with-any-coding-agent) once. APE adds a short rule to the selected guides, such as `AGENTS.md` for Codex and `CLAUDE.md` for Claude Code. The agent uses its own tools in a fresh session. Setup makes no model calls. [Tracking and answer reuse](#live-savings) are optional.
+
+## Cost per successful task
+
+<a href="https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="./assets/cost-per-success-mobile.svg#quiet">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/cost-per-success.svg#quiet">
+  <source media="(max-width: 680px)" srcset="./assets/cost-per-success-mobile.svg">
+  <img width="100%" src="./assets/cost-per-success.svg" alt="Estimated cost per success with APE and stable context. At a 10% cache read price, Codex saved 37.29% and Claude Code 42.00%. At full price Codex saved 6.48% and Claude Code cost 4.35% more.">
+</picture>
+</a>
+
+In [288 local sessions](eval/agent/cache-repeat/README.md), the guide plus **experimental stable context** lowered estimated cost per correct answer when cache reads received a 90% discount. Both agents used more tokens. At full price, Claude Code cost more. [Compare the two prices](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat) · [See first passes and token counts](#agent-benchmark) · [What works today](GOAL.md#current-status)
 
 ## Try it on a tiny project
 
@@ -103,6 +129,8 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 **Replication · 288 local Qwen3 4B Instruct sessions.** Each agent tried 24 English, Spanish and French requests twice in each of three setups. One attempt per request means first and final scores match. The table compares the original project with the APE guide plus an experimental setting that keeps the start of requests consistent.
 
+**What about projects with tools?** In a [separate study of 180 sessions](eval/agent/project-cache/README.md), discounting every remaining fresh input token in the first call of each later session could have reduced original project spend by at most **1.65% for Codex** and **20.59% for Claude Code**. These are upper bounds with the same calls and outcomes.
+
 | Original → APE + stable | Correct / 48 | Total tokens | USD per success at 10% read price | Cost change | At full input price |
 |---|---:|---:|---:|---:|---:|
 | <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 11 → 12 | 264,846 → 269,287 | $0.0142884 → $0.0089607 | 37.29% lower | 6.48% lower |
@@ -116,7 +144,16 @@ The first study started cold once per 24 requests. The replication started cold 
 
 ### Do shorter prompts save money across models?
 
-[**▶ Play all five models**](https://dattadhebe.github.io/ape/benchmarks/?play=1#models) · [Filter by language, task and round](https://dattadhebe.github.io/ape/languages/models.html) · [Download CSV](docs/languages/models.csv)
+<a href="https://dattadhebe.github.io/ape/benchmarks/?play=1#models">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="./assets/five-models-mobile.svg#quiet">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/five-models.svg#quiet">
+  <source media="(max-width: 680px)" srcset="./assets/five-models-mobile.svg">
+  <img width="100%" src="./assets/five-models.svg" alt="First passes out of 64 with original and shorter prompts. Qwen2.5 Coder 46 to 48, Qwen3 48 to 38, DeepSeek-R1 0 to 0, SmolLM2 9 to 12 and Phi-4 Mini 52 to 34.">
+</picture>
+</a>
+
+**[▶ Compare five AI models](https://dattadhebe.github.io/ape/benchmarks/?play=1#models)** · [Filter by language, task and round](https://dattadhebe.github.io/ape/languages/models.html) · [Download CSV](docs/languages/models.csv)
 
 **Every model used fewer tokens. Four lost previously correct answers.** On 32 public support and order cases in English, Hindi, Japanese and Spanish, we compared the original prompt with a shorter one. Two rounds gave 64 attempts per prompt per model, 640 direct local calls in total.
 

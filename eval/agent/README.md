@@ -10,6 +10,8 @@ In [144 sessions](patch-search/README.md), the optional Acorn reader left workin
 
 ## Cache reuse across independent requests
 
+[Cache limits in projects with tools](project-cache/README.md) replays 638 calls from 180 sessions. With outcomes held fixed, discounting fresh tokens on later session openings alone could lower original project spend by at most 1.65% for Codex or 20.59% for Claude Code. [Compare the estimates by workload and round](project-cache/results.md).
+
 In [288 new sessions](cache-repeat/README.md), Codex passed 11 → 12 of 48 and Claude Code 22 → 22 with the guide and stable context. Both used more tokens. Estimated cost per success fell 37.29% and 42.00% with discounted cache reads. At full input price, Codex saved 6.48% and Claude Code cost 4.35% more. [Compare both studies without pooling them](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat).
 
 In [288 fresh sessions](warm-path/README.md), the standard guide alone raised estimated cost per success in both clients. With more stable opening instructions, Codex went from 14/48 to 13/48 correct and Claude Code from 16/48 to 18/48 against the original project. Claude Code lost four repairs. The experimental settings remain off. [Adjust the cache price](https://dattadhebe.github.io/ape/languages/warm-path.html) or [compare each workload and round](warm-path/results.md).

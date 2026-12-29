@@ -19,6 +19,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[How much could cheaper opening calls save in a coding project?](../eval/agent/project-cache/README.md) Across 180 sessions, even the best possible discount on remaining fresh input for later openings fell short of 30% for every setup. [See the 90 comparisons by client, workload, setup and round](../eval/agent/project-cache/results.md).
+
 In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 → 12 of 48 and Claude Code 22 → 22 with the guide and stable context. Both used more tokens. Estimated cost per success fell 37.29% and 42.00% with discounted cache reads. At full input price, Codex saved 6.48% and Claude Code cost 4.35% more. [Compare both studies without pooling them](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat). [First study](../eval/agent/warm-path/results.md) · [Replication](../eval/agent/cache-repeat/results.md)
 
 [Did a tested suggestion improve code repairs?](../eval/agent/patch-search/README.md) In 144 local sessions, Claude Code verified one more fix at 10.41% lower estimated cost per verified fix. Codex verified three fewer and one charge was missing. [See gains and losses](https://dattadhebe.github.io/ape/reporter/patch-search.html) or [try the three examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html).

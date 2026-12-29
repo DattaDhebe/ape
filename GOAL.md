@@ -29,6 +29,10 @@ In [288 new sessions](eval/agent/cache-repeat/README.md), Codex passed 11 → 12
 
 The new study used 24 different requests and a cold start every four requests. Neither agent lost a matched pass. Codex gained one French repair. Claude Code's earlier JSON improvement did not repeat. On the new tasks it stayed at 2 of 12 and cost 5.75% more per correct extraction at full input price. [Neither client qualified across both prices and all workloads](eval/agent/cache-repeat/results.md). Regular project setup remains unchanged.
 
+### Cache limits on projects with tools
+
+The [180-session project study](eval/agent/project-cache/README.md) recorded 638 calls. Even if all fresh input on the opening calls of later sessions qualified for the cache discount, original project spend could fall by at most 1.65% for Codex and 20.59% for Claude Code at unchanged outcomes. The project harness already gives Codex a stable path. The read-only trial cannot predict how much an agent saves when editing and testing code.
+
 ### Selecting a requested document
 
 The [third file selection test](eval/agent/whole-read/README.md) compared two rules on 54 new requests. The whole-file rule found 4 of 9 required files versus 1 of 9 for the previous rule. It selected a file unnecessarily twice and missed every English and extraction case. Automatic attachment stays off. There were no model calls or cost measurements. [Review the three sets separately](https://dattadhebe.github.io/ape/reporter/source-check.html).
@@ -103,7 +107,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Test promising cache settings in projects where both clients can edit files and run tests. Keep separate results for cold starts and later calls. Recheck each workload at both prices before considering a default change.
+1. Prioritize reducing unnecessary tool turns and failed repairs in real project sessions. Check whether the agent actually receives the test result. Report cold starts and later calls separately and check cost per verified success at both prices.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

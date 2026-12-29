@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="900" height="458" viewBox="0 0 900 458">
+<title id="title">Five models on the same requests</title>
+<desc id="desc">Qwen2.5 Coder 7B 46 to 48 of 64 correct, cost change per success −32.13%. Qwen3 4B Instruct 48 to 38 of 64 correct, cost change per success +32.08%. DeepSeek-R1 1.5B 0 to 0 of 64 correct, cost change per success Undefined. SmolLM2 1.7B 9 to 12 of 64 correct, cost change per success −50.95%. Phi-4 Mini 3.8B 52 to 34 of 64 correct, cost change per success +24.19%</desc>
+<style>
+svg{
+  --paper:#f5f8fc;--ink:#122943;--soft:#4d617b;--track:#dee7f1;--rule:#c4d3e3;
+  --old:#64799b;--new:#5b47d6;--gain:#00765b;--loss:#b4392c;
+  --surface:#ffffff;--edge:#617da1;--side:#c7d5eb;--blue:#2467ba;--blueTint:#dceaff;
+  --violetTint:#e8e5ff;--mint:#c2f2e2;--wire:#94a9c3;--dot:#c4d9ec;
+}
+@media(prefers-color-scheme:dark){
+  svg{
+    --paper:#0d1c30;--ink:#f0f6ff;--soft:#b7c9e0;--track:#273d56;--rule:#344b64;
+    --old:#98b2d3;--new:#ad9dff;--gain:#5de4c0;--loss:#ff9887;
+    --surface:#192f49;--edge:#94add2;--side:#2f5073;--blue:#79caff;--blueTint:#193e62;
+    --violetTint:#372e69;--mint:#0c524c;--wire:#6487ac;--dot:#335273;
+  }
+}
+text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums;fill:var(--ink)}
+.muted{fill:var(--soft)} .gain{fill:var(--gain)} .loss{fill:var(--loss)} .new{fill:var(--new)} .blue{fill:var(--blue)}
+.bold{font-weight:700} .paper{fill:var(--paper)} .rule{fill:var(--rule)}
+.old{fill:var(--old)} .track{fill:var(--track)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bar{transform-box:fill-box;transform-origin:left center;animation:rise 6s cubic-bezier(.24,.8,.3,1) infinite}
+.delta{transform-box:fill-box;transform-origin:center;animation:emphasize 6s ease-in-out infinite}
+@keyframes rise{0%{transform:scaleX(0)}18%,91%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes emphasize{0%,16%,63%,100%{transform:scale(1)}29%{transform:scale(1.06)}}
+
+.travel{animation:travel 6s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes travel{0%,12%,100%{transform:translateX(0)}34%,82%{transform:translateX(var(--dx))}}
+
+#quiet:target ~ *, #quiet:target ~ * *{animation:none!important}</style>
+<g id="quiet"/>
+<rect class="paper" width="900" height="458" rx="18"/>
+<text x="28" y="41" font-size="26" class="bold" text-anchor="start">Five models on the same requests</text>
+<text x="872" y="41" font-size="17" class="muted" text-anchor="end">640 calls   /   4 languages</text>
+<text x="28" y="73" font-size="17" class="muted" text-anchor="start">Original prompt → shorter prompt</text>
+<text x="280" y="107" font-size="17" class="muted bold" text-anchor="start">First passes out of 64</text>
+<text x="669" y="107" font-size="17" class="muted bold" text-anchor="end">Tokens</text>
+<text x="872" y="107" font-size="17" class="muted bold" text-anchor="end">Cost per pass</text>
+<rect x="28" y="120" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="156" font-size="19" class="bold" text-anchor="start">Qwen2.5 Coder 7B</text>
+<text x="567" y="156" font-size="18" class="bold" text-anchor="end">46 → 48</text>
+<rect x="280" y="146" width="186" height="6" rx="3" class="track"/>
+<rect x="413.69" y="146" width="5.81" height="6" rx="3" class="gain"/>
+<circle cx="413.69" cy="149" r="6" class="paper" stroke="var(--old)" stroke-width="3"/>
+<circle cx="419.5" cy="149" r="5" class="new"/>
+<g class="travel" style="--dx:5.81px;animation-delay:0s">
+<circle cx="413.69" cy="149" r="9" fill="none" stroke="var(--new)" stroke-width="2"/>
+</g>
+<text x="669" y="156" font-size="17" class="muted" text-anchor="end">−30.5%</text>
+<text x="872" y="156" font-size="19" class="bold delta gain" text-anchor="end">−32.13%</text>
+<rect x="28" y="178" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="214" font-size="19" class="bold" text-anchor="start">Qwen3 4B Instruct</text>
+<text x="567" y="214" font-size="18" class="bold" text-anchor="end">48 → 38</text>
+<rect x="280" y="204" width="186" height="6" rx="3" class="track"/>
+<rect x="390.44" y="204" width="29.06" height="6" rx="3" class="loss"/>
+<circle cx="419.5" cy="207" r="6" class="paper" stroke="var(--old)" stroke-width="3"/>
+<circle cx="390.44" cy="207" r="5" class="new"/>
+<g class="travel" style="--dx:-29.06px;animation-delay:0.24s">
+<circle cx="419.5" cy="207" r="9" fill="none" stroke="var(--new)" stroke-width="2"/>
+</g>
+<text x="669" y="214" font-size="17" class="muted" text-anchor="end">−18.6%</text>
+<text x="872" y="214" font-size="19" class="bold delta loss" text-anchor="end">+32.08%</text>
+<rect x="28" y="236" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="272" font-size="19" class="bold" text-anchor="start">DeepSeek-R1 1.5B</text>
+<text x="567" y="272" font-size="18" class="bold" text-anchor="end">0 → 0</text>
+<rect x="280" y="262" width="186" height="6" rx="3" class="track"/>
+<circle cx="280" cy="265" r="6" class="paper" stroke="var(--old)" stroke-width="3"/>
+<circle cx="280" cy="265" r="5" class="new"/>
+<g class="travel" style="--dx:0px;animation-delay:0.48s">
+<circle cx="280" cy="265" r="9" fill="none" stroke="var(--new)" stroke-width="2"/>
+</g>
+<text x="669" y="272" font-size="17" class="muted" text-anchor="end">−18.6%</text>
+<text x="872" y="272" font-size="19" class="bold delta muted" text-anchor="end">Undefined</text>
+<rect x="28" y="294" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="330" font-size="19" class="bold" text-anchor="start">SmolLM2 1.7B</text>
+<text x="567" y="330" font-size="18" class="bold" text-anchor="end">9 → 12</text>
+<rect x="280" y="320" width="186" height="6" rx="3" class="track"/>
+<rect x="306.16" y="320" width="8.72" height="6" rx="3" class="gain"/>
+<circle cx="306.16" cy="323" r="6" class="paper" stroke="var(--old)" stroke-width="3"/>
+<circle cx="314.88" cy="323" r="5" class="new"/>
+<g class="travel" style="--dx:8.72px;animation-delay:0.72s">
+<circle cx="306.16" cy="323" r="9" fill="none" stroke="var(--new)" stroke-width="2"/>
+</g>
+<text x="669" y="330" font-size="17" class="muted" text-anchor="end">−34.1%</text>
+<text x="872" y="330" font-size="19" class="bold delta gain" text-anchor="end">−50.95%</text>
+<rect x="28" y="352" width="844" height="1" rx="0" class="rule"/>
+<text x="28" y="388" font-size="19" class="bold" text-anchor="start">Phi-4 Mini 3.8B</text>
+<text x="567" y="388" font-size="18" class="bold" text-anchor="end">52 → 34</text>
+<rect x="280" y="378" width="186" height="6" rx="3" class="track"/>
+<rect x="378.81" y="378" width="52.32" height="6" rx="3" class="loss"/>
+<circle cx="431.13" cy="381" r="6" class="paper" stroke="var(--old)" stroke-width="3"/>
+<circle cx="378.81" cy="381" r="5" class="new"/>
+<g class="travel" style="--dx:-52.32px;animation-delay:0.96s">
+<circle cx="431.13" cy="381" r="9" fill="none" stroke="var(--new)" stroke-width="2"/>
+</g>
+<text x="669" y="388" font-size="17" class="muted" text-anchor="end">−27.4%</text>
+<text x="872" y="388" font-size="19" class="bold delta loss" text-anchor="end">+24.19%</text>
+<text x="28" y="439" font-size="16" class="muted" text-anchor="start">Fewer tokens can cost more per pass. DeepSeek-R1 had zero exact passes at the 128-token limit.</text>
+</svg>

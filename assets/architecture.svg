@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="900" height="278" viewBox="0 0 900 278">
+<title id="title">How APE works in a coding project</title>
+<desc id="desc">One-time setup adds a rule to project guides. A fresh agent session reads project instructions and your request. The agent edits code and checks its work. Tracking is optional.</desc>
+<style>
+svg{
+  --paper:#f5f8fc;--ink:#122943;--soft:#4d617b;--track:#dee7f1;--rule:#c4d3e3;
+  --old:#64799b;--new:#5b47d6;--gain:#00765b;--loss:#b4392c;
+  --surface:#ffffff;--edge:#617da1;--side:#c7d5eb;--blue:#2467ba;--blueTint:#dceaff;
+  --violetTint:#e8e5ff;--mint:#c2f2e2;--wire:#94a9c3;--dot:#c4d9ec;
+}
+@media(prefers-color-scheme:dark){
+  svg{
+    --paper:#0d1c30;--ink:#f0f6ff;--soft:#b7c9e0;--track:#273d56;--rule:#344b64;
+    --old:#98b2d3;--new:#ad9dff;--gain:#5de4c0;--loss:#ff9887;
+    --surface:#192f49;--edge:#94add2;--side:#2f5073;--blue:#79caff;--blueTint:#193e62;
+    --violetTint:#372e69;--mint:#0c524c;--wire:#6487ac;--dot:#335273;
+  }
+}
+text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums;fill:var(--ink)}
+.muted{fill:var(--soft)} .gain{fill:var(--gain)} .loss{fill:var(--loss)} .new{fill:var(--new)} .blue{fill:var(--blue)}
+.bold{font-weight:700} .paper{fill:var(--paper)} .rule{fill:var(--rule)}
+.old{fill:var(--old)} .track{fill:var(--track)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.plate{stroke:var(--edge);stroke-width:1.6;stroke-linejoin:round;fill:var(--surface)}
+.side{fill:var(--side);stroke:var(--edge);stroke-width:1.4;stroke-linejoin:round}
+.mark{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flow{stroke-dasharray:10 90;animation:flow 4s linear infinite}
+.cursor{animation:blink 1.5s ease-in-out infinite}
+.guide{animation:lift 4s ease-in-out infinite}
+.tick{stroke-dasharray:48;animation:check 4s ease-in-out infinite}
+@keyframes flow{from{stroke-dashoffset:10}42%,100%{stroke-dashoffset:-90}}
+@keyframes lift{0%,48%,100%{transform:translateY(0)}20%{transform:translateY(-7px)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes check{0%,56%{stroke-dashoffset:48}75%,100%{stroke-dashoffset:0}}
+#quiet:target ~ *, #quiet:target ~ * *{animation:none!important}</style>
+<g id="quiet"/>
+<rect class="paper" width="900" height="278" rx="18"/>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="var(--dot)"/></pattern></defs>
+<rect x="6" y="6" width="888" height="162" rx="14" fill="url(#dots)"/>
+<g transform="matrix(1 .25 -.55 .68 104 26)"><g transform="translate(0 24)"><path class="side" d="M0 94H144V0l3 6v94H3Z"/>
+<rect class="plate" width="144" height="94" rx="4"/></g>
+<g transform="translate(0 12)"><path class="side" d="M0 94H144V0l3 6v94H3Z"/>
+<rect class="plate" width="144" height="94" rx="4"/></g>
+<g class="guide"><path class="side" d="M0 94H144V0l3 6v94H3Z"/>
+<rect class="plate" width="144" height="94" rx="4"/>
+<path fill="var(--blueTint)" d="M9 9H135V34H9Z"/>
+<path class="mark" stroke="var(--blue)" stroke-width="4" d="M19 21h55M113 21h12m-6-6v12"/>
+<path class="mark" stroke="var(--wire)" stroke-width="5" d="M17 48h69M17 63h108M17 78h57"/>
+<path class="mark" stroke="var(--blue)" stroke-width="5" d="M102 48h23M88 78h30"/></g></g>
+<text x="150" y="197" font-size="22" class="bold" text-anchor="middle">APE setup</text>
+<text x="150" y="223" font-size="18" class="muted" text-anchor="middle">Add the coding rule</text>
+<text x="150" y="245" font-size="18" class="muted" text-anchor="middle">to project guides.</text>
+<g class="mark"><path d="M255 88h82 M329 81l8 7-8 7" stroke="var(--wire)" stroke-width="2"/>
+<path class="flow" pathLength="100" d="M255 88h82" stroke="var(--new)" stroke-width="5" style="animation-delay:0s"/></g>
+<g transform="matrix(1 .25 -.55 .68 404 26)"><g transform="translate(0 14)"><path class="side" d="M0 94H144V0l3 6v94H3Z"/>
+<rect class="plate" width="144" height="94" rx="4"/>
+<path d="M4 1H140Q143 1 143 5V22H1V5Q1 1 4 1" fill="var(--violetTint)"/>
+<g fill="var(--new)"><circle cx="13" cy="11" r="3.5"/><circle cx="26" cy="11" r="3.5"/><circle cx="39" cy="11" r="3.5"/></g>
+<path class="mark" stroke="var(--new)" stroke-width="5" d="M17 36l10 8-10 8m21-8h50"/>
+<rect class="new cursor" x="97" y="36" width="7" height="17" rx="1"/>
+<path class="mark" stroke="var(--wire)" stroke-width="5" d="M18 66h106M18 80h55"/>
+<path class="mark" stroke="var(--new)" stroke-width="5" d="M87 80h27"/></g></g>
+<text x="450" y="197" font-size="22" class="bold" text-anchor="middle">Coding agent</text>
+<text x="450" y="223" font-size="18" class="muted" text-anchor="middle">Load project rules</text>
+<text x="450" y="245" font-size="18" class="muted" text-anchor="middle">with your request.</text>
+<g class="mark"><path d="M555 88h82 M629 81l8 7-8 7" stroke="var(--wire)" stroke-width="2"/>
+<path class="flow" pathLength="100" d="M555 88h82" stroke="var(--gain)" stroke-width="5" style="animation-delay:1.3s"/></g>
+<g transform="matrix(1 .25 -.55 .68 704 26)"><g transform="translate(0 14)"><path class="side" d="M0 94H144V0l3 6v94H3Z"/>
+<rect class="plate" width="144" height="94" rx="4"/>
+<path d="M9 10H135V31H9Z" fill="var(--mint)"/>
+<path class="mark" stroke="var(--gain)" stroke-width="4.5" d="M18 20l5 5 10-11m11 6h69M17 44l5 5 10-11m-15 28 5 5 10-11"/>
+<path class="mark" stroke="var(--wire)" stroke-width="5" d="M44 44h64M44 67h38"/></g>
+<g transform="translate(125 70) matrix(.83 -.3 .67 1.2 0 0)">
+<circle r="23" fill="var(--gain)" stroke="var(--paper)" stroke-width="3"/>
+<path class="mark tick" stroke="var(--paper)" stroke-width="5" d="M-10 0l7 7 14-15"/></g></g>
+<text x="750" y="197" font-size="22" class="bold" text-anchor="middle">Edits and tests</text>
+<text x="750" y="223" font-size="18" class="muted" text-anchor="middle">Change the files and</text>
+<text x="750" y="245" font-size="18" class="muted" text-anchor="middle">check the result.</text>
+</svg>
