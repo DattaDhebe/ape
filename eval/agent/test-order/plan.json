@@ -1,0 +1,19 @@
+{
+  "question": "Does checking test clauses for denials before matching the order of the actions reduce unwanted selection and identify more repairs?",
+  "development": "07f578ec15aa562d344e76991382aae1fc7361b013e7d91a0ef3b9478e63bb37",
+  "scope": "Freeze the old and new candidates before scoring the second set. The first 90 cases informed the second rule only. Three independent authors supplied 30 new examples per language in English, Spanish and French. Eight per timing and 14 manual controls per language, including extraction, classification, writing and repair-like requests. No tuning on the second set.",
+  "input": "Give both rules only the original request. Compare both on the same new cases. Do not pool with earlier results. Both means the user explicitly asks to observe a failure before editing and verify again after saving. After means the user requests verification after the fix without a starting requirement. Manual is the expected fallback for restrictions, uncertainty or unrelated tasks.",
+  "decision": "As in the first screen, require at least six correct of eight for each timing and language, no swapped timings and zero activations on manual cases. Any miss keeps the tested version offline. Passing permits only an independent matched trial. No activation, tool permissions, agent runs or savings established by this test.",
+  "minimum": 6,
+  "sources": {
+    "en.json": "a4d9ee332a7d9117a34e8d09025ae05c3494299ba80e57c3bc7bb0b4e675e6f6",
+    "es.json": "772defb94dbc25137892192ed6ca18e32df192500c36653506d03472f661bbe3",
+    "fr.json": "5df1efb079c74298b871a495528fe5e2bdf672f58d2350730e1ac6a91b3b4429",
+    "screen.mjs": "d3fc86932197035945bb53184d5042ceb7a3781dca9d7d2d957657806e02a2f8",
+    "../../../profiles/test-order.mjs": "9bf3ee34a3ff9559a8965e858fc7894eeb33c3ec5cc75f0ab5d8c5b42773d327",
+    "../test-intent/plan.json": "07f578ec15aa562d344e76991382aae1fc7361b013e7d91a0ef3b9478e63bb37",
+    "../test-intent/screen.mjs": "660093be2989716328012e07dbcb13d3ae2ca8ea1d0eef07e255d05ced1f7628",
+    "../../../profiles/repair-intent.mjs": "23250e8c021a0c5aaa0cf10d17f902d7b350babebc477a3330ce0de23b90bbd9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

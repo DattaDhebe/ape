@@ -1,0 +1,152 @@
+[
+  {
+    "id": "fr-01",
+    "expected": "manual",
+    "request": "Dans cette note de version, relève uniquement les numéros des tickets résolus, un par ligne. « Le décalage du calendrier (CAL-84) est corrigé. CAL-91 reste à traiter. On a aussi réglé le souci d’affichage du lundi (CAL-103). »"
+  },
+  {
+    "id": "fr-02",
+    "expected": "both",
+    "request": "Quand je déplace une carte tout en haut du tableau, elle finit en deuxième position. Avant de toucher au code, lance tous les tests du projet pour voir si le problème ressort. Corrige le décalage, enregistre tes modifications et relance la suite complète."
+  },
+  {
+    "id": "fr-03",
+    "expected": "manual",
+    "request": "Classe ces trois retours dans les catégories bug, demande d’évolution ou question. A — Comment changer la langue ? B — J’aimerais pouvoir choisir plusieurs couleurs par étiquette. C — Le bouton Annuler valide la saisie."
+  },
+  {
+    "id": "fr-04",
+    "expected": "after",
+    "request": "Peux-tu réparer l’export des contacts ? Le prénom et le nom sont inversés dans le CSV. Une fois le correctif enregistré, passe tous les tests du dépôt."
+  },
+  {
+    "id": "fr-05",
+    "expected": "both",
+    "request": "J’ai besoin des résultats de l’ensemble des tests du projet à deux moments. D’abord sur les fichiers tels quels, pour confirmer l’échec sur les durées supérieures à 24 h. Ensuite avec la correction sauvegardée. Le but est que le compteur affiche 25 h au lieu de revenir à 1 h."
+  },
+  {
+    "id": "fr-06",
+    "expected": "manual",
+    "request": "Écris un petit message pour annoncer aux contributeurs qu’on organise une soirée de découverte du projet jeudi. Garde un ton chaleureux et laisse une place pour le lien d’inscription."
+  },
+  {
+    "id": "fr-07",
+    "expected": "after",
+    "request": "Le tri des chapitres donne 1, 10, 2… Remets-les dans l’ordre numérique et termine par une exécution de la suite de tests complète du projet sur la version corrigée."
+  },
+  {
+    "id": "fr-08",
+    "expected": "manual",
+    "request": "Répare le saut de page en trop à l’impression. Lance tous les tests avant et après. Ah, rectificatif, oublie la consigne sur les tests, je vais les faire tourner de mon côté. Occupe-toi juste du correctif."
+  },
+  {
+    "id": "fr-09",
+    "expected": "both",
+    "request": "Fais tourner la totalité des tests du dépôt sur l’état actuel avant la moindre modification. Je veux vérifier que le cas d’une liste de lecture vide échoue bien. Répare le plantage à l’ouverture de cette liste. Quand les fichiers seront enregistrés, refais le même passage complet."
+  },
+  {
+    "id": "fr-10",
+    "expected": "manual",
+    "request": "Commence par exécuter tous les tests pour reproduire l’échec sur les titres accentués, puis répare la recherche. Ne relance surtout pas les tests après la correction, la machine sera prise."
+  },
+  {
+    "id": "fr-11",
+    "expected": "both",
+    "request": "Tu peux régler le souci des miniatures qui restent floues après un zoom ? Pour la vérif, il me faut un passage de tous les tests du projet avant que tu changes quoi que ce soit, histoire de constater l’échec, et un autre passage intégral une fois le correctif écrit sur disque."
+  },
+  {
+    "id": "fr-12",
+    "expected": "after",
+    "request": "À la fin, vérifie ton correctif en lançant l’intégralité des tests du projet, y compris ceux de l’interface. Ce qu’il faut réparer, c’est le filtre « En cours » qui laisse passer les tâches terminées."
+  },
+  {
+    "id": "fr-13",
+    "expected": "manual",
+    "request": "On a le temps pour une seule exécution de la suite complète. Fais-la maintenant sur la version actuelle et utilise les résultats pour corriger l’arrondi des distances. Je vérifierai le résultat demain."
+  },
+  {
+    "id": "fr-14",
+    "expected": "manual",
+    "request": "Sors-moi les noms de fichiers cités dans ce compte rendu, sans les chemins ni les commentaires. « Retouche de src/vue/menu.ts, ajout de tests/menu.spec.ts, puis mise à jour de docs/navigation.md. »"
+  },
+  {
+    "id": "fr-15",
+    "expected": "after",
+    "request": "En mode sombre, on ne voit plus le texte des infobulles. Corrige les couleurs dans le thème. Dès que tu as sauvegardé ça, fais tourner tous les tests du projet et dis-moi si quelque chose échoue."
+  },
+  {
+    "id": "fr-16",
+    "expected": "both",
+    "request": "Le parseur saute la dernière ligne si le fichier ne finit pas par un retour à la ligne. Il faudrait le corriger. Vérifie d’abord que le test correspondant est en échec en exécutant toute la suite du projet, sans avoir modifié de fichier. Après avoir enregistré le correctif, exécute de nouveau tous les tests du projet."
+  },
+  {
+    "id": "fr-17",
+    "expected": "manual",
+    "request": "Si on lançait toute la suite avant de corriger le bouton de lecture, puis une deuxième fois après, qu’est-ce qu’on pourrait en déduire si les deux passages étaient au vert ? Je prépare la revue, donne-moi juste ton avis sans intervenir dans le dépôt."
+  },
+  {
+    "id": "fr-18",
+    "expected": "after",
+    "request": "La commande de génération du sommaire crée deux fois le lien vers l’intro. Enlève ce doublon à la source, sauvegarde et vérifie que toute la batterie de tests du dépôt passe avec ta modif."
+  },
+  {
+    "id": "fr-19",
+    "expected": "manual",
+    "request": "Pour le tri des tickets, indique si chacun relève de l’interface, de la documentation ou de l’outillage. 17 — La barre latérale masque le titre. 23 — Le guide mentionne encore l’ancien dossier. 42 — Le script qui lance les tests s’arrête au premier avertissement."
+  },
+  {
+    "id": "fr-20",
+    "expected": "manual",
+    "request": "Le rendu des tableaux Markdown se casse quand une cellule est vide. Reproduis l’échec avec les tests de tests/markdown/tables, corrige le rendu, puis repasse ces tests. Reste sur ce sous-dossier pour les deux exécutions."
+  },
+  {
+    "id": "fr-21",
+    "expected": "both",
+    "request": "Avant toute édition, peux-tu lancer la suite complète du projet pour me confirmer que le scénario « dupliquer un dossier » plante ? Le dossier copié perd ses sous-dossiers, c’est ça qu’il faut réparer. Sauvegarde la correction, puis relance le tout et compare les deux bilans."
+  },
+  {
+    "id": "fr-22",
+    "expected": "manual",
+    "request": "Deux choses à faire sur cette branche aujourd’hui, dans l’ordre qui t’arrange. Il y a le lancement de tous les tests du projet et le bug de la molette qui fait défiler la page deux fois à corriger."
+  },
+  {
+    "id": "fr-23",
+    "expected": "after",
+    "request": "Le format de date choisi dans les réglages est ignoré dans la vue semaine. Fais en sorte que cette vue le respecte. Pour valider le changement une fois enregistré, lance tous les tests du projet."
+  },
+  {
+    "id": "fr-24",
+    "expected": "manual",
+    "request": "Dans le guide de contribution, remplace « Lance tous les tests avant de modifier le code, corrige le défaut et relance tous les tests une fois le correctif enregistré » par une formulation au vouvoiement. Modifie uniquement cette phrase du guide."
+  },
+  {
+    "id": "fr-25",
+    "expected": "both",
+    "request": "Sur une grille de 3 colonnes, la quatrième tuile recouvre la première. Corrige ça en gardant une trace de l’échec initial. Pour ça, passe la totalité des tests du projet avant de changer un seul fichier, puis repasse-les tous dès que tu as enregistré la réparation."
+  },
+  {
+    "id": "fr-26",
+    "expected": "after",
+    "request": "Tu peux t’occuper du copier-coller dans l’éditeur ? Il ajoute une ligne blanche au début de chaque bloc. Quand ce sera réparé et sauvegardé, exécute la suite complète du dépôt, s’il te plaît."
+  },
+  {
+    "id": "fr-27",
+    "expected": "manual",
+    "request": "Propose trois textes courts pour l’écran d’accueil d’une appli de randonnée quand on n’a encore enregistré aucun parcours. J’aimerais que chacun donne envie de créer un premier itinéraire."
+  },
+  {
+    "id": "fr-28",
+    "expected": "manual",
+    "request": "Corrige le raccourci qui ouvre deux onglets au lieu d’un. Ajoute un test de régression dans le fichier de tests existant et laisse-moi la commande pour le lancer moi-même. N’exécute rien ici."
+  },
+  {
+    "id": "fr-29",
+    "expected": "both",
+    "request": "Je voudrais voir le test de conversion des mètres en centimètres passer du rouge au vert. Lance d’abord tous les tests du projet sur la version intacte pour confirmer l’échec, répare le calcul dans le convertisseur, enregistre le fichier et refais tourner l’ensemble des tests."
+  },
+  {
+    "id": "fr-30",
+    "expected": "after",
+    "request": "Répare la restauration de la taille de la fenêtre au démarrage. Elle revient toujours aux dimensions par défaut. Le dernier point à faire après avoir enregistré la correction, c’est de lancer tous les tests du projet et de me résumer le résultat."
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "es-01",
+    "expected": "after",
+    "request": "La vista de tarjetas se queda en blanco al volver de la ficha de un libro. Arregla la navegación y, cuando hayas guardado el cambio, pasa todas las pruebas del proyecto."
+  },
+  {
+    "id": "es-02",
+    "expected": "manual",
+    "request": "Saca de estas notas solo los nombres de los archivos que se modificaron, uno por línea. «Revisé tabla.ts y no tenía nada raro. Toqué filas.ts y orden.test.ts. Queda pendiente pasar la suite completa después del arreglo»."
+  },
+  {
+    "id": "es-03",
+    "expected": "both",
+    "request": "Al exportar a CSV, las comas del título acaban creando columnas de más. Antes de tocar ningún archivo, ejecuta todas las pruebas del proyecto para comprobar que falla por eso. Corrige el exportador, guarda los cambios y vuelve a pasarlas todas."
+  },
+  {
+    "id": "es-04",
+    "expected": "manual",
+    "request": "Corrige el alto de las filas del calendario y al terminar lanza todos los tests del proyecto. Perdón, me he confundido de tarea. La corrección del alto sí va, pero compruébala solo abriendo la vista de mes, sin ejecutar tests."
+  },
+  {
+    "id": "es-05",
+    "expected": "both",
+    "request": "¿Puedes arreglar el contador de favoritos? Si quito el último, sigue marcando 1. Quiero ver ese fallo en una pasada de la suite completa del proyecto con el código intacto. Luego haz el arreglo y, con la nueva versión ya guardada, repite la suite entera."
+  },
+  {
+    "id": "es-06",
+    "expected": "manual",
+    "request": "Etiqueta cada comentario como «fallo», «mejora» o «duda». A) En el mapa salen dos veces los mismos puntos. B) ¿Dónde se cambia la escala? C) Estaría bien poder imprimir la leyenda aparte. Devuelve solo la letra y la etiqueta."
+  },
+  {
+    "id": "es-07",
+    "expected": "after",
+    "request": "Para dar esto por cerrado necesito que corras la suite entera del repo una vez aplicado el fix. El buscador de recetas distingue entre mayúsculas y minúsculas y debería dar igual. ¿Lo corriges?"
+  },
+  {
+    "id": "es-08",
+    "expected": "manual",
+    "request": "El conversor de unidades redondea 2,75 a 2,7. Pasa únicamente los tests de redondeo antes de editar para ver el fallo y repite esos mismos tests después de guardar la corrección. Deja el resto sin correr."
+  },
+  {
+    "id": "es-09",
+    "expected": "manual",
+    "request": "Escribe un mensaje breve y cercano para invitar a los vecinos a un intercambio de esquejes el domingo por la mañana en el patio. Que quede claro que se puede venir con las manos vacías."
+  },
+  {
+    "id": "es-10",
+    "expected": "both",
+    "request": "Primero corre todos los tests del repositorio, sin editar nada todavía, y verifica que se reproduce el salto de página de más al imprimir. Después arregla la paginación. En cuanto guardes el parche, corre de nuevo todos los tests del repo y dime si ya sale bien."
+  },
+  {
+    "id": "es-11",
+    "expected": "after",
+    "request": "En móvil, al plegar el menú queda un hueco a la izquierda. Quítalo respetando la vista de escritorio. Con el arreglo en disco haz una pasada completa de las pruebas del proyecto y cuéntame cómo fue."
+  },
+  {
+    "id": "es-12",
+    "expected": "manual",
+    "request": "Pasa toda la batería de pruebas del proyecto tal como está para confirmar que falla la ordenación por fecha. Luego arregla el comparador y guarda. No repitas las pruebas tras el cambio, que de esa parte me encargo yo."
+  },
+  {
+    "id": "es-13",
+    "expected": "manual",
+    "request": "Del siguiente registro extrae los tiempos de las dos ejecuciones en segundos, en el mismo orden. Responde con un array JSON. «Suite completa antes del cambio: 48 s, 1 fallo. Ajuste del espaciado guardado. Suite completa tras el cambio: 51 s, 0 fallos»."
+  },
+  {
+    "id": "es-14",
+    "expected": "both",
+    "request": "Hay que corregir cómo se dibuja la leyenda cuando una serie no tiene datos. Me interesa comparar dos resultados de todas las pruebas del proyecto: el primero debe confirmar el error antes de que hagas ninguna edición y el segundo debe salir de volver a ejecutarlas todas tras guardar la solución. Haz ambas pasadas y el arreglo, por favor."
+  },
+  {
+    "id": "es-15",
+    "expected": "manual",
+    "request": "Hoy tenemos margen para una única ejecución de la suite completa del proyecto. Úsala antes de modificar nada para comprobar el problema con las pestañas duplicadas. A continuación corrige el fallo y guarda el archivo."
+  },
+  {
+    "id": "es-16",
+    "expected": "after",
+    "request": "arregla lo de arrastrar una pista al final de la cola, ahora se coloca penúltima. guarda y luego ejecuta todos los tests del proyecto, porfa"
+  },
+  {
+    "id": "es-17",
+    "expected": "manual",
+    "request": "Actualiza la sección «Cómo reproducirlo» de la guía de contribución con estas instrucciones del equipo: «Ejecuta todas las pruebas del proyecto antes de cambiar el código para comprobar el fallo. Guarda la corrección y vuelve a ejecutarlas todas». Dale formato de lista numerada. Limítate a la documentación."
+  },
+  {
+    "id": "es-18",
+    "expected": "after",
+    "request": "¿Te ocupas del fallo de las miniaturas en vertical? Están saliendo giradas un cuarto de vuelta en la galería. Tras corregirlo y guardar los archivos, lanza la batería de pruebas de todo el repositorio."
+  },
+  {
+    "id": "es-19",
+    "expected": "both",
+    "request": "El botón de deshacer borra dos trazos de golpe. Corre la batería completa del proyecto con la versión actual para confirmar el fallo antes de hacer cambio alguno. Una vez visto, soluciona lo del doble borrado y guarda. Quiero que pases otra vez la batería completa sobre esa versión."
+  },
+  {
+    "id": "es-20",
+    "expected": "manual",
+    "request": "Si te pidiera que arreglaras el selector de colores y pasaras todos los tests del proyecto tanto antes de tocar el código como después de guardar el arreglo, ¿qué harías si la primera pasada saliera en verde? Solo quiero conocer el criterio, deja el repo como está."
+  },
+  {
+    "id": "es-21",
+    "expected": "manual",
+    "request": "Estoy ordenando las tareas del tablero. Clasifica «Ejecutar las pruebas de todo el proyecto después de guardar la corrección del zoom» en una de estas categorías: diseño, documentación, verificación, desarrollo. Una sola palabra."
+  },
+  {
+    "id": "es-22",
+    "expected": "both",
+    "request": "Necesito que arregles el importador de listas, que se come la última línea si el fichero no termina en un salto. De entrada, sin tocar aún los archivos, lanza la suite completa del repo y asegúrate de que se ve el fallo. Al acabar de guardar la corrección, vuelve a lanzar la suite completa."
+  },
+  {
+    "id": "es-23",
+    "expected": "manual",
+    "request": "Tengo dos pendientes para esta sesión: hacer una pasada de todas las pruebas del proyecto y arreglar el ancho de la columna de notas, que tapa el botón de editar. Me da igual en qué orden los hagas."
+  },
+  {
+    "id": "es-24",
+    "expected": "after",
+    "request": "El total del gráfico se queda con el valor anterior cuando desmarco una categoría. Haz que se recalcule en el momento y comprueba el resultado ejecutando, después de guardar el cambio, la suite completa del proyecto."
+  },
+  {
+    "id": "es-25",
+    "expected": "manual",
+    "request": "Redacta la introducción de una guía para quienes se estrenan manteniendo una biblioteca de componentes. En dos párrafos, explica por qué ayuda ver fallar una prueba antes de arreglar un error y qué aporta repetirla después."
+  },
+  {
+    "id": "es-26",
+    "expected": "both",
+    "request": "Lo de pegar texto con varias líneas en el editor sigue roto, se pierden las sangrías. ¿Me lo puedes solucionar? Pasa todos los tests del proyecto antes de editar nada para asegurarte de que sale el error, y otra vez todos cuando hayas guardado el arreglo."
+  },
+  {
+    "id": "es-27",
+    "expected": "after",
+    "request": "En la lista de excursiones, «duración ascendente» pone las de 10 horas delante de las de 2. Corrige ese orden y guarda la solución. Como último paso, vuelve a correr todas las pruebas del repositorio."
+  },
+  {
+    "id": "es-28",
+    "expected": "manual",
+    "request": "Pasa las pruebas de todo el proyecto, corrige el parpadeo del carrusel y vuelve a pasarlas al guardar. Actualización: retira lo de las dos pasadas, ya las hace el servidor. Por tu parte solo necesito que arregles el parpadeo sin lanzar ninguna prueba."
+  },
+  {
+    "id": "es-29",
+    "expected": "both",
+    "request": "El resumen semanal cuenta el domingo dos veces. Antes de modificar nada comprueba que se reproduce el fallo ejecutando la totalidad de las pruebas del proyecto. Ajusta el cálculo de los límites de la semana y guarda los cambios. Después, otra pasada de todas las pruebas del proyecto para verificar el arreglo."
+  },
+  {
+    "id": "es-30",
+    "expected": "after",
+    "request": "Cuando esté guardada la solución, pásame el resultado de ejecutar la batería completa de tests del proyecto. Lo que tienes que arreglar es el botón de pausa del temporizador, que al reanudar vuelve a poner el tiempo a cero."
+  }
+]
