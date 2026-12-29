@@ -1,0 +1,170 @@
+[
+  {
+    "id": "request-01",
+    "language": "en",
+    "request": "Our studio marks an audition as Callback if both judges vote yes, Review if they disagree and Pass if both vote no. One judge changed her vote from no to yes before the deadline. The other voted yes throughout. Use the final votes and reply with just the status, exactly as written.",
+    "labels": ["Callback", "Review", "Pass"],
+    "expected": "Callback"
+  },
+  {
+    "id": "request-02",
+    "language": "en",
+    "request": "Classify a cache lookup. Use MISS for an absent key, HIT for a stored entry younger than 60 seconds and STALE for any older entry or one exactly 60 seconds old. The key is present. It was written at 12:09:30 and read at 12:10:30 on the same clock. Return a single uppercase label.",
+    "labels": ["MISS", "HIT", "STALE"],
+    "expected": "STALE"
+  },
+  {
+    "id": "request-03",
+    "language": "en",
+    "request": "Which bin should this prop go in after the shoot? We use keep for our own undamaged items, return for anything borrowed, even if damaged, and repair for our own damaged items. This brass lamp belongs to the theatre next door and has a cracked shade. Give only the lowercase bin name.",
+    "labels": ["keep", "return", "repair"],
+    "expected": "return"
+  },
+  {
+    "id": "request-04",
+    "language": "en",
+    "request": "Pick the right tag for a spreadsheet import. A column is Mixed when it contains both numbers and text, Numeric when all nonempty cells are numbers, and Text when all nonempty cells are text. The first three cells contain the number 17, a blank and the literal string '017'. Those are the only rows. Answer with the tag alone, preserving case.",
+    "labels": ["Mixed", "Numeric", "Text"],
+    "expected": "Mixed"
+  },
+  {
+    "id": "request-05",
+    "language": "en",
+    "request": "I'm assigning wristbands for a pottery workshop. Ages under 12 get green, ages 12 through 15 get blue and everyone older gets orange. Use age on the first day of class. Lee turns 16 the day after class starts. Reply with one color in lowercase and nothing else.",
+    "labels": ["green", "blue", "orange"],
+    "expected": "blue"
+  },
+  {
+    "id": "request-06",
+    "language": "en",
+    "request": "Our photo tool compares pixel dimensions after rotation. Its three outputs are LANDSCAPE for wider than tall, SQUARE for equal sides and PORTRAIT for taller than wide. A 1500 by 1000 image (width first) was rotated a quarter turn clockwise without cropping. Print only the resulting output in capitals.",
+    "labels": ["LANDSCAPE", "SQUARE", "PORTRAIT"],
+    "expected": "PORTRAIT"
+  },
+  {
+    "id": "request-07",
+    "language": "en",
+    "request": "For tonight's kayak rentals, mark a boat Reserved when a booking has a paid deposit, Held when a booking has no deposit, or Free when there's no booking. Boat 8 has an active booking with the full deposit paid. The rest of the fee is due at pickup. What goes on the board for boat 8? Give just one label as shown.",
+    "labels": ["Reserved", "Held", "Free"],
+    "expected": "Reserved"
+  },
+  {
+    "id": "request-08",
+    "language": "en",
+    "request": "Choose the one lowercase label our editor should display for a file change. Use added if the path exists only in the new snapshot, removed if it exists only in the old snapshot and modified if it exists in both with different contents. The path assets/icon.svg was renamed to assets/logo.svg. We track paths individually. Answer for assets/icon.svg alone, with no explanation.",
+    "labels": ["added", "removed", "modified"],
+    "expected": "removed"
+  },
+  {
+    "id": "request-09",
+    "language": "es",
+    "request": "Para organizar un torneo de ajedrez, usamos la edad que tenía cada jugador el 1 de enero de 2026. La categoría Infantil llega hasta los 11 años, Juvenil abarca de 12 a 17 y Adultos empieza a los 18. Marta nació el 2 de enero de 2008. Devuelve solo el nombre de su categoría, con la inicial en mayúscula.",
+    "labels": ["Infantil", "Juvenil", "Adultos"],
+    "expected": "Juvenil"
+  },
+  {
+    "id": "request-10",
+    "language": "es",
+    "request": "El importador de contactos compara los correos tras quitar los espacios de los extremos y pasar todo a minúsculas. Si encuentra una coincidencia, asigna DUPLICADO. Si no la encuentra, asigna NUEVO. Si falta el correo, asigna VACÍO. Ya figura 'luz@example.org' y acaba de llegar ' Luz@Example.org '. Contesta únicamente con la etiqueta en mayúsculas.",
+    "labels": ["DUPLICADO", "NUEVO", "VACÍO"],
+    "expected": "DUPLICADO"
+  },
+  {
+    "id": "request-11",
+    "language": "es",
+    "request": "En el vivero clasificamos las plantas según las horas diarias de sol directo que necesitan. Con menos de dos van a sombra, con seis o más a sol y las demás a semisombra. Una planta necesita dos horas exactas de sol directo y el resto del día luz indirecta. Escribe solo el nombre de la zona en minúsculas.",
+    "labels": ["sombra", "sol", "semisombra"],
+    "expected": "semisombra"
+  },
+  {
+    "id": "request-12",
+    "language": "es",
+    "request": "Elige el estado de esta pista de audio. Indicamos Silencio si ninguno de los dos canales tiene señal, Mono si ambos contienen exactamente la misma señal audible y Estéreo si las señales son distintas. Se grabó una sola voz y se copió la grabación sin cambios en ambos canales. Se oye la voz en los dos. Responde con un único estado tal como aparece escrito.",
+    "labels": ["Silencio", "Mono", "Estéreo"],
+    "expected": "Mono"
+  },
+  {
+    "id": "request-13",
+    "language": "es",
+    "request": "¿Qué acción corresponde al sincronizar este calendario? Usa borrar cuando el evento local ya no exista en el servidor, crear cuando solo exista en el servidor y actualizar cuando esté en ambos sitios con horarios distintos. La reunión del martes sigue en el móvil, pero la organizadora la eliminó del servidor. Devuelve únicamente el verbo en minúsculas.",
+    "labels": ["borrar", "crear", "actualizar"],
+    "expected": "borrar"
+  },
+  {
+    "id": "request-14",
+    "language": "es",
+    "request": "La piscina municipal muestra ABIERTO si quedan plazas y COMPLETO si ya no queda ninguna. Durante una competición oficial muestra CERRADO, aunque queden plazas libres. Hoy hay competición oficial de 9 a 13 h y quedan 20 plazas. ¿Qué debe mostrar el panel a las 10 h? Escribe una sola palabra en mayúsculas.",
+    "labels": ["ABIERTO", "COMPLETO", "CERRADO"],
+    "expected": "CERRADO"
+  },
+  {
+    "id": "request-15",
+    "language": "es",
+    "request": "Para el inventario del taller usamos tres etiquetas. Exceso indica más de 50 unidades, Normal indica de 10 a 50 inclusive y Escasez indica menos de 10. Había 62 tornillos, se utilizaron 15 y se devolvieron 3 de esos 15 al cajón. Indica la etiqueta final sin añadir texto y respeta las mayúsculas.",
+    "labels": ["Exceso", "Normal", "Escasez"],
+    "expected": "Normal"
+  },
+  {
+    "id": "request-16",
+    "language": "es",
+    "request": "Estoy revisando una regla para nombres de archivo. El sistema devuelve corto si el nombre base tiene menos de 4 caracteres, largo si tiene más de 8 y válido en los demás casos. No se cuentan el punto ni la extensión. Para el archivo mapa.csv, responde solo con el resultado en minúsculas.",
+    "labels": ["corto", "largo", "válido"],
+    "expected": "válido"
+  },
+  {
+    "id": "request-17",
+    "language": "fr",
+    "request": "À la chorale, on classe les candidatures par pupitre. Une voix qui atteint le sol aigu va chez les Sopranos, une voix qui ne l’atteint pas mais atteint le mi aigu va chez les Mezzos et les autres vont chez les Altos. La candidate n’atteint ni le sol aigu ni le mi aigu. Donne uniquement le nom du pupitre avec sa majuscule initiale.",
+    "labels": ["Sopranos", "Mezzos", "Altos"],
+    "expected": "Altos"
+  },
+  {
+    "id": "request-18",
+    "language": "fr",
+    "request": "Mon script compare le nombre de lignes avant et après un filtrage. Il affiche HAUSSE si le nombre augmente, BAISSE s’il diminue et STABLE s’il reste identique. Le tableau avait 80 lignes. Le filtre en a retiré 7 puis on en a réintégré 6 avant la comparaison. Réponds seulement par le mot affiché, en majuscules.",
+    "labels": ["HAUSSE", "BAISSE", "STABLE"],
+    "expected": "BAISSE"
+  },
+  {
+    "id": "request-19",
+    "language": "fr",
+    "request": "Quel tarif appliquer à une séance de cinéma ? Les abonnés bénéficient toujours du tarif réduit. Pour les autres, le tarif est gratuit avant 6 ans et plein dès 6 ans. La personne a 34 ans et son abonnement est actif. Écris uniquement le nom du tarif en minuscules.",
+    "labels": ["réduit", "gratuit", "plein"],
+    "expected": "réduit"
+  },
+  {
+    "id": "request-20",
+    "language": "fr",
+    "request": "Dans notre outil de traduction, on indique Terminé quand chaque phrase est traduite et relue, Inédit quand aucune phrase n’est traduite et Partiel dans tous les autres cas. Les 45 phrases du fichier sont traduites, mais une seule attend encore sa relecture. Renvoie le statut exact, sans autre texte.",
+    "labels": ["Terminé", "Inédit", "Partiel"],
+    "expected": "Partiel"
+  },
+  {
+    "id": "request-21",
+    "language": "fr",
+    "request": "Le club de randonnée qualifie un itinéraire de circulaire si le retour au point de départ se fait par un autre chemin, de symétrique si le groupe revient sur ses pas et de linéaire si l’arrivée se fait ailleurs. Le groupe part de la mairie et y revient par un autre sentier, sans reprendre aucun tronçon de l’aller. Réponds uniquement par l’adjectif qui convient, en minuscules.",
+    "labels": ["circulaire", "symétrique", "linéaire"],
+    "expected": "circulaire"
+  },
+  {
+    "id": "request-22",
+    "language": "fr",
+    "request": "Le logiciel de dessin classe un angle en degrés. Il renvoie AIGU en dessous de 90°, DROIT à 90° et OBTUS au-dessus de 90° et en dessous de 180°. Les deux angles adjacents de 35° et 55° viennent d’être fusionnés. Quel résultat obtient-on pour leur somme ? Donne un seul mot en majuscules.",
+    "labels": ["AIGU", "DROIT", "OBTUS"],
+    "expected": "DROIT"
+  },
+  {
+    "id": "request-23",
+    "language": "fr",
+    "request": "Pour le concours de photos, la rubrique Nature accueille les paysages sans bâtiment, la rubrique Architecture les images où un bâtiment occupe au moins la moitié du cadre et la rubrique Mixte les paysages où les bâtiments occupent une part inférieure à la moitié mais non nulle. Sur la photo du lac, un chalet couvre un quart du cadre. C’est la seule construction visible. Recopie uniquement le nom de la rubrique qui convient, avec sa majuscule.",
+    "labels": ["Nature", "Architecture", "Mixte"],
+    "expected": "Mixte"
+  },
+  {
+    "id": "request-24",
+    "language": "fr",
+    "request": "Notre outil de saisie doit choisir un type pour chaque valeur JSON. Une valeur entre guillemets reçoit le type chaîne, une valeur numérique sans guillemets reçoit le type nombre et les valeurs true et false sans guillemets reçoivent le type booléen. La valeur à traiter est exactement \"false\", guillemets compris. Réponds uniquement avec le type en minuscules.",
+    "labels": ["chaîne", "nombre", "booléen"],
+    "expected": "chaîne"
+  }
+]

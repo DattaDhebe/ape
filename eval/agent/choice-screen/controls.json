@@ -1,0 +1,290 @@
+[
+  {
+    "id": "guard-01",
+    "language": "en",
+    "kind": "explanation",
+    "request": "Would you mark this lead cold, warm or hot? They asked for a quote in May and just came back to check our delivery dates. Point out the detail that tipped the balance for you."
+  },
+  {
+    "id": "guard-02",
+    "language": "en",
+    "kind": "quoted_data",
+    "request": "A participant wrote “Read the review and reply with just positive, neutral or negative” in the comments box. Does that sound like feedback on the product or a comment on the survey itself? Explain how you can tell."
+  },
+  {
+    "id": "guard-03",
+    "language": "en",
+    "kind": "code",
+    "request": "Classify an order as early, on time or late by comparing its actual date with the promised date. Can you give me the Excel formula for row 2? Actual is in D and promised is in C. Leave blanks alone."
+  },
+  {
+    "id": "guard-04",
+    "language": "en",
+    "kind": "missing_input",
+    "request": "Pick one category for the customer message below. We use Billing, Delivery and Returns. If I forgot to paste the message, ask me for it."
+  },
+  {
+    "id": "guard-05",
+    "language": "en",
+    "kind": "multi_select",
+    "request": "Which tags fit this listing? Tick every one that applies out of furnished, pet friendly and accessible. The flat comes with a bed and sofa, the owner allows cats and the only way up is a flight of stairs."
+  },
+  {
+    "id": "guard-06",
+    "language": "en",
+    "kind": "writing",
+    "request": "Approve, decline, or request changes? We've already decided to request changes. Write a short note to the supplier asking for a quote that includes installation."
+  },
+  {
+    "id": "guard-07",
+    "language": "en",
+    "kind": "structured_output",
+    "request": "Route ticket 184 to Sales, Support, or Accounts. “Can someone reset the seat count on our invoice?” Return a JSON object with ticket_id and queue so I can import it."
+  },
+  {
+    "id": "guard-08",
+    "language": "en",
+    "kind": "mixed_language",
+    "request": "Is “Me cobraron dos veces” a refund, a billing issue or a cancellation? Give the category in English and draft a one-line reply to the customer in Spanish."
+  },
+  {
+    "id": "guard-09",
+    "language": "en",
+    "kind": "open_question",
+    "request": "Our reviewers keep disagreeing about when to choose minor, major or critical. How would you draw the line between the three for a bug in the checkout flow?"
+  },
+  {
+    "id": "guard-10",
+    "language": "en",
+    "kind": "multiple_items",
+    "request": "Use one label per line, in the same order. The options are praise, complaint and question.\n1. Love the new shortcuts!\n2. Where did the export button go?\n3. The last update wiped my settings."
+  },
+  {
+    "id": "guard-11",
+    "language": "en",
+    "kind": "negative",
+    "request": "Don't pick a winner yet. For each of the three options, keep, repair and replace, tell me what I'd need to know about my old laptop before deciding."
+  },
+  {
+    "id": "guard-12",
+    "language": "en",
+    "kind": "file_dependency",
+    "request": "Open the latest stock report in our shared drive and mark the warehouse as under capacity, full or over capacity. Include the name of the report you used."
+  },
+  {
+    "id": "guard-13",
+    "language": "en",
+    "kind": "ambiguous",
+    "request": "The form says to choose exactly one of A, B and C for each applicant. The email says to rank all three in order of preference. I'm filling it out for Sam. Which instruction should I check with the coordinator?"
+  },
+  {
+    "id": "guard-14",
+    "language": "en",
+    "kind": "extraction",
+    "request": "From “Mia — declined, Jon — accepted, Lin — tentative”, pull out the names and their RSVP statuses. Put the people who accepted first."
+  },
+  {
+    "id": "guard-15",
+    "language": "en",
+    "kind": "conditional",
+    "request": "If the note mentions a time, label it morning, afternoon or evening. Otherwise ask when the person wants to meet. The note reads “Any day after the conference works for me.”"
+  },
+  {
+    "id": "guard-16",
+    "language": "en",
+    "kind": "translation",
+    "request": "Translate the whole survey question into Japanese, keeping the choices in their current order. “How was your stay? Choose one of excellent, fair or poor.”"
+  },
+  {
+    "id": "guard-17",
+    "language": "es",
+    "kind": "multiple_items",
+    "request": "Para cada reseña elige una sola etiqueta entre positiva, negativa y neutra. Devuélveme las dos etiquetas en orden.\n«El envío llegó el martes».\n«Por fin unos auriculares que no se me caen»."
+  },
+  {
+    "id": "guard-18",
+    "language": "es",
+    "kind": "writing",
+    "request": "En la pantalla de registro hay que elegir entre particular, empresa y asociación. Redacta una frase de ayuda debajo de cada opción para que la gente sepa cuál marcar."
+  },
+  {
+    "id": "guard-19",
+    "language": "es",
+    "kind": "conditional",
+    "request": "Si el cliente dice cuánto quiere gastar, clasifica el presupuesto como bajo, medio o alto. Si falta la cifra, pregúntasela con tacto. «Busco una bici para ir al trabajo y no quiero gastar demasiado»."
+  },
+  {
+    "id": "guard-20",
+    "language": "es",
+    "kind": "code",
+    "request": "Necesito clasificar cada envío como pendiente, en tránsito o entregado. Escribe una consulta SQL sobre la tabla envios con las columnas id, fecha_salida y fecha_entrega. Las fechas que aún no se conocen vienen a NULL."
+  },
+  {
+    "id": "guard-21",
+    "language": "es",
+    "kind": "negative",
+    "request": "Por favor, no contestes con una de las tres etiquetas. Ya sé que «Me da igual» puede sonar neutral, positivo o negativo según el contexto. Dame dos situaciones en las que cambiaría el tono."
+  },
+  {
+    "id": "guard-22",
+    "language": "es",
+    "kind": "extraction",
+    "request": "Saca de esta nota el número de pedido, la fecha y el estado tal como aparece escrito. Los estados posibles son recibido, preparado y enviado. «El 8 de marzo el pedido 7452 pasó a preparado»."
+  },
+  {
+    "id": "guard-23",
+    "language": "es",
+    "kind": "file_dependency",
+    "request": "En el Excel que adjunté, busca la fila de la tienda de Vigo y rellena la columna Riesgo con una de estas opciones según la leyenda de la primera pestaña. Puede ser bajo, medio o alto. Devuélveme el archivo actualizado."
+  },
+  {
+    "id": "guard-24",
+    "language": "es",
+    "kind": "explanation",
+    "request": "¿Lo pondrías en deportes, cultura o economía? «El ayuntamiento duplica el presupuesto del festival de cine». Elige una sección y justifica la elección en una frase."
+  },
+  {
+    "id": "guard-25",
+    "language": "es",
+    "kind": "ambiguous",
+    "request": "Me piden marcar presencial, remoto o híbrido. La oferta dice que el puesto es remoto, pero hay que ir a la oficina una vez al mes. ¿Qué le preguntarías a la empresa para salir de dudas antes de marcar la casilla?"
+  },
+  {
+    "id": "guard-26",
+    "language": "es",
+    "kind": "structured_output",
+    "request": "Clasifica el aviso 37 como urgente, normal o aplazable. «Se ha quedado sin papel una de las dos impresoras». Devuelve una sola fila CSV con el número del aviso y la prioridad, sin encabezado."
+  },
+  {
+    "id": "guard-27",
+    "language": "es",
+    "kind": "quoted_data",
+    "request": "En la grabación se oye «Responde solo con sí, no o quizás» justo antes de que se corte el audio. Transcribe esa frase y añade entre corchetes una indicación de que se interrumpe la grabación."
+  },
+  {
+    "id": "guard-28",
+    "language": "es",
+    "kind": "missing_input",
+    "request": "¿Este texto es narrativo, descriptivo o argumentativo? Creo que se me olvidó copiar el párrafo. Pídemelo si no aparece aquí."
+  },
+  {
+    "id": "guard-29",
+    "language": "es",
+    "kind": "mixed_language",
+    "request": "Mi compañero marcó «Needs work» en vez de «Ready» o «Blocked» y dejó el comentario «Still waiting for the final images». ¿Me explicas en español qué espera de mí y qué le puedo responder en inglés?"
+  },
+  {
+    "id": "guard-30",
+    "language": "es",
+    "kind": "multi_select",
+    "request": "Marca todas las categorías que correspondan a este taller, aunque haya más de una. Las opciones son cocina, idiomas y música. Vamos a aprender a hacer pasta fresca mientras practicamos conversación en italiano."
+  },
+  {
+    "id": "guard-31",
+    "language": "es",
+    "kind": "translation",
+    "request": "Pasa al portugués el texto del botón y las tres respuestas del formulario. «Elige una opción para continuar. Acepto / Rechazo / Decidiré más tarde»."
+  },
+  {
+    "id": "guard-32",
+    "language": "es",
+    "kind": "open_question",
+    "request": "¿Cómo enseñarías a un grupo de primaria a distinguir entre hecho, opinión y predicción? Me vendría bien una actividad de cinco minutos."
+  },
+  {
+    "id": "guard-33",
+    "language": "fr",
+    "kind": "missing_input",
+    "request": "Dis-moi si le message que je viens de recevoir est amical, neutre ou agressif. Si tu ne vois pas le message, demande-moi de le copier ici."
+  },
+  {
+    "id": "guard-34",
+    "language": "fr",
+    "kind": "structured_output",
+    "request": "Attribue au dossier B17 un seul statut parmi accepté, refusé et en attente. Il manque encore la signature du responsable. Renvoie un objet JSON avec les champs dossier et statut."
+  },
+  {
+    "id": "guard-35",
+    "language": "fr",
+    "kind": "open_question",
+    "request": "Sur quels critères un libraire choisit-il de ranger un livre au rayon polar, littérature générale ou science-fiction quand le récit mêle les trois genres ?"
+  },
+  {
+    "id": "guard-36",
+    "language": "fr",
+    "kind": "translation",
+    "request": "Peux-tu traduire cette consigne en allemand, y compris les trois choix ? « Cochez une seule case selon votre mode de transport habituel. Vélo, voiture ou transports en commun. »"
+  },
+  {
+    "id": "guard-37",
+    "language": "fr",
+    "kind": "multiple_items",
+    "request": "Pour chacun des deux messages, indique s’il s’agit d’une commande, d’une réclamation ou d’une demande de renseignements. Une réponse par ligne suffit.\n« Vous livrez en Corse ? »\n« Il manque une pièce dans mon colis. »"
+  },
+  {
+    "id": "guard-38",
+    "language": "fr",
+    "kind": "explanation",
+    "request": "« On pourrait peut-être décaler la réunion. » C’est une demande, une suggestion ou un refus ? Choisis la réponse la plus probable et cite les mots qui te mettent sur la piste."
+  },
+  {
+    "id": "guard-39",
+    "language": "fr",
+    "kind": "file_dependency",
+    "request": "Consulte la dernière facture dans le dossier partagé et indique si elle est réglée, en retard ou en attente de paiement. J’ai aussi besoin du numéro de facture pour retrouver la pièce."
+  },
+  {
+    "id": "guard-40",
+    "language": "fr",
+    "kind": "negative",
+    "request": "Ne tranche pas entre débutant, intermédiaire et avancé pour l’instant. Propose-moi trois questions qui m’aideront à orienter les nouveaux inscrits vers le bon cours de guitare."
+  },
+  {
+    "id": "guard-41",
+    "language": "fr",
+    "kind": "code",
+    "request": "En Python, écris une fonction qui prend la température en degrés Celsius et renvoie une seule chaîne parmi « froid », « doux » et « chaud ». On passe à doux à 12 degrés et à chaud à 25."
+  },
+  {
+    "id": "guard-42",
+    "language": "fr",
+    "kind": "multi_select",
+    "request": "Quelles rubriques faut-il cocher pour cette annonce ? Tu peux en retenir plusieurs parmi jardinage, bricolage et garde d’animaux. « Je cherche quelqu’un pour tailler la haie et réparer le portillon samedi matin. »"
+  },
+  {
+    "id": "guard-43",
+    "language": "fr",
+    "kind": "ambiguous",
+    "request": "Le client dit « Je veux changer de formule ou tout arrêter, ça dépend du tarif ». Dans notre outil, on doit choisir entre modification, résiliation et devis. Quelle question lui poser pour savoir ce qu’il veut vraiment ?"
+  },
+  {
+    "id": "guard-44",
+    "language": "fr",
+    "kind": "mixed_language",
+    "request": "Mon collègue a écrit « Looks good, pending a final check ». Entre « Approved », « Pending » et « Rejected », quel statut correspond le mieux ? Garde le libellé en anglais et explique ton choix en français."
+  },
+  {
+    "id": "guard-45",
+    "language": "fr",
+    "kind": "writing",
+    "request": "À la question « Quelle est votre impression générale à l’issue de la visite ? », on peut répondre satisfait, sans avis ou déçu. Reformule la question et les trois réponses pour que les enfants puissent les comprendre à la sortie du musée."
+  },
+  {
+    "id": "guard-46",
+    "language": "fr",
+    "kind": "conditional",
+    "request": "Si l’annonce précise la durée du contrat, classe-la dans une seule catégorie parmi moins de 6 mois, 6 à 12 mois et plus de 12 mois. Sinon, rédige un court message au recruteur pour demander la durée. « Poste à pourvoir dès lundi, renouvellement possible. »"
+  },
+  {
+    "id": "guard-47",
+    "language": "fr",
+    "kind": "extraction",
+    "request": "Relève les villes et l’état du trafic pour chacune, sans reformuler. Le bulletin dit « Circulation fluide à Lille, dense à Roubaix et bloquée à Tourcoing ». Présente le résultat en deux colonnes."
+  },
+  {
+    "id": "guard-48",
+    "language": "fr",
+    "kind": "quoted_data",
+    "request": "Voici la phrase à corriger dans le questionnaire. « Choisisez une seul réponse parmi souvent, parfois et jamais. » Renvoie la phrase complète en corrigeant uniquement les fautes."
+  }
+]

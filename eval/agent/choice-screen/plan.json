@@ -1,0 +1,15 @@
+{
+  "question": "Can a separate selector recognize an explicit single-choice request and avoid unwanted activations?",
+  "scope": "One offline screen of a new panel. Two independent authors produced 24 distinct choice requests and 48 controls. Eight tasks and 16 controls per language in English, Spanish and French. In each case only the request string enters either selector. All cases stay separate from prompt tuning.",
+  "design": "Compare the original output sentence rule and a candidate looking for an explicit single-output instruction plus a list or parallel mapping in the remaining text. Neither selector receives a reference label, metadata, previous messages or project files. No model, CLI, project edits, tokens or price comparison in this screen.",
+  "decision": "Require at least four of eight choice requests in each language and no activation on any control. Any failure keeps the candidate off and cancels inference for this version. Passing would allow a separate matched study with new cases. Recognition does not establish accuracy or savings.",
+  "minimum": 4,
+  "sources": {
+    "requests.json": "3a2f6e65fbe56a38bae66f4ef690faef7c95a8702268bce2e7755809da166d78",
+    "controls.json": "331291b7b68a11addb89145fae83e569276e9d763d86e1ce00891e79695ed9d3",
+    "screen.mjs": "fa34b4a8f92a841df8b865d8c4f3297a04472f801ce71b345a164d078a9fea44",
+    "../../../profiles/choice-request.mjs": "ac67e555feba11d51349d1c5e05da9a34c10984b588cfee8014e3f7e1cca74c7",
+    "../../../profiles/label-hook.mjs": "c85c5fcccf68fb7132e4fab35219083a150a7017c79b65b41cd2a22f520ad5dd",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}
