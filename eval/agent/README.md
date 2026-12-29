@@ -8,7 +8,7 @@
 
 The [first timing rule](test-intent/README.md) missed explicit restrictions in Spanish and French. On a [second set of 90 requests](test-order/README.md), a revised rule recognized 20 of 48 test schedules, up from 12, and left all 42 controls manual. It missed seven of eight requests for both checks in each of Spanish and French. Neither rule qualifies for automatic use.
 
-The [96-session trial](observed-failure/README.md) uses a different signal. In projects that already allow repeated tests, the host checks a saved repair only if the agent saw a test fail before its first write request. The experiment compares this approach with manual checks in Codex and Claude Code.
+The [first trial](observed-failure/README.md) stopped after six Codex attempts. Usage was incomplete and no comparison was possible. A [separate 48-session plan](observed-failure/holdout.json) includes all six untouched projects. In projects that already allow repeated tests, the host checks a saved repair only if the agent saw a test fail before its first write request.
 
 ## Can the agent see the tests without another call?
 

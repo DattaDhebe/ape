@@ -1,0 +1,24 @@
+{
+  "parent": "8dc14b04f308250f97141d4cb7b8122b562a185e5d531060061e2726447f34fa",
+  "ids": [
+    "observed-07",
+    "observed-08",
+    "observed-09",
+    "observed-10",
+    "observed-11",
+    "observed-12"
+  ],
+  "scope": "New independent pilot. Include every project that had no start when the original study stopped. No replacement projects, retries or pooling. The previous six starts are published separately. Every rule in plan.json applies except the scope, schedule size and server startup allowance specified here.",
+  "schedule": "48 new sessions. Two agents, manual or observed, two rounds, six projects per block. Preserve original order within each block. Reverse agent, task and setup order in round two. Two projects per language, three requiring starting failures. Report by agent, round, language and test timing. Match opening inputs across setups for each project, client and round. Never replace an attempted task.",
+  "startup": "Allow the isolated server up to 180 seconds for readiness instead of 30. At most three starts before inference in a segment. A timeout after the segment begins cannot trigger a retry. Keep the identical model, reasoning, tools, project, cache and inference limits. Resume only after completely matched pairs of blocks.",
+  "decision": "Apply the original predeclared decision, including null comparisons with missing charges, direction reversals across price scenarios or rounds and no rollout from one pilot. Report both attempts and spend, including every failed session and every manual fallback.",
+  "sources": {
+    "holdout.mjs": "471a5d5422be11d4ae46f3187351ad989a6e1d12ce177581be6abd62fe925e67",
+    "boot.mjs": "dac68dcd3ae203d6dbf5918a7a4001d9d1452666fe5ce5e8389ee69bac8dc9a0",
+    "report.mjs": "7aba838e96cbab52c8270dd9f5a34436baf055779f1d82eba434a0a7dea6d877",
+    "../combined-checks/report.mjs": "6698a4bc8aa15b15cf2260aea517e26daeca58fe462a7018b1a0882eb9d84c99",
+    "../checked/run.mjs": "49a4dc2e0490556cd15f79b1f30f90a6e0a2f5ef993fbfeb99f76738c3f2d218",
+    "stopped.json": "4374543d2a52c0df4de7fb83246191fa72ac5242e4cb2e8808c5ad772ea76e2e",
+    "stopped.sha256": "44e3e8d07afd3037904194dc9dc1fa5e2b947c1e67829a87017618943479982d"
+  }
+}

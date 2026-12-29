@@ -67,12 +67,18 @@ function trace(t) {
   return { ...score, enabled, shown, grouped:grouped(t).first };
 }
 
-export function verify(study, data) {
-  assert.equal(study.planSha256, frozenPlan);
+export function verify(study, data, scope = 'original') {
+  assert.ok(['original','stopped','holdout'].includes(scope));
+  const holdout = scope === 'holdout';
+  assert.equal(holdout ? study.parent : study.planSha256, frozenPlan);
+  if (holdout) assert.notEqual(study.planSha256, frozenPlan);
   fields(data, 'hash rows');
-  assert.equal(data.hash, frozenPlan);
-  assert.ok(Array.isArray(data.rows) && data.rows.length === 96);
-  const { plan, items, blocks } = study;
+  assert.equal(data.hash, study.planSha256);
+  const size = {original:96,stopped:6,holdout:48}[scope];
+  assert.ok(Array.isArray(data.rows) && data.rows.length === size);
+  const { plan, items } = study;
+  const blocks = scope === 'stopped' ?
+    [{...study.blocks[0],schedule:study.blocks[0].schedule.slice(0,6)}] : study.blocks;
   let cursor = 0;
   const attempts = [];
   for (const { schedule, agent, arm, repeat } of blocks) {
@@ -104,23 +110,31 @@ export function verify(study, data) {
       attempts.push({ ...t, ...trace(t), missing, language: item.language });
     }
   }
+  assert.equal(cursor,size);
+  if (scope === 'stopped') {
+    assert.deepEqual(attempts.map(t => t.status), [...Array(5).fill('complete'),'unmetered']);
+    assert.equal(attempts.at(-1).problem,'tool-json');
+    assert.deepEqual(attempts.map(t => t.calls.length),[5,5,6,5,6,2]);
+  }
   return attempts;
 }
 
-export async function record(study) {
+export async function gradeTrial(study, {agent, arm, repeat}, trial) {
+  const { id, calls, tools = [], answer, status, problem = null } = trial;
+  const item = study.items.find(t => t.id === id);
+  const edited = tools.some(saved) && typeof answer === 'string' && answer !== item.files[item.file];
+  const working = edited && await gradeCode(answer, [...item.publicTests, ...item.extraTests, ...item.tests]);
+  return { id, agent, arm, repeat, status, problem, calls, tools, working };
+}
+
+export async function record(study, ledger = readBlock, scope = 'original') {
   const rows = [];
   for (const block of study.blocks) {
-    const { agent, arm, repeat } = block;
-    const { trials } = await readBlock(study, block);
-    for (const { id, calls, tools = [], answer, status, problem = null } of trials) {
-      const item = study.items.find(t => t.id === id);
-      const edited = tools.some(saved) && typeof answer === 'string' && answer !== item.files[item.file];
-      const working = edited && await gradeCode(answer, [...item.publicTests, ...item.extraTests, ...item.tests]);
-      rows.push({ id, agent, arm, repeat, status, problem, calls, tools, working });
-    }
+    const { trials } = await ledger(study, block);
+    for (const t of trials) rows.push(await gradeTrial(study,block,t));
   }
   const data = { hash: study.planSha256, rows };
-  verify(study, data);
+  verify(study, data, scope);
   return data;
 }
 
@@ -170,29 +184,38 @@ export function report(plan, attempts) {
   return { rows };
 }
 
-export async function published() {
-  const study = await protocol();
-  const text = await source('evidence.json');
-  assert.equal(sha256(text), (await source('evidence.sha256')).trim());
-  const attempts = verify(study, JSON.parse(text));
+export async function published(scope = 'original') {
+  const { design, base } = await config(scope);
+  const study = await design();
+  const text = await source(base+'.json');
+  assert.equal(sha256(text), (await source(base+'.sha256')).trim());
+  const attempts = verify(study, JSON.parse(text), scope);
   return { study, attempts, ...report(study.plan, attempts) };
 }
 
-async function main(action) {
+async function config(scope) {
+  if (scope === 'original') return {design:protocol,ledger:readBlock,base:'evidence'};
+  assert.equal(scope,'holdout');
+  const { design, ledger } = await import('./holdout.mjs');
+  return {design,ledger,base:'holdout-evidence'};
+}
+
+async function main(action, scope = 'original') {
+  const { design, ledger, base } = await config(scope);
   if (action !== 'verify') {
     assert.ok(['record','replay'].includes(action));
-    const study = await protocol();
-    const data = await record(study);
+    const study = await design();
+    const data = await record(study,ledger,scope);
     if (action === 'record') {
       const rows = data.rows.map(t => JSON.stringify(t)).join(',\n    ');
       const text = '{\n  "hash": "' + data.hash + '",\n  "rows": [\n    ' + rows + '\n  ]\n}\n';
-      await writeFile(new URL('evidence.json', import.meta.url), text, { flag: 'wx' });
-      await writeFile(new URL('evidence.sha256', import.meta.url), sha256(text)+'\n', { flag: 'wx' });
+      await writeFile(new URL(base+'.json', import.meta.url), text, { flag: 'wx' });
+      await writeFile(new URL(base+'.sha256', import.meta.url), sha256(text)+'\n', { flag: 'wx' });
       console.log('Recorded public grades and usage', sha256(text));
-    } else assert.deepEqual(JSON.parse(await source('evidence.json')),data);
+    } else assert.deepEqual(JSON.parse(await source(base+'.json')),data);
     return;
   }
-  const { attempts, rows } = await published();
+  const { attempts, rows } = await published(scope);
   console.log(attempts.length, 'attempts,', count(attempts,'missing'), 'unknown charges');
   for (const r of rows.filter(r => r.filter === 'all')) {
     const { a,b,savings,lost,gained,lostWorking,gainedWorking } = r.primary;
@@ -202,7 +225,7 @@ async function main(action) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main(process.argv[2]).catch(e => {
+  main(process.argv[2],process.argv[3]).catch(e => {
     console.error('Check trial records.', e.code ?? e.name,
       e.stack?.split('\n').filter(t => t.includes('observed-failure/')).slice(0,3));
     process.exitCode = 1;
