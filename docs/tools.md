@@ -363,6 +363,8 @@ For a single integration, append one of these options to the command. Use the sa
 
 ## Track a local experiment
 
+For the current launcher, [start a tracked session](https://github.com/DattaDhebe/ape/blob/main/examples/savings.md#try-a-repeat) and rate each task. Run `ape savings` in the same project to see session, week and month totals when history is enabled. If cache rates make a difference, compare the estimated cost per success with the same calls at full input price. A lower cost from discounted cache reads is separate from APE's matched skips. [Try other read prices on recorded tasks](https://dattadhebe.github.io/ape/languages/warm-path.html).
+
 ### Reuse a checked answer in one local session
 
 For a repeated calculation or extraction, you can approve an answer once with `/keep`. APE checks the exact request, model, client and visible context before replaying it. The client still starts on each turn. A replay skips the model call. Use this only for self-contained answers that stay correct over time.
@@ -398,7 +400,7 @@ If one task passes immediately and another passes on a retry, the summary shows 
 - The default remains `qwen2.5-coder:7b`. Add `--full` to bypass verified delivery and context changes.
 - `--4b` selects `qwen3:4b-instruct` explicitly. It keeps the standard role and original reply. There is no automatic model switch. Compare prompts using the same model and settings.
 - The meter uses [illustrative prices](../eval/agent/plan.json) per million tokens of $1 fresh input, $4 output, $0.10 cache reads and $1.25 cache writes. It counts this session's calls. There is no separate warmup, hosted bill or machine cost estimate. Your own ratings do not establish a savings claim.
-- This pinned launcher keeps counters and the current question for retries in memory. It writes no history file. With piped multiline input you get one unrated cost estimate on standard error. Only the reply goes to standard output. For optional local history, use the [current launcher](../examples/savings.md).
+- This pinned launcher keeps counters and the current question for retries in memory. It writes no history file. With piped multiline input you get one unrated cost estimate on standard error. Only the reply goes to standard output. For optional local history, use the [current launcher](https://github.com/DattaDhebe/ape/blob/main/examples/savings.md).
 
 ## Test a prompt on your model
 

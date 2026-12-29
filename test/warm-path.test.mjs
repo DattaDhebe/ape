@@ -3,6 +3,7 @@ import test from 'node:test';
 import { source, protocol } from '../eval/agent/warm-path/run.mjs';
 import { exact, writing, form } from '../eval/agent/warm-path/grade.mjs';
 import { matching } from '../eval/agent/warm-path/transport.mjs';
+import { inside } from '../eval/agent/warm-path/diagnose.mjs';
 import { compare, verify, readPrices } from '../eval/agent/warm-path/report.mjs';
 
 const study = await protocol();
@@ -73,6 +74,19 @@ test('blinded grading merges exact repeats within a task and requires every rubr
   assert.ok(!writing(prose, { id, votes: ['1101','1101','1111'], words: hi }));
 });
 
+test('the retrospective check considers a single complete wrapper of the expected type', () => {
+  const fence = String.fromCharCode(96).repeat(3);
+  const value = fence + 'js\n' + code.reference + '\n' + fence;
+  assert.equal(inside('code', value), code.reference);
+  assert.equal(inside('extraction', value), null);
+  assert.equal(inside('code', value + '\n' + value), null);
+  assert.equal(inside('code', 'Try this.\n' + value), null);
+  assert.equal(inside('extraction', fence + 'json\n{}\n' + fence), '{}');
+  assert.equal(inside('classification', '**BETA**'), 'BETA');
+  assert.equal(inside('classification', '**BETA** because'), null);
+  assert.equal(inside('writing', '**BETA**'), null);
+});
+
 function sample() {
   const reviews = items.filter(t => t.workload === 'writing').map(t =>
     ({ id: t.id, words: t.lo, votes: ['1111','1111','1111'] }));
@@ -133,6 +147,12 @@ test('missing charges, failures, impossible first passes and private fields cann
   assert.equal(a.perSuccess, null);
   assert.equal(savings, null);
   assert.ok(a.spend > 0);
+  const pooled = sample();
+  for (const t of pooled.rows.filter(t => t.repeat === 1 && t.id.startsWith('code'))) t.first = t.success = false;
+  const byTask = verify(study, pooled).display.rows.find(r => r.workload === 'code' && !r.repeat);
+  assert.ok(byTask.undefinedRound);
+  assert.ok(compare(byTask, plan.rates).savings !== null);
+  assert.deepEqual(byTask.prices, { reason: 'unknown' });
 });
 
 test('read-rate ranges account for the worst round, losses and undefined costs', () => {

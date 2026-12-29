@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-a-reminder-help-agents-return-one-label)
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-stable-context-lower-cost-per-success)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -56,6 +56,8 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 When APE reuses a checked answer, **your terminal shows the estimated tokens and dollars saved on that turn**. The local dashboard shows your totals for **this session, this week and this month**. Rate answers to see first-try passes, rejected replays and cost per successful task, including retries.
 
+**How much does caching matter?** With `ape ask` and `--track`, rate each task to compare your cost per success at project rates and at full input price. APE shows both estimates when they differ. The second estimate reprices the same calls, including failures. [See how the tracker separates cache pricing from skipped calls](examples/savings.md#see-what-the-savings-delivered).
+
 [![Recorded example. The latest replay saved an estimated 1,693 tokens and $0.001702. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
 
 *Recorded example with local Qwen3 4B Instruct.* Codex and Claude Code each answered a number comparison and reused the checked answer once. Two exact repeats account for the 50% in this example. APE prices skipped calls from their originals at example rates. The week and month overlap. [See the receipts and calculation](examples/savings.md#what-the-numbers-mean).
@@ -92,6 +94,21 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Does stable context lower cost per success?
+
+**The experimental settings stay off.** Keeping the start of a request consistent let the local model reuse more cached input. Total tokens rose and both clients lost some correct answers. We ran 288 fresh sessions on local Qwen3 4B Instruct with 24 English, Spanish and French tasks, three setups and two rounds. Each task had one attempt per setup and round.
+
+| Original → APE + stable | Correct / 48 | Total tokens | USD per success at 10% read price | Cost change | At full input price |
+|---|---:|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 14 → 13 | 264,617 → 268,660 | $0.0087003 → $0.0042528 | 51.12% lower | 9.25% higher |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 16 → 18 | 81,630 → 84,288 | $0.0054827 → $0.0020906 | 61.87% lower | 8.34% lower |
+
+These estimates include failures. Cache reads cost $0.10 per million tokens in the first scenario and $1 in the second. The **standard APE guide alone** raised estimated cost per success by 11.74% for Codex and 4.71% for Claude Code at the discounted rate.
+
+Codex lost one JSON extraction and passed no repairs in any setup. Its two rounds disagreed on the overall accuracy and savings check. Claude Code improved on JSON (4 → 6) and labels (4 → 8) but fell from 6 to 2 correct repairs out of 12. These were read-only requests for corrected functions.
+
+[**Adjust the cache price and compare both rounds →**](https://dattadhebe.github.io/ape/languages/warm-path.html) · [Results by workload](eval/agent/warm-path/results.md) · [Method and replication](eval/agent/warm-path/README.md)
 
 ### Does a reminder help agents return one label?
 

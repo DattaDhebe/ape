@@ -6,6 +6,8 @@ A shorter draft can omit a rule, increase output length or cost more to produce 
 
 For full CLI sessions, see the [Codex and Claude Code comparison](agent/README.md). It measures first-attempt accuracy and estimates cost per successful task with and without cache discounts.
 
+In [288 read-only sessions](agent/warm-path/README.md), we compared each original client with the APE guide alone and with the guide plus a more stable opening. More cache hits lowered estimated cost at discounted prices. Both clients lost previously correct answers. [Test a different cache price](https://dattadhebe.github.io/ape/languages/warm-path.html) or [inspect each workload](agent/warm-path/results.md).
+
 In [192 sessions on single-label requests](agent/label-hook/README.md), an automatic reminder preserved all scores and increased estimated cost per correct label with discounted cache reads. [Filter by language, round and pricing](https://dattadhebe.github.io/ape/languages/label-hook.html) to see how cache reuse affected even requests without a reminder.
 
 The [288-session project study](agent/workbench-role/README.md) compares the stock client instructions with a short role and optional test feedback. Both clients lost previously correct results despite lower estimated cost per success with the combined setup. [Inspect all four workloads](https://dattadhebe.github.io/ape/reporter/workbench-role.html).

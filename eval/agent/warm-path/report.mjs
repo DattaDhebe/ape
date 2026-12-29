@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sha256 } from '../../run.mjs';
 import { majority } from '../prefix/report.mjs';
 import { create, dir, languages, protocol, readBlock, source } from './run.mjs';
 import { form, record, writing } from './grade.mjs';
@@ -71,7 +72,7 @@ function armStats(trials) {
   const first = trials.filter(t => t.first).length;
   const success = trials.filter(t => t.success).length;
   const unknown = trials.filter(t => !t.call).length;
-  return { attempts, first, success, ...tokens, calls: attempts, tokens: counts.reduce((n,k) => n + tokens[k], 0),
+  return { attempts, first, success, ...tokens, calls: attempts - unknown, tokens: counts.reduce((n,k) => n + tokens[k], 0),
     extraCost: sum('extraCost'), unknown, exits: trials.filter(t => t.status === 'exit').length };
 }
 
@@ -146,7 +147,9 @@ export function verify(study, data) {
         const inconsistent = k => !repeat && decisions.some(d => d[k].meets !== decisions[2][k].meets);
         subset.push(row);
         const prices = readPrices(repeat ? [row] : subset, rates);
-        rows.push({ ...row, inconsistent: inconsistent('verdict'), fullInconsistent: inconsistent('atFull'), prices });
+        const undefinedRound = !repeat && decisions.slice(0, 2).some(d => d.verdict.savings === null);
+        rows.push({ ...row, inconsistent: inconsistent('verdict'), fullInconsistent: inconsistent('atFull'),
+          undefinedRound, prices });
       }
     }
   }
@@ -157,7 +160,9 @@ export function verify(study, data) {
 }
 
 export async function published() {
-  return verify(await protocol(), JSON.parse(await source('evidence.json')));
+  const raw = await source('evidence.json');
+  if (sha256(raw) !== '7a70af644059e71b647a4526e47af1027759097291386a6eb6230673f8f639b0') throw Error('Unexpected public evidence.');
+  return verify(await protocol(), JSON.parse(raw));
 }
 
 async function local(study, action) {
@@ -192,7 +197,7 @@ async function main(action) {
   const study = await protocol();
   assert.equal(study.hash, frozen);
   if (action !== 'verify') await local(study, action);
-  if (action === 'blind') return;
+  if (action !== 'verify') return;
   const { trials, display, rates, full } = await published();
   console.log(trials.length, 'attempts.', trials.filter(t => !t.call).length, 'missing charges.', display.qualified);
   for (const r of display.rows.filter(r => r.language === 'all' && !r.repeat)) {

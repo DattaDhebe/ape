@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Stable context and cache costs · APE</title>
+  <meta name="description" content="Compare correct answers, cached tokens and estimated cost per success across 288 local Codex and Claude Code sessions in English, Spanish and French.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/warm-path.html">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="warm-path.css">
+  <script src="warm-path-data.js" defer></script>
+  <script src="warm-path.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="#compare">Compare</a><a href="#tokens">Token costs</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does stable context lower the cost of a correct answer?</h1>
+  <p class="lead">A model can reuse cached input when prompts start with the same text. We tested how much that matters across 288 fresh Codex and Claude Code sessions on local Qwen3 4B Instruct.</p>
+
+  <section class="panel" id="compare" aria-labelledby="compare-title">
+    <div class="bar"><h2 id="compare-title">Compare the same tasks</h2><a id="csv" href="./warm-path.csv" download>Download results ↓</a></div>
+    <noscript><p>Enable JavaScript to explore the results, or download the CSV above.</p></noscript>
+    <div class="filters">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Comparison<select id="comparison"><option value="baseline-optimized">Original → APE + stable</option>
+        <option value="baseline-installed">Original → APE</option>
+        <option value="installed-optimized">APE → APE + stable</option>
+      </select></label>
+      <label>Workload<select id="workload"><option value="all">All workloads</option><option value="code">Code fixes</option>
+        <option value="extraction">JSON extraction</option><option value="classification">Classification</option><option value="writing">Writing</option>
+      </select></label>
+      <label>Language<select id="language"><option value="all">All languages</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select></label>
+      <label>Round<select id="repeat"><option value="0">Both rounds</option><option value="1">First round</option><option value="2">Second round</option></select></label>
+    </div>
+    <p id="context"></p>
+    <div class="pricing">
+      <div>
+        <label for="price">Cache read price</label>
+        <span id="rate"></span>
+      </div>
+      <div class="slider">
+        <span>Free</span>
+        <input type="range" id="price" min="0" max="100" step="1" value="10" aria-describedby="rate">
+        <span>Full price</span>
+      </div>
+      <div class="presets">
+        <button type="button" id="discount">10% default</button>
+        <button type="button" id="full">100% full</button>
+      </div>
+    </div>
+    <div id="note">
+      <div role="status" aria-atomic="true">
+        Estimated cost per success
+        <strong id="headline"></strong>
+        <p id="pairs"></p>
+        <p id="warning"></p>
+      </div>
+      <div id="cost-bars"></div>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Results at the selected price</h3>
+        <table aria-label="Results by setup">
+          <thead><tr><th scope="col">Measure</th><th scope="col" id="before"></th><th scope="col" id="after"></th></tr></thead>
+          <tbody id="ledger"></tbody>
+        </table>
+        <p>Each task gets one attempt. Accuracy is the share of first replies that pass. Failures count toward spend.</p>
+      </div>
+      <div>
+        <h3>How the discount affects cost</h3>
+        <table aria-label="Percentage change from the first setup to the second at each cache read price">
+          <thead><tr><th scope="col">Read price</th><th scope="col">Per success</th><th scope="col">Total spend</th></tr></thead>
+          <tbody id="sensitivity"></tbody>
+        </table>
+        <p id="crossover"></p>
+        <p id="threshold"></p>
+        <p id="rounds"></p>
+        <p>Read prices are percentages of the fresh input rate. Moving the slider changes only the estimated cost.</p>
+      </div>
+    </div>
+    <p id="decision"><strong id="verdict"></strong> <a href="#criteria">Qualification rules ↓</a></p>
+  </section>
+
+  <section class="panel" id="tokens" aria-labelledby="tokens-title">
+    <div class="bar"><h2 id="tokens-title">Token use and estimated spend</h2><a href="#compare">Adjust filters ↑</a></div>
+    <p id="reuse"></p>
+    <table aria-label="Recorded tokens and estimated USD spend by setup">
+      <thead><tr><th scope="col">Type and rate</th><th scope="col" id="tokens-before"></th><th scope="col" id="tokens-after"></th></tr></thead>
+      <tbody id="usage"></tbody>
+    </table>
+    <p>All bars here share one scale for token counts. Rates are in USD per million tokens. The local model incurred no bill.</p>
+  </section>
+
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the study works</h2>
+    <h3>Three ways to start a session</h3>
+    <p><strong>Original</strong> keeps the existing project rule. <strong>APE</strong> adds the standard Agent Prompt Engineer instructions. <strong>APE + stable</strong> also recreates an empty home directory at the same path for each Codex session or omits a variable attribution header in the local Claude Code child process. These experimental changes apply only to the local trial.</p>
+    <p>Both clients kept their stock roles and the original requests. No helpers, extra tools or rewrites ran. Each session allowed one call at temperature zero with up to 512 output tokens. First and final answers therefore coincide.</p>
+    <h3>24 tasks, two rounds</h3>
+    <p>Each client ran all three setups twice. Each block began with an empty cache and covered 24 distinct tasks in independent sessions. Round two reversed the order. Filtering keeps the original cache history, including the effect of earlier tasks outside the selection.</p>
+    <p>Each workload had six tasks, two apiece in English, Spanish and French. We ran eight tests per JavaScript function repair without editing a repository. We checked exact JSON keys, types and values for extraction and exact labels for classification. Writing had to meet word limits and win a majority on every criterion from three blinded AI reviewers.</p>
+    <p>A loss means the first setup passed and the second failed on the same task in the same round. A gain means the reverse. The two rounds repeat the same tasks, so small groups can change sharply with a single result.</p>
+    <h3>What the estimates include</h3>
+    <p>We divide spend on all attempts by the number of successes. Per million tokens, fresh input costs $1, cache reads default to $0.10, cache writes cost $1.25 and output costs $4. The trial recorded no cache writes. Setup counts once per 200 uses. Setup and tool fees are zero. Hardware, electricity and offline grading are excluded.</p>
+    <p>Percentage change compares the second setup with the first. A dash marks an undefined estimate. Missing usage makes spend unknown. Zero successes make cost per success undefined even when spend is known.</p>
+    <h3 id="criteria">When does stable context qualify?</h3>
+    <p>For each client, APE + stable must cut estimated cost per success by at least 30% against both Original and APE. All usage must be known and every previously correct answer must still pass. This must hold for each workload and overall, in each round and both combined, at 10% and 100% read prices. These study-wide checks stay fixed as you filter.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/warm-path">Reproduce the study ↗</a> · <a href="label-hook.html">Compare single-label reminders →</a></p>
+  </section>
+</main>
+</body>
+</html>

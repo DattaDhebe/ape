@@ -14,6 +14,19 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Stable context across independent requests
+
+**Both clients lost previously correct answers.** The [288-session comparison](eval/agent/warm-path/README.md) tested 24 read-only requests twice per setup on local Qwen3 4B Instruct. First and eventual scores match. Ordinary setup alone increased estimated cost per success by 11.74% in Codex and 4.71% in Claude Code with discounted reads. The table compares the original project with the guide and experimental settings together.
+
+| Original → APE + stable | Correct / 48 | Total tokens | USD per success at 10% read price | Cost change | At full input price |
+|---|---:|---:|---:|---:|---:|
+| Codex | 14 → 13 | 264,617 → 268,660 | $0.0087003 → $0.0042528 | 51.12% lower | 9.25% higher |
+| Claude Code | 16 → 18 | 81,630 → 84,288 | $0.0054827 → $0.0020906 | 61.87% lower | 8.34% lower |
+
+The two Codex rounds disagreed on the combined savings and accuracy check with discounted reads. Codex lost a correct Spanish extraction and never passed a repair, so repair cost per success is undefined. Claude Code gained two extractions and four labels but lost four repairs. Only Claude Code extraction cleared 30% against both alternatives in both rounds at both prices without losing a pass. This covers six distinct requests. The experimental settings remain confined to the trial.
+
+[Inspect prices, outcomes and token counts](https://dattadhebe.github.io/ape/languages/warm-path.html) or [replay the comparison](eval/agent/warm-path/README.md#reproduce-the-comparison). The [live savings tracker](examples/savings.md) can also price rated tasks with and without the cache discount.
+
 ### Automatic reminders for single labels
 
 **The reminder stays off.** In [192 fresh classification sessions](eval/agent/label-hook/README.md) on local Qwen3 4B Instruct, both clients kept exactly the same first and final passes in both rounds. The selector matched 3 of 24 requests and none of 36 controls.
@@ -58,7 +71,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Test whether keeping the shared opening instructions stable reduces fresh input charges across mixed-language requests. Match cache conditions, reverse the sequence and include requests where no reminder fires.
+1. Repeat the Claude Code extraction comparison on independent tasks. Balance cold starts across languages and workloads. Check repairs in projects where both clients can edit files and run tests before considering any default change.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
