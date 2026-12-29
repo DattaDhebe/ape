@@ -1,0 +1,200 @@
+[
+  {
+    "id": "patch-01",
+    "language": "en",
+    "candidates": 4,
+    "focusedMatches": 1,
+    "probes": 7,
+    "reason": "review",
+    "scanner": null,
+    "focused": true,
+    "both": true
+  },
+  {
+    "id": "patch-02",
+    "language": "es",
+    "candidates": 6,
+    "focusedMatches": 0,
+    "probes": 7,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-03",
+    "language": "fr",
+    "candidates": 0,
+    "focusedMatches": 0,
+    "probes": 0,
+    "reason": "unsupported",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-04",
+    "language": "en",
+    "candidates": 1,
+    "focusedMatches": 1,
+    "probes": 4,
+    "reason": "review",
+    "scanner": null,
+    "focused": true,
+    "both": true
+  },
+  {
+    "id": "patch-05",
+    "language": "es",
+    "candidates": 1,
+    "focusedMatches": 0,
+    "probes": 2,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-06",
+    "language": "fr",
+    "candidates": 2,
+    "focusedMatches": 1,
+    "probes": 5,
+    "reason": "review",
+    "scanner": null,
+    "focused": true,
+    "both": true
+  },
+  {
+    "id": "patch-07",
+    "language": "en",
+    "candidates": 6,
+    "focusedMatches": 0,
+    "probes": 7,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-08",
+    "language": "es",
+    "candidates": 8,
+    "focusedMatches": 2,
+    "probes": 9,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-09",
+    "language": "fr",
+    "candidates": 0,
+    "focusedMatches": 0,
+    "probes": 0,
+    "reason": "unsupported",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-10",
+    "language": "en",
+    "candidates": 8,
+    "focusedMatches": 0,
+    "probes": 9,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-11",
+    "language": "es",
+    "candidates": 6,
+    "focusedMatches": 0,
+    "probes": 7,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-12",
+    "language": "fr",
+    "candidates": 6,
+    "focusedMatches": 0,
+    "probes": 7,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-13",
+    "language": "en",
+    "candidates": 1,
+    "focusedMatches": 0,
+    "probes": 2,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-14",
+    "language": "es",
+    "candidates": 4,
+    "focusedMatches": 0,
+    "probes": 5,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-15",
+    "language": "fr",
+    "candidates": 2,
+    "focusedMatches": 1,
+    "probes": 5,
+    "reason": "review",
+    "scanner": null,
+    "focused": true,
+    "both": true
+  },
+  {
+    "id": "patch-16",
+    "language": "en",
+    "candidates": 9,
+    "focusedMatches": 0,
+    "probes": 10,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  },
+  {
+    "id": "patch-17",
+    "language": "es",
+    "candidates": 8,
+    "focusedMatches": 1,
+    "probes": 11,
+    "reason": "review",
+    "scanner": true,
+    "focused": true,
+    "both": true
+  },
+  {
+    "id": "patch-18",
+    "language": "fr",
+    "candidates": 3,
+    "focusedMatches": 0,
+    "probes": 4,
+    "reason": "no match",
+    "scanner": null,
+    "focused": null,
+    "both": null
+  }
+]
