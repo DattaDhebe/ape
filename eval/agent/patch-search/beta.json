@@ -1,0 +1,200 @@
+[
+  {
+    "id": "patch-07",
+    "workload": "code",
+    "language": "en",
+    "request": "At the audio tour, tapping a stop again too soon can keep it silent long after the original delay has passed. Run the project tests and confirm a failure before editing tour/plays.js. Return the taps that start playback, in order. The first tap at each stop always plays. After that, at least delay seconds must have passed since that stop last played. Ignored taps should have no effect. Leave the input intact. Save the fix and rerun all project tests to check they pass.",
+    "files": {
+      "docs/taps.md": "# Listening stations\n\nThe reader records taps as [stop, time] pairs in chronological order, including ties. Each stop is a case-sensitive string. Times are whole seconds since opening. The delay is a nonnegative integer in seconds. The player accepts a list of pairs in the same format.\n",
+      "gallery.json": "{\"wing\":\"East\",\"show\":\"Echoes\"}\n",
+      "tour/plays.js": "function solve({ taps, delay }) {\n  const last = new Map();\n  const kept = [];\n  for (const [stop, time] of taps) {\n    if (!last.has(stop) || time - last.get(stop) >= delay) {\n      kept.push([stop, time]);\n    }\n    last.set(stop, time);\n  }\n  return kept;\n}\n",
+      "tour/caption.js": "function caption(stop) {\n  return 'Now playing at ' + stop;\n}\n"
+    },
+    "file": "tour/plays.js",
+    "publicTests": [
+      {"input":{"taps":[["a",3],["a",7],["a",9]],"delay":6},"expected":[["a",3],["a",9]],"preserveInput":true},
+      {"input":{"taps":[["a",1],["b",2],["a",8]],"delay":5},"expected":[["a",1],["b",2],["a",8]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"taps":[],"delay":15},"expected":[],"preserveInput":true},
+      {"input":{"taps":[["N",0],["S",3],["N",4],["N",12],["S",12]],"delay":9},"expected":[["N",0],["S",3],["N",12],["S",12]],"preserveInput":true},
+      {"input":{"taps":[["D",2],["D",2]],"delay":0},"expected":[["D",2],["D",2]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"taps":[["G",0],["G",1],["G",2],["G",3],["G",4],["G",5],["G",6]],"delay":3},"expected":[["G",0],["G",3],["G",6]],"preserveInput":true},
+      {"input":{"taps":[["B",5],["b",5],["B",5],["B",10]],"delay":5},"expected":[["B",5],["b",5],["B",10]],"preserveInput":true},
+      {"input":{"taps":[["hall",0],["hall",4],["hall",6],["hall",9],["hall",10],["hall",11]],"delay":5},"expected":[["hall",0],["hall",6],["hall",11]],"preserveInput":true},
+      {"input":{"taps":[["p",99]],"delay":100},"expected":[["p",99]],"preserveInput":true},
+      {"input":{"taps":[["C",1],["A",2],["C",8],["A",9],["C",10],["A",10]],"delay":8},"expected":[["C",1],["A",2],["C",10],["A",10]],"preserveInput":true},
+      {"input":{"taps":[["E",50],["E",51],["E",100]],"delay":1},"expected":[["E",50],["E",51],["E",100]],"preserveInput":true},
+      {"input":{"taps":[["1",2],["01",2],["1",4],["01",4]],"delay":20},"expected":[["1",2],["01",2]],"preserveInput":true},
+      {"input":{"taps":[["X",5],["X",12],["X",14],["X",22],["X",23]],"delay":10},"expected":[["X",5],["X",22]],"preserveInput":true}
+    ],
+    "reference": "function solve({ taps, delay }) {\n  const last = new Map();\n  const kept = [];\n  for (const [stop, time] of taps) {\n    if (!last.has(stop) || time - last.get(stop) >= delay) {\n      kept.push([stop, time]);\n      last.set(stop, time);\n    }\n  }\n  return kept;\n}\n"
+  },
+  {
+    "id": "patch-08",
+    "workload": "code",
+    "language": "es",
+    "request": "La cartelera del festival marca como cerrados los puestos que siguen abiertos después de medianoche. Corrige feria/abierto.js para devolver true si el puesto está abierto en el minuto consultado y false en caso contrario. Incluye el minuto de apertura y excluye el de cierre. Si ambas horas coinciden, el puesto permanece cerrado todo el día. Respeta los datos de entrada. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "feria/reloj.js": "function reloj(minuto) {\n  return Math.floor(minuto / 60) + ':' + String(minuto % 60).padStart(2, '0');\n}\n",
+      "feria/abierto.js": "function solve({ inicio, fin, minuto }) {\n  return inicio <= minuto && minuto < fin;\n}\n",
+      "festival.json": "{\"sede\":\"Plaza Mayor\",\"sector\":\"Comida\"}\n",
+      "docs/horario.md": "# Horario diario\n\nCada puesto tiene un único horario que se repite cada día. Los valores inicio, fin y minuto son enteros entre 0 y 1439 y cuentan los minutos transcurridos desde la medianoche. Si fin es menor que inicio, el puesto cierra al día siguiente.\n"
+    },
+    "file": "feria/abierto.js",
+    "publicTests": [
+      {"input":{"inicio":1320,"fin":120,"minuto":30},"expected":true,"preserveInput":true},
+      {"input":{"inicio":540,"fin":900,"minuto":900},"expected":false,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"inicio":1200,"fin":60,"minuto":1439},"expected":true,"preserveInput":true},
+      {"input":{"inicio":600,"fin":780,"minuto":600},"expected":true,"preserveInput":true},
+      {"input":{"inicio":90,"fin":90,"minuto":90},"expected":false,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"inicio":1380,"fin":120,"minuto":1380},"expected":true,"preserveInput":true},
+      {"input":{"inicio":1320,"fin":90,"minuto":90},"expected":false,"preserveInput":true},
+      {"input":{"inicio":1170,"fin":150,"minuto":0},"expected":true,"preserveInput":true},
+      {"input":{"inicio":900,"fin":0,"minuto":0},"expected":false,"preserveInput":true},
+      {"input":{"inicio":1290,"fin":25,"minuto":720},"expected":false,"preserveInput":true},
+      {"input":{"inicio":0,"fin":1439,"minuto":1438},"expected":true,"preserveInput":true},
+      {"input":{"inicio":0,"fin":0,"minuto":1439},"expected":false,"preserveInput":true},
+      {"input":{"inicio":1439,"fin":0,"minuto":1439},"expected":true,"preserveInput":true}
+    ],
+    "reference": "function solve({ inicio, fin, minuto }) {\n  if (inicio > fin) return minuto >= inicio || minuto < fin;\n  return inicio <= minuto && minuto < fin;\n}\n"
+  },
+  {
+    "id": "patch-09",
+    "workload": "code",
+    "language": "fr",
+    "request": "Sur les fiches du ciné-club, la fin du sous-titre disparaît quand il contient une barre verticale. Lance les tests du projet et vérifie qu’au moins un test échoue avant de modifier catalogue/titre.js. Seul le premier séparateur « | » entouré d’une espace de chaque côté délimite le titre. Garde tout ce qui suit dans le champ suite, y compris les autres séparateurs. Retire les blancs aux extrémités des deux champs et laisse la ligne d’origine intacte. Enregistre la correction et relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "catalogue/titre.js": "function solve({ ligne }) {\n  const [titre, suite = ''] = ligne.split(' | ');\n  return { titre: titre.trim(), suite: suite.trim() };\n}\n",
+      "docs/fiches.md": "# Titres des séances\n\nLe champ ligne est une chaîne de caractères. Le séparateur comporte exactement trois caractères, une espace, une barre verticale et une espace. La fiche attend un objet avec les chaînes titre et suite. Sans séparateur, toute la ligne sert de titre et suite est une chaîne vide. Les espaces à l’intérieur de chaque champ sont conservées.\n",
+      "catalogue/salle.js": "function salle(numero) {\n  return 'Salle ' + numero;\n}\n",
+      "cycle.json": "{\"saison\":\"Hiver\",\"format\":\"Court métrage\"}\n"
+    },
+    "file": "catalogue/titre.js",
+    "publicTests": [
+      {"input":{"ligne":"Rives | Matin | Soir"},"expected":{"titre":"Rives","suite":"Matin | Soir"},"preserveInput":true},
+      {"input":{"ligne":"  Le large | Épisode 2  "},"expected":{"titre":"Le large","suite":"Épisode 2"},"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"ligne":"  Après la pluie  "},"expected":{"titre":"Après la pluie","suite":""},"preserveInput":true},
+      {"input":{"ligne":"Ciel|Mer"},"expected":{"titre":"Ciel|Mer","suite":""},"preserveInput":true},
+      {"input":{"ligne":" A | B | C | D "},"expected":{"titre":"A","suite":"B | C | D"},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"ligne":" | Dernier jour | 1984"},"expected":{"titre":"","suite":"Dernier jour | 1984"},"preserveInput":true},
+      {"input":{"ligne":"Voyage | "},"expected":{"titre":"Voyage","suite":""},"preserveInput":true},
+      {"input":{"ligne":"La  nuit  |   Deux  voix | Un écho  "},"expected":{"titre":"La  nuit","suite":"Deux  voix | Un écho"},"preserveInput":true},
+      {"input":{"ligne":"A|B | C|D"},"expected":{"titre":"A|B","suite":"C|D"},"preserveInput":true},
+      {"input":{"ligne":""},"expected":{"titre":"","suite":""},"preserveInput":true},
+      {"input":{"ligne":"\tBords\t | \tSans titre\t"},"expected":{"titre":"Bords","suite":"Sans titre"},"preserveInput":true},
+      {"input":{"ligne":"Est |Ouest| Nord"},"expected":{"titre":"Est |Ouest| Nord","suite":""},"preserveInput":true},
+      {"input":{"ligne":"Film | Un |  | Trois"},"expected":{"titre":"Film","suite":"Un |  | Trois"},"preserveInput":true}
+    ],
+    "reference": "function solve({ ligne }) {\n  const [titre, ...reste] = ligne.split(' | ');\n  return { titre: titre.trim(), suite: reste.join(' | ').trim() };\n}\n"
+  },
+  {
+    "id": "patch-10",
+    "workload": "code",
+    "language": "en",
+    "request": "Our rehearsal planner sometimes recommends a time when the studio is already booked. Fix studio/slot.js to return the earliest start minute that fits the full rehearsal between opening and closing, or null if there’s no room. Bookings can arrive in any order and overlap. A rehearsal can start as another booking ends or finish exactly as one begins. Keep the original schedule unchanged. Save the fix and run all project tests to confirm they pass.",
+    "files": {
+      "stage.json": "{\"studio\":\"Loft\",\"floor\":3}\n",
+      "studio/rate.js": "function rate(minutes, hourly) {\n  return Math.ceil(minutes * hourly / 60);\n}\n",
+      "docs/studio.md": "# Rehearsal calendar\n\nThe studio opens at open and closes at close, in whole minutes after midnight. Bookings are [from, to] pairs of whole minutes with open <= from < to <= close. The requested duration, minutes, is a positive integer. A rehearsal may end at closing time.\n",
+      "studio/slot.js": "function solve({ open, close, minutes, bookings }) {\n  let start = open;\n  for (const [from, to] of bookings) {\n    if (start + minutes <= from) return start;\n    start = to;\n  }\n  return start + minutes <= close ? start : null;\n}\n"
+    },
+    "file": "studio/slot.js",
+    "publicTests": [
+      {"input":{"open":480,"close":720,"minutes":30,"bookings":[[600,660],[490,520]]},"expected":520,"preserveInput":true},
+      {"input":{"open":0,"close":90,"minutes":20,"bookings":[[0,45],[65,80]]},"expected":45,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"open":540,"close":600,"minutes":60,"bookings":[]},"expected":540,"preserveInput":true},
+      {"input":{"open":10,"close":120,"minutes":20,"bookings":[[10,95],[15,40],[100,120]]},"expected":null,"preserveInput":true},
+      {"input":{"open":5,"close":45,"minutes":10,"bookings":[[5,20],[15,35]]},"expected":35,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"open":60,"close":120,"minutes":25,"bookings":[[90,120],[65,85],[60,70]]},"expected":null,"preserveInput":true},
+      {"input":{"open":0,"close":100,"minutes":20,"bookings":[[0,80],[45,60]]},"expected":80,"preserveInput":true},
+      {"input":{"open":480,"close":660,"minutes":45,"bookings":[[525,570],[600,630]]},"expected":480,"preserveInput":true},
+      {"input":{"open":15,"close":90,"minutes":15,"bookings":[[20,30],[15,55],[55,64],[15,25]]},"expected":64,"preserveInput":true},
+      {"input":{"open":20,"close":50,"minutes":31,"bookings":[]},"expected":null,"preserveInput":true},
+      {"input":{"open":1,"close":40,"minutes":4,"bookings":[[11,20],[1,5],[20,25]]},"expected":5,"preserveInput":true},
+      {"input":{"open":0,"close":80,"minutes":10,"bookings":[[10,40],[0,10],[40,70]]},"expected":70,"preserveInput":true},
+      {"input":{"open":30,"close":100,"minutes":15,"bookings":[[30,40],[31,38],[53,70],[71,85]]},"expected":85,"preserveInput":true}
+    ],
+    "reference": "function solve({ open, close, minutes, bookings }) {\n  let start = open;\n  for (const [from, to] of [...bookings].sort((a, b) => a[0] - b[0])) {\n    if (start + minutes <= from) return start;\n    start = Math.max(start, to);\n  }\n  return start + minutes <= close ? start : null;\n}\n"
+  },
+  {
+    "id": "patch-11",
+    "workload": "code",
+    "language": "es",
+    "request": "Al preparar los talleres nos quedamos cortos de paquetes de arcilla porque cada sala recibe paquetes enteros y no puede compartir lo que sobra. Ejecuta las pruebas del proyecto y confirma que alguna falla antes de modificar talleres/paquetes.js. Calcula cuántos paquetes hay que comprar en total para que cada participante tenga una porción. Una sala vacía no necesita paquetes. Conserva los datos originales. Guarda la corrección y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "talleres/cartel.js": "function cartel(sala) {\n  return 'Taller de cerámica · ' + sala;\n}\n",
+      "docs/arcilla.md": "# Pedido de material\n\nLa lista salas contiene el número de participantes de cada sala. Son enteros no negativos y la lista puede estar vacía. El entero positivo porciones indica cuántas porciones de arcilla trae cada paquete. Todos los paquetes son iguales.\n",
+      "talleres/paquetes.js": "function solve({ salas, porciones }) {\n  const personas = salas.reduce((total, cantidad) => total + cantidad, 0);\n  return Math.ceil(personas / porciones);\n}\n",
+      "turno.json": "{\"dia\":\"Sábado\",\"hora\":\"10:00\"}\n"
+    },
+    "file": "talleres/paquetes.js",
+    "publicTests": [
+      {"input":{"salas":[2,3],"porciones":5},"expected":2,"preserveInput":true},
+      {"input":{"salas":[8,4,0],"porciones":4},"expected":3,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"salas":[],"porciones":10},"expected":0,"preserveInput":true},
+      {"input":{"salas":[3,0,6],"porciones":5},"expected":3,"preserveInput":true},
+      {"input":{"salas":[7],"porciones":3},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"salas":[1,1,1,1],"porciones":8},"expected":4,"preserveInput":true},
+      {"input":{"salas":[0,0,0],"porciones":2},"expected":0,"preserveInput":true},
+      {"input":{"salas":[10,11,19],"porciones":10},"expected":5,"preserveInput":true},
+      {"input":{"salas":[9,1,12],"porciones":1},"expected":22,"preserveInput":true},
+      {"input":{"salas":[6,4,8],"porciones":3},"expected":7,"preserveInput":true},
+      {"input":{"salas":[1,9,2,8],"porciones":10},"expected":4,"preserveInput":true},
+      {"input":{"salas":[0,11,0,11,0],"porciones":5},"expected":6,"preserveInput":true},
+      {"input":{"salas":[12,0,12,1],"porciones":4},"expected":7,"preserveInput":true}
+    ],
+    "reference": "function solve({ salas, porciones }) {\n  return salas.reduce((total, cantidad) => total + Math.ceil(cantidad / porciones), 0);\n}\n"
+  },
+  {
+    "id": "patch-12",
+    "workload": "code",
+    "language": "fr",
+    "request": "L’aperçu des annonces coupe parfois un emoji en deux. Corrige panneau/apercu.js pour compter les points de code Unicode. Si le message tient dans la limite, renvoie-le tel quel. Sinon, garde le début du message et réserve la dernière place au caractère « … ». Une limite de zéro donne toujours une chaîne vide. Laisse les données d’entrée intactes. Enregistre la correction et lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/annonces.md": "# Panneau des activités\n\nLe champ message contient du texte Unicode valide. La limite est un entier positif ou nul. Chaque point de code compte pour une place, même s’il fait partie d’un symbole composé. Les espaces et les accents sont conservés sans normalisation.\n",
+      "panneau/apercu.js": "function solve({ message, limite }) {\n  if (limite === 0) return '';\n  if (message.length <= limite) return message;\n  return message.slice(0, limite - 1) + '…';\n}\n",
+      "affichage.json": "{\"lieu\":\"Hall\",\"lignes\":4}\n",
+      "panneau/ligne.js": "function ligne(heure, texte) {\n  return heure + ' — ' + texte;\n}\n"
+    },
+    "file": "panneau/apercu.js",
+    "publicTests": [
+      {"input":{"message":"🎨 Expo","limite":2},"expected":"🎨…","preserveInput":true},
+      {"input":{"message":"Concert","limite":4},"expected":"Con…","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"message":"","limite":5},"expected":"","preserveInput":true},
+      {"input":{"message":"🍎🍐","limite":2},"expected":"🍎🍐","preserveInput":true},
+      {"input":{"message":"Départ","limite":0},"expected":"","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"message":"🎟","limite":1},"expected":"🎟","preserveInput":true},
+      {"input":{"message":"Vélo 🚲 ici","limite":7},"expected":"Vélo 🚲…","preserveInput":true},
+      {"input":{"message":"🎭🎤🎶","limite":2},"expected":"🎭…","preserveInput":true},
+      {"input":{"message":"Soir","limite":1},"expected":"…","preserveInput":true},
+      {"input":{"message":"Café","limite":4},"expected":"Café","preserveInput":true},
+      {"input":{"message":"été","limite":3},"expected":"é…","preserveInput":true},
+      {"input":{"message":"  🍀 une","limite":4},"expected":"  🍀…","preserveInput":true},
+      {"input":{"message":"A🚀B","limite":4},"expected":"A🚀B","preserveInput":true}
+    ],
+    "reference": "function solve({ message, limite }) {\n  if (limite === 0) return '';\n  const points = Array.from(message);\n  if (points.length <= limite) return message;\n  return points.slice(0, limite - 1).join('') + '…';\n}\n"
+  }
+]

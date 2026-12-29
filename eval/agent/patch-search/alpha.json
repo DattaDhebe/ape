@@ -1,0 +1,200 @@
+[
+  {
+    "id": "patch-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our darts practice board sometimes keeps counting after a player hits zero. Run the project tests and confirm a failure before editing darts/remaining.js. Fix the board so it subtracts each turn in order, ignores a turn that would take the score below zero and finishes as soon as the player reaches exactly zero. Return the points left without changing the input. Save the fix and rerun all project tests to verify they pass.",
+    "files": {
+      "docs/practice.md": "# Countdown practice\n\nThe board starts with a nonnegative whole number of points (start). Each entry in turns is a whole number of points scored in a turn, from 0 to 180. The log may be empty or include turns recorded after the game ended.\n",
+      "darts/remaining.js": "function solve({ start, turns }) {\n  let left = start;\n  for (const points of turns) {\n    if (left === 0) break;\n    if (points < left) left -= points;\n  }\n  return left;\n}\n",
+      "darts/display.js": "function display(points) {\n  return points + ' left';\n}\n",
+      "club.json": "{\"board\":3,\"mode\":\"practice\"}\n"
+    },
+    "file": "darts/remaining.js",
+    "publicTests": [
+      {"input":{"start":40,"turns":[15,25,3]},"expected":0,"preserveInput":true},
+      {"input":{"start":50,"turns":[11,42,9]},"expected":30,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"start":31,"turns":[]},"expected":31,"preserveInput":true},
+      {"input":{"start":8,"turns":[8]},"expected":0,"preserveInput":true},
+      {"input":{"start":0,"turns":[20,0]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":21,"turns":[22,21,7]},"expected":0,"preserveInput":true},
+      {"input":{"start":101,"turns":[50,50,2,1]},"expected":0,"preserveInput":true},
+      {"input":{"start":9,"turns":[0,0,10,12]},"expected":9,"preserveInput":true},
+      {"input":{"start":300,"turns":[180,120]},"expected":0,"preserveInput":true},
+      {"input":{"start":52,"turns":[19,35,20,14,12]},"expected":1,"preserveInput":true},
+      {"input":{"start":1,"turns":[0,1,1]},"expected":0,"preserveInput":true},
+      {"input":{"start":70,"turns":[70,15,30]},"expected":0,"preserveInput":true},
+      {"input":{"start":501,"turns":[180,180,140,20]},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve({ start, turns }) {\n  let left = start;\n  for (const points of turns) {\n    if (left === 0) break;\n    if (points <= left) left -= points;\n  }\n  return left;\n}\n"
+  },
+  {
+    "id": "patch-02",
+    "workload": "code",
+    "language": "es",
+    "request": "Nos faltan cajas para enviar los pimientos porque el cálculo mezcla tamaños. Corrige envios/cajas.js para que cada calibre se embale por separado. Todas las cajas tienen la misma capacidad y también cuentan las que se llenan solo en parte. Devuelve el número mínimo de cajas para todo el envío sin modificar los datos de entrada. Guarda el cambio y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "envios/rotulo.js": "function rotulo(calibre) {\n  return 'Calibre ' + calibre;\n}\n",
+      "almacen.json": "{\"zona\":\"Huerta\",\"producto\":\"Pimiento\"}\n",
+      "docs/embalaje.md": "# Preparación de pedidos\n\nCada posición de cantidades indica cuántos pimientos hay de un calibre distinto. Son enteros no negativos y la lista puede estar vacía. El campo capacidad es un entero positivo que indica cuántos pimientos caben en una caja.\n",
+      "envios/cajas.js": "function solve({ cantidades, capacidad }) {\n  return Math.ceil(cantidades.reduce((total, n) => total + n, 0) / capacidad);\n}\n"
+    },
+    "file": "envios/cajas.js",
+    "publicTests": [
+      {"input":{"cantidades":[2,3],"capacidad":6},"expected":2,"preserveInput":true},
+      {"input":{"cantidades":[12,8],"capacidad":4},"expected":5,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"cantidades":[0,7,0],"capacidad":3},"expected":3,"preserveInput":true},
+      {"input":{"cantidades":[11,11,11],"capacidad":10},"expected":6,"preserveInput":true},
+      {"input":{"cantidades":[],"capacidad":9},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"cantidades":[0,0,0],"capacidad":7},"expected":0,"preserveInput":true},
+      {"input":{"cantidades":[15,6,5,0],"capacidad":5},"expected":6,"preserveInput":true},
+      {"input":{"cantidades":[8,1,1,0],"capacidad":9},"expected":3,"preserveInput":true},
+      {"input":{"cantidades":[4,4,4,4],"capacidad":3},"expected":8,"preserveInput":true},
+      {"input":{"cantidades":[5,0,2],"capacidad":1},"expected":7,"preserveInput":true},
+      {"input":{"cantidades":[99,1,100,101],"capacidad":100},"expected":5,"preserveInput":true},
+      {"input":{"cantidades":[6,7],"capacidad":8},"expected":2,"preserveInput":true},
+      {"input":{"cantidades":[21,0,10,4],"capacidad":10},"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve({ cantidades, capacidad }) {\n  return cantidades.reduce((total, n) => total + Math.ceil(n / capacidad), 0);\n}\n"
+  },
+  {
+    "id": "patch-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "En renommant une photo, l’album efface parfois une partie du titre. Lance les tests du projet et vérifie qu’au moins un test échoue avant de modifier album/original.js. Corrige la fonction pour qu’elle retire une seule fois la mention exacte « -copie » en fin de titre. Garde tout le reste tel quel, y compris les espaces et les majuscules. Renvoie le titre obtenu sans modifier les données d’entrée. Enregistre la correction et relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "album/original.js": "function solve({ titre }) {\n  return titre.replace('-copie', '');\n}\n",
+      "album/fichier.js": "function fichier(titre) {\n  return titre + '.jpg';\n}\n",
+      "docs/album.md": "# Titres des photos\n\nLe champ titre est une chaîne sur une seule ligne, sans extension de fichier. Le titre peut être vide. Le logiciel de retouche ajoute la mention -copie chaque fois qu’il crée un double.\n",
+      "selection.json": "{\"album\":\"Falaise\",\"format\":\"jpg\"}\n"
+    },
+    "file": "album/original.js",
+    "publicTests": [
+      {"input":{"titre":"Lac-copie-2"},"expected":"Lac-copie-2","preserveInput":true},
+      {"input":{"titre":"Matin-copie"},"expected":"Matin","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"titre":"Île"},"expected":"Île","preserveInput":true},
+      {"input":{"titre":"Mer-copie-B-copie"},"expected":"Mer-copie-B","preserveInput":true},
+      {"input":{"titre":"Rue-Copie"},"expected":"Rue-Copie","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"titre":"-copie"},"expected":"","preserveInput":true},
+      {"input":{"titre":"-copie du parc"},"expected":"-copie du parc","preserveInput":true},
+      {"input":{"titre":"Ciel-copie-copie"},"expected":"Ciel-copie","preserveInput":true},
+      {"input":{"titre":" Bateau -copie"},"expected":" Bateau ","preserveInput":true},
+      {"input":{"titre":"Moulin-copie "},"expected":"Moulin-copie ","preserveInput":true},
+      {"input":{"titre":""},"expected":"","preserveInput":true},
+      {"input":{"titre":"A-copieB-copie-copie"},"expected":"A-copieB-copie","preserveInput":true},
+      {"input":{"titre":"deux-copies"},"expected":"deux-copies","preserveInput":true}
+    ],
+    "reference": "function solve({ titre }) {\n  return titre.replace(/-copie$/, '');\n}\n"
+  },
+  {
+    "id": "patch-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The audiobook catalog shows books that match just one of my selected genres. Fix audiobooks/filter.js so each result has every selected genre. With no genres selected, show all books. Match genre names exactly and return the book IDs in catalog order without changing the input. Save the change and run all project tests to check that they pass.",
+    "files": {
+      "shelf.json": "{\"section\":\"Audiobooks\",\"view\":\"list\"}\n",
+      "docs/genres.md": "# Genre picker\n\nThe books array lists each audiobook once, with a string id and a genres array of strings. The selected array contains the genre names checked in the picker. Any of these arrays can be empty. A book may have more genres than the reader selected.\n",
+      "audiobooks/filter.js": "function solve({ books, selected }) {\n  return books.filter(book => selected.some(genre => book.genres.includes(genre))).map(book => book.id);\n}\n",
+      "audiobooks/runtime.js": "function runtime(minutes) {\n  return minutes + ' min';\n}\n"
+    },
+    "file": "audiobooks/filter.js",
+    "publicTests": [
+      {"input":{"books":[{"id":"B1","genres":["Travel","History"]},{"id":"B2","genres":["Travel"]}],"selected":["Travel","History"]},"expected":["B1"],"preserveInput":true},
+      {"input":{"books":[{"id":"J","genres":["Art"]},{"id":"K","genres":["Cooking"]}],"selected":["Cooking"]},"expected":["K"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"books":[],"selected":["Fantasy"]},"expected":[],"preserveInput":true},
+      {"input":{"books":[{"id":"N","genres":[]},{"id":"D","genres":["Poetry"]}],"selected":[]},"expected":["N","D"],"preserveInput":true},
+      {"input":{"books":[{"id":"T","genres":["Sport","Memoir","Travel"]}],"selected":["Memoir","Sport"]},"expected":["T"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"books":[{"id":"Z","genres":["Art"]},{"id":"A","genres":["Music"]}],"selected":["Music","Art"]},"expected":[],"preserveInput":true},
+      {"input":{"books":[{"id":"C","genres":["Art","Poetry"]},{"id":"B","genres":["Art"]},{"id":"A","genres":["Poetry","Art","Dance"]}],"selected":["Poetry","Art"]},"expected":["C","A"],"preserveInput":true},
+      {"input":{"books":[{"id":"Q","genres":["Fiction"]},{"id":"X","genres":["fiction","Travel"]}],"selected":["fiction"]},"expected":["X"],"preserveInput":true},
+      {"input":{"books":[{"id":"L","genres":["Mystery","Drama"]},{"id":"M","genres":["Drama","Comedy"]}],"selected":["Drama","Mystery","Comedy"]},"expected":[],"preserveInput":true},
+      {"input":{"books":[{"id":"R","genres":["Art"]},{"id":"P","genres":["Fiction"]},{"id":"V","genres":[]}],"selected":[]},"expected":["R","P","V"],"preserveInput":true},
+      {"input":{"books":[{"id":"S","genres":["Law","History"]},{"id":"F","genres":["Law","History","Art"]}],"selected":["History","Law","Art"]},"expected":["F"],"preserveInput":true},
+      {"input":{"books":[{"id":"T","genres":["Rock"]},{"id":"O","genres":["Rock opera","Opera"]},{"id":"H","genres":[]}],"selected":["Rock","Opera"]},"expected":[],"preserveInput":true},
+      {"input":{"books":[{"id":"Y","genres":["Food","Travel"]},{"id":"A","genres":["Travel","Food"]}],"selected":["Travel","Food"]},"expected":["Y","A"],"preserveInput":true}
+    ],
+    "reference": "function solve({ books, selected }) {\n  return books.filter(book => selected.every(genre => book.genres.includes(genre))).map(book => book.id);\n}\n"
+  },
+  {
+    "id": "patch-05",
+    "workload": "code",
+    "language": "es",
+    "request": "La clasificación de la contrarreloj sale mal cuando los ciclistas toman la salida a distintas horas. Ejecuta las pruebas del proyecto y comprueba que alguna falla antes de editar ciclismo/tiempos.js. Ordena los dorsales de menor a mayor tiempo empleado entre la salida y la llegada. En caso de empate, respeta el orden de entrada. Devuelve solo la lista de dorsales sin modificar los registros. Guarda el arreglo y vuelve a ejecutar todas las pruebas del proyecto para confirmar que pasan.",
+    "files": {
+      "ciclismo/tiempos.js": "function solve({ registros }) {\n  return [...registros]\n    .sort((a, b) => a.llegada - b.llegada)\n    .map(r => r.dorsal);\n}\n",
+      "etapa.json": "{\"recorrido\":\"Puerto\",\"tipo\":\"contrarreloj\"}\n",
+      "ciclismo/ficha.js": "function ficha(dorsal) {\n  return 'Dorsal ' + dorsal;\n}\n",
+      "docs/cronometraje.md": "# Tiempos de etapa\n\nLa lista registros incluye una fila por ciclista, con su dorsal numérico y los instantes de salida y llegada en segundos enteros desde el inicio de la prueba. Cada llegada es posterior a su salida. Las filas pueden venir en cualquier orden.\n"
+    },
+    "file": "ciclismo/tiempos.js",
+    "publicTests": [
+      {"input":{"registros":[{"dorsal":14,"salida":0,"llegada":120},{"dorsal":2,"salida":60,"llegada":150}]},"expected":[2,14],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":8,"salida":20,"llegada":80},{"dorsal":1,"salida":20,"llegada":70}]},"expected":[1,8],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"registros":[{"dorsal":12,"salida":90,"llegada":200}]},"expected":[12],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":32,"salida":45,"llegada":145},{"dorsal":17,"salida":10,"llegada":110}]},"expected":[32,17],"preserveInput":true},
+      {"input":{"registros":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"registros":[{"dorsal":21,"salida":10,"llegada":115},{"dorsal":3,"salida":60,"llegada":115}]},"expected":[3,21],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":9,"salida":60,"llegada":140},{"dorsal":2,"salida":0,"llegada":100},{"dorsal":4,"salida":30,"llegada":80}]},"expected":[4,9,2],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":50,"salida":0,"llegada":100},{"dorsal":11,"salida":10,"llegada":110},{"dorsal":19,"salida":20,"llegada":120}]},"expected":[50,11,19],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":82,"salida":100,"llegada":130},{"dorsal":10,"salida":50,"llegada":80},{"dorsal":15,"salida":10,"llegada":39}]},"expected":[15,82,10],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":6,"salida":45,"llegada":1045},{"dorsal":44,"salida":0,"llegada":1020},{"dorsal":12,"salida":15,"llegada":1020},{"dorsal":5,"salida":30,"llegada":1080}]},"expected":[6,12,44,5],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":7,"salida":1000,"llegada":1010},{"dorsal":42,"salida":15,"llegada":30}]},"expected":[7,42],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":55,"salida":45,"llegada":70},{"dorsal":20,"salida":10,"llegada":70},{"dorsal":3,"salida":55,"llegada":70}]},"expected":[3,55,20],"preserveInput":true},
+      {"input":{"registros":[{"dorsal":12,"salida":0,"llegada":7300},{"dorsal":11,"salida":60,"llegada":7361},{"dorsal":10,"salida":120,"llegada":7422}]},"expected":[12,11,10],"preserveInput":true}
+    ],
+    "reference": "function solve({ registros }) {\n  return [...registros]\n    .sort((a, b) => (a.llegada - a.salida) - (b.llegada - b.salida))\n    .map(r => r.dorsal);\n}\n"
+  },
+  {
+    "id": "patch-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le graphique du jardin affiche encore de la lumière quand le capteur indique zéro. Corrige jardin/luminosite.js pour remplacer chaque valeur null par la dernière mesure connue, même si elle vaut zéro. Tant qu’il n’y a aucune mesure connue, laisse les valeurs null. Renvoie la série dans le même ordre sans toucher aux données d’origine. Enregistre la correction puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "jardin/unite.js": "function unite(valeur) {\n  return valeur + ' lx';\n}\n",
+      "docs/capteur.md": "# Éclairage du jardin\n\nLe tableau mesures contient un relevé par minute, dans l’ordre chronologique. Chaque relevé est un nombre entier positif ou nul exprimé en lux. La valeur null signale une mesure manquante. La série peut être vide.\n",
+      "jardin/luminosite.js": "function solve({ mesures }) {\n  let derniere = null;\n  return mesures.map(valeur => {\n    derniere = valeur || derniere;\n    return derniere;\n  });\n}\n",
+      "station.json": "{\"lieu\":\"Roseraie\",\"unite\":\"lux\"}\n"
+    },
+    "file": "jardin/luminosite.js",
+    "publicTests": [
+      {"input":{"mesures":[23,0,null]},"expected":[23,0,0],"preserveInput":true},
+      {"input":{"mesures":[null,7,null]},"expected":[null,7,7],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"mesures":[]},"expected":[],"preserveInput":true},
+      {"input":{"mesures":[null,null]},"expected":[null,null],"preserveInput":true},
+      {"input":{"mesures":[0,5]},"expected":[0,5],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"mesures":[null,0,null,null,4]},"expected":[null,0,0,0,4],"preserveInput":true},
+      {"input":{"mesures":[0]},"expected":[0],"preserveInput":true},
+      {"input":{"mesures":[2,null,null,0,null,8,null]},"expected":[2,2,2,0,0,8,8],"preserveInput":true},
+      {"input":{"mesures":[0,0,0]},"expected":[0,0,0],"preserveInput":true},
+      {"input":{"mesures":[42,null,23,1,null,null]},"expected":[42,42,23,1,1,1],"preserveInput":true},
+      {"input":{"mesures":[null,null,9,0]},"expected":[null,null,9,0],"preserveInput":true},
+      {"input":{"mesures":[100000,0,1,0,null]},"expected":[100000,0,1,0,0],"preserveInput":true},
+      {"input":{"mesures":[null,null,15,null,15]},"expected":[null,null,15,15,15],"preserveInput":true}
+    ],
+    "reference": "function solve({ mesures }) {\n  let derniere = null;\n  return mesures.map(valeur => {\n    derniere = valeur ?? derniere;\n    return derniere;\n  });\n}\n"
+  }
+]

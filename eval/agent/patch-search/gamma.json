@@ -1,0 +1,200 @@
+[
+  {
+    "id": "patch-13",
+    "workload": "code",
+    "language": "en",
+    "request": "The bike rental dashboard understates how many bikes people can pick up when one station is overbooked. Run the project tests and confirm a failure before editing fleet/available.js. Fix the total by subtracting reservations from the bike count at each station. An overbooked station contributes zero and its excess reservations stay there. Leave the station records intact. Save the fix and rerun all project tests to verify it.",
+    "files": {
+      "docs/fleet.md": "# Walk-up rentals\n\nThe stations array contains one record per rental station. bikes counts the bikes on the rack and reserved counts outstanding bookings for pickup there. Both are nonnegative integers. The dashboard shows a single count for the whole fleet.\n",
+      "fleet/station.js": "function label(code) {\n  return 'Rack ' + code;\n}\n",
+      "fleet/available.js": "function solve({ stations }) {\n  let total = 0;\n  for (const station of stations) {\n    total += station.bikes - station.reserved;\n  }\n  return total;\n}\n",
+      "map.json": "{\"area\":\"Riverside\",\"mode\":\"pickup\"}\n"
+    },
+    "file": "fleet/available.js",
+    "publicTests": [
+      {"input":{"stations":[{"bikes":5,"reserved":2},{"bikes":1,"reserved":3}]},"expected":3,"preserveInput":true},
+      {"input":{"stations":[{"bikes":4,"reserved":4},{"bikes":3,"reserved":1}]},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"stations":[]},"expected":0,"preserveInput":true},
+      {"input":{"stations":[{"bikes":0,"reserved":3},{"bikes":1,"reserved":0}]},"expected":1,"preserveInput":true},
+      {"input":{"stations":[{"bikes":2,"reserved":2}]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"stations":[{"bikes":8,"reserved":0},{"bikes":0,"reserved":9},{"bikes":2,"reserved":1}]},"expected":9,"preserveInput":true},
+      {"input":{"stations":[{"bikes":12,"reserved":3}]},"expected":9,"preserveInput":true},
+      {"input":{"stations":[{"bikes":1,"reserved":1},{"bikes":3,"reserved":5},{"bikes":2,"reserved":4}]},"expected":0,"preserveInput":true},
+      {"input":{"stations":[{"bikes":3,"reserved":8},{"bikes":4,"reserved":2},{"bikes":9,"reserved":1},{"bikes":0,"reserved":1}]},"expected":10,"preserveInput":true},
+      {"input":{"stations":[{"bikes":1,"reserved":0},{"bikes":1,"reserved":0},{"bikes":0,"reserved":1},{"bikes":1,"reserved":0}]},"expected":3,"preserveInput":true},
+      {"input":{"stations":[{"bikes":0,"reserved":0},{"bikes":0,"reserved":0}]},"expected":0,"preserveInput":true},
+      {"input":{"stations":[{"bikes":7,"reserved":5},{"bikes":1,"reserved":1},{"bikes":6,"reserved":8}]},"expected":2,"preserveInput":true},
+      {"input":{"stations":[{"bikes":4,"reserved":6},{"bikes":4,"reserved":6},{"bikes":4,"reserved":0}]},"expected":4,"preserveInput":true}
+    ],
+    "reference": "function solve({ stations }) {\n  let total = 0;\n  for (const station of stations) {\n    total += Math.max(0, station.bikes - station.reserved);\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "patch-14",
+    "workload": "code",
+    "language": "es",
+    "request": "La gráfica de temperatura pierde algunos cambios al pasar por los cero grados. Corrige clima/cambios.js para que devuelva la diferencia entre cada lectura y la anterior en orden cronológico. El cero es una lectura válida. Si falta cualquiera de las dos lecturas, omite ese par sin unir los extremos del hueco. Conserva los datos originales, guarda la corrección y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "clima/cambios.js": "function solve({ lecturas }) {\n  const cambios = [];\n  for (let i = 1; i < lecturas.length; i++) {\n    const anterior = lecturas[i - 1];\n    const actual = lecturas[i];\n    if (anterior && actual) cambios.push(actual - anterior);\n  }\n  return cambios;\n}\n",
+      "docs/estacion.md": "# Registro horario\n\nEl sensor envía una lista de lecturas por día. Cada posición de lecturas contiene una temperatura entera en grados Celsius o null si no hubo señal. El eje horizontal va desde la primera hora registrada hasta la última.\n",
+      "estacion.json": "{\"nombre\":\"Valle Alto\",\"unidad\":\"°C\"}\n",
+      "clima/rotulo.js": "function rotulo(hora) {\n  return hora + ' h';\n}\n"
+    },
+    "file": "clima/cambios.js",
+    "publicTests": [
+      {"input":{"lecturas":[-2,0,3]},"expected":[2,3],"preserveInput":true},
+      {"input":{"lecturas":[5,1,null,7,8]},"expected":[-4,1],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"lecturas":[null,0,null]},"expected":[],"preserveInput":true},
+      {"input":{"lecturas":[11,11,9]},"expected":[0,-2],"preserveInput":true},
+      {"input":{"lecturas":[3,0,null,-1]},"expected":[-3],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"lecturas":[0,-5]},"expected":[-5],"preserveInput":true},
+      {"input":{"lecturas":[1,null,4,0,-2,0]},"expected":[-4,-2,2],"preserveInput":true},
+      {"input":{"lecturas":[0,0,0]},"expected":[0,0],"preserveInput":true},
+      {"input":{"lecturas":[]},"expected":[],"preserveInput":true},
+      {"input":{"lecturas":[-7]},"expected":[],"preserveInput":true},
+      {"input":{"lecturas":[null,0,1,null,null,3,1]},"expected":[1,-2],"preserveInput":true},
+      {"input":{"lecturas":[8,3,0,1,1]},"expected":[-5,-3,1,0],"preserveInput":true},
+      {"input":{"lecturas":[-1,null,1,null,-3]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve({ lecturas }) {\n  const cambios = [];\n  for (let i = 1; i < lecturas.length; i++) {\n    const anterior = lecturas[i - 1];\n    const actual = lecturas[i];\n    if (anterior !== null && actual !== null) cambios.push(actual - anterior);\n  }\n  return cambios;\n}\n"
+  },
+  {
+    "id": "patch-15",
+    "workload": "code",
+    "language": "fr",
+    "request": "La fiche d’un manuscrit affiche encore son premier statut après plusieurs changements. Lance les tests du projet et vérifie qu’au moins un test échoue avant de modifier revue/statut.js. Corrige la fonction pour renvoyer le dernier statut enregistré pour le manuscrit demandé, ou null s’il est absent du journal. Garde le journal intact. Enregistre la correction et relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "revue.json": "{\"titre\":\"Les Cahiers\",\"numero\":18}\n",
+      "revue/titre.js": "function titre(numero) {\n  return 'Manuscrit ' + numero;\n}\n",
+      "docs/suivi.md": "# Comité de lecture\n\nLe journal contient les changements de statut, du plus ancien au plus récent. Chaque entrée indique la référence du manuscrit (ref) et son statut (statut). Les références sont des chaînes à comparer exactement, y compris les majuscules et les zéros initiaux. Le champ cible contient la référence recherchée.\n",
+      "revue/statut.js": "function solve({ journal, cible }) {\n  const entree = journal.find(item => item.ref === cible);\n  return entree ? entree.statut : null;\n}\n"
+    },
+    "file": "revue/statut.js",
+    "publicTests": [
+      {"input":{"journal":[{"ref":"M4","statut":"reçu"},{"ref":"M2","statut":"relu"},{"ref":"M4","statut":"accepté"}],"cible":"M4"},"expected":"accepté","preserveInput":true},
+      {"input":{"journal":[{"ref":"T1","statut":"reçu"},{"ref":"T2","statut":"en lecture"},{"ref":"T3","statut":"relu"}],"cible":"T2"},"expected":"en lecture","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"journal":[{"ref":"C1","statut":"relu"},{"ref":"C1","statut":"à revoir"},{"ref":"D2","statut":"relu"}],"cible":"C1"},"expected":"à revoir","preserveInput":true},
+      {"input":{"journal":[],"cible":"X8"},"expected":null,"preserveInput":true},
+      {"input":{"journal":[{"ref":"012","statut":"reçu"},{"ref":"AB","statut":"relu"}],"cible":"12"},"expected":null,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"journal":[{"ref":"A","statut":"reçu"},{"ref":"A","statut":"relu"},{"ref":"A","statut":"refusé"}],"cible":"A"},"expected":"refusé","preserveInput":true},
+      {"input":{"journal":[{"ref":"02","statut":"reçu"},{"ref":"2","statut":"relu"},{"ref":"02","statut":"corrigé"},{"ref":"2","statut":"accepté"}],"cible":"02"},"expected":"corrigé","preserveInput":true},
+      {"input":{"journal":[{"ref":"S3","statut":"relu"},{"ref":"s3","statut":"à revoir"},{"ref":"S3","statut":"corrigé"}],"cible":"s3"},"expected":"à revoir","preserveInput":true},
+      {"input":{"journal":[{"ref":"U9","statut":"relu"},{"ref":"U9","statut":"corrigé"},{"ref":"U9","statut":"relu"}],"cible":"U9"},"expected":"relu","preserveInput":true},
+      {"input":{"journal":[{"ref":"B4","statut":"relu"},{"ref":"B5","statut":"reçu"},{"ref":"B6","statut":"corrigé"},{"ref":"B5","statut":"en lecture"},{"ref":"B4","statut":"accepté"}],"cible":"B5"},"expected":"en lecture","preserveInput":true},
+      {"input":{"journal":[{"ref":"M20","statut":"reçu"},{"ref":"M21","statut":"reçu"}],"cible":"M2"},"expected":null,"preserveInput":true},
+      {"input":{"journal":[{"ref":"P","statut":"accepté"},{"ref":"P","statut":"à revoir"}],"cible":"P"},"expected":"à revoir","preserveInput":true},
+      {"input":{"journal":[{"ref":"Z7","statut":"reçu"}],"cible":"Z7"},"expected":"reçu","preserveInput":true}
+    ],
+    "reference": "function solve({ journal, cible }) {\n  const entree = journal.findLast(item => item.ref === cible);\n  return entree ? entree.statut : null;\n}\n"
+  },
+  {
+    "id": "patch-16",
+    "workload": "code",
+    "language": "en",
+    "request": "The print preview promises more labels than fit on the sheet. Fix press/capacity.js so it returns the number of whole labels that fit in a rectangular grid. Keep the labels upright and flush together. A leftover strip along one edge can’t be combined with scraps from another row. Preserve the input, save the fix and run all project tests to check that they pass.",
+    "files": {
+      "press/caption.js": "function caption(name, count) {\n  return name + ' (' + count + ')';\n}\n",
+      "press/capacity.js": "function solve({ sheet, label }) {\n  const columns = sheet.width / label.width;\n  const rows = sheet.height / label.height;\n  return Math.floor(columns * rows);\n}\n",
+      "print.json": "{\"job\":\"Seed packets\",\"unit\":\"mm\"}\n",
+      "docs/layout.md": "# Label sheets\n\nThe sheet and label objects each have a width and height in whole millimetres, from 1 to 2000. The sheet dimensions already exclude printer margins. Labels run parallel to the sheet edges and each occupies a single cell in the grid.\n"
+    },
+    "file": "press/capacity.js",
+    "publicTests": [
+      {"input":{"sheet":{"width":100,"height":120},"label":{"width":30,"height":40}},"expected":9,"preserveInput":true},
+      {"input":{"sheet":{"width":240,"height":160},"label":{"width":60,"height":40}},"expected":16,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"sheet":{"width":80,"height":80},"label":{"width":60,"height":60}},"expected":1,"preserveInput":true},
+      {"input":{"sheet":{"width":40,"height":50},"label":{"width":100,"height":80}},"expected":0,"preserveInput":true},
+      {"input":{"sheet":{"width":80,"height":150},"label":{"width":40,"height":60}},"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"sheet":{"width":100,"height":100},"label":{"width":110,"height":10}},"expected":0,"preserveInput":true},
+      {"input":{"sheet":{"width":60,"height":90},"label":{"width":30,"height":100}},"expected":0,"preserveInput":true},
+      {"input":{"sheet":{"width":210,"height":297},"label":{"width":63,"height":38}},"expected":21,"preserveInput":true},
+      {"input":{"sheet":{"width":200,"height":130},"label":{"width":50,"height":50}},"expected":8,"preserveInput":true},
+      {"input":{"sheet":{"width":120,"height":60},"label":{"width":60,"height":40}},"expected":2,"preserveInput":true},
+      {"input":{"sheet":{"width":70,"height":70},"label":{"width":70,"height":70}},"expected":1,"preserveInput":true},
+      {"input":{"sheet":{"width":150,"height":103},"label":{"width":49,"height":25}},"expected":12,"preserveInput":true},
+      {"input":{"sheet":{"width":1000,"height":1000},"label":{"width":250,"height":125}},"expected":32,"preserveInput":true}
+    ],
+    "reference": "function solve({ sheet, label }) {\n  const columns = sheet.width / label.width;\n  const rows = sheet.height / label.height;\n  return Math.floor(columns) * Math.floor(rows);\n}\n"
+  },
+  {
+    "id": "patch-17",
+    "workload": "code",
+    "language": "es",
+    "request": "En el editor de pódcast, al pasar de un tramo a otro se iluminan a la vez el que acaba y el que empieza. Ejecuta las pruebas del proyecto y confirma que alguna falla antes de editar audio/activos.js. Corrige la selección para incluir cada tramo desde el instante inicial hasta justo antes del final. Devuelve los nombres de todos los tramos activos en el orden de entrada, incluso si se solapan o tienen el mismo nombre. Deja los datos intactos. Guarda los cambios y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "episodio.json": "{\"titulo\":\"Voces del barrio\",\"unidad\":\"ms\"}\n",
+      "audio/activos.js": "function solve({ tiempo, tramos }) {\n  return tramos\n    .filter(t => t.inicio <= tiempo && tiempo <= t.fin)\n    .map(t => t.nombre);\n}\n",
+      "audio/duracion.js": "function duracion(tramo) {\n  return tramo.fin - tramo.inicio;\n}\n",
+      "docs/pistas.md": "# Línea de tiempo\n\nEl campo tiempo indica la posición del cursor. La lista tramos sigue el orden de las pistas en pantalla. Cada tramo tiene un nombre y dos marcas de tiempo, inicio y fin. Todas las marcas son enteros no negativos en milisegundos. El final de cada tramo es posterior al inicio.\n"
+    },
+    "file": "audio/activos.js",
+    "publicTests": [
+      {"input":{"tiempo":2000,"tramos":[{"nombre":"Intro","inicio":0,"fin":2000},{"nombre":"Voz","inicio":2000,"fin":9000}]},"expected":["Voz"],"preserveInput":true},
+      {"input":{"tiempo":4500,"tramos":[{"nombre":"Voz","inicio":1000,"fin":6000},{"nombre":"Fondo","inicio":0,"fin":5000}]},"expected":["Voz","Fondo"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"tiempo":0,"tramos":[{"nombre":"Inicio","inicio":0,"fin":300}]},"expected":["Inicio"],"preserveInput":true},
+      {"input":{"tiempo":800,"tramos":[{"nombre":"Corte","inicio":200,"fin":800}]},"expected":[],"preserveInput":true},
+      {"input":{"tiempo":3000,"tramos":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"tiempo":500,"tramos":[{"nombre":"A","inicio":0,"fin":500},{"nombre":"A","inicio":500,"fin":1000},{"nombre":"B","inicio":500,"fin":700}]},"expected":["A","B"],"preserveInput":true},
+      {"input":{"tiempo":999,"tramos":[{"nombre":"Voz","inicio":0,"fin":1000},{"nombre":"Voz","inicio":998,"fin":1000}]},"expected":["Voz","Voz"],"preserveInput":true},
+      {"input":{"tiempo":1000,"tramos":[{"nombre":"Voz","inicio":0,"fin":1000},{"nombre":"Voz","inicio":998,"fin":1000}]},"expected":[],"preserveInput":true},
+      {"input":{"tiempo":700,"tramos":[{"nombre":"Eco","inicio":200,"fin":700},{"nombre":"Sala","inicio":0,"fin":701},{"nombre":"Voz","inicio":690,"fin":700}]},"expected":["Sala"],"preserveInput":true},
+      {"input":{"tiempo":100,"tramos":[{"nombre":"B","inicio":101,"fin":120},{"nombre":"A","inicio":80,"fin":99}]},"expected":[],"preserveInput":true},
+      {"input":{"tiempo":42,"tramos":[{"nombre":"Golpe","inicio":42,"fin":43},{"nombre":"Coro","inicio":0,"fin":42}]},"expected":["Golpe"],"preserveInput":true},
+      {"input":{"tiempo":10,"tramos":[{"nombre":"Z","inicio":10,"fin":11},{"nombre":"A","inicio":2,"fin":30},{"nombre":"M","inicio":10,"fin":40}]},"expected":["Z","A","M"],"preserveInput":true},
+      {"input":{"tiempo":330000,"tramos":[{"nombre":"Fin","inicio":120000,"fin":330000},{"nombre":"Créditos","inicio":330001,"fin":355000}]},"expected":[],"preserveInput":true}
+    ],
+    "reference": "function solve({ tiempo, tramos }) {\n  return tramos\n    .filter(t => t.inicio <= tiempo && tiempo < t.fin)\n    .map(t => t.nombre);\n}\n"
+  },
+  {
+    "id": "patch-18",
+    "workload": "code",
+    "language": "fr",
+    "request": "Dans la galerie, le bouton de retour donne parfois un indice négatif. Corrige galerie/position.js pour renvoyer l’indice de la photo à afficher après un déplacement vers l’avant ou l’arrière. La dernière photo précède la première et on peut faire plusieurs tours dans les deux sens. Préserve les données d’entrée. Enregistre la modification puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/galerie.md": "# Navigation dans un album\n\nLe champ taille donne le nombre de photos de l’album, de 1 à 500. L’indice actuel est un entier entre 0 et taille moins un. Le champ pas est un entier entre −10000 et 10000. Un pas positif avance dans la liste, un pas négatif fait reculer et un pas nul garde la photo affichée.\n",
+      "album.json": "{\"titre\":\"Le long du canal\",\"ordre\":\"prise de vue\"}\n",
+      "galerie/position.js": "function solve({ taille, actuel, pas }) {\n  const destination = actuel + pas;\n  return destination % taille;\n}\n",
+      "galerie/compteur.js": "function compteur(indice, taille) {\n  return (indice + 1) + ' / ' + taille;\n}\n"
+    },
+    "file": "galerie/position.js",
+    "publicTests": [
+      {"input":{"taille":6,"actuel":0,"pas":-1},"expected":5,"preserveInput":true},
+      {"input":{"taille":5,"actuel":4,"pas":2},"expected":1,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"taille":9,"actuel":4,"pas":-3},"expected":1,"preserveInput":true},
+      {"input":{"taille":4,"actuel":1,"pas":-12},"expected":1,"preserveInput":true},
+      {"input":{"taille":3,"actuel":2,"pas":0},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"taille":1,"actuel":0,"pas":-93},"expected":0,"preserveInput":true},
+      {"input":{"taille":7,"actuel":3,"pas":-6},"expected":4,"preserveInput":true},
+      {"input":{"taille":8,"actuel":2,"pas":-18},"expected":0,"preserveInput":true},
+      {"input":{"taille":5,"actuel":0,"pas":-24},"expected":1,"preserveInput":true},
+      {"input":{"taille":11,"actuel":10,"pas":24},"expected":1,"preserveInput":true},
+      {"input":{"taille":500,"actuel":499,"pas":-10000},"expected":499,"preserveInput":true},
+      {"input":{"taille":12,"actuel":11,"pas":1},"expected":0,"preserveInput":true},
+      {"input":{"taille":6,"actuel":2,"pas":-23},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve({ taille, actuel, pas }) {\n  const destination = actuel + pas;\n  return ((destination % taille) + taille) % taille;\n}\n"
+  }
+]

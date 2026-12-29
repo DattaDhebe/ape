@@ -1,0 +1,18 @@
+{
+  "alpha.json": "f58f08fc585c5ad4e9876d93b1544fc46def5ea0d5d728a77cf6a36ab918ca14",
+  "beta.json": "721cdedde66a0b3c79ff33f71c609e75f7537013760d2fd80713c57dbb51986f",
+  "gamma.json": "dbad8e4f97d7b0584270c9ddcdd258eb9b885208a3ffcdae1b785c9ec321879f",
+  "../after-edit/repairs.json": "efca497d6e30ff66e1b1428c34af0cfdd39ed19e2e9ba166ea60969cd09b66ad",
+  "../approved/repairs.json": "82ff71db4d7cc05447ac959a3ffafa6686ec2762a171046bd46169b3acee365e",
+  "../documents/repairs.json": "2bf59004c132d01363fc2bf9cdb0daeb73e96550e6995539c2ea47c8a49f2db6",
+  "../reading/repairs.json": "74b7c0506fe0a0ee7fb28f3a67f9ba22d6954c12dd9245912ea98cce6dbd9f31",
+  "../suite-feedback/repairs.json": "75c655422bedae52776a41d9e0d87d66b58e26f6bf78a0a9cf49e3ed64f65d69",
+  "../tool-guide/repairs.json": "6140a89abb8179439fbf6b9dab3e81faa8d784f47f7c72a178e730afbdbd3852",
+  "../workbench-role/repairs.json": "5aba0ef8a6302768335071ad3bba0ab8ee6b9e7cac7036be60ae249e009ba122",
+  "DESIGN.md": "cb08e8c3e19587b4fd31dcad34991032a173657ccae856eb8caa84a52a555731",
+  "screen.mjs": "12fd2067ebd8ff979c54b8da7a818284e0abb10b5b1e2a8dcdb123e433853210",
+  "../../../profiles/comparison.mjs": "583b24ca2bf4281418e0225bc74007eaeac32c77a14adbc7cfb1b6e7b1b5388d",
+  "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+  "../../../integrations/patch-search/index.mjs": "0352f50477dc6e13d86d704381490452fd27825470d4fb93ae4dbbb52428cca6",
+  "../../../integrations/patch-search/vendor/acorn.mjs": "efb0124a960b34d53f9928c4926bfcfd300bb6a3d7ab64ee949b3a8bed1c7e5f"
+}
