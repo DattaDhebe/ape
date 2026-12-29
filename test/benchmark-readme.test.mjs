@@ -29,16 +29,17 @@ test('README shows both clients and the paired totals before the setup instructi
   }
 });
 
-test('light and dark README charts for desktop and mobile reproduce the verified ledger', async () => {
+test('light and dark chart exports for desktop and mobile reproduce the verified ledger', async () => {
   const files = await benchmarkFiles();
   const readme = await read('README.md');
   const data = await published();
   const rows = mix(data).filter(row => row.task === 'all');
   assert.equal(files.size, 8);
-  assert.match(readme, /benchmark-light\.svg" alt="First-pass accuracy/);
+  assert.ok(readme.includes('benchmarks/?play=1#format'));
+  assert.ok(readme.includes('languages/constraints.html'));
   for (const [file, svg] of files) {
     assert.equal(await read('assets/' + file), svg);
-    assert.ok(readme.includes('"./assets/' + file + '"'));
+    assert.ok(!readme.includes('./assets/' + file));
     assert.match(svg, /aria-labelledby="title desc"/);
     assert.doesNotMatch(svg, /<(script|image|foreignObject)|href=|url\(|NaN|Infinity/i);
     if (file.startsWith('accuracy-')) {

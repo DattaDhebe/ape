@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#agent-benchmark)
+**[▶ Play the benchmarks](https://dattadhebe.github.io/ape/benchmarks/?play=1)** · **[Compare five models](https://dattadhebe.github.io/ape/languages/models.html)** · [What works today](GOAL.md#current-status) · [Read the results](#agent-benchmark)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](https://dattadhebe.github.io/ape/reporter/feedback.html) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -25,13 +25,9 @@ Give your agent the same request in two sample projects, one with the coding rul
 
 > Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/save-test-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/save-test-light.svg">
-  <img width="100%" src="./assets/save-test-dark.svg" alt="A first click starts one save request. A second click while saving must send no extra request. If saving fails, the user must be able to retry.">
-</picture>
+**[Try the double-click and retry test in your browser →](https://dattadhebe.github.io/ape/#practice)**
 
-[**Start the exercise →**](https://dattadhebe.github.io/ape/#practice) · [Resolver en español](https://dattadhebe.github.io/ape/#practice/es) · [Inspect the code](examples/save-button) · [Read the coding rule](profiles/coding.md)
+[Resolver en español](https://dattadhebe.github.io/ape/#practice/es) · [Inspect the code](examples/save-button) · [Read the coding rule](profiles/coding.md)
 
 1. [Choose your agent](https://dattadhebe.github.io/ape/#practice) and click **Download both projects**. The ZIP is built in your browser. Unzip it outside your other projects. Open `standard/` and `ape/` separately. Both have the same broken button and tests. Only `ape/` has your selected instructions. For custom agents, apply the included `project-rule.txt` to that folder alone.
 2. With Node.js 22 or 24, run `node check.mjs` in both folders. Both starters fail. Use a fresh session in each folder with the same agent, model, settings and tools. Send the Save request above. Have the agent edit only `save.mjs`.
@@ -58,7 +54,7 @@ Enable local tracking. Each time APE reuses a checked answer, **your terminal sh
 
 **How much could caching save?** For rated `ape ask --track` tasks, compare cost per success at your rates and at full input price. The **theoretical cache ceiling** shows the most you could save if every remaining fresh input token qualified for the read discount. Only checked answers reused in place of a model call count toward APE savings. [How the estimates work](examples/savings.md#see-what-the-savings-delivered).
 
-[![Recorded example. The latest replay saved an estimated 1,693 tokens and $0.001702. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
+[**Watch the live dashboard →**](https://dattadhebe.github.io/ape/savings/) The recorded example shows **1,693 tokens** and **$0.001702** avoided in the latest session. This week and this month each show **7,154 tokens** and **$0.007172** avoided.
 
 *Recorded example with local Qwen3 4B Instruct.* Codex and Claude Code each answered a number comparison and reused the checked answer once. Two exact repeats account for the 50% in this example. APE prices skipped calls from their originals at example rates. The week and month overlap. [See the receipts and calculation](examples/savings.md#what-the-numbers-mean).
 
@@ -91,6 +87,10 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
+**[▶ Play accuracy, tokens and cost](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat)** · [Five local models](https://dattadhebe.github.io/ape/benchmarks/?play=1#models) · [Qwen Code, OpenCode and Pi](https://dattadhebe.github.io/ape/benchmarks/?play=1#short) · [Verified fixes](https://dattadhebe.github.io/ape/benchmarks/?play=1#repairs)
+
+Choose a study and press **Play metrics** to step through the comparisons. Select a measure to pause on it. Under **Cost / success**, switch between discounted and full input prices.
+
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
@@ -99,14 +99,7 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 **Both agents used more tokens. Cheaper cache reads lowered the estimated cost per correct answer.** Codex gained one correct repair. Claude Code kept the same correct answers. Neither lost a pass on these tasks.
 
-<a href="https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat">
-  <picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/cache-comparison-mobile-dark.svg">
-    <source media="(max-width: 640px)" srcset="./assets/cache-comparison-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cache-comparison-dark.svg">
-    <img width="100%" src="./assets/cache-comparison-light.svg" alt="New set, original to APE plus stable context. Codex passed 11 to 12 of 48. Claude Code stayed at 22. At 10% read price, cost per success fell 37.29% and 42.00%. At full price it fell 6.48% for Codex and rose 4.35% for Claude Code. Earlier results use different tasks.">
-  </picture>
-</a>
+[**▶ Watch the replication**](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat) · [Play the first study](https://dattadhebe.github.io/ape/benchmarks/?play=1#first)
 
 **Replication · 288 local Qwen3 4B Instruct sessions.** Each agent tried 24 English, Spanish and French requests twice in each of three setups. One attempt per request means first and final scores match. The table compares the original project with the APE guide plus an experimental setting that keeps the start of requests consistent.
 
@@ -121,18 +114,29 @@ The first study started cold once per 24 requests. The replication started cold 
 
 [**Compare studies, workloads and prices →**](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat) · [Per-round results](eval/agent/cache-repeat/results.md) · [Download 288 attempts](docs/languages/cache-repeat.csv) · [Method](eval/agent/cache-repeat/README.md)
 
+### Do shorter prompts save money across models?
+
+[**▶ Play all five models**](https://dattadhebe.github.io/ape/benchmarks/?play=1#models) · [Filter by language, task and round](https://dattadhebe.github.io/ape/languages/models.html) · [Download CSV](docs/languages/models.csv)
+
+**Every model used fewer tokens. Four lost previously correct answers.** On 32 public support and order cases in English, Hindi, Japanese and Spanish, we compared the original prompt with a shorter one. Two rounds gave 64 attempts per prompt per model, 640 direct local calls in total.
+
+| Model | Correct / 64 | Lost / gained | Total tokens | Estimated USD per pass | Change per pass |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5 Coder 7B | 46 → 48 | 6 / 8 | 11,034 → 7,674 | $0.0002557 → $0.0001735 | 32.13% lower |
+| Qwen3 4B Instruct | 48 → 38 | 10 / 0 | 12,410 → 10,105 | $0.0003597 → $0.0004751 | 32.08% higher |
+| DeepSeek-R1 1.5B | 0 → 0 | 0 / 0 | 18,329 → 14,912 | — → — | Undefined |
+| SmolLM2 1.7B | 9 → 12 | 6 / 9 | 18,899 → 12,459 | $0.0032316 → $0.0015850 | 50.95% lower |
+| Phi-4 Mini 3.8B | 52 → 34 | 24 / 6 | 6,688 → 4,854 | $0.0001391 → $0.0001728 | 24.19% higher |
+
+DeepSeek-R1 1.5B hit the 128-token limit on 125 calls and had no exact passes. Its cost per pass is undefined. Estimates include failures at $1 per million input tokens and $4 per million output tokens, with no cache discount. These are prompt checks. [Qwen Code, OpenCode and Pi](#original-project--ape-guide-on-short-requests) were tested separately as coding agents.
+
+**Grok has no recorded run here.** [Test Grok or another chat model with the same 128 requests](eval/global/PORTABLE.md) or [review the five local runs](eval/global/MODELS.md). The public practice set cannot establish savings on your own projects.
+
 ### Can APE suggest a tested fix before the agent edits?
 
 **Claude Code verified one more repair and used 5.77% fewer tokens. Codex verified three fewer.** In 144 local sessions, each client attempted 18 JavaScript projects twice per setup on Qwen3 4B Instruct. The optional reader used Acorn to find a single tested edit on five projects. Agents still had to save the change and receive the required test results.
 
-<a href="https://dattadhebe.github.io/ape/reporter/patch-search.html">
-  <picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/verified-repairs-mobile-dark.svg">
-    <source media="(max-width: 640px)" srcset="./assets/verified-repairs-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/verified-repairs-dark.svg">
-    <img width="100%" src="./assets/verified-repairs-light.svg" alt="Out of 36 pairs each, Codex kept 8 verified repairs, gained 2 and lost 5. Claude Code kept 17, gained 2 and lost 1. Each square represents one pair.">
-  </picture>
-</a>
+[**▶ Compare verified repairs**](https://dattadhebe.github.io/ape/benchmarks/?play=1#repairs) · Codex kept 8, gained 2 and lost 5. Claude Code kept 17, gained 2 and lost 1.
 
 | Original → search | Working / 36 | Verified / 36 | Recorded tokens | Estimated USD per verified fix |
 |---|---:|---:|---:|---:|
@@ -246,7 +250,7 @@ In [180 separate sessions](eval/agent/after-edit/README.md), we kept the opening
 
 In the [guide and regression reporter trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional.
 
-[![Estimated total spend fell 24.7% in Claude Code and rose 0.9% in Codex. Cost per successful task went up for both.](assets/agent-savings.svg)](https://dattadhebe.github.io/ape/reporter/feedback.html#claude)
+[**▶ Compare cost per success with the reporter**](https://dattadhebe.github.io/ape/benchmarks/?play=1#reporter)
 
 Each setup ran 15 projects twice per client in English, French and Spanish. The tasks covered code repairs, extraction, classification and writing. The [180 attempts](eval/agent/suite-feedback/README.md) also include a third setup with just the guide.
 
@@ -258,6 +262,8 @@ Each setup ran 15 projects twice per client in English, French and Spanish. The 
 Claude Code used **17.9% fewer tokens**. It lost six previously passing attempts and gained two. Codex used **5.3% more tokens**. It gained two verified repairs and lost three extractions. [See all three setups by task and round](eval/agent/suite-feedback/results.md) · [Download 180 attempts](https://dattadhebe.github.io/ape/reporter/feedback.csv)
 
 ### Original project → APE guide on short requests
+
+[**▶ Play the three-agent comparison**](https://dattadhebe.github.io/ape/benchmarks/?play=1#short)
 
 The [other 72 attempts](eval/agent/extra-clients/README.md) used six classification and extraction requests, each run twice. Each session started with an unloaded model and allowed one call. These clients did not run a test reporter. Compare each agent with itself.
 
@@ -317,14 +323,7 @@ We tested whether APE could return test results immediately after a verified sav
 
 We ran **480 single-turn sessions in six languages** on the same local Qwen3 4B Instruct model. The tasks were classifying build reports and extracting dispatch IDs. **Before**, the model answered freely. **After**, APE’s [experimental profile](profiles/constrained.mjs) restricted output to the application’s allowed labels or ID format. The prompts stayed the same.
 
-<a href="https://dattadhebe.github.io/ape/languages/constraints.html">
-  <picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/benchmark-mobile-dark.svg">
-    <source media="(max-width: 640px)" srcset="./assets/benchmark-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark-dark.svg">
-    <img width="100%" src="./assets/benchmark-light.svg" alt="First-pass accuracy rose from 49.2% to 58.3% in Codex and from 53.3% to 55.0% in Claude Code. Compare total tokens and estimated cost per success in the table below.">
-  </picture>
-</a>
+[**▶ Watch the six-language results**](https://dattadhebe.github.io/ape/benchmarks/?play=1#format)
 
 | Before → after | Correct on first try | Total tokens | Estimated spend | Cost per correct answer |
 |---|---:|---:|---:|---:|
@@ -336,16 +335,9 @@ We ran **480 single-turn sessions in six languages** on the same local Qwen3 4B 
 <details>
 <summary>Compare first-pass accuracy in all six languages</summary>
 
-<a href="https://dattadhebe.github.io/ape/languages/constraints.html">
-  <picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/accuracy-mobile-dark.svg">
-    <source media="(max-width: 640px)" srcset="./assets/accuracy-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/accuracy-dark.svg">
-    <img width="100%" src="./assets/accuracy-light.svg" alt="Correct answers out of ten per task in six languages. Both clients improved on Arabic build reports. Claude Code lost eight Simplified Chinese build answers. Codex lost four Arabic ID answers.">
-  </picture>
-</a>
+[**Choose a language and task →**](https://dattadhebe.github.io/ape/languages/constraints.html)
 
-Each cell combines two runs of five cases. For example, Codex improved from 2 to 6 on Arabic build reports but fell from 6 to 2 on Arabic dispatch IDs. [Review each round and the paired gains and losses](eval/agent/constrained/README.md#what-changed-in-each-language).
+Each language and task combines two runs of five cases. For example, Codex improved from 2 to 6 on Arabic build reports but fell from 6 to 2 on Arabic dispatch IDs. [Review each round and the paired gains and losses](eval/agent/constrained/README.md#what-changed-in-each-language).
 
 </details>
 

@@ -261,6 +261,9 @@ function outcomes(make, q, rates) {
   return panel;
 }
 
+// A rating or a new day can rebuild all three cards without changing their
+// readings. Track each visible metric independently across those refreshes.
+const lastReadings = new WeakMap();
 function render(doc, data) {
   const make = (tag, text, css) => {
     const el = doc.createElement(tag);
@@ -278,6 +281,9 @@ function render(doc, data) {
     latest.hidden = !message;
     latest.replaceChildren(make('strong', 'Latest turn'), make('span', message));
   }
+  const container = doc.getElementById('cards');
+  const previous = lastReadings.get(container) ?? {};
+  const readings = {};
   const cards = Object.entries(periods).map(([key, title]) => {
     const row = data.periods[key];
     const card = make('article');
@@ -292,8 +298,11 @@ function render(doc, data) {
     summary.append(heading, make('span', range(row), 'dates'));
     const estimate = make('div', undefined, 'estimate');
     if (row.compared) estimate.setAttribute('aria-label', 'Estimated APE savings');
-    estimate.append(make('strong', dollars(row.apeSavings), 'ape-savings'),
-      make('span', tokens, 'token-savings'));
+    // The final amount is readable immediately, including during motion.
+    const value = dollars(row.apeSavings);
+    const total = make('strong', value, 'ape-savings');
+    if (row.apeSavings !== null && previous[key]?.value !== value) total.dataset.changed = 'yes';
+    estimate.append(total, make('span', tokens, 'token-savings'));
     const used = make('div', undefined, 'used');
     const suffix = row.unknown ? ' · partial' : '';
     used.append(make('span', number(row.tokens) + ' tokens used · ' + dollars(row.spend) + suffix));
@@ -302,21 +311,31 @@ function render(doc, data) {
       row.cacheSavings < 0 ? 'warning' : ''));
     card.append(summary, estimate);
     const share = shareSaved(row);
+    readings[key] = { value, share };
     if (share !== null) {
       const label = make('div', undefined, 'share');
+      const track = make('div', undefined, 'share-track');
+      const start = previous[key]?.share ?? 0;
+      if (start !== share && track.style) {
+        track.style.setProperty('--from-share', (start * 100) + '%');
+        track.style.setProperty('--to-share', (share * 100) + '%');
+        track.dataset.changed = 'yes';
+      }
       const bar = make('progress');
       bar.value = share;
       bar.setAttribute('aria-hidden', 'true');
+      track.append(bar);
       const percent = share > 0 && share < 0.001 ? '<0.1' : share < 1 && share > 0.999 ? '>99.9' :
         number(Number((share * 100).toFixed(1)));
-      label.append(bar, make('span', percent + '% of estimated tokens saved'));
+      label.append(track, make('span', percent + '% of estimated tokens saved'));
       card.append(label);
     }
     card.append(make('p', matched, 'matched'), used);
     if (tracked) card.append(outcomes(make, row.quality, data.rates));
     return card;
   });
-  doc.getElementById('cards').replaceChildren(...cards);
+  container.replaceChildren(...cards);
+  lastReadings.set(container, readings);
   const lines = Object.entries(measures).map(([key, title]) => {
     const tr = make('tr'), th = make('th', title);
     th.scope = 'row';

@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[Play the measurements](https://dattadhebe.github.io/ape/benchmarks/?play=1) · [Five direct model checks](global/MODELS.md) · [Grade a new model with the same public cases](global/PORTABLE.md)
+
 A shorter draft can omit a rule, increase output length or cost more to produce than it saves. Compare complete answers on identical inputs and count the setup work.
 
 [Compare prompts across languages](global/README.md) on support tickets and order messages. Replay the local results offline or add a language to the [open contributor challenge](https://github.com/DattaDhebe/ape/issues/1).

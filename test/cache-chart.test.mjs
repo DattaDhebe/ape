@@ -16,7 +16,8 @@ test('each README study shows its own pass counts, tokens and change at both pri
   assert.equal(files.size,4);
   for (const [file,svg] of files) {
     assert.equal(await read('assets/'+file),svg);
-    assert.ok(readme.includes('./assets/'+file));
+    assert.ok(readme.includes('benchmarks/?play=1#repeat') && readme.includes('benchmarks/?play=1#first'));
+    assert.ok(!readme.includes('./assets/'+file));
     assert.doesNotMatch(svg,/NaN|undefined|Infinity|<script|<foreignObject|href=/);
   }
   for (const [study,data] of [['First study',await original()],['Replication',await repeat()]]) {

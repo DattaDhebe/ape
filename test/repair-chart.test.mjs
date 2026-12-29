@@ -15,7 +15,8 @@ test('README repair charts retain matched losses and the missing Codex charge', 
   assert.equal(files.size, 4);
   for (const [file, svg] of files) {
     assert.equal(await read('assets/'+file),svg);
-    assert.ok(readme.includes('./assets/'+file));
+    assert.ok(readme.includes('benchmarks/?play=1#repairs'));
+    assert.ok(!readme.includes('./assets/'+file));
     assert.doesNotMatch(svg,/NaN|undefined|Infinity|<script|<foreignObject|href=/);
     for (const {agent, primary:p} of totals) {
       const name = agent === 'codex' ? 'Codex' : 'Claude Code';

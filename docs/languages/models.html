@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Shorter prompts across local models · APE</title>
+  <meta name="description" content="Compare first-pass accuracy, lost answers, token counts and estimated cost per correct answer for shorter prompts in four languages.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/models.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <meta property="og:title" content="Do shorter prompts save money on every model?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/languages/models.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <link rel="stylesheet" href="../reporter/style.css">
+  <link rel="stylesheet" href="models.css">
+  <script src="models-data.js" defer></script>
+  <script src="models.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links"><a href="../benchmarks/">Benchmarks</a><a href="#compare">Compare</a><a href="#method">Method</a><a href="../reporter/feedback.html">Five-agent study →</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>What did shorter prompts change?</h1>
+  <p class="lead">Five local models, 32 support and order cases, four languages. <a href="../benchmarks/?play=1#models">▶ Play all five</a></p>
+
+  <section class="panel" id="compare" aria-labelledby="compare-title">
+    <div class="bar"><h2 id="compare-title">Original vs. shorter prompt</h2><a href="models.csv" download>Download CSV ↓</a></div>
+    <p id="missing" role="status">The interactive results need JavaScript and the local data file. You can download the CSV or <a href="https://github.com/DattaDhebe/ape/blob/main/eval/global/MODELS.md">read the results on GitHub</a>.</p>
+    <div id="viewer" hidden>
+      <div class="filters">
+        <label>Language<select id="language"><option value="all">All languages</option></select></label>
+        <label>Task<select id="task"><option value="all">All tasks</option></select></label>
+        <label>Round<select id="round">
+          <option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option>
+        </select></label>
+        <button type="button" id="reset">Reset filters</button>
+      </div>
+      <p id="selection" role="status" aria-atomic="true"></p>
+      <p class="key">Each pair compares the same model. Totals include failures.</p>
+      <div id="models"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How to read the results</h2>
+    <p id="note"><strong>Direct local model calls.</strong> These practice results cover prompts supplied to Ollama. For coding agents with tools and project instructions, see the <a href="../reporter/feedback.html">separate five-agent comparison</a>.</p>
+    <p>Accuracy bars run from 0 to 100%. Token and cost bars each share a scale across the visible models. DeepSeek-R1 1.5B hit the 128-token limit on 125 of 128 calls. Neither prompt returned an exact pass on that model.</p>
+    <h3>One attempt per prompt</h3>
+    <p>Each language has four classification and four extraction cases. Each prompt gets a fresh chat for each case. The second round repeats the same cases in reverse order and runs the shorter prompt first. Combining both rounds gives 64 attempts per prompt per model.</p>
+    <p>We compare the exact answer, including letter case, after trimming outer whitespace. Extra words and truncated replies fail. There are no retries, so first and final accuracy are identical. A loss means the original prompt passed and the shorter one failed. A gain means the reverse.</p>
+    <h3>Cost per correct answer</h3>
+    <p>We price every million reported input tokens at $1 and every million output tokens at $4, with no cache discount. Divide estimated spend across all attempts by the number of passes. A dash means a prompt had zero passes, leaving its cost per correct answer undefined. Change compares the two costs before rounding.</p>
+    <p>The prompts required no model calls to prepare. The estimates exclude hardware, power and writing time. There was no provider bill. Tokenizers vary by model. These public practice cases cannot establish savings for automatic prompt optimization or rank hosted services.</p>
+    <h3>What about Grok?</h3>
+    <p>Grok is unmeasured here. No hosted scores are included. To check Grok or another model, collect responses separately with your own runner and <a href="https://github.com/DattaDhebe/ape/blob/main/eval/global/PORTABLE.md">grade them locally</a>. This page never contacts a model.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/blob/main/eval/global/MODELS.md">Study and reproduction steps ↗</a> · <a href="./">Explore the original language study</a></p>
+  </section>
+</main>
+</body>
+</html>

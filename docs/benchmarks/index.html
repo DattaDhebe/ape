@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>APE · Play the benchmarks</title>
+  <meta name="description" content="Watch first-pass accuracy, token usage and estimated cost per success change for each agent or model. Check the effect of cache pricing.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/benchmarks/">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="agents.js"></script>
+  <script defer src="../languages/models-data.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="../">APE <span>Benchmark lab</span></a>
+  <a href="../languages/models.html">Models</a><a href="../savings/">Live savings</a>
+  <a class="repo" href="https://github.com/DattaDhebe/ape#agent-benchmark">GitHub ↗</a>
+</nav></header>
+<main>
+  <div class="intro">
+    <div><p class="eyebrow">Agent Prompt Engineer</p><h1>Before and after</h1></div>
+    <label>Experiment<select id="experiment">
+      <option value="repeat">Stable context · new tasks</option>
+      <option value="first">Stable context · first study</option>
+      <option value="models">Shorter prompts · five models</option>
+      <option value="short">APE guide · three more agents</option>
+      <option value="repairs">Tested repair suggestions</option>
+      <option value="reporter">Guide and regression reporter</option>
+      <option value="format">Fixed answers · six languages</option>
+    </select></label>
+  </div>
+  <p id="scope">Explore the <a href="https://github.com/DattaDhebe/ape#agent-benchmark">published measurements</a>. Interactive comparisons require JavaScript.</p>
+  <section id="stage" hidden aria-label="Matched results">
+    <div class="controls">
+      <div role="group" aria-label="Measure" id="metrics">
+        <button type="button" data-measure="passes">First passes</button>
+        <button type="button" data-measure="tokens">Tokens</button>
+        <button type="button" data-measure="cost">Cost / success</button>
+      </div>
+      <button id="play" type="button" aria-pressed="false">▶ Play metrics</button>
+    </div>
+    <div class="timeline" aria-hidden="true"><div></div></div>
+    <div class="story">
+      <div id="legend"><span class="before">Original</span><span class="after" id="after"></span></div>
+      <div id="price" role="group" aria-label="Cache read price as share of input price">
+        <span>Cache reads</span><button id="low" type="button">10%</button><button id="full" type="button">Full price</button>
+      </div>
+    </div>
+    <div id="chart" aria-live="off"></div>
+    <p class="sr" id="announce" role="status"></p>
+    <div class="foot"><p id="note"></p><a id="drill" href="../languages/warm-path.html">Explore the study →</a></div>
+  </section>
+  <details>
+    <summary>How to read these comparisons</summary>
+    <p>Each pair compares the same agent or model on matched tasks. Every study uses its own baseline. A gain is a newly correct answer. A loss is a previously correct answer that failed. First passes count only the first attempt.</p>
+    <p>Cost per success divides estimated spend on all attempts by correct deliveries. The rates per million tokens are $1 for input, $4 for output, $0.10 for reads and $1.25 for writes. Full price treats all input as fresh. Unknown usage or zero successes leaves unit cost undefined.</p>
+    <p>All runs used local models with no provider bill. Practice prompts and cold calls use full input prices. Each measure shares a scale within the selected experiment. Play moves through the three measures once. Reduced motion starts paused.</p>
+  </details>
+</main>
+</body>
+</html>

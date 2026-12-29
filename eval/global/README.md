@@ -1,5 +1,9 @@
 # Can a shorter prompt keep the same meaning in your language?
 
+[**Play the five-model comparison**](https://dattadhebe.github.io/ape/benchmarks/?play=1#models) · [Review 640 direct calls](MODELS.md) · [Grade another model offline](PORTABLE.md)
+
+The five-model comparison uses the original four-language practice set. The ten-language comparison below adds six languages for the two Qwen models.
+
 **[Compare ten languages and add yours](https://dattadhebe.github.io/ape/languages/practice.html)** · [Six-language extension](INTERNATIONAL.md) · [Agent study](../agent/languages/README.md)
 
 [Join the challenge](https://github.com/DattaDhebe/ape/issues/1) · [Read the examples](practice.json) · [Check the protocol](PLAN.md) · [Contribute](../../CONTRIBUTING.md)

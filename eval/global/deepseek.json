@@ -1,0 +1,1112 @@
+{
+  "model": "deepseek-r1:1.5b",
+  "digest": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+  "version": "0.40.22",
+  "fixture": "6d291442b677af234550ce1a27b9fd03b9f8b398e66263c998f0bf8a0051ea3e",
+  "settings": {
+    "stream": false,
+    "think": false,
+    "truncate": false,
+    "shift": false,
+    "options": {
+      "seed": 42,
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 128
+    }
+  },
+  "rounds": [
+    [
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 69,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 52,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 66,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 49,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 72,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 55,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 70,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 53,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 91,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 53,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 89,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 51,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 87,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 49,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 83,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 45,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 99,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 81,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 95,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 77,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 97,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 79,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 102,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 84,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 112,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 76,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 115,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 79,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 112,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 76,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 103,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 67,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 370,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 249,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 354,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 233,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 363,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 242,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 368,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 247,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 322,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 206,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 327,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 211,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 319,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 203,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 317,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 201,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 102,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 74,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 96,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 68,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 105,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 77,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 97,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 69,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 123,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 80,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 124,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 81,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 117,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 74,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 110,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 67,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      }
+    ],
+    [
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 110,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 67,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 117,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 74,
+          "output": 32,
+          "reason": "stop",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 124,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 81,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 123,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 80,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 97,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 69,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 105,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 77,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 96,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 68,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "ja",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 102,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 74,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 317,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 201,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 319,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 203,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 327,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 211,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 322,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 206,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 368,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 247,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 363,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 242,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 354,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 233,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "hi",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 370,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 249,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 103,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 67,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 112,
+          "output": 118,
+          "reason": "stop",
+          "correct": false
+        },
+        "candidate": {
+          "input": 76,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 115,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 79,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 112,
+          "output": 123,
+          "reason": "stop",
+          "correct": false
+        },
+        "candidate": {
+          "input": 76,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 102,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 84,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 97,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 79,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 95,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 77,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "es",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 99,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 81,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "missing",
+        "baseline": {
+          "input": 83,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 45,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "multiple",
+        "baseline": {
+          "input": 87,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 49,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "repeat",
+        "baseline": {
+          "input": 89,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 51,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "extraction",
+        "id": "tracking",
+        "baseline": {
+          "input": 91,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 53,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "refund",
+        "baseline": {
+          "input": 70,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 53,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "colour",
+        "baseline": {
+          "input": 72,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 55,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "duplicate",
+        "baseline": {
+          "input": 66,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 49,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      },
+      {
+        "language": "en",
+        "task": "classification",
+        "id": "parcel",
+        "baseline": {
+          "input": 69,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        },
+        "candidate": {
+          "input": 52,
+          "output": 128,
+          "reason": "length",
+          "correct": false
+        }
+      }
+    ]
+  ]
+}

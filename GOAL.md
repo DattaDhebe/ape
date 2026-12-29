@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Which models benefited from shorter prompts?
+
+On [640 direct practice calls](eval/global/MODELS.md), all five local models used fewer tokens. Qwen2.5 Coder and SmolLM2 reduced estimated cost per correct answer but each lost six earlier passes. Qwen3 and Phi-4 Mini increased cost per pass. DeepSeek-R1 1.5B produced zero exact passes under the 128-token cap. These checks used fixed prompt pairs. They cannot establish automatic project savings. [Play the comparisons](https://dattadhebe.github.io/ape/benchmarks/?play=1#models) or [check a new model](eval/global/PORTABLE.md).
+
 ### Stable context on new tasks
 
 In [288 new sessions](eval/agent/cache-repeat/README.md), Codex passed 11 → 12 of 48 and Claude Code 22 → 22 with the guide and stable context. Both used more tokens. Estimated cost per success fell 37.29% and 42.00% with discounted cache reads. At full input price, Codex saved 6.48% and Claude Code cost 4.35% more. [Compare both studies without pooling them](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat).

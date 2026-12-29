@@ -72,6 +72,6 @@ test('README and release figures follow the five client ledgers, including cost 
     assert.ok(notes.includes('| ' + release.join(' | ') + ' |'), name);
   }
   assert.equal(main.release, false);
-  assert.ok(readme.includes('assets/agent-savings.svg'));
+  assert.ok(readme.includes('benchmarks/?play=1#reporter') && readme.includes('benchmarks/?play=1#short'));
   assert.equal(new Set([...readme.matchAll(/src="\.\/docs\/reporter\/icons\/(.+?\.svg)"/g)].map(m => m[1])).size, 5);
 });

@@ -2,6 +2,8 @@
 
 [← APE overview](../README.md) · [Save button challenge](https://dattadhebe.github.io/ape/#practice)
 
+[**▶ Play the agent and model comparisons**](https://dattadhebe.github.io/ape/benchmarks/?play=1) · [Explore all five local models](https://dattadhebe.github.io/ape/languages/models.html) · [Check another chat model](../eval/global/PORTABLE.md)
+
 Compare each experiment with its own baseline. Check the number of correct answers, retries and missing charges before interpreting savings. The results below come from local runs with specific tasks and models.
 
 - [Testing individual changes](#testing-individual-changes)
