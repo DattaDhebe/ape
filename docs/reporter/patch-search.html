@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Do tested suggestions improve repairs? · APE</title>
+  <meta name="description" content="Compare Codex and Claude Code across 18 small JavaScript projects. Inspect independent checks, failed repairs, calls, tokens and estimated cost per verified fix.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/patch-search.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="patch-search.css">
+  <script src="patch-search-data.js" defer></script>
+  <script src="patch-search.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="patch-lab.html">Try an edit</a><a href="#attempts">Projects</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Does a tested suggestion help an agent fix a bug?</h1>
+  <p class="lead">APE tried small edits on copies of 18 JavaScript projects. Five projects had a single edit that passed all five visible tests. We then measured what the agents actually saved and verified across 144 sessions.</p>
+  <section class="panel" aria-labelledby="results-title">
+    <div class="bar"><h2 id="results-title">Compare the same repairs</h2><a href="patch-search.csv" download>All attempts ↓</a></div>
+    <p id="decision"></p>
+    <noscript><p>Download the CSV for all attempts or enable JavaScript for interactive results.</p></noscript>
+    <div class="filters">
+      <label>Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Projects<select id="filter"><option value="all">All 18 projects</option><option value="eligible">5 with a possible hint</option><option value="other">13 without a hint</option></select></label>
+      <label>Language<select id="language"><option value="all">All languages</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select></label>
+      <label>Round<select id="repeat"><option value="0">Both rounds</option><option value="1">First</option><option value="2">Second</option></select></label>
+      <label>Cache reads<select id="price"><option value="primary">10% of input</option><option value="standard">Full price</option></select></label>
+    </div>
+    <div class="outcome">
+      <div role="status" aria-atomic="true"><span>Estimated cost per verified fix</span><strong id="change"></strong><p id="pairs"></p><p id="warning"></p></div>
+      <div id="bars"></div>
+    </div>
+    <div class="columns">
+      <div>
+        <h3>From edit to verification</h3>
+        <table aria-label="Accuracy"><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Search</th></tr></thead><tbody id="accuracy"></tbody></table>
+        <p id="working"></p>
+      </div>
+      <div>
+        <h3>What the calls cost</h3>
+        <table aria-label="Usage and prices"><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Search</th></tr></thead><tbody id="usage"></tbody></table>
+        <p>Failed attempts count toward spend. Both setups use the same local model and stock instructions. Ollama issued no bill.</p>
+      </div>
+    </div>
+    <div id="detail"><h3>Did the agent see the suggestion?</h3><p id="exposure"></p><p id="overhead"></p></div>
+  </section>
+  <section class="panel" id="attempts" aria-labelledby="tasks-title">
+    <div class="bar"><h2 id="tasks-title">Every matched attempt</h2><span id="count"></span></div>
+    <p class="muted">A working fix passed all 13 checks. A verified fix also met the request for test results. Choose a row to see the calls and outcomes.</p>
+    <div class="heading pair"><span>Project</span><span>Original</span><span>Search</span></div>
+    <div id="projects"></div>
+  </section>
+  <section class="panel" id="lab" aria-labelledby="screen-title">
+    <div class="bar"><h2 id="screen-title">Which edits passed on copies?</h2><a href="patch-lab.html">Try three examples →</a></div>
+    <p>Before any agent ran, we compared three ways to find a small edit. The search checked two focused cases or all five project cases. We graded every proposal separately against all 13 cases, including eight held back from the search.</p>
+    <div class="columns" id="screens"></div>
+    <p>The 42 earlier projects informed the design. The 18 new projects were written independently. These totals stay fixed when you change the filters.</p>
+  </section>
+  <section class="panel" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How to read these numbers</h2>
+    <p>Codex and Claude Code used local Qwen3 4B Instruct. Each client attempted 18 different projects twice in both setups. We reversed the order in round two. Each block of 18 began with a cold model. Filters retain that cache history.</p>
+    <p>Search uses the Acorn parser. The first complete read of the authorized target can include a suggestion if a single change passes two local suites. The agent decides what to save. No suggestion counts as evidence that the saved file works.</p>
+    <p>A working repair must preserve the input. A verified repair also needs a normal exit and a passing report on the final save. Half of the requests also require a failure seen before editing. The client had up to eight model calls per attempt, including any corrections. No separate retry means first and eventual success coincide.</p>
+    <p>We divide total estimated spend by verified repairs. Per million tokens, fresh input costs $1, cached reads $0.10 or $1, and output $4. There were no cache writes. Local tests, tools and one setup over 200 uses added no provider fees. Estimates exclude hardware, labor and electricity.</p>
+    <p>Zero successes or missing usage leave cost per success undefined. Missing usage also invalidates the affected round’s savings. The study requires 30% lower cost per verified fix for both agents at both prices in each round and overall, a delivered suggestion and no losses of verified or working fixes.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/patch-search">Review the evidence and reproduce the trial ↗</a> · <a href="../languages/warm-path.html">Compare cache reuse</a></p>
+  </section>
+</main>
+</body>
+</html>

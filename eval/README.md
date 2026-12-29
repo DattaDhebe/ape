@@ -6,7 +6,7 @@ A shorter draft can omit a rule, increase output length or cost more to produce 
 
 For full CLI sessions, see the [Codex and Claude Code comparison](agent/README.md). It measures first-attempt accuracy and estimates cost per successful task with and without cache discounts.
 
-The [local repair search](agent/patch-search/README.md) found 5 correct suggestions on 18 new projects, up from 1 with the earlier scanner. [Try the browser lab](https://dattadhebe.github.io/ape/reporter/patch-lab.html) or [audit an external TokenTrial summary](../integrations/tokentrial/README.md).
+In [144 matched repair sessions](agent/patch-search/README.md), Claude Code verified 18 → 19 of 36 repairs at 10.41% lower estimated cost per verified repair. Codex verified 13 → 10 and one charge was missing. Both lost earlier passes. [Compare the sessions](https://dattadhebe.github.io/ape/reporter/patch-search.html), [try the browser lab](https://dattadhebe.github.io/ape/reporter/patch-lab.html) or [audit an external TokenTrial summary](../integrations/tokentrial/README.md).
 
 In [288 read-only sessions](agent/warm-path/README.md), we compared each original client with the APE guide alone and with the guide plus a more stable opening. More cache hits lowered estimated cost at discounted prices. Both clients lost previously correct answers. [Test a different cache price](https://dattadhebe.github.io/ape/languages/warm-path.html) or [inspect each workload](agent/warm-path/results.md).
 

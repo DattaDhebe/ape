@@ -10,7 +10,7 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#does-stable-context-lower-cost-per-success)
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#can-ape-suggest-a-tested-fix-before-the-agent-edits)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
 **[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
@@ -97,9 +97,16 @@ In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code
 
 ### Can APE suggest a tested fix before the agent edits?
 
-**1 → 5 correct suggestions across 18 new JavaScript projects.** The earlier scanner found one. The local Acorn search found five that passed all 13 checks, including eight hidden from the search. It skipped the remaining 13 projects. This counts suggested edits. We still need to measure the effect on agent accuracy and cost.
+**Claude Code verified one more repair and used 5.77% fewer tokens. Codex verified three fewer.** In 144 local sessions, each client attempted 18 JavaScript projects twice per setup on Qwen3 4B Instruct. The optional reader used Acorn to find a single tested edit on five projects. Agents still had to save the change and receive the required test results.
 
-[**Try three edits in your browser →**](https://dattadhebe.github.io/ape/reporter/patch-lab.html) · [Study and limitations](eval/agent/patch-search/README.md) · [Optional local integration](integrations/patch-search/README.md)
+| Original → search | Working / 36 | Verified / 36 | Recorded tokens | Estimated USD per verified fix |
+|---|---:|---:|---:|---:|
+| Claude Code | 23 → 23 | 18 → 19 | 719,414 → 677,904 | $0.019332 → $0.017320 (10.41% lower) |
+| Codex | 19 → 19 | 13 → 10 | 1,149,357 → at least 1,206,144 | $0.021553 → unknown |
+
+These estimates count failures and price cache reads at 10% of fresh input. One missing Codex charge prevents an exact comparison. In its fully metered second round, cost per verified fix rose 15.68%. Claude Code lost one previously verified fix and gained two. Neither met the 30% target while preserving every pass. **Search stays off by default.**
+
+[**Compare agents, languages and prices →**](https://dattadhebe.github.io/ape/reporter/patch-search.html) · [Try three edits](https://dattadhebe.github.io/ape/reporter/patch-lab.html) · [Study and limitations](eval/agent/patch-search/README.md) · [Optional local integration](integrations/patch-search/README.md)
 
 **Comparing other tools?** The [TokenTrial reader](integrations/tokentrial/README.md) checks cost per solve including failed runs. See [RTK, Caveman and Headroom results](eval/agent/comparisons.md#which-tools-should-ape-use) from two published TokenTrial reports. These results are separate from APE benchmarks.
 

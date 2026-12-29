@@ -16,7 +16,14 @@ Applications can opt into the [local label and ID checker](docs/tools.md#check-a
 
 ### Test a proposed edit before showing it
 
-In a [local search over 18 new projects](eval/agent/patch-search/README.md), the earlier scanner found one correct edit. The Acorn search found five and declined 13. All five passed eight withheld checks. The [optional reader](integrations/patch-search/README.md) appends a suggestion only after checking copies. A [matched trial](eval/agent/patch-search/plan.json) measures whether agents actually deliver more verified repairs at lower cost.
+**The [optional Acorn reader](integrations/patch-search/README.md) stays off.** It identified five correct suggestions on [18 new projects](eval/agent/patch-search/README.md). In [144 local sessions](eval/agent/patch-search/results.md), both clients received ten suggestions each. Neither increased the number of saved repairs passing all 13 cases. First and eventual verification scores coincide.
+
+| Original → search | Verified / 36 | Working / 36 | Known tokens | Estimated cost per verified repair at 10% read price | At full price |
+|---|---:|---:|---:|---:|---:|
+| Claude Code | 18 → 19 | 23 → 23 | 719,414 → 677,904 | 10.41% lower | 10.92% lower |
+| Codex | 13 → 10 | 19 → 19 | 1,149,357 → ≥1,206,144 | Unknown | Unknown |
+
+Claude Code saved an estimated 31.44% per verified repair on the five eligible projects alone. The rounds differed (21.51% and 41.33%) and one earlier pass was lost. Codex lost five verified repairs and gained two. A missing charge prevents pooled pricing, but known search spend of $0.298293 already exceeds its $0.150871 budget for 30% savings at the discounted price. [Check individual attempts, rounds and prices](https://dattadhebe.github.io/ape/reporter/patch-search.html).
 
 [Compare external tools](eval/agent/comparisons.md#which-tools-should-ape-use) using their own matched controls. The [TokenTrial reader](integrations/tokentrial/README.md) checked 1,188 reported runs. No comparison supported enabling an external compressor by default.
 

@@ -6,7 +6,7 @@
 
 ## Test a possible repair before the first edit
 
-[Compare two searches](patch-search/README.md) on 18 new JavaScript projects. The earlier scanner found one passing edit and Acorn found five. [Try the examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html) to see why the optional reader skips ties. The [agent trial](patch-search/plan.json) measures delivery separately.
+In [144 sessions](patch-search/README.md), the optional Acorn reader left working repair counts unchanged. Claude Code verified 18 → 19 of 36 repairs and reduced estimated cost per verified fix by 10.41%. Codex verified 13 → 10 with one charge missing. [Compare both rounds](https://dattadhebe.github.io/ape/reporter/patch-search.html), [inspect every result](patch-search/results.md) or [try the examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html).
 
 ## Cache reuse across independent requests
 
