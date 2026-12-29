@@ -108,3 +108,18 @@ test('the approved fast path preserves existing setup for each supported agent n
     assert.deepEqual(await readdir(cwd), ['.git']);
   }
 }));
+
+test('non-interactive undo previews the plan until explicitly approved', () => trial(async (cwd, run) => {
+  const guide = join(cwd, 'AGENTS.md');
+  const record = join(cwd, receipt);
+  run(0, '--agent', 'codex', '--yes', '--verify');
+  const installed = await readFile(guide);
+  const saved = await readFile(record);
+
+  assert.match(run(0, '--undo'), /Preview only/);
+  assert.deepEqual(await readFile(guide), installed);
+  assert.deepEqual(await readFile(record), saved);
+
+  run(0, '--undo', '--yes');
+  assert.deepEqual(await readdir(cwd), ['.git']);
+}));

@@ -363,6 +363,8 @@ npx --ignore-scripts DattaDhebe/ape setup
 
 Run this once at the root of a trusted project. It previews changes before writing. In a Git subfolder, choose `codex`, `claude` or `both` to reuse a verified rule from a parent folder. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
 
+**Did setup write any files?** If the command prints `Preview only`, it made no changes, even if it exited successfully. Review the plan. To apply it from a script or agent after approval, keep the same agent and target, remove `--dry-run` if present and add `--yes --verify` to the setup command.
+
 After setup, start a fresh session and ask for the change. No skill name, special command or template is needed.
 
 **What runs automatically?** Your agent loads a short project rule. Setup makes no model call. Extra tools, local model experiments and automatic file previews stay off. The rule itself uses context each time it loads.
@@ -412,7 +414,7 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 - `--agent cursor --dry-run` previews a single client. Change `cursor` to your choice.
 - After you approve a preview, replace `--dry-run` with `--yes --verify`. APE applies the plan and runs a separate file check internally. If that check fails, inspect the changes before retrying. A failed check leaves the applied files in place.
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
-- `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
+- `--undo --dry-run` previews restoration of the whole recorded setup. In an interactive terminal, run `--undo` and answer `y` to confirm. Without an interactive terminal, `--undo` only previews the plan. Once you approve it, use `--undo --yes` to restore the files. Later edits block automatic undo so you can review them safely.
 
 In a [two-client setup example](eval/agent/setup-cost.md), the preview and approved installation took two commands instead of three. Terminal output fell from 282 to 137 reference tokens. Both paths wrote identical instructions and undo records. This measures one-time setup output only.
 
