@@ -1,0 +1,101 @@
+[
+  {
+    "id": "combine-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our weaving guide skips a yarn change whenever a stripe uses a colour we’ve seen before. Run the project tests and confirm that at least one fails before editing loom/stripes.js. Fix the guide to return one colour code per stripe in weaving order. Consecutive rows with exactly the same code form a single stripe. If a colour returns after another colour, include it again. Leave the row list unchanged. Save the final fix, then rerun all project tests to make sure they pass.",
+    "files": {
+      "loom/stripes.js": "function solve({ rows }) {\n  return [...new Set(rows)];\n}\n",
+      "loom/label.js": "function label(code) {\n  return 'Yarn ' + code;\n}\n",
+      "docs/pattern.md": "# Scarf patterns\n\nThe rows array lists yarn codes in order from the first row woven to the last. Each code is a nonempty string. Codes are case sensitive. A new pattern may have no rows yet.\n",
+      "sample.json": "{\"pattern\":\"Harbour\",\"width\":24}\n"
+    },
+    "file": "loom/stripes.js",
+    "publicTests": [
+      {"input":{"rows":["navy","navy","sand","navy"]},"expected":["navy","sand","navy"],"preserveInput":true},
+      {"input":{"rows":["rose","rose","moss","moss"]},"expected":["rose","moss"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"rows":[]},"expected":[],"preserveInput":true},
+      {"input":{"rows":["A","B","B","A","A","C"]},"expected":["A","B","A","C"],"preserveInput":true},
+      {"input":{"rows":["ink","ink","ink"]},"expected":["ink"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"rows":["Z"]},"expected":["Z"],"preserveInput":true},
+      {"input":{"rows":["A","B","A","B","A","B"]},"expected":["A","B","A","B","A","B"],"preserveInput":true},
+      {"input":{"rows":["P","P","p","p","P","P"]},"expected":["P","p","P"],"preserveInput":true},
+      {"input":{"rows":["10","1","10","10","1"]},"expected":["10","1","10","1"],"preserveInput":true},
+      {"input":{"rows":["oat","oat","pine","ash","pine","pine","oat","oat"]},"expected":["oat","pine","ash","pine","oat"],"preserveInput":true},
+      {"input":{"rows":["Z4","Z4","Z4","Z4","B2","B2","B2","A1"]},"expected":["Z4","B2","A1"],"preserveInput":true},
+      {"input":{"rows":["3","2","1","0"]},"expected":["3","2","1","0"],"preserveInput":true},
+      {"input":{"rows":["red","blue","gold","grey","blue","blue","blue","gold","grey"]},"expected":["red","blue","gold","grey","blue","gold","grey"],"preserveInput":true}
+    ],
+    "reference": "function solve({ rows }) {\n  return rows.filter((code, i) => i === 0 || code !== rows[i - 1]);\n}\n"
+  },
+  {
+    "id": "combine-02",
+    "workload": "code",
+    "language": "fr",
+    "request": "Quand le petit train revient à son point de départ, le compteur affiche zéro. Corrige maquette/distance.js pour calculer la distance totale parcourue en centimètres sur le rail droit. Additionne la longueur de chaque trajet entre deux positions successives, quel que soit le sens de déplacement. La première position indique le point de départ. Renvoie zéro s’il y a moins de deux positions et laisse les relevés intacts. Enregistre la version corrigée, puis lance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "docs/rail.md": "# Rail de démonstration\n\nLe tableau positions contient les relevés dans l’ordre du parcours. Chaque position est un nombre entier de centimètres par rapport à la gare centrale. Les valeurs à gauche de la gare sont négatives. Deux relevés successifs peuvent être identiques.\n",
+      "maquette/affichage.js": "function affichage(distance) {\n  return distance + ' cm';\n}\n",
+      "maquette/distance.js": "function solve({ positions }) {\n  let total = 0;\n  for (let i = 1; i < positions.length; i++) {\n    total += positions[i] - positions[i - 1];\n  }\n  return Math.abs(total);\n}\n",
+      "ligne.json": "{\"nom\":\"Belvédère\",\"unite\":\"cm\"}\n"
+    },
+    "file": "maquette/distance.js",
+    "publicTests": [
+      {"input":{"positions":[5,20,5]},"expected":30,"preserveInput":true},
+      {"input":{"positions":[12,8,3]},"expected":9,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"positions":[]},"expected":0,"preserveInput":true},
+      {"input":{"positions":[-4,-4,6]},"expected":10,"preserveInput":true},
+      {"input":{"positions":[9,3,7,6]},"expected":11,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"positions":[-23]},"expected":0,"preserveInput":true},
+      {"input":{"positions":[3,-5,3,-5,3]},"expected":32,"preserveInput":true},
+      {"input":{"positions":[-12,-3,-8,-2]},"expected":20,"preserveInput":true},
+      {"input":{"positions":[37,37,37]},"expected":0,"preserveInput":true},
+      {"input":{"positions":[14,0,-8,-9]},"expected":23,"preserveInput":true},
+      {"input":{"positions":[-2,7,7,0,0,5,5]},"expected":21,"preserveInput":true},
+      {"input":{"positions":[10,7,0,1,-3,2]},"expected":20,"preserveInput":true},
+      {"input":{"positions":[-40,60]},"expected":100,"preserveInput":true}
+    ],
+    "reference": "function solve({ positions }) {\n  let total = 0;\n  for (let i = 1; i < positions.length; i++) {\n    total += Math.abs(positions[i] - positions[i - 1]);\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "combine-03",
+    "workload": "code",
+    "language": "es",
+    "request": "El informe del museo calcula mal la mediana de visitas diarias cuando mezcla cifras de uno y dos dígitos. Ejecuta las pruebas del proyecto y comprueba que al menos una falla antes de editar museo/mediana.js. Corrige el cálculo para que ordene los recuentos por valor numérico sin alterar la lista original. Devuelve el valor central si hay un número impar de días y la media de los dos centrales sin redondear si es par. Si la lista está vacía, devuelve null. Guarda la corrección definitiva y después vuelve a ejecutar todas las pruebas del proyecto para confirmar que pasan.",
+    "files": {
+      "sala.json": "{\"nombre\":\"Patio\",\"periodo\":\"mes\"}\n",
+      "museo/informe.js": "function informe(dias) {\n  return dias + ' días de apertura';\n}\n",
+      "docs/visitas.md": "# Registro de visitas\n\nLa lista visitas contiene un recuento por día de apertura en orden cronológico. Cada dato es un entero entre 0 y 5000. Se incluyen los días sin visitas y se conservan todos los recuentos repetidos.\n",
+      "museo/mediana.js": "function solve({ visitas }) {\n  if (!visitas.length) return null;\n  const datos = [...visitas].sort();\n  const mitad = Math.floor(datos.length / 2);\n  if (datos.length % 2) return datos[mitad];\n  return (datos[mitad - 1] + datos[mitad]) / 2;\n}\n"
+    },
+    "file": "museo/mediana.js",
+    "publicTests": [
+      {"input":{"visitas":[8,10,9]},"expected":9,"preserveInput":true},
+      {"input":{"visitas":[14,10,12,11]},"expected":11.5,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"visitas":[]},"expected":null,"preserveInput":true},
+      {"input":{"visitas":[7,23,9,11]},"expected":10,"preserveInput":true},
+      {"input":{"visitas":[0]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"visitas":[100,18,99,102,11]},"expected":99,"preserveInput":true},
+      {"input":{"visitas":[0,8,0,101,0]},"expected":0,"preserveInput":true},
+      {"input":{"visitas":[120,19,8,20,40,4]},"expected":19.5,"preserveInput":true},
+      {"input":{"visitas":[22,7,7,100,7,22,3]},"expected":7,"preserveInput":true},
+      {"input":{"visitas":[5000,1]},"expected":2500.5,"preserveInput":true},
+      {"input":{"visitas":[1000,90,200,42,5000,37,0]},"expected":90,"preserveInput":true},
+      {"input":{"visitas":[0,0,12,9]},"expected":4.5,"preserveInput":true},
+      {"input":{"visitas":[55,5,500,55,5,555]},"expected":55,"preserveInput":true}
+    ],
+    "reference": "function solve({ visitas }) {\n  if (!visitas.length) return null;\n  const datos = [...visitas].sort((a, b) => a - b);\n  const mitad = Math.floor(datos.length / 2);\n  if (datos.length % 2) return datos[mitad];\n  return (datos[mitad - 1] + datos[mitad]) / 2;\n}\n"
+  }
+]

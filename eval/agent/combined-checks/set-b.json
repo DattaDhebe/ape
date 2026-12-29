@@ -1,0 +1,101 @@
+[
+  {
+    "id": "combine-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The route summary drops the return stop on a round trip. Fix trips/summary.js so a run of consecutive identical stop names appears once, but a later visit after a different stop still appears. Keep the original order and compare names exactly, including case and spaces. Return the list of names without changing the input. Save the fix, then run all project tests after the final save to check that they pass.",
+    "files": {
+      "trips/summary.js": "function solve({ stops }) {\n  return [...new Set(stops)];\n}\n",
+      "trips/sign.js": "function sign(name) {\n  return 'Next stop: ' + name;\n}\n",
+      "docs/trips.md": "# Recorded journeys\n\nThe tracker appends the stop name each time it gets a reading at a stop. The stops array holds nonempty strings in travel order. A journey with no readings has an empty array.\n",
+      "route.json": "{\"line\":18,\"destination\":\"Pier\"}\n"
+    },
+    "file": "trips/summary.js",
+    "publicTests": [
+      {"input":{"stops":["Pier","Pier","Mill","Pier"]},"expected":["Pier","Mill","Pier"],"preserveInput":true},
+      {"input":{"stops":["Cove","Hill","Hill","Bay"]},"expected":["Cove","Hill","Bay"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"stops":[]},"expected":[],"preserveInput":true},
+      {"input":{"stops":["Dock","Dock","Park","Park","Dock","Dock"]},"expected":["Dock","Park","Dock"],"preserveInput":true},
+      {"input":{"stops":["Abbey","Abbey","Abbey"]},"expected":["Abbey"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"stops":["Depot"]},"expected":["Depot"],"preserveInput":true},
+      {"input":{"stops":["Port","port","Port"]},"expected":["Port","port","Port"],"preserveInput":true},
+      {"input":{"stops":["West","West ","West "," West","West"]},"expected":["West","West "," West","West"],"preserveInput":true},
+      {"input":{"stops":["A","B","A","B","A","B"]},"expected":["A","B","A","B","A","B"],"preserveInput":true},
+      {"input":{"stops":["North","East","East","East","South","South","East","West","West"]},"expected":["North","East","South","East","West"],"preserveInput":true},
+      {"input":{"stops":["Gare","Gare","Gare","Gare"]},"expected":["Gare"],"preserveInput":true},
+      {"input":{"stops":["港","港","橋","港","港","橋","橋"]},"expected":["港","橋","港","橋"],"preserveInput":true},
+      {"input":{"stops":["Stop 4","Stop 40","Stop 4","Stop 4"]},"expected":["Stop 4","Stop 40","Stop 4"],"preserveInput":true}
+    ],
+    "reference": "function solve({ stops }) {\n  return stops.filter((name, i) => i === 0 || name !== stops[i - 1]);\n}\n"
+  },
+  {
+    "id": "combine-05",
+    "workload": "code",
+    "language": "fr",
+    "request": "Quand je tourne une mosaïque vers la droite, le motif apparaît en miroir. Avant toute modification, lance les tests du projet et vérifie qu’au moins un test échoue. Corrige mosaique/tourner.js pour renvoyer la grille après un quart de tour dans le sens des aiguilles d’une montre, même si la grille est rectangulaire. Ne modifie pas la grille d’origine. Enregistre la correction et relance tous les tests du projet après le dernier enregistrement pour vérifier qu’ils passent.",
+    "files": {
+      "docs/motif.md": "# Motifs de carreaux\n\nLa grille est un tableau de lignes de même longueur. Il y a au moins une ligne et une colonne. Chaque entier représente une couleur. La première ligne se trouve en haut et la première colonne à gauche.\n",
+      "mosaique/palette.js": "function palette(index) {\n  return 'Couleur ' + index;\n}\n",
+      "atelier.json": "{\"motif\":\"Rosace\",\"zoom\":2}\n",
+      "mosaique/tourner.js": "function solve({ grille }) {\n  return grille[0].map((_, col) => grille.map(ligne => ligne[col]));\n}\n"
+    },
+    "file": "mosaique/tourner.js",
+    "publicTests": [
+      {"input":{"grille":[[1,2,3],[4,5,6]]},"expected":[[4,1],[5,2],[6,3]],"preserveInput":true},
+      {"input":{"grille":[[7,8,9]]},"expected":[[7],[8],[9]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"grille":[[3]]},"expected":[[3]],"preserveInput":true},
+      {"input":{"grille":[[2],[1],[0]]},"expected":[[0,1,2]],"preserveInput":true},
+      {"input":{"grille":[[4,5],[6,7],[4,5]]},"expected":[[4,6,4],[5,7,5]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"grille":[[1,2],[3,4]]},"expected":[[3,1],[4,2]],"preserveInput":true},
+      {"input":{"grille":[[9,8],[7,6],[5,4],[3,2]]},"expected":[[3,5,7,9],[2,4,6,8]],"preserveInput":true},
+      {"input":{"grille":[[0,0,1],[0,2,0],[3,0,0]]},"expected":[[3,0,0],[0,2,0],[0,0,1]],"preserveInput":true},
+      {"input":{"grille":[[2,0,2,1],[4,4,1,0]]},"expected":[[4,2],[4,0],[1,2],[0,1]],"preserveInput":true},
+      {"input":{"grille":[[0],[0],[5],[0]]},"expected":[[0,5,0,0]],"preserveInput":true},
+      {"input":{"grille":[[10,0]]},"expected":[[10],[0]],"preserveInput":true},
+      {"input":{"grille":[[7,7],[7,7]]},"expected":[[7,7],[7,7]],"preserveInput":true},
+      {"input":{"grille":[[9,1,0],[8,3,5],[7,6,4]]},"expected":[[7,8,9],[6,3,1],[4,5,0]],"preserveInput":true}
+    ],
+    "reference": "function solve({ grille }) {\n  return grille[0].map((_, col) => grille.map(ligne => ligne[col]).reverse());\n}\n"
+  },
+  {
+    "id": "combine-06",
+    "workload": "code",
+    "language": "es",
+    "request": "En el concurso de fotografía se asignan mal los puestos después de un empate. Corrige concurso/puestos.js para que el puesto de cada foto se calcule contando cuántas fotos tienen una puntuación estrictamente mayor y sumando uno. Si dos fotos comparten el primer puesto, la siguiente queda tercera. Devuelve los puestos en el orden original de las fotos sin modificar la entrada. Guarda la corrección y ejecuta todas las pruebas del proyecto tras el último cambio guardado para comprobar que pasan.",
+    "files": {
+      "concurso/etiqueta.js": "function etiqueta(puesto) {\n  return 'Puesto ' + puesto;\n}\n",
+      "concurso/puestos.js": "function solve({ puntos }) {\n  const niveles = [...new Set(puntos)].sort((a, b) => b - a);\n  return puntos.map(n => niveles.indexOf(n) + 1);\n}\n",
+      "docs/jurado.md": "# Concurso de fotografía\n\nEl campo puntos contiene las puntuaciones finales en el orden de inscripción. Cada foto recibe un número entero entre 0 y 100. Puede que aún no haya fotos inscritas.\n",
+      "edicion.json": "{\"tema\":\"Bosques\",\"sala\":2}\n"
+    },
+    "file": "concurso/puestos.js",
+    "publicTests": [
+      {"input":{"puntos":[65,90,90,80]},"expected":[4,1,1,3],"preserveInput":true},
+      {"input":{"puntos":[40,50,30]},"expected":[2,1,3],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"puntos":[7,7,7]},"expected":[1,1,1],"preserveInput":true},
+      {"input":{"puntos":[5,4,4,1]},"expected":[1,2,2,4],"preserveInput":true},
+      {"input":{"puntos":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"puntos":[0]},"expected":[1],"preserveInput":true},
+      {"input":{"puntos":[10,9,100,10]},"expected":[2,4,1,2],"preserveInput":true},
+      {"input":{"puntos":[3,1,3,2,1,2]},"expected":[1,5,1,3,5,3],"preserveInput":true},
+      {"input":{"puntos":[0,100,0,100,100]},"expected":[4,1,4,1,1],"preserveInput":true},
+      {"input":{"puntos":[60,45,45,45,50,20,60]},"expected":[1,4,4,4,3,7,1],"preserveInput":true},
+      {"input":{"puntos":[20,10,10]},"expected":[1,2,2],"preserveInput":true},
+      {"input":{"puntos":[9,8,7,6,5]},"expected":[1,2,3,4,5],"preserveInput":true},
+      {"input":{"puntos":[11,8,12,12,8,12,10,9]},"expected":[4,7,1,1,7,1,5,6],"preserveInput":true}
+    ],
+    "reference": "function solve({ puntos }) {\n  const orden = [...puntos].sort((a, b) => b - a);\n  return puntos.map(n => orden.indexOf(n) + 1);\n}\n"
+  }
+]
