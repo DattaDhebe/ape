@@ -1,0 +1,114 @@
+[
+  {
+    "id": "choice-01",
+    "expected": {"en": "Drawer", "es": "Cajón", "fr": "Tiroir"},
+    "labels": {
+      "en": ["Rail", "Drawer", "Shelf"],
+      "es": ["Perchero", "Cajón", "Estante"],
+      "fr": ["Penderie", "Tiroir", "Étagère"]
+    },
+    "request": {
+      "en": "At our costume shop, we use the storage label Rail for coats, Drawer for gloves and Shelf for hats. I just put away a pair of lace gloves. Which label should I enter? Give only the label.",
+      "es": "En nuestra tienda de disfraces usamos la etiqueta Perchero para los abrigos, Cajón para los guantes y Estante para los sombreros. Acabo de guardar un par de guantes de encaje. ¿Qué etiqueta debo registrar? Escribe solo la etiqueta.",
+      "fr": "Dans notre boutique de costumes, on utilise l’étiquette Penderie pour les manteaux, Tiroir pour les gants et Étagère pour les chapeaux. Je viens de ranger une paire de gants en dentelle. Quelle étiquette dois-je saisir ? Donne uniquement l’étiquette."
+    }
+  },
+  {
+    "id": "choice-02",
+    "expected": {"en": "Slow", "es": "Lenta", "fr": "Lente"},
+    "labels": {
+      "en": ["Slow", "Fast", "Failed"],
+      "es": ["Lenta", "Rápida", "Fallida"],
+      "fr": ["Lente", "Rapide", "Échec"]
+    },
+    "request": {
+      "en": "Reply with just the build status. Our dashboard shows Slow for successful builds that take at least eight minutes, Fast for successful builds that take less time and Failed for any unsuccessful build. The latest build succeeded in exactly eight minutes.",
+      "es": "Responde solo con el estado de la compilación. Nuestro panel muestra Lenta si la compilación se completa con éxito en ocho minutos o más, Rápida si se completa con éxito en menos tiempo y Fallida si hay un fallo. La última compilación se completó con éxito en ocho minutos exactos.",
+      "fr": "Réponds uniquement par le statut de la compilation. Notre tableau de bord affiche Lente si la compilation réussit en huit minutes ou plus, Rapide si elle réussit en moins de temps et Échec si elle échoue. La dernière compilation a réussi en huit minutes exactement."
+    }
+  },
+  {
+    "id": "choice-03",
+    "expected": {"en": "Maple", "es": "Arce", "fr": "Érable"},
+    "labels": {
+      "en": ["Oak", "Pine", "Maple"],
+      "es": ["Roble", "Pino", "Arce"],
+      "fr": ["Chêne", "Pin", "Érable"]
+    },
+    "request": {
+      "en": "At the book sale, we mark hardcovers with Oak and paperbacks with Pine. Signed copies always get Maple instead, whatever the binding. Which code goes on a paperback signed by the author? Just the code, please.",
+      "es": "En la venta de libros marcamos los de tapa dura con Roble y los de tapa blanda con Pino. Los ejemplares firmados siempre llevan el código Arce, sea cual sea la encuadernación. ¿Qué código le corresponde a un libro de tapa blanda firmado por su autora? Solo el código, por favor.",
+      "fr": "À la vente de livres, nous attribuons le code Chêne aux livres reliés et le code Pin aux livres brochés. Les exemplaires signés portent toujours le code Érable, quelle que soit la reliure. Quel code faut-il attribuer à un livre broché signé par son autrice ? Juste le code, s’il te plaît."
+    }
+  },
+  {
+    "id": "choice-04",
+    "expected": {"en": "Tests", "es": "Pruebas", "fr": "Tests"},
+    "labels": {
+      "en": ["Code", "Tests", "Guides"],
+      "es": ["Código", "Pruebas", "Guías"],
+      "fr": ["Code", "Tests", "Guides"]
+    },
+    "request": {
+      "en": "A developer added a unit test for sorting names and changed nothing else. Classify the patch with a single label and no explanation. Our team uses Code for changes to the application itself, Tests for automated tests and Guides for user documentation.",
+      "es": "Una desarrolladora añadió una prueba unitaria para comprobar la ordenación de nombres y no cambió nada más. Clasifica el cambio con una sola etiqueta, sin explicaciones. Nuestro equipo usa Código para los cambios en la aplicación en sí, Pruebas para las pruebas automatizadas y Guías para la documentación de usuario.",
+      "fr": "Une développeuse a ajouté un test unitaire pour vérifier le tri des noms et n’a rien modifié d’autre. Classe cette modification avec une seule étiquette, sans explication. Notre équipe utilise Code pour les modifications de l’application elle-même, Tests pour les tests automatisés et Guides pour la documentation destinée aux utilisateurs."
+    }
+  },
+  {
+    "id": "choice-05",
+    "expected": {"en": "Large", "es": "Grande", "fr": "Grand"},
+    "labels": {
+      "en": ["Small", "Medium", "Large"],
+      "es": ["Pequeño", "Mediano", "Grande"],
+      "fr": ["Petit", "Moyen", "Grand"]
+    },
+    "request": {
+      "en": "Our courier classifies parcels by their longest side. Choose Small for less than 20 centimetres, Medium for 20 to 50 centimetres inclusive and Large for more than 50 centimetres. My parcel measures 18 by 52 by 34 centimetres. What’s its size? Answer with the category alone.",
+      "es": "Nuestra empresa de mensajería clasifica los paquetes según su lado más largo. Elige Pequeño si mide menos de 20 centímetros, Mediano si mide entre 20 y 50 centímetros, ambos incluidos, y Grande si mide más de 50 centímetros. Mi paquete mide 18 por 52 por 34 centímetros. ¿De qué tamaño es? Responde solo con la categoría.",
+      "fr": "Notre transporteur classe les colis selon leur côté le plus long. Choisis Petit pour moins de 20 centimètres, Moyen de 20 à 50 centimètres inclus et Grand au-delà de 50 centimètres. Mon colis mesure 18 sur 52 sur 34 centimètres. Quelle est sa taille ? Réponds uniquement par la catégorie."
+    }
+  },
+  {
+    "id": "choice-06",
+    "expected": {"en": "Transport", "es": "Transporte", "fr": "Transport"},
+    "labels": {
+      "en": ["Transport", "Meals", "Lodging"],
+      "es": ["Transporte", "Comidas", "Alojamiento"],
+      "fr": ["Transport", "Repas", "Hébergement"]
+    },
+    "request": {
+      "en": "I have a receipt for a train ticket to Lyon. Give me only the name of the expense column it belongs in. We put train fares under Transport, restaurant bills under Meals and hotel bills under Lodging.",
+      "es": "Tengo un recibo de un billete de tren a Lyon. Dime únicamente el nombre de la columna de gastos que le corresponde. Anotamos los billetes de tren en Transporte, las cuentas de restaurante en Comidas y las facturas de hotel en Alojamiento.",
+      "fr": "J’ai un justificatif pour un billet de train à destination de Lyon. Donne-moi seulement le nom de la colonne où inscrire cette dépense. Nous inscrivons les billets de train dans Transport, les notes de restaurant dans Repas et les factures d’hôtel dans Hébergement."
+    }
+  },
+  {
+    "id": "choice-07",
+    "expected": {"en": "Table", "es": "Mesa", "fr": "Table"},
+    "labels": {
+      "en": ["Desk", "Table", "Room"],
+      "es": ["Escritorio", "Mesa", "Sala"],
+      "fr": ["Bureau", "Table", "Salle"]
+    },
+    "request": {
+      "en": "Four students and two tutors are coming to the library together. Count everyone when choosing the reservation type. We use Desk for one person, Table for two to six people and Room for seven or more. Return only the reservation type.",
+      "es": "Cuatro estudiantes y dos tutores van a ir juntos a la biblioteca. Cuenta a todos al elegir el tipo de reserva. Usamos Escritorio para una persona, Mesa para grupos de dos a seis personas y Sala para siete o más. Indica solo el tipo de reserva.",
+      "fr": "Quatre élèves et deux tuteurs viennent ensemble à la bibliothèque. Compte tout le monde pour choisir le type de réservation. Nous utilisons Bureau pour une personne, Table pour deux à six personnes et Salle à partir de sept personnes. Indique uniquement le type de réservation."
+    }
+  },
+  {
+    "id": "choice-08",
+    "expected": {"en": "Moon", "es": "Luna", "fr": "Lune"},
+    "labels": {
+      "en": ["Moon", "Sun", "Cloud"],
+      "es": ["Luna", "Sol", "Nube"],
+      "fr": ["Lune", "Soleil", "Nuage"]
+    },
+    "request": {
+      "en": "Which stamp should I use on this café order? I need just the stamp name. We use Moon for pickups from six in the evening onward, Sun for earlier pickups and Cloud for deliveries at any hour. The customer will pick up the order at a quarter past six this evening.",
+      "es": "¿Qué sello debo usar para este pedido de la cafetería? Solo necesito el nombre del sello. Usamos Luna para las recogidas a partir de las seis de la tarde, Sol para las recogidas anteriores y Nube para las entregas a domicilio a cualquier hora. El cliente recogerá el pedido a las seis y cuarto de esta tarde.",
+      "fr": "Quel tampon dois-je utiliser pour cette commande du café ? Il me faut seulement le nom du tampon. On utilise Lune pour les retraits à partir de dix-huit heures, Soleil pour les retraits plus tôt dans la journée et Nuage pour les livraisons à toute heure. Le client viendra chercher sa commande à dix-huit heures quinze."
+    }
+  }
+]

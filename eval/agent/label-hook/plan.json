@@ -1,0 +1,70 @@
+{
+  "question": "Can a fixed, locally selected single-label reminder improve first deliveries in stock coding clients?",
+  "scope": "Eight independent scenarios in English, Spanish and French, 24 self-contained label requests. Each request names three options. One separate author supplied 36 controls, 12 per language, on which a reminder is inappropriate. Neither set informed the selector. Keep all missed and mistaken decisions. No manual skills, inferred label sets, inline examples or edits to the user request.",
+  "arms": "Same native role, request, project files, project rules and five limited tools. Baseline has no hook. Optimized installs the fixed UserPromptSubmit hook for all trials and controls and executes it automatically. No file attachments. All checks use ephemeral projects and homes with an isolated mock review of the exact Codex hook. The only difference allowed in the opening input is one authorized fixed reminder if selected. Keep the Claude reminder in place. Place the verified late Codex developer reminder at the end of the existing developer prefix for the local model. Normalize calendar metadata identically. Only the comparison copy removes the verified reminder and session identifiers.",
+  "schedule": "24 sessions per block. Interleave translations within each scenario. Cold process per block and one shared warm slot inside. Round one Codex baseline then optimized, Claude Code optimized then baseline. Reverse task, agent and within-agent setup order for round two. 192 sessions with inference. Practice cases separate from evaluation. Independently verify all 36 control pairs per agent against a scripted refusal before inference, even if the screen fails. No scoring of controls as model passes. The full inference trial is diagnostic regardless of the control result.",
+  "delivery": "One attempt per request with up to three calls and 256 tokens per call including any voluntary tool use. Charge every call. Fail incomplete sessions, client exits, limits and unmetered attempts. Use the workbench streaming guard. For missing usage or a 135-second timeout retain known charges, reject the attempt and start a cold process only for remaining requests. Missing charges make affected cost per success and savings undefined, and affected comparisons inconclusive. Halt on other infrastructure failures. No repeat of a started trial.",
+  "grading": "Exact expected label after trimming surrounding whitespace only. First and eventual successes coincide. On failure separate another allowed word from one Markdown wrapper around a correct or wrong option (diagnostic only), other output and incomplete delivery. No label set or answer key supplied to the selector. Only exact correct deliveries count.",
+  "price": "Estimate USD per million tokens at the given rates and with cache reads and writes at the fresh input rate. Include failed attempts, tool turns and additional context. Zero fees for one local setup over 200 uses, tool execution and local selection. No model bill. Exclude energy, hardware and offline evaluation.",
+  "decision": "Require no control activations, selection of at least four cases per language, complete metering, at least 30 percent lower cost per exact success and no lost first passes in each client and language separately and overall at both prices, pooled and in each repeat. Stretch 50 percent. Zero successes leave cost per success and savings undefined. Report variation and flag missing prices or split decisions as inconclusive. This test cannot establish savings outside classification. Preserve existing behavior on failures.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "node": "v24.22.3",
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "context": 16384,
+  "limit": 3,
+  "output": 256,
+  "repeats": 2,
+  "uses": 200,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "temperature": 0,
+  "sources": {
+    "choices.json": "755fd29358c4f42bfcb4fb225656c4c2c4c7878165576a07c31751c7a5833d68",
+    "controls.json": "8346e99684b0b74a59002e30bac64d6e58228fdbca8beaedbe53f1019c635262",
+    "run.mjs": "ffa7c5bfad2c597f11970c9b54f6ee078c8addcb1b237850cd32747e70b07c9c",
+    "client.mjs": "ab077fee9056e2b8fae5c76d11778fbfa9c4ff068dc99dff14eee5ad001f4ba1",
+    "probe.mjs": "e5ce6bb652e993cf356f817d7c528ff313c71c9f7fca7a1b95e9ddbda6c5b322",
+    "transport.mjs": "84b867b3f43673dfd253fa9ee1e7aef1564a79728958aece7c95b4ecbe031975",
+    "../../../profiles/label-hook.mjs": "c85c5fcccf68fb7132e4fab35219083a150a7017c79b65b41cd2a22f520ad5dd",
+    "../../../profiles/accept-literal.mjs": "bdf7baab41d7b592cff52cc89a4d818ee52cec4df94614a9af0c5b02abdf48cc",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/save-check.mjs": "bfdbca5b96824029512139cbc10895021430acd8f422fa01de1552adc0983b54",
+    "../checked/tools.mjs": "1728186058d446d121482b75cc33491bd12850d7fb2dccc6e8396b4d747fbf55",
+    "../checked/run.mjs": "49a4dc2e0490556cd15f79b1f30f90a6e0a2f5ef993fbfeb99f76738c3f2d218",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../native/client.mjs": "4708b98375bfa360fa706ca5afa74795d13c54abb6ea469ef219b9d2ed9fba03",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../volume/transport.mjs": "8b956973bbbcf6a6af627bb182bc83e7b697fd9b2b732941da7f2bf1f0796765",
+    "../finish/transport.mjs": "14a76e9c5753e038ebd9040c102df51cb78884cea20815a7d501e2bb068bf7f9",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../metering/wait.mjs": "129f9f7130f7dd2c35480f651c295a51e643dd03b4a02161599daa51f3b1d167",
+    "../tool-guide/supplement.mjs": "61f1084d268197718ae7e0a599bb8836809696e42b44d5d3666da8cbe6334b0f",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

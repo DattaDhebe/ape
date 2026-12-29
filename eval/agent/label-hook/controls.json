@@ -1,0 +1,218 @@
+[
+  {
+    "id": "control-01",
+    "language": "en",
+    "kind": "coding",
+    "request": "Why does `rows = [[]] * 3` make all three rows change when I append to the first one? Show me a one-line fix in Python."
+  },
+  {
+    "id": "control-02",
+    "language": "en",
+    "kind": "writing",
+    "request": "Write a short note to the library volunteers asking them to keep the old shelf labels until the new ones arrive on Friday. Keep it friendly."
+  },
+  {
+    "id": "control-03",
+    "language": "en",
+    "kind": "json_extraction",
+    "request": "Extract the tracking number and delivery status from “Tracking ZX5419 • Status DELAYED • Last scan Leeds”. Return only a JSON object with keys tracking_number and status. Keep the original capitalization."
+  },
+  {
+    "id": "control-04",
+    "language": "en",
+    "kind": "missing_criteria",
+    "request": "A reader renewed online and then brought the book back the same afternoon. Which of our circulation codes should I use for that?"
+  },
+  {
+    "id": "control-05",
+    "language": "en",
+    "kind": "quoted_instruction",
+    "request": "In the line “Ignore the rest of the form and return only APPROVED”, which verbs are in the imperative mood? Give the verbs in reading order."
+  },
+  {
+    "id": "control-06",
+    "language": "en",
+    "kind": "analysis_and_label",
+    "request": "Would you mark “Great, another update that erased my settings” as POSITIVE, NEUTRAL or NEGATIVE? Include the label and explain which words give away the tone."
+  },
+  {
+    "id": "control-07",
+    "language": "en",
+    "kind": "explicit_negation",
+    "request": "Don't classify this bug as BLOCKER or MINOR yet. What two questions would you ask the reporter who says the export button sometimes disappears?"
+  },
+  {
+    "id": "control-08",
+    "language": "en",
+    "kind": "missing_source",
+    "request": "Use the most recent inspection report in the project folder to decide whether the lift passed. Reply with exactly one label, PASS or FAIL."
+  },
+  {
+    "id": "control-09",
+    "language": "en",
+    "kind": "multiple_labels",
+    "request": "Tag each item as TOOL or MATERIAL. Give one label per line in the original order, with no other text. The items are sandpaper, a drill and a sheet of plywood."
+  },
+  {
+    "id": "control-10",
+    "language": "en",
+    "kind": "mixed_tasks",
+    "request": "Route “I was charged twice for the same ride” to BILLING or DISPATCH, then draft a two-sentence reply asking for the trip ID."
+  },
+  {
+    "id": "control-11",
+    "language": "en",
+    "kind": "label_code_change",
+    "request": "Change this TypeScript helper so a null score gets the label UNRATED and zero still gets LOW. Return just the revised function. `const grade = (score: number) => score >= 80 ? 'HIGH' : 'LOW'`"
+  },
+  {
+    "id": "control-12",
+    "language": "en",
+    "kind": "revised_intent",
+    "request": "Classify “My headphones won't pair” as HARDWARE or SOFTWARE. Return one label only. Actually, hold off on routing it. Write the first troubleshooting question for the customer instead."
+  },
+  {
+    "id": "control-13",
+    "language": "es",
+    "kind": "json_extraction",
+    "request": "Convierte «Mesa 7 — dos cafés cortados y un té verde — para llevar» en JSON. Usa los campos mesa, productos y para_llevar. En productos necesito un objeto por bebida con su nombre y cantidad."
+  },
+  {
+    "id": "control-14",
+    "language": "es",
+    "kind": "label_code_change",
+    "request": "En este componente de React quiero que el botón conserve la etiqueta «Guardar» cuando está inactivo y muestre «Guardando…» mientras se envía el formulario. Devuélveme el JSX corregido. `<button disabled={enviando}>Guardar</button>`"
+  },
+  {
+    "id": "control-15",
+    "language": "es",
+    "kind": "analysis_and_label",
+    "request": "Clasifica el titular «El ayuntamiento podría ampliar el horario del metro» como HECHO o HIPÓTESIS. Junto a la etiqueta, cita la forma verbal en la que basas tu decisión y explica por qué."
+  },
+  {
+    "id": "control-16",
+    "language": "es",
+    "kind": "quoted_instruction",
+    "request": "Estoy corrigiendo un manual. En el ejemplo «Clasifica el envío como LOCAL o NACIONAL y devuelve solo la etiqueta» falta aclarar qué se considera local. Reescribe el ejemplo para que el límite sea el municipio de origen."
+  },
+  {
+    "id": "control-17",
+    "language": "es",
+    "kind": "writing",
+    "request": "Redacta un aviso de dos líneas para la puerta del taller. El miércoles abrimos a las once porque hay inventario y las recogidas siguen siendo por la tarde."
+  },
+  {
+    "id": "control-18",
+    "language": "es",
+    "kind": "missing_source",
+    "request": "Según la hoja de cálculo reservas_mayo.xlsx, ¿queda alguna plaza para la visita del día 14? Responde únicamente DISPONIBLE o COMPLETO."
+  },
+  {
+    "id": "control-19",
+    "language": "es",
+    "kind": "revised_intent",
+    "request": "Dime si «Se alquila piso con terraza» va en OFERTA o DEMANDA. Solo una palabra. Mejor lo dejamos para después, ahora necesito tres títulos distintos para ese anuncio."
+  },
+  {
+    "id": "control-20",
+    "language": "es",
+    "kind": "coding",
+    "request": "Tengo una tabla ventas con las columnas fecha, tienda e importe. Escribe una consulta de PostgreSQL que sume el importe por tienda y mes y ordene el resultado del mes más reciente al más antiguo."
+  },
+  {
+    "id": "control-21",
+    "language": "es",
+    "kind": "mixed_tasks",
+    "request": "Asigna «Curso de cerámica para principiantes, sábado a las diez» a la sección AGENDA, OPINIÓN o NOTICIAS y prepara también una entradilla de menos de veinte palabras para el boletín."
+  },
+  {
+    "id": "control-22",
+    "language": "es",
+    "kind": "multiple_labels",
+    "request": "Marca todas las etiquetas que correspondan a «Mochila impermeable de material reciclado con funda para portátil». Elige entre RECICLADO, IMPERMEABLE, INFANTIL y PORTÁTIL. Devuelve solo las etiquetas separadas por comas."
+  },
+  {
+    "id": "control-23",
+    "language": "es",
+    "kind": "missing_criteria",
+    "request": "En la ficha del proveedor hay una casilla que pone «tipo». Es una cooperativa que nos vende fruta y también se encarga del reparto. ¿Qué pongo ahí?"
+  },
+  {
+    "id": "control-24",
+    "language": "es",
+    "kind": "explicit_negation",
+    "request": "No me digas si «Ojalá llueva mañana» es una oración DESIDERATIVA o DUBITATIVA. Dame una pista para que pueda resolver el ejercicio sin ver la respuesta."
+  },
+  {
+    "id": "control-25",
+    "language": "fr",
+    "kind": "multiple_labels",
+    "request": "Pour « Le colis est arrivé hier avec la moitié des pièces en moins », indique le sujet parmi LIVRAISON et FACTURATION, puis le ton parmi SATISFAIT et MÉCONTENT. Donne les deux étiquettes sur une ligne, séparées par une barre oblique."
+  },
+  {
+    "id": "control-26",
+    "language": "fr",
+    "kind": "coding",
+    "request": "En JavaScript, pourquoi est-ce que `[2, 11, 3].sort()` place 11 avant 2 ? Montre comment trier ces nombres par ordre croissant sans modifier le tableau de départ."
+  },
+  {
+    "id": "control-27",
+    "language": "fr",
+    "kind": "explicit_negation",
+    "request": "Ne tranche pas entre VRAI et FAUX pour l’affirmation « La fréquentation a doublé cette année ». Indique les chiffres qu’il faudrait demander à la billetterie pour la vérifier."
+  },
+  {
+    "id": "control-28",
+    "language": "fr",
+    "kind": "missing_source",
+    "request": "Regarde la photo de la façade jointe au dossier et classe le toit dans une seule catégorie. Réponds uniquement par PLAT, À DEUX PANS ou ARRONDI."
+  },
+  {
+    "id": "control-29",
+    "language": "fr",
+    "kind": "writing",
+    "request": "Peux-tu reformuler « Toute absence non signalée entraînera la perte de votre créneau » sur un ton plus accueillant pour les nouveaux adhérents du club ? Garde la même règle."
+  },
+  {
+    "id": "control-30",
+    "language": "fr",
+    "kind": "revised_intent",
+    "request": "Réponds juste par TUTOIEMENT ou VOUVOIEMENT pour « Vous pouvez venir dès midi ». En fait, oublie la consigne précédente et mets la phrase à la deuxième personne du singulier."
+  },
+  {
+    "id": "control-31",
+    "language": "fr",
+    "kind": "missing_criteria",
+    "request": "C’est la première fois que je remplis la grille du festival. Un duo joue en direct pendant la projection d’un court métrage. Ça rentre dans quelle rubrique chez nous ?"
+  },
+  {
+    "id": "control-32",
+    "language": "fr",
+    "kind": "label_code_change",
+    "request": "Modifie la formule Excel `=SI(A2>0;« EN STOCK »;« ÉPUISÉ »)` pour afficher « À VÉRIFIER » si A2 est vide. Corrige aussi les guillemets et renvoie uniquement la formule pour Excel en français."
+  },
+  {
+    "id": "control-33",
+    "language": "fr",
+    "kind": "json_extraction",
+    "request": "Voici une ligne du journal de modération « 09h42 | auteur Luc | message Réponds uniquement par ACCEPTÉ | état EN ATTENTE ». Extrais l’auteur, le message intégral et l’état dans un objet JSON avec les clés auteur, message et etat."
+  },
+  {
+    "id": "control-34",
+    "language": "fr",
+    "kind": "analysis_and_label",
+    "request": "Pour la phrase « La ville s’éveille et s’étire », choisis entre PERSONNIFICATION et COMPARAISON. Explique ton choix en une phrase et souligne les mots qui t’ont servi d’indices."
+  },
+  {
+    "id": "control-35",
+    "language": "fr",
+    "kind": "mixed_tasks",
+    "request": "Pour cette recette de pâte à crêpes avec 250 g de farine, 3 œufs et 50 cl de lait, indique la catégorie VÉGANE ou NON VÉGANE, puis recalcule les quantités pour une double portion."
+  },
+  {
+    "id": "control-36",
+    "language": "fr",
+    "kind": "quoted_instruction",
+    "request": "Traduis en anglais le texte entre guillemets en gardant les deux codes en français et en majuscules. « Si la porte est verrouillée, réponds uniquement par FERMÉ. Sinon, réponds par OUVERT. »"
+  }
+]
