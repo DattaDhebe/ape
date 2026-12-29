@@ -11,6 +11,7 @@ import { installedPolicy } from './profiles/installed-policy.mjs';
 import { session } from './profiles/session.mjs';
 import { withWordCount } from './profiles/reply-length.mjs';
 import { sourceReminder } from './profiles/source-notice.mjs';
+import { markdownReminder } from './profiles/markdown-notice.mjs';
 import comparison from './docs/tail/unchanged.js';
 import { send } from './eval/agent/route/native.mjs';
 
@@ -94,9 +95,11 @@ export function trackedAsk(handle, full = false) {
   const ask = withWordCount(handle);
   if (full) return ask;
   const fileNotice = sourceReminder();
+  const formatting = markdownReminder();
   return async turn => {
     const result = await ask(turn);
-    const notes = [fileNotice(turn.request), comparison.unchangedNotice(turn.request, result.text)].filter(Boolean);
+    const notes = [fileNotice(turn.request), comparison.unchangedNotice(turn.request, result.text),
+      formatting(turn.request, result.text)].filter(Boolean);
     return notes.length ? { ...result, status: [result.status, ...notes].join('\n') } : result;
   };
 }
@@ -112,7 +115,8 @@ export async function runAsk(args, command = 'node ask.mjs') {
     '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
     '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.\n' +
     'Tracked requests mentioning words show the full reply word count. Check the requested scope yourself.\n' +
-    'Tracking flags unchanged code and notes the first document mention on stderr. --full disables both notices.\n' +
+    'Tracking flags unchanged code, document mentions and single values wrapped in Markdown on stderr.\n' +
+    '--full disables these notices. The Markdown notice does not change the answer or check the value.\n' +
     '--reuse adds /keep for exact, checked replies in memory and /forget to clear them. Interactive 4B tracking only.\n' +
     'The tracker flags an exact repeat of a rejected reply once per task. --full disables that notice.\n' +
     'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +
