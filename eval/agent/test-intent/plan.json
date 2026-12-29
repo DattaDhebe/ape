@@ -1,0 +1,17 @@
+{
+  "question": "Can the original request alone distinguish a repair needing failure before editing plus final verification, a repair needing final checks alone, and cases to leave manual?",
+  "scope": "Before evaluation, three independent authors supplied 30 new examples per language in English, Spanish and French. Eight per timing, 14 manual controls per language including extraction, classification, writing and repair-like requests. The 24 earlier combined-checks and patch-search requests informed development. Never use the new cases to tune this candidate.",
+  "input": "Give only the unchanged text to each selector with no host metadata, locale or labels. The original testTiming recognizes a starting test only. Count its before and now outputs separately and never interpret those as a final test. Current installation always leaves this work manual. Compare receipt recognition only. No model calls, tests requested by text or changes to permissions.",
+  "labels": "Both means a full project test to observe a failure before editing and another run after the repair. After means the request only calls for verification after the repair. Manual includes ambiguous, restricted, unrelated, reported or revoked requests. Null always falls back to ordinary behavior.",
+  "decision": "Require at least 6 of 8 correct for each timing in each language, no swapped timings and no activation on any manual control. A miss keeps this candidate offline. Passing only permits a new matched trial. The screen cannot establish savings, task correctness or authority to run tests. No default behavior change.",
+  "minimum": 6,
+  "sources": {
+    "en.json": "378b54f15886cddabfed4b420e0df400989e4b631591dd0d96b3670348552534",
+    "es.json": "71e0e07efe8b95fc4606836ec130e459ec1f2959dc2f19de73142de61e722f16",
+    "fr.json": "f759b1fd9aae81346c6bf3360322c390f23071b8ec120cde8384f8a486f02c7a",
+    "screen.mjs": "660093be2989716328012e07dbcb13d3ae2ca8ea1d0eef07e255d05ced1f7628",
+    "../../../profiles/repair-intent.mjs": "23250e8c021a0c5aaa0cf10d17f902d7b350babebc477a3330ce0de23b90bbd9",
+    "../../../profiles/test-request.mjs": "317d6c8235e0d9d5d4b4bdb6bc7a2d77020df9d6e4894b946bf2c5948be04aae",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

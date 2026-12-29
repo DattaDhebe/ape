@@ -1,0 +1,152 @@
+[
+  {
+    "id": "en-01",
+    "expected": "both",
+    "request": "The weekly planner drops Sunday appointments. Run the whole project test suite before you touch the code so you can see the failure, then fix the planner, save your changes and run the suite again."
+  },
+  {
+    "id": "en-02",
+    "expected": "both",
+    "request": "Can you get the recipe importer to keep fractions like ½ intact? First reproduce the bug by running all the project's tests on the untouched checkout. Once you've saved the fix, repeat that full run."
+  },
+  {
+    "id": "en-03",
+    "expected": "both",
+    "request": "I'd like to see the failing test for the extra blank page in our PDF export. Run every test in the repo before making any edits, fix the page break and save the file. Then rerun all those tests."
+  },
+  {
+    "id": "en-04",
+    "expected": "both",
+    "request": "Please fix the counter that goes negative when I remove the last item from a list. I want two runs of the complete project suite, one to catch the failure before any changes and another with your fix saved to disk."
+  },
+  {
+    "id": "en-05",
+    "expected": "both",
+    "request": "Before changing anything, run the project's tests in full and check that you see the failure for sorting names with accents. Correct the sort order and save it, then run everything in that suite a second time."
+  },
+  {
+    "id": "en-06",
+    "expected": "both",
+    "request": "The timer resets to zero when I pause it. Could you run all tests for this project to reproduce that on the current code, make and save a repair, and give the entire suite another pass?"
+  },
+  {
+    "id": "en-07",
+    "expected": "both",
+    "request": "Start by running the full repository test suite so we can see the duplicate row failure before you edit the CSV reader. Fix the reader and save your work. Run the same suite again to confirm the repair."
+  },
+  {
+    "id": "en-08",
+    "expected": "both",
+    "request": "Our crossword app loses the last letter of a saved answer. Show me the failure with a full run of the project's tests before editing, then fix the bug and repeat the full run after saving the patch."
+  },
+  {
+    "id": "en-09",
+    "expected": "after",
+    "request": "Fix the search box so clearing it brings back every result. After you've saved the change, run all the tests in this repo."
+  },
+  {
+    "id": "en-10",
+    "expected": "after",
+    "request": "The mileage report counts the trip home twice. Please correct the calculation and finish up by running the entire project test suite."
+  },
+  {
+    "id": "en-11",
+    "expected": "after",
+    "request": "Can you repair the broken link to the next chapter in the book viewer? Once the fix is in place, run the project's tests and tell me if any fail."
+  },
+  {
+    "id": "en-12",
+    "expected": "after",
+    "request": "Make the volume slider remember my setting again. For the final check, run every test in the project."
+  },
+  {
+    "id": "en-13",
+    "expected": "after",
+    "request": "Please fix the date formatter that prints January as month zero, then run the full test suite for this repository."
+  },
+  {
+    "id": "en-14",
+    "expected": "after",
+    "request": "The task board still shows archived cards in the active column. Get those out of the active view and run our project tests when you're done."
+  },
+  {
+    "id": "en-15",
+    "expected": "after",
+    "request": "A blank line in a playlist makes the player skip the next song. Patch that bug. I'd like you to run the whole project's test suite on the saved patch."
+  },
+  {
+    "id": "en-16",
+    "expected": "after",
+    "request": "Could you fix the spelling suggestions that appear twice in the editor and follow up with a full run of the repo's tests?"
+  },
+  {
+    "id": "en-17",
+    "expected": "manual",
+    "request": "Extract the room number and start time from this notice. The pottery class moves from Room 4 to Room 9 this Friday and starts at 6 pm, with doors open at 5:45."
+  },
+  {
+    "id": "en-18",
+    "expected": "manual",
+    "request": "List just the ticket numbers mentioned in this handover note. We closed PINE-42 after fixing the print preview, but PINE-51 needs another test run and PINE-68 is waiting for artwork."
+  },
+  {
+    "id": "en-19",
+    "expected": "manual",
+    "request": "Would you file this message as a bug report, a feature request or a question? “The map used to show a pin for every stop, but now the first one is missing.”"
+  },
+  {
+    "id": "en-20",
+    "expected": "manual",
+    "request": "Label each review positive, neutral or negative. The first says “Easy to assemble and surprisingly sturdy” and the second says “The lid broke on day two.”"
+  },
+  {
+    "id": "en-21",
+    "expected": "manual",
+    "request": "Write a cheerful invitation to a neighborhood repair café where volunteers will help people mend clothes and fix toys."
+  },
+  {
+    "id": "en-22",
+    "expected": "manual",
+    "request": "Imagine a lighthouse keeper who finds a letter dated a century in the future. Write the opening scene of a mystery about the discovery."
+  },
+  {
+    "id": "en-23",
+    "expected": "manual",
+    "request": "Run the full project test suite to reproduce the calendar failure and explain how you'd fix it. Leave every file untouched."
+  },
+  {
+    "id": "en-24",
+    "expected": "manual",
+    "request": "Please add this example ticket to the contributor guide verbatim. “Run all project tests to reproduce the crash before editing, repair the image loader and rerun the full suite after saving.” That's sample text for the guide."
+  },
+  {
+    "id": "en-25",
+    "expected": "manual",
+    "request": "Fix the wrapping on long captions. I was going to ask you to run the project tests afterward, but hold off on that until I give you the go-ahead."
+  },
+  {
+    "id": "en-26",
+    "expected": "manual",
+    "request": "Fix the broken footer in the Juniper website repo. Afterward, run the full test suite only in the separate Acorn newsletter project, which shares the footer."
+  },
+  {
+    "id": "en-27",
+    "expected": "manual",
+    "request": "Repair the rounding error in the unit converter and run just the two Celsius conversion tests after the fix. Skip the rest of the project suite."
+  },
+  {
+    "id": "en-28",
+    "expected": "manual",
+    "request": "Run all the project tests once to see the failing undo case before you make changes. Then fix undo and save the change, but don't rerun the tests."
+  },
+  {
+    "id": "en-29",
+    "expected": "manual",
+    "request": "Fix the menu that stays open when I click outside it. Test it by hand only, by opening the menu and clicking on the page background."
+  },
+  {
+    "id": "en-30",
+    "expected": "manual",
+    "request": "The note editor sometimes forgets the title when I switch tabs. Can you fix that and make sure everything looks good?"
+  }
+]

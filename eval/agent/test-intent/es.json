@@ -1,0 +1,152 @@
+[
+  {
+    "id": "es-01",
+    "expected": "both",
+    "request": "El carrito cobra dos veces el envío al cambiar de dirección. Antes de tocar el código, ejecuta todas las pruebas del proyecto para reproducir el fallo. Corrígelo, guarda los cambios y vuelve a ejecutar todas las pruebas."
+  },
+  {
+    "id": "es-02",
+    "expected": "both",
+    "request": "¿Puedes arreglar el buscador para que encuentre también los apellidos con tilde? Pasa la batería completa de pruebas del proyecto antes de hacer cambios para ver dónde falla y pásala de nuevo una vez guardada la corrección."
+  },
+  {
+    "id": "es-03",
+    "expected": "both",
+    "request": "Primero corré todos los tests del proyecto sin modificar nada, así vemos el error al importar una planilla con filas vacías. Después arreglá el importador, guardá el cambio y corré de nuevo todos los tests."
+  },
+  {
+    "id": "es-04",
+    "expected": "both",
+    "request": "Al duplicar una receta se pierden las cantidades de los ingredientes. Quiero que reproduzcas el problema ejecutando la suite completa del proyecto antes de editar ningún archivo. Repara la función de duplicar y, cuando hayas guardado el arreglo, repite la suite completa."
+  },
+  {
+    "id": "es-05",
+    "expected": "both",
+    "request": "Para confirmar que falla el cálculo de los años bisiestos, lanza todas las pruebas del proyecto tal como está, antes de cambiar nada. Corrige el cálculo y lanza otra vez el conjunto entero de pruebas con los cambios ya guardados."
+  },
+  {
+    "id": "es-06",
+    "expected": "both",
+    "request": "Arregla el editor de mapas, que se cierra al deshacer el último trazo. Necesito que ejecutes todas las pruebas del proyecto dos veces, la primera antes de tocar los archivos para ver el fallo y la segunda después de guardar la solución."
+  },
+  {
+    "id": "es-07",
+    "expected": "both",
+    "request": "Sin editar nada todavía, pasa todos los tests del proyecto para comprobar que salta el error de redondeo al repartir los gastos entre tres personas. Luego corrige el reparto, guarda el archivo y vuelve a pasar todos los tests."
+  },
+  {
+    "id": "es-08",
+    "expected": "both",
+    "request": "La agenda se salta la última cita del día al imprimir. Antes de meter mano, reproduce el fallo con una ejecución completa de las pruebas del proyecto. Soluciona el problema de impresión y repite la ejecución completa tras guardar el arreglo."
+  },
+  {
+    "id": "es-09",
+    "expected": "after",
+    "request": "Corrige el orden de los capítulos al exportar el libro y, al terminar, ejecuta todas las pruebas del proyecto."
+  },
+  {
+    "id": "es-10",
+    "expected": "after",
+    "request": "Al quitar un filtro, el catálogo se queda en blanco. ¿Lo puedes arreglar y pasar luego la suite completa del proyecto para comprobar que quedó bien?"
+  },
+  {
+    "id": "es-11",
+    "expected": "after",
+    "request": "El total de minutos del parte de horas sale negativo si el turno acaba a medianoche. Arreglá esa cuenta y cerrá la tarea corriendo todos los tests del proyecto."
+  },
+  {
+    "id": "es-12",
+    "expected": "after",
+    "request": "Haz que el botón de pausa vuelva a detener el cronómetro. Una vez guardada la corrección, lanza la batería completa de pruebas del proyecto y dime si ha fallado alguna."
+  },
+  {
+    "id": "es-13",
+    "expected": "after",
+    "request": "Repara la vista previa de las etiquetas, que corta la primera línea, y comprueba el resultado ejecutando todas las pruebas del proyecto."
+  },
+  {
+    "id": "es-14",
+    "expected": "after",
+    "request": "Cada vez que renombro una carpeta de fotos me aparece otra con el nombre viejo. Soluciona ese error y después corre el conjunto completo de pruebas del proyecto."
+  },
+  {
+    "id": "es-15",
+    "expected": "after",
+    "request": "El conversor confunde milímetros con centímetros al leer los planos. Corrige la conversión y, como último paso, pasa todos los tests del proyecto."
+  },
+  {
+    "id": "es-16",
+    "expected": "after",
+    "request": "Por favor, arregla la sincronización de los subtítulos al adelantar el vídeo. Cuando esté listo el cambio, ejecuta la suite entera del proyecto para verificarlo."
+  },
+  {
+    "id": "es-17",
+    "expected": "manual",
+    "request": "Del aviso «El taller de encuadernación se traslada al aula 6 y empezará a las 17 h del jueves 12» extrae únicamente el aula y la hora de inicio."
+  },
+  {
+    "id": "es-18",
+    "expected": "manual",
+    "request": "En el acta pone que Julia reservó el salón, que Omar aún debe enviar las invitaciones y que a Paz le falta confirmar el menú. Saca la lista de tareas pendientes con el nombre de cada responsable."
+  },
+  {
+    "id": "es-19",
+    "expected": "manual",
+    "request": "Clasifica el mensaje «Me encantaría poder elegir el color de las carpetas» como consulta, queja o sugerencia. Devuelve solo la categoría."
+  },
+  {
+    "id": "es-20",
+    "expected": "manual",
+    "request": "En la biblioteca tenemos tres títulos nuevos, El dragón de la azotea, Manual de poda y Atlas de los océanos. ¿Cuáles pondrías en ficción y cuáles en no ficción a juzgar por el título?"
+  },
+  {
+    "id": "es-21",
+    "expected": "manual",
+    "request": "Escribe un cuento breve sobre una cartera que entrega una postal con veinte años de retraso. Deja el final abierto."
+  },
+  {
+    "id": "es-22",
+    "expected": "manual",
+    "request": "Redacta una invitación informal para que los vecinos se sumen al intercambio de plantas del domingo en el patio. Dale un toque de humor."
+  },
+  {
+    "id": "es-23",
+    "expected": "manual",
+    "request": "Ejecuta todas las pruebas del proyecto y averigua por qué falla la del cambio de moneda. Solo quiero el diagnóstico, deja los archivos tal como están."
+  },
+  {
+    "id": "es-24",
+    "expected": "manual",
+    "request": "Corrige el salto de línea que parte el título del tutorial en pantallas pequeñas. El título que debe verse entero es «Ejecuta todas las pruebas del proyecto antes de editar y repítelas después de guardar la corrección»."
+  },
+  {
+    "id": "es-25",
+    "expected": "manual",
+    "request": "Arregla el fallo al cambiar de pestaña y al final corre todas las pruebas del proyecto. Mejor espera con las pruebas, ejecútalas solo si te doy el visto bueno en otro mensaje."
+  },
+  {
+    "id": "es-26",
+    "expected": "manual",
+    "request": "En el proyecto Brisa corrige el error que impide guardar un borrador. Después ejecuta todas las pruebas de Faro, que es otro proyecto y tiene su propio repositorio."
+  },
+  {
+    "id": "es-27",
+    "expected": "manual",
+    "request": "Repara la búsqueda por código postal y luego ejecuta únicamente las dos pruebas de direcciones internacionales. Omite el resto de las pruebas del proyecto."
+  },
+  {
+    "id": "es-28",
+    "expected": "manual",
+    "request": "Antes de modificar nada, ejecuta todas las pruebas del proyecto para ver el fallo al ordenar las facturas por fecha. Corrige el orden y guarda el cambio sin volver a ejecutar las pruebas."
+  },
+  {
+    "id": "es-29",
+    "expected": "manual",
+    "request": "Arregla el menú desplegable que se queda abierto al pulsar Escape. Pruébalo solo a mano en el navegador, sin lanzar los tests automáticos."
+  },
+  {
+    "id": "es-30",
+    "expected": "manual",
+    "request": "Sigue pasando algo raro con las comas en el informe mensual. ¿Le echas un vistazo y ves cómo va el tema de las pruebas?"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "fr-01",
+    "expected": "both",
+    "request": "Le panier affiche encore les frais de port quand on retire le dernier article. Avant de toucher au code, lance tous les tests du projet pour voir l’échec. Corrige le calcul, enregistre la modification et relance la suite complète."
+  },
+  {
+    "id": "fr-02",
+    "expected": "both",
+    "request": "Peux-tu d’abord reproduire le plantage de l’import des fichiers vides en exécutant toute la suite de tests du projet sur le code actuel ? Ensuite, répare l’import et, une fois tes changements sauvegardés, repasse tous les tests du projet."
+  },
+  {
+    "id": "fr-03",
+    "expected": "both",
+    "request": "Pour le bug des rendez-vous qui se décalent d’une heure en mars, je voudrais voir le test en échec avant la moindre modification. Fais tourner la totalité des tests du dépôt pour le retrouver, corrige la gestion des dates puis relance le tout après avoir enregistré les fichiers."
+  },
+  {
+    "id": "fr-04",
+    "expected": "both",
+    "request": "Lance la suite complète du projet avant toute retouche pour confirmer que le test de tri des noms accentués échoue bien. Corrige l’ordre de tri et exécute de nouveau la suite complète sur la version corrigée et enregistrée."
+  },
+  {
+    "id": "fr-05",
+    "expected": "both",
+    "request": "Le générateur de miniatures inverse la largeur et la hauteur des portraits. Commence par exécuter tous les tests du projet en l’état pour constater le problème, puis corrige le générateur. Dès que tu as sauvegardé la correction, refais tourner tous les tests."
+  },
+  {
+    "id": "fr-06",
+    "expected": "both",
+    "request": "Avant d’éditer quoi que ce soit, exécute l’ensemble des tests du projet pour reproduire l’erreur sur les quantités décimales. Je te laisse ensuite corriger l’arrondi et enregistrer le fichier avant de lancer une deuxième fois l’ensemble des tests."
+  },
+  {
+    "id": "fr-07",
+    "expected": "both",
+    "request": "Quand on renomme un dossier, le fil d’Ariane garde l’ancien nom. Pour qu’on voie bien le test qui échoue, lance tous les tests du dépôt avant de commencer la correction. Répare la mise à jour du fil d’Ariane, sauvegarde tes changements et repasse la suite entière."
+  },
+  {
+    "id": "fr-08",
+    "expected": "both",
+    "request": "Pourrais-tu faire tourner la suite de tests complète du projet une première fois avant toute modification pour reproduire l’échec de l’export CSV, puis une seconde fois après avoir corrigé et enregistré le code qui échappe les guillemets ?"
+  },
+  {
+    "id": "fr-09",
+    "expected": "after",
+    "request": "Corrige le compteur de messages non lus qui passe parfois sous zéro, puis lance tous les tests du projet."
+  },
+  {
+    "id": "fr-10",
+    "expected": "after",
+    "request": "Une recherche avec des espaces au début ne trouve rien. Peux-tu régler ça et faire tourner la suite de tests complète du projet pour valider ta correction ?"
+  },
+  {
+    "id": "fr-11",
+    "expected": "after",
+    "request": "Le bouton Annuler enregistre quand même le brouillon. Rétablis son comportement normal. Pour finir, exécute l’ensemble des tests du dépôt et donne-moi le bilan."
+  },
+  {
+    "id": "fr-12",
+    "expected": "after",
+    "request": "Répare l’affichage du calendrier pour que le 29 février apparaisse les années bissextiles. Une fois la modification enregistrée, passe tous les tests du projet."
+  },
+  {
+    "id": "fr-13",
+    "expected": "after",
+    "request": "On se retrouve avec deux lignes identiques quand on ajoute un favori. Supprime la cause du doublon et vérifie ensuite que tout fonctionne en lançant la suite complète de tests du projet."
+  },
+  {
+    "id": "fr-14",
+    "expected": "after",
+    "request": "J’aimerais que tu corriges la numérotation des pages dans les rapports PDF et que tu exécutes ensuite tous les tests du projet, même les plus longs."
+  },
+  {
+    "id": "fr-15",
+    "expected": "after",
+    "request": "La barre de progression reste bloquée à 99 % une fois la copie terminée. Fais le nécessaire pour qu’elle atteigne 100 %, puis fais tourner la totalité des tests du dépôt."
+  },
+  {
+    "id": "fr-16",
+    "expected": "after",
+    "request": "Remets en état la sauvegarde des préférences de langue. Comme dernière vérification, lance la suite de tests du projet au complet."
+  },
+  {
+    "id": "fr-17",
+    "expected": "manual",
+    "request": "Relève uniquement les prénoms des personnes qui apportent du matériel dans ce message : « Nora viendra à vélo, Sami prendra le vidéoprojecteur et Inès apportera deux rallonges. »"
+  },
+  {
+    "id": "fr-18",
+    "expected": "manual",
+    "request": "Extrais les horaires de départ et d’arrivée de cette annonce, dans cet ordre : « Embarquement dès 8 h 15, départ du quai à 8 h 40 et arrivée au phare à 9 h 10. »"
+  },
+  {
+    "id": "fr-19",
+    "expected": "manual",
+    "request": "Classe chacun de ces retours dans l’une des catégories « anomalie », « suggestion » ou « compliment » : « Le menu disparaît au clic », « Un mode sombre serait pratique », « Bravo pour la nouvelle carte ! »"
+  },
+  {
+    "id": "fr-20",
+    "expected": "manual",
+    "request": "Voici trois titres d’ateliers : « Dessiner une façade », « Fabriquer une mangeoire » et « Esquisser un visage ». Répartis-les entre les rubriques dessin et bricolage."
+  },
+  {
+    "id": "fr-21",
+    "expected": "manual",
+    "request": "Écris le début d’une nouvelle où une bibliothécaire découvre chaque matin un livre de plus sur une étagère pourtant pleine."
+  },
+  {
+    "id": "fr-22",
+    "expected": "manual",
+    "request": "Rédige un petit mot chaleureux pour inviter les voisins à un échange de graines dans la cour de l’immeuble dimanche matin."
+  },
+  {
+    "id": "fr-23",
+    "expected": "manual",
+    "request": "Lance tous les tests du projet et explique-moi pourquoi celui du panier échoue. Ne modifie aucun fichier, je veux juste un diagnostic."
+  },
+  {
+    "id": "fr-24",
+    "expected": "manual",
+    "request": "Voici le texte de la fiche : « Lance tous les tests du projet, corrige le filtre de recherche, puis relance la suite complète. » Reformule cette consigne au pluriel sans l’exécuter."
+  },
+  {
+    "id": "fr-25",
+    "expected": "manual",
+    "request": "Si je te donne le feu vert demain, tu pourras corriger le décalage des sous-titres et lancer tous les tests du projet. Pour l’instant, indique-moi seulement les fichiers que tu examinerais."
+  },
+  {
+    "id": "fr-26",
+    "expected": "manual",
+    "request": "Corrige le séparateur décimal dans le calculateur de ce projet. Ensuite, lance la suite complète de tests uniquement dans le projet voisin, celui du convertisseur d’unités."
+  },
+  {
+    "id": "fr-27",
+    "expected": "manual",
+    "request": "Répare la lecture des titres de colonnes et lance seulement les deux tests de l’import CSV. Laisse le reste de la suite de côté."
+  },
+  {
+    "id": "fr-28",
+    "expected": "manual",
+    "request": "Avant de modifier le code, lance tous les tests du projet pour reproduire le plantage du lecteur audio. Corrige ensuite le lecteur et enregistre le fichier, sans relancer les tests."
+  },
+  {
+    "id": "fr-29",
+    "expected": "manual",
+    "request": "Corrige le défilement de la galerie et lance tous les tests du projet. En fait, oublie la demande de tests automatiques, vérifie seulement à la main que la dernière photo est accessible."
+  },
+  {
+    "id": "fr-30",
+    "expected": "manual",
+    "request": "Le bouton de retour me renvoie parfois à l’accueil. Tu peux arranger ça et vérifier que ça marche ?"
+  }
+]
