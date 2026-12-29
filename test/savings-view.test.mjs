@@ -40,6 +40,20 @@ function page() {
   };
 }
 
+test('the full input estimate appears only with a difference and a complete set of ratings', () => {
+  const render = page();
+  const data = snapshot({ fullInputSpend: 0.0032, fullInputPerSuccess: 0.0016 });
+  assert.match(render(data).cards[0], /Est. cost per success \$0\.0012 At full input price \$0\.0016/);
+  assert.doesNotMatch(render(snapshot()).cards[0], /At full input price/);
+  const equal = snapshot({ fullInputSpend: 0.0024, fullInputPerSuccess: 0.0012 });
+  assert.doesNotMatch(render(equal).cards[0], /At full input price/);
+  for (const changes of [{ fullInputSpend: 1 }, { fullInputPerSuccess: 0 },
+    { fullInputSpend: 0.01, fullInputPerSuccess: 0.001 }, { fullInputSpend: 0, fullInputPerSuccess: NaN },
+    { fullInputSpend: 0, fullInputPerSuccess: 0, costPerSuccess: null, unknown: 1 }]) {
+    assert.equal(view.valid(snapshot(changes)), false);
+  }
+});
+
 test('latest turn changes between matched, paid and unpriced turns and clears with history', () => {
   const render = page();
   const records = [];

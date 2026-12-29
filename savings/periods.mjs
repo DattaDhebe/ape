@@ -88,7 +88,7 @@ function collectTask(tasks, e, rates) {
   const key = e.session + '/' + e.task;
   if (e.attempt === 1 && !rating(e.kind)) {
     if (tasks.has(key)) throw Error('Duplicate task.');
-    tasks.set(key, { at: e.at, session: e.session, attempts: 0, spend: 0, unknown: 0,
+    tasks.set(key, { at: e.at, session: e.session, attempts: 0, spend: 0, fullInputSpend: 0, unknown: 0,
       replays: 0, rejected: 0, next: true });
   }
   const task = tasks.get(key);
@@ -113,6 +113,11 @@ function collectTask(tasks, e, rates) {
     // Retain known charges, but respect the interactive launcher's check
     // for incomplete input or output receipts before pricing a success.
     task.spend += tokenCost(e.usage, rates) + e.usage.extraCost;
+    // Reprice only the actual calls for this task. Period usage can also
+    // contain unrated native turns or the tail of an earlier week's retry.
+    const { input, cacheRead, cacheWrite, output, extraCost } = e.usage;
+    task.fullInputSpend += ((input + cacheRead + cacheWrite) * rates.input +
+      output * rates.output) / 1e6 + extraCost;
     if (estimate(e.usage) === null) task.unknown++;
   } else if (e.kind === 'unknown') task.unknown++;
   else task.replays++;
@@ -120,9 +125,10 @@ function collectTask(tasks, e, rates) {
 
 function addTask(row, task) {
   const q = row.quality ??= { tasks: 0, attempts: 0, first: 0, passed: 0, pending: 0,
-    replays: 0, rejected: 0, unknown: 0, spend: 0, costPerSuccess: null };
+    replays: 0, rejected: 0, unknown: 0, spend: 0, costPerSuccess: null,
+    fullInputSpend: 0, fullInputPerSuccess: null };
   q.tasks++;
-  for (const k of ['attempts', 'replays', 'rejected', 'unknown', 'spend']) q[k] += task[k];
+  for (const k of ['attempts', 'replays', 'rejected', 'unknown', 'spend', 'fullInputSpend']) q[k] += task[k];
   if (!task.done || task.broken) q.pending++;
   else if (task.done === 'pass') {
     q.passed++;
@@ -176,8 +182,12 @@ export function summarize(events, { now = Date.now(), session, enabled = true, r
   for (const row of rows) {
     const q = row.quality;
     if (q) {
-      if (q.passed && !q.pending && !q.unknown) q.costPerSuccess = Number((q.spend / q.passed).toFixed(12));
+      if (q.passed && !q.pending && !q.unknown) {
+        q.costPerSuccess = Number((q.spend / q.passed).toFixed(12));
+        q.fullInputPerSuccess = Number((q.fullInputSpend / q.passed).toFixed(12));
+      }
       q.spend = Number(q.spend.toFixed(12));
+      q.fullInputSpend = Number(q.fullInputSpend.toFixed(12));
     }
     for (const key of ['spend', 'cacheSavings', 'apeSavings']) {
       if (row[key] !== null) row[key] = Number(row[key].toFixed(12));

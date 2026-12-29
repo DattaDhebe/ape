@@ -55,15 +55,44 @@ test('ordinary tracking prices every attempt and counts only explicit terminal r
     } });
   const row = report();
   assert.deepEqual(row.quality, { tasks: 3, attempts: 5, first: 1, passed: 2, pending: 0, replays: 0,
-    rejected: 0, unknown: 0, spend: 0.056, costPerSuccess: 0.028 });
+    rejected: 0, unknown: 0, spend: 0.056, costPerSuccess: 0.028,
+    fullInputSpend: 0.05925, fullInputPerSuccess: 0.029625 });
   assert.equal(row.spend, row.quality.spend);
   assert.equal(row.events, 5);
   assert.equal(row.calls, total.attempts);
   assert.equal(total.costPerSuccess, row.quality.costPerSuccess);
   assert.deepEqual(events().map(e => e.kind), ['usage','retry','usage','retry','usage','pass','usage','fail','usage','pass']);
   assert.match(output.at(-1), /first try 1\/3 · eventual 2\/3 · per success \$0.02800000/);
+  assert.match(output.at(-1), /per success at full input price \$0.02962500/);
   storage.configure(true, { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
   assert.equal(report().quality.costPerSuccess, 0.025); // five extra fees
+  assert.equal(report().quality.fullInputPerSuccess, 0.025);
+  assert.doesNotMatch(events().map(e => JSON.stringify(e)).join(''), /fullInput/);
+});
+
+test('full input prices include failed calls and cache writes, excluding unrelated usage and local skips', () => {
+  const rates = { input: 3, output: 5, cacheRead: 0.6, cacheWrite: 12 };
+  const u = { input: 100, output: 200, cacheRead: 10, cacheWrite: 500, extraCost: 0.01 };
+  const event = { session: 's', at: monday, task: 1, attempt: 1 };
+  const paid = { ...event, kind: 'usage', usage: u };
+  const pass = { ...event, kind: 'pass' };
+  const task = [{ ...paid, at: monday - 1 }, { ...event, kind: 'retry' },
+    { ...paid, attempt: 2 }, { ...pass, attempt: 2 }];
+  const mixed = [...task, { ...paid, kind: 'reuse', task: 2 }, { ...pass, task: 2 },
+    { at: monday, session: 's', kind: 'usage', usage: u }];
+  const { session, week, month } = summarize(mixed, { rates, now: monday }).periods;
+  assert.equal(session.quality.fullInputSpend, 0.02566);
+  assert.equal(session.quality.fullInputPerSuccess, 0.01283);
+  assert.ok(session.quality.costPerSuccess > session.quality.fullInputPerSuccess);
+  assert.equal(week.quality.fullInputPerSuccess, 0);
+  assert.equal(month.quality.fullInputSpend, 0);
+  assert.ok(week.spend > 0);
+  for (const events of [[paid], [paid, { ...pass, kind: 'fail' }],
+    [{ ...paid, kind: 'unknown' }, pass], [...mixed, { ...paid, task: 3 }]]) {
+    const q = summarize(events, { rates, now: monday }).periods.session.quality;
+    assert.equal(q.fullInputPerSuccess, null);
+    assert.equal(q.costPerSuccess, null);
+  }
 });
 
 test('a rejected replay remains a skip and is never a first-pass success, even after a successful retry', async t => {
@@ -86,7 +115,8 @@ test('a rejected replay remains a skip and is never a first-pass success, even a
   assert.equal(row.skipped, 2);
   assert.equal(row.apeSavings, 0.0024);
   assert.deepEqual(row.quality, { tasks: 4, attempts: 5, first: 2, passed: 3, pending: 0, replays: 2,
-    rejected: 2, unknown: 0, spend: 0.0336, costPerSuccess: price });
+    rejected: 2, unknown: 0, spend: 0.0336, costPerSuccess: price,
+    fullInputSpend: 0.03555, fullInputPerSuccess: 0.01185 });
   for (const key of ['tasks','attempts','first','passed']) assert.equal(row.quality[key], totals[key]);
   events();
 });

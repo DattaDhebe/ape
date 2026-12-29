@@ -44,6 +44,7 @@
       <summary>How ratings affect cost per success</summary>
       <p>In interactive <code>ape ask</code> sessions with <code>--track</code>, <code>/pass</code> and <code>/keep</code> mark a success. <code>/fail</code> ends a task without a pass. <code>/retry</code> rejects the answer and tries again. Only tasks with a final rating count toward first-try and eventual passes. A rejected replay still skipped a call.</p>
       <p>APE divides estimated spending on tracked tasks, including failures and retries, by eventual passes. A dash means a rating or charge is missing or no task passed. All attempts count toward the period when the task began. Piped usage and untracked tasks contribute only to activity.</p>
+      <p>When cache pricing changes the result, <strong>At full input price</strong> shows what one success would cost if reads and writes cost as much as fresh input. The same attempts, output tokens and fees count in both estimates. This comparison measures the effect of pricing. Only matched skips contribute to APE savings.</p>
     </details>
     <section class="panel" id="activity" aria-labelledby="activity-heading">
       <h2 id="activity-heading">Project activity</h2>

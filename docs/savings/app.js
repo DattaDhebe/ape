@@ -42,7 +42,9 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.001702,
-        costPerSuccess: 0.000851
+        costPerSuccess: 0.000851,
+        fullInputSpend: 0.001702,
+        fullInputPerSuccess: 0.000851
       }
     },
     week: {
@@ -68,7 +70,9 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.007172,
-        costPerSuccess: 0.001793
+        costPerSuccess: 0.001793,
+        fullInputSpend: 0.007172,
+        fullInputPerSuccess: 0.001793
       }
     },
     month: {
@@ -94,7 +98,9 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.007172,
-        costPerSuccess: 0.001793
+        costPerSuccess: 0.001793,
+        fullInputSpend: 0.007172,
+        fullInputPerSuccess: 0.001793
       }
     }
   },
@@ -117,9 +123,15 @@ function validQuality(q) {
     .every(key => count(q[key])) || !amount(q.spend)) return false;
   if (q.tasks > q.attempts || q.first > q.passed || q.passed > q.tasks - q.pending ||
       q.rejected > q.replays || q.replays > q.attempts || q.unknown > q.attempts) return false;
-  if (!q.passed || q.pending || q.unknown) return q.costPerSuccess === null;
-  return amount(q.costPerSuccess) && Math.abs(q.spend / q.passed - q.costPerSuccess) <=
-    1e-11 + Number.EPSILON * q.spend;
+  function validPrice(spend, perSuccess) {
+    if (!amount(spend)) return false;
+    if (!q.passed || q.pending || q.unknown) return perSuccess === null;
+    return amount(perSuccess) && Math.abs(spend / q.passed - perSuccess) <=
+      1e-11 + Number.EPSILON * spend;
+  }
+  const older = !Object.hasOwn(q, 'fullInputSpend') && !Object.hasOwn(q, 'fullInputPerSuccess');
+  return validPrice(q.spend, q.costPerSuccess) &&
+    (older || validPrice(q.fullInputSpend, q.fullInputPerSuccess));
 }
 
 function valid(data) {
@@ -197,6 +209,9 @@ function outcomes(make, q) {
   add('Eventual passes', fraction(q.passed));
   add('Rejected replays', q.replays ? number(q.rejected) : 'No replays', q.rejected ? 'warning' : '');
   add('Est. cost per success', dollars(q.costPerSuccess), 'per-success');
+  if (q.fullInputPerSuccess != null && q.fullInputPerSuccess !== q.costPerSuccess) {
+    add('At full input price', dollars(q.fullInputPerSuccess));
+  }
   panel.append(metrics);
   const reasons = [];
   if (q.pending) reasons.push(number(q.pending) + (q.pending === 1 ? ' task unrated' : ' tasks unrated'));

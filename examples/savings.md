@@ -44,9 +44,12 @@ In an interactive `ape ask codex --track` or `ape ask claude --track` session, f
 - **First-try passes** count tasks accepted on the first answer. **Eventual passes** also include tasks that succeeded after `/retry`. Both use tasks with a final rating as their denominator. Unrated tasks appear separately.
 - **Rejected replays** count saved replies you rejected with `/fail` or `/retry`. The skipped call remains in the usage estimate. Any subsequent model call adds its full measured cost.
 - **Estimated cost per success** divides spending on interactive tracked attempts, including failures and retries, by eventual passes. It stays blank if any of those tasks lack a rating or charge, or none passed. An unrated task at exit remains pending in that period. For the session, week and month the dashboard uses your configured rates.
+- **At full input price** appears when pricing cache reads and writes as fresh input changes your cost per success. APE keeps all actual attempts, output charges and fees fixed. A rejected replay remains a skipped call, with only the subsequent model calls charged. If the full-price estimate is lower, write premiums or other cache pricing added cost overall.
 - **Which period counts a retry?** Each attempt adds usage to the day it runs. For task outcomes APE groups all attempts and their cost by the date of the first recorded answer. A task that spans midnight can therefore affect two usage periods but only one group of outcomes. Piped streams, one-shot requests, historical entries without ratings and local file lookups contribute only usage.
 
 Run `ape savings --json` for the numbers. Each period with tracked tasks has a `quality` object. Its `spend` covers those tasks only, while the period’s main `spend` covers all recorded usage. With history disabled, ratings remain in memory for the current session.
+
+Compare `quality.costPerSuccess` at your project rates with `quality.fullInputPerSuccess`. The corresponding totals are `quality.spend` and `quality.fullInputSpend`. Both per-success fields are `null` if a task is pending, a charge is missing or no task passed. Totals include the known charges. This comparison shows how your rates affect the same calls. It does not estimate the cost of running without APE.
 
 ## Unchanged code
 

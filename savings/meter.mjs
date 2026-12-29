@@ -11,7 +11,9 @@ function ratings(q) {
     (rated ? 'first try ' + q.first + '/' + rated + ' · eventual ' + q.passed + '/' + rated : 'none yet') +
     (q.pending ? ' · ' + q.pending + ' pending' : '') +
     (q.replays ? ' · ' + q.rejected + (q.rejected === 1 ? ' rejected replay' : ' rejected replays') : '') +
-    ' · per success ' + (q.costPerSuccess === null ? 'unavailable' : dollars(q.costPerSuccess));
+    ' · per success ' + (q.costPerSuccess === null ? 'unavailable' : dollars(q.costPerSuccess)) +
+    (q.fullInputPerSuccess != null && q.fullInputPerSuccess !== q.costPerSuccess ?
+      ' · per success at full input price ' + dollars(q.fullInputPerSuccess) : '');
 }
 
 function saved(r) {
