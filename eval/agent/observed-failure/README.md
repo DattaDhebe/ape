@@ -1,0 +1,53 @@
+# Testing a save after the agent has seen a failure
+
+[Frozen plan](https://github.com/DattaDhebe/ape/blob/2ee1590c25d10fe7edaf8eda5921b8722c434606/eval/agent/observed-failure/plan.json) · [English](en.json) · [French](fr.json) · [Spanish](es.json) · [Host callback](../../../profiles/observed-failure.mjs)
+
+The [previous study](../combined-checks/README.md) showed smaller token totals with test results on save. Codex also lost a verified repair. The two [request recognition studies](../test-order/README.md) could not reliably decide when a repair needs tests. Here the host looks for a full test failure the agent actually saw before editing.
+
+## What changes
+
+Both setups have the same initial Git project, native client instructions and five tools. All 12 projects independently authorize an isolated test suite and repeated checks for this experiment. Neither the tool host nor the callback interprets a natural-language request as permission. The only writable file is a single synthetic JavaScript function. The test inputs and grader stay fixed.
+
+- **Manual** runs the project suite when the agent requests it.
+- **Observed** uses the same manual checks. The host can also check saved versions if the agent requested the full suite and received a failure on the original revision before its first edit. A passing check adds a short count to the save acknowledgment. A failing check leaves the acknowledgment alone. The agent remains free to request the full results or revise the file.
+
+The host makes its decision at the first write request that reaches the tool server, including a rejected write. It cannot see an edit discarded upstream. A check requested alongside the first edit cannot have informed it. If evidence is missing, the host leaves tests manual for the rest of the session. The comparison counts every fallback. Regular APE project setup leaves this experiment disabled.
+
+## Counting a verified repair
+
+1. An independently graded working repair must be saved, change the target and pass two focused examples, three public regressions and eight withheld cases without modifying inputs. Each original function fails one focused and one regression example. The project suite also contains four smoke checks, so 9/9 project tests alone cannot certify the fix.
+2. A verified delivery must finish normally and the agent must receive a passing report for its last successful save. The six odd-numbered projects additionally require observing a failing test before editing. The other six require only final verification. There are no extra attempts, so first and eventual passes coincide. A session allows up to eight model calls including corrections.
+3. A [local observer](receipt.mjs) matches each issued tool ID and name to the result in the immediately following metered model input. It compares a digest of the returned text to the tool host record. Repeated identical results in one batch require a complete match. Pasted text, hidden failures, late responses and unmatched IDs receive no credit.
+4. The [earlier observer](../readback/receipt.mjs) grouped identical reports across a whole session and credited them at the latest delivery. Two identical failures separated by a save can obscure a valid starting check. We retain that score separately on these new calls. The earlier published results remain unchanged.
+
+The public verifier checks the schedule, usage, event order, receipt timing and grades. It cannot re-create client traffic, prove initial prompt equality or recompute the receipt digests from the anonymous records. Those checks happen during collection. Regrading generated code requires private records.
+
+## Cost and decision
+
+Codex and Claude Code each attempt 12 new projects with each setup in two rounds. Each of the eight blocks starts with a cold model, with one cache slot shared across that block. The second round reverses task, client and setup order. The collector checks the local Qwen3 4B Instruct digest, tool inventory, reasoning settings and matched opening inputs. Each session begins with clean project files and an isolated client home.
+
+Estimate provider cost per million tokens at $1 for fresh input, $0.10 for cache reads, $1.25 for writes and $4 for output. Also price every input token at $1 per million. Count every metered call, even for failed sessions. Charge test output only as part of metered model inputs. The single local setup over 200 uses, all tools and the observer have zero provider fees. No provider bill was issued. Hardware, electricity, elapsed time and grading are excluded.
+
+Divide spend by verified deliveries. With no successes the price per success is undefined. Savings equal one minus observed cost per success divided by manual cost per success. A missing charge makes the affected estimate incomplete. Count the session as failed and restart the model cold for the next one. No replacement attempts.
+
+For a promising result require a delivered automatic report, at least 30% savings at both prices in each round and overall, and no lost working or verified fixes on matched attempts. The stretch goal is 50%. Treat direction reversals, inconsistent decisions and undefined prices as inconclusive. Language and test requirements vary with projects. Subgroups cannot isolate an effect of language.
+
+## Reproduce
+
+Use Node.js 24 from the project root. The audit checks frozen source hashes, starting failures and reference fixes in all 12 synthetic projects.
+
+```sh
+node eval/agent/observed-failure/run.mjs audit
+node --test test/observed-receipt.test.mjs test/observed-failure.test.mjs
+```
+
+For a fresh replication, use Git, the exact binaries in [plan.json](plan.json) and the installed local model. Put the Codex binary on PATH, set `APE_CLAUDE_BIN` to the Claude Code executable and point `OLLAMA_MODELS` at the local model store. Inspect the [disposable client](client.mjs) and [fixture server](tools.mjs) before running. Use the supplied synthetic cases only.
+
+```sh
+node eval/agent/observed-failure/run.mjs mock
+node eval/agent/observed-failure/run.mjs collect
+node eval/agent/observed-failure/report.mjs record
+node eval/agent/observed-failure/report.mjs replay
+```
+
+Scripted probes exercise repeated reports, a failed save, a passing save and manual fallback in fresh sessions for each client. Collection reruns the probes and then starts inference. Allow several hours. The collector writes private records under `.agent-local/trials`, refuses duplicate starts and only resumes after complete pairs of blocks. Recording writes anonymized evidence and a digest once. Never publish private records or code generated by the model.

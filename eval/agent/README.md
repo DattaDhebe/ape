@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## When should the host test a saved repair?
+
+The [first timing rule](test-intent/README.md) missed explicit restrictions in Spanish and French. On a [second set of 90 requests](test-order/README.md), a revised rule recognized 20 of 48 test schedules, up from 12, and left all 42 controls manual. It missed seven of eight requests for both checks in each of Spanish and French. Neither rule qualifies for automatic use.
+
+The [96-session trial](observed-failure/README.md) uses a different signal. In projects that already allow repeated tests, the host checks a saved repair only if the agent saw a test fail before its first write request. The experiment compares this approach with manual checks in Codex and Claude Code.
+
 ## Can the agent see the tests without another call?
 
 In the [72-session trial](combined-checks/README.md), reporting passes on save reduced model calls from 67 to 57 in Codex and 69 to 58 in Claude Code. Estimated cost per verified repair fell 25.53% and 7.54% respectively with discounted cache reads. Including the starting failure on read helped Claude Code overall but lost a previously passing fix in round two. [Explore the matched results](https://dattadhebe.github.io/ape/reporter/combined-checks.html). Ordinary project setup keeps automatic tests off.
