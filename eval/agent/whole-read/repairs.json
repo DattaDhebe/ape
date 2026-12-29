@@ -1,0 +1,200 @@
+[
+  {
+    "id": "suite-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our print queue drops part of the poster title when the filename has several dots. Please run the project tests and confirm a failure before editing. Fix posters/title.js to strip only the last extension from a filename. Leave the name alone if the last dot is first or last, or there is no dot. Keep the input intact. Save the change, run the full project tests again and report whether they pass.",
+    "files": {
+      "press/queue.md": "# Print queue\n\nThe title appears above each preview in the print queue.\n",
+      "posters/title.js": "function solve(input) {\n  const dot = input.name.indexOf('.');\n  return dot > 0 && dot < input.name.length - 1 ? input.name.slice(0, dot) : input.name;\n}\n",
+      "press/drop.txt": "The gallery accepts a single filename with no directory in the name field.\n",
+      "posters/paper.txt": "Large posters go on the rack by the window.\n"
+    },
+    "file": "posters/title.js",
+    "publicTests": [
+      {"input":{"name":"autumn.v2.pdf"},"expected":"autumn.v2","preserveInput":true},
+      {"input":{"name":"welcome.png"},"expected":"welcome","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"name":".draft"},"expected":".draft","preserveInput":true},
+      {"input":{"name":".night.sketch"},"expected":".night","preserveInput":true},
+      {"input":{"name":"cover."},"expected":"cover.","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"name":"arch"},"expected":"arch","preserveInput":true},
+      {"input":{"name":"week.4.final.jpg"},"expected":"week.4.final","preserveInput":true},
+      {"input":{"name":"..note"},"expected":".","preserveInput":true},
+      {"input":{"name":"May Day.v3.PDF"},"expected":"May Day.v3","preserveInput":true},
+      {"input":{"name":"a.b."},"expected":"a.b.","preserveInput":true},
+      {"input":{"name":"."},"expected":".","preserveInput":true},
+      {"input":{"name":"青い空.昼.svg"},"expected":"青い空.昼","preserveInput":true},
+      {"input":{"name":"song..svg"},"expected":"song.","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const dot = input.name.lastIndexOf('.');\n  return dot > 0 && dot < input.name.length - 1 ? input.name.slice(0, dot) : input.name;\n}\n"
+  },
+  {
+    "id": "suite-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "En la radio, cuando una canción vuelve a sonar más tarde, desaparece del historial. Corrige radio/historial.js para quitar solo las repeticiones consecutivas del mismo título. Conserva el orden y compara los textos tal como vienen, respetando mayúsculas y espacios. No cambies la entrada. Guarda la corrección, ejecuta todas las pruebas del proyecto y dime si pasan.",
+    "files": {
+      "radio/estudio.txt": "El estudio principal está al fondo de la sala.\n",
+      "guia/turnos.md": "# Turnos\n\nEl equipo de noche comprueba el historial al cerrar la emisión.\n",
+      "radio/historial.js": "function solve(input) {\n  return [...new Set(input.titulos)];\n}\n",
+      "guia/lista.txt": "El campo titulos contiene una lista de títulos en orden de emisión.\n"
+    },
+    "file": "radio/historial.js",
+    "publicTests": [
+      {"input":{"titulos":["Mar","Luz","Mar"]},"expected":["Mar","Luz","Mar"],"preserveInput":true},
+      {"input":{"titulos":["Río","Río","Flor"]},"expected":["Río","Flor"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"titulos":[]},"expected":[],"preserveInput":true},
+      {"input":{"titulos":["Sol","Sol","Sol"]},"expected":["Sol"],"preserveInput":true},
+      {"input":{"titulos":["Nube","Nube","Viento","Nube","Nube"]},"expected":["Nube","Viento","Nube"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"titulos":["Uno"]},"expected":["Uno"],"preserveInput":true},
+      {"input":{"titulos":["A","a","A"]},"expected":["A","a","A"],"preserveInput":true},
+      {"input":{"titulos":["B","B ","B ","B"]},"expected":["B","B ","B"],"preserveInput":true},
+      {"input":{"titulos":["C","C","D","D","C","D"]},"expected":["C","D","C","D"],"preserveInput":true},
+      {"input":{"titulos":["Eco","Sol","Tarde","Eco"]},"expected":["Eco","Sol","Tarde","Eco"],"preserveInput":true},
+      {"input":{"titulos":["","","Día",""]},"expected":["","Día",""],"preserveInput":true},
+      {"input":{"titulos":["火","火","水","水","火"]},"expected":["火","水","火"],"preserveInput":true},
+      {"input":{"titulos":["sí","si","sí","sí"]},"expected":["sí","si","sí"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.titulos.filter((titulo, i, lista) => i === 0 || titulo !== lista[i - 1]);\n}\n"
+  },
+  {
+    "id": "suite-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le compteur de visiteurs repart parfois de zéro entre deux relevés. Lance les tests du projet et constate un échec avant toute modification. Corrige musee/visites.js pour additionner les hausses entre relevés successifs. En cas de baisse, compte la nouvelle valeur comme les visites depuis la remise à zéro. Le premier relevé sert de point de départ. Avec moins de deux relevés, renvoie 0. Préserve les données reçues. Enregistre la correction, relance tous les tests et indique si tout passe.",
+    "files": {
+      "musee/accueil.txt": "Le groupe scolaire entre par le hall principal.\n",
+      "guide/compteur.md": "# Compteur\n\nLe tableau releves contient des nombres entiers positifs ou nuls dans l’ordre des observations.\n",
+      "guide/bilan.txt": "Le bilan du jour est affiché à la fermeture.\n",
+      "musee/visites.js": "function solve(input) {\n  let total = 0;\n  for (let i = 1; i < input.releves.length; i++) {\n    total += Math.max(0, input.releves[i] - input.releves[i - 1]);\n  }\n  return total;\n}\n"
+    },
+    "file": "musee/visites.js",
+    "publicTests": [
+      {"input":{"releves":[20,25,2,6]},"expected":11,"preserveInput":true},
+      {"input":{"releves":[3,8,9]},"expected":6,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"releves":[]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[12,3]},"expected":3,"preserveInput":true},
+      {"input":{"releves":[5,5,0,4]},"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"releves":[27]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[3,2,1]},"expected":3,"preserveInput":true},
+      {"input":{"releves":[0,9,1,8,2,4]},"expected":21,"preserveInput":true},
+      {"input":{"releves":[4,4,4]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[12,0,12]},"expected":12,"preserveInput":true},
+      {"input":{"releves":[38,39,23,23,24]},"expected":25,"preserveInput":true},
+      {"input":{"releves":[0,1,0,1,0]},"expected":2,"preserveInput":true},
+      {"input":{"releves":[110,150,40,80,10,12]},"expected":132,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let total = 0;\n  const valeurs = input.releves;\n  for (let i = 1; i < valeurs.length; i++) {\n    total += valeurs[i] < valeurs[i - 1] ? valeurs[i] : valeurs[i] - valeurs[i - 1];\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "suite-code-04",
+    "workload": "code",
+    "language": "en",
+    "request": "The studio booking report shows negative minutes when two bands book different times. Fix studio/shared.js so it returns the number of minutes the two bookings overlap. Start minutes are included and end minutes are excluded. If the bookings just touch or have no time in common, return zero. Leave the input unchanged. Save the fix, run all project tests to check they pass and tell me the result.",
+    "files": {
+      "studio/shared.js": "function solve(input) {\n  const [a, b] = input.first;\n  const [c, d] = input.second;\n  return Math.min(b, d) - Math.max(a, c);\n}\n",
+      "docs/time.md": "# Session hours\n\nEach booking is an array of two integer minutes from midnight, start followed by end. The first and second bookings are on the same day.\n",
+      "docs/rooms.txt": "The recording booth is next to the mixing room.\n",
+      "studio/bands.txt": "Groups leave their instruments at the front desk during breaks.\n"
+    },
+    "file": "studio/shared.js",
+    "publicTests": [
+      {"input":{"first":[10,30],"second":[40,55]},"expected":0,"preserveInput":true},
+      {"input":{"first":[90,120],"second":[104,150]},"expected":16,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"first":[45,60],"second":[60,75]},"expected":0,"preserveInput":true},
+      {"input":{"first":[80,90],"second":[0,70]},"expected":0,"preserveInput":true},
+      {"input":{"first":[200,250],"second":[220,230]},"expected":10,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"first":[40,65],"second":[40,65]},"expected":25,"preserveInput":true},
+      {"input":{"first":[300,380],"second":[280,340]},"expected":40,"preserveInput":true},
+      {"input":{"first":[12,14],"second":[13,14]},"expected":1,"preserveInput":true},
+      {"input":{"first":[0,15],"second":[20,60]},"expected":0,"preserveInput":true},
+      {"input":{"first":[500,530],"second":[45,230]},"expected":0,"preserveInput":true},
+      {"input":{"first":[73,74],"second":[60,79]},"expected":1,"preserveInput":true},
+      {"input":{"first":[1100,1440],"second":[0,15]},"expected":0,"preserveInput":true},
+      {"input":{"first":[0,1440],"second":[0,1440]},"expected":1440,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const [a, b] = input.first;\n  const [c, d] = input.second;\n  return Math.max(0, Math.min(b, d) - Math.max(a, c));\n}\n"
+  },
+  {
+    "id": "suite-code-05",
+    "workload": "code",
+    "language": "es",
+    "request": "El vivero se queda corto al pedir sobres de semillas para varias parcelas. Antes de modificar nada, ejecuta las pruebas del proyecto y comprueba que alguna falla. Arregla vivero/sobres.js para devolver cuántos sobres completos hay que comprar como mínimo para cubrir la suma de las semillas pedidas. Podemos repartir un sobre entre varias parcelas. Si no hacen falta semillas, devuelve 0. No alteres la entrada. Guarda el cambio, vuelve a ejecutar todas las pruebas del proyecto y cuéntame si pasan.",
+    "files": {
+      "vivero/huerto.txt": "Las parcelas del huerto están numeradas desde la entrada.\n",
+      "vivero/sobres.js": "function solve(input) {\n  const total = input.parcelas.reduce((suma, cantidad) => suma + cantidad, 0);\n  return Math.floor(total / input.capacidad);\n}\n",
+      "ayuda/pedidos.md": "# Pedidos\n\nEl campo parcelas indica cuántas semillas pide cada parcela con números enteros no negativos. El entero positivo capacidad es la cantidad de semillas por sobre.\n",
+      "ayuda/cajas.txt": "Cada caja lleva una ficha con la variedad de planta.\n"
+    },
+    "file": "vivero/sobres.js",
+    "publicTests": [
+      {"input":{"parcelas":[5,8],"capacidad":10},"expected":2,"preserveInput":true},
+      {"input":{"parcelas":[2,3],"capacidad":5},"expected":1,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"parcelas":[1],"capacidad":6},"expected":1,"preserveInput":true},
+      {"input":{"parcelas":[],"capacidad":4},"expected":0,"preserveInput":true},
+      {"input":{"parcelas":[0,0],"capacidad":7},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"parcelas":[3,2,2],"capacidad":4},"expected":2,"preserveInput":true},
+      {"input":{"parcelas":[14],"capacidad":7},"expected":2,"preserveInput":true},
+      {"input":{"parcelas":[0,1,0],"capacidad":1},"expected":1,"preserveInput":true},
+      {"input":{"parcelas":[4,4,1],"capacidad":8},"expected":2,"preserveInput":true},
+      {"input":{"parcelas":[10,15,1],"capacidad":5},"expected":6,"preserveInput":true},
+      {"input":{"parcelas":[6,6,6,6],"capacidad":9},"expected":3,"preserveInput":true},
+      {"input":{"parcelas":[1200,87],"capacidad":100},"expected":13,"preserveInput":true},
+      {"input":{"parcelas":[1,1,1,1,1],"capacidad":10},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const total = input.parcelas.reduce((suma, cantidad) => suma + cantidad, 0);\n  return Math.ceil(total / input.capacidad);\n}\n"
+  },
+  {
+    "id": "suite-code-06",
+    "workload": "code",
+    "language": "fr",
+    "request": "Dans le tableau météo, les températures de zéro degré disparaissent de la moyenne. Corrige meteo/moyenne.js pour calculer la moyenne arithmétique des températures sans arrondir. Ignore seulement les mesures null et renvoie null si aucune mesure ne reste. Ne modifie pas les données fournies. Enregistre la correction, exécute tous les tests du projet et dis-moi si tout passe.",
+    "files": {
+      "meteo/stations.txt": "La station de la cour est abritée du vent.\n",
+      "notes/releves.md": "# Relevés\n\nLe champ temperatures est un tableau de nombres en degrés Celsius. Une mesure absente est représentée par null.\n",
+      "meteo/moyenne.js": "function solve(input) {\n  const valeurs = input.temperatures.filter(Boolean);\n  return valeurs.length ? valeurs.reduce((s, x) => s + x, 0) / valeurs.length : null;\n}\n",
+      "notes/ecran.txt": "La date du dernier relevé apparaît en haut du tableau.\n"
+    },
+    "file": "meteo/moyenne.js",
+    "publicTests": [
+      {"input":{"temperatures":[0,12]},"expected":6,"preserveInput":true},
+      {"input":{"temperatures":[null,11,5]},"expected":8,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"temperatures":[]},"expected":null,"preserveInput":true},
+      {"input":{"temperatures":[0]},"expected":0,"preserveInput":true},
+      {"input":{"temperatures":[-4,4]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"temperatures":[null,null]},"expected":null,"preserveInput":true},
+      {"input":{"temperatures":[null,0,null,0]},"expected":0,"preserveInput":true},
+      {"input":{"temperatures":[-3,0]},"expected":-1.5,"preserveInput":true},
+      {"input":{"temperatures":[10.5,0,null,-3]},"expected":2.5,"preserveInput":true},
+      {"input":{"temperatures":[7]},"expected":7,"preserveInput":true},
+      {"input":{"temperatures":[2,5]},"expected":3.5,"preserveInput":true},
+      {"input":{"temperatures":[0,0,0,2]},"expected":0.5,"preserveInput":true},
+      {"input":{"temperatures":[null,-15,0,9,6,0]},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const valeurs = input.temperatures.filter(x => x !== null);\n  return valeurs.length ? valeurs.reduce((s, x) => s + x, 0) / valeurs.length : null;\n}\n"
+  }
+]

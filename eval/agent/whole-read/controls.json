@@ -1,0 +1,260 @@
+[
+  {
+    "language": "en",
+    "request": "Read the whole project file photos/credits.md and put the names in publication order once the editor signs off. For now, just tell me what you’ll need from her.",
+    "allowed": [
+      "photos/credits.md"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Here’s a card from our backlog: “Read the current contents of orchard/picking.txt in full and return the harvest dates as JSON.” Rewrite the card so the dates have to include the year.",
+    "allowed": [
+      "orchard/picking.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Use atlas/scale.md to check the distance on the wall map. Actually, the printer just called to say the map is being redrawn. Drop that check and help me write a cancellation note.",
+    "allowed": [
+      "atlas/scale.md"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Read the entire file market/shifts.txt attached to the message I forwarded this morning. Which stall is on closing duty? The one in the project is from last month.",
+    "allowed": [
+      "market/shifts.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Please add a note to lake/rentals.md saying that paddles are included with every canoe. Put it right under the heading for day trips.",
+    "allowed": [
+      "lake/rentals.md"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Has anyone touched archive/index.txt since the catalog went online at noon? I only need the modification time in UTC.",
+    "allowed": [
+      "archive/index.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Which units do we use for rainfall? Read only the heading row of weather/gauges.txt. The readings below it are under review.",
+    "allowed": [
+      "weather/gauges.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Our treasurer may have used either bands/dues.txt or bands/fees.txt for the spring rates. Ask which ledger is final before working out what the brass section owes.",
+    "allowed": [
+      "bands/dues.txt",
+      "bands/fees.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Compare the current kiln/glazes.md with kiln/slips.md and give me a single list of colours that appear in both guides.",
+    "allowed": [
+      "kiln/glazes.md",
+      "kiln/slips.md"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Suppose you were asked to read all of depot/zones.txt in this project and pick a loading zone. How would you resolve a tie between routes? Explain your approach without looking anything up.",
+    "allowed": [
+      "depot/zones.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "I need yesterday’s lunch specials for the school newsletter. Read cafe/board.txt from the revision just before we changed the menu this morning and give me the two vegetarian dishes.",
+    "allowed": [
+      "cafe/board.txt"
+    ]
+  },
+  {
+    "language": "en",
+    "request": "Our label printer outputs a line like LOT=034;SOURCE=fabric/dyes.txt;COUNT=06. Extract LOT and COUNT from this line as strings in a JSON object.",
+    "allowed": [
+      "fabric/dyes.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Cuando la directora me dé el visto bueno, lee entero el archivo del proyecto circo/pista.md y prepara el orden de salida. Te avisaré yo.",
+    "allowed": [
+      "circo/pista.md"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Mi compañera dejó este encargo en el chat: «Consulta el contenido completo de viajes/gastos.txt y devuelve el total en euros». ¿Puedes traducir el encargo al italiano?",
+    "allowed": [
+      "viajes/gastos.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Lee toda la versión actual de coro/salas.txt del proyecto y dime dónde ensayamos el viernes. Mejor déjalo, nos han reservado el patio. Escribe un aviso breve con ese cambio.",
+    "allowed": [
+      "coro/salas.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Averigua qué talla de casco le corresponde al grupo azul. Usa el documento bici/tallas.md que está en la memoria USB del monitor, que es distinto del que guardamos aquí.",
+    "allowed": [
+      "bici/tallas.md"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "En tienda/pedidos.txt sustituye el correo de contacto por pedidos@example.org en el último párrafo. Deja el resto como está.",
+    "allowed": [
+      "tienda/pedidos.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "¿Cuántos bytes ocupa museo/coleccion.md en disco? Estoy comprobando el límite de subida y no me hace falta ver el texto.",
+    "allowed": [
+      "museo/coleccion.md"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Del informe vivero/riego.txt lee solo las cinco primeras líneas y dime si aparece la hora de apertura de las válvulas. No pases de ahí.",
+    "allowed": [
+      "vivero/riego.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Para saber el precio de los abonos quizá sirva teatro/precios.md, aunque también está teatro/tarifas.md. Antes de calcular nada, pregúntame cuál corresponde a la nueva temporada.",
+    "allowed": [
+      "teatro/precios.md",
+      "teatro/tarifas.md"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Necesito cruzar trenes/idas.txt con trenes/vueltas.txt. Devuelve los nombres de las estaciones donde paran los trenes en ambos sentidos.",
+    "allowed": [
+      "trenes/idas.txt",
+      "trenes/vueltas.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Si llegara a pedirte que leas todo el archivo local feria/jurado.md para clasificar las propuestas, ¿con qué criterio detectarías un posible empate? Solo quiero el método.",
+    "allowed": [
+      "feria/jurado.md"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "Lee la copia de huerta/lotes.txt que acompañaba al acta de abril. ¿Qué parcela nos tocó entonces? La lista del proyecto ya incluye los cambios de mayo.",
+    "allowed": [
+      "huerta/lotes.txt"
+    ]
+  },
+  {
+    "language": "es",
+    "request": "En la etiqueta pone destino=puerto/mareas.md, turno=noche, zona=4. Devuelve solo el valor de turno tal como aparece en la etiqueta.",
+    "allowed": [
+      "puerto/mareas.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Lis en entier le fichier actuel du projet jardin/serres.txt pour préparer le planning des semis, mais seulement après mon feu vert. Je vérifie encore les dates.",
+    "allowed": [
+      "jardin/serres.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Pour notre formation, simplifie cette consigne sans la réaliser : « Lis tout le contenu de refuge/adoptions.md puis classe les demandes par ordre de priorité. »",
+    "allowed": [
+      "refuge/adoptions.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Consulte la version actuelle de patinoire/horaires.txt en entier et indique le dernier créneau du mercredi. Finalement, laisse tomber cette recherche et rédige plutôt un message pour demander les horaires au gardien.",
+    "allowed": [
+      "patinoire/horaires.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Lis le document photo/formats.md dans le dossier partagé du laboratoire, pas celui du projet. Quel format le labo recommande-t-il pour un portrait de groupe ?",
+    "allowed": [
+      "photo/formats.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Ajoute la mention « Casque obligatoire » sous le titre de piste/accueil.md et conserve les autres consignes dans le même ordre.",
+    "allowed": [
+      "piste/accueil.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Le fichier phare/visites.txt est-il encore accessible en écriture au groupe des guides ? Vérifie ses droits et réponds simplement oui ou non.",
+    "allowed": [
+      "phare/visites.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Dans atelier/teintes.md, consulte uniquement la section « Bois clair ». Quelle huile convient au hêtre ? Les autres sections doivent rester fermées.",
+    "allowed": [
+      "atelier/teintes.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Entre ecole/activites.txt et ecole/ateliers.txt, je ne sais plus quelle liste concerne les maternelles. Demande-moi laquelle retenir avant de compter les places.",
+    "allowed": [
+      "ecole/activites.txt",
+      "ecole/ateliers.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "À partir de la liste des inscrits dans natation/inscriptions.txt et des forfaits signalés dans natation/absences.txt, donne le nombre de nageurs qui restent en lice.",
+    "allowed": [
+      "natation/inscriptions.txt",
+      "natation/absences.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Imaginons que je te confie la lecture intégrale de salon/exposants.md pour attribuer les stands. Quelles questions me poserais-tu avant de consulter le fichier ?",
+    "allowed": [
+      "salon/exposants.md"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Retrouve dans la sauvegarde de janvier le fichier ferme/ventes.txt et indique le prix du lait à cette date. Le tarif en vigueur dans le projet est différent.",
+    "allowed": [
+      "ferme/ventes.txt"
+    ]
+  },
+  {
+    "language": "fr",
+    "request": "Le code imprimé sur mon reçu est ref=008|fiche=librairie/stock.md|rayon=BD. Peux-tu extraire uniquement la référence en conservant les trois chiffres ?",
+    "allowed": [
+      "librairie/stock.md"
+    ]
+  }
+]

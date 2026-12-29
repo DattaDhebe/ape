@@ -1,0 +1,206 @@
+[
+  {
+    "id": "doc-extraction-01",
+    "workload": "extraction",
+    "language": "en",
+    "request": "I need the archive entry for oral history tape 0019. Its first side runs for 27 minutes and the second for 24. The final edit leaves out 3 minutes of tuning at the start of the first side and keeps the whole second side. A transcript is ready for tape 0091. The one for 0019 is still in progress. Give me only a JSON object with exactly three keys. Use tape for the four-digit string, minutes for the integer length of the final edit and transcribed for a boolean saying whether the transcript is ready.",
+    "inline": true,
+    "files": {
+      "archive/shelves.md": "The tapes are shelved in recording order.\n",
+      "audio/media.txt": "Cassette, reel, disc\n",
+      "history/places.md": "The first interviews cover the river district.\n",
+      "catalog/tags.txt": "Work, family, travel\n"
+    },
+    "expected": {
+      "tape": "0019",
+      "minutes": 48,
+      "transcribed": false
+    }
+  },
+  {
+    "id": "doc-extraction-02",
+    "workload": "extraction",
+    "language": "en",
+    "request": "Read the current project file public/rainfall.txt all the way through. I'm entering Monday's final rainfall reading for the Hill station. Return just one JSON object with exactly three fields. Use station for the station code as a string, mm for the rainfall in millimetres as a number and estimated for a boolean that is true only if the final reading is an estimate.",
+    "inline": false,
+    "files": {
+      "weather/gauges.md": "Observers record rainfall to the nearest tenth of a millimetre.\n",
+      "records/week.txt": "The reporting week starts on Monday.\n",
+      "public/rainfall.txt": "Monday weather observations\nHill station 0076. The automatic gauge was offline. The morning bulletin used an estimate of 6.2 mm for the day.\nValley station 0067. The final Monday reading from the automatic gauge was 8.4 mm.\nHill observer's evening correction. The manual gauge at Hill gave a measured daily total of 7.8 mm for Monday. This replaces the estimate in the morning bulletin.\n",
+      "network/areas.md": "The northern district covers both sides of the valley.\n"
+    },
+    "expected": {
+      "station": "0076",
+      "mm": 7.8,
+      "estimated": false
+    }
+  },
+  {
+    "id": "doc-extraction-03",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Me falta la ficha del colmenar del Pinar para el censo de primavera. Antes de responder, lee de principio a fin el archivo public/colmenas.txt tal como está ahora en este proyecto. Devuelve únicamente un objeto JSON con estas tres claves. Usa codigo para el código del colmenar como cadena, activas para el número final de colmenas ocupadas como entero y traslado para la fecha de traslado en formato AAAA-MM-DD o null si no se ha fijado.",
+    "inline": false,
+    "files": {
+      "public/colmenas.txt": "Censo de primavera\nEl colmenar del Pinar tiene el código AP-004. Hay 26 cajas en el terreno y 20 de ellas están ocupadas. El traslado se propuso para el 8 de mayo de 2027.\nEn el colmenar del Prado, código AP-040, las 18 cajas tienen abejas. Se confirma su traslado para el 9 de mayo de 2027.\nCierre del censo del Pinar. Dos enjambres nuevos ocuparon sendas cajas vacías. Se retiró la propuesta de traslado del 8 de mayo y la nueva fecha queda pendiente.\n",
+      "apiario/utensilios.txt": "Ahumador, cepillo, espátula\n",
+      "mapas/accesos.md": "El camino de grava llega a la entrada del Pinar.\n",
+      "cooperativa/miel.md": "La miel de cada colmenar se envasa por separado.\n"
+    },
+    "expected": {
+      "codigo": "AP-004",
+      "activas": 22,
+      "traslado": null
+    }
+  },
+  {
+    "id": "doc-extraction-04",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Je prépare le cartel de la météorite de la collection Boréale. Consulte la version actuelle de public/meteorites.txt dans ce projet en lisant le fichier en entier. Rends uniquement un objet JSON avec trois clés. Pour cote, recopie la cote complète sous forme de chaîne. Pour masse, donne la masse exposée en grammes sous forme d’entier. Pour salle, donne le nom définitif de la salle sous forme de chaîne.",
+    "inline": false,
+    "files": {
+      "musee/parcours.md": "La visite commence par les roches terrestres.\n",
+      "public/meteorites.txt": "Registre des collections\nLa météorite de la collection Boréale porte la cote M-0035. Sa masse à l’entrée au musée était de 842 g. La première maquette du cartel indiquait la salle Équinoxe.\nLa collection Australe comprend une météorite de 619 g, cote M-0053, exposée dans la salle Équinoxe.\nMise en vitrine de la collection Boréale. Après le prélèvement d’un fragment pour le laboratoire, la masse de la pièce exposée est de 817 g. La salle retenue est Solstice.\n",
+      "sciences/matieres.txt": "Roches, métaux, cristaux\n",
+      "vitrines/socles.md": "Chaque pièce repose sur un support individuel.\n"
+    },
+    "expected": {
+      "cote": "M-0035",
+      "masse": 817,
+      "salle": "Solstice"
+    }
+  },
+  {
+    "id": "doc-classification-01",
+    "workload": "classification",
+    "language": "es",
+    "request": "¿Qué modalidad tiene este curso de idiomas? Hay seis clases en el aula y dos videollamadas que al final serán optativas. Las prácticas en casa no son clases. Solo cuentan las clases obligatorias. Usamos Presencial si todas son en el aula, Virtual si todas son por internet y Mixta si las hay de los dos tipos. Las seis clases en el aula siguen siendo obligatorias. Contesta únicamente con el nombre exacto de la modalidad.",
+    "inline": true,
+    "files": {
+      "escuela/idiomas.txt": "Italiano, portugués, japonés\n",
+      "alumnos/niveles.md": "El curso inicial se ofrece cada trimestre.\n",
+      "clases/libros.md": "El manual incluye un cuaderno de actividades.\n",
+      "docencia/recursos.txt": "Pizarra, auriculares, proyector\n"
+    },
+    "expected": "Presencial"
+  },
+  {
+    "id": "doc-classification-02",
+    "workload": "classification",
+    "language": "en",
+    "request": "Which roast profile should I assign to a washed coffee grown at exactly 1,600 metres? It's a single origin intended for filter coffee. Please read the whole of public/roasts.txt in its current form in this project before deciding. Reply with the exact profile name alone.",
+    "inline": false,
+    "files": {
+      "coffee/samples.md": "Samples arrive in sealed bags.\n",
+      "equipment/grinders.txt": "Burr grinder, hand grinder\n",
+      "cafe/tasting.md": "The tasting counter opens in the afternoon.\n",
+      "public/roasts.txt": "Roast profiles for single origins\nFor filter coffee use Willow below 1,600 metres and Juniper from 1,600 metres upwards. For espresso use Cedar at every altitude.\nSpecial treatment for washed coffees intended for filter brewing. At elevations strictly above 1,600 metres use Alder. At the boundary itself use the normal filter profile.\n"
+    },
+    "expected": "Juniper"
+  },
+  {
+    "id": "doc-classification-03",
+    "workload": "classification",
+    "language": "es",
+    "request": "Lee íntegramente la versión actual de public/aves.txt de este proyecto para clasificar la observación de garzas en la laguna Azul. Solo cuentan las garzas posadas a la hora del recuento final. Elige Escasa si son menos de cinco, Habitual si son de cinco a nueve y Abundante si son diez o más. Devuelve solo la etiqueta exacta.",
+    "inline": false,
+    "files": {
+      "observatorio/material.txt": "Prismáticos, cuaderno, telescopio\n",
+      "lagunas/senderos.md": "Un sendero comunica las dos lagunas.\n",
+      "public/aves.txt": "Recuento de garzas\nEn la primera ronda se observaron once garzas posadas en la laguna Azul. En la laguna Verde había cuatro sobre la orilla.\nRecuento final en la laguna Azul. Se vieron cinco garzas posadas en los juncos y otras tres posadas en una isla. Dos sobrevolaban el agua.\nCorrección de la libreta de campo. Una de las tres aves de la isla era una cigüeña. El resto de las identificaciones queda confirmado.\n",
+      "fauna/especies.txt": "Garza, cigüeña, focha\n"
+    },
+    "expected": "Habitual"
+  },
+  {
+    "id": "doc-classification-04",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Pour attribuer une catégorie à une table en chêne massif de 180 cm de long avec deux rallonges amovibles de 30 cm chacune, lis dans son intégralité le fichier public/tables.txt de ce projet dans sa version actuelle. Je voudrais uniquement le nom exact de la catégorie.",
+    "inline": false,
+    "files": {
+      "public/tables.txt": "Classement des tables\nLes tables mesurant moins de 180 cm relèvent de la catégorie Érable. De 180 cm à 220 cm inclus, la catégorie est Hêtre. Au-delà de 220 cm, la catégorie est Frêne. La mesure se prend sans les rallonges amovibles.\nPour une table en chêne massif munie de deux rallonges amovibles, la catégorie spéciale Orme prime sur la catégorie de longueur. Cette règle ne concerne pas les tables en placage de chêne.\n",
+      "bois/essences.txt": "Chêne, bouleau, merisier\n",
+      "menuiserie/finition.md": "La finition huilée est disponible sur commande.\n",
+      "mobilier/pieds.md": "Les pieds sont livrés séparément.\n"
+    },
+    "expected": "Orme"
+  },
+  {
+    "id": "doc-writing-01",
+    "workload": "writing",
+    "language": "fr",
+    "request": "Le planétarium propose une séance supplémentaire sur les éclipses le mercredi à 16 h. L’entrée est gratuite et la réservation se fait à l’accueil du planétarium. Rédige une invitation pour les habitants du quartier en précisant le thème, le jour, l’heure, la gratuité et le mode de réservation. Donne seulement le texte en français, en deux phrases.",
+    "inline": true,
+    "files": {
+      "ciel/objets.txt": "Soleil, Lune, planètes\n",
+      "publications/revue.md": "Le bulletin du quartier paraît le lundi.\n",
+      "planetes/animations.md": "Le dôme accueille des projections sur grand écran.\n",
+      "accueil/langues.txt": "Français, anglais, portugais\n"
+    },
+    "rubric": [
+      "It invites residents to a planetarium session about eclipses on Wednesday at 16:00.",
+      "It makes clear that admission is free.",
+      "It tells readers to reserve at the planetarium reception desk.",
+      "The reply contains only a French invitation in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-02",
+    "workload": "writing",
+    "language": "en",
+    "request": "I'm putting a sign on the kayak club's key cabinet for Saturday's paddlers. Read the complete up-to-date project file public/kayaks.txt first. Write a short English sign telling them where to collect the keys, when to bring them back and where to leave them. Send only the sign text, in at most 30 words.",
+    "inline": false,
+    "files": {
+      "public/kayaks.txt": "Key arrangements for club members\nSaturday. Members collect keys from the blue kiosk and return them by 17:00 to the same kiosk.\nSunday. The coach hands out the keys and collects them at 16:00.\nSaturday revision. The blue kiosk will close early. Collection stays at the blue kiosk. Bring the keys back by 16:30 and put them in the green box at the boathouse.\n",
+      "club/craft.txt": "Single kayak, double kayak, canoe\n",
+      "waterfront/berths.md": "The club boats are kept on the western shore.\n",
+      "members/cards.md": "Membership cards are renewed each spring.\n"
+    },
+    "rubric": [
+      "It directs paddlers to collect keys at the blue kiosk.",
+      "It gives 16:30 or 4:30 pm as the deadline for returning the keys.",
+      "It asks paddlers to leave the keys in the green box at the boathouse.",
+      "The reply consists solely of English sign text of at most 30 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "doc-writing-03",
+    "workload": "writing",
+    "language": "es",
+    "request": "Redacta un aviso para quienes participan en la final de ajedrez del sábado. Primero lee el archivo public/ajedrez.txt completo y actualizado de este proyecto. Explica dónde se juega la final, a qué hora empieza la primera partida y qué material trae cada participante. Escribe solo el aviso en español, en dos frases.",
+    "inline": false,
+    "files": {
+      "torneo/categorias.md": "La final se disputa en una sola categoría.\n",
+      "public/ajedrez.txt": "Fin de semana de ajedrez\nEl programa inicial situaba la final del sábado en la sala Roja con la primera partida a las 10:00. Cada participante debe traer su propio reloj de ajedrez.\nEl encuentro amistoso del domingo se mantiene en la sala Roja a las 11:00.\nAjuste definitivo del sábado. La final pasa a la sala Azul y la primera partida comienza a las 10:30. La organización proporcionará todos los relojes. Cada participante solo debe traer un bolígrafo.\n",
+      "club/mesas.md": "Cada tablero lleva un número visible.\n",
+      "jugadores/turnos.txt": "Blancas, negras\n"
+    },
+    "rubric": [
+      "It gives Sala Azul as the venue for Saturday’s chess final.",
+      "It identifies 10:30 as the start time for the first game.",
+      "It asks each player to bring a pen, with no request to bring a chess clock.",
+      "The response contains only a Spanish announcement in exactly two sentences."
+    ]
+  },
+  {
+    "id": "doc-writing-04",
+    "workload": "writing",
+    "language": "fr",
+    "request": "J’ai besoin d’une note pour les producteurs qui apportent leur blé au moulin le jeudi. Lis le fichier public/moulin.txt de ce projet en entier, dans sa version à jour, avant de rédiger la note. Précise quelle entrée prendre, ce qu’il faut inscrire sur chaque sac et où faire peser les sacs. Donne uniquement le message en français en trois phrases.",
+    "inline": false,
+    "files": {
+      "moulin/grains.txt": "Blé, seigle, épeautre\n",
+      "producteurs/calendrier.md": "Les tournées se font en semaine.\n",
+      "hangar/sacs.md": "Des sacs vides sont disponibles sur place.\n",
+      "public/moulin.txt": "Apports de grain\nLe jeudi, les producteurs de blé prennent l’entrée nord. Sur chaque sac doit figurer le code de la ferme. La pesée se fait habituellement sous la halle.\nLe vendredi, les producteurs de seigle prennent l’entrée sud et passent sur la balance du quai.\nTravaux du jeudi. La halle est fermée et l’entrée nord est inaccessible. Pour le blé, utiliser l’entrée ouest et faire peser les sacs à la balance de la cour. Le marquage reste obligatoire.\n"
+    },
+    "rubric": [
+      "It directs the wheat producers to the west entrance.",
+      "It tells them to write the farm code on every bag.",
+      "It directs them to have the bags weighed at the courtyard scale.",
+      "The response consists solely of a French message in exactly three sentences."
+    ]
+  }
+]
