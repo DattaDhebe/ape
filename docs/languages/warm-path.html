@@ -6,11 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Stable context and cache costs · APE</title>
-  <meta name="description" content="Compare correct answers, cached tokens and estimated cost per success across 288 local Codex and Claude Code sessions in English, Spanish and French.">
+  <meta name="description" content="Compare two cache schedules in separate Codex and Claude Code studies. Explore accuracy, tokens and estimated cost per correct answer in English, Spanish and French.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/languages/warm-path.html">
   <link rel="stylesheet" href="../reporter/style.css">
   <link rel="stylesheet" href="warm-path.css">
   <script src="warm-path-data.js" defer></script>
+  <script src="cache-repeat-data.js" defer></script>
   <script src="warm-path.js" defer></script>
 </head>
 <body>
@@ -20,11 +21,17 @@
 </div></header>
 <main class="wrap">
   <h1>Does stable context lower the cost of a correct answer?</h1>
-  <p class="lead">A model can reuse cached input when prompts start with the same text. We tested how much that matters across 288 fresh Codex and Claude Code sessions on local Qwen3 4B Instruct.</p>
+  <p class="lead">A model can reuse cached input when prompts start with the same text. Compare two studies of 288 fresh sessions each with Codex and Claude Code on local Qwen3 4B Instruct.</p>
 
   <section class="panel" id="compare" aria-labelledby="compare-title">
-    <div class="bar"><h2 id="compare-title">Compare the same tasks</h2><a id="csv" href="./warm-path.csv" download>Download results ↓</a></div>
-    <noscript><p>Enable JavaScript to explore the results, or download the CSV above.</p></noscript>
+    <div class="bar"><h2 id="compare-title">Compare the same tasks</h2><a id="csv" href="./warm-path.csv" download>First study CSV ↓</a></div>
+    <noscript><p>Enable JavaScript to explore the results. You can also download the first study above or the <a href="./cache-repeat.csv" download>replication CSV</a>.</p></noscript>
+    <div class="study-picker">
+      <label>Study<select id="study"><option value="first">First study · groups of 24</option>
+        <option id="repeat-option" value="repeat">Replication · groups of 4</option>
+      </select></label>
+      <p id="schedule" role="status"></p>
+    </div>
     <div class="filters">
       <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
       <label>Comparison<select id="comparison"><option value="baseline-optimized">Original → APE + stable</option>
@@ -86,6 +93,16 @@
     <p id="decision"><strong id="verdict"></strong> <a href="#criteria">Qualification rules ↓</a></p>
   </section>
 
+  <section class="panel" id="studies" aria-labelledby="studies-title" hidden>
+    <div class="bar"><h2 id="studies-title">Did the result repeat?</h2><a href="#compare">Adjust filters ↑</a></div>
+    <p id="selection"></p>
+    <table aria-label="Separate results for the same filters in each study">
+      <thead><tr><th scope="col">Study</th><th scope="col">First passes</th><th scope="col">Lost / gained</th><th scope="col">Cost per success</th></tr></thead>
+      <tbody id="replication"></tbody>
+    </table>
+    <p>Each row compares the two setups within one study. The replication used new tasks and more cold starts. We keep results separate because either change could affect accuracy or costs.</p>
+  </section>
+
   <section class="panel" id="tokens" aria-labelledby="tokens-title">
     <div class="bar"><h2 id="tokens-title">Token use and estimated spend</h2><a href="#compare">Adjust filters ↑</a></div>
     <p id="reuse"></p>
@@ -97,12 +114,13 @@
   </section>
 
   <section class="panel" id="method" aria-labelledby="method-title">
-    <h2 id="method-title">How the study works</h2>
+    <h2 id="method-title">How the studies work</h2>
     <h3>Three ways to start a session</h3>
     <p><strong>Original</strong> keeps the existing project rule. <strong>APE</strong> adds the standard Agent Prompt Engineer instructions. <strong>APE + stable</strong> also recreates an empty home directory at the same path for each Codex session or omits a variable attribution header in the local Claude Code child process. These experimental changes apply only to the local trial.</p>
     <p>Both clients kept their stock roles and the original requests. No helpers, extra tools or rewrites ran. Each session allowed one call at temperature zero with up to 512 output tokens. First and final answers therefore coincide.</p>
-    <h3>24 tasks, two rounds</h3>
-    <p>Each client ran all three setups twice. Each block began with an empty cache and covered 24 distinct tasks in independent sessions. Round two reversed the order. Filtering keeps the original cache history, including the effect of earlier tasks outside the selection.</p>
+    <h3>24 tasks, two rounds per study</h3>
+    <p>Each client ran all three setups twice. The first study started with an empty cache once per 24 tasks. The replication started cold every four tasks. Each group of four covered all four workloads and all three languages. Across both rounds, every workload and language combination was scheduled to start cold once per client and setup.</p>
+    <p>Round two reversed the order. Filtering keeps the actual cache history, including the effect of earlier tasks outside the selection. The replication CSV distinguishes the scheduled position in each group from actual cold starts after interruptions.</p>
     <p>Each workload had six tasks, two apiece in English, Spanish and French. We ran eight tests per JavaScript function repair without editing a repository. We checked exact JSON keys, types and values for extraction and exact labels for classification. Writing had to meet word limits and win a majority on every criterion from three blinded AI reviewers.</p>
     <p>A loss means the first setup passed and the second failed on the same task in the same round. A gain means the reverse. The two rounds repeat the same tasks, so small groups can change sharply with a single result.</p>
     <h3>What the estimates include</h3>
@@ -110,7 +128,7 @@
     <p>Percentage change compares the second setup with the first. A dash marks an undefined estimate. Missing usage makes spend unknown. Zero successes make cost per success undefined even when spend is known.</p>
     <h3 id="criteria">When does stable context qualify?</h3>
     <p>For each client, APE + stable must cut estimated cost per success by at least 30% against both Original and APE. All usage must be known and every previously correct answer must still pass. This must hold for each workload and overall, in each round and both combined, at 10% and 100% read prices. These study-wide checks stay fixed as you filter.</p>
-    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/warm-path">Reproduce the study ↗</a> · <a href="label-hook.html">Compare single-label reminders →</a></p>
+    <p><a id="method-link" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/warm-path">Reproduce the first study ↗</a> · <a id="result-link" href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/warm-path/results.md">Read the first study results ↗</a> · <a href="label-hook.html">Compare single-label reminders →</a></p>
   </section>
 </main>
 </body>

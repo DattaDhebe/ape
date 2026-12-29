@@ -91,9 +91,35 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
-**The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. Cost per success includes failed attempts. The figures below use local Qwen3 4B Instruct and example token prices. No provider billed these runs.
+**The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### What changed on 24 new tasks?
+
+**Both agents used more tokens. Cheaper cache reads lowered the estimated cost per correct answer.** Codex gained one correct repair. Claude Code kept the same correct answers. Neither lost a pass on these tasks.
+
+<a href="https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat">
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/cache-comparison-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/cache-comparison-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cache-comparison-dark.svg">
+    <img width="100%" src="./assets/cache-comparison-light.svg" alt="New set, original to APE plus stable context. Codex passed 11 to 12 of 48. Claude Code stayed at 22. At 10% read price, cost per success fell 37.29% and 42.00%. At full price it fell 6.48% for Codex and rose 4.35% for Claude Code. Earlier results use different tasks.">
+  </picture>
+</a>
+
+**Replication · 288 local Qwen3 4B Instruct sessions.** Each agent tried 24 English, Spanish and French requests twice in each of three setups. One attempt per request means first and final scores match. The table compares the original project with the APE guide plus an experimental setting that keeps the start of requests consistent.
+
+| Original → APE + stable | Correct / 48 | Total tokens | USD per success at 10% read price | Cost change | At full input price |
+|---|---:|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 11 → 12 | 264,846 → 269,287 | $0.0142884 → $0.0089607 | 37.29% lower | 6.48% lower |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 22 → 22 | 81,567 → 84,510 | $0.0040559 → $0.0023524 | 42.00% lower | 4.35% higher |
+
+**Why the setting stays off.** Reads cost $0.10 per million tokens in the discounted estimate and $1 at full price. Codex missed 30% in at least one round for extraction, classification and writing even with the discount. The earlier Claude Code JSON gain did not repeat. On the new set, both setups passed 2 of 12 extractions.
+
+The first study started cold once per 24 requests. The replication started cold every four requests and used new tasks. The difference between studies could reflect either change.
+
+[**Compare studies, workloads and prices →**](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat) · [Per-round results](eval/agent/cache-repeat/results.md) · [Download 288 attempts](docs/languages/cache-repeat.csv) · [Method](eval/agent/cache-repeat/README.md)
 
 ### Can APE suggest a tested fix before the agent edits?
 
@@ -125,6 +151,8 @@ These estimates count failures and price cache reads at 10% of fresh input. One 
 <summary>Earlier experiments with cache reuse, reminders, role instructions and tool feedback</summary>
 
 ### Does stable context lower cost per success?
+
+*First study · 24 different requests, one cold start per 24.*
 
 **The experimental settings stay off.** Keeping the start of a request consistent let the local model reuse more cached input. Total tokens rose and both clients lost some correct answers. We ran 288 fresh sessions on local Qwen3 4B Instruct with 24 English, Spanish and French tasks, three setups and two rounds. Each task had one attempt per setup and round.
 

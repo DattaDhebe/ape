@@ -17,6 +17,8 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 → 12 of 48 and Claude Code 22 → 22 with the guide and stable context. Both used more tokens. Estimated cost per success fell 37.29% and 42.00% with discounted cache reads. At full input price, Codex saved 6.48% and Claude Code cost 4.35% more. [Compare both studies without pooling them](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat). [First study](../eval/agent/warm-path/results.md) · [Replication](../eval/agent/cache-repeat/results.md)
+
 [Did a tested suggestion improve code repairs?](../eval/agent/patch-search/README.md) In 144 local sessions, Claude Code verified one more fix at 10.41% lower estimated cost per verified fix. Codex verified three fewer and one charge was missing. [See gains and losses](https://dattadhebe.github.io/ape/reporter/patch-search.html) or [try the three examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html).
 
 [What does a shorter first reply save?](../eval/agent/ceiling/README.md) At discounted cache prices, cost per correct task fell 7.47% for Codex and 10.43% for Claude Code. The two clients kept the same first and final passes. [Compare 192 calls including retries](https://dattadhebe.github.io/ape/languages/ceiling.html#limits).

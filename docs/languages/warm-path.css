@@ -2,6 +2,13 @@ section,h3{scroll-margin-top:16px}
 .panel{font-size:14px;font-variant-numeric:tabular-nums}
 h1{max-width:23em;text-wrap:balance}
 h3{font-size:16px;letter-spacing:-.25px;margin:0}
+.study-picker{display:grid;grid-template-columns:minmax(215px,30%) 1fr;align-items:center;gap:8px 22px;background:#f5f4fc;border-radius:10px;padding:12px;margin-top:16px}
+#schedule{color:var(--ink);margin:0}
+#selection{color:var(--ink);font-weight:600}
+#studies thead th:first-child{width:23%}
+#replication tr[aria-current]{background:#f1efff;color:#402e94;font-weight:600}
+#replication th{font-weight:600}
+#replication small{display:block;color:#953520;font-size:inherit}
 .filters{display:grid;grid-template-columns:1fr 1.6fr 1.15fr 1fr 1fr;margin-top:16px}
 .pricing,.slider,.presets,#cost-bars .bar,.amounts{display:flex;align-items:center;gap:10px}
 .pricing{gap:22px;border-top:1px solid var(--line);margin-top:16px;padding:14px 0}
@@ -53,6 +60,7 @@ thead th:first-child{width:36%}
   #note{gap:16px 4%}
 }
 @media(max-width:700px){
+  .study-picker{grid-template-columns:minmax(0,1fr)}
   #note{grid-template-columns:minmax(0,1fr);padding:14px}
   #usage td{padding-left:8px}
   .amounts{display:grid;justify-content:end}

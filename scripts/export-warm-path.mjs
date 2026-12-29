@@ -10,22 +10,25 @@ const pct = n => n === null ? '—' : (100 * n).toFixed(2) + '%';
 const usd = n => n === null ? '—' : '$' + n.toFixed(7);
 const line = cells => '| ' + cells.join(' | ') + ' |';
 
-function csv({ trials, rates, full }) {
+export function csv({ trials, rates, full }, positions = false) {
   const lines = ['client,round,id,workload,language,setup,outcome,first_pass,final_pass,input,cache_read,cache_write,output,extra_usd,usd,full_input_usd'];
-  for (const { agent, repeat, id, workload, language, arm, status, first, success, call } of trials) {
+  if (positions) lines[0] += ',position,cold';
+  for (const { agent, repeat, id, workload, language, arm, status, first, success, call, position, cold } of trials) {
     const priced = r => cost({ ...call, success: +success, unknown: 0 }, r).spend.toFixed(8);
     const cells = call ? [call.input, call.cacheRead, call.cacheWrite, call.output, call.extraCost,
       priced(rates), priced(full)] : Array(7).fill('');
     lines.push([agent, repeat, id, workload, language, arm, status === 'complete' ?
-      (first ? 'pass' : 'fail') : status, +first, +success, ...cells].join(','));
+      (first ? 'pass' : 'fail') : status, +first, +success, ...cells, ...(positions ? [position, +cold] : [])].join(','));
   }
   return lines.join('\n') + '\n';
 }
 
-function results({ display, rates, full }) {
+export function results({ display, rates, full }, balanced = false) {
   const text = [
-    '# Stable input across independent tasks', '',
-    '[Method and replication](README.md) · [Interactive prices and languages](https://dattadhebe.github.io/ape/languages/warm-path.html) · [Download 288 attempts](../../../docs/languages/warm-path.csv)', '',
+    balanced ? '# Stable input across groups of four requests' : '# Stable input across independent tasks', '',
+    '[Method and replication](README.md) · [Interactive prices and languages](https://dattadhebe.github.io/ape/languages/warm-path.html' +
+      (balanced ? '?study=repeat' : '') + ') · [Download 288 attempts](../../../docs/languages/' +
+      (balanced ? 'cache-repeat' : 'warm-path') + '.csv)', '',
     'Each client attempted 24 different requests twice in every setup. One attempt per request means first and final results coincide. All estimates count failed attempts. Original uses the existing project rule. APE adds the standard guide. APE + stable also keeps the opening more consistent across requests.', '',
     '## Usage and cost across both rounds', '',
     '| Client | Setup | Correct / 48 | Fresh | Cache reads | Writes | Output | Total tokens | Estimated spend | USD per success | At full input price per success |',
@@ -80,6 +83,7 @@ function results({ display, rates, full }) {
       r.lost + ' / ' + r.gained, usd(a.a.spend) + ' → ' + usd(a.b.spend), pct(a.savings) + (r.inconsistent || r.undefinedRound ? ' †' : ''),
       pct(compare(r, full).savings) + (r.fullInconsistent || r.undefinedRound ? ' †' : '')]));
   }
+  if (balanced) text.push('', 'In this replication, † also flags a reversal in the direction of savings or the change in pass counts across rounds.');
   return text.join('\n') + '\n';
 }
 

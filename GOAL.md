@@ -14,6 +14,17 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Stable context on new tasks
+
+In [288 new sessions](eval/agent/cache-repeat/README.md), Codex passed 11 → 12 of 48 and Claude Code 22 → 22 with the guide and stable context. Both used more tokens. Estimated cost per success fell 37.29% and 42.00% with discounted cache reads. At full input price, Codex saved 6.48% and Claude Code cost 4.35% more. [Compare both studies without pooling them](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat).
+
+| Original → APE + stable | Correct / 48 | Total tokens | USD per success at 10% read price | Cost change | At full input price |
+|---|---:|---:|---:|---:|---:|
+| Codex | 11 → 12 | 264,846 → 269,287 | $0.0142884 → $0.0089607 | 37.29% lower | 6.48% lower |
+| Claude Code | 22 → 22 | 81,567 → 84,510 | $0.0040559 → $0.0023524 | 42.00% lower | 4.35% higher |
+
+The new study used 24 different requests and a cold start every four requests. Neither agent lost a matched pass. Codex gained one French repair. Claude Code's earlier JSON improvement did not repeat. On the new tasks it stayed at 2 of 12 and cost 5.75% more per correct extraction at full input price. [Neither client qualified across both prices and all workloads](eval/agent/cache-repeat/results.md). Regular project setup remains unchanged.
+
 ### Selecting a requested document
 
 The [third file selection test](eval/agent/whole-read/README.md) compared two rules on 54 new requests. The whole-file rule found 4 of 9 required files versus 1 of 9 for the previous rule. It selected a file unnecessarily twice and missed every English and extraction case. Automatic attachment stays off. There were no model calls or cost measurements. [Review the three sets separately](https://dattadhebe.github.io/ape/reporter/source-check.html).
@@ -88,7 +99,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Repeat the Claude Code extraction comparison on independent tasks. Balance cold starts across languages and workloads. Check repairs in projects where both clients can edit files and run tests before considering any default change.
+1. Test promising cache settings in projects where both clients can edit files and run tests. Keep separate results for cold starts and later calls. Recheck each workload at both prices before considering a default change.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
