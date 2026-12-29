@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Selecting a requested document
+
+The [third file selection test](eval/agent/whole-read/README.md) compared two rules on 54 new requests. The whole-file rule found 4 of 9 required files versus 1 of 9 for the previous rule. It selected a file unnecessarily twice and missed every English and extraction case. Automatic attachment stays off. There were no model calls or cost measurements. [Review the three sets separately](https://dattadhebe.github.io/ape/reporter/source-check.html).
+
 ### Test a proposed edit before showing it
 
 **The [optional Acorn reader](integrations/patch-search/README.md) stays off.** It identified five correct suggestions on [18 new projects](eval/agent/patch-search/README.md). In [144 local sessions](eval/agent/patch-search/results.md), both clients received ten suggestions each. Neither increased the number of saved repairs passing all 13 cases. First and eventual verification scores coincide.

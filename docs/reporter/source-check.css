@@ -1,4 +1,7 @@
+.wrap{width:min(1100px,92%)}
 #metrics{margin-top:16px}
+#metrics,.methods{grid-template-columns:repeat(3,minmax(0,1fr))}
+#metrics thead th{vertical-align:bottom}
 #metrics table{margin:0}
 #metrics th{line-height:1.3}
 #metrics tbody tr:first-child td{font-size:20px;font-weight:650}
@@ -13,7 +16,11 @@ blockquote{padding:14px 18px;margin:16px 0;background:#f8f9fc;border-left:3px so
 dt{color:var(--muted);font-weight:600}
 dd{margin:3px 0 0}
 dd code{display:block;margin-bottom:6px}
-#attachment{color:var(--warning);background:#fff3e7;border-radius:8px;padding:10px 14px}
+.mistake{color:var(--warning);background:#fff3e7;border-radius:8px;padding:10px 14px}
+@media(max-width:1090px){
+  #metrics,.methods{grid-template-columns:minmax(0,1fr);gap:12px}
+  .methods{gap:0}
+}
 @media(max-width:780px){
   #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   #filters label:nth-child(2){grid-column:auto}

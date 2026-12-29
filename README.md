@@ -10,10 +10,10 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#can-ape-suggest-a-tested-fix-before-the-agent-edits)
+[What works today and what remains experimental](GOAL.md#current-status) · [Latest Codex and Claude Code results](#agent-benchmark)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
-**[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](#agent-benchmark) · [v0.8.0 release guide](releases/v0.8.0.md)
+**[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](https://dattadhebe.github.io/ape/reporter/feedback.html) · [v0.8.0 release guide](releases/v0.8.0.md)
 
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [MIT license](LICENSE) · [Contribute](#contribute) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe) · [Brave Rewards](https://github.com/DattaDhebe#brave-rewards)
 
@@ -54,9 +54,9 @@ We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mj
 
 **[Preview the live savings dashboard](https://dattadhebe.github.io/ape/savings/)** · [Track Codex, Claude Code or another agent](examples/savings.md)
 
-When APE reuses a checked answer, **your terminal shows the estimated tokens and dollars saved on that turn**. The local dashboard shows your totals for **this session, this week and this month**. Rate answers to see first-try passes, rejected replays and cost per successful task, including retries.
+Enable local tracking. Each time APE reuses a checked answer, **your terminal shows the estimated tokens and dollars saved on that turn**. The local dashboard shows your totals for **this session, this week and this month**. Rate answers to see first-try passes, rejected replays and cost per successful task, including retries.
 
-**How much does caching matter?** With `ape ask` and `--track`, rate each task to compare your cost per success at project rates and at full input price. APE shows both estimates when they differ. The second estimate reprices the same calls, including failures. [See how the tracker separates cache pricing from skipped calls](examples/savings.md#see-what-the-savings-delivered).
+**How much could caching save?** For rated `ape ask --track` tasks, compare cost per success at your rates and at full input price. The **theoretical cache ceiling** shows the most you could save if every remaining fresh input token qualified for the read discount. Only checked answers reused in place of a model call count toward APE savings. [How the estimates work](examples/savings.md#see-what-the-savings-delivered).
 
 [![Recorded example. The latest replay saved an estimated 1,693 tokens and $0.001702. Over two sessions the week and month each show 7,154 tokens saved, $0.007172 avoided and four accepted deliveries at $0.001793 each.](assets/savings-dashboard.png)](https://dattadhebe.github.io/ape/savings/)
 
@@ -91,13 +91,22 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 ## Agent benchmark
 
-In the [earlier guide trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional. Each study below uses its own tasks and baseline.
+**The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. Cost per success includes failed attempts. The figures below use local Qwen3 4B Instruct and example token prices. No provider billed these runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
 ### Can APE suggest a tested fix before the agent edits?
 
 **Claude Code verified one more repair and used 5.77% fewer tokens. Codex verified three fewer.** In 144 local sessions, each client attempted 18 JavaScript projects twice per setup on Qwen3 4B Instruct. The optional reader used Acorn to find a single tested edit on five projects. Agents still had to save the change and receive the required test results.
+
+<a href="https://dattadhebe.github.io/ape/reporter/patch-search.html">
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/verified-repairs-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/verified-repairs-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/verified-repairs-dark.svg">
+    <img width="100%" src="./assets/verified-repairs-light.svg" alt="Out of 36 pairs each, Codex kept 8 verified repairs, gained 2 and lost 5. Claude Code kept 17, gained 2 and lost 1. Each square represents one pair.">
+  </picture>
+</a>
 
 | Original → search | Working / 36 | Verified / 36 | Recorded tokens | Estimated USD per verified fix |
 |---|---:|---:|---:|---:|
@@ -109,6 +118,11 @@ These estimates count failures and price cache reads at 10% of fresh input. One 
 [**Compare agents, languages and prices →**](https://dattadhebe.github.io/ape/reporter/patch-search.html) · [Try three edits](https://dattadhebe.github.io/ape/reporter/patch-lab.html) · [Study and limitations](eval/agent/patch-search/README.md) · [Optional local integration](integrations/patch-search/README.md)
 
 **Comparing other tools?** The [TokenTrial reader](integrations/tokentrial/README.md) checks cost per solve including failed runs. See [RTK, Caveman and Headroom results](eval/agent/comparisons.md#which-tools-should-ape-use) from two published TokenTrial reports. These results are separate from APE benchmarks.
+
+**Can APE choose the right file?** On 54 new requests in English, Spanish and French, the latest rule found **4 of 9** required files, up from 1. It also selected a file unnecessarily **2 of 45** times, up from 1. Automatic attachment stays off. [Explore 162 requests across three studies](https://dattadhebe.github.io/ape/reporter/source-check.html) · [Replay the selection check](eval/agent/whole-read/README.md). These checks measured file choice only.
+
+<details>
+<summary>Earlier experiments with cache reuse, reminders, role instructions and tool feedback</summary>
 
 ### Does stable context lower cost per success?
 
@@ -181,7 +195,7 @@ In [180 new sessions](eval/agent/tool-guide/README.md) we added four lines to th
 
 **The tool guide stays off.** Codex used 24.7% more tokens. Its estimated cost per success rose 9.6% in round one and fell 25.9% in round two. Each client lost one previously passing task. An interrupted Claude Code baseline makes its original totals lower bounds (≥). Neither setup established the 30% target.
 
-With the combined setup both clients passed all six self-contained requests. When a document was required, Codex passed 0 of 12 and Claude Code passed 2 of 12. Across all three setups, [none of the 57 answers without the required source passed](eval/agent/reading/README.md#why-source-delivery-matters). Two follow-up rules missed most files, so automatic attachment stays off. [Explore the 108 selection checks](https://dattadhebe.github.io/ape/reporter/source-check.html).
+With the combined setup both clients passed all six self-contained requests. When a document was required, Codex passed 0 of 12 and Claude Code passed 2 of 12. Across all three setups, [none of the 57 answers without the required source passed](eval/agent/reading/README.md#why-source-delivery-matters). [Inspect the three file selection studies](https://dattadhebe.github.io/ape/reporter/source-check.html).
 
 [Compare Codex](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined) · [Compare Claude Code](https://dattadhebe.github.io/ape/reporter/tool-guide.html#claude-combined) · [Tool guide alone](https://dattadhebe.github.io/ape/reporter/tool-guide.html) · [Results by workload and language](eval/agent/tool-guide/results.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/tool-guide.csv)
 
@@ -198,7 +212,11 @@ In [180 separate sessions](eval/agent/after-edit/README.md), we kept the opening
 
 **Explore the results** · [Claude Code](https://dattadhebe.github.io/ape/reporter/after-edit.html#claude-combined) · [Codex](https://dattadhebe.github.io/ape/reporter/after-edit.html#codex-combined) · [Reminder alone](https://dattadhebe.github.io/ape/reporter/after-edit.html) · [Workload results](eval/agent/after-edit/results.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/after-edit.csv)
 
+</details>
+
 ### Original project → APE guide and regression reporter
+
+In the [guide and regression reporter trial](eval/agent/suite-feedback/README.md), **Claude Code’s estimated total spend fell 24.7%, while its cost per successful task rose 50.6%.** Codex spent 0.9% more overall and 51.3% more per success. Neither met the [30% target](GOAL.md). The regression reporter stays optional.
 
 [![Estimated total spend fell 24.7% in Claude Code and rose 0.9% in Codex. Cost per successful task went up for both.](assets/agent-savings.svg)](https://dattadhebe.github.io/ape/reporter/feedback.html#claude)
 
@@ -251,7 +269,7 @@ These studies used local Qwen3 4B Instruct. The model issued no bill. Estimates 
 
 [Explore the 112-session comparison](https://dattadhebe.github.io/ape/reporter/aftersave.html) · [See the grading and failures](eval/agent/aftersave/README.md) · [Download CSV](https://dattadhebe.github.io/ape/reporter/aftersave.csv)
 
-We tested whether APE could return test results immediately after a verified save. Both clients used local Qwen3 4B Instruct on repairs, extraction, classification and writing in English, French and Spanish. The figures below use example token rates.
+We tested whether APE could return test results immediately after a verified save. Both clients used local Qwen3 4B Instruct on repairs, extraction, classification and writing in English, French and Spanish. On the **16 repairs alone**, Codex went from 0 to 5 verified first attempts and Claude Code from 1 to 8. The table covers **all 28 tasks per setup** at example token rates.
 
 | Before → after | Correct first try | Tokens | Estimated spend | Cost per success | Savings per success |
 |---|---:|---:|---:|---:|---:|

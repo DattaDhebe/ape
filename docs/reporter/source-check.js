@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   if (typeof sourceChecks === 'undefined' || !Array.isArray(sourceChecks) ||
-      !['approved', 'reading'].every(id => sourceChecks.find(set => set.id === id)?.rows?.length)) return;
+      !['approved', 'reading', 'whole-read'].every(id => sourceChecks.find(set => set.id === id)?.rows?.length)) return;
   const get = id => document.getElementById(id);
   const languages = { en: 'English', es: 'Spanish', fr: 'French' };
   const groups = { document: 'Document', control: 'Negative control', repair: 'Code repair', inline: 'Inline data' };
@@ -90,6 +90,9 @@
     get('choices').replaceChildren(choice('Expected', row.expected),
       choice(set.before, row.before, outcome(row, 'before')), choice(set.label, row.after, outcome(row, 'after')));
     get('attachment').hidden = !(set.id === 'reading' && row.group === 'control' && row.after === 'salon/stands.md');
+    const whole = set.id === 'whole-read' && row.group === 'control';
+    get('deferred').hidden = !(whole && row.after === 'photos/credits.md');
+    get('cancelled').hidden = !(whole && row.after === 'coro/salas.txt');
   }
 
   function filter() {

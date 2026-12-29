@@ -28,7 +28,7 @@ The [six-language delivery replay](labels/README.md) used 240 existing calls. Re
 
 ## Before starting an agent
 
-Two follow-up tests checked whether APE could select the right source automatically. A [source phrase](approved/README.md) found 2 of 9 required documents and left 45 other requests alone. On a separate set, a [rule based on the requested answer](reading/README.md) found 3 of 9 and made one unwanted selection. Neither qualified for inference. [Explore both tests](https://dattadhebe.github.io/ape/reporter/source-check.html).
+Three follow-up tests checked whether APE could select the right source automatically. A [source phrase](approved/README.md) found 2 of 9 required documents and left 45 other requests alone. On a separate set, a [rule based on the requested answer](reading/README.md) found 3 of 9 and made one unwanted selection. On 54 new requests the [whole-file rule](whole-read/README.md) found 4 of 9 versus 1 of 9 for the previous rule on the same set. Unwanted selections rose from 1 to 2 of 45. No rule qualified for inference. [Explore all three tests](https://dattadhebe.github.io/ape/reporter/source-check.html).
 
 [Requiring a failing test](../reporter/regression/launch.md) stopped launches on six independently passing revisions but also on one defective revision with both suites enabled. The same report separates saved files, working code and delivered results across 144 earlier attempts.
 

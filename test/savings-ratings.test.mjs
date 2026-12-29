@@ -56,7 +56,7 @@ test('ordinary tracking prices every attempt and counts only explicit terminal r
   const row = report();
   assert.deepEqual(row.quality, { tasks: 3, attempts: 5, first: 1, passed: 2, pending: 0, replays: 0,
     rejected: 0, unknown: 0, spend: 0.056, costPerSuccess: 0.028,
-    fullInputSpend: 0.05925, fullInputPerSuccess: 0.029625 });
+    fullInputSpend: 0.05925, fullInputPerSuccess: 0.029625, freshInput: 2500 });
   assert.equal(row.spend, row.quality.spend);
   assert.equal(row.events, 5);
   assert.equal(row.calls, total.attempts);
@@ -67,7 +67,7 @@ test('ordinary tracking prices every attempt and counts only explicit terminal r
   storage.configure(true, { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
   assert.equal(report().quality.costPerSuccess, 0.025); // five extra fees
   assert.equal(report().quality.fullInputPerSuccess, 0.025);
-  assert.doesNotMatch(events().map(e => JSON.stringify(e)).join(''), /fullInput/);
+  assert.doesNotMatch(events().map(e => JSON.stringify(e)).join(''), /fullInput|freshInput/);
 });
 
 test('full input prices include failed calls and cache writes, excluding unrelated usage and local skips', () => {
@@ -116,7 +116,7 @@ test('a rejected replay remains a skip and is never a first-pass success, even a
   assert.equal(row.apeSavings, 0.0024);
   assert.deepEqual(row.quality, { tasks: 4, attempts: 5, first: 2, passed: 3, pending: 0, replays: 2,
     rejected: 2, unknown: 0, spend: 0.0336, costPerSuccess: price,
-    fullInputSpend: 0.03555, fullInputPerSuccess: 0.01185 });
+    fullInputSpend: 0.03555, fullInputPerSuccess: 0.01185, freshInput: 1500 });
   for (const key of ['tasks','attempts','first','passed']) assert.equal(row.quality[key], totals[key]);
   events();
 });

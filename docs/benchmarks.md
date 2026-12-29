@@ -17,11 +17,13 @@ Compare each experiment with its own baseline. Check the number of correct answe
 
 ## Testing individual changes
 
+[Did a tested suggestion improve code repairs?](../eval/agent/patch-search/README.md) In 144 local sessions, Claude Code verified one more fix at 10.41% lower estimated cost per verified fix. Codex verified three fewer and one charge was missing. [See gains and losses](https://dattadhebe.github.io/ape/reporter/patch-search.html) or [try the three examples](https://dattadhebe.github.io/ape/reporter/patch-lab.html).
+
 [What does a shorter first reply save?](../eval/agent/ceiling/README.md) At discounted cache prices, cost per correct task fell 7.47% for Codex and 10.43% for Claude Code. The two clients kept the same first and final passes. [Compare 192 calls including retries](https://dattadhebe.github.io/ape/languages/ceiling.html#limits).
 
 [Can a Kiswahili task note help?](../eval/agent/gloss/README.md) On new requests, both clients halved retries but lost two previously correct final results each. [Explore the results](https://dattadhebe.github.io/ape/languages/ceiling.html#gloss) or [try the exact label and ID check](https://dattadhebe.github.io/ape/accept/labels.html).
 
-[Can a filename identify the right document?](https://dattadhebe.github.io/ape/reporter/source-check.html) Inspect two local checks covering 108 requests in English, Spanish and French. Automatic attachment remains off. A [replay of the earlier tool guide trial](../eval/agent/reading/README.md#why-source-delivery-matters) shows how many failed answers lacked a source receipt.
+[Can a filename identify the right document?](https://dattadhebe.github.io/ape/reporter/source-check.html) Inspect three local checks covering 162 requests in English, Spanish and French. On the [latest 54 requests](../eval/agent/whole-read/README.md), correct file choices rose from 1 to 4 of 9, while unwanted choices rose from 1 to 2 of 45. Automatic attachment remains off. A [replay of the earlier tool guide trial](../eval/agent/reading/README.md#why-source-delivery-matters) shows how many failed answers lacked a source receipt.
 
 [Does naming tools in project rules help?](../eval/agent/tool-guide/README.md) With the guide and reporter, Codex went from 7 to 10 correct deliveries in 30 attempts and Claude Code from 12 to 13. Codex used 24.7% more tokens and cost an estimated 8.7% less per success. Missing usage rules out a Claude Code savings estimate. [Compare accuracy, document use and cost by round](https://dattadhebe.github.io/ape/reporter/tool-guide.html#codex-combined).
 

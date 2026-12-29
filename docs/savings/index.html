@@ -100,6 +100,7 @@
     <p><strong>APE reuse.</strong> APE estimates savings by pricing the token counts from the earlier matching call at the configured rates. It excludes extra fees from this estimate. The model could have produced a different reply at a different cost. A dash means there is no matched call to estimate from.</p>
     <p><strong>Local work.</strong> APE can handle some requests locally, such as reading a field from an approved file. Those skipped calls count as activity. Without a measured comparison, APE leaves their dollar and token savings unpriced.</p>
     <p><strong>Cache pricing.</strong> This compares the cost of recorded input tokens at the standard price with their cost after cache reads and writes. It applies to model calls that ran. It is excluded from APE reuse savings.</p>
+    <p><strong>Theoretical cache ceiling.</strong> This upper bound assumes every remaining fresh input token could receive the cache read discount. Output, fees, existing cache charges and task results stay fixed. It shows how much more you could save per success under that assumption. It adds nothing to recorded savings.</p>
     <p id="rates"></p>
     <p>All dollar figures are USD estimates. The default rates are illustrative. A command such as <code>ape savings enable --rates 1,4,0.10,1.25</code> reprices the entire history in the order shown above. This page covers only the activity that APE records for this project.</p>
   </section>

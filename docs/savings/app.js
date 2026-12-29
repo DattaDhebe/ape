@@ -42,6 +42,7 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.001702,
+        freshInput: 1690,
         costPerSuccess: 0.000851,
         fullInputSpend: 0.001702,
         fullInputPerSuccess: 0.000851
@@ -70,6 +71,7 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.007172,
+        freshInput: 7148,
         costPerSuccess: 0.001793,
         fullInputSpend: 0.007172,
         fullInputPerSuccess: 0.001793
@@ -98,6 +100,7 @@ const example = {
         rejected: 0,
         unknown: 0,
         spend: 0.007172,
+        freshInput: 7148,
         costPerSuccess: 0.001793,
         fullInputSpend: 0.007172,
         fullInputPerSuccess: 0.001793
@@ -117,7 +120,7 @@ const count = n => Number.isSafeInteger(n) && n >= 0;
 const amount = n => Number.isFinite(n) && n >= 0;
 const date = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s));
 
-function validQuality(q) {
+function validQuality(q, tokens, rates) {
   if (q === undefined) return true; // Older snapshots have usage only.
   if (!q || !['tasks', 'attempts', 'first', 'passed', 'pending', 'replays', 'rejected', 'unknown']
     .every(key => count(q[key])) || !amount(q.spend)) return false;
@@ -130,19 +133,29 @@ function validQuality(q) {
       1e-11 + Number.EPSILON * spend;
   }
   const older = !Object.hasOwn(q, 'fullInputSpend') && !Object.hasOwn(q, 'fullInputPerSuccess');
+  if (Object.hasOwn(q, 'freshInput')) {
+    if (!count(q.freshInput) || q.freshInput > tokens ||
+        (q.freshInput && q.attempts === q.replays)) return false;
+    // Both totals include these fresh inputs, even after repricing existing
+    // cache activity. Allow for 12-place snapshots and summing many charges.
+    const freshCost = q.freshInput * rates.input / 1e6;
+    const covers = spend => freshCost <= spend + 5e-13 + Number.EPSILON * (q.attempts + 4) * spend;
+    if (!covers(q.spend) || (!older && (!amount(q.fullInputSpend) || !covers(q.fullInputSpend)))) return false;
+  }
   return validPrice(q.spend, q.costPerSuccess) &&
     (older || validPrice(q.fullInputSpend, q.fullInputPerSuccess));
 }
 
 function valid(data) {
   if (data?.version !== 1 || typeof data.enabled !== 'boolean' || !Number.isFinite(Date.parse(data.updated)) ||
-      !['input', 'output', 'cacheRead', 'cacheWrite'].every(key => amount(data.rates?.[key]))) return false;
+      !['input', 'output', 'cacheRead', 'cacheWrite'].every(key =>
+        amount(data.rates?.[key]) && data.rates[key] <= 1e6)) return false;
   function validPeriod(row, session = false) {
     const empty = session && row?.from === null && row?.events === 0;
     return row && (empty || date(row.from) && date(row.to) && row.from <= row.to) &&
       ['events', 'calls', 'tokens', 'unknown', 'skipped', 'compared'].every(k => count(row[k])) &&
       row.calls + row.unknown + row.skipped === row.events && row.compared <= row.skipped &&
-      amount(row.spend) && Number.isFinite(row.cacheSavings) && validQuality(row.quality) &&
+      amount(row.spend) && Number.isFinite(row.cacheSavings) && validQuality(row.quality, row.tokens, data.rates) &&
       (row.compared ? amount(row.apeSavings) && count(row.tokenSavings) :
         row.apeSavings === null && row.tokenSavings === null);
   }
@@ -187,7 +200,25 @@ function shareSaved(row) {
   return total ? row.tokenSavings / total : null;
 }
 
-function outcomes(make, q) {
+// For validated summaries only. Reprice fresh tokens once. All existing
+// reads, writes, outputs, fees, retries and successful tasks stay fixed.
+function cacheCeiling(q, rates) {
+  if (!q || !Object.hasOwn(q, 'freshInput') || q.pending || q.unknown ||
+      !q.passed || !q.spend || !q.costPerSuccess) return null;
+  const discount = Math.max(0, rates.input - rates.cacheRead);
+  const reduction = Math.min(q.spend, q.freshInput * discount / 1e6);
+  const share = reduction / q.spend;
+  const percent = Number((share * 100).toFixed(1));
+  // Never round a near miss into a claim that the target is attainable.
+  const near = Math.abs(reduction - 0.3 * q.spend) <= 1.5e-13 + Number.EPSILON * (q.attempts + 4) * q.spend;
+  const label = share && !percent ? '<0.1' : percent === 30 && share < 0.3 && !near ? '<30' :
+    percent === 100 && share < 1 ? '>99.9' : number(percent);
+  const goal = near ? 'Near the 30% threshold.' : share < 0.3 ?
+    'Caching alone falls short of 30%.' : '30% is within this ceiling.';
+  return { perSuccess: reduction / q.passed, percent: label + '%', goal };
+}
+
+function outcomes(make, q, rates) {
   const panel = make('section', undefined, 'outcomes');
   const header = make('div', undefined, 'bar');
   header.append(make('h4', 'Task outcomes'));
@@ -212,7 +243,16 @@ function outcomes(make, q) {
   if (q.fullInputPerSuccess != null && q.fullInputPerSuccess !== q.costPerSuccess) {
     add('At full input price', dollars(q.fullInputPerSuccess));
   }
+  const ceiling = cacheCeiling(q, rates);
+  if (ceiling) add('Theoretical cache ceiling', dollars(ceiling.perSuccess) + ' · ' + ceiling.percent);
   panel.append(metrics);
+  if (ceiling) {
+    const note = !q.freshInput ? 'No fresh input left to cache.' :
+      rates.input <= rates.cacheRead ? 'Cache reads have no price advantage.' :
+      'Maximum extra reduction per success if ' + (q.freshInput === 1 ? 'one fresh token became a cache read.' :
+        'all ' + number(q.freshInput) + ' fresh tokens became cache reads.');
+    panel.append(make('p', note + ' ' + ceiling.goal, 'hint'));
+  }
   const reasons = [];
   if (q.pending) reasons.push(number(q.pending) + (q.pending === 1 ? ' task unrated' : ' tasks unrated'));
   if (q.unknown) reasons.push(number(q.unknown) + (q.unknown === 1 ? ' usage gap' : ' usage gaps'));
@@ -273,7 +313,7 @@ function render(doc, data) {
       card.append(label);
     }
     card.append(make('p', matched, 'matched'), used);
-    if (tracked) card.append(outcomes(make, row.quality));
+    if (tracked) card.append(outcomes(make, row.quality, data.rates));
     return card;
   });
   doc.getElementById('cards').replaceChildren(...cards);
@@ -373,5 +413,5 @@ function mount(doc, win) {
   refresh();
 }
 
-if (typeof module === 'object') module.exports = { local, valid, range, dollars, render, mount, example, latestTurn, shareSaved };
+if (typeof module === 'object') module.exports = { local, valid, range, dollars, render, mount, example, latestTurn, shareSaved, cacheCeiling };
 else mount(document, window);

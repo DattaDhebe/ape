@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="364" viewBox="0 0 930 364" role="img" aria-labelledby="title desc">
+<title id="title">Verified repairs with and without a tested suggestion</title>
+<desc id="desc">Codex 13 → 10 of 36 verified, 2 gained and 5 lost. Claude Code 18 → 19 of 36 verified, 2 gained and 1 lost.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="930" height="364" rx="16" fill="#111e30"/>
+<text x="32" y="43" fill="#eef6ff" font-size="29" font-weight="700" text-anchor="start">Which fixes still passed?</text>
+<text x="32" y="72" fill="#b4c4dd" font-size="18" font-weight="400" text-anchor="start">18 projects × two rounds per agent</text>
+<text x="898" y="43" fill="#b4c4dd" font-size="18" font-weight="500" text-anchor="end">Original → with search</text>
+<rect x="32" y="91" width="866" height="1" rx="0" fill="#324762"/>
+<text x="32" y="122" fill="#eef6ff" font-size="21" font-weight="700" text-anchor="start">Codex</text>
+<text x="898" y="122" fill="#eef6ff" font-size="21" font-weight="700" text-anchor="end">13 → 10 verified</text>
+<rect x="32" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="56" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="80" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="104" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="129" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="153" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="177" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="201" y="137" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="32" y="161" width="14" height="14" rx="3" fill="#93a6ff"/>
+<text x="52" y="173" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Both  8</text>
+<rect x="225" y="137" width="21" height="19" rx="3" fill="#56d6b3"/>
+<rect x="231" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="234.5" y="142" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<rect x="249" y="137" width="21" height="19" rx="3" fill="#56d6b3"/>
+<rect x="255" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="258.5" y="142" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<rect x="201" y="161" width="14" height="14" rx="3" fill="#56d6b3"/>
+<rect x="203.5" y="167" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="207" y="163.5" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<text x="221" y="173" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Gained  2</text>
+<rect x="273" y="137" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="279" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="298" y="137" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="304" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="322" y="137" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="328" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="346" y="137" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="352" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="370" y="137" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="376" y="145.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="370" y="161" width="14" height="14" rx="3" fill="#ff937f"/>
+<rect x="372.5" y="167" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<text x="390" y="173" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Lost  5</text>
+<rect x="394" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="418" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="442" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="467" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="491" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="515" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="539" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="563" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="587" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="611" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="635" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="660" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="684" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="708" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="732" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="756" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="780" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="804" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="829" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="853" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="877" y="137" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="539" y="161" width="14" height="14" rx="3" fill="#344b63"/>
+<text x="559" y="173" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Neither  21</text>
+<text x="898" y="173" fill="#b4c4dd" font-size="17" font-weight="700" text-anchor="end">Cost change unknown</text>
+<rect x="32" y="203" width="866" height="1" rx="0" fill="#324762"/>
+<text x="32" y="234" fill="#eef6ff" font-size="21" font-weight="700" text-anchor="start">Claude Code</text>
+<text x="898" y="234" fill="#eef6ff" font-size="21" font-weight="700" text-anchor="end">18 → 19 verified</text>
+<rect x="32" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="56" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="80" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="104" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="129" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="153" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="177" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="201" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="225" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="249" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="273" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="298" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="322" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="346" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="370" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="394" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="418" y="249" width="21" height="19" rx="3" fill="#93a6ff"/>
+<rect x="32" y="273" width="14" height="14" rx="3" fill="#93a6ff"/>
+<text x="52" y="285" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Both  17</text>
+<rect x="442" y="249" width="21" height="19" rx="3" fill="#56d6b3"/>
+<rect x="448" y="257.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="451.5" y="254" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<rect x="467" y="249" width="21" height="19" rx="3" fill="#56d6b3"/>
+<rect x="473" y="257.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="476.5" y="254" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<rect x="201" y="273" width="14" height="14" rx="3" fill="#56d6b3"/>
+<rect x="203.5" y="279" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="207" y="275.5" width="2" height="9" rx="0" fill="#0e1d2e"/>
+<text x="221" y="285" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Gained  2</text>
+<rect x="491" y="249" width="21" height="19" rx="3" fill="#ff937f"/>
+<rect x="497" y="257.5" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<rect x="370" y="273" width="14" height="14" rx="3" fill="#ff937f"/>
+<rect x="372.5" y="279" width="9" height="2" rx="0" fill="#0e1d2e"/>
+<text x="390" y="285" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Lost  1</text>
+<rect x="515" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="539" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="563" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="587" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="611" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="635" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="660" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="684" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="708" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="732" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="756" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="780" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="804" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="829" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="853" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="877" y="249" width="21" height="19" rx="3" fill="#344b63"/>
+<rect x="539" y="273" width="14" height="14" rx="3" fill="#344b63"/>
+<text x="559" y="285" fill="#b4c4dd" font-size="17" font-weight="500" text-anchor="start">Neither  16</text>
+<text x="898" y="285" fill="#56d6b3" font-size="17" font-weight="700" text-anchor="end">10.41% lower cost per fix</text>
+<text x="32" y="336" fill="#b4c4dd" font-size="16" font-weight="400" text-anchor="start">Each square represents one matched pair. The missing Codex charge prevents an exact cost comparison.</text>
+</g>
+</svg>

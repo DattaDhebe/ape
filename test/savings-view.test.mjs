@@ -129,3 +129,36 @@ test('invalid outcome counts or an unsupported price cannot replace a good summa
     { unknown: 5, costPerSuccess: null },
   ]) assert.equal(view.valid(snapshot(changes)), false, JSON.stringify(changes));
 });
+
+test('the measured example shows an extra theoretical cost ceiling, separate from actual reuse', () => {
+  const render = page();
+  const data = structuredClone(view.example);
+  const { cards } = render(data);
+  assert.match(cards[0], /1,693 tokens saved/);
+  assert.match(cards[0], /Theoretical cache ceiling \$0\.000761 · 89\.4%/);
+  assert.match(cards[0], /per success if all 1,690 fresh tokens became cache reads/);
+  for (const card of cards.slice(1)) {
+    assert.match(card, /Theoretical cache ceiling \$0\.001608 · 89\.7%/);
+    assert.match(card, /all 7,148 fresh tokens became cache reads/);
+  }
+  for (const row of Object.values(data.periods)) delete row.quality.freshInput;
+  assert.doesNotMatch(render(data).cards.join(' '), /ceiling/);
+  assert.deepEqual(render(view.example).cards, cards);
+});
+
+test('the ceiling uses the unrounded budget check and never appears for unfinished or unpriced results', () => {
+  const render = page();
+  const usage = { input: 100, output: 20, cacheRead: 100, cacheWrite: 40, extraCost: 0.00006001 };
+  const event = { session: 'a', at: 10, task: 1, attempt: 1 };
+  const paid = { ...event, kind: 'usage', usage };
+  const pass = { ...event, kind: 'pass' };
+  const card = (events, rates) => render(summarize(events, { now: 10, rates })).cards[0];
+  assert.match(card([paid, pass]), /Theoretical cache ceiling \$0\.00009 · <30% .*falls short of 30%/);
+  assert.match(card([paid, pass], { ...view.example.rates, cacheRead: 1.5 }), /\$0\.00 · 0% .*no price advantage/);
+  assert.match(card([{ ...paid, usage: { ...usage, input: 0 } }, pass]), /No fresh input left to cache/);
+  for (const events of [[paid], [paid, { ...pass, kind: 'fail' }], [{ ...paid, kind: 'reuse' }, pass],
+    [{ ...paid, kind: 'unknown' }, pass], [paid, pass, { ...paid, task: 2 }],
+    [paid, pass, { ...paid, task: 2, kind: 'unknown' }, { ...pass, task: 2 }]]) {
+    assert.doesNotMatch(card(events), /ceiling|within this|falls short/);
+  }
+});

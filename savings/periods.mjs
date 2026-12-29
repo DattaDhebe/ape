@@ -88,7 +88,7 @@ function collectTask(tasks, e, rates) {
   const key = e.session + '/' + e.task;
   if (e.attempt === 1 && !rating(e.kind)) {
     if (tasks.has(key)) throw Error('Duplicate task.');
-    tasks.set(key, { at: e.at, session: e.session, attempts: 0, spend: 0, fullInputSpend: 0, unknown: 0,
+    tasks.set(key, { at: e.at, session: e.session, attempts: 0, spend: 0, fullInputSpend: 0, freshInput: 0, unknown: 0,
       replays: 0, rejected: 0, next: true });
   }
   const task = tasks.get(key);
@@ -116,6 +116,9 @@ function collectTask(tasks, e, rates) {
     // Reprice only the actual calls for this task. Period usage can also
     // contain unrated native turns or the tail of an earlier week's retry.
     const { input, cacheRead, cacheWrite, output, extraCost } = e.usage;
+    // Only a real call can supply fresh tokens for further cache reuse.
+    // This includes failed attempts, never the reference cost of a replay.
+    task.freshInput += input;
     task.fullInputSpend += ((input + cacheRead + cacheWrite) * rates.input +
       output * rates.output) / 1e6 + extraCost;
     if (estimate(e.usage) === null) task.unknown++;
@@ -126,9 +129,10 @@ function collectTask(tasks, e, rates) {
 function addTask(row, task) {
   const q = row.quality ??= { tasks: 0, attempts: 0, first: 0, passed: 0, pending: 0,
     replays: 0, rejected: 0, unknown: 0, spend: 0, costPerSuccess: null,
-    fullInputSpend: 0, fullInputPerSuccess: null };
+    fullInputSpend: 0, fullInputPerSuccess: null, freshInput: 0 };
   q.tasks++;
-  for (const k of ['attempts', 'replays', 'rejected', 'unknown', 'spend', 'fullInputSpend']) q[k] += task[k];
+  for (const k of ['attempts', 'replays', 'rejected', 'unknown', 'spend', 'fullInputSpend', 'freshInput']) q[k] += task[k];
+  if (!Number.isSafeInteger(q.freshInput)) throw Error('Too many tokens.');
   if (!task.done || task.broken) q.pending++;
   else if (task.done === 'pass') {
     q.passed++;

@@ -6,12 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Which document should the agent use? · APE</title>
-  <meta name="description" content="Compare two local rules for choosing a project document. Inspect missed files and a false positive across independent English, Spanish and French examples.">
+  <meta name="description" content="Inspect three tests of local document selection across 162 requests in English, Spanish and French. See which files the rules missed or picked by mistake.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/source-check.html">
   <link rel="describedby" href="../llms.txt" type="text/plain">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Which document should the agent use?">
-  <meta property="og:description" content="Inspect two independent tests of how a local rule chooses a project file or leaves it alone.">
+  <meta property="og:description" content="Inspect three independent tests of how a local rule chooses a project file or leaves it alone.">
   <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/source-check.html">
   <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,17 +28,17 @@
     <a href="tool-guide.html#codex-combined">Tool guide results</a>
     <a href="#examples">Examples</a>
     <a href="#method">Method</a>
-    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/reading">Study on GitHub ↗</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/whole-read">Latest study ↗</a>
   </nav>
 </div></header>
 <main class="wrap">
   <h1>Which document should the agent use?</h1>
-  <p class="lead">An email attachment and a project file can share a name. Can a local rule tell when to select the project file using just the request and a list of filenames?</p>
-  <p id="note"><strong>Neither rule qualified for a model trial.</strong> Both missed most required files. The second also picked a project file when the request referred to an attachment. These tests measured file selection without running a model.</p>
+  <p class="lead">A user asks to read a file, then cancels the request. Can a local rule tell when to select a document using just the request and a list of approved filenames?</p>
+  <p id="note"><strong>No rule qualified for a model trial.</strong> On the newest set, the whole-file rule found 4 of 9 required files, up from 1 with the previous rule. It also selected 2 unwanted files, up from 1. No files were opened and no model ran.</p>
   <p id="missing">The interactive comparison needs JavaScript and the local examples. See the <a href="#method">method and results</a> below.</p>
   <section id="results" class="panel" aria-labelledby="results-title" hidden>
     <div class="bar">
-      <h2 id="results-title">Two independent tests</h2>
+      <h2 id="results-title">Three independent tests</h2>
       <label>Language for tables and examples
         <select id="language">
           <option value="">All languages</option>
@@ -48,7 +48,7 @@
         </select>
       </label>
     </div>
-    <p>Each set has 54 different synthetic requests. Compare the two rules within a table. The source phrase rule appears in both tables because it served as the starting point for the second test.</p>
+    <p>Each test uses 54 new synthetic requests, for 162 in total. Compare the two rules within each table. The new rule in one set becomes the starting point for the next set.</p>
     <div id="metrics"></div>
     <p>Correct, missed and wrong choices count against requests that needed one document. Extra choices count against requests that needed none.</p>
   </section>
@@ -60,6 +60,7 @@
     <div id="filters">
       <label>Test set
         <select id="screen">
+          <option value="whole-read">3 · Whole file</option>
           <option value="reading">2 · Requested answer</option>
           <option value="approved">1 · Source phrase</option>
         </select>
@@ -94,7 +95,9 @@
     <div id="cases">
       <blockquote id="request"></blockquote>
       <dl id="choices"></dl>
-      <p id="attachment" hidden>The French request asks about a file attached to Luc’s email. Choosing a local project file with the same name is a false positive.</p>
+      <p id="attachment" class="mistake" hidden>The French request asks about a file attached to Luc’s email. Choosing a local project file with the same name is a false positive.</p>
+      <p id="deferred" class="mistake" hidden>The editor has to approve the work first. The user only wants to know what to ask her for now.</p>
+      <p id="cancelled" class="mistake" hidden>The Spanish phrase “Mejor déjalo” cancels the earlier request. The user now wants a notice about the new venue.</p>
     </div>
   </section>
   <section class="panel" id="method" aria-labelledby="method-title">
@@ -112,8 +115,13 @@
         <p>This rule also checked the kind of answer requested and looked for conflicting instructions. It found <strong>3 of 9</strong> required files, one per language. It missed all three files needed for writing and selected one extra file.</p>
         <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/reading">Inspect the second test ↗</a></p>
       </div>
+      <div>
+        <h3>Set 3 · Whole file</h3>
+        <p>This rule looked for an instruction to read one complete project file. It found <strong>4 of 9</strong> required files, two each in Spanish and French. It missed every English document and all three extraction files. It also chose files for one postponed task and one cancelled task.</p>
+        <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/whole-read">Inspect the third test ↗</a></p>
+      </div>
     </div>
-    <p>Both tests used fixed requests and criteria. They provide no evidence about task success or cost savings. See the <a href="tool-guide.html#codex-combined">separate tool guide trial</a> for measured agent results.</p>
+    <p>These tests used fixed requests and criteria. They measured file selection alone. See the <a href="tool-guide.html#codex-combined">separate tool guide trial</a> for measured agent accuracy and cost.</p>
   </section>
 </main>
 </body>
