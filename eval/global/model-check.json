@@ -1,0 +1,26 @@
+{
+  "question": "Does the same shorter instruction preserve previously correct replies across other local model families?",
+  "scope": "Replay only the four-language public practice set, separate from agent sessions and held-out evaluations. Use the two recorded Qwen runs as reference rows. No hosted calls.",
+  "runtime": "0.40.22",
+  "previous": [
+    "qwen2.5-coder:7b",
+    "qwen3:4b-instruct"
+  ],
+  "replications": [
+    "deepseek-r1:1.5b",
+    "smollm2:1.7b",
+    "phi4-mini:3.8b"
+  ],
+  "sources": {
+    "practice.json": "6d291442b677af234550ce1a27b9fd03b9f8b398e66263c998f0bf8a0051ea3e",
+    "run.mjs": "49e321a4c24bb116c922dcbb79552044f93c80f1f53594662197371daf397850",
+    "report.mjs": "049b44b58b314ca08174ca22e36a0fe5b7f8d0478d217d393ddc781bff3c75a4",
+    "../../optimize.mjs": "4c3ff6877d0ace5b91d7e4da4f887cc72846a8fbd011e59caa208f23537edc9a"
+  },
+  "protocol": "Use the frozen practice runner with unchanged decoding and no tuning. Two reversed rounds of 32 pairs per model. One response per instruction. Include failures and truncations. Exclude incomplete runs from estimates and disclose interruptions. Keep models and individual round, language and task results separate. Report lost and gained pairs, tokens and cost per exact pass. Never represent the practice comparison as agent savings.",
+  "rates": {
+    "input": 1,
+    "output": 4
+  },
+  "units": "Estimated USD per million reported tokens, with no cache discount or provider bill. Zero successes leave the unit cost undefined."
+}
