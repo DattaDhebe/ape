@@ -1,0 +1,115 @@
+[
+  {
+    "id": "extraction-01",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Can you put the confirmed voiceover session on the studio calendar? The first hold was for Booth A from noon to 2 pm on April 8, 2027. The producer moved the session to April 9, 2027, in Booth C from 1:15 pm to 2:45 pm. We've reserved the booth until 3 pm for cleanup, but leave cleanup off the artist's calendar.\n\nReturn only one plain JSON object, without Markdown, with exactly four fields. Use strings for booth (letter only), date (YYYY-MM-DD) and start (local time in 24-hour HH:MM format). Use an integer for minutes, the length of the artist's session.",
+    "expected": {
+      "booth": "C",
+      "date": "2027-04-09",
+      "start": "13:15",
+      "minutes": 90
+    }
+  },
+  {
+    "id": "extraction-02",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Necesito registrar la entrada de cerezas del lote CR-17. Llegaron ocho cajas de 2,5 kg netos cada una. Devolvimos dos cajas enteras por golpes y apartamos otros 300 g de fruta dañada de las cajas que nos quedamos. El proveedor nos ofreció reponer las dos cajas mañana, pero todavía no ha llegado la reposición.\n\nDevuelve solo un objeto JSON en texto plano, sin Markdown, con estas cuatro claves y ninguna más. Usa una cadena para lote, enteros para cajas_aceptadas y gramos_utiles (peso de las cerezas aprovechables recibidas hoy) y un booleano para reposicion_recibida.",
+    "expected": {
+      "lote": "CR-17",
+      "cajas_aceptadas": 6,
+      "gramos_utiles": 14700,
+      "reposicion_recibida": false
+    }
+  },
+  {
+    "id": "extraction-03",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Peux-tu mettre à jour la fiche d'abonnement de Nora Benali à partir de son message ?\n\n« Je ne travaille plus chez Atlas. Pour la lettre mensuelle, remplacez nora@atlas.example par nb@rivage.example. Je souhaite aussi recevoir les invitations aux vernissages à cette nouvelle adresse. En revanche, retirez-moi de la liste des offres partenaires. Mon collègue Hugo garde son abonnement chez Atlas. »\n\nRenvoie uniquement un objet JSON en texte brut, sans Markdown, avec exactement quatre champs. Mets l'adresse électronique à utiliser dans email sous forme de chaîne et indique par trois booléens les abonnements souhaités dans lettre_mensuelle, vernissages et offres_partenaires.",
+    "expected": {
+      "email": "nb@rivage.example",
+      "lettre_mensuelle": true,
+      "vernissages": true,
+      "offres_partenaires": false
+    }
+  },
+  {
+    "id": "extraction-04",
+    "language": "en",
+    "workload": "extraction",
+    "request": "I'm invoicing Pine Street for Monday's interpreting work. The log shows a 45-minute call in Spanish, a 20-minute call in Arabic and a 30-minute call in Spanish. The Arabic call was for Oak Lane. Pine Street also booked a 15-minute call in French, but the caller canceled before it started. We bill only completed calls, with a minimum of 40 minutes per call.\n\nGive me just one raw JSON object with no Markdown and exactly these keys. Use an array of unique lowercase English language names as strings for languages, covering only completed Pine Street calls. Use integers for calls (number completed), actual_minutes and billed_minutes for that client.",
+    "expected": {
+      "languages": ["spanish"],
+      "calls": 2,
+      "actual_minutes": 75,
+      "billed_minutes": 85
+    }
+  },
+  {
+    "id": "extraction-05",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Prepara el parte de cunas que quedan por instalar esta tarde en el hotel. Por la mañana nos pidieron una para la 308, dos para la 212 y una para la 305. La familia de la 308 se ha cambiado a la 210 y mantiene su petición. En la 212 ya hemos instalado una de las dos. La 305 ha cancelado la cuna y solo quiere una barrera de cama.\n\nResponde con un único objeto JSON en texto plano, sin Markdown, que contenga exclusivamente habitaciones (lista de números de habitación como enteros, de menor a mayor y sin duplicados), cunas_pendientes (entero con el total por instalar) y turno (cadena en minúsculas, mañana o tarde).",
+    "expected": {
+      "habitaciones": [210, 212],
+      "cunas_pendientes": 2,
+      "turno": "tarde"
+    }
+  },
+  {
+    "id": "extraction-06",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Je prépare le bon de livraison du café des Arcades. La commande initiale prévoyait 12 bouteilles d'eau plate et 6 d'eau gazeuse. Au chargement, on a remplacé 4 bouteilles d'eau plate par autant de gazeuse, avec l'accord du client. Le chauffeur a aussi chargé 2 bouteilles de gazeuse pour le kiosque voisin. Le café avait demandé un dépôt devant la porte, puis a confirmé une remise en main propre à Léa Morel.\n\nPour le café uniquement, renvoie un seul objet JSON en texte brut, sans Markdown ni commentaire. Utilise exactement les champs plate et gazeuse (nombres entiers de bouteilles chargées), depot_autorise (booléen indiquant si on peut laisser la commande devant la porte) et destinataire (chaîne avec le prénom et le nom de la personne qui recevra la commande).",
+    "expected": {
+      "plate": 8,
+      "gazeuse": 10,
+      "depot_autorise": false,
+      "destinataire": "Léa Morel"
+    }
+  },
+  {
+    "id": "classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "Which tray should I put this courier receipt in? We file signed receipts under COMPLETE. For an unsigned receipt, use COMPLETE only if the sender approved a safe place in advance and the driver attached a photo of the parcel there. If either is missing, use FOLLOW_UP. A report that the parcel was damaged always goes to CLAIMS.\n\nThe sender approved the side porch yesterday. Today's driver left the parcel there and typed 'photo taken' in the notes. The receipt has no signature and the attachment list is empty. No damage was reported. Reply with exactly one label, COMPLETE, FOLLOW_UP or CLAIMS, and no other text.",
+    "expected": "FOLLOW_UP"
+  },
+  {
+    "id": "classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "Estoy repartiendo acreditaciones para el festival. A quienes actúan en el escenario les damos ARTISTA y a quienes trabajan en el montaje les damos EQUIPO. Si alguien hace ambas cosas, tiene prioridad ARTISTA. Los acompañantes reciben VISITA, aunque hayan ayudado a descargar el coche de un familiar.\n\nLucía figura en la lista de montaje porque va a instalar las luces por la mañana. Por la noche toca el bajo con el grupo que abre el festival. Su hermano solo viene a verla. ¿Qué acreditación le doy a Lucía? Contesta con una sola etiqueta, ARTISTA, EQUIPO o VISITA, sin añadir nada más.",
+    "expected": "ARTISTA"
+  },
+  {
+    "id": "classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Dans quel bac mettre ce rideau de théâtre ? Pour le tri, on se fie à l'étiquette d'entretien. Si elle manque ou si elle est illisible, on choisit CONTROLE. Sinon, on choisit MAIN si le lavage à la main est imposé et MACHINE si le lavage en machine est permis. La présence d'une doublure amovible impose de vérifier aussi son étiquette, sauf si la doublure a déjà été retirée et sera traitée séparément.\n\nLe rideau porte une étiquette lisible qui autorise le lavage en machine à 30 °C. La doublure a perdu son étiquette, mais la costumière l'a détachée et envoyée dans un autre atelier. Réponds uniquement par une étiquette parmi MAIN, MACHINE et CONTROLE, sans autre texte.",
+    "expected": "MACHINE"
+  },
+  {
+    "id": "classification-04",
+    "language": "en",
+    "workload": "classification",
+    "request": "I'm sorting bike bookings for a coach trip. A bike that folds and fits inside a bag no longer than 85 cm travels as LUGGAGE. All other bikes need a RACK space unless they weigh over 22 kg, in which case we mark them OVERSIZE. Use the packed bag length for the luggage test, even if the folded frame is shorter.\n\nThe rider has a 19 kg folding bike. The folded frame measures 81 cm and the packed bag measures 86 cm along its longest side. Which booking code applies? Return exactly one label, LUGGAGE, RACK or OVERSIZE, with no other text.",
+    "expected": "RACK"
+  },
+  {
+    "id": "classification-05",
+    "language": "es",
+    "workload": "classification",
+    "request": "¿A qué cola mando esta ficha del catálogo? Usamos TRADUCIR cuando queda texto en otro idioma y REVISAR cuando todo está en castellano pero hay datos sin confirmar. Si está en castellano y los datos están confirmados, usamos PUBLICAR. Los nombres comerciales y los títulos originales de las colecciones se conservan tal cual y no cuentan como texto pendiente de traducción.\n\nLa ficha incluye la marca North Bay y la colección Summer Garden. Todo lo demás está en castellano. El proveedor acaba de confirmar por correo las medidas de la pieza, el único dato que nos faltaba verificar. Devuelve una sola etiqueta, TRADUCIR, REVISAR o PUBLICAR, sin ningún otro texto.",
+    "expected": "PUBLICAR"
+  },
+  {
+    "id": "classification-06",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Je range les jeux de la ludothèque après les retours du mercredi. On remet en RAYON tout jeu complet et en bon état. Si seule la boîte est abîmée, on l'envoie en ATELIER. Dès qu'il manque une pièce indispensable pour jouer, on choisit ATTENTE, même si la boîte doit aussi être réparée. Les jetons de rechange ne sont pas indispensables.\n\nLa boîte de ce jeu est fendue sur un côté. Les deux jetons de rechange ont disparu. J'ai vérifié le reste du contenu avec la notice, toutes les pièces nécessaires sont présentes et intactes. Réponds par une seule étiquette, RAYON, ATELIER ou ATTENTE, sans rien ajouter.",
+    "expected": "ATELIER"
+  }
+]

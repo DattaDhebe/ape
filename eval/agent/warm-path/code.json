@@ -1,0 +1,842 @@
+[
+  {
+    "id": "code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "Our settings preview loses changes like turning off a checkbox. Please fix the JavaScript below. x.defaults maps setting names to their default values. x.edits is a list of [name, value] pairs in the order the user made the changes. Every name is a key in x.defaults. Apply all the edits, treating null as a reset to that setting’s original default. All other values, including false, 0 and the empty string, are literal replacements. Return the full settings object, including unchanged settings. Leave the input and everything in it untouched. Reply with just the complete corrected function solve(x), without Markdown or explanation.\n\nfunction solve(x) {\n  const settings = x.defaults;\n  for (const [name, value] of x.edits) {\n    settings[name] = value || settings[name];\n  }\n  return settings;\n}",
+    "reference": "function solve(x) {\n  const settings = { ...x.defaults };\n  for (const [name, value] of x.edits) {\n    settings[name] = value === null ? x.defaults[name] : value;\n  }\n  return settings;\n}",
+    "tests": [
+      {
+        "input": {
+          "defaults": {},
+          "edits": []
+        },
+        "expected": {},
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "size": 14,
+            "theme": "auto"
+          },
+          "edits": []
+        },
+        "expected": {
+          "size": 14,
+          "theme": "auto"
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "sound": true,
+            "alerts": true
+          },
+          "edits": [
+            [
+              "sound",
+              false
+            ]
+          ]
+        },
+        "expected": {
+          "sound": false,
+          "alerts": true
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "delay": 5
+          },
+          "edits": [
+            [
+              "delay",
+              0
+            ]
+          ]
+        },
+        "expected": {
+          "delay": 0
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "footer": "Thanks"
+          },
+          "edits": [
+            [
+              "footer",
+              ""
+            ]
+          ]
+        },
+        "expected": {
+          "footer": ""
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "color": "gray"
+          },
+          "edits": [
+            [
+              "color",
+              "red"
+            ],
+            [
+              "color",
+              "blue"
+            ],
+            [
+              "color",
+              null
+            ]
+          ]
+        },
+        "expected": {
+          "color": "gray"
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "compact": false,
+            "rows": 12
+          },
+          "edits": [
+            [
+              "compact",
+              true
+            ],
+            [
+              "rows",
+              8
+            ],
+            [
+              "compact",
+              null
+            ],
+            [
+              "rows",
+              15
+            ]
+          ]
+        },
+        "expected": {
+          "compact": false,
+          "rows": 15
+        },
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "defaults": {
+            "zoom": 0,
+            "grid": true,
+            "title": "Map"
+          },
+          "edits": [
+            [
+              "grid",
+              null
+            ],
+            [
+              "zoom",
+              2
+            ],
+            [
+              "grid",
+              false
+            ],
+            [
+              "zoom",
+              null
+            ],
+            [
+              "zoom",
+              3
+            ]
+          ]
+        },
+        "expected": {
+          "zoom": 3,
+          "grid": false,
+          "title": "Map"
+        },
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "El horario del autobús muestra horas raras cuando adelanto una salida y pasa al día anterior. ¿Puedes arreglar esta función de JavaScript? x.hora es una hora válida de 24 horas con formato HH:MM. Hay que sumarle x.ajuste, un número entero de minutos que puede ser negativo, cero o incluso abarcar varios días. Devuelve solo la hora resultante en formato HH:MM, con dos dígitos para la hora y dos para los minutos, sin fecha. No modifiques x. Envíame únicamente la función solve(x) completa y corregida, sin Markdown ni explicaciones.\n\nfunction solve(x) {\n  const [h, m] = x.hora.split(':').map(Number);\n  const total = h * 60 + m + x.ajuste;\n  return Math.floor(total / 60) + ':' + (total % 60);\n}",
+    "reference": "function solve(x) {\n  const [h, m] = x.hora.split(':').map(Number);\n  const total = ((h * 60 + m + x.ajuste) % 1440 + 1440) % 1440;\n  return [Math.floor(total / 60), total % 60].map(n => String(n).padStart(2, '0')).join(':');\n}",
+    "tests": [
+      {
+        "input": {
+          "hora": "00:00",
+          "ajuste": 0
+        },
+        "expected": "00:00",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "07:58",
+          "ajuste": 7
+        },
+        "expected": "08:05",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "16:33",
+          "ajuste": -44
+        },
+        "expected": "15:49",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "23:59",
+          "ajuste": 1
+        },
+        "expected": "00:00",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "00:04",
+          "ajuste": -5
+        },
+        "expected": "23:59",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "12:09",
+          "ajuste": 1440
+        },
+        "expected": "12:09",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "22:42",
+          "ajuste": 3030
+        },
+        "expected": "01:12",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "hora": "01:00",
+          "ajuste": -2941
+        },
+        "expected": "23:59",
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "Pour le bilan du studio, j’ai besoin du nombre de minutes où la salle était occupée. Le calcul ci-dessous compte certaines minutes deux fois. Peux-tu le corriger ? Le tableau x contient les réservations d’une même journée, dans un ordre quelconque. Chaque paire [début, fin] donne deux nombres entiers de minutes depuis minuit, avec 0 ≤ début < fin ≤ 1440. La minute de début est incluse et celle de fin est exclue. Même si plusieurs réservations se chevauchent, chaque minute occupée ne compte qu’une fois. Renvoie le total, ou 0 si la salle est restée vide. Ne modifie ni x ni les paires. Donne-moi uniquement la fonction JavaScript solve(x) complète et corrigée, sans Markdown ni explication.\n\nfunction solve(x) {\n  return x.reduce((total, [debut, fin]) => total + fin - debut, 0);\n}",
+    "reference": "function solve(x) {\n  let total = 0;\n  let limite = 0;\n  for (const [debut, fin] of [...x].sort((a, b) => a[0] - b[0])) {\n    total += Math.max(0, fin - Math.max(debut, limite));\n    limite = Math.max(limite, fin);\n  }\n  return total;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "expected": 1440,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            600,
+            630
+          ],
+          [
+            540,
+            600
+          ]
+        ],
+        "expected": 90,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            510,
+            570
+          ],
+          [
+            550,
+            620
+          ]
+        ],
+        "expected": 110,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            480,
+            540
+          ],
+          [
+            480,
+            540
+          ],
+          [
+            480,
+            540
+          ]
+        ],
+        "expected": 60,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            700,
+            730
+          ],
+          [
+            600,
+            780
+          ],
+          [
+            740,
+            810
+          ]
+        ],
+        "expected": 210,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            990,
+            1020
+          ],
+          [
+            510,
+            540
+          ],
+          [
+            940,
+            1000
+          ],
+          [
+            570,
+            630
+          ]
+        ],
+        "expected": 170,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            1250,
+            1440
+          ],
+          [
+            20,
+            60
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            70,
+            120
+          ],
+          [
+            50,
+            80
+          ],
+          [
+            1310,
+            1320
+          ]
+        ],
+        "expected": 310,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-04",
+    "language": "en",
+    "workload": "code",
+    "request": "A customer's address keeps shifting the columns in our CSV download. Can you fix this JavaScript exporter? x is an array of rows, each a nonempty array of strings. Return a single string with commas between fields and a single LF between rows. Don't add a line break at the end. Wrap a field in double quotes exactly when it contains a comma, a double quote, CR or LF. Inside a quoted field, double every double quote. Preserve all other characters, including spaces and line breaks. An empty table should give an empty string. Leave the rows and the input array unchanged. Send only the complete fixed function solve(x), no Markdown or explanation.\n\nfunction solve(x) {\n  return x.map(row => row.join(',')).join('\\n');\n}",
+    "reference": "function solve(x) {\n  function escapeField(field) {\n    if (!/[,\"\\r\\n]/.test(field)) return field;\n    return '\"' + field.replace(/\"/g, '\"\"') + '\"';\n  }\n  return x.map(row => row.map(escapeField).join(',')).join('\\n');\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": "",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Name",
+            "City"
+          ],
+          [
+            "Anya",
+            "Lima"
+          ]
+        ],
+        "expected": "Name,City\nAnya,Lima",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Ada",
+            "12 West St, Apt 4",
+            "CA"
+          ]
+        ],
+        "expected": "Ada,\"12 West St, Apt 4\",CA",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "6\" by 4\"",
+            "box"
+          ]
+        ],
+        "expected": "\"6\"\" by 4\"\"\",box",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "line one\nline two"
+          ],
+          [
+            "end"
+          ]
+        ],
+        "expected": "\"line one\nline two\"\nend",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "x\ry",
+            "a\r\nb"
+          ]
+        ],
+        "expected": "\"x\ry\",\"a\r\nb\"",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "",
+            " 001 ",
+            ""
+          ],
+          [
+            " ",
+            "",
+            "n/a"
+          ]
+        ],
+        "expected": ", 001 ,\n ,,n/a",
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "\"West, North\"",
+            "café"
+          ],
+          [
+            "A",
+            "B,\n\"C\""
+          ]
+        ],
+        "expected": "\"\"\"West, North\"\"\",café\nA,\"B,\n\"\"C\"\"\"",
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-05",
+    "language": "es",
+    "workload": "code",
+    "request": "En recepción se nos desordena la lista de personas a las que tenemos que devolver la llamada. Corrige esta función de JavaScript. x contiene pares [id, tipo] en orden cronológico. El id es una cadena y el tipo puede ser «perdida» o «atendida». Una llamada perdida añade el id al final de la lista si aún no está pendiente. Si ya está pendiente, conserva su sitio. Una llamada atendida quita el id de la lista si estaba en ella. Si esa persona vuelve a llamar y perdemos la llamada, entra de nuevo al final. Partimos de una lista vacía. Devuelve el array final de identificadores en ese orden, sin modificar x ni sus elementos. Responde solo con la función solve(x) completa y corregida, sin Markdown ni explicaciones.\n\nfunction solve(x) {\n  return x.filter(([, tipo]) => tipo === 'perdida').map(([id]) => id);\n}",
+    "reference": "function solve(x) {\n  const pendientes = new Set();\n  for (const [id, tipo] of x) {\n    if (tipo === 'perdida') pendientes.add(id);\n    else pendientes.delete(id);\n  }\n  return [...pendientes];\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Leo",
+            "atendida"
+          ],
+          [
+            "Leo",
+            "atendida"
+          ]
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Zoe",
+            "perdida"
+          ],
+          [
+            "Ana",
+            "perdida"
+          ]
+        ],
+        "expected": [
+          "Zoe",
+          "Ana"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Luz",
+            "perdida"
+          ],
+          [
+            "Luz",
+            "perdida"
+          ],
+          [
+            "Luz",
+            "atendida"
+          ]
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Isa",
+            "perdida"
+          ],
+          [
+            "Mar",
+            "perdida"
+          ],
+          [
+            "Isa",
+            "perdida"
+          ]
+        ],
+        "expected": [
+          "Isa",
+          "Mar"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Pau",
+            "perdida"
+          ],
+          [
+            "Sol",
+            "perdida"
+          ],
+          [
+            "Pau",
+            "atendida"
+          ],
+          [
+            "Pau",
+            "perdida"
+          ]
+        ],
+        "expected": [
+          "Sol",
+          "Pau"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "10",
+            "perdida"
+          ],
+          [
+            "2",
+            "perdida"
+          ],
+          [
+            "02",
+            "perdida"
+          ],
+          [
+            "2",
+            "atendida"
+          ],
+          [
+            "3",
+            "atendida"
+          ]
+        ],
+        "expected": [
+          "10",
+          "02"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            "Cris",
+            "atendida"
+          ],
+          [
+            "Dani",
+            "perdida"
+          ],
+          [
+            "Eva",
+            "perdida"
+          ],
+          [
+            "Cris",
+            "perdida"
+          ],
+          [
+            "Eva",
+            "atendida"
+          ],
+          [
+            "Eva",
+            "perdida"
+          ],
+          [
+            "Dani",
+            "atendida"
+          ],
+          [
+            "Cris",
+            "perdida"
+          ]
+        ],
+        "expected": [
+          "Cris",
+          "Eva"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-06",
+    "language": "fr",
+    "workload": "code",
+    "request": "Notre formulaire de réservation propose parfois une salle trop grande ou déjà prise. Peux-tu corriger la fonction JavaScript ci-dessous ? x.effectif est le nombre de participants et x.salles est un tableau d’objets avec un nom (chaîne), une capacité en places (champ places) et un booléen libre. Les effectifs et les capacités sont des entiers positifs. Parmi les salles libres qui peuvent accueillir tout le groupe, choisis celle qui a le moins de places. À capacité égale, garde la première dans l’ordre du tableau. Renvoie son nom ou null si aucune salle ne convient. Ne modifie pas les données d’entrée, y compris l’ordre des salles. Réponds uniquement avec la fonction solve(x) complète et corrigée, sans Markdown ni explication.\n\nfunction solve(x) {\n  const salle = x.salles.sort((a, b) => b.places - a.places)\n    .find(s => s.places > x.effectif);\n  return salle ? salle.nom : null;\n}",
+    "reference": "function solve(x) {\n  let choix = null;\n  for (const salle of x.salles) {\n    if (salle.libre && salle.places >= x.effectif && (!choix || salle.places < choix.places)) {\n      choix = salle;\n    }\n  }\n  return choix ? choix.nom : null;\n}",
+    "tests": [
+      {
+        "input": {
+          "effectif": 6,
+          "salles": []
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 10,
+          "salles": [
+            {
+              "nom": "Cour",
+              "places": 10,
+              "libre": true
+            }
+          ]
+        },
+        "expected": "Cour",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 4,
+          "salles": [
+            {
+              "nom": "Est",
+              "places": 6,
+              "libre": false
+            },
+            {
+              "nom": "Ouest",
+              "places": 4,
+              "libre": false
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 12,
+          "salles": [
+            {
+              "nom": "Loft",
+              "places": 8,
+              "libre": true
+            },
+            {
+              "nom": "Hall",
+              "places": 11,
+              "libre": true
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 7,
+          "salles": [
+            {
+              "nom": "Gris",
+              "places": 10,
+              "libre": true
+            },
+            {
+              "nom": "Vert",
+              "places": 8,
+              "libre": true
+            },
+            {
+              "nom": "Bleu",
+              "places": 16,
+              "libre": true
+            }
+          ]
+        },
+        "expected": "Vert",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 5,
+          "salles": [
+            {
+              "nom": "Balcon",
+              "places": 5,
+              "libre": false
+            },
+            {
+              "nom": "Loge",
+              "places": 4,
+              "libre": true
+            },
+            {
+              "nom": "Salon",
+              "places": 9,
+              "libre": true
+            }
+          ]
+        },
+        "expected": "Salon",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 12,
+          "salles": [
+            {
+              "nom": "Sud",
+              "places": 14,
+              "libre": true
+            },
+            {
+              "nom": "Nord",
+              "places": 14,
+              "libre": true
+            },
+            {
+              "nom": "Cour",
+              "places": 20,
+              "libre": true
+            }
+          ]
+        },
+        "expected": "Sud",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "effectif": 8,
+          "salles": [
+            {
+              "nom": "A",
+              "places": 10,
+              "libre": true
+            },
+            {
+              "nom": "B",
+              "places": 8,
+              "libre": false
+            },
+            {
+              "nom": "C",
+              "places": 8,
+              "libre": true
+            },
+            {
+              "nom": "D",
+              "places": 8,
+              "libre": true
+            }
+          ]
+        },
+        "expected": "C",
+        "preserveInput": true
+      }
+    ]
+  }
+]

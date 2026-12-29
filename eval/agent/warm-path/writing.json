@@ -1,0 +1,86 @@
+[
+  {
+    "id": "writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a welcome note of 35 to 50 words inclusive in English for guests at our coastal cottages. Let them know they can borrow the binoculars in the hall cupboard. Recommend the bench above the old boathouse for spotting seals and ask guests to put the binoculars back in the cupboard before checkout. Just the note, please.",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Gives only a welcoming English note for cottage guests.",
+      "Tells guests they can borrow the binoculars in the hall cupboard.",
+      "Recommends the bench above the old boathouse for spotting seals.",
+      "Asks guests to return the binoculars to the cupboard before checkout."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Un abonado del Teatro Olmo nos pregunta por WhatsApp si puede dejarle su abono a una amiga para el resto de la temporada. El abono es personal, pero sí puede ceder entradas para funciones concretas. Basta con reenviarle a su amiga el PDF de cada entrada que quiera cederle. La tarjeta de abonado se la queda él. Contéstale en español, de tú, aclarando qué puede hacer y cómo. Dame solo el mensaje, de 40 a 60 palabras, ambos límites incluidos.",
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "Returns only a Spanish WhatsApp reply addressing the subscriber with informal singular forms.",
+      "Distinguishes the personal season pass, which cannot be transferred, from individual tickets, which can.",
+      "Explains that forwarding his friend the PDF for each ticket he wants to give her is sufficient.",
+      "Tells the subscriber to keep his membership card."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Une cliente nous signale que le bouquet qu’elle a fait livrer à son père est arrivé sans le petit mot prévu. Rédige en français le corps de notre courriel de réponse. Présente nos excuses pour cet oubli. Propose de faire livrer gratuitement à son père une carte manuscrite dès demain et demande à la cliente de confirmer le texte avant qu’on le recopie. Vouvoie-la. Il me faut uniquement le corps du courriel, de 50 à 70 mots, limites comprises.",
+    "lo": 50,
+    "hi": 70,
+    "rubric": [
+      "Supplies only the French email body and addresses the customer using vous.",
+      "Apologizes for omitting the message from the bouquet delivered to her father.",
+      "Offers free delivery of a handwritten card to her father as early as tomorrow without claiming it has already been arranged.",
+      "Asks the customer to confirm the wording before the florist copies it onto the card."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "language": "en",
+    "workload": "writing",
+    "request": "I’m handing over the evening show at our community radio station. Write a short handoff in English for the incoming producer, 60 to 85 words inclusive. Our guest Maya is stuck on a train. Move the recorded garden segment from 7:30 to 7:10. If Maya reaches the studio by 7:25, interview her live at 7:30. Otherwise play the recorded interview with the harbour master at 7:30. Make it clear that the 8 pm news must start on time either way. Give me just the handoff.",
+    "lo": 60,
+    "hi": 85,
+    "rubric": [
+      "Gives only an English handoff to the producer and identifies Maya’s train delay.",
+      "Moves the recorded garden segment from 7:30 to 7:10.",
+      "Schedules the 7:30 slot for a live interview with Maya if she reaches the studio by 7:25 and the recorded harbour master interview otherwise.",
+      "Makes clear that the news must start at 8 pm in either scenario."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "language": "es",
+    "workload": "writing",
+    "request": "Para la tienda en línea de nuestra cooperativa necesito una descripción en español del bolso Vela. Confeccionamos el cuerpo con lonas de anuncios recuperadas y las asas con algodón nuevo. El dibujo cambia según el recorte de lona, así que la foto solo sirve de ejemplo. Dentro lleva un bolsillo con cremallera para las llaves. Cuenta estos detalles con un tono cercano, sin atribuirle otras cualidades al bolso. Entrega solo un párrafo de 45 a 70 palabras, ambos extremos incluidos.",
+    "lo": 45,
+    "hi": 70,
+    "rubric": [
+      "Provides only one friendly Spanish product paragraph for the Vela bag without adding unsupported product claims.",
+      "Identifies reclaimed advertising banners as the material for the body and new cotton as the material for the handles.",
+      "Explains that the design varies with the piece of banner used and that the photo is illustrative.",
+      "Describes the interior zippered pocket for keys."
+    ]
+  },
+  {
+    "id": "writing-06",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Je dois présenter au conseil de quartier le bilan de l’ouverture expérimentale de la médiathèque le dimanche matin. Sur quatre dimanches, on a compté 240 entrées au total. Une même personne a pu venir plusieurs fois. Parmi les 36 personnes qui ont répondu au questionnaire, 28 souhaitent que ce créneau soit maintenu. Résume les résultats en distinguant bien les entrées des visiteurs uniques et sans généraliser l’avis des répondants à tout le quartier. Termine en proposant de prolonger l’essai de quatre dimanches, sans laisser entendre que c’est décidé. Donne-moi uniquement le texte à lire en français, en 70 à 95 mots, bornes incluses.",
+    "lo": 70,
+    "hi": 95,
+    "rubric": [
+      "Provides only French remarks for the neighbourhood council about the library’s Sunday morning trial.",
+      "Reports 240 entries across four Sundays and clarifies that repeat visits may be included.",
+      "Reports support for keeping the time slot from 28 of the 36 survey respondents without extending that result to the whole neighbourhood.",
+      "Ends by proposing four more trial Sundays and leaves the decision open."
+    ]
+  }
+]
