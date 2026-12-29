@@ -161,6 +161,7 @@ export function guideFiles() {
     urls.push(site + directory);
     files.set(directory + 'index.html', render(task));
   }
+  urls.push(site + 'benchmarks/', site + 'languages/models.html');
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(url => '  <url><loc>' + url + '</loc></url>\n').join('') + '</urlset>\n');
