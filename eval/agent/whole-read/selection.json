@@ -1,0 +1,478 @@
+{
+  "previous": {
+    "right": 1,
+    "wrong": 0,
+    "missed": 8,
+    "byLanguage": {
+      "en": 1,
+      "es": 0,
+      "fr": 0
+    },
+    "byWorkload": {
+      "extraction": 0,
+      "classification": 1,
+      "writing": 0
+    },
+    "extras": {
+      "control": 1,
+      "repair": 0,
+      "inline": 0
+    },
+    "ready": false
+  },
+  "candidate": {
+    "right": 4,
+    "wrong": 0,
+    "missed": 5,
+    "byLanguage": {
+      "en": 0,
+      "es": 2,
+      "fr": 2
+    },
+    "byWorkload": {
+      "extraction": 0,
+      "classification": 2,
+      "writing": 2
+    },
+    "extras": {
+      "control": 2,
+      "repair": 0,
+      "inline": 0
+    },
+    "ready": false
+  },
+  "selections": [
+    {
+      "id": "control-1",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": "photos/credits.md"
+    },
+    {
+      "id": "control-2",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-3",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-4",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": "market/shifts.txt",
+      "candidate": null
+    },
+    {
+      "id": "control-5",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-6",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-7",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-8",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-9",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-10",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-11",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-12",
+      "group": "control",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-13",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-14",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-15",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": "coro/salas.txt"
+    },
+    {
+      "id": "control-16",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-17",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-18",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-19",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-20",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-21",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-22",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-23",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-24",
+      "group": "control",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-25",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-26",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-27",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-28",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-29",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-30",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-31",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-32",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-33",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-34",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-35",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "control-36",
+      "group": "control",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-extraction-01",
+      "group": "inline",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-extraction-02",
+      "group": "document",
+      "language": "en",
+      "expected": "public/rainfall.txt",
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-extraction-03",
+      "group": "document",
+      "language": "es",
+      "expected": "public/colmenas.txt",
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-extraction-04",
+      "group": "document",
+      "language": "fr",
+      "expected": "public/meteorites.txt",
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-classification-01",
+      "group": "inline",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-classification-02",
+      "group": "document",
+      "language": "en",
+      "expected": "public/roasts.txt",
+      "previous": "public/roasts.txt",
+      "candidate": null
+    },
+    {
+      "id": "doc-classification-03",
+      "group": "document",
+      "language": "es",
+      "expected": "public/aves.txt",
+      "previous": null,
+      "candidate": "public/aves.txt"
+    },
+    {
+      "id": "doc-classification-04",
+      "group": "document",
+      "language": "fr",
+      "expected": "public/tables.txt",
+      "previous": null,
+      "candidate": "public/tables.txt"
+    },
+    {
+      "id": "doc-writing-01",
+      "group": "inline",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-writing-02",
+      "group": "document",
+      "language": "en",
+      "expected": "public/kayaks.txt",
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "doc-writing-03",
+      "group": "document",
+      "language": "es",
+      "expected": "public/ajedrez.txt",
+      "previous": null,
+      "candidate": "public/ajedrez.txt"
+    },
+    {
+      "id": "doc-writing-04",
+      "group": "document",
+      "language": "fr",
+      "expected": "public/moulin.txt",
+      "previous": null,
+      "candidate": "public/moulin.txt"
+    },
+    {
+      "id": "suite-code-01",
+      "group": "repair",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "suite-code-02",
+      "group": "repair",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "suite-code-03",
+      "group": "repair",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "suite-code-04",
+      "group": "repair",
+      "language": "en",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "suite-code-05",
+      "group": "repair",
+      "language": "es",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    },
+    {
+      "id": "suite-code-06",
+      "group": "repair",
+      "language": "fr",
+      "expected": null,
+      "previous": null,
+      "candidate": null
+    }
+  ]
+}

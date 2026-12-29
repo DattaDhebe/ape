@@ -1,0 +1,775 @@
+[
+  {
+    "id": "code-01",
+    "language": "en",
+    "workload": "code",
+    "request": "Our quiz scoreboard gives tied teams different ranks and rearranges the scores. Can you fix this JavaScript? The array x holds integer scores in team order. Return an array of ranks in that same order. A team's rank is one plus the number of teams with strictly higher scores. For example, if two teams tie for first, the next team ranks third. Negative scores are valid. Don't modify x. Reply with only the complete corrected function solve(x), without Markdown or commentary.\n\nfunction solve(x) {\n  return x.sort((a, b) => b - a).map((score, i) => i + 1);\n}",
+    "reference": "function solve(x) {\n  return x.map(score => 1 + x.filter(other => other > score).length);\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          12
+        ],
+        "expected": [
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          7,
+          12,
+          7
+        ],
+        "expected": [
+          2,
+          1,
+          2
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          15,
+          15,
+          4
+        ],
+        "expected": [
+          1,
+          1,
+          3
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          5,
+          8,
+          2,
+          7
+        ],
+        "expected": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          -3,
+          -2,
+          0,
+          -3
+        ],
+        "expected": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          1,
+          1,
+          1
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          6,
+          2,
+          6,
+          4,
+          10,
+          2,
+          10
+        ],
+        "expected": [
+          3,
+          6,
+          3,
+          5,
+          1,
+          6,
+          1
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-02",
+    "language": "es",
+    "workload": "code",
+    "request": "La guía del telar mezcla tramos del mismo color que están separados por otro color. ¿Puedes corregir esta función de JavaScript? x es una lista de nombres de colores en el orden de los hilos. Devuelve una lista de pares [color, cantidad], uno por cada tramo de hilos consecutivos del mismo color. Respeta el orden de los tramos y compara los nombres exactamente, incluidas las mayúsculas. Si no hay hilos, devuelve una lista vacía. No modifiques la entrada. Responde solo con la función solve(x) completa y corregida, sin Markdown ni explicaciones.\n\nfunction solve(x) {\n  const colores = new Map();\n  for (const color of x) colores.set(color, (colores.get(color) || 0) + 1);\n  return [...colores];\n}",
+    "reference": "function solve(x) {\n  const tramos = [];\n  for (const color of x) {\n    const ultimo = tramos.at(-1);\n    if (ultimo && ultimo[0] === color) ultimo[1]++;\n    else tramos.push([color, 1]);\n  }\n  return tramos;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "ocre"
+        ],
+        "expected": [
+          [
+            "ocre",
+            1
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "rosa",
+          "rosa",
+          "rosa"
+        ],
+        "expected": [
+          [
+            "rosa",
+            3
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "azul",
+          "rojo",
+          "azul"
+        ],
+        "expected": [
+          [
+            "azul",
+            1
+          ],
+          [
+            "rojo",
+            1
+          ],
+          [
+            "azul",
+            1
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "uva",
+          "uva",
+          "miel",
+          "miel",
+          "uva"
+        ],
+        "expected": [
+          [
+            "uva",
+            2
+          ],
+          [
+            "miel",
+            2
+          ],
+          [
+            "uva",
+            1
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Lima",
+          "lima",
+          "Lima"
+        ],
+        "expected": [
+          [
+            "Lima",
+            1
+          ],
+          [
+            "lima",
+            1
+          ],
+          [
+            "Lima",
+            1
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "añil",
+          "añil",
+          "té",
+          "añil",
+          "añil",
+          "té"
+        ],
+        "expected": [
+          [
+            "añil",
+            2
+          ],
+          [
+            "té",
+            1
+          ],
+          [
+            "añil",
+            2
+          ],
+          [
+            "té",
+            1
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "gris perla",
+          "blanco",
+          "blanco",
+          "gris perla"
+        ],
+        "expected": [
+          [
+            "gris perla",
+            1
+          ],
+          [
+            "blanco",
+            2
+          ],
+          [
+            "gris perla",
+            1
+          ]
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-03",
+    "language": "fr",
+    "workload": "code",
+    "request": "Le suivi de notre station de vélos indique parfois que tout va bien alors qu’une opération était impossible. Peux-tu réparer ce code JavaScript ? La station a x.places emplacements et contient au départ x.velos vélos, entre zéro et x.places inclus. Le tableau x.mouvements donne les variations successives du nombre de vélos, positives pour les retours et négatives pour les départs. Renvoie l’indice à partir de zéro du premier mouvement qui ferait sortir le nombre de vélos de ces limites. Renvoie -1 si tous les mouvements sont possibles. Tout est en nombres entiers. Ne change pas les données fournies. Réponds uniquement avec la fonction solve(x) complète et corrigée, sans Markdown ni explication.\n\nfunction solve(x) {\n  return x.mouvements.findIndex(n => x.velos + n < 0 || x.velos + n > x.places);\n}",
+    "reference": "function solve(x) {\n  let total = x.velos;\n  for (let i = 0; i < x.mouvements.length; i++) {\n    total += x.mouvements[i];\n    if (total < 0 || total > x.places) return i;\n  }\n  return -1;\n}",
+    "tests": [
+      {
+        "input": {
+          "places": 5,
+          "velos": 2,
+          "mouvements": []
+        },
+        "expected": -1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 4,
+          "velos": 0,
+          "mouvements": [
+            -1
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 10,
+          "velos": 10,
+          "mouvements": [
+            1,
+            -1
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 4,
+          "velos": 2,
+          "mouvements": [
+            2,
+            -4,
+            2
+          ]
+        },
+        "expected": -1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 5,
+          "velos": 1,
+          "mouvements": [
+            2,
+            2,
+            1,
+            -3
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 7,
+          "velos": 6,
+          "mouvements": [
+            -3,
+            -3,
+            -1,
+            2
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 9,
+          "velos": 5,
+          "mouvements": [
+            0,
+            3,
+            -5,
+            6,
+            0,
+            -9
+          ]
+        },
+        "expected": -1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "places": 3,
+          "velos": 0,
+          "mouvements": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-04",
+    "language": "en",
+    "workload": "code",
+    "request": "The bookshop's three-for-two discount depends on the order in which we scan the books. Please fix this JavaScript. The input x is an array of nonnegative integer book prices in cents. Arrange the prices from highest to lowest, split them into consecutive groups of three and make the cheapest book in each full group free. Charge full price for any leftover books. Return the total number of cents the customer pays. Keep all copies of repeated prices and leave the original array untouched. Give me only the complete corrected function solve(x), no Markdown or explanation.\n\nfunction solve(x) {\n  return x.reduce((sum, price, i) => sum + (i % 3 === 2 ? 0 : price), 0);\n}",
+    "reference": "function solve(x) {\n  const prices = [...x].sort((a, b) => b - a);\n  return prices.reduce((sum, price, i) => sum + (i % 3 === 2 ? 0 : price), 0);\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          605
+        ],
+        "expected": 605,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          98,
+          72
+        ],
+        "expected": 170,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          50,
+          300,
+          120
+        ],
+        "expected": 420,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          210,
+          210,
+          210,
+          210
+        ],
+        "expected": 630,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          100,
+          200,
+          1000,
+          80,
+          110,
+          650
+        ],
+        "expected": 1860,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0,
+          5,
+          10,
+          5,
+          15
+        ],
+        "expected": 30,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          11,
+          12,
+          17,
+          20,
+          2,
+          7,
+          50,
+          8
+        ],
+        "expected": 102,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-05",
+    "language": "es",
+    "workload": "code",
+    "request": "En nuestra aplicación de lectura, la racha más larga incluye días sueltos. Corrige la función de JavaScript que te paso. El campo x.minutos es una lista cronológica con los minutos leídos cada día. Los valores son enteros no negativos o null si falta el registro. Un día cuenta si tiene registro y se ha leído al menos el objetivo diario x.meta, un entero no negativo. Un día sin registro rompe la racha, incluso si la meta es cero. Devuelve la longitud de la mayor racha de días consecutivos que cumplen la meta, o 0 si no hay ninguno. Mantén intacta la entrada. Devuélveme únicamente la función solve(x) completa y corregida, sin Markdown ni comentarios.\n\nfunction solve(x) {\n  return x.minutos.filter(n => n >= x.meta).length;\n}",
+    "reference": "function solve(x) {\n  let mejor = 0;\n  let actual = 0;\n  for (const n of x.minutos) {\n    actual = n !== null && n >= x.meta ? actual + 1 : 0;\n    mejor = Math.max(mejor, actual);\n  }\n  return mejor;\n}",
+    "tests": [
+      {
+        "input": {
+          "meta": 10,
+          "minutos": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 2,
+          "minutos": [
+            3,
+            3,
+            1,
+            3
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 20,
+          "minutos": [
+            19,
+            null,
+            0,
+            8
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 10,
+          "minutos": [
+            10,
+            10,
+            11
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 0,
+          "minutos": [
+            null,
+            0,
+            3,
+            null,
+            0
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 0,
+          "minutos": [
+            null,
+            null
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 5,
+          "minutos": [
+            5,
+            0,
+            7,
+            8,
+            8,
+            1,
+            6,
+            6
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "meta": 12,
+          "minutos": [
+            13,
+            14,
+            null,
+            10,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-06",
+    "language": "fr",
+    "workload": "code",
+    "request": "L’aperçu des mosaïques tourne mon dessin dans le mauvais sens. Peux-tu corriger la fonction JavaScript ci-dessous ? Le tableau x représente les lignes de la mosaïque de haut en bas, chaque ligne contenant les numéros de couleur de gauche à droite. Renvoie un nouveau tableau de lignes après une rotation de 90 degrés dans le sens des aiguilles d’une montre. La grille peut être rectangulaire. Toutes les lignes ont la même longueur, au moins une case. Pour un tableau vide, renvoie un tableau vide. Ne modifie ni x ni ses lignes. Donne-moi seulement la fonction solve(x) complète et corrigée, sans Markdown ni explication.\n\nfunction solve(x) {\n  if (!x.length) return [];\n  return x[0].map((_, i) => x.map(ligne => ligne[i])).reverse();\n}",
+    "reference": "function solve(x) {\n  if (!x.length) return [];\n  return x[0].map((_, i) => x.map(ligne => ligne[i]).reverse());\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          [
+            5
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            7,
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            7
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "expected": [
+          [
+            5,
+            2,
+            3
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4,
+            2
+          ],
+          [
+            1,
+            7,
+            0
+          ]
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            7,
+            4,
+            1
+          ],
+          [
+            8,
+            5,
+            2
+          ],
+          [
+            9,
+            6,
+            3
+          ]
+        ],
+        "preserveInput": true
+      }
+    ]
+  }
+]

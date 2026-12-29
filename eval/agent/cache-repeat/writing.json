@@ -1,0 +1,86 @@
+[
+  {
+    "id": "writing-01",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a short invitation in English for volunteers mapping night sky brightness around the world. Ask them to count the stars they can see inside the square on our sky chart. Have them submit their count with the name of the nearest town. Mention that a count of zero is useful too. Give me only the invitation, 35 to 50 words inclusive.",
+    "lo": 35,
+    "hi": 50,
+    "rubric": [
+      "Gives only an English invitation for volunteers mapping night sky brightness.",
+      "Asks volunteers to count visible stars inside the square on the project sky chart.",
+      "Requests the nearest town’s name alongside the submitted count.",
+      "Makes clear that zero is also a useful count."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "language": "es",
+    "workload": "writing",
+    "request": "Una persona quiere aportar fotos de un arrecife a nuestro atlas de corales y nos pregunta cómo hacerlo. Contéstale en español, de tú. Pídele una imagen por colonia de coral y que indique el mes de la toma. Aclárale que el equipo de biología se ocupa de identificar la especie. Devuélveme solo la respuesta, de 40 a 60 palabras, ambos límites incluidos.",
+    "lo": 40,
+    "hi": 60,
+    "rubric": [
+      "Provides only a Spanish reply to the contributor using informal singular address.",
+      "Requests one image per coral colony.",
+      "Asks for the month when the photograph was taken.",
+      "Explains that the biology team will identify the species."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Notre association prépare un glossaire sonore des métiers du textile. Rédige en français un appel à contributions pour les artisans en les vouvoyant. Invite chacun à enregistrer un mot de son métier dans sa langue habituelle, puis à employer ce mot dans une phrase. Précise que les enregistrements seront diffusés à la radio locale. Donne uniquement l’appel, en 50 à 70 mots, limites comprises.",
+    "lo": 50,
+    "hi": 70,
+    "rubric": [
+      "Provides only a French call for contributions to the textile trades audio glossary, addressing craftspeople using vous.",
+      "Invites each craftsperson to record one trade term in their usual language.",
+      "Requests a sentence using that same term.",
+      "Says the recordings will be broadcast on local radio."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "language": "en",
+    "workload": "writing",
+    "request": "I need an English update for the community groups testing our tactile maps. Explain that the new raised dots mark water fountains. Ask each group to try the revised map on a familiar route. End by asking them to send us a voice message describing any symbol that was difficult to distinguish by touch, even if they reached their destination. Give me just the update, 60 to 85 words inclusive.",
+    "lo": 60,
+    "hi": 85,
+    "rubric": [
+      "Returns only an English update for the community groups testing tactile maps.",
+      "Explains that the new raised dots indicate water fountains.",
+      "Asks each group to test the revised map on a familiar route.",
+      "Ends with a request for a voice message about hard-to-distinguish tactile symbols even on a successful trip."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "language": "es",
+    "workload": "writing",
+    "request": "Estamos preparando una guía para quienes transcriben cartas antiguas de una colección internacional. Escribe un párrafo en español sobre cómo tratar los nombres de lugares. Hay que conservar la grafía de la carta, aunque el nombre haya cambiado. Si no se distingue una letra, se escribe un signo de interrogación en su lugar. El nombre moderno se añade solo en las notas. Quiero únicamente el párrafo, de 45 a 70 palabras, ambos extremos incluidos.",
+    "lo": 45,
+    "hi": 70,
+    "rubric": [
+      "Supplies only a Spanish paragraph guiding volunteers who transcribe place names in old letters.",
+      "Instructs readers to retain the spelling in the letter even if the name has changed.",
+      "Specifies replacing each unreadable letter with a question mark.",
+      "Restricts the modern place name to the notes."
+    ]
+  },
+  {
+    "id": "writing-06",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Pour une rencontre entre villes partenaires, prépare en français une brève présentation de notre projet de cartographie du bruit. Nos capteurs mesurent le niveau sonore sans enregistrer les conversations. La carte publique affiche une moyenne par quartier pour chaque heure. Termine en invitant les autres villes à proposer un quartier pour la prochaine phase d’essai. J’ai besoin uniquement du texte à prononcer, entre 70 et 95 mots, bornes incluses.",
+    "lo": 70,
+    "hi": 95,
+    "rubric": [
+      "Supplies only French spoken remarks for partner cities about the noise mapping project.",
+      "Explains that the sensors measure sound levels without recording conversations.",
+      "Describes the public map as displaying an hourly average for each neighbourhood.",
+      "Concludes by inviting the other cities to propose a neighbourhood for the next trial phase."
+    ]
+  }
+]

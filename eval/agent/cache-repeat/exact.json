@@ -1,0 +1,115 @@
+[
+  {
+    "id": "extraction-01",
+    "language": "en",
+    "workload": "extraction",
+    "request": "I need a license count for workspace 0042. It had 24 editors and 6 viewers on Monday. On Tuesday two of its editors switched to viewer access and one new person joined as an editor. The three pending editor invitations are still unclaimed. Only active editors use a paid seat. The renewal notice had the wrong workspace on it. Automatic renewal is on for 0024 and off for 0042.\n\nPlease give me just the current record for 0042 as a plain JSON object. Include exactly workspace as a four-character string, paid and viewers as integer counts of active users in those groups, and auto_renew as a boolean. Leave out Markdown.",
+    "expected": {
+      "workspace": "0042",
+      "paid": 23,
+      "viewers": 8,
+      "auto_renew": false
+    }
+  },
+  {
+    "id": "extraction-02",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Estoy pasando al registro del laboratorio el informe de calibración de la balanza 0017. Con una pesa de 500 g marcó 501,2 g antes del ajuste y 499,8 g después. La hoja impresa dice que el ajuste se hizo el 3 de marzo de 2027. El técnico aclara que esa es la fecha de impresión y que ajustó la balanza el 2 de marzo de 2027.\n\nNecesito un único objeto JSON sin formato Markdown ni explicaciones. Pon solo cuatro campos. Usa cadenas para equipo (número de la balanza con sus cuatro cifras) y fecha (día del ajuste en formato AAAA-MM-DD), un número para lectura (gramos que marcó tras el ajuste) y un entero para referencia (peso nominal en gramos).",
+    "expected": {
+      "equipo": "0017",
+      "fecha": "2027-03-02",
+      "lectura": 499.8,
+      "referencia": 500
+    }
+  },
+  {
+    "id": "extraction-03",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Le centre d’assistance a modifié ses horaires du vendredi. Au téléphone, la permanence prévue de 8 h à 18 h commencera à 8 h 30 et se terminera à 17 h. Les appels seront interrompus de 12 h à 13 h. La messagerie instantanée restera accessible en continu de 8 h à 18 h.\n\nPour le téléphone le vendredi, renvoie uniquement du JSON brut sous la forme d’un objet à quatre clés. Donne ouverture et fermeture sous forme de chaînes au format HH:MM sur 24 heures. Dans minutes, indique par un entier la durée totale de prise des appels hors pause. Dans continu, indique par un booléen si on peut téléphoner sans interruption entre l’ouverture et la fermeture.",
+    "expected": {
+      "ouverture": "08:30",
+      "fermeture": "17:00",
+      "minutes": 450,
+      "continu": false
+    }
+  },
+  {
+    "id": "extraction-04",
+    "language": "en",
+    "workload": "extraction",
+    "request": "Can you reconcile the overnight import? Run 0081 processed batches B7, B2, B9 and B1 in that order. Only B7 and B9 failed on the first try. A retry of B7 worked. B9 failed again and is awaiting review. A second failure alert for B9 describes that same retry. B4 belongs to run 0082.\n\nFor 0081 send back one raw JSON object and nothing else, with exactly these keys. Keep run as a string with leading zeros. Use failed_first for an array of distinct batch IDs that initially failed, in processing order, and pending for an array of IDs still unresolved. Both arrays hold strings. Use an integer for completed, counting each successful batch once even if it needed another try.",
+    "expected": {
+      "run": "0081",
+      "failed_first": ["B7", "B9"],
+      "pending": ["B9"],
+      "completed": 3
+    }
+  },
+  {
+    "id": "extraction-05",
+    "language": "es",
+    "workload": "extraction",
+    "request": "Para cerrar el turno necesito el estado de las taquillas de la consigna. Empezamos con las taquillas 18, 4, 27 y 9 fuera de servicio. Se repararon la 18 y la 9, aunque la 9 volvió a fallar antes del cierre. Llegó otro aviso de la 4 por la misma avería. La única avería nueva fue la de la 12. El personal propuso revisar las pendientes el lunes, pero todavía no hay fecha confirmada.\n\nContesta solo con un objeto JSON en texto plano que tenga estas tres claves. En pendientes pon los números de las taquillas que siguen averiadas, como lista de enteros sin repetir y en orden ascendente. En total pon la cantidad de taquillas pendientes como entero. En revision pon la fecha confirmada como cadena AAAA-MM-DD o null si no está confirmada.",
+    "expected": {
+      "pendientes": [4, 9, 12, 27],
+      "total": 4,
+      "revision": null
+    }
+  },
+  {
+    "id": "extraction-06",
+    "language": "fr",
+    "workload": "extraction",
+    "request": "Je complète la fiche du copieur de l’agence 003. Le devis propose le modèle PX-9 avec impression couleur et un bac de 500 feuilles. Le bon d’installation signé précise que l’agence 003 a finalement reçu un PX-7 monochrome avec deux bacs de 250 feuilles et un bac de 100 feuilles. Le PX-9 a été installé à l’agence 030.\n\nPour le matériel installé à l’agence 003, fournis un objet JSON sans balise ni explication. Limite-toi aux champs agence (chaîne de trois chiffres), modele (référence exacte sous forme de chaîne), couleur (booléen indiquant si l’appareil imprime en couleur) et capacite (nombre entier de feuilles que les bacs peuvent contenir ensemble).",
+    "expected": {
+      "agence": "003",
+      "modele": "PX-7",
+      "couleur": false,
+      "capacite": 600
+    }
+  },
+  {
+    "id": "classification-01",
+    "language": "en",
+    "workload": "classification",
+    "request": "How should I route this dashboard ticket? We use PIPELINE if a transaction is missing from the nightly export, DISPLAY if the export contains it but the dashboard still hides it after a refresh, and RESOLVED if refreshing brings it back. A row in the export counts only when both the account and transaction IDs match.\n\nThe customer on account 053 is looking for transaction 481. The export contains transaction 481 on account 035 and transaction 418 on account 053. Those are the only rows. The customer refreshed twice and still can't see 481. Reply with the single uppercase queue name and nothing else.",
+    "expected": "PIPELINE"
+  },
+  {
+    "id": "classification-02",
+    "language": "es",
+    "workload": "classification",
+    "request": "Tenemos que clasificar una solicitud de cambio de tarifa de internet. Usamos INMEDIATO si el cliente pide que el cambio se haga hoy y CICLO si lo quiere al empezar el próximo periodo. Cuando falta una fecha clara, usamos CONSULTAR. Cuenta la última indicación del titular del contrato. Los comentarios de los demás usuarios de la línea no la sustituyen.\n\nEl titular pidió cambiar hoy y luego escribió que prefiere esperar al inicio del próximo periodo. Un compañero de piso acaba de insistir en hacerlo hoy. ¿Qué código le corresponde a la solicitud? Escribe únicamente el código exacto en mayúsculas.",
+    "expected": "CICLO"
+  },
+  {
+    "id": "classification-03",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Quel statut attribuer à ce relevé de consommation électrique ? Un relevé transmis à distance reçoit le statut AUTO. Une valeur saisie sur place reçoit le statut MANUEL. Si les deux existent pour le même compteur et le même jour, on retient la dernière valeur validée. On utilise ATTENTE si aucune valeur n’a été validée.\n\nPour le compteur du hall mardi, la mesure à distance de 8 h a été validée à 9 h. La saisie sur place de 10 h a été validée à 11 h. Une nouvelle mesure à distance reçue à 14 h attend encore sa validation. Réponds par le seul nom du statut en lettres capitales.",
+    "expected": "MANUEL"
+  },
+  {
+    "id": "classification-04",
+    "language": "en",
+    "workload": "classification",
+    "request": "I'm reviewing an engineering change for our mobile app. We mark a change BREAKING when existing clients must change the requests they send. Adding an optional request field that leaves old requests valid gets ADDITIVE. Use DOCS for edits confined to documentation. If the patch changes both code and documentation, classify the code change.\n\nThe first draft made a new timezone field mandatory. The merged patch accepts requests without it and keeps the old behavior when it's absent. The team also updated the examples. Give me exactly one of our three labels in plain text, with no explanation.",
+    "expected": "ADDITIVE"
+  },
+  {
+    "id": "classification-05",
+    "language": "es",
+    "workload": "classification",
+    "request": "¿Qué etiqueta pongo al parte de humedad del invernadero? Se aplica SECO si la media de las mediciones válidas es inferior al 40 %, NORMAL si está entre el 40 % y el 60 % incluidos y HUMEDO si supera el 60 %. Las lecturas en modo de prueba se descartan antes de calcular la media.\n\nEl sensor del sector dos registró un 36 %, un 30 % y un 44 %. El técnico confirma que solo la lectura intermedia se tomó en modo de prueba. Devuelve la etiqueta del sector dos tal y como aparece en las reglas, sin texto adicional.",
+    "expected": "NORMAL"
+  },
+  {
+    "id": "classification-06",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Aide-moi à orienter la demande de ce commerçant qui veut changer le nom affiché sur sa boutique en ligne. Le service NOM traite les changements de nom seuls. Le service VISUEL traite les modifications de logo, même si le nom change aussi. Le service TRANSFERT prend toujours le relais si la boutique change de propriétaire.\n\nLe commerçant avait demandé un nouveau logo et un nouveau nom. Il confirme qu’il garde finalement son logo actuel, maintient sa demande de changement de nom et reste propriétaire de la boutique. Indique uniquement le nom du service compétent en majuscules.",
+    "expected": "NOM"
+  }
+]
