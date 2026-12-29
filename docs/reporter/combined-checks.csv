@@ -1,0 +1,73 @@
+agent,arm,round,project,language,requiresBefore,status,outcome,working,before,after,first,eventual,calls,fresh,reads,writes,output,tokens,tests,automatic,hiddenFailures,reportsSeen,estimated,full,knownEstimated,knownFull
+codex,baseline,1,01,en,true,complete,Failed independent tests,false,true,false,false,false,7,7631,37599,0,1482,46712,2,0,0,2,0.0173189,0.0511580,0.0173189,0.0511580
+codex,baseline,1,02,fr,false,complete,Verified,true,false,true,true,true,5,642,27997,0,657,29296,1,0,0,1,0.0060697,0.0312670,0.0060697,0.0312670
+codex,baseline,1,03,es,true,complete,Missing starting failure,true,false,true,false,false,6,792,34070,0,822,35684,1,0,0,1,0.0074870,0.0381500,0.0074870,0.0381500
+codex,baseline,1,04,en,false,complete,Verified,true,false,true,true,true,5,581,27784,0,673,29038,1,0,0,1,0.0060514,0.0310570,0.0060514,0.0310570
+codex,baseline,1,05,fr,true,complete,Verified,true,true,true,true,true,6,1328,36694,0,935,38957,2,0,0,2,0.0087374,0.0417620,0.0087374,0.0417620
+codex,baseline,1,06,es,false,complete,Verified,true,false,true,true,true,6,760,34078,0,763,35601,1,0,0,1,0.0072198,0.0378900,0.0072198,0.0378900
+codex,save,1,01,en,true,complete,Verified,true,true,true,true,true,5,6303,22989,0,752,30044,2,1,0,2,0.0116099,0.0323000,0.0116099,0.0323000
+codex,save,1,02,fr,false,complete,Verified,true,false,true,true,true,4,493,21972,0,564,23029,1,1,0,1,0.0049462,0.0247210,0.0049462,0.0247210
+codex,save,1,03,es,true,complete,Missing starting failure,true,false,true,false,false,5,647,27856,0,702,29205,1,1,0,1,0.0062406,0.0313110,0.0062406,0.0313110
+codex,save,1,04,en,false,exit,Incomplete session,false,false,false,false,false,3,225,16121,0,2177,18523,0,0,0,0,0.0105451,0.0250540,0.0105451,0.0250540
+codex,save,1,05,fr,true,complete,Verified,true,true,true,true,true,5,1192,29547,0,698,31437,2,1,0,2,0.0069387,0.0335310,0.0069387,0.0335310
+codex,save,1,06,es,false,complete,Verified,true,false,true,true,true,8,2671,51696,0,2563,56930,5,3,2,3,0.0180926,0.0646190,0.0180926,0.0646190
+codex,both,1,01,en,true,complete,Verified,true,true,true,true,true,4,5653,16632,0,586,22871,2,2,0,2,0.0096602,0.0246290,0.0096602,0.0246290
+codex,both,1,02,fr,false,complete,Verified,true,true,true,true,true,4,511,21960,0,535,23006,2,2,0,2,0.0048470,0.0246110,0.0048470,0.0246110
+codex,both,1,03,es,true,complete,Failed independent tests,false,true,false,false,false,5,733,27983,0,734,29450,2,2,1,1,0.0064673,0.0316520,0.0064673,0.0316520
+codex,both,1,04,en,false,complete,Failed independent tests,false,false,false,false,false,5,489,28142,0,890,29521,1,1,1,0,0.0068632,0.0321910,0.0068632,0.0321910
+codex,both,1,05,fr,true,complete,Verified,true,true,true,true,true,5,1192,29608,0,774,31574,2,1,0,2,0.0072488,0.0338960,0.0072488,0.0338960
+codex,both,1,06,es,false,limit,Incomplete session,false,true,false,false,false,8,2339,50105,0,2369,54813,7,6,5,2,0.0168255,0.0619200,0.0168255,0.0619200
+claude,both,1,01,en,true,complete,Verified,true,true,true,true,true,4,2432,6883,0,667,9982,2,2,0,2,0.0057883,0.0119830,0.0057883,0.0119830
+claude,both,1,02,fr,false,complete,Verified,true,true,true,true,true,4,2452,6968,0,576,9996,2,2,0,2,0.0054528,0.0117240,0.0054528,0.0117240
+claude,both,1,03,es,true,complete,Verified,true,true,true,true,true,5,2664,9911,0,779,13354,2,2,0,2,0.0067711,0.0156910,0.0067711,0.0156910
+claude,both,1,04,en,false,complete,Verified,true,false,true,true,true,4,2325,6786,0,579,9690,1,1,0,1,0.0053196,0.0114270,0.0053196,0.0114270
+claude,both,1,05,fr,true,complete,Missing starting failure,true,false,true,false,false,7,4009,19166,0,1369,24544,4,2,1,3,0.0114016,0.0286510,0.0114016,0.0286510
+claude,both,1,06,es,false,complete,Verified,true,true,true,true,true,4,2672,6962,0,829,10463,2,2,0,2,0.0066842,0.0129500,0.0066842,0.0129500
+claude,save,1,01,en,true,complete,Missing starting failure,true,false,true,false,false,4,2351,6846,0,626,9823,1,1,0,1,0.0055396,0.0117010,0.0055396,0.0117010
+claude,save,1,02,fr,false,complete,Verified,true,false,true,true,true,4,2439,6953,0,532,9924,1,1,0,1,0.0052623,0.0115200,0.0052623,0.0115200
+claude,save,1,03,es,true,complete,Missing starting failure,true,false,true,false,false,4,2535,7045,0,639,10219,1,1,0,1,0.0057955,0.0121360,0.0057955,0.0121360
+claude,save,1,04,en,false,complete,Verified,true,false,true,true,true,4,2325,6786,0,579,9690,1,1,0,1,0.0053196,0.0114270,0.0053196,0.0114270
+claude,save,1,05,fr,true,complete,Missing starting failure,true,false,true,false,false,7,4009,19166,0,1369,24544,4,2,1,3,0.0114016,0.0286510,0.0114016,0.0286510
+claude,save,1,06,es,false,complete,Failed independent tests,false,false,false,false,false,7,3473,17602,0,2207,23282,4,3,3,1,0.0140612,0.0299030,0.0140612,0.0299030
+claude,baseline,1,01,en,true,complete,Missing starting failure,true,false,true,false,false,5,2484,9589,0,739,12812,1,0,0,1,0.0063989,0.0150290,0.0063989,0.0150290
+claude,baseline,1,02,fr,false,complete,Verified,true,false,true,true,true,5,2572,9632,0,640,12844,1,0,0,1,0.0060952,0.0147640,0.0060952,0.0147640
+claude,baseline,1,03,es,true,complete,Missing starting failure,true,false,true,false,false,5,2668,9819,0,721,13208,1,0,0,1,0.0065339,0.0153710,0.0065339,0.0153710
+claude,baseline,1,04,en,false,complete,Verified,true,false,true,true,true,5,2458,9323,0,546,12327,1,0,0,1,0.0055743,0.0139650,0.0055743,0.0139650
+claude,baseline,1,05,fr,true,complete,Missing starting failure,true,false,true,false,false,8,4142,23794,0,1388,29324,3,0,0,3,0.0120734,0.0334880,0.0120734,0.0334880
+claude,baseline,1,06,es,false,complete,Failed independent tests,false,false,false,false,false,7,3473,17602,0,2207,23282,1,0,0,1,0.0140612,0.0299030,0.0140612,0.0299030
+claude,baseline,2,06,es,false,complete,Verified,true,false,true,true,true,5,2618,9638,0,713,12969,1,0,0,1,0.0064338,0.0151080,0.0064338,0.0151080
+claude,baseline,2,05,fr,true,complete,Missing starting failure,true,false,true,false,false,8,4142,23794,0,1388,29324,3,0,0,3,0.0120734,0.0334880,0.0120734,0.0334880
+claude,baseline,2,04,en,false,complete,Verified,true,false,true,true,true,5,2458,9323,0,546,12327,1,0,0,1,0.0055743,0.0139650,0.0055743,0.0139650
+claude,baseline,2,03,es,true,complete,Missing starting failure,true,false,true,false,false,5,2668,9819,0,721,13208,1,0,0,1,0.0065339,0.0153710,0.0065339,0.0153710
+claude,baseline,2,02,fr,false,complete,Verified,true,false,true,true,true,5,2572,9632,0,640,12844,1,0,0,1,0.0060952,0.0147640,0.0060952,0.0147640
+claude,baseline,2,01,en,true,complete,Verified,true,true,true,true,true,6,3207,13334,0,837,17378,2,0,0,2,0.0078884,0.0198890,0.0078884,0.0198890
+claude,save,2,06,es,false,complete,Verified,true,false,true,true,true,4,2485,6919,0,661,10065,1,1,0,1,0.0058209,0.0120480,0.0058209,0.0120480
+claude,save,2,05,fr,true,complete,Missing starting failure,true,false,true,false,false,7,4009,19166,0,1369,24544,4,2,1,3,0.0114016,0.0286510,0.0114016,0.0286510
+claude,save,2,04,en,false,complete,Verified,true,false,true,true,true,4,2325,6786,0,579,9690,1,1,0,1,0.0053196,0.0114270,0.0053196,0.0114270
+claude,save,2,03,es,true,complete,Missing starting failure,true,false,true,false,false,4,2535,7045,0,639,10219,1,1,0,1,0.0057955,0.0121360,0.0057955,0.0121360
+claude,save,2,02,fr,false,complete,Verified,true,false,true,true,true,4,2439,6953,0,532,9924,1,1,0,1,0.0052623,0.0115200,0.0052623,0.0115200
+claude,save,2,01,en,true,complete,Verified,true,true,true,true,true,5,3074,9944,0,774,13792,2,1,0,2,0.0071644,0.0161140,0.0071644,0.0161140
+claude,both,2,06,es,false,complete,Failed independent tests,false,true,false,false,false,8,4066,21901,0,2710,28677,6,5,4,2,0.0170961,0.0368070,0.0170961,0.0368070
+claude,both,2,05,fr,true,complete,Missing starting failure,true,false,true,false,false,7,4009,19166,0,1369,24544,4,2,1,3,0.0114016,0.0286510,0.0114016,0.0286510
+claude,both,2,04,en,false,complete,Verified,true,false,true,true,true,4,2325,6786,0,579,9690,1,1,0,1,0.0053196,0.0114270,0.0053196,0.0114270
+claude,both,2,03,es,true,complete,Verified,true,true,true,true,true,5,2664,9911,0,779,13354,2,2,0,2,0.0067711,0.0156910,0.0067711,0.0156910
+claude,both,2,02,fr,false,complete,Verified,true,true,true,true,true,4,2452,6968,0,576,9996,2,2,0,2,0.0054528,0.0117240,0.0054528,0.0117240
+claude,both,2,01,en,true,complete,Verified,true,true,true,true,true,5,3018,10248,0,1003,14269,3,2,0,3,0.0080548,0.0172780,0.0080548,0.0172780
+codex,both,2,06,es,false,limit,Incomplete session,false,true,false,false,false,8,7523,44565,0,2367,54455,7,6,5,2,0.0214475,0.0615560,0.0214475,0.0615560
+codex,both,2,05,fr,true,complete,Verified,true,true,true,true,true,5,1183,29561,0,734,31478,2,1,0,2,0.0070751,0.0336800,0.0070751,0.0336800
+codex,both,2,04,en,false,complete,Failed independent tests,false,true,false,false,false,4,454,21952,0,770,23176,2,2,1,1,0.0057292,0.0254860,0.0057292,0.0254860
+codex,both,2,03,es,true,complete,Verified,true,true,true,true,true,5,641,28061,0,811,29513,2,2,0,2,0.0066911,0.0319460,0.0066911,0.0319460
+codex,both,2,02,fr,false,complete,Verified,true,true,true,true,true,4,506,21960,0,537,23003,2,2,0,2,0.0048500,0.0246140,0.0048500,0.0246140
+codex,both,2,01,en,true,complete,Verified,true,true,true,true,true,4,401,21907,0,595,22903,2,2,0,2,0.0049717,0.0246880,0.0049717,0.0246880
+codex,save,2,06,es,false,complete,Verified,true,false,true,true,true,4,5769,16636,0,602,23007,1,1,0,1,0.0098406,0.0248130,0.0098406,0.0248130
+codex,save,2,05,fr,true,complete,Verified,true,true,true,true,true,5,1183,29561,0,770,31514,2,1,0,2,0.0072191,0.0338240,0.0072191,0.0338240
+codex,save,2,04,en,false,complete,Verified,true,false,true,true,true,4,445,21790,0,599,22834,1,1,0,1,0.0050200,0.0246310,0.0050200,0.0246310
+codex,save,2,03,es,true,complete,Missing starting failure,true,false,true,false,false,5,647,27856,0,700,29203,1,1,0,1,0.0062326,0.0313030,0.0062326,0.0313030
+codex,save,2,02,fr,false,complete,Verified,true,false,true,true,true,4,493,21903,0,465,22861,1,1,0,1,0.0045433,0.0242560,0.0045433,0.0242560
+codex,save,2,01,en,true,complete,Verified,true,true,true,true,true,5,1051,28193,0,678,29922,2,1,0,2,0.0065823,0.0319560,0.0065823,0.0319560
+codex,baseline,2,06,es,false,complete,Verified,true,false,true,true,true,5,5917,22633,0,637,29187,1,0,0,1,0.0107283,0.0310980,0.0107283,0.0310980
+codex,baseline,2,05,fr,true,complete,Verified,true,true,true,true,true,6,1347,36398,0,877,38622,2,0,0,2,0.0084948,0.0412530,0.0084948,0.0412530
+codex,baseline,2,04,en,false,complete,Failed independent tests,false,false,false,false,false,5,1595,28088,0,1399,31082,1,0,0,1,0.0099998,0.0352790,0.0099998,0.0352790
+codex,baseline,2,03,es,true,complete,Missing starting failure,true,false,false,false,false,6,711,33691,0,770,35172,0,0,0,0,0.0071601,0.0374820,0.0071601,0.0374820
+codex,baseline,2,02,fr,false,complete,Verified,true,false,true,true,true,5,640,27953,0,625,29218,1,0,0,1,0.0059353,0.0310930,0.0059353,0.0310930
+codex,baseline,2,01,en,true,complete,Missing final pass,true,true,false,false,false,5,1040,28228,0,773,30041,1,0,0,1,0.0069548,0.0323600,0.0069548,0.0323600

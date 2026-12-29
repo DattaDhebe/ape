@@ -1,5 +1,32 @@
 # Can a passing test result on save reduce the cost of a verified repair?
 
+[Compare the 72 sessions](https://dattadhebe.github.io/ape/reporter/combined-checks.html) · [Results by round and language](results.md) · [Attempt CSV](../../../docs/reporter/combined-checks.csv) · [Anonymized usage and grades](evidence.json)
+
+**Both agents made fewer calls with automatic checks. Neither consistently saved 30% per verified repair.** In 72 native sessions on local Qwen3 4B Instruct, the meter recorded all 373 calls. We counted one early exit and two sessions that reached the call limit as failures.
+
+| Client and setup | Verified / 12 | Working / 12 | Model calls | Total tokens | Estimated USD per verified repair | Savings at 10% read price | At full price |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Codex manual | 7 | 10 | 67 | 408,610 | $0.0145939 | — | — |
+| Codex on save | 9 | 11 | 57 | 348,509 | $0.0108679 | 25.53% | 32.40% |
+| Codex read + save | 7 | 7 | 61 | 375,763 | $0.0146681 | −0.51% | 6.59% |
+| Claude Code manual | 6 | 11 | 69 | 201,847 | $0.0158893 | — | — |
+| Claude Code on save | 6 | 11 | 58 | 165,716 | $0.0146907 | 7.54% | 16.11% |
+| Claude Code read + save | 9 | 11 | 61 | 178,559 | $0.0106126 | 33.21% | 39.32% |
+
+The dollar column uses discounted reads. Each comparison starts from the same client's manual runs. A negative saving means higher cost.
+
+**Why fewer tokens could cost more.** The [opening call costs](results.md#where-spending-changed) matched across setups in each round. During the first Codex round, save reports reduced follow-up calls from 29 to 24 but output grew from 5,012 to 7,136 tokens. With discounted input, that extra output more than offset the reduction in cache reads. At full input price, the same round saved 8.54% per verified repair.
+
+### Which repairs changed?
+
+**Codex** with reports on save gained three verified deliveries and lost one. Estimated cost per success rose 10.38% in round one and fell 51.98% in round two. Both gains on tasks requiring a starting failure came from project 01. Without that project the total changed from seven verified repairs to seven and unit cost rose 2.23%. Adding reports on read lost three verified repairs that required only a final test.
+
+**Claude Code** with reports on save kept exactly the same verified repairs and working files. It used 11 fewer model calls but ran five additional local suites. With both reports, verified repairs increased from six to nine across the two rounds. The agent saw the required starting failure on four attempts instead of one. The number of working files stayed at 11. Cost per success fell 67.35% in round one and rose 21.29% in round two. Project 06 gained a verified repair in round one and lost it in round two.
+
+For the three projects that explicitly required checking a failure before editing, Codex with reports on save improved from 2 to 4 verified repairs out of 6. It saved 60.09% at the discounted read rate. That small subgroup needs new projects for replication. Among the other three projects it stayed at 5 of 6 with one changed pass in each direction and cost 15.18% more. The first result cannot justify applying the rule to every repair.
+
+## Experiment
+
 [Protocol frozen before inference](https://github.com/DattaDhebe/ape/blob/e788f1cbc663370ed5b9751869e7780331660a6b/eval/agent/combined-checks/plan.json) · [First three projects](set-a.json) · [Next three projects](set-b.json) · [Optional host callback](../../../profiles/passing-save.mjs)
 
 The [earlier suggestion trial](../patch-search/README.md) found working repairs that missed a requested test result. [Automatic feedback on every save](../readback/README.md) also changed how agents handled unsuccessful edits. This experiment asks whether the agent can skip a separate test request after a successful edit while keeping the same response after an unsuccessful one.
@@ -37,11 +64,13 @@ Divide total spend, including failures, by verified repairs. Zero successes leav
 
 ## Reproduce
 
-Use a checkout with Node 24. The offline audit runs only the synthetic fixtures. It checks the pinned sources, initial failures and all reference repairs. The unit tests cover the host callback, receipt timing, matching, prices and missing charges.
+Use a checkout with Node 24. The offline audit runs only the synthetic fixtures. It checks the pinned sources, initial failures and all reference repairs. The verifier checks the anonymized records, receipt chronology and prices. Regrading generated code requires the original local records.
 
 ```sh
 node eval/agent/combined-checks/run.mjs audit
-node --test test/passing-save.test.mjs test/combined-checks.test.mjs
+node eval/agent/combined-checks/report.mjs verify
+node scripts/export-combined-checks.mjs
+node --test test/passing-save.test.mjs test/combined-checks*.test.mjs
 ```
 
 To replicate, use the exact versions and local model digest in [plan.json](plan.json). Put the pinned Codex binary on PATH, set `APE_CLAUDE_BIN` to the local Claude Code executable and point `OLLAMA_MODELS` at the existing model store. Inspect the [isolated project client](client.mjs) and [tool server](tools.mjs) first. Only use disposable projects and the supplied synthetic cases.
@@ -53,7 +82,7 @@ node eval/agent/combined-checks/run.mjs collect
 
 The mock checks use scripted replies in both native clients on a separate project. Collection repeats that check, then starts local inference. Allow several hours. Each block has a private, append-only record under `.agent-local/trials`. The collector refuses to overwrite existing records. Resume only after a complete group of three setups. Never publish raw answers, generated code or local logs.
 
-After collection, run `node eval/agent/combined-checks/report.mjs record` in a separate clean checkout containing your private trial records. This grades the saved repairs, verifies the schedule and writes only the allowed counts, outcomes and tool metadata to `evidence.json` with its digest. Use `verify` for a public offline check or `replay` to regrade the original local records. Preserve the original files if an audit fails.
+For a new replication, use the [pre-results checkout](https://github.com/DattaDhebe/ape/tree/ba2b584568418a8b65f219d565dc8ed8dcbfdb02) for collection and recording. Run `node eval/agent/combined-checks/report.mjs record` after collection. This grades saved repairs, verifies the schedule and writes only allowed counts, outcomes and tool metadata to `evidence.json` with its digest. It refuses to replace existing results. Use `replay` to regrade with the original private records.
 
 ## Using the optional callback
 

@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[Test results on save](agent/combined-checks/README.md) compares 72 native repair sessions and 373 local model calls. Both clients made fewer calls. Neither setup consistently reduced estimated cost per verified repair by 30% while preserving every matched pass. [Inspect the individual repairs](https://dattadhebe.github.io/ape/reporter/combined-checks.html).
+
 [Play the measurements](https://dattadhebe.github.io/ape/benchmarks/?play=1) · [Five direct model checks](global/MODELS.md) · [Grade a new model with the same public cases](global/PORTABLE.md)
 
 A shorter draft can omit a rule, increase output length or cost more to produce than it saves. Compare complete answers on identical inputs and count the setup work.

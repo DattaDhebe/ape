@@ -6,7 +6,7 @@
 
 ## Can the agent see the tests without another call?
 
-The [three-way repair trial](combined-checks/README.md) compares manual tests, passing reports on save and a starting failure on the first full read. It separates working code from verified delivery and requires a matching test result in a subsequent model input. Ordinary project setup keeps automatic tests off.
+In the [72-session trial](combined-checks/README.md), reporting passes on save reduced model calls from 67 to 57 in Codex and 69 to 58 in Claude Code. Estimated cost per verified repair fell 25.53% and 7.54% respectively with discounted cache reads. Including the starting failure on read helped Claude Code overall but lost a previously passing fix in round two. [Explore the matched results](https://dattadhebe.github.io/ape/reporter/combined-checks.html). Ordinary project setup keeps automatic tests off.
 
 ## Test a possible repair before the first edit
 

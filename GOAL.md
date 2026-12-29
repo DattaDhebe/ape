@@ -10,9 +10,15 @@ Make this work across human languages, writing systems and programming languages
 
 ## Current status
 
-**The overall goal remains open as of 29 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
+**The overall goal remains open as of 30 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
+
+### Do automatic tests reduce repeated calls?
+
+Across [72 repair sessions](eval/agent/combined-checks/README.md), both agents used fewer tokens with reports on save. Codex verified 7 → 9 of 12 repairs and Claude Code stayed at 6 of 12. Estimated cost per verified repair fell 25.53% and 7.54% respectively with discounted cache reads. Codex lost a previously verified fix. Its gains on requests requiring an initial failure came from one project repeated twice.
+
+Adding a starting failure report on read took Claude Code to 9 of 12 and reduced pooled cost per success by 33.21%. It also lost a working repair in round two, when cost per success rose 21.29%. Codex fell from ten working repairs to seven. Both options remain experimental. [Compare all setups and rounds](https://dattadhebe.github.io/ape/reporter/combined-checks.html).
 
 ### Which models benefited from shorter prompts?
 
@@ -107,7 +113,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Prioritize reducing unnecessary tool turns and failed repairs in real project sessions. Check whether the agent actually receives the test result. Report cold starts and later calls separately and check cost per verified success at both prices.
+1. Replicate passing reports on save in new projects with different bug patterns. Separate tasks requiring an initial failure from final-only checks. Test whether the host can reliably identify those requirements from ordinary requests before selecting either option. Keep manual behavior on ambiguous tasks.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

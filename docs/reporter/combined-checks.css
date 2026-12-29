@@ -1,0 +1,48 @@
+#status{margin:22px 0 12px}
+.panel{font-variant-numeric:tabular-nums}
+.filters{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.2fr;gap:15px;margin-top:20px}
+select{width:100%}
+.measure{padding:10px 0}
+.measure+.measure{border-top:1px solid var(--line)}
+.measure p{font-size:14px;margin-top:4px}
+.measure .bar{gap:4px;font-size:14px}
+.measure .bar:first-child{font-size:17px}
+.measure progress{height:12px;margin:6px 0}
+.save progress{--fill:var(--purple)}
+.both progress{--fill:#08776d}
+.lower{color:#086555}
+.higher{color:#a63717}
+.detail{margin-top:22px}
+table{table-layout:fixed;font-size:14px}
+th:first-child{width:36%}
+td,th{vertical-align:top;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:10px}
+summary{color:var(--purple);font-weight:600;cursor:pointer;font-size:15px;padding:14px 0}
+summary+p{margin:0 0 12px}
+.attempt{display:grid;grid-template-columns:1fr 1.7fr 2.5fr;font-size:14px;gap:6px;padding:6px 0}
+.attempt span:nth-child(3){text-align:right}
+.attempt small{grid-column:1/-1;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .measure progress{animation:grow .55s ease-out backwards;transform-origin:left}
+  .save progress{animation-delay:.12s}
+  .both progress{animation-delay:.24s}
+}
+@media(max-width:700px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .attempt{grid-template-columns:1fr 1.4fr}
+  .attempt span:nth-child(3){grid-column:1/-1;text-align:left;color:var(--muted)}
+  th:first-child{width:30%}
+  th,td{padding:8px 2px;font-size:13px}
+}
+@media(max-width:470px){
+  .filters{grid-template-columns:1fr}
+  .measure .bar{font-size:13px}
+  .measure .bar:first-child{font-size:16px}
+  .detail table,.detail thead,.detail tbody{display:block}
+  .detail tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail th:first-child{grid-column:1/-1;width:auto;font-weight:600}
+  .detail thead th:first-child{display:none}
+  .detail td,.detail thead th{text-align:left;padding:4px 0}
+}
+@media(pointer:coarse){select{font-size:16px;min-height:44px}}

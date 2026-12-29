@@ -142,6 +142,12 @@ The first study started cold once per 24 requests. The replication started cold 
 
 [**Compare studies, workloads and prices →**](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat) · [Per-round results](eval/agent/cache-repeat/results.md) · [Download 288 attempts](docs/languages/cache-repeat.csv) · [Method](eval/agent/cache-repeat/README.md)
 
+### Can test results on save reduce agent costs?
+
+In [72 local repair sessions](eval/agent/combined-checks/README.md), returning a passing test result on save cut Codex calls from 67 to 57 and Claude Code calls from 69 to 58. Verified fixes went from 7 to 9 of 12 for Codex and stayed at 6 of 12 for Claude Code. Estimated cost per verified fix fell **25.53%** and **7.54%** respectively with discounted cache reads. Codex lost one earlier pass. Both experimental options stay off by default.
+
+[Compare all three setups, including regressions →](https://dattadhebe.github.io/ape/reporter/combined-checks.html)
+
 ### Do shorter prompts save money across models?
 
 <a href="https://dattadhebe.github.io/ape/benchmarks/?play=1#models">
