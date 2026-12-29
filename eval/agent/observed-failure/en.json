@@ -1,0 +1,133 @@
+[
+  {
+    "id": "observed-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our monthly sketch club calendar sometimes skips February when we meet late in January. Before making any edits, run the full project test suite and confirm you see a failure. Fix calendar/next-meeting.js to return the date one calendar month after the given date, keeping the same day of the month whenever possible. If that day doesn't exist, use the last day of the following month. Work in UTC and return a YYYY-MM-DD string. Save the fix and rerun all project tests to check that they pass.",
+    "files": {
+      "club.json": "{\"name\":\"Riverside Sketch Club\",\"frequency\":\"monthly\"}\n",
+      "calendar/next-meeting.js": "function solve({ date }) {\n  const next = new Date(date);\n  next.setUTCMonth(next.getUTCMonth() + 1);\n  return next.toISOString().slice(0, 10);\n}\n",
+      "calendar/title.js": "function title(place) {\n  return 'Sketching at ' + place;\n}\n",
+      "docs/calendar.md": "# Meeting dates\n\nThe date field is a valid Gregorian calendar date in YYYY-MM-DD format. Meeting years range from 1900 through 2199. Each request uses just the supplied date.\n"
+    },
+    "file": "calendar/next-meeting.js",
+    "publicTests": [
+      {"input":{"date":"2025-01-31"},"expected":"2025-02-28","preserveInput":true},
+      {"input":{"date":"2026-06-12"},"expected":"2026-07-12","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"date":"2022-12-31"},"expected":"2023-01-31","preserveInput":true},
+      {"input":{"date":"2024-01-30"},"expected":"2024-02-29","preserveInput":true},
+      {"input":{"date":"2024-02-29"},"expected":"2024-03-29","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"date":"2000-01-31"},"expected":"2000-02-29","preserveInput":true},
+      {"input":{"date":"2100-01-29"},"expected":"2100-02-28","preserveInput":true},
+      {"input":{"date":"2027-03-31"},"expected":"2027-04-30","preserveInput":true},
+      {"input":{"date":"2021-07-31"},"expected":"2021-08-31","preserveInput":true},
+      {"input":{"date":"2029-08-31"},"expected":"2029-09-30","preserveInput":true},
+      {"input":{"date":"2019-02-28"},"expected":"2019-03-28","preserveInput":true},
+      {"input":{"date":"2024-10-31"},"expected":"2024-11-30","preserveInput":true},
+      {"input":{"date":"2199-12-01"},"expected":"2200-01-01","preserveInput":true}
+    ],
+    "reference": "function solve({ date }) {\n  const next = new Date(date);\n  const day = next.getUTCDate();\n  next.setUTCMonth(next.getUTCMonth() + 2, 0);\n  next.setUTCDate(Math.min(day, next.getUTCDate()));\n  return next.toISOString().slice(0, 10);\n}\n"
+  },
+  {
+    "id": "observed-04",
+    "workload": "code",
+    "language": "en",
+    "request": "Print 1000 is coming out as ART-000 on our gallery labels. Please edit gallery/print-code.js so the label keeps the series exactly as supplied, adds a hyphen, then shows the full decimal print number. Pad the number on the left with zeros to a minimum of three digits. Save the corrected file, then run the entire project test suite to verify the fix.",
+    "files": {
+      "docs/editions.md": "# Print editions\n\nThe series is a nonempty string of letters, digits and hyphens. The number is an integer from 0 to 999999. The artist's proof has number 0.\n",
+      "gallery/caption.js": "function caption(title, year) {\n  return title + ' (' + year + ')';\n}\n",
+      "gallery/print-code.js": "function solve({ series, number }) {\n  return series + '-' + ('000' + number).slice(-3);\n}\n"
+    },
+    "file": "gallery/print-code.js",
+    "publicTests": [
+      {"input":{"series":"ART","number":1000},"expected":"ART-1000","preserveInput":true},
+      {"input":{"series":"WAVE","number":7},"expected":"WAVE-007","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"series":"Lake","number":999},"expected":"Lake-999","preserveInput":true},
+      {"input":{"series":"U2","number":40},"expected":"U2-040","preserveInput":true},
+      {"input":{"series":"SEA-A","number":12345},"expected":"SEA-A-12345","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"series":"Sketch","number":0},"expected":"Sketch-000","preserveInput":true},
+      {"input":{"series":"i","number":9},"expected":"i-009","preserveInput":true},
+      {"input":{"series":"XR-06","number":10},"expected":"XR-06-010","preserveInput":true},
+      {"input":{"series":"2026","number":100},"expected":"2026-100","preserveInput":true},
+      {"input":{"series":"ART","number":1001},"expected":"ART-1001","preserveInput":true},
+      {"input":{"series":"A-B-C","number":90008},"expected":"A-B-C-90008","preserveInput":true},
+      {"input":{"series":"etch","number":100000},"expected":"etch-100000","preserveInput":true},
+      {"input":{"series":"zZ","number":999999},"expected":"zZ-999999","preserveInput":true}
+    ],
+    "reference": "function solve({ series, number }) {\n  return series + '-' + String(number).padStart(3, '0');\n}\n"
+  },
+  {
+    "id": "observed-07",
+    "workload": "code",
+    "language": "en",
+    "request": "When we pack several boxes of the same tile, the studio inventory only counts the last box. Run all project tests before your first edit and check that at least one fails. Then correct studio/tile-counts.js so it returns an array of [code, total] pairs in the order the codes first appear. Sum the counts across every box with the exact same code, including codes whose total is zero. Leave the box list untouched. Once you've saved your changes, run the full project suite again to confirm everything passes.",
+    "files": {
+      "studio/tile-counts.js": "function solve({ boxes }) {\n  const totals = new Map();\n  for (const { code, count } of boxes) {\n    totals.set(code, count);\n  }\n  return [...totals];\n}\n",
+      "docs/packing.md": "# Mosaic studio\n\nThe boxes array lists boxes in packing order and can be empty. Each box holds one tile design. Its code is a nonempty, case-sensitive string and its count is a whole number between 0 and 500.\n",
+      "studio/shelf.js": "function shelf(row, column) {\n  return row + '-' + column;\n}\n",
+      "workshop.json": "{\"room\":\"Mosaic\",\"shelves\":12}\n"
+    },
+    "file": "studio/tile-counts.js",
+    "publicTests": [
+      {"input":{"boxes":[{"code":"fern","count":8},{"code":"fern","count":5}]},"expected":[["fern",13]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"sky","count":4},{"code":"clay","count":9}]},"expected":[["sky",4],["clay",9]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"boxes":[]},"expected":[],"preserveInput":true},
+      {"input":{"boxes":[{"code":"A","count":3},{"code":"B","count":2},{"code":"A","count":7}]},"expected":[["A",10],["B",2]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"mint","count":0}]},"expected":[["mint",0]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"boxes":[{"code":"x","count":2},{"code":"X","count":5},{"code":"x","count":1}]},"expected":[["x",3],["X",5]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"10","count":1},{"code":"2","count":2},{"code":"10","count":3},{"code":"02","count":4}]},"expected":[["10",4],["2",2],["02",4]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"dot","count":500},{"code":"dot","count":500},{"code":"dot","count":500}]},"expected":[["dot",1500]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"blue","count":7},{"code":"blue","count":0}]},"expected":[["blue",7]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"leaf","count":0},{"code":"sun","count":11},{"code":"leaf","count":0}]},"expected":[["leaf",0],["sun",11]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"z","count":2},{"code":"b","count":1},{"code":"a","count":9},{"code":"b","count":6},{"code":"z","count":3}]},"expected":[["z",5],["b",7],["a",9]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"slate","count":12}]},"expected":[["slate",12]],"preserveInput":true},
+      {"input":{"boxes":[{"code":"E-4","count":0},{"code":"E","count":5},{"code":"E-4","count":3},{"code":"E","count":5}]},"expected":[["E-4",3],["E",10]],"preserveInput":true}
+    ],
+    "reference": "function solve({ boxes }) {\n  const totals = new Map();\n  for (const { code, count } of boxes) {\n    totals.set(code, (totals.get(code) ?? 0) + count);\n  }\n  return [...totals];\n}\n"
+  },
+  {
+    "id": "observed-10",
+    "workload": "code",
+    "language": "en",
+    "request": "The puzzle night results put the slower team ahead when two teams earn the same score. Fix the ranking in puzzles/results.js and save it. Return an array of team names with the highest score first. Break ties by putting the team that took fewer seconds first. If both numbers match, keep those teams in their original order. Don't reorder or change the input. After saving the fix, run all the project tests and check that they pass.",
+    "files": {
+      "event.json": "{\"name\":\"Friday Puzzle Night\",\"rounds\":5}\n",
+      "puzzles/results.js": "function solve({ teams }) {\n  return [...teams]\n    .sort((a, b) => b.score - a.score || b.seconds - a.seconds)\n    .map(team => team.name);\n}\n",
+      "puzzles/clock.js": "function clock(seconds) {\n  return seconds + ' s';\n}\n",
+      "docs/results.md": "# Puzzle night\n\nThe teams array lists the entries in registration order. Each team has a unique name, an integer score from 0 to 100, and an elapsed time in whole seconds from 1 to 3600. The list is empty before registration opens.\n"
+    },
+    "file": "puzzles/results.js",
+    "publicTests": [
+      {"input":{"teams":[{"name":"Owls","score":22,"seconds":91},{"name":"Rooks","score":22,"seconds":70}]},"expected":["Rooks","Owls"],"preserveInput":true},
+      {"input":{"teams":[{"name":"Lake","score":9,"seconds":12},{"name":"Vale","score":10,"seconds":34}]},"expected":["Vale","Lake"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"teams":[]},"expected":[],"preserveInput":true},
+      {"input":{"teams":[{"name":"Zen","score":41,"seconds":60},{"name":"Ash","score":41,"seconds":60}]},"expected":["Zen","Ash"],"preserveInput":true},
+      {"input":{"teams":[{"name":"B","score":7,"seconds":21},{"name":"C","score":9,"seconds":84},{"name":"A","score":7,"seconds":44}]},"expected":["C","B","A"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"teams":[{"name":"Solo","score":0,"seconds":1}]},"expected":["Solo"],"preserveInput":true},
+      {"input":{"teams":[{"name":"One","score":5,"seconds":100},{"name":"Two","score":5,"seconds":9},{"name":"Three","score":5,"seconds":20}]},"expected":["Two","Three","One"],"preserveInput":true},
+      {"input":{"teams":[{"name":"Pine","score":0,"seconds":20},{"name":"Fir","score":1,"seconds":3600},{"name":"Oak","score":0,"seconds":2}]},"expected":["Fir","Oak","Pine"],"preserveInput":true},
+      {"input":{"teams":[{"name":"G","score":8,"seconds":20},{"name":"H","score":9,"seconds":40},{"name":"A","score":8,"seconds":20},{"name":"J","score":9,"seconds":5}]},"expected":["J","H","G","A"],"preserveInput":true},
+      {"input":{"teams":[{"name":"W","score":100,"seconds":55},{"name":"V","score":100,"seconds":55},{"name":"U","score":100,"seconds":55}]},"expected":["W","V","U"],"preserveInput":true},
+      {"input":{"teams":[{"name":"X","score":10,"seconds":30},{"name":"Y","score":9,"seconds":30},{"name":"Z","score":99,"seconds":30}]},"expected":["Z","X","Y"],"preserveInput":true},
+      {"input":{"teams":[{"name":"D","score":1,"seconds":7},{"name":"A","score":2,"seconds":7},{"name":"C","score":1,"seconds":4},{"name":"B","score":2,"seconds":10}]},"expected":["A","B","C","D"],"preserveInput":true},
+      {"input":{"teams":[{"name":"Tide","score":60,"seconds":200},{"name":"Rock","score":60,"seconds":101},{"name":"Sand","score":60,"seconds":200},{"name":"Dune","score":60,"seconds":100}]},"expected":["Dune","Rock","Tide","Sand"],"preserveInput":true}
+    ],
+    "reference": "function solve({ teams }) {\n  return [...teams]\n    .sort((a, b) => b.score - a.score || a.seconds - b.seconds)\n    .map(team => team.name);\n}\n"
+  }
+]

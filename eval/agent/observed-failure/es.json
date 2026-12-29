@@ -1,0 +1,133 @@
+[
+  {
+    "id": "observed-03",
+    "workload": "code",
+    "language": "es",
+    "request": "En el vivero usamos bandejas rectangulares y el informe se salta las últimas columnas cuando hay más columnas que filas. Antes de tocar el código, ejecuta todas las pruebas del proyecto y comprueba que alguna falla. Corrige vivero/brotes.js para que devuelva una lista con el número de unos de cada columna, de izquierda a derecha. Incluye un cero por cada columna sin brotes y devuelve una lista vacía si no hay columnas. Deja la bandeja original intacta. Guarda los cambios y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "docs/siembra.md": "# Control de germinación\n\nCada fila de la bandeja es una lista de celdas. Todas las filas tienen la misma longitud. Un 1 indica que ha salido un brote y un 0 que aún no ha salido. Una bandeja nueva puede estar vacía o tener filas de longitud cero.\n",
+      "vivero/brotes.js": "function solve({ bandeja }) {\n  const totales = [];\n  for (let columna = 0; columna < bandeja.length; columna++) {\n    let brotes = 0;\n    for (const fila of bandeja) {\n      if (fila[columna] === 1) brotes++;\n    }\n    totales.push(brotes);\n  }\n  return totales;\n}\n",
+      "vivero/rotulo.js": "function rotulo(numero) {\n  return 'Bandeja ' + numero;\n}\n",
+      "lote.json": "{\"cultivo\":\"albahaca\",\"sector\":\"norte\"}\n"
+    },
+    "file": "vivero/brotes.js",
+    "publicTests": [
+      {"input":{"bandeja":[[1,0,1],[1,0,0]]},"expected":[2,0,1],"preserveInput":true},
+      {"input":{"bandeja":[[0,1],[1,1]]},"expected":[1,2],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"bandeja":[]},"expected":[],"preserveInput":true},
+      {"input":{"bandeja":[[1]]},"expected":[1],"preserveInput":true},
+      {"input":{"bandeja":[[0],[1],[1]]},"expected":[2],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"bandeja":[[1,0,0,1,0]]},"expected":[1,0,0,1,0],"preserveInput":true},
+      {"input":{"bandeja":[[0,1],[1,1],[0,1],[0,0]]},"expected":[1,3],"preserveInput":true},
+      {"input":{"bandeja":[[0,0,0,0],[0,0,0,0]]},"expected":[0,0,0,0],"preserveInput":true},
+      {"input":{"bandeja":[[],[]]},"expected":[],"preserveInput":true},
+      {"input":{"bandeja":[[1,0,1],[1,0,0],[1,0,1]]},"expected":[3,0,2],"preserveInput":true},
+      {"input":{"bandeja":[[0],[0]]},"expected":[0],"preserveInput":true},
+      {"input":{"bandeja":[[0]]},"expected":[0],"preserveInput":true},
+      {"input":{"bandeja":[[0,1,1,0],[1,1,0,0],[1,1,1,1]]},"expected":[2,3,2,1],"preserveInput":true}
+    ],
+    "reference": "function solve({ bandeja }) {\n  const totales = [];\n  const ancho = bandeja[0]?.length ?? 0;\n  for (let columna = 0; columna < ancho; columna++) {\n    let brotes = 0;\n    for (const fila of bandeja) {\n      if (fila[columna] === 1) brotes++;\n    }\n    totales.push(brotes);\n  }\n  return totales;\n}\n"
+  },
+  {
+    "id": "observed-06",
+    "workload": "code",
+    "language": "es",
+    "request": "El editor de pasatiempos parte «niño» en dos y se come las vocales con tilde. Arregla juegos/palabras.js para que extraiga del texto cada secuencia continua de letras Unicode de cualquier alfabeto. Cualquier carácter que no sea una letra separa palabras. Devuelve una lista en el orden de aparición, con la grafía original y todas las repeticiones, o una lista vacía si no hay letras. Conserva la entrada sin cambios. Una vez guardada la corrección, ejecuta todas las pruebas del proyecto para confirmar que pasan.",
+    "files": {
+      "juegos/pistas.js": "function pista(numero, texto) {\n  return numero + '. ' + texto;\n}\n",
+      "LEEME.md": "# Banco de palabras\n\nEl campo texto contiene una cadena en formato Unicode NFC. Para los pasatiempos usamos la categoría general L de Unicode para reconocer las letras. Los números, guiones y signos de puntuación sirven de separadores.\n",
+      "juegos/palabras.js": "function solve({ texto }) {\n  return texto.match(/[a-zA-Z]+/g) || [];\n}\n"
+    },
+    "file": "juegos/palabras.js",
+    "publicTests": [
+      {"input":{"texto":"Sol, luna y mar."},"expected":["Sol","luna","y","mar"],"preserveInput":true},
+      {"input":{"texto":"¡Qué niño más ágil!"},"expected":["Qué","niño","más","ágil"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"texto":"pingüino 42 café"},"expected":["pingüino","café"],"preserveInput":true},
+      {"input":{"texto":"   ... 123  "},"expected":[],"preserveInput":true},
+      {"input":{"texto":"casa-casa_CASA"},"expected":["casa","casa","CASA"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"texto":""},"expected":[],"preserveInput":true},
+      {"input":{"texto":"Luz2sombra\tLUZ\nluz"},"expected":["Luz","sombra","LUZ","luz"],"preserveInput":true},
+      {"input":{"texto":"Αθήνα, Москва y 東京"},"expected":["Αθήνα","Москва","y","東京"],"preserveInput":true},
+      {"input":{"texto":"¡Ñandú! ¿Ñandú?"},"expected":["Ñandú","Ñandú"],"preserveInput":true},
+      {"input":{"texto":"l'été en Côte-d'Or"},"expected":["l","été","en","Côte","d","Or"],"preserveInput":true},
+      {"input":{"texto":"🌊mar🌊río🌊"},"expected":["mar","río"],"preserveInput":true},
+      {"input":{"texto":"a𐐀b 𐐨"},"expected":["a𐐀b","𐐨"],"preserveInput":true},
+      {"input":{"texto":"你好世界！abcЖ字"},"expected":["你好世界","abcЖ字"],"preserveInput":true}
+    ],
+    "reference": "function solve({ texto }) {\n  return texto.match(/\\p{L}+/gu) || [];\n}\n"
+  },
+  {
+    "id": "observed-09",
+    "workload": "code",
+    "language": "es",
+    "request": "Si alguien devuelve tres libros juntos, el resumen de la biblioteca solo suma uno. Ejecuta primero toda la batería de pruebas del proyecto y verifica que al menos una falla antes de hacer ningún cambio. Modifica biblioteca/devueltos.js para que devuelva el total de libros recibidos sumando el campo ejemplares de cada devolución, incluso si se repite la fecha. El total debe ser cero cuando la lista esté vacía. Respeta los datos originales. Guarda el arreglo y después repite todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "biblioteca/devueltos.js": "function solve({ devoluciones }) {\n  return devoluciones.length;\n}\n",
+      "biblioteca/fecha.js": "function fechaCorta(fecha) {\n  return fecha.slice(5);\n}\n",
+      "docs/mostrador.md": "# Cierre del mostrador\n\nLa lista devoluciones incluye un registro por operación. Cada registro tiene una fecha en formato AAAA-MM-DD y un número entero positivo de ejemplares. Dos operaciones distintas pueden coincidir en ambos campos.\n",
+      "sede.json": "{\"nombre\":\"Alameda\",\"seccion\":\"novela\"}\n"
+    },
+    "file": "biblioteca/devueltos.js",
+    "publicTests": [
+      {"input":{"devoluciones":[{"fecha":"2025-03-07","ejemplares":3}]},"expected":3,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2025-03-08","ejemplares":1},{"fecha":"2025-03-09","ejemplares":1}]},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"devoluciones":[{"fecha":"2025-01-02","ejemplares":1}]},"expected":1,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2025-01-04","ejemplares":2},{"fecha":"2025-01-04","ejemplares":4}]},"expected":6,"preserveInput":true},
+      {"input":{"devoluciones":[]},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"devoluciones":[{"fecha":"2024-05-02","ejemplares":12}]},"expected":12,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2024-05-10","ejemplares":2},{"fecha":"2024-05-10","ejemplares":2}]},"expected":4,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2024-05-07","ejemplares":1},{"fecha":"2024-05-02","ejemplares":8},{"fecha":"2024-05-07","ejemplares":3}]},"expected":12,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2024-05-11","ejemplares":1},{"fecha":"2024-05-11","ejemplares":1},{"fecha":"2024-05-11","ejemplares":1}]},"expected":3,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2024-12-31","ejemplares":7},{"fecha":"2025-01-02","ejemplares":1}]},"expected":8,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2025-04-01","ejemplares":1},{"fecha":"2025-04-03","ejemplares":1},{"fecha":"2025-04-04","ejemplares":5}]},"expected":7,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2024-02-29","ejemplares":2},{"fecha":"2024-03-01","ejemplares":3},{"fecha":"2024-03-02","ejemplares":4},{"fecha":"2024-03-03","ejemplares":5}]},"expected":14,"preserveInput":true},
+      {"input":{"devoluciones":[{"fecha":"2025-10-12","ejemplares":11},{"fecha":"2025-10-13","ejemplares":16}]},"expected":27,"preserveInput":true}
+    ],
+    "reference": "function solve({ devoluciones }) {\n  return devoluciones.reduce((total, registro) => total + registro.ejemplares, 0);\n}\n"
+  },
+  {
+    "id": "observed-12",
+    "workload": "code",
+    "language": "es",
+    "request": "La carta de la cafetería muestra «Zumos» en vez de los sabores que hay dentro de esa sección. Corrige carta/productos.js para que devuelva solo los nombres de los productos, por muchos niveles de submenús que haya. Una entrada es un producto si le falta la lista opciones o si esa lista está vacía. Recorre cada sección completa antes de pasar a la siguiente, en el orden de la carta y sin quitar nombres repetidos. Devuelve una lista vacía si no hay entradas y deja el menú intacto. Guarda la versión corregida. Para verificar el resultado, ejecuta después todas las pruebas del proyecto y comprueba que pasan.",
+    "files": {
+      "local.json": "{\"nombre\":\"El Paseo\",\"idioma\":\"es\"}\n",
+      "docs/carta.md": "# Carta de la cafetería\n\nEl campo menu es una lista de entradas. Cada entrada tiene un nombre y puede tener una lista opciones con más entradas del mismo formato. Las secciones agrupan productos o subsecciones y no se pueden pedir por separado.\n",
+      "carta/productos.js": "function solve({ menu }) {\n  const nombres = [];\n  for (const entrada of menu) {\n    if (entrada.opciones?.length) {\n      for (const opcion of entrada.opciones) nombres.push(opcion.nombre);\n    } else {\n      nombres.push(entrada.nombre);\n    }\n  }\n  return nombres;\n}\n",
+      "carta/titulo.js": "function titulo(local) {\n  return 'Carta de ' + local;\n}\n"
+    },
+    "file": "carta/productos.js",
+    "publicTests": [
+      {"input":{"menu":[{"nombre":"Café"},{"nombre":"Pan","opciones":[]}]},"expected":["Café","Pan"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Bebidas","opciones":[{"nombre":"Zumos","opciones":[{"nombre":"Naranja"},{"nombre":"Piña"}]},{"nombre":"Agua"}]}]},"expected":["Naranja","Piña","Agua"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"menu":[{"nombre":"Postres","opciones":[{"nombre":"Helados","opciones":[{"nombre":"Limón"}]}]},{"nombre":"Flan"}]},"expected":["Limón","Flan"],"preserveInput":true},
+      {"input":{"menu":[]},"expected":[],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Bollería","opciones":[{"nombre":"Bollo"},{"nombre":"Palmera"}]}]},"expected":["Bollo","Palmera"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"menu":[{"nombre":"Té","opciones":[]}]},"expected":["Té"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Fruta","opciones":[{"nombre":"Pera","opciones":[]},{"nombre":"Uvas"}]},{"nombre":"Pera"}]},"expected":["Pera","Uvas","Pera"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Salados","opciones":[{"nombre":"Bocadillos","opciones":[{"nombre":"Calientes","opciones":[{"nombre":"Tortilla"},{"nombre":"Queso"}]}]}]}]},"expected":["Tortilla","Queso"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Leche"},{"nombre":"Dulces","opciones":[{"nombre":"Bizcocho"},{"nombre":"Tartas","opciones":[{"nombre":"Manzana"},{"nombre":"Fresa"}]},{"nombre":"Galleta"}]},{"nombre":"Cacao"}]},"expected":["Leche","Bizcocho","Manzana","Fresa","Galleta","Cacao"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Mañana","opciones":[{"nombre":"Fríos","opciones":[{"nombre":"Batido"}]}]},{"nombre":"Tarde","opciones":[{"nombre":"Fríos","opciones":[{"nombre":"Batido"}]}]}]},"expected":["Batido","Batido"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Agua"}]},"expected":["Agua"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Café","opciones":[{"nombre":"Café","opciones":[{"nombre":"Café","opciones":[]}]}]}]},"expected":["Café"],"preserveInput":true},
+      {"input":{"menu":[{"nombre":"Sopas","opciones":[{"nombre":"Frías","opciones":[{"nombre":"Gazpacho"}]},{"nombre":"Calientes","opciones":[{"nombre":"Caldo"},{"nombre":"Crema"}]}]}]},"expected":["Gazpacho","Caldo","Crema"],"preserveInput":true}
+    ],
+    "reference": "function solve({ menu }) {\n  const nombres = [];\n  function visitar(entradas) {\n    for (const entrada of entradas) {\n      if (entrada.opciones?.length) visitar(entrada.opciones);\n      else nombres.push(entrada.nombre);\n    }\n  }\n  visitar(menu);\n  return nombres;\n}\n"
+  }
+]

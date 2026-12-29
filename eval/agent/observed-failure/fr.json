@@ -1,0 +1,133 @@
+[
+  {
+    "id": "observed-02",
+    "workload": "code",
+    "language": "fr",
+    "request": "Dans le catalogue, la dernière page apparaît vide dès qu’elle contient moins de titres que les autres. Corrige catalogue/page.js pour que la fonction renvoie le tableau des titres de la page demandée, dans leur ordre d’origine, doublons compris. La première page porte le numéro 1 et le paramètre taille fixe le nombre maximal de titres par page. Au-delà de la dernière page ou si le catalogue est vide, renvoie un tableau vide. Laisse la liste initiale intacte. Enregistre la correction puis exécute tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "catalogue/page.js": "function solve({ titres, page, taille }) {\n  const pages = Math.floor(titres.length / taille);\n  if (page > pages) return [];\n  const debut = (page - 1) * taille;\n  return titres.slice(debut, debut + taille);\n}\n",
+      "catalogue/entete.js": "function entete(numero) {\n  return 'Page ' + numero;\n}\n",
+      "docs/catalogue.md": "# Catalogue de l’exposition\n\nLe tableau titres suit l’ordre des œuvres dans le parcours. Plusieurs œuvres peuvent porter le même titre. Les paramètres page et taille sont des entiers strictement positifs. La taille indique le nombre de titres par page complète.\n",
+      "exposition.json": "{\"salle\":\"Rotonde\",\"theme\":\"Littoral\"}\n"
+    },
+    "file": "catalogue/page.js",
+    "publicTests": [
+      {"input":{"titres":["Aube","Dune","Port","Phare","Jetée"],"page":3,"taille":2},"expected":["Jetée"],"preserveInput":true},
+      {"input":{"titres":["Bleu","Ocre","Rose","Gris"],"page":2,"taille":2},"expected":["Rose","Gris"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"titres":[],"page":1,"taille":6},"expected":[],"preserveInput":true},
+      {"input":{"titres":["Orage","Pluie"],"page":1,"taille":5},"expected":["Orage","Pluie"],"preserveInput":true},
+      {"input":{"titres":["Nuit","Jour","Soir"],"page":3,"taille":2},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"titres":["Midi"],"page":1,"taille":1},"expected":["Midi"],"preserveInput":true},
+      {"input":{"titres":["Est","Sud","Nord","Ouest","Lac"],"page":2,"taille":3},"expected":["Ouest","Lac"],"preserveInput":true},
+      {"input":{"titres":["Ciel","Ciel","Terre"],"page":1,"taille":2},"expected":["Ciel","Ciel"],"preserveInput":true},
+      {"input":{"titres":["Brume","Île","Île","Mer","Mer"],"page":2,"taille":4},"expected":["Mer"],"preserveInput":true},
+      {"input":{"titres":["Écume","Sel","Vent"],"page":4,"taille":1},"expected":[],"preserveInput":true},
+      {"input":{"titres":["Baie","Voile","Matin","Matin","Marée","Grève","Grève","Grève"],"page":3,"taille":3},"expected":["Grève","Grève"],"preserveInput":true},
+      {"input":{"titres":["Vert","Brun","Blanc","Noir","Jaune","Rouge"],"page":2,"taille":2},"expected":["Blanc","Noir"],"preserveInput":true},
+      {"input":{"titres":["Pont"],"page":1,"taille":12},"expected":["Pont"],"preserveInput":true}
+    ],
+    "reference": "function solve({ titres, page, taille }) {\n  const debut = (page - 1) * taille;\n  return titres.slice(debut, debut + taille);\n}\n"
+  },
+  {
+    "id": "observed-05",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le montage perd la fin d’un extrait quand un autre extrait est entièrement compris dans le premier. Avant toute modification, lance tous les tests du projet et vérifie qu’au moins un échoue. Corrige ensuite montage/extraits.js pour renvoyer les intervalles [début, fin] par ordre de début croissant. Fusionne les extraits qui se chevauchent, même en chaîne, en gardant toute la durée couverte. Si l’un se termine exactement au début du suivant, garde deux intervalles distincts. Ne modifie pas les données d’entrée. Une fois le correctif enregistré, relance tous les tests du projet et assure-toi qu’ils réussissent.",
+    "files": {
+      "docs/selection.md": "# Sélection des extraits\n\nChaque paire du tableau extraits indique deux positions en secondes entières dans la vidéo. Le début est inclus et la fin est exclue. Le début est toujours inférieur à la fin. Les extraits arrivent dans l’ordre de sélection, qui peut différer de l’ordre chronologique. La sélection peut être vide.\n",
+      "montage/extraits.js": "function solve({ extraits }) {\n  const resultat = [];\n  for (const [debut, fin] of [...extraits].sort((a, b) => a[0] - b[0])) {\n    const dernier = resultat.at(-1);\n    if (dernier && debut < dernier[1]) {\n      dernier[1] = fin;\n    } else {\n      resultat.push([debut, fin]);\n    }\n  }\n  return resultat;\n}\n",
+      "montage/duree.js": "function duree([debut, fin]) {\n  return fin - debut;\n}\n"
+    },
+    "file": "montage/extraits.js",
+    "publicTests": [
+      {"input":{"extraits":[[9,14],[3,11]]},"expected":[[3,14]],"preserveInput":true},
+      {"input":{"extraits":[[2,18],[6,10]]},"expected":[[2,18]],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"extraits":[[12,17],[0,15],[3,5]]},"expected":[[0,17]],"preserveInput":true},
+      {"input":{"extraits":[[11,16],[4,11]]},"expected":[[4,11],[11,16]],"preserveInput":true},
+      {"input":{"extraits":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"extraits":[[6,9]]},"expected":[[6,9]],"preserveInput":true},
+      {"input":{"extraits":[[1,8],[1,4],[8,12]]},"expected":[[1,8],[8,12]],"preserveInput":true},
+      {"input":{"extraits":[[23,25],[9,11],[2,20],[14,15],[3,5]]},"expected":[[2,20],[23,25]],"preserveInput":true},
+      {"input":{"extraits":[[10,15],[0,3],[2,7],[6,11]]},"expected":[[0,15]],"preserveInput":true},
+      {"input":{"extraits":[[4,7],[4,7],[7,9]]},"expected":[[4,7],[7,9]],"preserveInput":true},
+      {"input":{"extraits":[[8,20],[1,9],[12,16],[20,31],[26,28]]},"expected":[[1,20],[20,31]],"preserveInput":true},
+      {"input":{"extraits":[[50,90],[5,50],[12,20],[41,50]]},"expected":[[5,50],[50,90]],"preserveInput":true},
+      {"input":{"extraits":[[10,12],[6,8],[0,4],[2,6]]},"expected":[[0,6],[6,8],[10,12]],"preserveInput":true}
+    ],
+    "reference": "function solve({ extraits }) {\n  const resultat = [];\n  for (const [debut, fin] of [...extraits].sort((a, b) => a[0] - b[0])) {\n    const dernier = resultat.at(-1);\n    if (dernier && debut < dernier[1]) {\n      dernier[1] = Math.max(dernier[1], fin);\n    } else {\n      resultat.push([debut, fin]);\n    }\n  }\n  return resultat;\n}\n"
+  },
+  {
+    "id": "observed-08",
+    "workload": "code",
+    "language": "fr",
+    "request": "À l’import, « Arts\\|Sciences » se retrouve sur deux étiquettes. Peux-tu corriger carnet/etiquettes.js pour que la fonction renvoie le tableau des étiquettes dans l’ordre de la ligne ? Seules les barres verticales non échappées séparent les champs. Lis \\| comme une barre verticale littérale et \\\\ comme une seule barre oblique inverse. Conserve les autres barres obliques inverses, même en fin de ligne, ainsi que les espaces et les champs vides. Une ligne vide donne un tableau contenant une chaîne vide. Garde l’entrée intacte et enregistre le fichier corrigé. Lance ensuite tous les tests du projet pour confirmer que la correction fonctionne.",
+    "files": {
+      "carnet/compteur.js": "function compteur(etiquettes) {\n  return etiquettes.length;\n}\n",
+      "edition.json": "{\"collection\":\"Atelier\",\"langue\":\"fr\"}\n",
+      "docs/import.md": "# Étiquettes du carnet\n\nLe champ ligne est une chaîne de caractères sans saut de ligne. Une ligne correspond à une fiche. La place de chaque champ détermine la colonne où son contenu sera affiché.\n",
+      "carnet/etiquettes.js": "function solve({ ligne }) {\n  return ligne.split('|');\n}\n"
+    },
+    "file": "carnet/etiquettes.js",
+    "publicTests": [
+      {"input":{"ligne":"Arts\\|Sciences|Histoire"},"expected":["Arts|Sciences","Histoire"],"preserveInput":true},
+      {"input":{"ligne":"coton|| lin "},"expected":["coton",""," lin "],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"ligne":""},"expected":[""],"preserveInput":true},
+      {"input":{"ligne":"|rouge|"},"expected":["","rouge",""],"preserveInput":true},
+      {"input":{"ligne":"dos\\\\face|pli"},"expected":["dos\\face","pli"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"ligne":"\\|"},"expected":["|"],"preserveInput":true},
+      {"input":{"ligne":"a\\\\|b"},"expected":["a\\","b"],"preserveInput":true},
+      {"input":{"ligne":"a\\\\\\|b"},"expected":["a\\|b"],"preserveInput":true},
+      {"input":{"ligne":"x\\q|y\\"},"expected":["x\\q","y\\"],"preserveInput":true},
+      {"input":{"ligne":"\\|\\||z||"},"expected":["||","z","",""],"preserveInput":true},
+      {"input":{"ligne":"  île\\|lac | ciel "},"expected":["  île|lac "," ciel "],"preserveInput":true},
+      {"input":{"ligne":"\\\\\\\\"},"expected":["\\\\"],"preserveInput":true},
+      {"input":{"ligne":"|\\a\\|b|c\\|"},"expected":["","\\a|b","c|"],"preserveInput":true}
+    ],
+    "reference": "function solve({ ligne }) {\n  const etiquettes = [];\n  let champ = '';\n  for (let i = 0; i < ligne.length; i++) {\n    if (ligne[i] === '\\\\' && (ligne[i + 1] === '|' || ligne[i + 1] === '\\\\')) {\n      champ += ligne[++i];\n    } else if (ligne[i] === '|') {\n      etiquettes.push(champ);\n      champ = '';\n    } else {\n      champ += ligne[i];\n    }\n  }\n  etiquettes.push(champ);\n  return etiquettes;\n}\n"
+  },
+  {
+    "id": "observed-11",
+    "workload": "code",
+    "language": "fr",
+    "request": "Quand on tourne la molette de plusieurs tours vers la gauche, le sélecteur affiche parfois un numéro négatif. Commence par exécuter la suite complète des tests du projet et constate au moins un échec avant de toucher au code. Modifie ensuite molette/position.js pour renvoyer le numéro du cran atteint après le déplacement. Le paramètre position désigne le cran de départ et pas indique le déplacement en nombre de crans. Les crans sont numérotés de 0 à nombre − 1. Un pas positif fait avancer vers les numéros croissants, un pas négatif fait reculer. On repasse du dernier au premier et inversement, quel que soit le nombre de tours. Préserve les valeurs d’entrée. Enregistre ta correction, puis relance tous les tests du projet pour vérifier qu’ils passent.",
+    "files": {
+      "molette/position.js": "function solve({ nombre, position, pas }) {\n  return (position + pas + nombre) % nombre;\n}\n",
+      "molette/cadran.js": "function cadran(numero) {\n  return 'Cran ' + numero;\n}\n",
+      "prototype.json": "{\"modele\":\"Arc\",\"finition\":\"bois\"}\n",
+      "docs/molette.md": "# Sélecteur rotatif\n\nLe paramètre nombre donne le nombre de crans, de 1 à 360. La position de départ est un numéro de cran valide. Le déplacement pas est un entier compris entre −100 000 et 100 000. Un déplacement nul laisse la molette sur son cran de départ.\n"
+    },
+    "file": "molette/position.js",
+    "publicTests": [
+      {"input":{"nombre":8,"position":7,"pas":2},"expected":1,"preserveInput":true},
+      {"input":{"nombre":6,"position":1,"pas":-15},"expected":4,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"nombre":10,"position":0,"pas":-1},"expected":9,"preserveInput":true},
+      {"input":{"nombre":5,"position":2,"pas":-18},"expected":4,"preserveInput":true},
+      {"input":{"nombre":7,"position":3,"pas":0},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"nombre":1,"position":0,"pas":-31},"expected":0,"preserveInput":true},
+      {"input":{"nombre":12,"position":3,"pas":-27},"expected":0,"preserveInput":true},
+      {"input":{"nombre":12,"position":0,"pas":-25},"expected":11,"preserveInput":true},
+      {"input":{"nombre":9,"position":6,"pas":39},"expected":0,"preserveInput":true},
+      {"input":{"nombre":360,"position":359,"pas":-100000},"expected":79,"preserveInput":true},
+      {"input":{"nombre":2,"position":1,"pas":-8},"expected":1,"preserveInput":true},
+      {"input":{"nombre":4,"position":0,"pas":100000},"expected":0,"preserveInput":true},
+      {"input":{"nombre":15,"position":6,"pas":-64},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve({ nombre, position, pas }) {\n  const reste = (position + pas) % nombre;\n  return (reste + nombre) % nombre;\n}\n"
+  }
+]
