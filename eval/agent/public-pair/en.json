@@ -1,0 +1,134 @@
+[
+  {
+    "id": "pair-01",
+    "workload": "code",
+    "language": "en",
+    "request": "The copy room keeps running short of paper for sets of double-sided handouts. Please run all the project tests before you edit anything and confirm at least one test fails. Fix print/sheets.js so it returns the total number of physical sheets for the whole order. Each copy starts on a fresh sheet, each sheet holds up to two pages and there are no cover sheets. Leave the order intact. Save your change, rerun the entire project test suite and check that it passes.",
+    "files": {
+      "docs/orders.md": "# Handout orders\n\nThe pages field counts pages in one handout. Both pages and copies are integers from 0 to 10000. The copier accepts blank jobs.\n",
+      "print/sheets.js": "function solve({ pages, copies }) {\n  return Math.ceil(pages * copies / 2);\n}\n",
+      "print/title.js": "function title(course) {\n  return 'Handouts for ' + course;\n}\n",
+      "room.json": "{\"paper\":\"A4\",\"tray\":\"west\"}\n"
+    },
+    "file": "print/sheets.js",
+    "publicTests": [
+      {"input":{"pages":3,"copies":2},"expected":4,"preserveInput":true},
+      {"input":{"pages":4,"copies":3},"expected":6,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"pages":1,"copies":1},"expected":1,"preserveInput":true},
+      {"input":{"pages":5,"copies":3},"expected":9,"preserveInput":true},
+      {"input":{"pages":8,"copies":2},"expected":8,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"pages":1,"copies":7},"expected":7,"preserveInput":true},
+      {"input":{"pages":0,"copies":9},"expected":0,"preserveInput":true},
+      {"input":{"pages":9,"copies":0},"expected":0,"preserveInput":true},
+      {"input":{"pages":11,"copies":1},"expected":6,"preserveInput":true},
+      {"input":{"pages":19,"copies":6},"expected":60,"preserveInput":true},
+      {"input":{"pages":2,"copies":8},"expected":8,"preserveInput":true},
+      {"input":{"pages":9999,"copies":10000},"expected":50000000,"preserveInput":true},
+      {"input":{"pages":17,"copies":5},"expected":45,"preserveInput":true}
+    ],
+    "reference": "function solve({ pages, copies }) {\n  return Math.ceil(pages / 2) * copies;\n}\n"
+  },
+  {
+    "id": "pair-04",
+    "workload": "code",
+    "language": "en",
+    "request": "Our trail map drops part of some station names. In trails/name.js, strip exactly one lowercase -old tag from the very end of a station name. Keep every earlier occurrence and preserve all other characters, including case and spaces. Leave names without that ending as they are and don't modify the input record. Save the corrected file, then run the full project test suite and confirm it passes.",
+    "files": {
+      "trails/name.js": "function solve({ name }) {\n  return name.replace('-old', '');\n}\n",
+      "trails/legend.js": "function legend(route) {\n  return route + ' stations';\n}\n",
+      "docs/stations.md": "# Station records\n\nField surveys supply names as strings. They can contain punctuation, spaces and mixed case. A missing sign is recorded as an empty string.\n",
+      "map.json": "{\"area\":\"Spring Valley\",\"unit\":\"km\"}\n"
+    },
+    "file": "trails/name.js",
+    "publicTests": [
+      {"input":{"name":"Pond-old"},"expected":"Pond","preserveInput":true},
+      {"input":{"name":"Hill-old-W"},"expected":"Hill-old-W","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"name":"Bend"},"expected":"Bend","preserveInput":true},
+      {"input":{"name":"Oak-old-old"},"expected":"Oak-old","preserveInput":true},
+      {"input":{"name":"A-old B-old"},"expected":"A-old B","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"name":"Pier-old "},"expected":"Pier-old ","preserveInput":true},
+      {"input":{"name":"Wind-Old"},"expected":"Wind-Old","preserveInput":true},
+      {"input":{"name":"-old"},"expected":"","preserveInput":true},
+      {"input":{"name":"-old Pine"},"expected":"-old Pine","preserveInput":true},
+      {"input":{"name":"Gate-old2"},"expected":"Gate-old2","preserveInput":true},
+      {"input":{"name":" old-old"},"expected":" old","preserveInput":true},
+      {"input":{"name":""},"expected":"","preserveInput":true},
+      {"input":{"name":"Fox-old-N-old-old"},"expected":"Fox-old-N-old","preserveInput":true}
+    ],
+    "reference": "function solve({ name }) {\n  return name.endsWith('-old') ? name.slice(0, -4) : name;\n}\n"
+  },
+  {
+    "id": "pair-07",
+    "workload": "code",
+    "language": "en",
+    "request": "The cinema's group booking view promises more adjacent seats than we actually have. First run the whole project test suite and make sure you see a failure before editing. Please fix seats/group.js to return the largest number of consecutive free seats anywhere in one row. A dot means a free seat and X means a taken seat. The ends of the row don't join. Return zero if no seats are free. Keep the supplied row unchanged. Save the fix and run all the project tests again to make sure they pass.",
+    "files": {
+      "seats/group.js": "function solve({ row }) {\n  let free = 0;\n  for (const seat of row) {\n    if (seat === '.') free++;\n  }\n  return free;\n}\n",
+      "seats/section.js": "function section(screen) {\n  return 'Screen ' + screen;\n}\n",
+      "cinema.json": "{\"halls\":3,\"balcony\":false}\n",
+      "docs/rows.md": "# Row layout\n\nEach row is a string of up to 300 seat symbols listed from left to right. Rows with no seats have length zero.\n"
+    },
+    "file": "seats/group.js",
+    "publicTests": [
+      {"input":{"row":"X..X"},"expected":2,"preserveInput":true},
+      {"input":{"row":"..X..."},"expected":3,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"row":".X.X."},"expected":1,"preserveInput":true},
+      {"input":{"row":"...."},"expected":4,"preserveInput":true},
+      {"input":{"row":"XXX"},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"row":""},"expected":0,"preserveInput":true},
+      {"input":{"row":"."},"expected":1,"preserveInput":true},
+      {"input":{"row":"X"},"expected":0,"preserveInput":true},
+      {"input":{"row":"...X.."},"expected":3,"preserveInput":true},
+      {"input":{"row":"X..XX....X."},"expected":4,"preserveInput":true},
+      {"input":{"row":"..XX.."},"expected":2,"preserveInput":true},
+      {"input":{"row":".XX....."},"expected":5,"preserveInput":true},
+      {"input":{"row":"XX..X....XXX.....X"},"expected":5,"preserveInput":true}
+    ],
+    "reference": "function solve({ row }) {\n  let longest = 0;\n  let current = 0;\n  for (const seat of row) {\n    current = seat === '.' ? current + 1 : 0;\n    longest = Math.max(longest, current);\n  }\n  return longest;\n}\n"
+  },
+  {
+    "id": "pair-10",
+    "workload": "code",
+    "language": "en",
+    "request": "People who mute a clip hear it again in the preview. Please fix audio/preview.js so a clip's own volume always wins when supplied, even when it's zero. Use the studio volume only if the clip volume is missing. Return the selected volume as an integer, leaving both settings unchanged. Save the fix and then run the entire project test suite to check that it passes.",
+    "files": {
+      "audio/preview.js": "function solve({ clip, studio }) {\n  return clip || studio;\n}\n",
+      "audio/title.js": "function title(artist) {\n  return artist + ' in the studio';\n}\n",
+      "docs/levels.md": "# Studio levels\n\nA preview record always includes studio. The optional clip field belongs to one recording. Both volumes use an integer percentage from 0 through 100.\n",
+      "console.json": "{\"channels\":8,\"meters\":\"peak\"}\n"
+    },
+    "file": "audio/preview.js",
+    "publicTests": [
+      {"input":{"clip":0,"studio":45},"expected":0,"preserveInput":true},
+      {"input":{"studio":60},"expected":60,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"clip":12,"studio":50},"expected":12,"preserveInput":true},
+      {"input":{"studio":0},"expected":0,"preserveInput":true},
+      {"input":{"clip":0,"studio":1},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"clip":0,"studio":100},"expected":0,"preserveInput":true},
+      {"input":{"clip":100,"studio":0},"expected":100,"preserveInput":true},
+      {"input":{"clip":18,"studio":18},"expected":18,"preserveInput":true},
+      {"input":{"studio":100},"expected":100,"preserveInput":true},
+      {"input":{"clip":1,"studio":90},"expected":1,"preserveInput":true},
+      {"input":{"clip":0,"studio":0},"expected":0,"preserveInput":true},
+      {"input":{"studio":7},"expected":7,"preserveInput":true},
+      {"input":{"clip":0,"studio":64},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve({ clip, studio }) {\n  return clip ?? studio;\n}\n"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "pair-03",
+    "workload": "code",
+    "language": "es",
+    "request": "En la exposición de cerámica nos quedamos sin ver algunas piezas cuando un estante tiene más que el otro. Antes de editar nada, ejecuta todas las pruebas del proyecto y confirma que alguna falla. Arregla muestra/recorrido.js para que el recorrido alterne una pieza de arriba y otra de abajo, empezando por la de arriba. Si un estante se acaba, añade todas las piezas restantes del otro en su orden original. Conserva las repeticiones y deja intactas las dos listas. Guarda el arreglo y vuelve a ejecutar todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "docs/sala.md": "# Estantes de la sala\n\nLas dos listas contienen los códigos de las piezas de izquierda a derecha. Cada posición corresponde a una pieza física. Un estante vacío se representa con una lista vacía.\n",
+      "muestra/recorrido.js": "function solve({ arriba, abajo }) {\n  const piezas = [];\n  const parejas = Math.min(arriba.length, abajo.length);\n  for (let i = 0; i < parejas; i++) {\n    piezas.push(arriba[i], abajo[i]);\n  }\n  return piezas;\n}\n",
+      "muestra/cartela.js": "function cartela(codigo) {\n  return 'Pieza ' + codigo;\n}\n",
+      "sala.json": "{\"zona\":\"galeria\",\"tipo\":\"ceramica\"}\n"
+    },
+    "file": "muestra/recorrido.js",
+    "publicTests": [
+      {"input":{"arriba":["L","M"],"abajo":["P"]},"expected":["L","P","M"],"preserveInput":true},
+      {"input":{"arriba":["R"],"abajo":["S"]},"expected":["R","S"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"arriba":[],"abajo":[]},"expected":[],"preserveInput":true},
+      {"input":{"arriba":["A","B"],"abajo":["C","D"]},"expected":["A","C","B","D"],"preserveInput":true},
+      {"input":{"arriba":[],"abajo":["X","Y"]},"expected":["X","Y"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"arriba":["Z"],"abajo":[]},"expected":["Z"],"preserveInput":true},
+      {"input":{"arriba":["P"],"abajo":["C","D","E"]},"expected":["P","C","D","E"],"preserveInput":true},
+      {"input":{"arriba":["A","B","C","D"],"abajo":["X"]},"expected":["A","X","B","C","D"],"preserveInput":true},
+      {"input":{"arriba":["F","G"],"abajo":["F","G","F"]},"expected":["F","F","G","G","F"],"preserveInput":true},
+      {"input":{"arriba":[],"abajo":["T"]},"expected":["T"],"preserveInput":true},
+      {"input":{"arriba":["O","O","V"],"abajo":["O","V","O"]},"expected":["O","O","O","V","V","O"],"preserveInput":true},
+      {"input":{"arriba":["A1","B2","A1"],"abajo":[]},"expected":["A1","B2","A1"],"preserveInput":true},
+      {"input":{"arriba":["5","4","3"],"abajo":["2","1"]},"expected":["5","2","4","1","3"],"preserveInput":true}
+    ],
+    "reference": "function solve({ arriba, abajo }) {\n  const piezas = [];\n  const parejas = Math.min(arriba.length, abajo.length);\n  for (let i = 0; i < parejas; i++) {\n    piezas.push(arriba[i], abajo[i]);\n  }\n  return piezas.concat(arriba.slice(parejas), abajo.slice(parejas));\n}\n"
+  },
+  {
+    "id": "pair-06",
+    "workload": "code",
+    "language": "es",
+    "request": "La pastelería se queda corta de bandejas cuando hay pocos pasteles de cada sabor. En horno/bandejas.js corrige el cálculo del número mínimo de bandejas para todo el pedido. Cada cantidad corresponde a un sabor distinto y no se pueden mezclar sabores en una misma bandeja. Todas tienen la misma capacidad. Un sabor con cero pasteles no necesita bandeja. No modifiques el pedido. Guarda la corrección y ejecuta todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "horno/bandejas.js": "function solve({ cantidades, capacidad }) {\n  const total = cantidades.reduce((suma, cantidad) => suma + cantidad, 0);\n  return Math.ceil(total / capacidad);\n}\n",
+      "horno/hora.js": "function hora(horas, minutos) {\n  return horas + ' h ' + minutos + ' min';\n}\n",
+      "docs/pedidos.md": "# Pedidos del día\n\nEl equipo de cocina registra las cantidades por sabor como enteros de 0 a 500. Puede haber entre 0 y 30 sabores en un pedido. Caben de 1 a 50 pasteles en cada bandeja.\n",
+      "mostrador.json": "{\"turno\":\"tarde\",\"puesto\":2}\n"
+    },
+    "file": "horno/bandejas.js",
+    "publicTests": [
+      {"input":{"cantidades":[6,3],"capacidad":3},"expected":3,"preserveInput":true},
+      {"input":{"cantidades":[1,1],"capacidad":4},"expected":2,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"cantidades":[0,0],"capacidad":5},"expected":0,"preserveInput":true},
+      {"input":{"cantidades":[5,7,2],"capacidad":6},"expected":4,"preserveInput":true},
+      {"input":{"cantidades":[8],"capacidad":3},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"cantidades":[],"capacidad":12},"expected":0,"preserveInput":true},
+      {"input":{"cantidades":[1,0,2,0,1],"capacidad":8},"expected":3,"preserveInput":true},
+      {"input":{"cantidades":[10,10,1],"capacidad":5},"expected":5,"preserveInput":true},
+      {"input":{"cantidades":[3,2,4],"capacidad":1},"expected":9,"preserveInput":true},
+      {"input":{"cantidades":[9,9,9],"capacidad":8},"expected":6,"preserveInput":true},
+      {"input":{"cantidades":[20,21,22,23],"capacidad":10},"expected":11,"preserveInput":true},
+      {"input":{"cantidades":[0,99,0],"capacidad":50},"expected":2,"preserveInput":true},
+      {"input":{"cantidades":[500,499,1,1],"capacidad":50},"expected":22,"preserveInput":true}
+    ],
+    "reference": "function solve({ cantidades, capacidad }) {\n  return cantidades.reduce((suma, cantidad) => suma + Math.ceil(cantidad / capacidad), 0);\n}\n"
+  },
+  {
+    "id": "pair-09",
+    "workload": "code",
+    "language": "es",
+    "request": "En el archivo de fotos todavía aparecen espacios en las etiquetas de los álbumes largos. Ejecuta todas las pruebas del proyecto y comprueba que alguna falla antes de tocar el código. Corrige archivo/etiqueta.js para quitar los espacios de los extremos del título, pasar las letras a minúsculas y sustituir cada grupo de uno o más espacios internos por un solo guion. Mantén las tildes, los guiones originales y el resto de los signos. Un título vacío o de solo espacios debe dar una cadena vacía. Guarda los cambios y vuelve a ejecutar todas las pruebas del proyecto para verificar que pasan.",
+    "files": {
+      "album.json": "{\"temporada\":\"invierno\",\"fotos\":18}\n",
+      "archivo/etiqueta.js": "function solve({ titulo }) {\n  const limpio = titulo.trim().toLowerCase();\n  return limpio.replace(' ', '-');\n}\n",
+      "archivo/tamano.js": "function tamano(ancho, alto) {\n  return ancho + 'x' + alto;\n}\n",
+      "docs/albums.md": "# Títulos de los álbumes\n\nLos títulos del catálogo pueden incluir letras, cifras y signos de puntuación. El único espacio en blanco que admite el formulario es el espacio normal. El título puede quedar en blanco.\n"
+    },
+    "file": "archivo/etiqueta.js",
+    "publicTests": [
+      {"input":{"titulo":"Sol de Mayo"},"expected":"sol-de-mayo","preserveInput":true},
+      {"input":{"titulo":" Mi Casa "},"expected":"mi-casa","preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"titulo":"Roca   Roja"},"expected":"roca-roja","preserveInput":true},
+      {"input":{"titulo":""},"expected":"","preserveInput":true},
+      {"input":{"titulo":"AZUL-2"},"expected":"azul-2","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"titulo":"  Río   de  Oro  "},"expected":"río-de-oro","preserveInput":true},
+      {"input":{"titulo":"   "},"expected":"","preserveInput":true},
+      {"input":{"titulo":"Hoy - ayer"},"expected":"hoy---ayer","preserveInput":true},
+      {"input":{"titulo":"ÁRBOL"},"expected":"árbol","preserveInput":true},
+      {"input":{"titulo":"Noche, Luz y Mar."},"expected":"noche,-luz-y-mar.","preserveInput":true},
+      {"input":{"titulo":"  La-  Isla"},"expected":"la--isla","preserveInput":true},
+      {"input":{"titulo":"12  34 56"},"expected":"12-34-56","preserveInput":true},
+      {"input":{"titulo":"a--B"},"expected":"a--b","preserveInput":true}
+    ],
+    "reference": "function solve({ titulo }) {\n  const limpio = titulo.trim().toLowerCase();\n  return limpio.replace(/ +/g, '-');\n}\n"
+  },
+  {
+    "id": "pair-12",
+    "workload": "code",
+    "language": "es",
+    "request": "Al anular una cuña en la radio desaparecen todas las emisiones de esa misma cuña. Corrige radio/anular.js para que devuelva la programación sin la última aparición del código indicado. Las coincidencias distinguen mayúsculas y minúsculas. Conserva las emisiones anteriores en su sitio y el orden de las demás. Si el código no aparece, devuelve la misma secuencia. No cambies la lista original. Guarda el arreglo y ejecuta todas las pruebas del proyecto para comprobar que pasan.",
+    "files": {
+      "docs/parrilla.md": "# Pausas de radio\n\nLa lista de códigos está en orden de emisión. Un anunciante puede contratar varias emisiones de la misma cuña, incluso dos seguidas. La programación puede estar vacía.\n",
+      "radio/anular.js": "function solve({ lista, codigo }) {\n  return lista.filter(elemento => elemento !== codigo);\n}\n",
+      "radio/duracion.js": "function duracion(segundos) {\n  return segundos.reduce((suma, valor) => suma + valor, 0);\n}\n",
+      "horario.json": "{\"bloque\":\"mediodia\",\"emisora\":\"local\"}\n"
+    },
+    "file": "radio/anular.js",
+    "publicTests": [
+      {"input":{"lista":["A","B","C"],"codigo":"B"},"expected":["A","C"],"preserveInput":true},
+      {"input":{"lista":["X","Y","X"],"codigo":"X"},"expected":["X","Y"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"lista":[],"codigo":"M"},"expected":[],"preserveInput":true},
+      {"input":{"lista":["K","k"],"codigo":"k"},"expected":["K"],"preserveInput":true},
+      {"input":{"lista":["B","B","D"],"codigo":"B"},"expected":["B","D"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"lista":["3","3","3","3"],"codigo":"3"},"expected":["3","3","3"],"preserveInput":true},
+      {"input":{"lista":["VER","IR","VER","ver"],"codigo":"VER"},"expected":["VER","IR","ver"],"preserveInput":true},
+      {"input":{"lista":["AB","A","AB","B","A"],"codigo":"A"},"expected":["AB","A","AB","B"],"preserveInput":true},
+      {"input":{"lista":["P","Q"],"codigo":"R"},"expected":["P","Q"],"preserveInput":true},
+      {"input":{"lista":["R1"],"codigo":"R1"},"expected":[],"preserveInput":true},
+      {"input":{"lista":["M","N","M","N","O","M","P"],"codigo":"M"},"expected":["M","N","M","N","O","P"],"preserveInput":true},
+      {"input":{"lista":["a","A","a"],"codigo":"A"},"expected":["a","a"],"preserveInput":true},
+      {"input":{"lista":["21","2","12"],"codigo":"2"},"expected":["21","12"],"preserveInput":true}
+    ],
+    "reference": "function solve({ lista, codigo }) {\n  const ultima = lista.lastIndexOf(codigo);\n  return lista.filter((elemento, indice) => indice !== ultima);\n}\n"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "parent": "8dc14b04f308250f97141d4cb7b8122b562a185e5d531060061e2726447f34fa",
+  "scope": "Use DESIGN.md for the question, selection rules, 96 sessions, decision and attempt criteria. Use ../observed-failure/plan.json for all runtime settings, model and tool versions, limits, accounting, cache policy, 200 expected uses and source pins. Use the longer isolated startup allowance in ../observed-failure/boot.mjs. Reuse the manual server only. No save callback. Count a pair when its read is presented in the following metered request. Preserve the registered order, exact revision and text. No actual values, inferred permissions or automatic tests.",
+  "noSharing": [
+    "pair-01",
+    "pair-05",
+    "pair-09"
+  ],
+  "failure": "Charge every metered call. A charge missing in a block prevents all cost comparisons for that matched pair of blocks and any pooled view including it. Do not repeat any started session. Resume only at a completed pair of blocks.",
+  "report": "Compare all requests, languages en/fr/es and test timing before/final by client and round. Mark reversals of price, verified or working differences, unknown pricing, and inconsistent qualification inconclusive. Include working scores, first and eventual verified results, gains, losses, calls, usage, test runs, attachment counts, incomplete sessions and failed tasks.",
+  "sources": {
+    "DESIGN.md": "6dcb4b205e162179b70558c7488e69190f4a48b8794e85c5ef50c3706c147390",
+    "en.json": "c83897730d28d379ef9e9091d2a9a7d591f0c082737ee08fda531079b65dc4f8",
+    "fr.json": "f964f1cca83a842ccbd3c2c5cf15ec7999bfbe989c9798679bdb0400d2f0a0bf",
+    "es.json": "945924e46f3718b5591833311b23b9c078e2994dd8b2cbd76502c27e0fae5ee2",
+    "../../../profiles/public-pair.mjs": "a7363ed18fbe27afdbd02fdce5be00a8500e6a83ae0c94c55c79a222595e752b",
+    "context.mjs": "21a69586f65a977ba9bb18b3ee030d321bf1a8510cab468a38d0960bd12ab3be",
+    "probe.mjs": "3905f7fbfb0ce0ea19aa9437535c98af830ced350e73efe85e87b749f407c352",
+    "run.mjs": "f0cbe0ebdad078ef29b7bc9cc6a06518f748c03c230f47b1edaec22604ae9eb0",
+    "transport.mjs": "54b1ba5251aa2af2c3368c6d82ac3e553e0ac9a288963a9fd55054bead60ca1d",
+    "../observed-failure/boot.mjs": "dac68dcd3ae203d6dbf5918a7a4001d9d1452666fe5ce5e8389ee69bac8dc9a0",
+    "../observed-failure/report.mjs": "7aba838e96cbab52c8270dd9f5a34436baf055779f1d82eba434a0a7dea6d877",
+    "../combined-checks/report.mjs": "6698a4bc8aa15b15cf2260aea517e26daeca58fe462a7018b1a0882eb9d84c99"
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "pair-02",
+    "workload": "code",
+    "language": "fr",
+    "request": "Le compteur de l’atelier repart parfois de zéro pendant la journée. Corrige atelier/production.js pour calculer le nombre de pièces fabriquées entre le premier et le dernier relevé. Le premier relevé sert de point de départ. Quand la valeur baisse, le compteur a été remis à zéro juste après le relevé précédent. Il faut aussi compter les pièces produites depuis cette remise à zéro. Avec moins de deux relevés, renvoie zéro. Garde les relevés intacts. Enregistre la correction puis lance tous les tests du projet et vérifie qu’ils passent.",
+    "files": {
+      "atelier/production.js": "function solve({ releves }) {\n  let total = 0;\n  for (let i = 1; i < releves.length; i++) {\n    total += Math.max(0, releves[i] - releves[i - 1]);\n  }\n  return total;\n}\n",
+      "atelier/etiquette.js": "function etiquette(poste) {\n  return 'Poste ' + poste;\n}\n",
+      "docs/atelier.md": "# Compteur de pièces\n\nChaque série concerne une seule machine. Les relevés arrivent dans l’ordre chronologique et sont des entiers de 0 à 9999. La machine peut conserver son compteur d’un jour à l’autre. Deux relevés identiques indiquent un arrêt de la production.\n",
+      "machine.json": "{\"poste\":8,\"unite\":\"piece\"}\n"
+    },
+    "file": "atelier/production.js",
+    "publicTests": [
+      {"input":{"releves":[8,2,5]},"expected":5,"preserveInput":true},
+      {"input":{"releves":[4,10]},"expected":6,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"releves":[]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[6,6,8]},"expected":2,"preserveInput":true},
+      {"input":{"releves":[2,7,1,4]},"expected":9,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"releves":[20]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[19,1]},"expected":1,"preserveInput":true},
+      {"input":{"releves":[0,5,0,7]},"expected":12,"preserveInput":true},
+      {"input":{"releves":[22,4,4,6,1]},"expected":7,"preserveInput":true},
+      {"input":{"releves":[15,17,18,4,9]},"expected":12,"preserveInput":true},
+      {"input":{"releves":[45,33,21,12]},"expected":66,"preserveInput":true},
+      {"input":{"releves":[93,93]},"expected":0,"preserveInput":true},
+      {"input":{"releves":[1,2,3,4,5]},"expected":4,"preserveInput":true}
+    ],
+    "reference": "function solve({ releves }) {\n  let total = 0;\n  for (let i = 1; i < releves.length; i++) {\n    const ecart = releves[i] - releves[i - 1];\n    total += ecart < 0 ? releves[i] : ecart;\n  }\n  return total;\n}\n"
+  },
+  {
+    "id": "pair-05",
+    "workload": "code",
+    "language": "fr",
+    "request": "Sur le plan de la brocante, les stands d’une même allée sortent dans le désordre dès qu’on dépasse neuf stands. Avant de toucher au code, exécute tous les tests du projet et vérifie qu’il y a bien un échec. Corrige ensuite brocante/stands.js pour renvoyer une nouvelle liste des codes, par lettre d’allée de A à Z puis par numéro croissant dans chaque allée. Conserve les doublons et laisse la liste fournie intacte. Enregistre la correction et relance tous les tests du projet pour confirmer qu’ils réussissent.",
+    "files": {
+      "docs/plan.md": "# Plan de la brocante\n\nUn code de stand commence par une lettre majuscule de A à Z. Le reste du code est un entier de 1 à 999 écrit sans zéro initial. La liste des codes peut être vide.\n",
+      "brocante/stands.js": "function solve({ codes }) {\n  return codes.slice().sort();\n}\n",
+      "brocante/panneau.js": "function panneau(allee) {\n  return 'Allée ' + allee;\n}\n",
+      "place.json": "{\"lieu\":\"Tilleuls\",\"couvert\":false}\n"
+    },
+    "file": "brocante/stands.js",
+    "publicTests": [
+      {"input":{"codes":["C2","A5"]},"expected":["A5","C2"],"preserveInput":true},
+      {"input":{"codes":["B12","B3"]},"expected":["B3","B12"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"codes":["A7","B1","A11"]},"expected":["A7","A11","B1"],"preserveInput":true},
+      {"input":{"codes":[]},"expected":[],"preserveInput":true},
+      {"input":{"codes":["Z8","Z8","Z2"]},"expected":["Z2","Z8","Z8"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"codes":["K99","K101","K9"]},"expected":["K9","K99","K101"],"preserveInput":true},
+      {"input":{"codes":["D4"]},"expected":["D4"],"preserveInput":true},
+      {"input":{"codes":["A999","A1","A9","A10"]},"expected":["A1","A9","A10","A999"],"preserveInput":true},
+      {"input":{"codes":["M5","A12","A2","M1"]},"expected":["A2","A12","M1","M5"],"preserveInput":true},
+      {"input":{"codes":["P7","P70","P7"]},"expected":["P7","P7","P70"],"preserveInput":true},
+      {"input":{"codes":["Z1","Y600","A44"]},"expected":["A44","Y600","Z1"],"preserveInput":true},
+      {"input":{"codes":["J81","J8","J19"]},"expected":["J8","J19","J81"],"preserveInput":true},
+      {"input":{"codes":["B2","A2","B2","A10"]},"expected":["A2","A10","B2","B2"],"preserveInput":true}
+    ],
+    "reference": "function solve({ codes }) {\n  return codes.slice().sort((a, b) => {\n    if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;\n    return Number(a.slice(1)) - Number(b.slice(1));\n  });\n}\n"
+  },
+  {
+    "id": "pair-08",
+    "workload": "code",
+    "language": "fr",
+    "request": "La boulangerie manque de plaques quand plusieurs recettes ont de petites quantités. Dans four/plaques.js, corrige le calcul du nombre minimal de plaques nécessaires pour cuire toutes les pièces en même temps. Chaque quantité correspond à une recette différente. Une plaque peut contenir jusqu’à capacite pièces, toutes de la même recette. Ne change pas les données d’entrée. Enregistre le correctif puis exécute la suite complète des tests du projet et vérifie que tout passe.",
+    "files": {
+      "four/minuteur.js": "function secondes(minutes) {\n  return minutes * 60;\n}\n",
+      "docs/cuisson.md": "# Cuisson du matin\n\nLes quantités sont des nombres entiers de pièces à cuire, de zéro à mille par recette. La liste peut être vide. Toutes les plaques ont la même capacité, un entier strictement positif.\n",
+      "four/plaques.js": "function solve({ quantites, capacite }) {\n  const pieces = quantites.reduce((somme, q) => somme + q, 0);\n  return Math.ceil(pieces / capacite);\n}\n",
+      "fournil.json": "{\"ville\":\"Lyon\",\"fours\":3}\n"
+    },
+    "file": "four/plaques.js",
+    "publicTests": [
+      {"input":{"quantites":[1,2],"capacite":4},"expected":2,"preserveInput":true},
+      {"input":{"quantites":[6,3],"capacite":3},"expected":3,"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"quantites":[],"capacite":6},"expected":0,"preserveInput":true},
+      {"input":{"quantites":[0,3,0],"capacite":5},"expected":1,"preserveInput":true},
+      {"input":{"quantites":[7,6],"capacite":5},"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"quantites":[0,0,0],"capacite":7},"expected":0,"preserveInput":true},
+      {"input":{"quantites":[1,1,1,1],"capacite":10},"expected":4,"preserveInput":true},
+      {"input":{"quantites":[9],"capacite":4},"expected":3,"preserveInput":true},
+      {"input":{"quantites":[12,13,14],"capacite":12},"expected":5,"preserveInput":true},
+      {"input":{"quantites":[2,3,1],"capacite":1},"expected":6,"preserveInput":true},
+      {"input":{"quantites":[0,11,9],"capacite":10},"expected":3,"preserveInput":true},
+      {"input":{"quantites":[20,0,1,4],"capacite":4},"expected":7,"preserveInput":true},
+      {"input":{"quantites":[32,32,32],"capacite":30},"expected":6,"preserveInput":true}
+    ],
+    "reference": "function solve({ quantites, capacite }) {\n  return quantites.reduce((somme, q) => somme + Math.ceil(q / capacite), 0);\n}\n"
+  },
+  {
+    "id": "pair-11",
+    "workload": "code",
+    "language": "fr",
+    "request": "Certaines nuances apparaissent plusieurs fois dans le nuancier à cause des majuscules. Commence par lancer tous les tests du projet et constate au moins un échec avant la moindre modification. Corrige palette/nuances.js pour ne garder qu’une fois chaque nom de couleur, sans tenir compte des majuscules ni des espaces au début et à la fin. Garde l’ordre et les majuscules de la première occurrence, retire les espaces aux extrémités et ignore les noms vides. Les espaces à l’intérieur du nom comptent. Ne modifie pas la liste d’origine. Enregistre le correctif puis relance tous les tests du projet et assure-toi qu’ils passent.",
+    "files": {
+      "palette/nuances.js": "function solve({ noms }) {\n  const nettoyes = noms.map(nom => nom.trim()).filter(Boolean);\n  return [...new Set(nettoyes)];\n}\n",
+      "docs/nuancier.md": "# Noms des couleurs\n\nLa liste noms provient d’un nuancier papier. Elle peut être vide. Les noms utilisent uniquement les lettres latines de A à Z, en minuscules ou majuscules, et des espaces ordinaires. Des lignes entières peuvent être blanches.\n",
+      "papier.json": "{\"format\":\"A5\",\"finition\":\"mate\"}\n",
+      "palette/titre.js": "function titre(serie) {\n  return 'Nuancier ' + serie;\n}\n"
+    },
+    "file": "palette/nuances.js",
+    "publicTests": [
+      {"input":{"noms":["Ocre","Ocre"]},"expected":["Ocre"],"preserveInput":true},
+      {"input":{"noms":["Or","OR"]},"expected":["Or"],"preserveInput":true}
+    ],
+    "extraTests": [
+      {"input":{"noms":["Vert","bleu","VERT"]},"expected":["Vert","bleu"],"preserveInput":true},
+      {"input":{"noms":[]},"expected":[],"preserveInput":true},
+      {"input":{"noms":["  "," Brun ","Brun"]},"expected":["Brun"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"noms":["Noir","noir","NOIR"]},"expected":["Noir"],"preserveInput":true},
+      {"input":{"noms":["  Azur ","azur "]},"expected":["Azur"],"preserveInput":true},
+      {"input":{"noms":[" Bleu nuit ","BLEU  NUIT","bleu NUIT"]},"expected":["Bleu nuit","BLEU  NUIT"],"preserveInput":true},
+      {"input":{"noms":["Gris","OR","Or","GRIS","rose"]},"expected":["Gris","OR","rose"],"preserveInput":true},
+      {"input":{"noms":[""," ","  "]},"expected":[],"preserveInput":true},
+      {"input":{"noms":["Ciel","ciel clair","CIEL CLAIR"]},"expected":["Ciel","ciel clair"],"preserveInput":true},
+      {"input":{"noms":["rose","blanc","brun"]},"expected":["rose","blanc","brun"],"preserveInput":true},
+      {"input":{"noms":["BLeu","Bleu"," bleu","Bleu roi"]},"expected":["BLeu","Bleu roi"],"preserveInput":true}
+    ],
+    "reference": "function solve({ noms }) {\n  const uniques = new Map();\n  for (const brut of noms) {\n    const nom = brut.trim();\n    const cle = nom.toLowerCase();\n    if (nom && !uniques.has(cle)) uniques.set(cle, nom);\n  }\n  return [...uniques.values()];\n}\n"
+  }
+]
