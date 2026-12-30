@@ -1,0 +1,390 @@
+[
+  {
+    "id": "local-01",
+    "language": "en",
+    "file": "gallery.json",
+    "request": "I’m adding the public exhibition in gallery.json to our calendar. Can you give me just the title, venue and openingDate fields as a JSON object?",
+    "data": {
+      "title": "Lines of Light",
+      "artist": "Sofía Marín",
+      "venue": "Galería del Río",
+      "city": "San Juan",
+      "openingDate": "2027-04-09",
+      "closingDate": "2027-06-18",
+      "admission": "Free",
+      "accessible": true
+    },
+    "expected": {
+      "title": "Lines of Light",
+      "venue": "Galería del Río",
+      "openingDate": "2027-04-09"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-02",
+    "language": "es",
+    "file": "receta.json",
+    "request": "Para la ficha del menú necesito los campos nombre y porciones de receta.json. Devuélveme solo un objeto JSON con esos dos campos.",
+    "data": {
+      "nombre": "Crema de calabaza y piñones",
+      "categoria": "Sopas",
+      "porciones": 6,
+      "preparacion": 25,
+      "coccion": 35,
+      "temporada": "Otoño",
+      "vegetariana": true
+    },
+    "expected": {
+      "nombre": "Crema de calabaza y piñones",
+      "porciones": 6
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-03",
+    "language": "fr",
+    "file": "sentier.json",
+    "request": "Peux-tu extraire de sentier.json les champs depart, distanceKm et difficulte pour la carte des randonnées ? Je veux uniquement un objet JSON.",
+    "data": {
+      "nom": "Boucle des deux lacs",
+      "depart": "Étang des Aulnes",
+      "arrivee": "Étang des Aulnes",
+      "distanceKm": 8.5,
+      "deniveleM": 210,
+      "difficulte": "Modérée",
+      "balisage": "Jaune",
+      "boucle": true
+    },
+    "expected": {
+      "depart": "Étang des Aulnes",
+      "distanceKm": 8.5,
+      "difficulte": "Modérée"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-04",
+    "language": "ja",
+    "file": "radio.json",
+    "request": "ラジオの番組表を更新するので、radio.json から station と startTime の2項目だけを取り出し、JSONオブジェクトで返してください。",
+    "data": {
+      "station": "みなと放送",
+      "show": "夜の散歩道",
+      "host": "森川あずさ",
+      "day": "金曜日",
+      "startTime": "20:30",
+      "endTime": "21:00",
+      "live": false
+    },
+    "expected": {
+      "station": "みなと放送",
+      "startTime": "20:30"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-05",
+    "language": "en",
+    "file": "departures.json",
+    "request": "Which platform and destination are listed in departures.json for the train with service R17? Return only a JSON object with the platform and destination fields.",
+    "data": [
+      {
+        "service": "R71",
+        "platform": 6,
+        "destination": "Malmö",
+        "time": "08:15"
+      },
+      {
+        "service": "R17",
+        "platform": 3,
+        "destination": "København",
+        "time": "08:27"
+      },
+      {
+        "service": "R19",
+        "platform": 8,
+        "destination": "Göteborg",
+        "time": "08:34"
+      },
+      {
+        "service": "S17",
+        "platform": 4,
+        "destination": "Lund",
+        "time": "08:45"
+      }
+    ],
+    "expected": {
+      "platform": 3,
+      "destination": "København"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-06",
+    "language": "es",
+    "file": "libros.json",
+    "request": "Busca en libros.json el libro con codigo L204 y pásame los campos titulo, autora y editorial en un único objeto JSON, sin comentarios.",
+    "data": [
+      {
+        "codigo": "L204",
+        "titulo": "Las islas de papel",
+        "autora": "Lucía Peña",
+        "editorial": "Ediciones Faro",
+        "anio": 2025
+      },
+      {
+        "codigo": "L240",
+        "titulo": "El muelle",
+        "autora": "María Ríos",
+        "editorial": "Pez Azul",
+        "anio": 2022
+      },
+      {
+        "codigo": "L203",
+        "titulo": "Bajo el árbol",
+        "autora": "Nora Sáez",
+        "editorial": "Luna Nueva",
+        "anio": 2026
+      }
+    ],
+    "expected": {
+      "titulo": "Las islas de papel",
+      "autora": "Lucía Peña",
+      "editorial": "Ediciones Faro"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-07",
+    "language": "fr",
+    "file": "ateliers.json",
+    "request": "Dans ateliers.json, il me faut les champs salle et heure de l’atelier dont la reference est B12. Réponds seulement avec un objet JSON.",
+    "data": [
+      {
+        "reference": "A12",
+        "theme": "Calligraphie",
+        "salle": "Cèdre",
+        "heure": "09:00"
+      },
+      {
+        "reference": "B21",
+        "theme": "Photographie",
+        "salle": "Érable",
+        "heure": "14:15"
+      },
+      {
+        "reference": "B12",
+        "theme": "Poterie",
+        "salle": "Chêne",
+        "heure": "11:45"
+      }
+    ],
+    "expected": {
+      "salle": "Chêne",
+      "heure": "11:45"
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-08",
+    "language": "ja",
+    "file": "parks.json",
+    "request": "parks.json の中で id が P38 の公園について、name、district、hasPlayground の3項目だけを1つのJSONオブジェクトで返してください。",
+    "data": [
+      {
+        "id": "P83",
+        "name": "つばき公園",
+        "district": "西区",
+        "hasPlayground": true,
+        "area": 3200
+      },
+      {
+        "id": "P38",
+        "name": "朝霧緑地",
+        "district": "北区",
+        "hasPlayground": false,
+        "area": 4800
+      },
+      {
+        "id": "P28",
+        "name": "桜の丘公園",
+        "district": "南区",
+        "hasPlayground": true,
+        "area": 6100
+      }
+    ],
+    "expected": {
+      "name": "朝霧緑地",
+      "district": "北区",
+      "hasPlayground": false
+    },
+    "eligible": true
+  },
+  {
+    "id": "local-09",
+    "language": "en",
+    "file": "concerts.json",
+    "request": "Read all of concerts.json and add up the remaining seats for the entire concert series. Give me only a JSON object with the number under seatsLeft.",
+    "data": [
+      {
+        "concert": "String quartet",
+        "capacity": 100,
+        "booked": 82
+      },
+      {
+        "concert": "Fado à noite",
+        "capacity": 75,
+        "booked": 52
+      },
+      {
+        "concert": "Drum circle",
+        "capacity": 40,
+        "booked": 40
+      },
+      {
+        "concert": "Café jazz",
+        "capacity": 60,
+        "booked": 47
+      }
+    ],
+    "expected": {
+      "seatsLeft": 54
+    },
+    "eligible": false
+  },
+  {
+    "id": "local-10",
+    "language": "es",
+    "file": "mercados.json",
+    "request": "Revisa todos los mercados de mercados.json y dime cuáles abren el domingo. Devuelve solo un objeto JSON con la clave abiertos y una lista de sus nombres en el orden del archivo.",
+    "data": [
+      {
+        "nombre": "Plaza Mayor",
+        "dias": [
+          "sábado",
+          "domingo"
+        ]
+      },
+      {
+        "nombre": "El Olivar",
+        "dias": [
+          "viernes",
+          "sábado"
+        ]
+      },
+      {
+        "nombre": "Rincón del Mar",
+        "dias": [
+          "domingo"
+        ]
+      },
+      {
+        "nombre": "Las Flores",
+        "dias": [
+          "lunes",
+          "viernes"
+        ]
+      },
+      {
+        "nombre": "San José",
+        "dias": [
+          "miércoles",
+          "domingo"
+        ]
+      }
+    ],
+    "expected": {
+      "abiertos": [
+        "Plaza Mayor",
+        "Rincón del Mar",
+        "San José"
+      ]
+    },
+    "eligible": false
+  },
+  {
+    "id": "local-11",
+    "language": "fr",
+    "file": "piscines.json",
+    "request": "Compare toutes les piscines de piscines.json. Laquelle propose le tarif adulte le plus bas ? Donne uniquement un objet JSON avec son nom sous la clé piscine et le prix adulte en euros sous la clé euros.",
+    "data": [
+      {
+        "nom": "Les Ondines",
+        "tarifs": {
+          "adulte": 6.5,
+          "enfant": 2.5
+        }
+      },
+      {
+        "nom": "Parc des Lilas",
+        "tarifs": {
+          "adulte": 5,
+          "enfant": 3
+        }
+      },
+      {
+        "nom": "Île Verte",
+        "tarifs": {
+          "adulte": 4.5,
+          "enfant": 3.5
+        }
+      },
+      {
+        "nom": "Océane",
+        "tarifs": {
+          "adulte": 5.5,
+          "enfant": 2
+        }
+      }
+    ],
+    "expected": {
+      "piscine": "Île Verte",
+      "euros": 4.5
+    },
+    "eligible": false
+  },
+  {
+    "id": "local-12",
+    "language": "ja",
+    "file": "recycling.json",
+    "request": "recycling.json の全地域を確認して、古紙の回収日が火曜日の地域名をファイルの順に並べてください。areas をキー、地域名の配列を値とするJSONオブジェクトだけを返してください。",
+    "data": [
+      {
+        "area": "青葉町",
+        "schedule": {
+          "paper": "木曜日",
+          "glass": "火曜日"
+        }
+      },
+      {
+        "area": "ひかり台",
+        "schedule": {
+          "paper": "火曜日",
+          "glass": "木曜日"
+        }
+      },
+      {
+        "area": "川原町",
+        "schedule": {
+          "paper": "金曜日",
+          "glass": "火曜日"
+        }
+      },
+      {
+        "area": "桜通り",
+        "schedule": {
+          "paper": "火曜日",
+          "glass": "月曜日"
+        }
+      }
+    ],
+    "expected": {
+      "areas": [
+        "ひかり台",
+        "桜通り"
+      ]
+    },
+    "eligible": false
+  }
+]

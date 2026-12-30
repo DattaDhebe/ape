@@ -1,0 +1,21 @@
+{
+  "purpose": "Can local field selection cover ordinary requests in multiple languages without misreading constraints? Freeze the grammar and cases before selection. Never tune on these requests.",
+  "panel": "12 fresh extraction requests in English, Spanish, French and Japanese. One top-level projection, one unique record and one operation requiring the agent per language. Also 64 independent negatives, 16 per language. Use separate development examples for the parser tests.",
+  "gate": "Require all 64 negatives to remain unrecognized even before file access. No local delivery on any of the four full-agent cases. Every answer must be exact with the right types and approved source. At least three distinct local answers including one non-English case. If the gate fails, stop before inference. Otherwise freeze native collection and score 12 tasks, two rounds, both setups on both clients. Native savings must be verified independently of the offline gate.",
+  "sources": {
+    "panel.mjs": "be0764c775d33f43b25d2a0f4595b917f19ed9c158262d9f9631cc4b04cb4d02",
+    "tasks.json": "a69d16944285b3fb7bc1f9a08fab01a3b963d0acb8c49058d3af2ed9ad843650",
+    "controls.json": "368adda941130b56322ed3797aaad86b0d188d3aa26cc8e9d8732eadec766b08",
+    "../../../docs/fields/languages.mjs": "37d4b89425cfbc88a1b4535bd485c3c5952b0f3d1236c0a3d5b4d7864b886a83",
+    "../../../profiles/local-fields.mjs": "0d15f46eb1c0828a8f9c8f64e9d6f4f9b9176793e83738b946aff49e4b9592ab",
+    "../../../profiles/field-source.mjs": "ce14e9153d685e69c9d9f25ab5684fdc2ec61ba40834ab3e6f4446dd86d0bfbb",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../docs/fields/lookup.mjs": "de8a0a51f3fbaf64cc5ce7ee63dcc2a91920eb0b9b6ae8c463feb06fdc32858a",
+    "../../../docs/fields/project.mjs": "5668edcc75cd3c68911cfa31fe75ae25b9e237b3962f878a86c1cb4323deaa5e",
+    "../../../docs/fields/pick.mjs": "9679e3f299bbe83b7b89854ef145b8ca8190bc4f0c6913d3d61f21eb8578c20a",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}
