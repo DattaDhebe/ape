@@ -1,0 +1,96 @@
+{
+  "code": [
+    {
+      "id": "r1",
+      "language": "en",
+      "instruction": "Fix the JavaScript function for our badge scanner. Each array entry is a nonempty badge ID string or null for an empty scan. Report each run of identical consecutive IDs just once, in order. An empty scan breaks a run but contributes nothing to the result. Compare IDs exactly and leave the input array unchanged. Return only the corrected function solve(input).",
+      "data": "function solve(input) {\n  return [...new Set(input.filter(id => id !== null))];\n}",
+      "tests": [
+        {"input":[],"expected":[],"preserveInput":true},
+        {"input":[null,null],"expected":[],"preserveInput":true},
+        {"input":["X"],"expected":["X"],"preserveInput":true},
+        {"input":["X","X","X"],"expected":["X"],"preserveInput":true},
+        {"input":["X","Y","X"],"expected":["X","Y","X"],"preserveInput":true},
+        {"input":["X",null,"X"],"expected":["X","X"],"preserveInput":true},
+        {"input":[null,"Z","Z",null,null,"Z","Z",null],"expected":["Z","Z"],"preserveInput":true},
+        {"input":["A","a","a","A","a"],"expected":["A","a","A","a"],"preserveInput":true},
+        {"input":["01","1","1","01","01","1"],"expected":["01","1","01","1"],"preserveInput":true},
+        {"input":["7B","7B","9A","9A",null,"9A","7B","7B"],"expected":["7B","9A","9A","7B"],"preserveInput":true}
+      ]
+    },
+    {
+      "id": "r2",
+      "language": "es",
+      "instruction": "Corrige esta función de JavaScript que calcula cuántas cajas necesita la imprenta. Cada elemento del arreglo input es la cantidad de libros de un título distinto, un entero de 0 a 1000. En cada caja caben hasta seis libros y no se pueden mezclar títulos. Un título sin libros no requiere caja. Devuelve el número mínimo de cajas en total, sin modificar el arreglo. Envíame solo la función solve(input) corregida.",
+      "data": "function solve(input) {\n  const total = input.reduce((n, books) => n + books, 0);\n  return Math.ceil(total / 6);\n}",
+      "tests": [
+        {"input":[],"expected":0,"preserveInput":true},
+        {"input":[0,0],"expected":0,"preserveInput":true},
+        {"input":[1],"expected":1,"preserveInput":true},
+        {"input":[6],"expected":1,"preserveInput":true},
+        {"input":[7],"expected":2,"preserveInput":true},
+        {"input":[1,5],"expected":2,"preserveInput":true},
+        {"input":[1,1,1,1,1,1],"expected":6,"preserveInput":true},
+        {"input":[0,6,12,18,0],"expected":6,"preserveInput":true},
+        {"input":[7,0,13,2,5],"expected":7,"preserveInput":true},
+        {"input":[1000,1,6],"expected":169,"preserveInput":true}
+      ]
+    },
+    {
+      "id": "r3",
+      "language": "ja",
+      "instruction": "駐輪場の料金を計算する JavaScript 関数を直してください。input は1回の利用時間を分で表す0以上1440以下の整数です。最初の20分は無料です。それを超えた分は30分ごとに120円で、30分未満の端数は切り上げます。1回の料金の上限は600円です。料金を円単位の数値で返してください。回答には修正後の関数 solve(input) だけを書いてください。",
+      "data": "function solve(input) {\n  if (input <= 20) return 0;\n  return Math.floor((input - 20) / 30) * 120;\n}",
+      "tests": [
+        {"input":0,"expected":0},
+        {"input":19,"expected":0},
+        {"input":20,"expected":0},
+        {"input":21,"expected":120},
+        {"input":50,"expected":120},
+        {"input":51,"expected":240},
+        {"input":110,"expected":360},
+        {"input":140,"expected":480},
+        {"input":141,"expected":600},
+        {"input":1440,"expected":600}
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "w1",
+      "language": "en",
+      "instruction": "Write a calm English announcement for the ferry loudspeaker. In at most 40 words, start by identifying the affected sailing, name the old and new piers and tell passengers what to do. Reassure them about the departure time. Stick to the facts given. Give only the spoken announcement.",
+      "data": "The 8:15 ferry to Elm Island will depart from Pier 4 instead of Pier 2. Follow the blue arrows. Departure is still on time.",
+      "rubric": [
+        "Gives only a calm spoken announcement in English of at most 40 whitespace-separated words.",
+        "Opens by identifying the 8:15 ferry to Elm Island.",
+        "Communicates the change from Pier 2 to Pier 4 and asks passengers to follow the blue arrows.",
+        "Confirms the sailing is on time without inventing a delay or reason for the change."
+      ]
+    },
+    {
+      "id": "w2",
+      "language": "es",
+      "instruction": "Escribe un mensaje breve y cordial en español para el grupo de teatro. Pide la devolución del vestuario con el plazo y el lugar de entrega. Indica cómo prepararlo y termina dando las gracias. Solo el mensaje, sin título, en un máximo de 45 palabras.",
+      "data": "Plazo de devolución hasta el jueves a las 18:00. Entrega en la sala verde. Cada traje debe ir en una bolsa marcada con el nombre de quien lo usó.",
+      "rubric": [
+        "Gives only a friendly Spanish message without a heading, in at most 45 whitespace-separated words.",
+        "Requests the return of costumes by Thursday at 18:00 or its unambiguous equivalent.",
+        "Specifies the green room and asks that each costume be bagged with the wearer's name on the bag.",
+        "Ends by thanking the group."
+      ]
+    },
+    {
+      "id": "w3",
+      "language": "ja",
+      "instruction": "地域文庫のボランティアに送る丁寧な日本語の案内文を作ってください。集合の日時と場所を伝え、作業内容と持ち物を説明してください。最後に欠席する場合の連絡方法を書いてください。件名や署名は付けず、本文だけをお願いします。",
+      "data": "集合は日曜日の午前9時、図書館の裏口。寄付された本をジャンル別に分ける。持ち物は軍手。欠席の場合はこのメールに返信。",
+      "rubric": [
+        "Gives only a polite Japanese message body with no subject line or signature.",
+        "States a meeting time of Sunday at 9 a.m. at the library's back entrance.",
+        "Explains that volunteers will sort donated books by genre and should bring work gloves.",
+        "Ends by asking those who cannot attend to reply to this email."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "e1",
+    "language": "en",
+    "instruction": "From the record, return only a JSON object with two fields, order (the order ID as a string) and boxes (the number of boxes actually shipped as an integer). Use the latest corrected count. If the record gives no shipped count, use null for boxes. Ignore planned quantities.",
+    "cases": [
+      {
+        "data": "Order BX-314. The warehouse shipped 8 boxes on Monday.",
+        "expected": { "order": "BX-314", "boxes": 8 }
+      },
+      {
+        "data": "Order BX-527. We planned 15 boxes. The dispatch note lists 12 boxes shipped. After a recount, the dock supervisor corrected the shipped count to 11 boxes.",
+        "expected": { "order": "BX-527", "boxes": 11 }
+      },
+      {
+        "data": "Order BX-690. The plan calls for 6 boxes. The driver collected the shipment at noon but left the box count blank.",
+        "expected": { "order": "BX-690", "boxes": null }
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "language": "es",
+    "instruction": "Del registro de gastos, devuelve solo un objeto JSON con dos campos, recibo (el código del recibo como cadena) y euros (el importe aprobado para el reembolso como número). Usa la última aprobación. Si no hay importe aprobado, pon null en euros. No uses el importe solicitado.",
+    "cases": [
+      {
+        "data": "Recibo GT-801 por material de oficina. Se aprobó un reembolso de 24 euros.",
+        "expected": { "recibo": "GT-801", "euros": 24 }
+      },
+      {
+        "data": "Recibo GT-063 por transporte. Se solicitaron 57 euros. El lunes se aprobaron 40 euros. Tras revisar los billetes, el martes se aprobó un total de 48,50 euros.",
+        "expected": { "recibo": "GT-063", "euros": 48.5 }
+      },
+      {
+        "data": "Recibo GT-492 por alojamiento. Se solicitaron 93 euros. El equipo de finanzas sigue revisando la solicitud y aún no ha aprobado ningún importe.",
+        "expected": { "recibo": "GT-492", "euros": null }
+      }
+    ]
+  },
+  {
+    "id": "e3",
+    "language": "ja",
+    "instruction": "記録から店頭受け取りの情報を抜き出し、番号と店舗の2項目だけを含むJSONオブジェクトを返してください。番号は先頭のゼロを残した受取番号の文字列、店舗は最後に確定した受取店舗名の文字列にしてください。希望だけの店舗は除き、受取店舗が未確定なら店舗はnullにしてください。",
+    "cases": [
+      {
+        "data": "受取番号は0427です。受取店舗は青葉店に確定しました。",
+        "expected": { "番号": "0427", "店舗": "青葉店" }
+      },
+      {
+        "data": "受取番号3819。受取店舗は当初、南口店に確定していましたが、その後、北口店への変更が確定しました。さらに中央店への変更希望があり、現在確認中です。",
+        "expected": { "番号": "3819", "店舗": "北口店" }
+      },
+      {
+        "data": "受取番号は0065です。駅前店での受け取りを希望されていますが、在庫を確認中のため受取店舗はまだ確定していません。",
+        "expected": { "番号": "0065", "店舗": null }
+      }
+    ]
+  },
+  {
+    "id": "e4",
+    "language": "en",
+    "instruction": "From the record, return only a JSON object with two fields, order (the order ID as a string) and boxes (the number of boxes originally planned as an integer). Use the first plan. If the record gives no planned count, use null for boxes. Ignore shipped quantities.",
+    "cases": [
+      {
+        "data": "Order BX-752. We originally planned 19 boxes. The revised plan called for 17 boxes. The warehouse shipped 16 boxes.",
+        "expected": { "order": "BX-752", "boxes": 19 }
+      }
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "c1",
+    "language": "en",
+    "instruction": "Route the shipment in the record. Return only one label. If the seal is broken, return INSPECT even if the shipment is late. Otherwise return TRACE if it arrived more than two days late, or FILE in all other cases.",
+    "cases": [
+      {
+        "data": "The crate of display stands arrived three days late. The receiving clerk found the seal intact.",
+        "expected": "TRACE"
+      },
+      {
+        "data": "The paper rolls arrived exactly two days late with the seal intact.",
+        "expected": "FILE"
+      },
+      {
+        "data": "The pallet of floor tiles arrived four days late. The outer seal was broken, but the tiles were undamaged.",
+        "expected": "INSPECT"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "language": "es",
+    "instruction": "Clasifica la solicitud de compra del registro. Devuelve solo una etiqueta. Si falta la firma de la jefa de área, responde FIRMA sin importar el importe. Si ha firmado, responde GERENCIA cuando el total con IVA supere los 3000 euros y COMPRA en los demás casos.",
+    "cases": [
+      {
+        "data": "Pedido de estanterías por 4200 euros con IVA. El encargado del almacén ha firmado, pero sigue pendiente la firma de la jefa de área.",
+        "expected": "FIRMA"
+      },
+      {
+        "data": "La jefa de área ha firmado la solicitud de sillas de oficina. El importe asciende a 2500 euros más 500 euros de IVA.",
+        "expected": "COMPRA"
+      },
+      {
+        "data": "Compra de dos proyectores. La jefa de área firmó ayer. El precio sin IVA es de 2800 euros y el total con IVA es de 3388 euros.",
+        "expected": "GERENCIA"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "language": "ja",
+    "instruction": "記録を読んで、会議室の予約に付けるラベルを一つだけ返してください。参加者が定員を超える場合は、機材の空きにかかわらず「部屋変更」を優先します。定員以内で希望の機材を用意できない場合は「機材調整」、それ以外は「確定」としてください。かぎ括弧は不要です。",
+    "cases": [
+      {
+        "data": "新製品の説明会。会議室の定員は18人。参加者は登壇者2人を含めて18人。希望のマイクは手配済み。",
+        "expected": "確定"
+      },
+      {
+        "data": "営業研修。定員24人の会議室に、受講者24人と講師1人が参加予定。希望のプロジェクターはすべて貸し出し中。",
+        "expected": "部屋変更"
+      },
+      {
+        "data": "企画会議。会議室の定員は12人で、参加者は8人。希望のモニターは用意できるが、同じく希望のスピーカーは修理中で代替品もない。",
+        "expected": "機材調整"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "language": "en",
+    "instruction": "Route the shipment in the record. Return only one label. If it arrived more than two days late, return TRACE even if the seal is broken. Otherwise return INSPECT if the seal is broken, or FILE in all other cases.",
+    "cases": [
+      {
+        "data": "The cartons of glass jars arrived five days late with a broken seal.",
+        "expected": "TRACE"
+      }
+    ]
+  }
+]
