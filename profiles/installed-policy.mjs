@@ -10,7 +10,7 @@ const plan = '36b823a8229151e4cff51cea20b21d2570a1939f2477490920c8bd36f8436a87';
 const safeguard = 'b283d5accf177f5518d27b9638215bb4c654b068440117efcd9b9844a4d0a0d9';
 const ledger = 'd19d864f6b92343b6eecd82c0267ed852f61f2d1ed2537191b2cf37e460b9188';
 
-async function directGuides(root, guide) {
+export async function directGuides(root, guide) {
   const read = async file => {
     const path = join(root, file);
     const stat = await lstat(path);

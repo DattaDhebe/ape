@@ -83,10 +83,20 @@ export async function respond(turn, full = false) {
 
 // The 4B study uses the stock client role as its baseline. No automatic
 // model switching, role replacement or 7B-specific delivery on this path.
-export async function standard4B({ agent, request, cwd, endpoint }) {
+export async function standard4B(turn, full = false) {
+  const { agent, request, cwd, endpoint } = turn;
+  let state = null;
+  if (!full && request.includes('\n')) {
+    // An unavailable or unverified optional policy must leave the original turn intact.
+    try { state = await (await import('./profiles/semantic-state.mjs')).selectState(turn); }
+    catch { state = null; }
+  }
   const result = await send({ agent, request, cwd, endpoint, model: 'qwen3:4b-instruct',
-    inspect: ({ original }) => original });
-  return { text: result.answer, status: 'Qwen3 4B Instruct · kept the standard role and original reply.', result };
+    inspect: state?.inspect ?? (({ original }) => original) });
+  const status = state && result.call.compact ?
+    'Qwen3 4B Instruct · used the latest of ' + state.runs + ' complete test runs. --full keeps the entire log.' :
+    'Qwen3 4B Instruct · kept the standard role and original reply.';
+  return { text: result.answer, status, result };
 }
 
 // Keep advice on the status stream. Preserve the answer, usage and the
@@ -109,6 +119,9 @@ export async function runAsk(args, command = 'node ask.mjs') {
   const [agent, ...flags] = args;
   const help = 'Usage: ' + command + ' codex|claude [--full] [--4b] [--track]\n' +
     '       ' + command + ' codex|claude --4b --track --reuse\n' +
+    '       ' + command + ' --state-status | --state-preview\n' +
+    'Check semantic state eligibility or preview a piped test history offline. No model call.\n' +
+    'Only verified --4b configurations can use the latest test run. --full keeps all runs.\n' +
     'From a trusted Git project root, enter independent read-only tasks or pipe one multiline request.\n' +
     'Requires local Ollama and the chosen native CLI. The default model is qwen2.5-coder:7b.\n' +
     'Paste the relevant code or data. This read-only session cannot inspect source files or make edits.\n' +
@@ -124,6 +137,10 @@ export async function runAsk(args, command = 'node ask.mjs') {
     'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +
     'Interactive tracking also records first tries, retries and your ratings for cost per success.';
   if (agent === '--help' || agent === '-h') return console.log(help);
+  if (['--state-status', '--state-preview'].includes(agent) && flags.length === 0) {
+    const { stateCommand } = await import('./profiles/semantic-state.mjs');
+    return stateCommand(agent);
+  }
   if (!['codex', 'claude'].includes(agent) || new Set(flags).size !== flags.length ||
       flags.some(flag => !['--full', '--4b', '--track', '--reuse'].includes(flag))) {
     throw new Error(help);
@@ -133,7 +150,8 @@ export async function runAsk(args, command = 'node ask.mjs') {
     const { rememberSession } = await import('./profiles/remember-session.mjs');
     return rememberSession(agent);
   }
-  const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
+  const run = flags.includes('--4b') ? standard4B : respond;
+  const handle = turn => run(turn, flags.includes('--full'));
   const track = flags.includes('--track');
   const ask = track ? trackedAsk(handle, flags.includes('--full')) : handle;
   if (track && process.stdin.isTTY) {

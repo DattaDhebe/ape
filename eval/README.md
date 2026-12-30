@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**▶ Compare semantic state across five clients**](https://dattadhebe.github.io/ape/state/#compare) · [240 attempts](agent/state/README.md) · [All rounds and languages](agent/state/results.md). The compact input recovered correct answers in every client. Zero baseline passes leave savings per success undefined.
+
 [Does removing Markdown fix a failed repair?](https://dattadhebe.github.io/ape/fields/repairs.html) Across [144 calls testing wording](agent/return-code/README.md) and [216 testing structure](agent/plain-reply/README.md), neither check recovered a correct answer. The comparison includes an unchanged repeat of each original setup and ten executable tests per repair.
 
 [What happens after a file edit?](agent/refresh/README.md) Both clients received the entire current attachment in 448 attempts. All 48 local answers passed. An edit cut eligibility in half. Code and writing regressions kept both clients below the overall target. [Compare prices and workloads](https://dattadhebe.github.io/ape/fields/#mixed-tasks).

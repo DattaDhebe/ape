@@ -8,6 +8,9 @@
   const controls = Array.from(document.querySelectorAll('[data-measure]'));
   const measures = controls.map(button => button.dataset.measure);
   const metadata = {
+    state:['APE + latest run','Five clients · 240 attempts · English, Spanish, French and Japanese',
+      'Both full-history baselines had zero passes. Cost savings per success are undefined. Six calls lacked usage. Compare within each client.',
+      '../state/'],
     repeat:['APE + stable context','288 sessions · New requests, one cold start per four tasks',
       'The new tasks used more tokens with both agents. Compare the two cache prices to see how discounts affect the result.',
       '../languages/warm-path.html?study=repeat'],
@@ -117,7 +120,8 @@
         }
         return value;
       });
-      const [label,cls] = delta(...values,pair.before.missing || pair.after.missing);
+      const [label,cls] = measure && pair.matched === false ? ['Inconclusive',''] :
+        delta(...values,pair.before.missing || pair.after.missing);
       change.textContent = label;
       change.className = 'delta '+cls;
     }
@@ -168,7 +172,7 @@
   }
   function select(id,auto) {
     stop();
-    const key = Object.hasOwn(data,id) ? id : 'repeat';
+    const key = Object.hasOwn(data,id) ? id : 'state';
     choose.value = key;
     const [after,scope,note,drill] = metadata[key];
     byId('scope').textContent = scope + (key==='models' ? '' : ' · Qwen3 4B Instruct');

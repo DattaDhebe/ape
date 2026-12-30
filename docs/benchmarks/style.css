@@ -54,7 +54,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .after{--tone:var(--after)}
 #legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--tone);margin-right:8px}
 #chart{padding-block:0 10px}
-.result{display:grid;grid-template-columns:minmax(160px,1.25fr) 4fr minmax(100px,.85fr);gap:20px;align-items:center;padding-block:27px;border-top:1px solid var(--stroke)}
+.result{display:grid;grid-template-columns:minmax(160px,1.25fr) 4fr minmax(126px,.95fr);gap:20px;align-items:center;padding-block:27px;border-top:1px solid var(--stroke)}
 h2{font-size:1.18rem;letter-spacing:-.03em;line-height:1.25}
 .changes{font-size:.85rem;color:var(--muted);margin-top:5px}
 .bars{display:grid;gap:10px}

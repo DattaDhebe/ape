@@ -11,10 +11,12 @@ const [html,script,agents,readme,report,models] = await Promise.all([
     'README.md','eval/global/MODELS.md'].map(read),modelExport(),
 ]);
 
-test('the live charts use the six verified agent comparisons and five direct models', async () => {
+test('the live charts use the seven agent comparisons and five direct models', async () => {
   assert.equal(agents,await build());
   const data = runInNewContext(agents+'\nagentStudies');
-  assert.equal(Object.keys(data).length,6);
+  assert.equal(Object.keys(data).length,7);
+  assert.equal(data.state.length,5);
+  assert.ok(data.state.every(p => p.before.n === 16 && p.after.n === 16 && typeof p.matched === 'boolean'));
   assert.match(html,/connect-src 'none'/);
   assert.doesNotMatch(html+script,/<img |<canvas|\.png|\.gif|\.svg|fetch\(|innerHTML/);
   assert.doesNotMatch(readme,/assets\/(?:cache-comparison|benchmark-|agent-savings|accuracy-|verified-repairs|savings-dashboard|save-test-)/);

@@ -262,6 +262,40 @@ npx --ignore-scripts DattaDhebe/ape accept --object
 
 Both modes accept up to 64 KiB of UTF-8. For local use after cloning, replace `npx --ignore-scripts DattaDhebe/ape` with `node cli.mjs`. Remove the filter to undo it. Project setup leaves ordinary chat alone.
 
+## Semantic state
+
+[**▶ Replay the state change**](https://dattadhebe.github.io/ape/state/?play=1) · [**Try a model switch**](https://dattadhebe.github.io/ape/state/#decision) · [**Compare the five clients**](https://dattadhebe.github.io/ape/state/#compare)
+
+A question about the latest failures can use a fresh snapshot of each test. A question about when a test broke needs the older results too. The [state model](../docs/state/semantic.mjs) preserves the original question, updates the latest complete run and checks that every file is present in the same order.
+
+### Try it without a model call
+
+In an APE checkout, see which local configurations qualify.
+
+```sh
+node ape-start.mjs ask --state-status
+```
+
+Open [Try the example locally](https://dattadhebe.github.io/ape/state/#try), edit the shop example and inspect the shorter input in your browser. To use the CLI, save the original example in a UTF-8 file called `runs.txt`. Choose the command for your shell.
+
+```sh
+node ape-start.mjs ask --state-preview < runs.txt
+```
+
+```powershell
+Get-Content -Raw -Encoding utf8 runs.txt | node ape-start.mjs ask --state-preview
+```
+
+The preview writes the proposed input to standard output and its decision to standard error. The shop example keeps the task and the last 16 of 192 test rows. It neither calls a provider nor credits the dashboard with savings. The preview is a manual inspection tool. An automatic request must also pass the evidence checks.
+
+### When does the launcher shorten a request?
+
+1. **Check the session.** The local `ape ask codex --4b` and `ape ask claude --4b` launchers read a multiline request from a pipe. APE checks the client build, local Qwen3 4B Instruct digest, Ollama version, tool definitions, sampling settings and stock role. A fresh `ape setup --agent all --yes --verify` must match the measured project guides and receipt. A changed or unsupported setup keeps the full input.
+2. **Check the question.** A [reviewed question](../eval/agent/state/cases.json) comes first, then a blank line and repeated runs of `PASS shop/cart/add.test.js` or `FAIL shop/cart/add.test.js` style rows. The classifier and deterministic check must agree. The current scope is 10–16 complete runs of 12–22 suites, 140–265 rows overall, with one or two failures in the final run. Each file has two to four directory components and ends in `.test.js` or `.spec.ts`. Missing rows, commentary, changed path order and unseen wording keep the full request.
+3. **Check both baselines.** The evidence must show at least 30% lower estimated cost per success in each round and overall at both cache prices. No previously correct answer may be lost. The [benchmark](../eval/agent/state/README.md) lists every comparison. Pi, Qwen Code and OpenCode use benchmark adapters only. Hosted agents and models have no approved configuration.
+
+Add `--full` to keep all test results regardless of eligibility. The policy never chooses a different model or changes a provider account. Ordinary project rules cannot read your native chat history. State updates run in memory and never execute the pasted data.
+
 ## Optional local launcher
 
 The project rules above work in your usual agent without Ollama. For a read-only task with pasted code or data, you can also use a local model.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>APE · Semantic state across five coding agents</title>
+  <meta name="description" content="Replay a failing test suite, check which models qualify for shorter input and inspect the costs of all 240 attempts.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/state/">
+  <link rel="stylesheet" href="state.css">
+  <script type="module" src="view.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#compare">Five agents</a>
+  <a href="../benchmarks/?play=1#state">Play metrics</a>
+  <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/state">Evidence ↗</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">Semantic state · Interactive guide</p>
+  <h1>Which tests are still failing?</h1>
+  <p class="lead">One shop ran 16 tests 12 times. Follow the failures and see when APE can keep just the latest run.</p>
+  <noscript>Enable JavaScript to replay the example, or <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/state/results.md">read all results</a>.</noscript>
+  <section class="surface" aria-labelledby="evolution">
+    <div class="head">
+      <h2 id="evolution">From history to current state</h2>
+      <button id="play" type="button" aria-pressed="false">▶ Play runs</button>
+    </div>
+    <div class="question" role="group" aria-label="Question about the data">
+      <button id="latest" type="button" aria-pressed="true">Still failing</button>
+      <button id="past" type="button" aria-pressed="false">Failed at any time</button>
+    </div>
+    <div id="replay">
+      <div>
+        <div class="row"><strong>Run <output for="seek" id="position">12 of 12</output></strong>
+          <span class="key"><span class="good">Pass</span><span class="bad">Fail</span></span>
+        </div>
+        <div id="matrix" role="img" aria-label="Failures by test and run"></div>
+        <label class="slider">First<input id="seek" type="range" min="1" max="12" value="12" aria-label="Choose a test run">Latest</label>
+      </div>
+      <div class="flow" aria-hidden="true"><span>→</span></div>
+      <div class="snapshot">
+        <p class="kicker" id="kind">Candidate input</p>
+        <div class="numbers"><span id="before">192</span> → <strong id="after">16</strong></div>
+        <strong id="caption">test results retained</strong>
+        <div id="kept" aria-hidden="true"></div>
+        <p id="effect"></p>
+        <div class="output" aria-live="polite">
+          <strong id="answer"></strong>
+          <ul id="paths"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Synthetic shop example. One column represents one run. The illustration counts rows. Billable tokens include the task, project rules, agent instructions and answer.</p>
+  </section>
+  <section class="surface" aria-labelledby="decision">
+    <h2 id="decision">Would APE shorten this request?</h2>
+    <div class="controls">
+      <label>Client<select id="agent">
+        <option value="claude">Claude Code</option><option value="codex">Codex</option>
+        <option value="pi">Pi</option><option value="qwen">Qwen Code</option><option value="opencode">OpenCode</option>
+        <option value="other">Other client</option>
+      </select></label>
+      <label>Active model<select id="model">
+        <option value="qwen">Local Qwen3 4B Instruct</option><option value="opus">Claude Opus 4.5</option>
+        <option value="unknown">Other or changed model</option>
+      </select></label>
+      <label>Request<select id="scope"><option value="matched">Reviewed question</option><option value="changed">Unseen wording</option><option value="full">Keep full input</option></select></label>
+    </div>
+    <ol id="gate"></ol>
+    <div id="verdict" role="status"></div>
+    <p class="fine">To qualify, a configuration must save at least 30% per correct answer against both baselines, at both cache prices, in each round and overall. Every previously correct answer must still pass. This preview assumes the tested client version and project guide.</p>
+    <details>
+      <summary>How often did the local classifier choose correctly?</summary>
+      <p>APE’s local classifier learned from 80 synthetic questions in four languages. It selects between using the latest test state and keeping the history. The state holds the unchanged task, the last complete set of results and the next action.</p>
+      <div id="intent"></div>
+      <p id="safety"></p>
+      <p>The original <a href="https://arxiv.org/html/2611.05306v1#S5.SS1">Semantic State Space Model proposal</a> describes post-training a language model. This smaller implementation uses a text classifier and checked state updates. It does not train or replace the coding model.</p>
+    </details>
+    <details id="try">
+      <summary>Try the example locally</summary>
+      <p>Edit the example or paste a test history. The preview runs in your browser. It never uploads, stores or executes your data. It shows the candidate even when automatic use is off.</p>
+      <label for="phrase">Example question</label>
+      <select id="phrase"></select>
+      <label for="example">Request and test results</label>
+      <textarea id="example" rows="6" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+      <div class="row"><button type="button" id="select">Select input</button><button type="button" id="restore">Restore example</button></div>
+      <p id="preview" role="status"></p>
+      <textarea id="result" readonly rows="6" aria-label="Preview of the candidate input" spellcheck="false"></textarea>
+      <button type="button" id="select-result">Select preview</button>
+      <a href="https://github.com/DattaDhebe/ape/blob/main/docs/tools.md#semantic-state">Setup and opt-out ↗</a>
+    </details>
+  </section>
+  <section id="compare" aria-labelledby="bench">
+    <p class="kicker">240 attempts · Four languages · Two rounds</p>
+    <h2 id="bench">Five clients, one local model</h2>
+    <p class="lead">Compare each client with itself. The middle bar shows what happened with the APE guide alone.</p>
+    <div class="surface">
+      <div class="controls">
+        <label>Measure<select id="metric"><option value="passes">First passes</option><option value="tokens">Total tokens</option><option value="price">Cost per success</option></select></label>
+        <label>Round<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+        <label>Language<select id="language"><option value="">All four</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
+        <label id="price-field" hidden>Cache reads<select id="price"><option value="discounted">10% of fresh input</option><option value="full">Full input price</option></select></label>
+      </div>
+      <div class="key legend"><span class="original">Original</span><span class="installed">Guide only</span><span class="compact">Guide + latest run</span></div>
+      <div id="chart" aria-live="polite"></div>
+      <p class="fine"><strong>Automatic shortening stays off.</strong> Every full-history baseline had zero passes. Six attempts had missing usage and 29 others reached the 192-token limit. A percentage saving per correct answer cannot be calculated.</p>
+      <p class="fine">Local Qwen3 4B Instruct on eight synthetic test histories. A missing charge makes token totals lower bounds and cost unknown. Zero passes leave cost per success undefined. No retries.</p>
+      <details>
+        <summary>How did we count and compare?</summary>
+        <p>Each agent answered each question once per setup in two rounds. The answer had to list exactly the latest failed paths, in order. The benchmark measures a test-log question. It cannot establish savings on software repairs.</p>
+        <p>Codex and Claude Code used a 12,288-token context with a cold start per eight calls. Pi, Qwen Code and OpenCode used 24,576 tokens and cold starts on every call. Their adapters are for benchmarking only.</p>
+        <p>Estimated USD per million tokens are $1 fresh, $0.10 or $1 cached, $1.25 written and $4 generated. Cost per success includes failures. Local setup once over 200 uses adds no provider fee. No provider bills were measured.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/state/README.md">Method</a>
+  <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/state/results.md">All comparisons</a>
+  <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/state/attempts.csv">Attempt CSV</a>
+  <a href="../benchmarks/?play=1#state">Play the results →</a></footer>
+</body>
+</html>

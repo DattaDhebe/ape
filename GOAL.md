@@ -10,9 +10,13 @@ Make this work across human languages, writing systems and programming languages
 
 ## Current status
 
-**The overall goal remains open as of 30 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
+**The overall goal remains open as of 31 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
+
+### Can one test run replace the entire history?
+
+Across [240 attempts in five clients](eval/agent/state/README.md), no full-history reply passed the exact path check. With the newest complete run, Pi passed 16/16, Qwen Code 13/16, Claude Code 6/16, OpenCode 5/16 and Codex 2/16. Zero baseline passes prevent a savings estimate. Six attempts lacked usage and another 29 reached the output cap. The automatic policy stays off. [Explore the model and workload checks](https://dattadhebe.github.io/ape/state/#decision) · [See all three setups](https://dattadhebe.github.io/ape/state/#compare).
 
 ### Did a plain-code check help users get working functions?
 

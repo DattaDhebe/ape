@@ -39,6 +39,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Compare two separate 288-session studies at different cache prices](https://dattadhebe.github.io/ape/languages/warm-path.html)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)
 - [Compare 448 attempts with full data attached, including edited files and unrelated tasks](https://dattadhebe.github.io/ape/fields/#mixed-tasks)
+- [Explore semantic state and compare five agents on test histories](https://dattadhebe.github.io/ape/state/)
 - [Compare code repairs and find the source lines in a Markdown reply](https://dattadhebe.github.io/ape/fields/repairs.html)
 - [Explore how many more tasks would have to pass to reach a cost target](https://dattadhebe.github.io/ape/fields/#budget)
 - [Check why two local classification rules stayed off](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/verdict/README.md)

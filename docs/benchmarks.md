@@ -7,6 +7,7 @@
 Compare each experiment with its own baseline. Check the number of correct answers, retries and missing charges before interpreting savings. The results below come from local runs with specific tasks and models.
 
 - [Testing individual changes](#testing-individual-changes)
+- [Semantic state across five clients](#semantic-state-across-five-clients)
 - [Do plain-code replies pass more tests?](#do-plain-code-replies-pass-more-tests)
 - [Does a shared opening improve results?](#does-a-shared-opening-improve-results)
 - [Do shorter instructions pay off?](#do-shorter-instructions-pay-off)
@@ -41,6 +42,12 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 [Compare the original project, APE’s guide and an experimental first read](../eval/agent/opening-read/results.md). Claude Code completed 11 of 24 tasks correctly, up from 7. Codex went from 4 to 6. All additional passes came from two Spanish requests. A pause left the full Codex cost unknown. [Explore both rounds and cache prices](https://dattadhebe.github.io/ape/opening-read/#sessions).
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
+
+### Semantic state across five clients
+
+[**▶ Replay 12 runs**](https://dattadhebe.github.io/ape/state/?play=1) · [**Check compatibility**](https://dattadhebe.github.io/ape/state/#decision) · [**Play cost, tokens and first passes**](https://dattadhebe.github.io/ape/benchmarks/?play=1#state)
+
+The [new comparison](../eval/agent/state/README.md) uses the same eight synthetic histories in Codex, Claude Code, Pi, Qwen Code and OpenCode with local Qwen3 4B Instruct. The [three bars](https://dattadhebe.github.io/ape/state/#compare) separate the original project, the guide alone and the guide with only the latest complete run. Switch languages and rounds to see what the totals hide.
 
 ### Do plain-code replies pass more tests?
 

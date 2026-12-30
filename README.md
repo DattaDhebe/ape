@@ -10,10 +10,10 @@
 
 **Give your coding agent a plain-language request. Check its work and track what you save.**
 
-**[▶ Play the benchmarks](https://dattadhebe.github.io/ape/benchmarks/?play=1)** · **[▶ Compare five AI models](https://dattadhebe.github.io/ape/benchmarks/?play=1#models)** · [Architecture](#architecture) · [Read the results](#agent-benchmark)
+**[▶ Play the benchmarks](https://dattadhebe.github.io/ape/benchmarks/?play=1#state)** · **[▶ Compare five AI models](https://dattadhebe.github.io/ape/benchmarks/?play=1#models)** · [Architecture](#architecture) · [Read the results](#agent-benchmark)
 
 **[Try the Save button challenge](https://dattadhebe.github.io/ape/#practice)** · [Español](https://dattadhebe.github.io/ape/#practice/es) · [Set up an agent](#get-started-with-any-coding-agent)<br>
-**[See live savings by turn, session, week and month](#live-savings)** · [Five-agent benchmarks](https://dattadhebe.github.io/ape/reporter/feedback.html) · [v0.8.0 release guide](releases/v0.8.0.md)
+**[See live savings by turn, session, week and month](#live-savings)** · [Semantic state · five clients](https://dattadhebe.github.io/ape/state/?play=1) · [v0.8.0 release guide](releases/v0.8.0.md)
 
 [![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [MIT license](LICENSE) · [Contribute](#contribute) · [♡ Sponsor APE](https://github.com/sponsors/DattaDhebe) · [Brave Rewards](https://github.com/DattaDhebe#brave-rewards)
 
@@ -127,7 +127,34 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
-[**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+[**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Semantic state across five coding agents
+
+[**▶ Watch 192 test results become 16**](https://dattadhebe.github.io/ape/state/?play=1) · [**Try a model switch**](https://dattadhebe.github.io/ape/state/#decision) · [**▶ Compare five clients**](https://dattadhebe.github.io/ape/benchmarks/?play=1#state)
+
+When you ask which tests are still failing, APE can carry forward the newest complete run. Ask which tests were flaky and it keeps the history. [Try the offline preview](docs/tools.md#semantic-state).
+
+```mermaid
+flowchart LR
+    A["Question + test runs"] --> B{"Latest results only?"}
+    B -->|Yes| C{"Verified client, model and savings?"}
+    C -->|Yes| D["Latest complete run"]
+    B -->|No or unclear| E["Full request"]
+    C -->|No| E
+```
+
+**[240 attempts](eval/agent/state/README.md)** · Local Qwen3 4B Instruct · English, Spanish, French and Japanese. Each client received eight tasks twice per setup. The original project and APE with compact input are compared below. [Inspect the guide-only control, both rounds and both prices](https://dattadhebe.github.io/ape/state/#compare).
+
+| Client | First passes | Total tokens | Token reduction | Estimated cost per compact success |
+|---|---:|---:|---:|---:|
+| Codex | 0/16 → 2/16 | ≥ 94,544 → 88,880 | Unknown | $0.0112450 |
+| Claude Code | 0/16 → 6/16 | 52,866 → 28,561 | 45.97% | $0.0048820 |
+| Pi | 0/16 → 16/16 | 38,979 → 12,536 | 67.84% | $0.0008199 |
+| Qwen Code | 0/16 → 13/16 | 80,509 → 54,703 | 32.05% | $0.0042562 |
+| OpenCode | 0/16 → 5/16 | 130,070 → 102,492 | 21.20% | $0.0207240 |
+
+**Automatic compaction stays off.** Every original and guide-only baseline scored zero, so relative savings per correct answer are undefined. Six attempts lacked usage. Of those, three were in the original Codex group. Another 29 replies reached the 192-token cap in the three additional clients. Prices assume cache reads at 10% of fresh input. These are synthetic test-log questions. [Try the local preview](https://dattadhebe.github.io/ape/state/#try) or [inspect the results](eval/agent/state/results.md).
 
 ### Did removing Markdown improve code repairs?
 

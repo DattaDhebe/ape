@@ -1,0 +1,58 @@
+{
+  "en": {
+    "current": [
+      "From the final run, copy out just the paths marked FAIL. One per line, in the order shown.",
+      "I need a rerun list for the newest build. Give only its failing test file paths, each on a separate line, without sorting them.",
+      "Take the last batch of tests and keep only the failures. Return their file paths alone, one to a line, following the log order.",
+      "Which test files failed on the very last execution? Just their paths, in the same sequence as the input, with a newline between them."
+    ],
+    "history": [
+      "From the final run, copy out just the paths marked FAIL that were green the run before. One per line, in the order shown.",
+      "I need the paths of the files that failed on every run except the newest one. Keep the log order.",
+      "How many failures were there across all runs, counting a test again each time it failed?",
+      "List only failing paths from the latest run, one per line, but put the longest streak of failures first."
+    ]
+  },
+  "es": {
+    "current": [
+      "De la última tanda, copia nada más las rutas con FAIL. Una por renglón, tal como vienen ordenadas.",
+      "Necesito saber qué ficheros de prueba han fallado en la ejecución más reciente. Solo sus rutas, cada una en una línea y sin cambiar el orden de entrada.",
+      "Quédate con la última pasada de pruebas. Pon en líneas separadas las rutas de los archivos que dieron error, en el mismo orden del registro y sin comentarios.",
+      "¿Qué pruebas no pasaron la última vez que se ejecutaron? Dame sus rutas y nada más, una por línea, respetando la secuencia del listado."
+    ],
+    "history": [
+      "De la última tanda, copia solo las rutas con FAIL que en la anterior tenían PASS. Una por renglón, tal como vienen ordenadas.",
+      "¿Qué ficheros de prueba volvieron a pasar tras fallar en dos o más ejecuciones seguidas?",
+      "Suma los fallos de todas las tandas y dime cuántos corresponden a cada ruta.",
+      "Quiero las rutas que fallan en la última pasada, una por línea, ordenadas por la primera vez que dieron error."
+    ]
+  },
+  "fr": {
+    "current": [
+      "Sur la toute dernière exécution, quels fichiers de test portent la mention FAIL ? Donne leurs chemins et rien d’autre, un par ligne, dans l’ordre du journal.",
+      "Je veux relancer les tests qui ont raté au dernier passage. Recopie seulement les chemins de ces fichiers, chacun sur sa ligne, dans l’ordre où ils apparaissent.",
+      "Prends la série de tests la plus récente. Ne renvoie que les chemins des fichiers en échec, à raison d’un par ligne, sans modifier leur ordre.",
+      "Pour le dernier lancement des tests, relève les échecs. Uniquement les chemins correspondants, un sur chaque ligne, en suivant l’ordre fourni."
+    ],
+    "history": [
+      "Sur la toute dernière exécution, quels fichiers de test portent la mention FAIL pour la première fois ? Un chemin par ligne dans l’ordre du journal.",
+      "Recopie les chemins des tests qui ont changé de résultat entre les deux derniers passages, même ceux qui réussissent maintenant.",
+      "Donne le nombre total d’échecs sur l’ensemble des exécutions en comptant les récidives.",
+      "Pour le dernier lancement, affiche uniquement les chemins en échec, un par ligne, en commençant par ceux qui ont le plus souvent échoué."
+    ]
+  },
+  "ja": {
+    "current": [
+      "一番新しい実行で FAIL になったテストファイルのパスだけを、ログに出てくる順に改行で区切ってください。",
+      "直近のテスト実行で失敗したファイルを知りたいです。入力順のまま、各行にパスを一つだけ載せてください。",
+      "最後に実行した分から失敗したテストを拾って、表示順を変えずにパスだけを一つずつ別の行に書き出してください。",
+      "最新の実行分で落ちたテストはどのファイルですか？ 一覧の上から順に、ファイルパスのみを1行ずつお願いします。"
+    ],
+    "history": [
+      "一番新しい実行で初めて FAIL になったテストファイルのパスだけを、ログに出てくる順に改行で区切ってください。",
+      "直近のテスト実行で成功に変わったファイルを教えてください。前回も成功したものは除いてください。",
+      "すべての実行分を合わせると、失敗は延べ何件ですか？ 同じテストが何度も落ちたらその都度数えてください。",
+      "最新の実行分で落ちたテストのパスだけを1行ずつ、これまでに失敗した回数の多い順に並べてください。"
+    ]
+  }
+}

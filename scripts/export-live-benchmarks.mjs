@@ -9,6 +9,9 @@ import { summary } from '../eval/agent/extra-clients/score.mjs';
 import { published as constrained } from '../eval/agent/constrained/report.mjs';
 import { mix } from '../eval/agent/constrained/summary.mjs';
 
+import { published as state } from '../eval/agent/state/report.mjs';
+import { breakdown, labels } from '../docs/state/metrics.mjs';
+
 const clients = { codex:'Codex', claude:'Claude Code', opencode:'OpenCode', pi:'Pi', qwen:'Qwen Code' };
 function arm(t) {
   return {
@@ -25,7 +28,12 @@ const stable = data => data.display.rows.filter(r => !r.repeat && r.language ===
 
 export async function build() {
   const suite = await publishedResults();
+  const testRuns = await state();
   const rows = {
+    state:Object.keys(labels).map(agent => {
+      const { original, compact, vsOriginal, matched } = breakdown(testRuns.rows, agent);
+      return { ...pair({ agent, ...vsOriginal, baseline:original, optimized:compact }), matched };
+    }),
     repeat:stable(await repeat()),
     first:stable(await first()),
     repairs:(await repairs()).rows.filter(r => !r.repeat && r.language==='all' && r.filter==='all')
