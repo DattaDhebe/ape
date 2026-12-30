@@ -32,9 +32,8 @@ try {
       throw new Error('On-demand setup is recorded here. Use setup --on-demand --check or setup --on-demand --undo first.');
     }
     await import('./setup-entry.mjs');
-    if (['--help', '-h'].includes(command) || setup && args.some(a => ['--help','-h'].includes(a))) {
-      console.log(help);
-    }
+    const showHelp = ['--help', '-h'].includes(command) || setup && args.some(a => ['--help', '-h'].includes(a));
+    if (showHelp && !process.exitCode) console.log(help);
   }
 } catch (error) {
   console.error(error.message);

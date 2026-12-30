@@ -55,7 +55,7 @@ function project(t) {
 test('both packaged commands include the on-demand installer and the standalone hook', () => {
   assert.equal(manifest.bin.ape, 'ape-start.mjs');
   assert.equal(manifest.bin['agent-prompt-engineer'], manifest.bin.ape);
-  for (const path of [manifest.bin.ape, 'on-demand-setup.mjs', 'profiles/sibling-test.mjs',
+  for (const path of [manifest.bin.ape, 'on-demand-setup.mjs', 'profiles/sibling-hint.mjs',
     'profiles/coding.md', 'setup-entry.mjs']) {
     assert.ok(manifest.files.includes(path), path);
     assert.ok(readFileSync(new URL('../' + path, import.meta.url)).length > 0, path);
@@ -81,7 +81,7 @@ test('preview both clients, preserve existing rules and remove only owned files'
   assert.deepEqual(snapshot(), before);
   const installed = ok('--yes');
   assert.doesNotMatch(preview + installed + read(receipt), /Private policy|Local policy|Keep accents/);
-  assert.equal(read(script), readFileSync(new URL('../profiles/sibling-test.mjs', import.meta.url), 'utf8'));
+  assert.equal(read(script), readFileSync(new URL('../profiles/sibling-hint.mjs', import.meta.url), 'utf8'));
   for (const name of Object.values(configs)) assert.deepEqual(JSON.parse(read(name)), {
     hooks: { PostToolUse: [{ matcher: '^(apply_patch|Edit|Write)$', hooks: [{ type: 'command', command, timeout: 5 }] }] },
   });

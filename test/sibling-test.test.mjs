@@ -5,7 +5,7 @@ import { copyFileSync, linkSync, mkdirSync, mkdtempSync, realpathSync, rmSync, s
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { nearbyTest } from '../profiles/sibling-test.mjs';
+import { nearbyTest } from '../profiles/sibling-hint.mjs';
 
 function project(t) {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), 'ape-nearby-'));
@@ -113,7 +113,7 @@ test('only one successful, matching local patch or Write is eligible', t => {
 test('the standalone hook returns only a fixed JSON hint or empty output', t => {
   const { cwd, put, event } = project(t);
   const script = join(cwd, '.ape-sibling.mjs');
-  copyFileSync(new URL('../profiles/sibling-test.mjs', import.meta.url), script);
+  copyFileSync(new URL('../profiles/sibling-hint.mjs', import.meta.url), script);
   put('ledger.ts');
   put('ledger.spec.ts');
   const run = input => {

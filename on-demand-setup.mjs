@@ -155,7 +155,7 @@ export function setupOnDemand(args) {
     }
   }
 
-  const source = read(new URL('./profiles/sibling-test.mjs', import.meta.url));
+  const source = read(new URL('./profiles/sibling-hint.mjs', import.meta.url));
   if (!source?.length) throw new Error('Missing APE sibling test hook source.');
   const config = encode({ hooks: { PostToolUse: [{ matcher, hooks: [{ type: 'command', command, timeout: 5 }] }] } });
   const note = { version: 1, agent, created };

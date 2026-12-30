@@ -16,7 +16,7 @@
   "files": [
     "ape-start.mjs",
     "on-demand-setup.mjs",
-    "profiles/sibling-test.mjs",
+    "profiles/sibling-hint.mjs",
     "setup-entry.mjs",
     "ape-entry.mjs",
     "ape-cli.mjs",
