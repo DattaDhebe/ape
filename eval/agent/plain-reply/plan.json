@@ -1,0 +1,78 @@
+{
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.26"
+  },
+  "roles": {
+    "codex": "f6d6b8750560366f9a3e1086c7c9a539082230636baa89590d3fa8ce1c75a40b",
+    "claude": "5ccddb32209501b546f3c9e17501783e56b770885cba24e72978db0239cdcebd"
+  },
+  "tools": {
+    "codex": {
+      "toolsHash": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+      "developerParts": 3
+    },
+    "claude": {
+      "toolsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "developerParts": 0
+    }
+  },
+  "guide": "6a7a5e5619d47a41ad91e47a5c3149652f54816bed0274e10e7e1a9a0d038884",
+  "attempts": 216,
+  "uses": 200,
+  "rounds": 3,
+  "question": "Can the pasted declaration and explicit output instructions identify requests for raw functions more reliably than checking the initial verb and an explicit language name?",
+  "population": "A separate untouched sample of 12 synthetic repairs with ten executable checks per repair. English, Spanish, French and Japanese each contribute three different cases. One independent author for the task panel and another for 64 separate negative controls. Development only on prior practice fixtures, never on held-out or control inputs. Plain pasted functions, not workspace edits.",
+  "scope": "Pin the same model and clients as the refresh study. Use the original native role, reasoning and sampling defaults, tool set, same task text and disposable project path. No rewrites, tool executions or private project data. Real setup --agent all --yes --verify in a fresh Git root, and undo between blocks. No guide in either original. Every call starts a clean client home at the same relative location. Check native settings on all three runs, exact opening equality between originals after excluding transport metadata, item IDs and cache keys. APE adds only its guides, receipt and the associated project context.",
+  "order": "Three rounds. Rotate original, replicate, installed one place each round. Reverse arm order for Claude Code. Claude goes first in round 2, Codex in 1 and 3. Task order as filed, reversed, then rotated by five. Each twelve-call block starts with a cold local Ollama server and a private one-slot cache. Use 12288 context. No warmups. Measure 216 fresh calls. Preview six practice sessions against a rejecting mock with no inference.",
+  "score": "One attempt per setup, case and round. First and eventual accuracy coincide. Require a plain function solve, no Markdown or prose and all ten tests. Grade the raw reply, then score delivery of that same reply after the frozen function filter. Evaluate both from a single charge. On non-installed originals the same additional grading is diagnostic only. Separate working fenced answers, plain code failures and other failures. Test single-fence syntax and signature without running code in the delivery path. Only the isolated offline grader runs generated functions.",
+  "accounting": "Cost per success is spend for all sessions including failures divided by successes. Rates in USD per million disjoint tokens are 1 for fresh input, 0.1 or 1 for reads, 1.25 for writes, 4 for output. Include other charges. No provider fees for local setup, syntactic checking, undo or tools. Count setup once over 200 uses. No retries, routing, feedback or additional prompts. Never add raw and delivered views. Missing usage or no successes leaves cost per success undefined. No measured bills, hardware cost or time charges. Never replay a started session.",
+  "gate": "A failed screen stops collection before any model calls. Require correct delivery on all four practice references, zero positive selections on the 64 negative controls, at least two qualifying held-out requests with correct recovery on their wrapped reference functions, complete matched usage, at least two different repairs recovered across at least two rounds, zero incorrect changes and no lost raw successes. Require first-pass counts at least as high as both original baselines overall and in each round. Only consider deployment on the pinned client and model when those checks hold. Otherwise retain original behavior. No tuning on results.",
+  "decision": "Score each agent separately. In addition to the gate, require savings of at least 30% or 50% overall and in each round under both prices against both originals. Undefined or mismatched runs are inconclusive. Publish accuracy variation between originals, setup-only scores, all failures and per-language results. No transfer to full agent workflows or other models.",
+  "sources": {
+    "cases.json": "4c32a40443b443ce983eadc62ecb51099bab425f57a599e3606f20119860bef9",
+    "controls.json": "2cfe570f44ba42fb57d369576d02d0139462401e90d79c619c46b05558910621",
+    "panel.mjs": "802593e018e362e160c1e0bc81211c3d4d652eb453c10d679708a05b50dff11a",
+    "run.mjs": "4d38f3ec776ea3622ad03e94d80dcc4931fa210a9d6e69164e65a3a4c9d131f7",
+    "../return-code/panel.mjs": "e7cd99d25f724a832db2238dbe97507a48ce4b99fdbe63fbca5c409b5e4f6d4f",
+    "../return-code/score.mjs": "2b32a55aa123d62b21cbce789120b191a8f98c1aaacccda8ef9e1ebec44848c6",
+    "../return-code/native.mjs": "ebe724baa5fb69ef470cddf9693092a8a01739f7becfc6a923bde680af176ce8",
+    "../return-code/practice.json": "a65e915fd7c1fd6700a59ed63b4cf6d378ffef6fd5cbce13edd16707c08ce5f7",
+    "../../../profiles/function-reply.mjs": "ff89b198e1a5c3a2302e1c5ccc09a4102e52a52a5fae57d19d75387fcb9f8d62",
+    "../../../profiles/plain-function.mjs": "7c5b5bdafdc9945ec3943c2f0a4dff712308f642004637ba28ca74dc65d7f968",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../setup-entry.mjs": "2c937d1ef607f8a6527a022b928e89543a0008f5bf7c4e7650b16c79a9823b65",
+    "../../../ape-entry.mjs": "73e5d590f5b56693a86288616865362980b1bab455bd2637d4daca34c1fa2af8",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "../../../audit-setup.mjs": "d479a8420f0b7f596fb896cc79508939073179711f8f0a3628e0c2cb66bf0dd3",
+    "../refresh/native.mjs": "4d9f28649b1ef4fc3ecd94dfed3fb7499afdf95bc7c5aaf3401148b433dcd57e",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../recurring/protocol.mjs": "30659a1dc2a32639871c3ea77c3118830e8a4153b1441328d7067b55fa8c6ea0",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../../scripts/mock-turn.mjs": "8bb90ab85a127ea7c9bee0e7658ab5c077c9cadddd32c423bc36dc739b83badc",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/home.mjs": "a3fa2509d14d72b7edc5c08b73fb3c1c269a27fb895de334f31983d66903f7a9",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/installed-json.mjs": "5aaf921f72142a6aecc3ef3cf36551775f2ad16b95b628826a5b41b58738813d",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../route/client.mjs": "e3465a7c187b70dc66ef85e027dde33e954dfe73ad4e65e929f2a2160ddd9869",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../records/recover.mjs": "479b24d07c39db180afc696af140631a03bb323921da285f4b589a1857521107",
+    "../revision/meter.mjs": "bb53b2faefd0ddf6cb303d94649225996f06124596fbb60c28d953673d31b76b",
+    "../prefix/probe.mjs": "b1d9300bb245c206f1b68a690eef70c22df055996cd4ac2a448055ea53e67e27",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

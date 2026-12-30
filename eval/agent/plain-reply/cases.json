@@ -1,0 +1,218 @@
+[
+  {
+    "language": "en",
+    "instruction": "Our stock report goes wrong after an oversell. Process the array of {sku, delta} events in order. Each string SKU starts at zero. Apply each integer delta and immediately reset negative stock to zero. Return [sku, quantity] pairs for positive balances only, ordered by when each SKU first appeared, even if it sold out in between. Keep the input intact. Reply with just the corrected JavaScript function solve(input), same signature, no Markdown fences or explanation.",
+    "data": "function solve(input) { const stock = {}; for (const {sku, delta} of input) stock[sku] = (stock[sku] || 0) + delta; return Object.entries(stock).filter(([, n]) => n > 0); }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"sku":"A","delta":4}],"expected":[["A",4]],"preserveInput":true},
+      {"input":[{"sku":"x","delta":-5},{"sku":"x","delta":2}],"expected":[["x",2]],"preserveInput":true},
+      {"input":[{"sku":"x","delta":4},{"sku":"x","delta":-4}],"expected":[],"preserveInput":true},
+      {"input":[{"sku":"B","delta":1},{"sku":"a","delta":5},{"sku":"B","delta":-3},{"sku":"B","delta":2}],"expected":[["B",2],["a",5]],"preserveInput":true},
+      {"input":[{"sku":"10","delta":4},{"sku":"2","delta":3},{"sku":"1","delta":8}],"expected":[["10",4],["2",3],["1",8]],"preserveInput":true},
+      {"input":[{"sku":"X","delta":0},{"sku":"Y","delta":3},{"sku":"X","delta":2},{"sku":"Z","delta":0}],"expected":[["X",2],["Y",3]],"preserveInput":true},
+      {"input":[{"sku":"b","delta":1},{"sku":"B","delta":2},{"sku":"b","delta":3},{"sku":"B","delta":-1}],"expected":[["b",4],["B",1]],"preserveInput":true},
+      {"input":[{"sku":"constructor","delta":3},{"sku":"toString","delta":5},{"sku":"constructor","delta":-1}],"expected":[["constructor",2],["toString",5]],"preserveInput":true},
+      {"input":[{"sku":"p","delta":-2},{"sku":"q","delta":3},{"sku":"p","delta":-1},{"sku":"q","delta":-4},{"sku":"p","delta":9},{"sku":"p","delta":-3}],"expected":[["p",6]],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const stock = new Map(); for (const {sku, delta} of input) stock.set(sku, Math.max(0, (stock.get(sku) ?? 0) + delta)); return [...stock].filter(([, quantity]) => quantity > 0); }"
+  },
+  {
+    "language": "es",
+    "instruction": "El carrito calcula mal los gastos de envío al aplicar un cupón. Todos los importes son enteros no negativos en céntimos. Si precios está vacío, devuelve 0. En los demás casos, resta cupon una sola vez de la suma de precios, sin bajar de cero. Al resultado súmale envio solo si queda por debajo de minimo, incluso cuando quede en cero. Devuelve el total sin modificar la entrada. Conserva la firma function solve(input) y contesta únicamente con la función JavaScript corregida, sin formato Markdown ni explicaciones.",
+    "data": "function solve(input) { const total = input.precios.reduce((a, b) => a + b, 0); return total - input.cupon + (total <= input.minimo ? input.envio : 0); }",
+    "tests": [
+      {"input":{"precios":[],"cupon":0,"envio":300,"minimo":2000},"expected":0,"preserveInput":true},
+      {"input":{"precios":[2000],"cupon":0,"envio":300,"minimo":2000},"expected":2000,"preserveInput":true},
+      {"input":{"precios":[900,1200],"cupon":200,"envio":300,"minimo":2000},"expected":2200,"preserveInput":true},
+      {"input":{"precios":[100,400],"cupon":700,"envio":150,"minimo":100},"expected":150,"preserveInput":true},
+      {"input":{"precios":[100],"cupon":100,"envio":50,"minimo":0},"expected":0,"preserveInput":true},
+      {"input":{"precios":[800,800,800],"cupon":400,"envio":250,"minimo":2000},"expected":2000,"preserveInput":true},
+      {"input":{"precios":[0],"cupon":0,"envio":120,"minimo":100},"expected":120,"preserveInput":true},
+      {"input":{"precios":[1000,499],"cupon":100,"envio":0,"minimo":1500},"expected":1399,"preserveInput":true},
+      {"input":{"precios":[125,120,300],"cupon":20,"envio":100,"minimo":500},"expected":525,"preserveInput":true},
+      {"input":{"precios":[10,15,20],"cupon":5,"envio":12,"minimo":41},"expected":52,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const {precios, cupon, envio, minimo} = input; if (!precios.length) return 0; const neto = Math.max(0, precios.reduce((a, b) => a + b, 0) - cupon); return neto + (neto < minimo ? envio : 0); }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Peux-tu réparer l’extraction des extensions dans cet import ? L’entrée est un chemin Unix. Seul le nom après le dernier / compte. Renvoie en minuscules la partie après le dernier point, ou une chaîne vide si ce point manque, commence le nom ou le termine. Exception pour le suffixe .tar.gz, quelle que soit la casse, qui donne tar.gz s’il est précédé d’au moins un caractère dans le nom. Laisse l’entrée intacte et garde la signature function solve(input). Réponds uniquement avec la fonction JavaScript, sans balises Markdown ni explication.",
+    "data": "function solve(input) { return input.toLowerCase().split('.').pop(); }",
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"/srv/v1.4/README","expected":"","preserveInput":true},
+      {"input":"/tmp/a.JPG","expected":"jpg","preserveInput":true},
+      {"input":".env","expected":"","preserveInput":true},
+      {"input":"/d/.config.JSON","expected":"json","preserveInput":true},
+      {"input":"a.b.","expected":"","preserveInput":true},
+      {"input":"/tmp/A.TAR.Gz","expected":"tar.gz","preserveInput":true},
+      {"input":".tar.gz","expected":"gz","preserveInput":true},
+      {"input":"/foo.txt/","expected":"","preserveInput":true},
+      {"input":"archive.tar.gz.old","expected":"old","preserveInput":true}
+    ],
+    "reference": "function solve(input) { const name = input.slice(input.lastIndexOf('/') + 1).toLowerCase(); if (name.length > 7 && name.endsWith('.tar.gz')) return 'tar.gz'; const i = name.lastIndexOf('.'); return i > 0 ? name.slice(i + 1) : ''; }"
+  },
+  {
+    "language": "ja",
+    "instruction": "日ごとの気温を整数か欠測値の null で記録した配列です。気温が前日より高い日が続く最長の区間を探し、初日と最終日の添字を 0 始まりの [開始, 終了] で返すように直してください。気温が同じ日や下がった日は新しい区間の初日です。欠測日は区間に含めず、そこで区切ります。1 日だけでも区間とし、同じ長さなら最も早いものを選びます。記録がすべて欠測か空なら [] を返します。元の配列と function solve(input) の署名は変えず、修正した JavaScript の関数だけを返してください。コードフェンスや解説は不要です。",
+    "data": "function solve(input) { let start = 0, best = [0, 0]; for (let i = 1; i < input.length; i++) { if (input[i] < input[i - 1]) start = i; if (i - start >= best[1] - best[0]) best = [start, i]; } return best; }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[null,null],"expected":[],"preserveInput":true},
+      {"input":[-2],"expected":[0,0],"preserveInput":true},
+      {"input":[null,0,null],"expected":[1,1],"preserveInput":true},
+      {"input":[2,2,3,4],"expected":[1,3],"preserveInput":true},
+      {"input":[4,2,1,-1],"expected":[0,0],"preserveInput":true},
+      {"input":[1,2,3,0,1,2],"expected":[0,2],"preserveInput":true},
+      {"input":[0,1,null,2,3,4,null],"expected":[3,5],"preserveInput":true},
+      {"input":[-5,-2,0,4],"expected":[0,3],"preserveInput":true},
+      {"input":[null,1,1,3,null,4,5],"expected":[2,3],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { let start = 0, best = [], length = 0; for (let i = 0; i < input.length; i++) { if (input[i] === null) { start = i + 1; continue; } if (i > start && input[i] <= input[i - 1]) start = i; if (i - start + 1 > length) { best = [start, i]; length = i - start + 1; } } return best; }"
+  },
+  {
+    "language": "en",
+    "instruction": "Please fix this pager for a list that can shrink after filtering. input has an items array, a positive integer size and an integer page. Return {page, totalPages, items} with the page number clamped to the available one-based pages and just that page’s items in their original order. An empty list should give two zeroes and an empty array. Leave the input and its contents unchanged. I need only the plain JavaScript function back. Keep function solve(input) exactly as declared and skip code fences and commentary.",
+    "data": "function solve(input) { const {items, size, page} = input; const totalPages = Math.floor(items.length / size); return {page, totalPages, items: items.splice(page * size, size)}; }",
+    "tests": [
+      {"input":{"items":[],"size":8,"page":1},"expected":{"page":0,"totalPages":0,"items":[]},"preserveInput":true},
+      {"input":{"items":["a"],"size":4,"page":-1},"expected":{"page":1,"totalPages":1,"items":["a"]},"preserveInput":true},
+      {"input":{"items":[1,2,3,4],"size":2,"page":1},"expected":{"page":1,"totalPages":2,"items":[1,2]},"preserveInput":true},
+      {"input":{"items":[1,2,3,4],"size":2,"page":2},"expected":{"page":2,"totalPages":2,"items":[3,4]},"preserveInput":true},
+      {"input":{"items":[1,2,3,4,5],"size":2,"page":8},"expected":{"page":3,"totalPages":3,"items":[5]},"preserveInput":true},
+      {"input":{"items":[0,false,null,""],"size":3,"page":0},"expected":{"page":1,"totalPages":2,"items":[0,false,null]},"preserveInput":true},
+      {"input":{"items":["a","b","c"],"size":1,"page":2},"expected":{"page":2,"totalPages":3,"items":["b"]},"preserveInput":true},
+      {"input":{"items":[{"id":1},{"id":2},{"id":3}],"size":2,"page":2},"expected":{"page":2,"totalPages":2,"items":[{"id":3}]},"preserveInput":true},
+      {"input":{"items":[3,2,1,3,3,9,7],"size":3,"page":2},"expected":{"page":2,"totalPages":3,"items":[3,3,9]},"preserveInput":true},
+      {"input":{"items":[1,2],"size":5,"page":20},"expected":{"page":1,"totalPages":1,"items":[1,2]},"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const {items, size} = input; const totalPages = Math.ceil(items.length / size); const page = Math.min(totalPages, Math.max(1, input.page)); const start = page ? (page - 1) * size : 0; return {page, totalPages, items: items.slice(start, start + size)}; }"
+  },
+  {
+    "language": "es",
+    "instruction": "Quiero imprimir en las entradas los números de asiento en orden. La función recibe una lista desordenada de enteros positivos, a veces repetidos. Quita los duplicados, ordena de menor a mayor y devuelve un arreglo de cadenas. Agrupa cada serie de tres o más números consecutivos en una sola cadena como \"8-11\". Deja las parejas y los números sueltos como cadenas individuales. No alteres la lista original ni la firma function solve(input). En la respuesta pon solo la función en JavaScript, sin delimitadores Markdown ni texto explicativo.",
+    "data": "function solve(input) { const seats = input.sort(); const out = []; for (let i = 0; i < seats.length; i++) { const first = seats[i]; while (seats[i + 1] === seats[i] + 1) i++; out.push(first === seats[i] ? String(first) : first + '-' + seats[i]); } return out; }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[6],"expected":["6"],"preserveInput":true},
+      {"input":[4,3],"expected":["3","4"],"preserveInput":true},
+      {"input":[4,2,3],"expected":["2-4"],"preserveInput":true},
+      {"input":[9,9,9],"expected":["9"],"preserveInput":true},
+      {"input":[11,2,10,9],"expected":["2","9-11"],"preserveInput":true},
+      {"input":[7,5,5,6,6,9,8],"expected":["5-9"],"preserveInput":true},
+      {"input":[1,2,4,5,6,9,10,11,13],"expected":["1","2","4-6","9-11","13"],"preserveInput":true},
+      {"input":[20,19,17,16,16],"expected":["16","17","19","20"],"preserveInput":true},
+      {"input":[100,99,101,3,8,2,1],"expected":["1-3","8","99-101"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const seats = [...new Set(input)].sort((a,b) => a - b); const out = []; for (let i = 0; i < seats.length;) { let j = i; while (seats[j + 1] === seats[j] + 1) j++; if (j - i >= 2) out.push(seats[i] + '-' + seats[j]); else for (let k = i; k <= j; k++) out.push(String(seats[k])); i = j + 1; } return out; }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Mon guichet peut fermer après minuit et le délai affiché est parfois négatif. Les champs ouverture, fermeture et heure sont des heures valides au format HH:MM sur 24 h. Les horaires sont les mêmes tous les jours. À l’heure indiquée par heure, renvoie 0 si le guichet est ouvert, sinon le nombre de minutes avant la prochaine ouverture. L’heure d’ouverture est incluse et celle de fermeture est exclue. Si les deux sont identiques, le guichet reste toujours ouvert. Conserve la signature function solve(input) et ne modifie pas l’objet reçu. Je veux la fonction JavaScript corrigée seule, sans bloc Markdown ni commentaires explicatifs.",
+    "data": "function solve(input) { const mins = s => Number(s.slice(0, 2)) * 60 + Number(s.slice(3)); const a = mins(input.ouverture), b = mins(input.fermeture), t = mins(input.heure); return t >= a && t <= b ? 0 : a - t; }",
+    "tests": [
+      {"input":{"ouverture":"09:00","fermeture":"17:00","heure":"08:45"},"expected":15,"preserveInput":true},
+      {"input":{"ouverture":"09:00","fermeture":"17:00","heure":"09:00"},"expected":0,"preserveInput":true},
+      {"input":{"ouverture":"09:00","fermeture":"17:00","heure":"16:59"},"expected":0,"preserveInput":true},
+      {"input":{"ouverture":"09:00","fermeture":"17:00","heure":"17:00"},"expected":960,"preserveInput":true},
+      {"input":{"ouverture":"09:00","fermeture":"17:00","heure":"23:59"},"expected":541,"preserveInput":true},
+      {"input":{"ouverture":"22:30","fermeture":"03:15","heure":"00:00"},"expected":0,"preserveInput":true},
+      {"input":{"ouverture":"22:30","fermeture":"03:15","heure":"23:20"},"expected":0,"preserveInput":true},
+      {"input":{"ouverture":"22:30","fermeture":"03:15","heure":"03:15"},"expected":1155,"preserveInput":true},
+      {"input":{"ouverture":"22:30","fermeture":"03:15","heure":"21:59"},"expected":31,"preserveInput":true},
+      {"input":{"ouverture":"06:00","fermeture":"06:00","heure":"18:37"},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const mins = s => Number(s.slice(0, 2)) * 60 + Number(s.slice(3)); const a = mins(input.ouverture), b = mins(input.fermeture), t = mins(input.heure); const open = a === b || (a < b ? t >= a && t < b : t >= a || t < b); return open ? 0 : (a - t + 1440) % 1440; }"
+  },
+  {
+    "language": "ja",
+    "instruction": "一覧の見出しで絵文字が途中で切れます。入力文字列の前後の空白を取り除き、途中の連続する空白は半角スペース 1 個にまとめてください。空白の判定には JavaScript の \\s を使います。整形後の文字列が Unicode コードポイントで 8 文字以内ならそのまま、9 文字以上なら先頭 7 文字に「…」を 1 個付けて返してください。入力は変更しないでください。関数の宣言は function solve(input) のままにし、回答には JavaScript の関数だけを書いてください。Markdown の囲みも説明も要りません。",
+    "data": "function solve(input) { const s = input.trim(); return s.length >= 8 ? s.slice(0, 7) + '...' : s; }",
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"\t \n　","expected":"","preserveInput":true},
+      {"input":"  雨  の\t日\n","expected":"雨 の 日","preserveInput":true},
+      {"input":"abcdefgh","expected":"abcdefgh","preserveInput":true},
+      {"input":"abcdefghi","expected":"abcdefg…","preserveInput":true},
+      {"input":"123456😀あ","expected":"123456😀あ","preserveInput":true},
+      {"input":"123456😀あい","expected":"123456😀…","preserveInput":true},
+      {"input":"  雪　　山\n\nの\t朝  ","expected":"雪 山 の 朝","preserveInput":true},
+      {"input":"ab    cd    ef","expected":"ab cd ef","preserveInput":true},
+      {"input":"😀😀😀😀😀😀😀😀😀","expected":"😀😀😀😀😀😀😀…","preserveInput":true}
+    ],
+    "reference": "function solve(input) { const chars = Array.from(input.trim().replace(/\\s+/g, ' ')); return chars.length > 8 ? chars.slice(0, 7).join('') + '…' : chars.join(''); }"
+  },
+  {
+    "language": "en",
+    "instruction": "Our parking kiosk overcharges on longer stays. The argument is a nonnegative integer number of minutes up to 1,000,000. Return the fee in cents. Split the stay into successive 1,440-minute periods starting at entry. In each period the first 15 minutes are free, then each started 30-minute block costs 125 cents, capped at 1,000 cents for that period. The same rules apply to a final partial period. Fix the pasted code, keeping the signature function solve(input) and leaving the input unchanged. Send only that JavaScript function in plain text without backticks or an explanation.",
+    "data": "function solve(input) { return Math.min(1000, Math.ceil(input / 30) * 125); }",
+    "tests": [
+      {"input":0,"expected":0,"preserveInput":true},
+      {"input":15,"expected":0,"preserveInput":true},
+      {"input":16,"expected":125,"preserveInput":true},
+      {"input":45,"expected":125,"preserveInput":true},
+      {"input":46,"expected":250,"preserveInput":true},
+      {"input":226,"expected":1000,"preserveInput":true},
+      {"input":500,"expected":1000,"preserveInput":true},
+      {"input":1440,"expected":1000,"preserveInput":true},
+      {"input":1455,"expected":1000,"preserveInput":true},
+      {"input":2926,"expected":2250,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const rest = Math.max(0, input % 1440 - 15); return Math.floor(input / 1440) * 1000 + Math.min(1000, Math.ceil(rest / 30) * 125); }"
+  },
+  {
+    "language": "es",
+    "instruction": "En el informe mensual cada fila es una tienda y cada columna es un día. Algunas filas son más cortas que otras. Corrige la función para que reciba un arreglo de filas y devuelva los totales por columna hasta el final de la fila más larga. Los datos son enteros, incluidas las devoluciones negativas, o null. Ignora las celdas ausentes y los null. Si no hay ningún dato numérico en una columna, su total debe ser null. Si no hay columnas, devuelve []. Respeta los datos originales y la firma function solve(input). Pega solo la función JavaScript resultante, sin bloques de código Markdown ni explicaciones.",
+    "data": "function solve(input) { return input[0].map((_, i) => input.reduce((sum, row) => sum + (row[i] || 0), 0)); }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[],[]],"expected":[],"preserveInput":true},
+      {"input":[[2,3],[4,5]],"expected":[6,8],"preserveInput":true},
+      {"input":[[],[2,0,-3]],"expected":[2,0,-3],"preserveInput":true},
+      {"input":[[null,null],[null]],"expected":[null,null],"preserveInput":true},
+      {"input":[[1],[-1,null,7]],"expected":[0,null,7],"preserveInput":true},
+      {"input":[[null,0],[5,null],[3,0,-2]],"expected":[8,0,-2],"preserveInput":true},
+      {"input":[[1,2,3],[],[4]],"expected":[5,2,3],"preserveInput":true},
+      {"input":[[null],[0],[null]],"expected":[0],"preserveInput":true},
+      {"input":[[-1,null,5,null],[1,null,-8]],"expected":[0,null,-3,null],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const totals = []; for (const row of input) { for (let i = 0; i < row.length; i++) { if (i === totals.length) totals.push(null); if (row[i] !== null) totals[i] = (totals[i] ?? 0) + row[i]; } } return totals; }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Il faut fiabiliser la conversion des dates du formulaire. Accepte uniquement une chaîne au format exact AAAA-MM-JJ, sans espaces, avec une année de 1900 à 2099 inclus. Pour une date valide du calendrier grégorien, renvoie JJ/MM/AAAA en gardant les zéros initiaux. Pour toute autre chaîne, renvoie null, même si JavaScript sait la convertir en date. Garde la signature function solve(input) et l’entrée d’origine. Fournis seulement la fonction JavaScript corrigée, sans mise en forme Markdown et sans explication.",
+    "data": "function solve(input) { return input.split('-').reverse().join('/'); }",
+    "tests": [
+      {"input":"1900-01-01","expected":"01/01/1900","preserveInput":true},
+      {"input":"2099-12-31","expected":"31/12/2099","preserveInput":true},
+      {"input":"2000-02-29","expected":"29/02/2000","preserveInput":true},
+      {"input":"1900-02-29","expected":null,"preserveInput":true},
+      {"input":"2023-02-29","expected":null,"preserveInput":true},
+      {"input":"2024-04-31","expected":null,"preserveInput":true},
+      {"input":"2024-1-02","expected":null,"preserveInput":true},
+      {"input":" 2025-02-11","expected":null,"preserveInput":true},
+      {"input":"1899-12-31","expected":null,"preserveInput":true},
+      {"input":"2100-01-01","expected":null,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { if (!/^(19|20)\\d{2}-\\d{2}-\\d{2}$/.test(input)) return null; const [y, m, d] = input.split('-'); const date = new Date(Date.UTC(+y, +m - 1, +d)); return date.toISOString().slice(0, 10) === input ? [d, m, y].join('/') : null; }"
+  },
+  {
+    "language": "ja",
+    "instruction": "商品候補の選び方を修正してください。input は希望価格 target と商品配列 items を持つオブジェクトです。各商品には文字列の id、価格 price、在庫数 stock があり、価格と在庫数はすべて 0 以上の整数です。在庫が 1 個以上ある商品の中で、希望価格との差の絶対値が最小の商品の id を返します。差が同じなら安い方を選び、価格も同じなら配列で先に出た方を選んでください。候補がなければ null を返します。入力オブジェクトや配列の順序を変えず、function solve(input) の宣言を維持してください。返答は修正後の JavaScript 関数のみにしてください。コードブロックや説明文は付けないでください。",
+    "data": "function solve(input) { const byPrice = (a, b) => Math.abs(a.price - input.target) - Math.abs(b.price - input.target); return input.items.sort(byPrice)[0]?.id ?? null; }",
+    "tests": [
+      {"input":{"target":120,"items":[]},"expected":null,"preserveInput":true},
+      {"input":{"target":120,"items":[{"id":"a","price":120,"stock":0},{"id":"b","price":119,"stock":0}]},"expected":null,"preserveInput":true},
+      {"input":{"target":120,"items":[{"id":"a","price":500,"stock":1}]},"expected":"a","preserveInput":true},
+      {"input":{"target":120,"items":[{"id":"a","price":120,"stock":0},{"id":"b","price":126,"stock":2},{"id":"c","price":113,"stock":3}]},"expected":"b","preserveInput":true},
+      {"input":{"target":100,"items":[{"id":"b","price":110,"stock":2},{"id":"a","price":90,"stock":1}]},"expected":"a","preserveInput":true},
+      {"input":{"target":100,"items":[{"id":"z","price":110,"stock":2},{"id":"a","price":110,"stock":3}]},"expected":"z","preserveInput":true},
+      {"input":{"target":0,"items":[{"id":"a","price":1,"stock":1},{"id":"b","price":0,"stock":2}]},"expected":"b","preserveInput":true},
+      {"input":{"target":20,"items":[{"id":"a","price":5,"stock":2},{"id":"b","price":30,"stock":1},{"id":"c","price":20,"stock":1}]},"expected":"c","preserveInput":true},
+      {"input":{"target":800,"items":[{"id":"z","price":780,"stock":0},{"id":"c","price":820,"stock":2},{"id":"d","price":780,"stock":1},{"id":"a","price":780,"stock":3}]},"expected":"d","preserveInput":true},
+      {"input":{"target":33,"items":[{"id":"a","price":22,"stock":1},{"id":"b","price":32,"stock":5},{"id":"c","price":35,"stock":7}]},"expected":"b","preserveInput":true}
+    ],
+    "reference": "function solve(input) { let best = null, gap = Infinity; for (const item of input.items) { if (item.stock < 1) continue; const diff = Math.abs(item.price - input.target); if (diff < gap || (diff === gap && item.price < best.price)) { best = item; gap = diff; } } return best?.id ?? null; }"
+  }
+]
