@@ -1,0 +1,26 @@
+// One row per fresh scripted session. Last field counts hints per provider request.
+// Client, setup, edit scenario, request language, native tool, hint counts.
+window.apeNearby = [
+  ["codex","nearby","one","en","apply_patch","0/1"],
+  ["codex","nearby","one","es","apply_patch","0/1"],
+  ["codex","nearby","one","fr","apply_patch","0/1"],
+  ["codex","nearby","one","ja","apply_patch","0/1"],
+  ["codex","baseline","one","en","apply_patch","0/0"],
+  ["codex","installed","one","en","apply_patch","0/0"],
+  ["codex","undo","one","en","apply_patch","0/0"],
+  ["codex","unreviewed","one","en","apply_patch","0/0"],
+  ["codex","nearby","none","en","apply_patch","0/0"],
+  ["codex","nearby","ambiguous","en","apply_patch","0/0"],
+  ["codex","nearby","document","en","apply_patch","0/0"],
+  ["claude","nearby","one","en","Edit","0/0/1"],
+  ["claude","nearby","one","es","Edit","0/0/1"],
+  ["claude","nearby","one","fr","Edit","0/0/1"],
+  ["claude","nearby","one","ja","Edit","0/0/1"],
+  ["claude","baseline","one","en","Edit","0/0/0"],
+  ["claude","installed","one","en","Edit","0/0/0"],
+  ["claude","undo","one","en","Edit","0/0/0"],
+  ["claude","nearby","none","en","Edit","0/0/0"],
+  ["claude","nearby","ambiguous","en","Edit","0/0/0"],
+  ["claude","nearby","document","en","Edit","0/0/0"],
+  ["claude","nearby","write","en","Write","0/0/1"],
+];

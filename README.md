@@ -471,6 +471,8 @@ After setup, start a fresh session and ask for the change. No skill name, specia
 
 **What runs automatically?** Your agent loads a short project rule. Setup makes no model call. Extra tools, local model experiments and automatic file previews stay off. The rule itself uses context each time it loads.
 
+**Prefer a hint only after an edit?** [Replay 22 Codex and Claude Code sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The experimental `setup --on-demand` option skips the opening rule. After a supported edit, it suggests a test only when one nearby filename matches. It leaves your request unchanged and never runs tests. [Preview, review and undo](eval/agent/on-demand/README.md#try-it-in-a-project) before using it in a trusted project. Use one setup per project. Accuracy and cost savings for this option remain unmeasured.
+
 <details>
 <summary>Set up by chat, use a client without a terminal or copy the pinned setup message</summary>
 

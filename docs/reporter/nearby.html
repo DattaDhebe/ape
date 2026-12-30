@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>When does APE suggest a nearby test? · APE</title>
+  <meta name="description" content="Replay 22 scripted Codex and Claude Code sessions. See when a local setup adds a test hint after a code edit and when it stays silent.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/reporter/nearby.html">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="alternate" href="https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/on-demand/README.md" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When does APE suggest a nearby test?">
+  <meta property="og:description" content="Replay 22 scripted Codex and Claude Code sessions. See when a local setup adds a test hint after a code edit and when it stays silent.">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/reporter/nearby.html">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/ape-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nearby.css">
+  <script src="nearby-data.js" defer></script>
+  <script src="nearby.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+  <nav aria-label="Study links">
+    <a href="#setup">Try it locally</a>
+    <a href="after-edit.html">Earlier reminder trial</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/on-demand">Evidence on GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>When does APE suggest a nearby test?</h1>
+  <p class="lead">Ask for a change in your own words. This optional setup waits for a successful source edit, then looks for one matching test in the same folder. Your original request stays intact.</p>
+  <section class="panel" aria-labelledby="replay">
+    <div class="bar">
+      <h2 id="replay">Replay a scripted session</h2>
+      <span class="caption">22 fresh sessions · 4 languages</span>
+    </div>
+    <div id="player" hidden>
+      <div class="filters">
+        <label>Agent
+          <select id="agent">
+            <option value="codex">Codex</option>
+            <option value="claude">Claude Code</option>
+          </select>
+        </label>
+        <label>Recorded case<select id="example"></select></label>
+        <button type="button" id="again">Replay</button>
+      </div>
+      <div role="status" aria-atomic="true">
+        <ol id="steps"></ol>
+        <div id="outcome">
+          <strong id="verdict"></strong>
+          <p id="reason"></p>
+        </div>
+      </div>
+    </div>
+    <p>Codex received a hint after 4 of 4 eligible edits. Claude Code received one after 5 of 5, including one Write. Neither received a hint before an edit or in the 13 control sessions.</p>
+    <p>The clients edited a real fixture using scripted replies from a local server. No model chose the edits. These sessions check delivery only. <a href="nearby-data.js">Inspect the 22 records</a>.</p>
+  </section>
+  <section class="panel" aria-labelledby="context">
+    <h2 id="context">How much text does APE add?</h2>
+    <p>The ordinary setup loads an 82-token coding rule at the start. This experiment adds no opening rule. One <code>.test.js</code> hint is 21 tokens. Another qualifying save can add it again.</p>
+    <p>These counts use <code>o200k_base</code> on each text alone. Message formatting, client instructions, caching and the agent’s next actions affect total usage. Accuracy and cost per successful task are unmeasured for this hook.</p>
+  </section>
+  <section class="panel setup" id="setup" aria-labelledby="preview">
+    <h2 id="preview">Preview the opt-in setup</h2>
+    <p>Start in a trusted project root without an existing APE rule or hook settings. Use Git and Node 22.13+ on your PATH. This command previews both clients.</p>
+    <div class="command"><code>npx --ignore-scripts DattaDhebe/ape setup --on-demand --dry-run</code></div>
+    <p>Review the local script and command before enabling them. The hook receives the edit event, which may contain code. Node can read the project. The script checks file metadata and never runs tests or saves session data. Keep the generated files and machine paths untracked.</p>
+    <details>
+      <summary>Install, check or undo</summary>
+      <p>Use the same APE version and project root throughout. Replace <code>--dry-run</code> with <code>--yes</code> to apply, <code>--check</code> to verify the files, or <code>--undo --yes</code> to remove unchanged files. Start a new session and review project trust and hook approval in your client. File verification alone cannot confirm activation.</p>
+      <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/on-demand#try-it-in-a-project">Read the setup guide and limitations ↗</a></p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Waiting for an edit before suggesting a test
+
+[Three offline rules](on-demand/README.md) failed to pick out repair requests reliably across 272 examples in four languages. A separate opt-in setup uses the actual edit and the names of adjacent files. [Replay the 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The hint reached Codex after 4/4 eligible edits and Claude Code after 5/5. All 13 controls stayed silent. Accuracy, whole-session tokens and spend are unknown.
+
 ## Reusing an approved instruction with new data
 
 [Three local setups](recurring/README.md) answered 26 requests twice in each native client. The experimental short role qualified for Codex extraction and Claude Code classification. Ordinary installation alone missed all eight checks. See the [round and language breakdown](recurring/results.md) or [inspect an individual request](https://dattadhebe.github.io/ape/reporter/recurring.html).

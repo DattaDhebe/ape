@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Can APE wait for evidence that a hint applies?
+
+[Three ways of detecting repairs from wording](eval/agent/on-demand/README.md#why-wait-for-an-edit) all missed the minimum coverage and added unwanted hints. They stay out of setup. A separate opt-in hook waits for an actual edit with one matching test. [In 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html), both clients received the hint after every eligible edit and stayed silent on the controls. Measuring cost per correct task still requires paired model runs. The [earlier generic reminder](eval/agent/after-edit/README.md) increased costs in both clients.
+
 ### Can the agent reuse a request with fresh data?
 
 In [312 attempts](eval/agent/recurring/README.md), an experimental read-only role for six preapproved instructions met the 30% target for Codex extraction and Claude Code classification. First passes increased from 14 to 17 and from 10 to 13 of 20 respectively. Estimated cost per success fell 50.90% and 46.43% with discounted reads. Neither comparison reached the 50% stretch goal in every round.
