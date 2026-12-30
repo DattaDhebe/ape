@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Reusing an approved instruction with new data
+
+[Three local setups](recurring/README.md) answered 26 requests twice in each native client. The experimental short role qualified for Codex extraction and Claude Code classification. Ordinary installation alone missed all eight checks. See the [round and language breakdown](recurring/results.md) or [inspect an individual request](https://dattadhebe.github.io/ape/reporter/recurring.html).
+
 ## Showing two examples on a source read
 
 In the [96-attempt pilot](public-pair/README.md), approved examples reached 13 Codex and 10 Claude Code sessions. Each client verified three fewer repairs than with manual checks. The [interruption](public-pair/continuation.md) prevents a combined Claude Code cost comparison. [Explore the results](https://dattadhebe.github.io/ape/reporter/public-pair.html) or [check each round and price](public-pair/results.md).

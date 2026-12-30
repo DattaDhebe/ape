@@ -121,6 +121,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Can shorter instructions help with recurring requests?
+
+**Two of eight comparisons saved at least 30% per correct answer in both rounds at both cache prices while maintaining or improving first-pass accuracy.** In [312 local attempts](eval/agent/recurring/README.md), Codex and Claude Code processed new records in English, Spanish and Japanese. An experimental switch recognized six approved instructions and generated a fresh answer each time. Ordinary APE setup alone missed the target in all eight comparisons.
+
+| Client and task | Correct on first try | Task tokens | Estimated cost per success | Change |
+|---|---:|---:|---:|---:|
+| Codex · Extract JSON | 14 → 17 of 20 | 109,146 → 47,624 | $0.0012103 → $0.0005943 | **50.90% less** |
+| Claude Code · Choose a label | 10 → 13 of 20 | 32,871 → 18,290 | $0.0018766 → $0.0010052 | **46.43% less** |
+
+These estimates compare the original project with the experimental setup on Qwen3 4B Instruct. They price cache reads at 10% of fresh input. **Codex classification and Claude Code extraction were inconclusive. Repairs and writing cost more per success in both clients.** This read-only experiment stays off by default.
+
+[**Inspect the tasks, failures and prices →**](https://dattadhebe.github.io/ape/reporter/recurring.html) · [All eight comparisons](eval/agent/recurring/results.md) · [Download attempts and warmups](docs/reporter/recurring.csv)
+
 ### What changed on 24 new tasks?
 
 **Both agents used more tokens. Cheaper cache reads lowered the estimated cost per correct answer.** Codex gained one correct repair. Claude Code kept the same correct answers. Neither lost a pass on these tasks.

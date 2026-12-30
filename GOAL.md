@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Can the agent reuse a request with fresh data?
+
+In [312 attempts](eval/agent/recurring/README.md), an experimental read-only role for six preapproved instructions met the 30% target for Codex extraction and Claude Code classification. First passes increased from 14 to 17 and from 10 to 13 of 20 respectively. Estimated cost per success fell 50.90% and 46.43% with discounted reads. Neither comparison reached the 50% stretch goal in every round.
+
+[Ordinary installation](eval/agent/recurring/results.md#separate-the-two-changes) alone missed the target in every workload. The other two record comparisons were inconclusive. Repairs and writing cost more in both clients. The experimental switch stays off. [Inspect individual decisions and outcomes](https://dattadhebe.github.io/ape/reporter/recurring.html).
+
 ### Did examples improve the first edit?
 
 In [96 attempts](eval/agent/public-pair/README.md), an experimental provider adapter added two approved examples on an early source read. Verification fell from 13 to 10 of 24 for Codex and from 18 to 15 for Claude Code. Codex lost three earlier passes in sessions with examples and three in sessions without them. Claude Code lost two with examples and one without. No setup qualified. The trial measures completed repairs, so it cannot establish the quality of an intermediate edit.
