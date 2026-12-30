@@ -108,10 +108,10 @@ async function patchClient(url, { cwd, env }, { file, model, prompt, add, before
   }
 }
 
-function editClient(url, { cwd, env }, { name, tool, model, prompt, proof }) {
+function editClient(url, { cwd, env }, { name, tool, model, prompt, proof, nearby }) {
   const allowed = './' + name;
   const [cli, ...args] = [...program('claude', proof), '-p', '--model', model, '--output-format', 'json',
-    '--no-session-persistence', '--tools', 'Read', tool,
+    '--no-session-persistence', '--tools', 'Read', ...(nearby ? ['Edit', 'Write'] : [tool]),
     '--strict-mcp-config', '--allowedTools', 'Read(' + allowed + ')', 'Edit(' + allowed + ')', 'Write(' + allowed + ')',
     '--setting-sources', 'project', '--permission-mode', 'dontAsk', '--disable-slash-commands', '--max-turns', '3'];
   return new Promise(resolve => {
@@ -124,15 +124,15 @@ function editClient(url, { cwd, env }, { name, tool, model, prompt, proof }) {
   });
 }
 
-async function check(fixture, tool, add, document, proof) {
+async function check(fixture, tool, add, document, proof, nearby) {
   const codex = tool === 'apply_patch';
   const agent = codex ? 'codex' : 'claude';
   const model = codex ? 'gpt-5.5' : 'qwen3:4b-instruct';
   const name = document ? 'example.md' : 'distance.js';
   const file = join(fixture.cwd, name);
   const before = proof?.passing ? alreadyCorrect : broken;
-  const prompt = proof ? 'Fix distance.js if needed so distance adds eight to a number.' :
-    (add ? 'Add the example to ' : 'Change subtraction to addition in ') + name;
+  const prompt = nearby?.request ?? (proof ? 'Fix distance.js if needed so distance adds eight to a number.' :
+    (add ? 'Add the example to ' : 'Change subtraction to addition in ') + name);
   if (!add) await writeFile(file, before + '\n', { flag: 'wx' });
   const steps = [];
   if (codex) {
@@ -147,7 +147,7 @@ async function check(fixture, tool, add, document, proof) {
   const client = codex ? patchClient : editClient;
   let outcome;
   const run = async url => {
-    outcome = await client(url, fixture, { name, file, tool, model, prompt, add, before, proof });
+    outcome = await client(url, fixture, { name, file, tool, model, prompt, add, before, proof, nearby });
     return outcome;
   };
   const observed = [];
@@ -156,9 +156,14 @@ async function check(fixture, tool, add, document, proof) {
     const text = JSON.stringify(messages);
     assert.ok(!text.includes('Host · Project tests'));
     if (proof) assert.ok(text.includes(prompt));
-    const hits = text.split(reminder).length - 1;
+    const note = nearby?.note ?? reminder;
+    if (nearby) {
+      nearby.inspect(packet, index, prompt);
+      assert.equal(text.split('Nearby test candidate').length, text.split(note).length);
+    }
+    const hits = text.split(note).length - 1;
     observed.push(hits);
-    if (hits) assert.ok(messages.some(m => m.role === (codex ? 'developer' : 'system') && JSON.stringify(m).includes(reminder)));
+    if (hits) assert.ok(messages.some(m => m.role === (codex ? 'developer' : 'system') && JSON.stringify(m).includes(note)));
     if (index === steps.length) return localMessage(res, agent, 'Finished.', model);
     assert.ok(packet.tools.some(t => t.name === steps[index].tool));
     respond(res, agent, index, steps[index]);
@@ -175,7 +180,8 @@ async function check(fixture, tool, add, document, proof) {
   }
   assert.ok(result.ok && !result.capped && result.count === steps.length + 1, 'Unexpected session result.');
   assert.equal((await readFile(file, 'utf8')).replaceAll('\r\n', '\n'), after + '\n', 'Fixture edit failed.');
-  assert.deepEqual(observed, [...steps.map(() => 0), document ? 0 : 1]);
+  assert.deepEqual(observed, [...steps.map(() => 0), nearby ? Number(nearby.expected) : document ? 0 : 1]);
+  if (nearby) return observed;
   if (proof) return result;
   console.log(agent, tool, add ? 'add' : 'update', name, 'reminders per request', observed.join(' → '));
 }
@@ -190,7 +196,10 @@ export function withNativeRepair(agent, passing, strict, verify) {
   }));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await withEditFixture(async open => {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2] === '--nearby') {
+  const { checkNearby } = await import('./check-nearby.mjs');
+  await checkNearby(check);
+} else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await withEditFixture(async open => {
   for (const [tool, add, document] of [
     ['apply_patch', false], ['apply_patch', true], ['apply_patch', false, true],
     ['Edit', false], ['Write', false], ['Write', true], ['Edit', false, true], ['Write', true, true],

@@ -27,6 +27,27 @@ try {
   assert.equal(manifest.bin.ape, manifest.bin['agent-prompt-engineer']);
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
+  // Prove the packed installer needs no source checkout or persistent npx cache.
+  {
+    const cwd = await mkdtemp(join(dir, 'nearby-'));
+    const hints = (...args) => execFileSync(process.execPath, [cli, 'setup', '--on-demand', ...args],
+      { cwd, encoding: 'utf8', windowsHide: true });
+    assert.match(hints(), /Preview only/);
+    await writeFile(join(cwd, 'rate.py'), 'value = 42\n');
+    await writeFile(join(cwd, 'test_rate.py'), 'assert True\n');
+    hints('--yes');
+    hints('--check');
+    const file = join(cwd, 'rate.py');
+    const notice = execFileSync(process.execPath, ['--permission', '--allow-fs-read=' + cwd, join(cwd, '.ape-sibling.mjs')], {
+      cwd, encoding: 'utf8', windowsHide: true,
+      input: JSON.stringify({ cwd, hook_event_name: 'PostToolUse', tool_name: 'Write', tool_use_id: 'test',
+        tool_input: { file_path: file, content: 'value = 42\n' },
+        tool_response: { type: 'update', userModified: false, filePath: file, content: 'value = 42\n', originalFile: 'value = 1\n' } }),
+    });
+    assert.match(JSON.parse(notice).hookSpecificOutput.additionalContext, /prefix test_/);
+    hints('--undo', '--yes');
+    assert.deepEqual((await readdir(cwd)).sort(), ['rate.py', 'test_rate.py']);
+  }
   const meter = (args, input) => execFileSync(process.execPath, [cli, 'savings', ...args], {
     cwd, input, encoding: 'utf8', windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, HOME: dir, USERPROFILE: dir },
