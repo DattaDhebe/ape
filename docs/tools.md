@@ -374,8 +374,8 @@ For a repeated calculation or extraction, you can approve an answer once with `/
 From the root of a trusted Git project with Node.js 22+, your chosen client and local Ollama with `qwen3:4b-instruct`, run one command in a terminal.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask codex --4b --track --reuse
-npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask claude --4b --track --reuse
+npx --ignore-scripts github:DattaDhebe/ape#c00878ad71313ea4f946b5ccf8e60848c8ccc07f ask codex --4b --track --reuse
+npx --ignore-scripts github:DattaDhebe/ape#c00878ad71313ea4f946b5ccf8e60848c8ccc07f ask claude --4b --track --reuse
 ```
 
 Try `Which number is larger, 14 or 19? Return only the number.` If the result is `19`, type `/keep` and repeat the same line. Rate every answer. Use `/pass` to accept without saving a new reply, `/retry` to remove a bad reply and ask again, or `/fail` to remove it and end the task.
@@ -384,16 +384,30 @@ Up to 16 approved replies stay in memory until `/forget` or `/exit`. This read-o
 
 ### Track attempts and retries in a local Ollama session
 
-For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [launcher with word counts](https://github.com/DattaDhebe/ape/commit/f985368fbc99183a64a090feb37f8a8f1d988a27). The v0.6.0 installer predates these flags.
+For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [launcher with line reminders and word counts](https://github.com/DattaDhebe/ape/commit/c00878ad71313ea4f946b5ccf8e60848c8ccc07f). The v0.6.0 installer predates these flags.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask codex --track
-npx --ignore-scripts github:DattaDhebe/ape#f985368fbc99183a64a090feb37f8a8f1d988a27 ask claude --4b --track
+npx --ignore-scripts github:DattaDhebe/ape#c00878ad71313ea4f946b5ccf8e60848c8ccc07f ask codex --track
+npx --ignore-scripts github:DattaDhebe/ape#c00878ad71313ea4f946b5ccf8e60848c8ccc07f ask claude --4b --track
 ```
 
 Ask one question per line. Check the answer against your acceptance criteria. Type `/pass` or `/fail` to finish that task. Use `/retry` to mark the current attempt as failed and repeat the same question in a fresh turn. `/exit` ends the session. You can omit `--track` to skip ratings.
 
 When a request mentions “word” or “words”, the tracker shows the word count of the entire reply on standard error. It leaves the answer alone and never decides whether a limit applies to part of it. Use [the local check](#check-a-word-limit-without-a-model-call) for a fixed requirement.
+
+For a reply containing one fenced JavaScript block with a matching function name, tracking can point out the source lines once per session. The line numbers count from the start of the reply, including blank lines. If your task needs plain code, copy those lines locally and run your checks before spending another turn on formatting. The notice goes to standard error. APE never runs the code, changes the reply or assigns a rating. Use `--full` to disable notices. [See the replay on 64 repairs](../eval/agent/return-code/README.md#how-the-line-reminder-works).
+
+**Try the [local example](https://dattadhebe.github.io/ape/fields/repairs.html#lines).** Suppose your request includes `function firstAvailable(items) { return items[0]; }` and asks for the first active item. The agent might reply with this block.
+
+````text
+```js
+function firstAvailable(items) {
+  return items.find(x => x.active);
+}
+```
+````
+
+The reminder points to **lines 2–4** of the reply. Choose **Select code in reply** in the demo to highlight just those lines. The demo processes text in your browser without running or uploading it. A changed name, extra explanation or multiple blocks can suppress the reminder. Always check the function yourself, including what it returns when no item is active. The reminder adds no model call and records no savings.
 
 If a retry exactly repeats the rejected answer, the tracker warns once per task. It keeps one in-memory fingerprint and leaves the decision to you. Add `--full` to turn the notice off. In the [local retry study](../eval/agent/retry/README.md), three of 48 identical failed pairs recovered on a third attempt. The original run was interrupted, so [the comparison](https://dattadhebe.github.io/ape/agents/#retry) is inconclusive. Automatic role switching stays off.
 

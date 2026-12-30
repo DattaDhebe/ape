@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Did a plain-code check help users get working functions?
+
+In [144 calls](eval/agent/return-code/README.md) a wording check left every installed reply unchanged. In [216 more calls](eval/agent/plain-reply/README.md) a structural check removed three Markdown wrappers. All three functions still failed their tests. Repeating the original setup also changed which tasks passed. Neither check earned automatic activation. [Compare both original runs, failures and costs](https://dattadhebe.github.io/ape/fields/repairs.html).
+
+For users of `ape ask --track`, APE can point out the source lines in a reply without changing it or making another call. In a separate replay of 64 earlier repairs, the reminder identified all 26 working wrapped functions. It does not check correctness. The replay cannot establish how many paid retries users would avoid.
+
 ### Does the lookup still help when the agent has the data?
 
 A [448-attempt follow-up](eval/agent/refresh/README.md) supplied the current data to the original agent and every fallback. APE answered 48/48 eligible requests correctly. With unchanged files, Codex rose from 17/56 to 32/56 and Claude Code from 33/56 to 46/56. Estimated savings per correct task were 59.77% and 37.05% at discounted prices. Editing the file cut eligibility from two in seven to one in seven and lowered savings to 35.99% and 8.52%. Fallbacks received fewer cache credits. **Neither mix passed the overall goal for either client.** Writing or code accuracy fell in at least one round. Codex delivered no passing code in this single-turn format. [Explore the two file conditions and both prices](https://dattadhebe.github.io/ape/fields/#mixed-tasks).
@@ -145,8 +151,8 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Investigate [single-turn repair failures](eval/agent/refresh/README.md#which-work-benefited) on separate practice tasks. Distinguish invalid output format from wrong code with executable tests. Compare repeated original sessions to estimate normal variation before attributing changed answers to the optimizer.
-2. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
+1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
+2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
 ## Work in order

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>When working code fails the request · APE</title>
+  <meta name="description" content="See which repairs pass executable tests but fail the requested format. Compare Codex and Claude Code, unchanged repeats, three rounds and both cache prices.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/fields/repairs.html">
+  <link rel="stylesheet" href="../scope/style.css">
+  <link rel="stylesheet" href="repairs.css">
+  <script type="module" src="repairs.mjs"></script>
+  <script type="module" src="line-check.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
+  <nav><a href="./#mixed-tasks">Mixed tasks</a><a href="../benchmarks/?play=1">Benchmarks</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>When working code fails the request</h1>
+  <p class="lead">A developer asks for a corrected function they can paste directly into a file. A Markdown wrapper can make working code unusable. In an <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/return-code/origin.csv">earlier review</a>, that happened on 24 of 32 Codex replies and 2 of 32 Claude Code replies.</p>
+  <section class="panel" aria-labelledby="question">
+    <h2 id="question">Can APE recognize a plain-code request?</h2>
+    <p>Two experiments used different repairs. Both checked a single JavaScript function against ten tests. Neither format check recovered a pass. Automatic rewriting stays off.</p>
+    <p id="notice">Enable JavaScript for the interactive comparison.</p>
+    <div id="lab" hidden>
+      <div class="filters">
+        <label>Experiment
+          <select id="cohort">
+            <option value="structural">Function structure · 12 repairs</option>
+            <option value="wording">Request wording · 8 repairs</option>
+          </select>
+        </label>
+        <label>Show results for
+          <select id="scope">
+            <option value="all">All tasks and rounds</option>
+            <optgroup label="Round"><option value="1">Round 1</option><option value="2">Round 2</option><option value="3">Round 3</option></optgroup>
+            <optgroup label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></optgroup>
+          </select>
+        </label>
+        <label>Cache read price
+          <select id="price"><option value="discounted">10% of fresh input</option><option value="full">Full input price</option></select>
+        </label>
+      </div>
+      <div class="summary" role="status" aria-atomic="true">
+        <strong id="recognition"></strong><span id="checks"></span>
+      </div>
+      <ul class="key" aria-label="Outcomes">
+        <li><i class="passes"></i>Passed as requested</li>
+        <li><i class="syntax"></i>Working but wrapped</li>
+        <li><i class="wrong"></i>Other failures</li>
+      </ul>
+      <div id="comparison" aria-live="polite" aria-atomic="true"></div>
+      <p class="scope"><strong>Original and Repeat</strong> run the same task independently in an unchanged project. <strong>Installed and Delivered</strong> score one call after setup, before and after the experimental format check. They share the same tokens and cost.</p>
+      <p>These are small, independent sets of pasted functions. Changing experiments also changes the tasks. A difference between sets cannot establish that one selector is better.</p>
+      <div class="sources">
+        <a id="study">Read the experiment ↗</a>
+        <a id="results">Results by round and language ↗</a>
+        <a id="csv">Attempt data ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="lines" aria-labelledby="lines-title">
+    <div class="row">
+      <h2 id="lines-title">Find the code inside a reply</h2>
+      <button id="restore" type="button">Restore example</button>
+    </div>
+    <p>Try the same line check as <code>ape ask --track</code>. Edit either sample or paste your own code. This text check runs locally in your browser. It never runs the pasted function, uploads it or writes a file.</p>
+    <div class="inputs">
+      <label>Function in your request
+        <textarea id="snippet" rows="7" maxlength="65536" wrap="off" spellcheck="false" autocorrect="off" autocomplete="off">function firstAvailable(items) {
+  return items[0];
+}</textarea>
+      </label>
+      <label>Agent reply
+        <textarea id="reply" rows="7" maxlength="65536" wrap="off" spellcheck="false" autocorrect="off" autocomplete="off">```js
+function firstAvailable(items) {
+  return items.find(x => x.active);
+}
+```</textarea>
+      </label>
+    </div>
+    <div class="summary">
+      <strong id="range" role="status">Enable JavaScript for the line check.</strong>
+      <button type="button" id="select" disabled>Select code in reply</button>
+    </div>
+    <p>Selection only highlights text. Check the entire block and run your own tests before using it. Matching names and boundaries cannot establish correctness. Adding commentary or a second function makes this example ineligible.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="method">
+    <h2 id="method">How the comparison works</h2>
+    <p>Codex and Claude Code each used the same local Qwen3 4B Instruct model. Each condition ran three times. These are read-only replies. A separate offline grader checks the function and verifies that it leaves its input unchanged.</p>
+    <p>Green counts plain functions that passed every test. Stripes mark otherwise working functions inside one Markdown fence. Other failures include incorrect code, extra text and invalid replies. The proposed check can remove one wrapper when the request is explicit and the declaration matches. It cannot change the code or validate its behavior.</p>
+    <details>
+      <summary>Prices, failures and the 30% target</summary>
+      <p>Cost per success is total estimated spend, including failures, divided by passes. There were no retries. A zero-pass sample has undefined cost per success. Missing usage invalidates the estimate.</p>
+      <p>Rates per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for cache reads. Local setup once per 200 uses and the format check have zero provider cost. No provider bill was measured.</p>
+      <p>The target requires at least 30% savings per success against both unchanged runs in each round and overall at both prices. First-pass accuracy must hold or improve. The stretch goal is 50%. Each decision covers its full experiment.</p>
+    </details>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/return-code">Wording study ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/plain-reply">Structure study ↗</a></p>
+  </section>
+</main>
+</body>
+</html>

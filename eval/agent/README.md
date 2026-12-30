@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Which code replies failed because of the format?
+
+[Compare 360 fresh sessions](https://dattadhebe.github.io/ape/fields/repairs.html) on 20 JavaScript repairs in English, Spanish, French and Japanese. The [wording check](return-code/README.md) changed no installed reply. The [structural check](plain-reply/README.md) removed three wrappers from code that failed its tests and missed two working functions. Neither recovered a pass. Both stay off. Each comparison shows the original, an independent repeat, the installed response and the same response after the local check.
+
 ## What if the agent already has the data?
 
 [448 paired attempts](refresh/README.md) test 28 tasks with current data attached. The guarded lookup passed 48/48 direct requests. With unchanged files, estimated cost per success fell 59.77% on Codex and 37.05% on Claude Code at discounted prices. With edited files those savings fell to 35.99% and 8.52%. Every mix lost first passes in at least one workload and round. [Change file state and cache price](https://dattadhebe.github.io/ape/fields/#mixed-tasks).

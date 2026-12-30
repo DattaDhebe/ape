@@ -113,6 +113,8 @@ Use `/keep` only after checking the answer. Repeat the same question, then rate 
 
 **Check before accepting a fix.** With `--track`, APE flags a reply that repeats a supplied code snippet unchanged. In a [replay of 256 calls](eval/agent/tail/README.md#unchanged-code), it identified 18 of 55 failed repairs without another model call. Test the code even when no notice appears. [Try the local check](https://dattadhebe.github.io/ape/tail/#unchanged).
 
+**Before retrying for plain code**, check the line numbers in `ape ask --track`. When a reply contains one fenced block with a matching JavaScript function name, APE points to the source lines on standard error. Your reply stays intact. [Try the local line check](https://dattadhebe.github.io/ape/fields/repairs.html#lines) · [Review the 64 earlier attempts](eval/agent/return-code/README.md#how-the-line-reminder-works).
+
 **Before retrying a label**, check whether the agent supplied the right value inside Markdown. `ape ask` with `--track` flags a single formatted word from your request once per session on stderr. Verify the value yourself. The reply stays intact and the check uses no model tokens. [See what triggered the notice](eval/agent/label-hook/README.md#what-ships-in-tracking).
 
 </details>
@@ -126,6 +128,21 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Did removing Markdown improve code repairs?
+
+[**▶ Compare 360 calls across two experiments**](https://dattadhebe.github.io/ape/fields/repairs.html) · [Wording study](eval/agent/return-code/README.md) · [Structure study](eval/agent/plain-reply/README.md)
+
+**Neither check recovered a correct repair.** We compared two independent runs of the original project with a run after APE setup, rotating their order across rounds. We scored the installed reply before and after each experimental check using the same call. Both automatic changes remain off.
+
+| Experiment | Agent | Original | Original repeated | Installed → proposed | Estimated cost per pass, original → proposed |
+|---|---|---:|---:|---:|---:|
+| Wording | Codex | 5/24 | 4/24 | 5/24 → 5/24 | $0.007668 → $0.008171 |
+| Wording | Claude Code | 11/24 | 13/24 | 11/24 → 11/24 | $0.003873 → $0.004178 |
+| Structure | Codex | 6/36 | 4/36 | 3/36 → 3/36 | $0.009402 → $0.020632 |
+| Structure | Claude Code | 3/36 | 1/36 | 2/36 → 2/36 | $0.023795 → $0.041277 |
+
+The two sets cover 20 different pasted functions across four languages with local Qwen3 4B Instruct. These estimates use discounted cache reads. Some Claude Code rounds had no passes, so their cost per success is undefined. [Inspect the failures and token counts](eval/agent/plain-reply/results.md).
 
 ### What happens when the agent already has the data?
 

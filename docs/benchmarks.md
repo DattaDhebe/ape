@@ -7,6 +7,7 @@
 Compare each experiment with its own baseline. Check the number of correct answers, retries and missing charges before interpreting savings. The results below come from local runs with specific tasks and models.
 
 - [Testing individual changes](#testing-individual-changes)
+- [Do plain-code replies pass more tests?](#do-plain-code-replies-pass-more-tests)
 - [Does a shared opening improve results?](#does-a-shared-opening-improve-results)
 - [Do shorter instructions pay off?](#do-shorter-instructions-pay-off)
 - [Can a local JSON check avoid a retry?](#can-a-local-json-check-avoid-a-retry)
@@ -40,6 +41,17 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 [Compare the original project, APE’s guide and an experimental first read](../eval/agent/opening-read/results.md). Claude Code completed 11 of 24 tasks correctly, up from 7. Codex went from 4 to 6. All additional passes came from two Spanish requests. A pause left the full Codex cost unknown. [Explore both rounds and cache prices](https://dattadhebe.github.io/ape/opening-read/#sessions).
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
+
+### Do plain-code replies pass more tests?
+
+[Compare 360 calls](https://dattadhebe.github.io/ape/fields/repairs.html) across 20 JavaScript repairs in English, Spanish, French and Japanese. Codex and Claude Code each used local Qwen3 4B Instruct. A pass required the requested plain function and all ten executable checks. With one attempt per task per round, first and final passes are identical.
+
+- **Original and Repeat** are independent runs without APE. They show how much scores can vary with the setup unchanged.
+- **Installed and Delivered** are two grades of the same model response, before and after the experimental check. Each grade includes the full estimated cost of the call. Never add the two costs together.
+
+The [wording check](../eval/agent/return-code/README.md) changed no replies. The [structure check](../eval/agent/plain-reply/README.md) removed three Markdown wrappers, but all three functions still failed. Two working functions remained wrapped. Neither check recovered a pass. Against the first original, estimated cost per success rose 6.56% and 7.87% for Codex and Claude Code in the first study and 119.44% and 73.47% in the second. These estimates use a 90% cache discount. Some rounds had no passes, leaving cost per success undefined. Both checks stay off.
+
+The [line reminder](tools.md#track-attempts-and-retries-in-a-local-ollama-session) is a separate feature. It leaves the answer intact. No savings are credited for showing the reminder.
 
 ### Does a shared opening improve results?
 
