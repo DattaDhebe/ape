@@ -64,7 +64,7 @@ export async function guarded(options, invoke = attempt) {
   }
 }
 
-async function readBlock(study, b) {
+export async function readBlock(study, b) {
   const index = study.blocks.indexOf(b);
   assert.ok(index >= 0 && study.planHash === frozen);
   const raw = await readFile(ledger(b, index < 2), 'utf8');
@@ -87,7 +87,7 @@ async function readBlock(study, b) {
   return rows;
 }
 
-async function collect(study, open, block, pairs) {
+export async function collect(study, open, block, pairs) {
   const { plan } = study;
   const { agent, arm, repeat } = block;
   const schedule = tail(block);
