@@ -10,6 +10,8 @@ For example, after editing `distance.js` beside `distance.test.js`, the client c
 
 A matching name is weak evidence. The file may cover another behavior. The hook never runs tests, grants permission or reports a pass. It can repeat after another qualifying save, even when the user has ruled out running tests. Additional context can increase cost.
 
+The current installer also handles relative Claude Code edits when the client expands the input to an absolute path but keeps the result relative. APE requires the same project file. The [native comparison](../nearby/README.md#what-changed-since-the-delivery-check) documents the missed hint that led to this correction.
+
 ## Try it in a project
 
 Start in the root of a trusted, idle project. Use Git and Node 22.13 or later with `node` on the client's PATH. Check for inherited APE rules and existing hooks first. Use this option on its own. The current CLI checks the selected root for a standard receipt and the exact coding rule in common guide files. It cannot detect every import, ancestor, managed setting or manual installation.
@@ -19,7 +21,7 @@ Start in the root of a trusted, idle project. Use Git and Node 22.13 or later wi
 3. Check the installation and start a fresh session in the same root. Review the project and hook in your client. Leave it disabled if you cannot verify the script and command. Ask for the change as usual. A check of the files alone cannot confirm client approval or delivery.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#247f18a572ba60d878f0b63da30c6e8ebe9e7cff setup --on-demand --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#978b451e4d053cf1c3e66d01642c3f982548c69a setup --on-demand --dry-run
 ```
 
 After review, replace `--dry-run` with `--yes` to install or `--check` to verify. The command pins the tested implementation. From a local checkout, use `node /path/to/ape/ape-start.mjs setup --on-demand --dry-run`. The older pinned standard installer predates this option.
@@ -55,7 +57,7 @@ Each opening request preserved the original text, the existing project instructi
 | On-demand opening paragraph | 0 | 0 |
 | One hint for a matching .test.js file | 109 | 21 |
 
-The two texts serve different purposes. These sizes exclude client formatting, surrounding instructions, caching, tool traffic and follow-up work. They are not usage or spend. There is no first-pass accuracy, cost per success or saving estimate here. An [earlier generic reminder](../after-edit/README.md) raised estimated cost per success by 28.0% in Codex and 17.9% in Claude Code. A fresh matched model comparison is needed for this different hint.
+The two texts serve different purposes. These sizes exclude client formatting, surrounding instructions, caching, tool traffic and follow-up work. They are not usage or spend. There is no first-pass accuracy, cost per success or saving estimate here. An [earlier generic reminder](../after-edit/README.md) raised estimated cost per success by 28.0% in Codex and 17.9% in Claude Code. A [separate model trial](../nearby/README.md) measures this hint on 64 local repair attempts. It includes failed deliveries and incomplete usage.
 
 ## Why wait for an edit?
 

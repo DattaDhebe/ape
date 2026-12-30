@@ -121,6 +121,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Does suggesting a nearby test improve repairs?
+
+**No increase in verified deliveries.** In [64 local attempts](eval/agent/nearby/README.md), Qwen3 4B Instruct chose edits in Codex and Claude Code. The hook added a test hint only after an eligible save. It stays off by default.
+
+| Client | First passes, original → hook | Task tokens, original → hook | Estimated USD on known usage |
+|---|---:|---:|---:|
+| Codex | 0/16 → 0/16 | 678,976 → ≥746,637 | $0.1614 → ≥$0.1865 |
+| Claude Code | 3/16 → 3/16 | ≥341,675 → ≥305,840 | ≥$0.1533 → ≥$0.1391 |
+
+Eight attempts have incomplete usage. **≥ marks a lower bound.** Cost per success and savings are undefined for both comparisons. Only 23 of 32 pairs retained a verified match of their first model inputs. The prices above assume discounted cache reads.
+
+[**▶ Compare agents, languages and rounds**](https://dattadhebe.github.io/ape/reporter/nearby.html#repairs) · [See failed deliveries](eval/agent/nearby/results.md) · [Download the attempts](docs/reporter/native-repairs.csv)
+
 ### Can shorter instructions help with recurring requests?
 
 **Two of eight comparisons saved at least 30% per correct answer in both rounds at both cache prices while maintaining or improving first-pass accuracy.** In [312 local attempts](eval/agent/recurring/README.md), Codex and Claude Code processed new records in English, Spanish and Japanese. An experimental switch recognized six approved instructions and generated a fresh answer each time. Ordinary APE setup alone missed the target in all eight comparisons.
@@ -471,7 +484,7 @@ After setup, start a fresh session and ask for the change. No skill name, specia
 
 **What runs automatically?** Your agent loads a short project rule. Setup makes no model call. Extra tools, local model experiments and automatic file previews stay off. The rule itself uses context each time it loads.
 
-**Prefer a hint only after an edit?** [Replay 22 Codex and Claude Code sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The experimental `setup --on-demand` option skips the opening rule. After a supported edit, it suggests a test only when one nearby filename matches. It leaves your request unchanged and never runs tests. [Preview, review and undo](eval/agent/on-demand/README.md#try-it-in-a-project) before using it in a trusted project. Use one setup per project. Accuracy and cost savings for this option remain unmeasured.
+**Experimental test hints** are off by default. The `setup --on-demand` option skips the opening rule and can suggest a nearby test after an edit. It leaves the request unchanged and runs no tests itself. [The model trial](eval/agent/nearby/README.md) found no gain in verified deliveries. [Replay a scripted edit](https://dattadhebe.github.io/ape/reporter/nearby.html#replay) or [review setup and undo](eval/agent/on-demand/README.md#try-it-in-a-project).
 
 <details>
 <summary>Set up by chat, use a client without a terminal or copy the pinned setup message</summary>

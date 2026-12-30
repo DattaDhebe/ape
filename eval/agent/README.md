@@ -6,7 +6,7 @@
 
 ## Waiting for an edit before suggesting a test
 
-[Three offline rules](on-demand/README.md) failed to pick out repair requests reliably across 272 examples in four languages. A separate opt-in setup uses the actual edit and the names of adjacent files. [Replay the 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The hint reached Codex after 4/4 eligible edits and Claude Code after 5/5. All 13 controls stayed silent. Accuracy, whole-session tokens and spend are unknown.
+[Three offline rules](on-demand/README.md) failed to pick out repair requests reliably across 272 examples in four languages. A separate opt-in setup uses the actual edit and the names of adjacent files. [Replay the 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The hint reached Codex after 4/4 eligible edits and Claude Code after 5/5. All 13 controls stayed silent. The [64-attempt native repair trial](nearby/README.md) tested model decisions separately. Neither client gained a verified delivery. Eight attempts lack complete usage. [Compare all outcomes](https://dattadhebe.github.io/ape/reporter/nearby.html#repairs).
 
 ## Reusing an approved instruction with new data
 

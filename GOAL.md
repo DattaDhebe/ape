@@ -16,7 +16,7 @@ Applications can opt into the [local label and ID checker](docs/tools.md#check-a
 
 ### Can APE wait for evidence that a hint applies?
 
-[Three ways of detecting repairs from wording](eval/agent/on-demand/README.md#why-wait-for-an-edit) all missed the minimum coverage and added unwanted hints. They stay out of setup. A separate opt-in hook waits for an actual edit with one matching test. [In 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html), both clients received the hint after every eligible edit and stayed silent on the controls. Measuring cost per correct task still requires paired model runs. The [earlier generic reminder](eval/agent/after-edit/README.md) increased costs in both clients.
+[Three ways of detecting repairs from wording](eval/agent/on-demand/README.md#why-wait-for-an-edit) all missed the minimum coverage and added unwanted hints. They stay out of setup. A separate opt-in hook waits for an actual edit with one matching test. [In 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html), both clients received the hint after every eligible edit and stayed silent on the controls. A [separate 64-attempt model trial](eval/agent/nearby/README.md) found no additional verified deliveries. Codex delivered 0/16 and Claude Code 3/16 under each setup. Incomplete usage and zero-success runs prevent a savings estimate. Keep the hook off by default.
 
 ### Can the agent reuse a request with fresh data?
 

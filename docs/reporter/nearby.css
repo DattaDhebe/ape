@@ -25,3 +25,29 @@ button:hover{background:#44319f}
   #steps li+li::before{top:auto;bottom:100%;left:24px;width:2px;height:12px}
   select{width:100%;font-size:16px}
 }
+#repairs{font-variant-numeric:tabular-nums;scroll-margin-top:18px}
+#repairs label{flex:1 1 155px}
+#repair-headline{margin:22px 0 14px;gap:8px}
+#repair-headline div{display:flex;align-items:center;gap:10px}
+#repair-cost{font-weight:650;color:var(--purple)}
+#repair-chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px}
+#repair-chart .bar{margin-top:10px}
+#repair-chart .with-hook{--fill:var(--purple)}
+#repair-outcomes{margin-top:18px;color:var(--ink)}
+#repair-detail{margin-top:20px;font-size:14px;overflow-wrap:anywhere}
+#repair-detail th:first-child{width:46%}
+#repair-detail tr:last-child{background:#f6f7fb}
+@media(prefers-reduced-motion:no-preference){
+  #repair-chart progress{transform-origin:left;animation:grow .42s ease-out backwards}
+  #repair-chart progress.with-hook{animation-delay:.14s}
+}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:760px){
+  #repair-chart{grid-template-columns:minmax(0,1fr)}
+  #repair-detail{font-size:13px}
+}
+@media(max-width:480px){
+  #repair-detail{table-layout:fixed}
+  #repair-detail th:first-child{width:37%}
+  #repair-detail td,#repair-detail th{padding:7px 1px}
+}

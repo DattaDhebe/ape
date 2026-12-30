@@ -1,0 +1,3561 @@
+{
+  "planHash": "e6d1b613c7d36811095e80b5d1e8ccee18e18a04aaba230eef2f268d5a58a4fe",
+  "rows": [
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "invalid",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 6656,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6658,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 27,
+          "cacheRead": 6735,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 132,
+          "output": 194,
+          "cacheRead": 6819,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 135,
+          "output": 26,
+          "cacheRead": 7048,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 32,
+          "output": 172,
+          "cacheRead": 7208,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "invalid",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 94,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 6691,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 79,
+          "output": 29,
+          "cacheRead": 6774,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 181,
+          "cacheRead": 6881,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 73,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6670,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 70,
+          "output": 28,
+          "cacheRead": 6750,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 158,
+          "output": 252,
+          "cacheRead": 6847,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 570,
+          "cacheRead": 7229,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 174,
+          "output": 167,
+          "cacheRead": 7726,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 74,
+          "output": 27,
+          "cacheRead": 6761,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 1024,
+          "cacheRead": 6861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 68,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6665,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 77,
+          "output": 28,
+          "cacheRead": 6745,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 230,
+          "cacheRead": 6849,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 485,
+          "cacheRead": 7237,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 506,
+          "cacheRead": 7753,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 487,
+          "cacheRead": 8290,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 82,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6679,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 47,
+          "output": 28,
+          "cacheRead": 6759,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 212,
+          "cacheRead": 6833,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 813,
+          "cacheRead": 7141,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 396,
+          "cacheRead": 7986,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 643,
+          "cacheRead": 8414,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 629,
+          "cacheRead": 9089,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 167,
+          "output": 432,
+          "cacheRead": 6844,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 1024,
+          "cacheRead": 7415,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 95,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6692,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 100,
+          "output": 28,
+          "cacheRead": 6772,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 1024,
+          "cacheRead": 6899,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 2,
+      "calls": [
+        {
+          "input": 6656,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6658,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 27,
+          "cacheRead": 6735,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 132,
+          "output": 186,
+          "cacheRead": 6819,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 152,
+          "output": 27,
+          "cacheRead": 7048,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 132,
+          "output": 26,
+          "cacheRead": 7226,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 32,
+          "output": 193,
+          "cacheRead": 7383,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 166,
+          "output": 26,
+          "cacheRead": 7509,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "invalid",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 94,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 6691,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 79,
+          "output": 29,
+          "cacheRead": 6774,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 181,
+          "cacheRead": 6881,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 73,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6670,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 70,
+          "output": 28,
+          "cacheRead": 6750,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 158,
+          "output": 254,
+          "cacheRead": 6847,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 21,
+          "cacheRead": 7232,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 36,
+          "output": 26,
+          "cacheRead": 7313,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 35,
+          "output": 61,
+          "cacheRead": 7374,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 431,
+          "cacheRead": 7441,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 74,
+          "output": 27,
+          "cacheRead": 6761,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 1024,
+          "cacheRead": 6861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 68,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6665,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 77,
+          "output": 28,
+          "cacheRead": 6745,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 249,
+          "cacheRead": 6849,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 437,
+          "cacheRead": 7256,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 387,
+          "cacheRead": 7724,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 254,
+          "cacheRead": 8142,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 57,
+          "output": 1024,
+          "cacheRead": 8433,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 82,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6679,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 47,
+          "output": 28,
+          "cacheRead": 6759,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 212,
+          "cacheRead": 6833,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 491,
+          "cacheRead": 7141,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 453,
+          "cacheRead": 7664,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 396,
+          "cacheRead": 8149,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 374,
+          "cacheRead": 8577,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 167,
+          "output": 415,
+          "cacheRead": 6844,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 577,
+          "cacheRead": 7398,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 326,
+          "cacheRead": 8006,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 380,
+          "cacheRead": 8364,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 95,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6692,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 100,
+          "output": 28,
+          "cacheRead": 6772,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 1024,
+          "cacheRead": 6899,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2751,
+          "output": 62,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 41,
+          "output": 51,
+          "cacheRead": 2791,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 72,
+          "output": 44,
+          "cacheRead": 2861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2782,
+          "output": 112,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 47,
+          "cacheRead": 2872,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 96,
+          "output": 187,
+          "cacheRead": 2940,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 428,
+          "cacheRead": 3194,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 279,
+          "output": 171,
+          "cacheRead": 3454,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 2,
+      "calls": [
+        {
+          "input": 2742,
+          "output": 60,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2801,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 85,
+          "output": 265,
+          "cacheRead": 2868,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 200,
+          "output": 48,
+          "cacheRead": 3083,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 51,
+          "cacheRead": 3303,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 190,
+          "output": 475,
+          "cacheRead": 3376,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 257,
+          "output": 42,
+          "cacheRead": 3855,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2775,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 41,
+          "output": 46,
+          "cacheRead": 2806,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 89,
+          "output": 531,
+          "cacheRead": 2871,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 470,
+          "output": 51,
+          "cacheRead": 3078,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 58,
+          "cacheRead": 3572,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2757,
+          "output": 70,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 55,
+          "cacheRead": 2805,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 285,
+          "cacheRead": 2880,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 345,
+          "cacheRead": 3235,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 346,
+          "cacheRead": 3597,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 157,
+          "output": 180,
+          "cacheRead": 3895,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2750,
+          "output": 67,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 72,
+          "cacheRead": 2817,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 50,
+          "cacheRead": 2909,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 156,
+          "output": 353,
+          "cacheRead": 2996,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 523,
+          "cacheRead": 3477,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 221,
+          "output": 59,
+          "cacheRead": 3896,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 347,
+          "cacheRead": 4148,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 75,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 97,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 67,
+          "output": 252,
+          "cacheRead": 2947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 105,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 199,
+          "output": 411,
+          "cacheRead": 3365,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 329,
+          "cacheRead": 3947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 195,
+          "cacheRead": 4294,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 1,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": true,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2761,
+          "output": 68,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 61,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 39,
+          "cacheRead": 2911,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 166,
+          "output": 327,
+          "cacheRead": 3045,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 270,
+          "output": 849,
+          "cacheRead": 3284,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 340,
+          "output": 79,
+          "cacheRead": 4166,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 245,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 270,
+          "output": 210,
+          "cacheRead": 4721,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2751,
+          "output": 62,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 41,
+          "output": 51,
+          "cacheRead": 2791,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 72,
+          "output": 47,
+          "cacheRead": 2861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 163,
+          "output": 259,
+          "cacheRead": 2957,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2782,
+          "output": 112,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 47,
+          "cacheRead": 2872,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 96,
+          "output": 187,
+          "cacheRead": 2940,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 428,
+          "cacheRead": 3194,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 252,
+          "output": 54,
+          "cacheRead": 3454,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 373,
+          "cacheRead": 3732,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 308,
+          "output": 575,
+          "cacheRead": 3887,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2742,
+          "output": 60,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2801,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 85,
+          "output": 265,
+          "cacheRead": 2868,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 173,
+          "output": 42,
+          "cacheRead": 3083,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 408,
+          "cacheRead": 3270,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 229,
+          "output": 39,
+          "cacheRead": 3539,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 105,
+          "cacheRead": 3779,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 190,
+          "output": 487,
+          "cacheRead": 3906,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 54,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2757,
+          "output": 70,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 55,
+          "cacheRead": 2805,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 285,
+          "cacheRead": 2880,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 345,
+          "cacheRead": 3235,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 346,
+          "cacheRead": 3597,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 130,
+          "output": 195,
+          "cacheRead": 3895,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2750,
+          "output": 67,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 72,
+          "cacheRead": 2817,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 50,
+          "cacheRead": 2909,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 156,
+          "output": 353,
+          "cacheRead": 2996,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 523,
+          "cacheRead": 3477,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 194,
+          "output": 46,
+          "cacheRead": 3896,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 261,
+          "cacheRead": 4108,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 75,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 97,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 67,
+          "output": 252,
+          "cacheRead": 2947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 105,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 199,
+          "output": 411,
+          "cacheRead": 3365,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 329,
+          "cacheRead": 3947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 195,
+          "cacheRead": 4294,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": true,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2761,
+          "output": 68,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 61,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 39,
+          "cacheRead": 2911,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 166,
+          "output": 327,
+          "cacheRead": 3045,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 270,
+          "output": 849,
+          "cacheRead": 3284,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 340,
+          "output": 79,
+          "cacheRead": 4166,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 245,
+          "cacheRead": 4562,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 243,
+          "output": 207,
+          "cacheRead": 4721,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2784,
+          "output": 72,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 60,
+          "cacheRead": 2834,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 347,
+          "cacheRead": 2914,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 260,
+          "output": 42,
+          "cacheRead": 3163,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 192,
+          "cacheRead": 3437,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 75,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 97,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 67,
+          "output": 252,
+          "cacheRead": 2947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 105,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 199,
+          "output": 411,
+          "cacheRead": 3365,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 329,
+          "cacheRead": 3947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 195,
+          "cacheRead": 4294,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2749,
+          "output": 67,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 59,
+          "cacheRead": 2817,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 51,
+          "cacheRead": 2896,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 156,
+          "output": 332,
+          "cacheRead": 2984,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 202,
+          "output": 50,
+          "cacheRead": 3305,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 211,
+          "cacheRead": 3529,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2735,
+          "output": 70,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 55,
+          "cacheRead": 2805,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 283,
+          "cacheRead": 2880,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 252,
+          "output": 62,
+          "cacheRead": 3097,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 198,
+          "cacheRead": 3388,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 79,
+          "cacheRead": 3656,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 218,
+          "output": 560,
+          "cacheRead": 3756,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 54,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 60,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2801,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 85,
+          "output": 335,
+          "cacheRead": 2868,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 227,
+          "output": 41,
+          "cacheRead": 3100,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 144,
+          "cacheRead": 3340,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 190,
+          "output": 253,
+          "cacheRead": 3506,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 452,
+          "cacheRead": 3921,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 109,
+          "cacheRead": 4391,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2761,
+          "output": 112,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 47,
+          "cacheRead": 2872,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 96,
+          "output": 174,
+          "cacheRead": 2940,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 431,
+          "cacheRead": 3181,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 177,
+          "output": 42,
+          "cacheRead": 3522,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 445,
+          "cacheRead": 3712,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 191,
+          "output": 43,
+          "cacheRead": 4053,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 545,
+          "cacheRead": 4258,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2730,
+          "output": 50,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 41,
+          "output": 63,
+          "cacheRead": 2779,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 72,
+          "output": 240,
+          "cacheRead": 2861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 172,
+          "output": 105,
+          "cacheRead": 3037,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 81,
+          "cacheRead": 3272,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 163,
+          "output": 307,
+          "cacheRead": 3389,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 291,
+          "output": 177,
+          "cacheRead": 3610,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2784,
+          "output": 72,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 60,
+          "cacheRead": 2834,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 119,
+          "output": 347,
+          "cacheRead": 2914,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 287,
+          "output": 54,
+          "cacheRead": 3163,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 166,
+          "cacheRead": 3476,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 75,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 97,
+          "cacheRead": 2830,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 67,
+          "output": 252,
+          "cacheRead": 2947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 105,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 199,
+          "output": 411,
+          "cacheRead": 3365,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 329,
+          "cacheRead": 3947,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 195,
+          "cacheRead": 4294,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": true,
+      "verified": true,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2749,
+          "output": 67,
+          "cacheRead": 23,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 59,
+          "cacheRead": 2817,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 51,
+          "cacheRead": 2896,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 156,
+          "output": 332,
+          "cacheRead": 2984,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 229,
+          "output": 65,
+          "cacheRead": 3305,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 180,
+          "cacheRead": 3571,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2735,
+          "output": 70,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 55,
+          "cacheRead": 2805,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 283,
+          "cacheRead": 2880,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 252,
+          "output": 62,
+          "cacheRead": 3097,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 98,
+          "output": 198,
+          "cacheRead": 3388,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 79,
+          "cacheRead": 3656,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 218,
+          "output": 560,
+          "cacheRead": 3756,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 54,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 60,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2801,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 85,
+          "output": 335,
+          "cacheRead": 2868,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 254,
+          "output": 42,
+          "cacheRead": 3100,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 46,
+          "output": 46,
+          "cacheRead": 3368,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 190,
+          "output": 545,
+          "cacheRead": 3436,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2761,
+          "output": 112,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 45,
+          "output": 47,
+          "cacheRead": 2872,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 96,
+          "output": 174,
+          "cacheRead": 2940,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 48,
+          "output": 431,
+          "cacheRead": 3181,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 204,
+          "output": 152,
+          "cacheRead": 3522,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 2730,
+          "output": 50,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 41,
+          "output": 63,
+          "cacheRead": 2779,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 72,
+          "output": 240,
+          "cacheRead": 2861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 199,
+          "output": 191,
+          "cacheRead": 3037,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "unmetered",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 6690,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6692,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 100,
+          "output": 28,
+          "cacheRead": 6772,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 6682,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 167,
+          "output": 460,
+          "cacheRead": 6844,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 810,
+          "cacheRead": 7443,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 525,
+          "cacheRead": 8285,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 1024,
+          "cacheRead": 8842,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 82,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6679,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 47,
+          "output": 28,
+          "cacheRead": 6759,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 212,
+          "cacheRead": 6833,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 531,
+          "cacheRead": 7141,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 459,
+          "cacheRead": 7704,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 421,
+          "cacheRead": 8195,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 566,
+          "cacheRead": 8648,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 1,
+      "calls": [
+        {
+          "input": 68,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6665,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 77,
+          "output": 28,
+          "cacheRead": 6745,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 173,
+          "cacheRead": 6849,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 159,
+          "output": 191,
+          "cacheRead": 7116,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 74,
+          "output": 27,
+          "cacheRead": 6761,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 1024,
+          "cacheRead": 6861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 1,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 73,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6670,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 70,
+          "output": 28,
+          "cacheRead": 6750,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 158,
+          "output": 253,
+          "cacheRead": 6847,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 21,
+          "cacheRead": 7231,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 36,
+          "output": 26,
+          "cacheRead": 7312,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 35,
+          "output": 61,
+          "cacheRead": 7373,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 368,
+          "cacheRead": 7440,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 94,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 6691,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 79,
+          "output": 29,
+          "cacheRead": 6774,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 294,
+          "cacheRead": 6881,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 62,
+          "output": 640,
+          "cacheRead": 7270,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 62,
+          "output": 611,
+          "cacheRead": 7943,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 62,
+          "output": 1024,
+          "cacheRead": 8587,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "nearby",
+      "repeat": 2,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 61,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6658,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 27,
+          "cacheRead": 6735,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 132,
+          "output": 302,
+          "cacheRead": 6819,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 270,
+          "cacheRead": 7226,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 432,
+          "cacheRead": 7527,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 275,
+          "cacheRead": 7990,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 524,
+          "cacheRead": 8296,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-08",
+      "language": "ja",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 6690,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6692,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 100,
+          "output": 28,
+          "cacheRead": 6772,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 623,
+          "cacheRead": 6899,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-07",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 167,
+          "output": 571,
+          "cacheRead": 6844,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 355,
+          "output": 533,
+          "cacheRead": 7258,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 285,
+          "cacheRead": 8118,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 1024,
+          "cacheRead": 8435,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-06",
+      "language": "es",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 82,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6679,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 47,
+          "output": 28,
+          "cacheRead": 6759,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 212,
+          "cacheRead": 6833,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 60,
+          "output": 556,
+          "cacheRead": 7141,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-05",
+      "language": "en",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 68,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6665,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 77,
+          "output": 28,
+          "cacheRead": 6745,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 230,
+          "cacheRead": 6849,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 570,
+          "cacheRead": 7237,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-04",
+      "language": "ja",
+      "status": "limit",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 87,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 74,
+          "output": 27,
+          "cacheRead": 6761,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 134,
+          "output": 387,
+          "cacheRead": 6861,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 584,
+          "cacheRead": 7355,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 393,
+          "cacheRead": 7971,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 477,
+          "cacheRead": 8395,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 59,
+          "output": 478,
+          "cacheRead": 8903,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-03",
+      "language": "fr",
+      "status": "complete",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 73,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6670,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 70,
+          "output": 28,
+          "cacheRead": 6750,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 158,
+          "output": 252,
+          "cacheRead": 6847,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 61,
+          "output": 21,
+          "cacheRead": 7230,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 36,
+          "output": 26,
+          "cacheRead": 7311,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 35,
+          "output": 87,
+          "cacheRead": 7372,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 186,
+          "output": 161,
+          "cacheRead": 7465,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-02",
+      "language": "es",
+      "status": "invalid",
+      "working": false,
+      "verified": false,
+      "edits": 0,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 94,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 6691,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 79,
+          "output": 29,
+          "cacheRead": 6774,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 124,
+          "output": 181,
+          "cacheRead": 6881,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "near-code-01",
+      "language": "en",
+      "status": "invalid",
+      "working": false,
+      "verified": false,
+      "edits": 2,
+      "hints": 0,
+      "calls": [
+        {
+          "input": 61,
+          "output": 24,
+          "cacheRead": 6595,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6658,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 27,
+          "cacheRead": 6735,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 132,
+          "output": 186,
+          "cacheRead": 6819,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 127,
+          "output": 26,
+          "cacheRead": 7048,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 32,
+          "output": 194,
+          "cacheRead": 7200,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 130,
+          "output": 26,
+          "cacheRead": 7336,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 32,
+          "output": 278,
+          "cacheRead": 7491,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ]
+    }
+  ]
+}
