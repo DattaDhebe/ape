@@ -264,12 +264,14 @@ try {
     { cwd, encoding: 'utf8', windowsHide: true });
   assert.equal(duplicate.status, 1);
   assert.match(duplicate.stderr, /2 active APE rules on lines 1, 3/);
-  const failed = spawnSync(process.execPath, [cli, 'setup', '--target', child, '--agent', 'codex', '--yes', '--verify'],
+  const failed = spawnSync(process.execPath, [cli, 'setup', '--target', child, '--agent', 'both', '--local', '--yes', '--verify'],
     { cwd, encoding: 'utf8', windowsHide: true });
   assert.equal(failed.status, 1);
   assert.equal(failed.stdout, '');
   assert.match(failed.stderr, /2 active APE rules on lines 1, 3/);
-  assert.match(failed.stderr, /verification failed.*files may have changed/);
+  assert.match(failed.stderr, /stopped before writing/);
+  assert.deepEqual(await readdir(child), ['AGENTS.md']);
+  assert.equal(await readFile(join(child, 'AGENTS.md'), 'utf8'), coding + '\n\n' + coding);
   const packageFile = join(cwd, 'package.json');
   const plain = '{"scripts":{"test":"node --test"}}\n';
   await writeFile(packageFile, plain);

@@ -488,7 +488,8 @@ npx --ignore-scripts github:DattaDhebe/ape#11933e67313cde6976c5b2a959bcee8ac689c
 Prefer a single file if your agent reads several formats. Setup preserves existing rules and records file names, byte counts and hashes in `.agent-prompt-engineer.json`. Keep the receipt for undo. Append these flags to the same pinned command.
 
 - `--agent cursor --dry-run` previews a single client. Change `cursor` to your choice.
-- After you approve a preview, replace `--dry-run` with `--yes --verify`. APE applies the plan and runs a separate file check internally. If that check fails, inspect the changes before retrying. A failed check leaves the applied files in place.
+- After you approve a preview, replace `--dry-run` with `--yes --verify`. Before writing, APE checks the selected guides and supported shared imports for multiple active copies of its rule in one file. It reports the duplicate lines and stops without changing files. The same check runs with `--yes` alone.
+- With `--verify`, APE also checks the files after applying the plan. If this later check fails, inspect the changes before retrying. A failed check leaves the applied files in place.
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. In an interactive terminal, run `--undo` and answer `y` to confirm. Without an interactive terminal, `--undo` only previews the plan. Once you approve it, use `--undo --yes` to restore the files. Later edits block automatic undo so you can review them safely.
 

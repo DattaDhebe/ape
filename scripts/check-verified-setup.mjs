@@ -9,7 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { session, verifyActivation, withProject } from './check-setup.mjs';
 
-const bin = fileURLToPath(new URL('../entry.mjs', import.meta.url));
+const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+const bin = fileURLToPath(new URL('../' + manifest.bin.ape, import.meta.url));
 const guides = ['AGENTS.md', 'CLAUDE.md'];
 const receipt = '.agent-prompt-engineer.json';
 const policy = 'Keep all existing public identifiers.\n';

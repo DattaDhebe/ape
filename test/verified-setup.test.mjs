@@ -49,17 +49,42 @@ test('the additional check cannot approve a write or combine with another mode',
   assert.deepEqual(await readdir(cwd), ['.git']);
 }));
 
-test('a failed check returns failure even if setup wrote another guide, and undo still works', () => trial(async (cwd, run) => {
-  const bad = 'Local policy.\n' + rule + '\n\n' + rule + '\n';
-  await writeFile(join(cwd, 'AGENTS.md'), bad);
-  const error = run(1, '--agent=both', '--verify', '--yes');
-  assert.match(error, /2 active APE rules on lines 2, 4/);
-  assert.match(error, /verification failed.*may have changed/);
-  assert.doesNotMatch(error, /Local policy|Silently identify|Project files verified/);
-  assert.equal(await readFile(join(cwd, 'CLAUDE.md'), 'utf8'), rule + '\n');
-  run(0, '--undo', '--yes');
-  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), bad);
-  assert.deepEqual((await readdir(cwd)).sort(), ['.git', 'AGENTS.md']);
+for (const file of ['AGENTS.md', 'CLAUDE.md']) {
+  test('duplicate rules in ' + file + ' stop approved setup before writing another guide', () => trial(async (cwd, run) => {
+    const bad = 'Local policy.\n' + rule + '\n\n' + rule + '\n';
+    await writeFile(join(cwd, file), bad);
+    assert.match(run(0, '--agent=both', '--dry-run'), /Preview only/);
+    for (const flags of [['--agent=both', '--verify', '--yes'], ['--yes', '--agent', 'both'], ['--yes', '--verify']]) {
+      const error = run(1, ...flags);
+      assert.ok(error.includes(file + ' has 2 active APE rules on lines 2, 4.'));
+      assert.match(error, /stopped before writing/);
+      assert.doesNotMatch(error, /Local policy|Silently identify|Project files verified|may have changed/);
+      assert.equal(await readFile(join(cwd, file), 'utf8'), bad);
+      assert.deepEqual((await readdir(cwd)).sort(), ['.git', file]);
+    }
+    assert.match(run(1, '--verify', '--yes', '--yes'), /--yes --verify/);
+    assert.deepEqual((await readdir(cwd)).sort(), ['.git', file]);
+  }));
+}
+
+test('preflight follows active shared imports and respects the selected agent and undo', () => trial(async (cwd, run) => {
+  const target = join(cwd, 'nested package');
+  await mkdir(target);
+  const bad = '\uFEFFLocal policy.\r\n' + rule + '\r\n' + rule + '\r\n';
+  await writeFile(join(target, 'AGENTS.md'), bad);
+  await writeFile(join(target, 'CLAUDE.md'), '@./AGENTS.md\n');
+  const args = ['--target', target, '--agent=claude', '--yes', '--verify'];
+  assert.match(run(1, ...args), /AGENTS\.md has 2 active APE rules on lines 2, 3\.[\s\S]*stopped before writing/);
+  const original = '~~~\n@AGENTS.md\n' + rule + '\n' + rule + '\n~~~\n';
+  await writeFile(join(target, 'CLAUDE.md'), original);
+  run(0, ...args);
+  const saved = await readFile(join(target, receipt));
+  assert.match(run(1, '--agent=both', '--target=' + target, '--yes', '--verify'), /stopped before writing/);
+  assert.deepEqual(await readFile(join(target, receipt)), saved);
+  run(0, '--target', target, '--undo', '--yes');
+  assert.equal(await readFile(join(target, 'CLAUDE.md'), 'utf8'), original);
+  assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), bad);
+  assert.deepEqual((await readdir(target)).sort(), ['AGENTS.md', 'CLAUDE.md']);
 }));
 
 test('installer errors stop before checking and retain the original guidance', () => trial(async (cwd, run) => {
