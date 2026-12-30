@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Did examples improve the first edit?
+
+In [96 attempts](eval/agent/public-pair/README.md), an experimental provider adapter added two approved examples on an early source read. Verification fell from 13 to 10 of 24 for Codex and from 18 to 15 for Claude Code. Codex lost three earlier passes in sessions with examples and three in sessions without them. Claude Code lost two with examples and one without. No setup qualified. The trial measures completed repairs, so it cannot establish the quality of an intermediate edit.
+
+At discounted cache rates, Codex cost 42.43% more per verified repair. [Claude Code round one was interrupted](eval/agent/public-pair/continuation.md). Its fully metered second round cost 21.73% more per verified repair. [Compare what the model received](https://dattadhebe.github.io/ape/reporter/public-pair.html).
+
 ### Do automatic tests reduce repeated calls?
 
 In a [48-session comparison](eval/agent/observed-failure/README.md), testing saves after the agent saw a failure reduced estimated cost per verified repair by 7.87% for Codex and 2.53% for Claude Code at discounted read prices. Neither reached 30%. Codex lost one verified fix and gained one, with fewer working repairs overall. Claude Code kept its four verified fixes. The [six interrupted-study attempts](eval/agent/observed-failure/stopped.json) are separate.
@@ -117,7 +123,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Replicate passing reports on save in new projects with different bug patterns. Separate tasks requiring an initial failure from final-only checks. Test whether the host can reliably identify those requirements from ordinary requests before selecting either option. Keep manual behavior on ambiguous tasks.
+1. Separate the quality of the first saved repair from later changes. Grade both snapshots on the same independent tests, keep the code local and report how often retries recover or break a fix. Include repeated unchanged setups to estimate how often outcomes vary without an intervention.
 2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

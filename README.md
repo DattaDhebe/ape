@@ -142,9 +142,22 @@ The first study started cold once per 24 requests. The replication started cold 
 
 [**Compare studies, workloads and prices →**](https://dattadhebe.github.io/ape/languages/warm-path.html?study=repeat) · [Per-round results](eval/agent/cache-repeat/results.md) · [Download 288 attempts](docs/languages/cache-repeat.csv) · [Method](eval/agent/cache-repeat/README.md)
 
+### Do examples help before the first edit?
+
+**The experiment stays off.** In [96 local repair attempts](eval/agent/public-pair/README.md), APE could show two approved input and output examples during a source read. Both agents verified fewer repairs. Each agent attempted 12 projects twice per setup on the same local Qwen3 4B Instruct model.
+
+| Manual → examples enabled | First and final verified | Total tokens | Estimated USD per verified repair |
+|---|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 13/24 → 10/24 | 866,890 → 917,958 | $0.0159526 → $0.0227219 |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 18/24 → 15/24 | ≥449,229 → 466,472 | Unknown → $0.0159472 |
+
+With cache reads priced at 10% of fresh input, Codex cost **42.43% more** per verified fix. A [Claude Code interruption](eval/agent/public-pair/continuation.md) left its combined comparison inconclusive. In the fully metered second round, its cost per fix rose **21.73%**. Some outcomes changed even when no examples appeared.
+
+[**Compare languages, rounds and prices →**](https://dattadhebe.github.io/ape/reporter/public-pair.html) · [See failures and regressions](eval/agent/public-pair/results.md) · [Download 96 attempts](docs/reporter/public-pair.csv)
+
 ### Can test results on save reduce agent costs?
 
-**Latest comparison · 48 local sessions.** In six JavaScript projects, we compared manual testing with an experimental host that checks saves only after the agent sees a test fail. Both clients ran Qwen3 4B Instruct twice per project and setup. Prices estimate USD per verified fix with cache reads at 10% of fresh input. First and final scores match.
+**48 local sessions.** In six JavaScript projects, we compared manual testing with an experimental host that checks saves only after the agent sees a test fail. Both clients ran Qwen3 4B Instruct twice per project and setup. Prices estimate USD per verified fix with cache reads at 10% of fresh input. First and final scores match.
 
 | Manual → checks after failure | Verified fixes | Total tokens | Estimated cost per verified fix | Cost change |
 |---|---:|---:|---:|---:|

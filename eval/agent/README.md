@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Showing two examples on a source read
+
+In the [96-attempt pilot](public-pair/README.md), approved examples reached 13 Codex and 10 Claude Code sessions. Each client verified three fewer repairs than with manual checks. The [interruption](public-pair/continuation.md) prevents a combined Claude Code cost comparison. [Explore the results](https://dattadhebe.github.io/ape/reporter/public-pair.html) or [check each round and price](public-pair/results.md).
+
 ## When should the host test a saved repair?
 
 The [first timing rule](test-intent/README.md) missed explicit restrictions in Spanish and French. On a [second set of 90 requests](test-order/README.md), a revised rule recognized 20 of 48 test schedules, up from 12, and left all 42 controls manual. It missed seven of eight requests for both checks in each of Spanish and French. Neither rule qualifies for automatic use.

@@ -8,7 +8,8 @@ select{width:100%}
 .measure .bar{gap:4px;font-size:14px}
 .measure .bar:first-child{font-size:17px}
 .measure progress{height:12px;margin:6px 0}
-.save progress,.observed progress{--fill:var(--purple)}
+.measure progress[data-unpriced]{visibility:hidden;animation:none}
+.save progress,.observed progress,.pair progress{--fill:var(--purple)}
 .both progress{--fill:#08776d}
 .lower{color:#086555}
 .higher{color:#a63717}
@@ -25,7 +26,7 @@ summary+p{margin:0 0 12px}
 @media(prefers-reduced-motion:no-preference){
   @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .measure progress{animation:grow .55s ease-out backwards;transform-origin:left}
-  .save progress,.observed progress{animation-delay:.12s}
+  .save progress,.observed progress,.pair progress{animation-delay:.12s}
   .both progress{animation-delay:.24s}
 }
 @media(max-width:700px){

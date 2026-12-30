@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const select = id => $(id).value;
-  const names = { baseline:'Manual', save:'On save', both:'Read + save', observed:'After failure',
+  const names = { baseline:'Manual', save:'On save', both:'Read + save', observed:'After failure', pair:'Two examples',
     en:'English', es:'Spanish', fr:'French' };
   const number = value => value.toLocaleString('en-US');
   const usd = value => value === null ? 'Undefined' : '$' + value.toFixed(6);
@@ -26,7 +26,7 @@
     const full = select('rate') === 'full';
     const view = window.apeChecks.views.find(t => t.agent === agent && t.filter === filter && t.repeat === repeat);
     const { arms, pairs } = view;
-    const setups = Object.keys(arms);
+    const setups = arms.pair ? ['baseline','pair'] : Object.keys(arms);
     const group = setups.map(s => arms[s]);
     const cost = a => full ? a.full : a.perSuccess;
     const savings = pair => full ? pair.full : pair.savings;
@@ -40,12 +40,14 @@
       const a = arms[key], value = cost(a);
       const line = node('div',undefined,'measure '+key);
       const label = node('div',undefined,'bar');
-      label.append(node('strong',names[key]),node('strong',usd(value)));
+      const priceLabel = arms.pair && a.missing ? 'Usage incomplete' : usd(value);
+      label.append(node('strong',names[key]),node('strong',priceLabel));
       const track = node('progress');
       track.setAttribute('aria-label', names[key] + ' cost per verified repair');
       track.max = top || 1;
       track.value = value ?? 0;
-      track.setAttribute('aria-valuetext', usd(value));
+      track.setAttribute('aria-valuetext',priceLabel);
+      if (value === null) track.setAttribute('data-unpriced','');
       const pair = pairs.find(p => p.right === key && p.left === 'baseline');
       const details = node('div',undefined,'bar');
       details.append(node('span',a.success + ' / ' + denom + ' verified'));
@@ -69,7 +71,13 @@
       ['Final pass seen', a => known(a,a.after)],
       ['Model calls', a => known(a,a.calls)],
       ['Test runs', a => known(a,a.tests)],
-      ['Automatic runs', a => known(a,a.automatic)],
+      ...(arms.pair ? [
+        ['Sessions with sharing authorized', a => number(a.authorized)],
+        ['Sessions with examples seen', a => a === arms.baseline ? '0' : known(a,a.shown)],
+        ['Model inputs with examples', a => a === arms.baseline ? '0' : known(a,a.pairedCalls)],
+        ['Incomplete sessions', a => number(a.incomplete)],
+        ['Failed attempts', a => number(a.attempts - a.success)],
+      ] : [['Automatic runs', a => known(a,a.automatic)]]),
       ...(arms.observed ? [
         ['Sessions with checks enabled', a => known(a,a.enabled)],
         ['Sessions with automatic pass seen', a => known(a,a.shown)],
@@ -86,12 +94,16 @@
     $('usage').replaceChildren(...stats.map(([label,fmt]) => tableRow(label,group.map(fmt))));
     const extra = pairs.find(p => p.left === 'save');
     const delta = extra && savings(extra);
-    const note = arms.observed ?
+    const note = arms.pair && group.some(a => a.missing) ?
+      'Incomplete records prevent a full comparison of working repairs.' :
+      arms.observed || arms.pair ?
       'Working repairs vs manual · '+pairs[0].gainedWorking+' gained, '+pairs[0].lostWorking+' lost.' :
       delta === null ? 'The extra read check has no comparable price per verified repair.' :
       'Read + save vs on save alone · ' + pct(delta) + ' per verified repair.';
     $('limit').textContent = note + (group.some(a => a.missing) ?
       ' A missing charge makes the affected estimates incomplete. ≥ marks known minimums.' :
+      arms.pair && view.interrupted ?
+      ' A missing charge elsewhere in the same round prevents a cost comparison.' :
       ' A setup with no verified repair has no unit price.');
     const matched = window.apeChecks.trials.filter(t => {
       if (agent !== t.agent || repeat && repeat !== t.round) return false;
@@ -112,7 +124,8 @@
         const label = a.status === 'limit' ? 'Call limit reached' : a.status === 'exit' ? 'Exited early' : a.outcome;
         row.append(node('strong',names[a.arm]),node('span',label,a.first ? 'lower':'higher'));
         const price = full ? a.full : a.estimated;
-        row.append(node('span',price ? a.calls + ' calls · '+number(a.tokens)+' tokens · '+usd(Number(price)) : 'Incomplete usage'));
+        row.append(node('span',price ? a.calls + ' calls · '+number(a.tokens)+' tokens · '+usd(Number(price)) :
+          'Incomplete usage · '+a.calls+' metered calls · ≥'+number(a.tokens)+' tokens'));
         if (a.working !== null) {
           const evidence = [a.working ? 'Working fix' : 'No working fix'];
           if (t.requiresBefore) evidence.push(a.before ? 'saw starting failure' : 'missed starting failure');
@@ -120,6 +133,12 @@
           if (a.arm === 'observed') evidence.push(a.enabled ?
             a.automatic+' automatic checks'+(a.sawAutomaticPass ? ', saw pass' : '') : 'manual checks only');
           if (arms.observed && a.groupedVerified !== a.first) evidence.push('grade changes under earlier grouping');
+          if (a.arm === 'pair') {
+            if (!a.authorized) evidence.push('sharing withheld');
+            else if (a.pairAt === null) evidence.push('sharing authorized, examples not shown');
+            else evidence.push('examples first seen on call '+a.pairAt,
+              a.pairedCalls+(a.pairedCalls === 1 ? ' input' : ' inputs')+' with examples');
+          }
           row.append(node('small',evidence.join(' · ')));
         }
         detail.append(row);
