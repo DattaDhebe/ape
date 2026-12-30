@@ -1,0 +1,130 @@
+[
+  {
+    "id": "en01",
+    "request": "Fix the page size picker in src/components/PageSize.tsx. Choosing “All” sets the size to 0, but the picker immediately jumps back to 25. Only use 25 when the size is missing."
+  },
+  {
+    "id": "en02",
+    "request": "Please patch tools/import_contacts.py so the first column is still recognized as email when the CSV starts with a UTF-8 BOM. Plain UTF-8 files need to keep working too."
+  },
+  {
+    "id": "en03",
+    "request": "In internal/report/weekly.go, fix the week label around New Year's. Jan 1, 2021 should appear under 2020-W53. Keep Monday as the start of the week."
+  },
+  {
+    "id": "en04",
+    "request": "Can you fix the double charge for shipping in app/models/cart.rb? Recalculating the same cart twice adds the flat shipping fee twice. The second call should leave the total unchanged."
+  },
+  {
+    "id": "en05",
+    "request": "Patch lib/search.dart to stop showing stale suggestions. If I type 'ca' and then 'cat', a slow response for 'ca' can overwrite the results for 'cat'. Keep the current debounce delay."
+  },
+  {
+    "id": "en06",
+    "request": "Fix the off-by-one in src/reader.rs. A line exactly 1024 bytes long before the newline should pass the 1024-byte limit. A 1025-byte line should still fail."
+  },
+  {
+    "id": "en07",
+    "request": "The file counter in scripts/count-images.sh treats a path with spaces as several files. Please fix it there so a single file named summer trip 01.jpg counts once."
+  },
+  {
+    "id": "en08",
+    "request": "Update Sources/Player/TimeLabel.swift to fix the elapsed time display. At exactly one hour it currently reads 00:00. Show 1:00:00 and keep the existing mm:ss format below an hour."
+  },
+  {
+    "id": "es01",
+    "request": "Corrige el filtro de precios en src/catalogo/filtros.js. Si pongo 0 como precio máximo me salen todos los artículos y deberían salir solo los gratuitos."
+  },
+  {
+    "id": "es02",
+    "request": "En app/Services/Importador.php arregla la lectura de las filas que llevan un punto y coma dentro de un campo entre comillas. Por ejemplo, 12;\"Pérez; Ana\";Madrid tiene tres columnas, no cuatro."
+  },
+  {
+    "id": "es03",
+    "request": "¿Puedes arreglar la paginación en backend/pedidos/listado.py? Con 20 pedidos y 10 por página se habilita una tercera página vacía. Con 21 sí tiene que aparecer."
+  },
+  {
+    "id": "es04",
+    "request": "Arregla en movil/src/Carrito.kt el fallo que duplica las unidades al volver de la pantalla de pago sin haber comprado nada. La cantidad debe quedar tal como estaba al entrar."
+  },
+  {
+    "id": "es05",
+    "request": "Haz que el botón de guardar de web/perfil/EditarNombre.vue vuelva a habilitarse si falla la petición. Ahora toca recargar la página para reintentar. Conserva el nombre que haya escrito el usuario."
+  },
+  {
+    "id": "es06",
+    "request": "Corrige la consulta de informes/ventas_mensuales.sql para incluir las ventas de todo el último día del mes. Ahora solo entran las de las 00:00 de ese día. Ojo con las de medianoche del mes siguiente."
+  },
+  {
+    "id": "es07",
+    "request": "Por favor, arregla el redondeo en src/Facturacion/Descuento.cs. Al aplicar un 10 % sobre 10,05 € el descuento debe ser de 1,01 € en vez de 1,00 €. En los empates redondeamos alejándonos de cero."
+  },
+  {
+    "id": "es08",
+    "request": "En cmd/exportar/main.go soluciona el fallo al exportar sin resultados. El CSV queda a cero bytes y necesitamos que incluya la misma cabecera que cuando hay datos."
+  },
+  {
+    "id": "fr01",
+    "request": "Peux-tu corriger le tri dans src/photos/album.ts ? Les photos 1.jpg, 2.jpg et 10.jpg doivent s’afficher dans cet ordre. Pour l’instant, 10.jpg passe avant 2.jpg."
+  },
+  {
+    "id": "fr02",
+    "request": "Corrige la conversion des durées dans lib/duree.rb. Avec « 1h05 », on obtient 105 minutes au lieu de 65. Garde la prise en charge des valeurs en minutes seules comme « 45 »."
+  },
+  {
+    "id": "fr03",
+    "request": "Dans src/main/java/planning/Creneau.java, corrige la détection des conflits. Deux rendez-vous de 9 h à 10 h et de 10 h à 11 h doivent pouvoir se suivre. Si le second commence à 9 h 59, il y a bien conflit."
+  },
+  {
+    "id": "fr04",
+    "request": "Le panier perd la dernière ligne quand je supprime un article qui a déjà disparu de la liste. Corrige ça dans front/stores/panier.js. Si l’identifiant est introuvable, laisse le panier intact."
+  },
+  {
+    "id": "fr05",
+    "request": "Répare la recherche par ville dans api/recherche.py pour que « saint-etienne » retrouve aussi « Saint-Étienne ». Il faut conserver les accents dans les résultats affichés."
+  },
+  {
+    "id": "fr06",
+    "request": "Dans ios/Profil/AvatarView.swift, règle le souci de recyclage des cellules. Quand on fait défiler la liste, un profil sans photo garde parfois l’avatar du profil précédent. Affiche l’image par défaut dans ce cas."
+  },
+  {
+    "id": "fr07",
+    "request": "Merci de corriger le calcul de la moyenne dans moteur/stats.cpp. Pour les notes entières 12 et 15, le résultat est tronqué à 13 alors que la fonction renvoie un double et devrait donner 13,5."
+  },
+  {
+    "id": "fr08",
+    "request": "Corrige l’export des adresses dans src/Export/Etiquettes.php. Quand le complément d’adresse est vide, il reste une ligne blanche entre la rue et le code postal. Supprime cette ligne uniquement si le complément est vide."
+  },
+  {
+    "id": "ja01",
+    "request": "src/components/TagInput.tsx で、日本語の変換を確定するために Enter を押すとタグまで追加されてしまいます。変換中の Enter では追加せず、確定後にもう一度 Enter を押したときだけ追加するよう修正してください。"
+  },
+  {
+    "id": "ja02",
+    "request": "tools/zipcode.py の郵便番号の取り込み処理を直して。先頭の 0 が落ちて、0600001 が 600001 になってしまう。7 桁の文字列のまま保存したい。"
+  },
+  {
+    "id": "ja03",
+    "request": "app/models/subscription.rb の有効期限の判定を修正してください。期限が 3 月 31 日なら、日本時間の 3 月 31 日いっぱいは有効で、4 月 1 日の 0 時に失効するのが正しい挙動です。"
+  },
+  {
+    "id": "ja04",
+    "request": "android/app/src/main/java/ui/HistoryAdapter.kt で履歴が 1 件だけのときに削除すると落ちます。最後の 1 件を消しても空の一覧に戻れるように直してください。"
+  },
+  {
+    "id": "ja05",
+    "request": "lib/format/price.dart の金額表示を修正お願いします。マイナスの金額に桁区切りを入れると「-,500」と表示されます。「-500」「-1,500」のように符号を除いた数字の部分だけを区切ってください。"
+  },
+  {
+    "id": "ja06",
+    "request": "集計対象にキャンセル済みの注文も入っているので、db/reports/daily_sales.sql を修正して、status が cancelled の注文を日別の売上から除外してください。"
+  },
+  {
+    "id": "ja07",
+    "request": "src/text/preview.go のプレビュー生成で日本語が途中で文字化けするのを直してください。先頭 40 文字を切り出すときはバイト数ではなく rune の数で判定してください。"
+  },
+  {
+    "id": "ja08",
+    "request": "web/views/Settings.vue の通知設定をオフにして保存しても、画面を開き直すとオンに戻ります。保存済みの false を読み込めるようにして、設定が未保存のときだけ初期値の true を使うよう直してください。"
+  }
+]

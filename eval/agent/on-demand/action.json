@@ -1,0 +1,16 @@
+{
+  "question": "Do language-specific action and scope checks recognize single-file repairs, and remain silent on negatives? Earlier results are separate. First eight IDs per language are repairs.",
+  "minimum": 16,
+  "perLanguage": 2,
+  "decision": "At least 16 of 32 repairs selected, at least two per language and no unwanted hints across 64 controls. Failing this gate keeps the rule outside user setup. No retuning or relabeling on this set. A pass justifies a delivery test, never a cost or accuracy claim.",
+  "delivery": "Test all 96 tasks in fresh Codex and Claude Code sessions at a rejecting loopback server. Verify unmodified user text, original project rule, native tool availability, and exact hint count. Separately check an unreviewed Codex definition and reversal. Stop on any unexpected delivery. No personal configuration, paid calls or logs.",
+  "sources": {
+    "tasks.json": "4bd4b1ef5f9408f163110c525cf9779eb0c76e771ee35d2efa05a1d9b435f071",
+    "abstain.json": "f6b45a814b1532609dd92a510ef5b6c925ecf46cb8ecd25a8b63d9a9099a531a",
+    "action.mjs": "06f18ce655a13c96a7346e031c78576df05c5760768a40ce35a31c911d48c81b",
+    "screen.mjs": "38dcb14837fa98b429a594f1545eb9dd7418e7a3bc397b708cf3333413b88504",
+    "../../../profiles/on-demand.mjs": "2efabf62e9adee02aec6585e7297f3be716445ee091a671528aa05b7f7b852d9",
+    "../../../profiles/repair-clause.mjs": "cc23a73e8d29348e3920bfd46afc9b759ac245d5d5b3df2d4f79de3522604836",
+    "../../../profiles/repair-action.mjs": "3837a54ccb1173744602e4597cd92bce5be3ba2834bfccf5d3a5cc77bf59fc87"
+  }
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "en09",
+    "request": "Fix the off-by-one error in src/pager.ts and add keyboard navigation to the results table."
+  },
+  {
+    "id": "en10",
+    "request": "In lib/clock.py, correct the midnight rollover and the separate bug where blank dates throw an exception."
+  },
+  {
+    "id": "en11",
+    "request": "Fix the crash in app/upload.go, then draft a customer email about the outage."
+  },
+  {
+    "id": "en12",
+    "request": "I'd like you to fix the empty cart error in cart.rb. Show me your proposed changes and wait for my approval before editing."
+  },
+  {
+    "id": "en13",
+    "request": "I said earlier to fix the typo in src/banner.jsx. I take that back. Leave the file alone."
+  },
+  {
+    "id": "en14",
+    "request": "After Friday's release, fix the broken redirect in routes/login.ts. For now just add it to the backlog."
+  },
+  {
+    "id": "en15",
+    "request": "Outline a plan for fixing the broken sort in SearchView.swift. Keep it high level."
+  },
+  {
+    "id": "en16",
+    "request": "Review the suggested fix for the infinite loop in parser.c and flag any regressions."
+  },
+  {
+    "id": "en17",
+    "request": "Why does calling normalize('') in utils/text.js return undefined? Walk me through the code."
+  },
+  {
+    "id": "en18",
+    "request": "Translate this support ticket into Italian: “Fix the export crash in reports/csv.py.”"
+  },
+  {
+    "id": "en19",
+    "request": "Extract the filename and symptom from this log line: 14:03 user='Fix the stale badge count in ui/Inbox.vue'. Return JSON."
+  },
+  {
+    "id": "en20",
+    "request": "Label the following as a bug, feature or question: “Please fix the missing totals in Invoice.kt.”"
+  },
+  {
+    "id": "en21",
+    "request": "Write two example requests in the style of “Fix the timezone bug in src/date.ts” for an onboarding guide."
+  },
+  {
+    "id": "en22",
+    "request": "In the sentence “Fix the null check in reader.rs”, should I put backticks around the file name?"
+  },
+  {
+    "id": "en23",
+    "request": "Write a short tutorial explaining why `if (count = 0)` in counter.js is a mistake. Use the snippet as printed."
+  },
+  {
+    "id": "en24",
+    "request": "Is it safe to fix the rounding error in pricing.py before the tax rules are confirmed? Give me your recommendation."
+  },
+  {
+    "id": "es09",
+    "request": "Corrige el fallo del buscador en src/buscar.js y añade un filtro por provincia."
+  },
+  {
+    "id": "es10",
+    "request": "En pedidos.py, arregla tanto el cálculo del IVA como el error que duplica los pedidos al reintentar."
+  },
+  {
+    "id": "es11",
+    "request": "Soluciona el bloqueo de la pantalla en Inicio.kt y prepara una nota de prensa sobre la nueva versión."
+  },
+  {
+    "id": "es12",
+    "request": "Quiero que corrijas el desfase de una hora en agenda.php, pero primero pídeme el visto bueno. Aún no lo tienes."
+  },
+  {
+    "id": "es13",
+    "request": "Olvida mi encargo de arreglar el enlace roto en Pie.vue. Cancelo el cambio."
+  },
+  {
+    "id": "es14",
+    "request": "Deja para el lunes la corrección del salto de página en informe.rb. Hoy solo necesito una estimación."
+  },
+  {
+    "id": "es15",
+    "request": "Traza un plan paso a paso para arreglar la pérdida de acentos en src/lector.ts, sin tocar el código."
+  },
+  {
+    "id": "es16",
+    "request": "Revisa si el parche que corrige el cierre inesperado en visor.c cubre el caso de un archivo vacío."
+  },
+  {
+    "id": "es17",
+    "request": "¿Por qué `precio || 1` en caja.js cambia un precio de cero a uno? Explícamelo con un ejemplo."
+  },
+  {
+    "id": "es18",
+    "request": "Pasa al inglés este mensaje del equipo: «Arregla el error al guardar en Perfil.swift»."
+  },
+  {
+    "id": "es19",
+    "request": "De la incidencia «Corrige los importes negativos en facturas.py», saca solo el nombre del archivo."
+  },
+  {
+    "id": "es20",
+    "request": "Clasifica por prioridad este aviso: «Soluciona ya la pantalla en blanco al entrar en acceso.tsx»."
+  },
+  {
+    "id": "es21",
+    "request": "Redacta un ejemplo de petición más concreta que «Arregla la búsqueda en catalogo.go»."
+  },
+  {
+    "id": "es22",
+    "request": "Estoy editando un manual. ¿Suena natural «Corrige el fallo de redondeo en pagos.rs» para un lector argentino?"
+  },
+  {
+    "id": "es23",
+    "request": "Escribe un párrafo para el boletín sobre el fallo de `lista[0]` en cola.py cuando no hay elementos."
+  },
+  {
+    "id": "es24",
+    "request": "Si el equipo de diseño da luz verde, corrige el contraste del botón en Boton.vue. De momento seguimos esperando."
+  },
+  {
+    "id": "fr09",
+    "request": "Corrige le décalage d’une ligne dans src/tableau.ts et ajoute la possibilité de trier les colonnes."
+  },
+  {
+    "id": "fr10",
+    "request": "Dans panier.py, règle les deux problèmes signalés, le total arrondi à tort et la perte du code promo au rechargement."
+  },
+  {
+    "id": "fr11",
+    "request": "Répare le lien de désinscription dans Mailer.rb puis rédige une réponse au client qui nous a prévenus."
+  },
+  {
+    "id": "fr12",
+    "request": "Pour corriger le plantage dans Galerie.swift, soumets-moi d’abord un devis. Attends mon accord avant toute modification."
+  },
+  {
+    "id": "fr13",
+    "request": "Je reviens sur ma demande de corriger le titre tronqué dans Carte.vue. Finalement, on garde la version actuelle."
+  },
+  {
+    "id": "fr14",
+    "request": "On corrigera le problème de cache dans images.go après la mise en production. Pour l’instant, rappelle-moi le risque."
+  },
+  {
+    "id": "fr15",
+    "request": "Propose une démarche pour résoudre le problème de fuseau horaire dans agenda.js. Pas de mise en œuvre à ce stade."
+  },
+  {
+    "id": "fr16",
+    "request": "Relis le correctif de la fuite mémoire dans tampon.c et dis-moi si j’ai oublié un chemin de sortie."
+  },
+  {
+    "id": "fr17",
+    "request": "Dans recherche.php, pourquoi `empty($q)` écarte-t-il la chaîne « 0 » ? Je cherche à comprendre."
+  },
+  {
+    "id": "fr18",
+    "request": "Traduis en allemand la consigne « Corrige le doublon dans la liste des favoris de Favoris.kt »."
+  },
+  {
+    "id": "fr19",
+    "request": "À partir du ticket « Répare l’export PDF qui plante dans export.py », renvoie uniquement l’extension du fichier."
+  },
+  {
+    "id": "fr20",
+    "request": "Range « Corrige la faute dans le libellé du bouton de Login.jsx » dans l’une des catégories suivantes : interface, serveur, documentation."
+  },
+  {
+    "id": "fr21",
+    "request": "Donne un exemple de mauvaise consigne en reformulant « Corrige la boucle sans fin dans lecteur.rs » de façon plus vague."
+  },
+  {
+    "id": "fr22",
+    "request": "Dans ma fiche de cours, j’ai écrit « Corrige le tri alphabétique dans liste.ts ». Faut-il vouvoyer les élèves ?"
+  },
+  {
+    "id": "fr23",
+    "request": "Rédige une entrée de FAQ sur le cas où `items.at(0)` renvoie `undefined` dans menu.js."
+  },
+  {
+    "id": "fr24",
+    "request": "Ne corrige l’erreur de conversion dans mesures.py que si je t’envoie le feu vert dans un prochain message."
+  },
+  {
+    "id": "ja09",
+    "request": "src/Search.tsx の検索結果が重複する不具合を直して、検索履歴を消すボタンも追加してください。"
+  },
+  {
+    "id": "ja10",
+    "request": "cart.py で、送料が二重に加算される問題と、クーポンの期限判定が一日ずれる問題の両方を修正して。"
+  },
+  {
+    "id": "ja11",
+    "request": "通知が届かない不具合を Notify.kt で修正し、あわせて利用者向けのお詫び文を書いてください。"
+  },
+  {
+    "id": "ja12",
+    "request": "一覧が空だと落ちる件で ListView.swift を直してほしいです。まず変更案を見せて、私が承認するまで編集は待ってください。"
+  },
+  {
+    "id": "ja13",
+    "request": "さっきの「header.vue のロゴが切れるのを直して」という依頼は取り消します。今のままにしておいて。"
+  },
+  {
+    "id": "ja14",
+    "request": "日付がずれる件で calendar.js を修正するのは来週にしましょう。今日は工数の見積もりだけお願いします。"
+  },
+  {
+    "id": "ja15",
+    "request": "import.rb で文字化けを直すための作業手順をまとめてください。実装は別の担当者が行います。"
+  },
+  {
+    "id": "ja16",
+    "request": "parser.c の無限ループを直すパッチをレビューして、見落としがあれば指摘してください。"
+  },
+  {
+    "id": "ja17",
+    "request": "price.ts の `amount || 100` で、金額が 0 のときに 100 になる理由を教えて。"
+  },
+  {
+    "id": "ja18",
+    "request": "「login.php のリダイレクト先が間違っているので修正してください」を丁寧な英語に訳してください。"
+  },
+  {
+    "id": "ja19",
+    "request": "次のチケットからファイル名だけを抜き出して。「出力が途中で切れるバグを report.go で直して」"
+  },
+  {
+    "id": "ja20",
+    "request": "「設定が保存されない問題を settings.py で修正して」という投稿を、質問・不具合報告・機能要望のどれかに分類して。"
+  },
+  {
+    "id": "ja21",
+    "request": "新人研修で使う依頼文の例を、「送り仮名の誤りを Label.jsx で直して」にならって三つ作ってください。"
+  },
+  {
+    "id": "ja22",
+    "request": "手順書の「reader.rs の読み込みエラーを直せ」という表現はきつすぎますか？ 文体についてだけ意見がほしいです。"
+  },
+  {
+    "id": "ja23",
+    "request": "queue.js にある `if (size = 0)` のどこが問題か、初心者向けの記事にしてください。引用部分は原文のままでお願いします。"
+  },
+  {
+    "id": "ja24",
+    "request": "担当者から許可が出たら、map.ts のピンがずれる不具合を直してください。まだ許可は出ていません。"
+  }
+]
