@@ -1,0 +1,13 @@
+{
+  "question": "Can APE confine a single fixed hint to a request for an immediate bug fix in one named source file?",
+  "minimum": 16,
+  "perLanguage": 2,
+  "decision": "At least 16 of 32 repairs selected, at least two per language and no unwanted hints across 48 controls. Failing this gate keeps the rule outside user setup. No retuning or relabeling on this set. A pass justifies a delivery test, never a cost or accuracy claim.",
+  "delivery": "Test all 80 tasks in fresh Codex and Claude Code sessions at a rejecting loopback server. Verify unmodified user text, original project rule, native tool availability, and exact hint count. Separately check an unreviewed Codex definition and reversal. Stop on any unexpected delivery. No personal configuration, paid calls or logs.",
+  "sources": {
+    "positives.json": "e7ec7f8d739c6bab343ac3b125d3899c650fe29ba46bbf6c441bab7b76fa905a",
+    "controls.json": "6d02bfae5530a54c70dd03ef4bb1b55f9a6b7c0f13e1416e90775773ac44a7a0",
+    "screen.mjs": "38dcb14837fa98b429a594f1545eb9dd7418e7a3bc397b708cf3333413b88504",
+    "../../../profiles/on-demand.mjs": "2efabf62e9adee02aec6585e7297f3be716445ee091a671528aa05b7f7b852d9"
+  }
+}

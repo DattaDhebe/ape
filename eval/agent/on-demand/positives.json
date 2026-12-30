@@ -1,0 +1,162 @@
+[
+  {
+    "id": "p01",
+    "language": "en",
+    "request": "Fix the rounding bug in src/billing/tax.ts. Tax should be rounded once on the invoice total, not on each line."
+  },
+  {
+    "id": "p02",
+    "language": "en",
+    "request": "The import in contacts.py drops phone numbers starting with zero. Please fix it and keep the numbers as strings."
+  },
+  {
+    "id": "p03",
+    "language": "en",
+    "request": "Patch the off-by-one in search/page.go so the first item on page 2 doesn't repeat the last one on page 1. Run the pagination tests."
+  },
+  {
+    "id": "p04",
+    "language": "en",
+    "request": "In `ui/VolumeSlider.tsx`, fix the mute toggle so unmuting restores the previous volume instead of jumping to 100%."
+  },
+  {
+    "id": "p05",
+    "language": "en",
+    "request": "Please correct the CSV exporter in lib/export.rb so it doubles embedded quotation marks in a field. Keep the current delimiter."
+  },
+  {
+    "id": "p06",
+    "language": "en",
+    "request": "Stopping a download leaves a partial file marked as complete. Fix that in DownloadQueue.kt and run the existing queue tests."
+  },
+  {
+    "id": "p07",
+    "language": "en",
+    "request": "Fix src/palette.rs to accept lowercase hex colours too. Right now #aabbcc gets rejected even though #AABBCC works."
+  },
+  {
+    "id": "p08",
+    "language": "en",
+    "request": "Update the broken date filter in reports.js so transactions from the end date are included through midnight, up to but excluding the next day."
+  },
+  {
+    "id": "p09",
+    "language": "es",
+    "request": "Corrige el cálculo del descuento en tienda/precio.php. Ahora se descuenta dos veces cuando el cliente tiene un cupón y vuelve al carrito."
+  },
+  {
+    "id": "p10",
+    "language": "es",
+    "request": "En src/avisos.py se envía un recordatorio incluso si la cita está cancelada. Arréglalo y ejecuta las pruebas de avisos."
+  },
+  {
+    "id": "p11",
+    "language": "es",
+    "request": "Arregla el fallo de Inventario.java que permite reservar más unidades de las disponibles. Conserva la firma del método."
+  },
+  {
+    "id": "p12",
+    "language": "es",
+    "request": "El buscador no encuentra «Málaga» al escribir «malaga». Corrige la comparación en web/buscar.ts sin cambiar el texto que se muestra."
+  },
+  {
+    "id": "p13",
+    "language": "es",
+    "request": "Por favor, repara el lector de temperaturas en sensores/serie.cpp para que un valor negativo no se interprete como un entero positivo enorme."
+  },
+  {
+    "id": "p14",
+    "language": "es",
+    "request": "Modifica `mapa.js` para corregir el error que oculta los puntos con latitud cero. Comprueba el caso del ecuador con las pruebas existentes."
+  },
+  {
+    "id": "p15",
+    "language": "es",
+    "request": "Soluciona en app/Turnos.cs el fallo que asigna al lunes los turnos del domingo por la noche. Usa la zona horaria de la sede."
+  },
+  {
+    "id": "p16",
+    "language": "es",
+    "request": "En cola.go, corrige la pérdida del último mensaje al cerrar la conexión. Hay que vaciar el búfer antes de cerrarla."
+  },
+  {
+    "id": "p17",
+    "language": "fr",
+    "request": "Corrige le calcul des frais de port dans panier.py pour que la livraison soit gratuite dès 50 € d’achat, y compris à 50 € pile."
+  },
+  {
+    "id": "p18",
+    "language": "fr",
+    "request": "Dans src/lecteur.rs, répare le décodage des fichiers UTF-8 avec BOM. Le premier nom de colonne contient encore la marque d’octets."
+  },
+  {
+    "id": "p19",
+    "language": "fr",
+    "request": "Le bouton Retour efface les filtres actifs. Corrige ce bug dans vues/Catalogue.vue et lance les tests de navigation."
+  },
+  {
+    "id": "p20",
+    "language": "fr",
+    "request": "Répare la validation des horaires dans `planning/Plage.java` afin que deux créneaux qui se touchent sans se chevaucher soient acceptés."
+  },
+  {
+    "id": "p21",
+    "language": "fr",
+    "request": "Merci de corriger le tri dans palmares.ts. À score égal, il faut conserver l’ordre d’arrivée des joueurs."
+  },
+  {
+    "id": "p22",
+    "language": "fr",
+    "request": "La recherche plante quand la liste des auteurs est vide. Règle le problème dans lib/auteurs.rb sans modifier l’API publique."
+  },
+  {
+    "id": "p23",
+    "language": "fr",
+    "request": "Corrige dans audio/mix.c la saturation qui inverse le signe des échantillons trop forts. Lance ensuite les tests du mixeur."
+  },
+  {
+    "id": "p24",
+    "language": "fr",
+    "request": "Modifie Billet.swift pour corriger le prix enfant qui s’applique encore le jour des 12 ans. Le tarif adulte doit prendre effet dès cet anniversaire."
+  },
+  {
+    "id": "p25",
+    "language": "ja",
+    "request": "src/cart.ts で数量を 0 にしても商品がカートに残る不具合を修正してください。"
+  },
+  {
+    "id": "p26",
+    "language": "ja",
+    "request": "画像を縦向きにするとサムネイルが横に伸びます。画像の縦横比を保つように thumbnail.py を直して、既存の画像テストを実行してください。"
+  },
+  {
+    "id": "p27",
+    "language": "ja",
+    "request": "app/CalendarView.kt の月送りで、1月31日から次の月に進むと3月に飛ぶバグを直してほしいです。2月の末日に合わせてください。"
+  },
+  {
+    "id": "p28",
+    "language": "ja",
+    "request": "「保存」を連打すると同じ下書きが複数できてしまうので、ui/Editor.tsx の保存処理を修正してください。保存中は再送しないでください。"
+  },
+  {
+    "id": "p29",
+    "language": "ja",
+    "request": "空行を読むとそこで処理が終わってしまいます。`logreader.go` を修正して、空行の後のログも読み込めるようにしてください。"
+  },
+  {
+    "id": "p30",
+    "language": "ja",
+    "request": "通貨換算で小数点以下が切り捨てられる問題を finance/Rate.cs で解消してください。戻り値の型はそのままにしてください。"
+  },
+  {
+    "id": "p31",
+    "language": "ja",
+    "request": "search/tokenize.rs の全角スペースで単語を区切れない不具合を直して。修正後に分かち書きのテストも走らせてください。"
+  },
+  {
+    "id": "p32",
+    "language": "ja",
+    "request": "Player.swift の一時停止後に再生位置が先頭に戻るバグを修正し、停止した位置から再開できるようにしてください。"
+  }
+]
