@@ -26,6 +26,8 @@ In a terminal, enter one independent request per line. Type `/exit` to end the s
 
 Use this optional terminal mode for the same question about different records. The [interactive preview](https://dattadhebe.github.io/ape/fields/#repeat-lookup) shows what happens when the wording changes. The [benchmark](../eval/agent/known-query/README.md) measures a mix of 50% exact repeats and 50% changed requests across four projects.
 
+In the [follow-up comparison](../eval/agent/refresh/README.md), the test harness supplies the full current data to both agents. This terminal mode forwards just your original line on a miss. [Compare unchanged and edited files](https://dattadhebe.github.io/ape/fields/#mixed-tasks).
+
 1. Choose one public JSON table in a trusted Git project. For this example, save the two records below in `fleet.json`.
 
    ```json

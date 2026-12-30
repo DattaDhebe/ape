@@ -1,0 +1,37 @@
+#mixed-tasks{scroll-margin-top:16px;font-variant-numeric:tabular-nums}
+#mixed-tasks label{min-width:0;flex:1 1 175px}
+#mixed-tasks select,#mixed-tasks button{min-height:44px}
+#mixed-tasks details{margin-top:12px}
+#mixed-tasks summary{cursor:pointer;font-weight:600;color:var(--purple)}
+#mixed-tasks h3{display:flex;align-items:center;gap:9px;font-size:17px;margin:0}
+.mix-preview{margin:16px 0;background:#f6f5fe;border-radius:12px;padding:14px}
+#mix-order{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0;margin:12px 0;gap:6px}
+#mix-order li{margin:0;padding:10px;border-radius:9px;background:#fff;display:grid;align-content:space-between;gap:6px;min-width:0}
+#mix-order small{color:var(--muted);font-size:12px}
+#mix-order b{font-size:13px;font-weight:650}
+#mix-order strong{color:#514099}
+#mix-order .mix-direct{background:#dcf4eb}
+#mix-order .mix-direct strong,#mix-order .mix-direct small{color:#0f654c}
+#mix-order .mix-edit{background:#ffebcf}
+#mix-order .mix-edit strong,#mix-order .mix-edit small{color:#7d4113}
+#mix-caption{color:#393550}
+#mix-results .rq-change{font-size:17px;margin-top:14px}
+#mix-results .mix-worse{color:#9b3514}
+#mix-results .mix-neutral{color:var(--ink)}
+#mix-results .mix-note{padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+#mix-results .mix-note.mix-worse,#mix-results .mix-pass{padding:10px;border:0;border-radius:8px;background:#fff1e3}
+#mix-results .mix-pass{background:#e2f7ec;color:#0f6248}
+@media(prefers-reduced-motion:no-preference){
+  #mix-order li{animation:mix-turn .3s ease-out both;animation-delay:calc(var(--step)*90ms)}
+}
+@keyframes mix-turn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  #mix-order{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  #mixed-tasks label{flex-basis:100%}
+  #mix-order{grid-template-columns:1fr}
+  #mix-order li{grid-template-columns:38px 1fr auto;align-items:center;padding:6px 9px}
+  #mix-order small{line-height:1.15}
+  .mix-preview,#mix-results article{padding:12px}
+}

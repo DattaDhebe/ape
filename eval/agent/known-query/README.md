@@ -2,6 +2,8 @@
 
 [Try four projects](https://dattadhebe.github.io/ape/fields/#repeat-lookup) · [Use a public file locally](../../../examples/fields.md#repeat-a-lookup-in-any-language) · [All results](results.md) · [128 attempts](../../../docs/fields/known-query.csv) · [Frozen protocol](https://github.com/DattaDhebe/ape/commit/44d2a4ccb02a0b746b8056ef05678344efff8af3)
 
+**[Follow-up with a stronger baseline](../refresh/README.md)** · A separate 448-attempt test gives the original agent the full data, edits files between requests and mixes lookups with code, classification and writing.
+
 **The 50% stretch goal held for Claude Code on this extraction mix only.** We deliberately made half the requests exact repeats with new IDs. Four fictional projects cover English, Spanish, French and Japanese. An owner approval was simulated once per project. Of the 128 attempts, 96 used native clients and 32 were answered locally. All 180 model calls used Qwen3 4B Instruct on Ollama. Usage was complete. There were no provider bills.
 
 **The benchmark requires raw, machine-readable JSON.** The requests ask for a JSON object but do not all explicitly rule out a Markdown wrapper. The evaluator rejects wrapping, commentary and missing source evidence even if the visible values would satisfy a human reader. The published counts cannot separate syntax failures from wrong values. No model replies were retained for rescoring.

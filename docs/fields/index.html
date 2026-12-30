@@ -22,11 +22,13 @@
   <script type="module" src="page.mjs"></script>
   <link rel="stylesheet" href="known-query.css">
   <script type="module" src="known-query.mjs"></script>
+  <link rel="stylesheet" href="refresh.css">
+  <script type="module" src="refresh.mjs"></script>
 </head>
 <body>
 <header><div class="wrap row">
   <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
-  <nav><a href="#repeat-lookup">Repeat lookup</a><a href="#setup">Try in a project</a><a href="#study">Compare results</a><a href="#budget">Test a goal</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+  <nav><a href="#repeat-lookup">Repeat lookup</a><a href="#mixed-tasks">Edited files</a><a href="#setup">Try in a project</a><a href="#study">Compare results</a><a href="#budget">Test a goal</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
   <h1>Copy JSON fields without a model call</h1>
@@ -130,6 +132,63 @@
     </div>
     <p>Each client used local Qwen3 4B Instruct. Each correct answer required the approved source and exact typed JSON with no Markdown wrapper. Some requests did not explicitly require that formatting. Estimates include failures, with $1 per million fresh input tokens, $4 for output, $1.25 for cache writes and the selected read price. Missing usage or zero successes makes cost per success undefined.</p>
     <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/known-query">Inspect all attempts and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/examples/fields.md#repeat-a-lookup-in-any-language">Try a public file locally ↗</a></p>
+  </section>
+
+  <section class="panel" id="mixed-tasks" aria-labelledby="mix-title">
+    <div class="row">
+      <h2 id="mix-title">What if the file changes?</h2>
+      <a href="refresh.csv" download>Download 448 attempts ↓</a>
+    </div>
+    <p>We gave each agent the full current data. In each language, two of seven requests used approved wording with a new ID. Edit the file before the second lookup and APE sends that request back to the agent.</p>
+    <div id="mix-lab" hidden>
+      <div class="filters">
+        <label>Source file
+          <select id="mix-file">
+            <option value="stable">Unchanged</option>
+            <option value="changed">Edited mid-session</option>
+          </select>
+        </label>
+        <label>Workload
+          <select id="mix-task">
+            <option value="all">All tasks</option>
+            <option value="extraction">JSON lookup</option>
+            <option value="code">Code repair</option>
+            <option value="classification">Classification</option>
+            <option value="writing">Writing</option>
+          </select>
+        </label>
+        <label>Sample
+          <select id="mix-round">
+            <option value="all">Both rounds</option>
+            <option value="1">Round 1</option>
+            <option value="2">Round 2</option>
+          </select>
+        </label>
+        <label>Cache read price
+          <select id="mix-price">
+            <option value="discounted">10% of input price</option>
+            <option value="full">Full input price</option>
+          </select>
+        </label>
+      </div>
+      <div class="mix-preview">
+        <div class="row">
+          <h3 id="mix-label">Seven requests per language</h3>
+          <button type="button" id="mix-toggle"></button>
+        </div>
+        <ol id="mix-order" aria-labelledby="mix-label"></ol>
+        <p id="mix-caption"></p>
+      </div>
+      <div class="rq-agents" id="mix-results" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p>These estimates include failed attempts. Both clients used local Qwen3 4B Instruct on 28 synthetic tasks in English, Spanish, French and Japanese. We ran each setup twice in each file condition. The test supplies the attachment. The optional terminal tool forwards only the original line.</p>
+    <details>
+      <summary>How to read the comparison</summary>
+      <p>Each pair shows the original agent → the agent with the approved lookup. Cost per success divides total spend by correct answers. It is undefined with no passes or missing usage. One try per request makes first and eventual accuracy identical. The bars share a scale for the current selection.</p>
+      <p>Prices per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for cache reads. One local setup over 200 uses has zero provider cost. No provider bills were measured.</p>
+      <p>The 30% target and 50% stretch require savings in both rounds at both prices with no decline in first passes. A pooled comparison also checks each workload for accuracy loss. Each workload has its own result. These small samples cannot establish general savings.</p>
+    </details>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/refresh">Study design and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/refresh/results.md">Results by language and round ↗</a></p>
   </section>
 
   <section class="panel" id="setup" aria-labelledby="setup-title">

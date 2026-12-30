@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Does the lookup still help when the agent has the data?
+
+A [448-attempt follow-up](eval/agent/refresh/README.md) supplied the current data to the original agent and every fallback. APE answered 48/48 eligible requests correctly. With unchanged files, Codex rose from 17/56 to 32/56 and Claude Code from 33/56 to 46/56. Estimated savings per correct task were 59.77% and 37.05% at discounted prices. Editing the file cut eligibility from two in seven to one in seven and lowered savings to 35.99% and 8.52%. Fallbacks received fewer cache credits. **Neither mix passed the overall goal for either client.** Writing or code accuracy fell in at least one round. Codex delivered no passing code in this single-turn format. [Explore the two file conditions and both prices](https://dattadhebe.github.io/ape/fields/#mixed-tasks).
+
 ### Which record lookups can skip the model?
 
 A [multilingual grammar](eval/agent/local-files/README.md) missed all eight applicable lookups. A [separate trial](eval/agent/known-query/README.md) used one approved example per synthetic project. Half the requests repeated that wording with a new ID. All 32 local answers passed. With local Qwen3 4B Instruct, Claude Code rose from 2 to 18 passes in 32 attempts and saved 94.58% per correct answer at discounted read prices, clearing 50% in both rounds under both prices. Codex rose from zero to 16 passes with 44.30% fewer tokens. Its relative cost per success is undefined. Changed requests cost more and gained no passes. [Explore the four languages](https://dattadhebe.github.io/ape/fields/#repeat-lookup). This is an opt-in terminal mode with an explicit file and projection approval.
@@ -141,7 +145,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Repeat the [approved lookup trial](eval/agent/known-query/README.md) with a stronger baseline, varied repeat shares, changed project files and unrelated code, classification and writing controls. Compare the cost of misses and cache disruption separately. Keep access limited to owner-approved files.
+1. Investigate [single-turn repair failures](eval/agent/refresh/README.md#which-work-benefited) on separate practice tasks. Distinguish invalid output format from wrong code with executable tests. Compare repeated original sessions to estimate normal variation before attributing changed answers to the optimizer.
 2. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

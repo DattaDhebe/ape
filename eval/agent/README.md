@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## What if the agent already has the data?
+
+[448 paired attempts](refresh/README.md) test 28 tasks with current data attached. The guarded lookup passed 48/48 direct requests. With unchanged files, estimated cost per success fell 59.77% on Codex and 37.05% on Claude Code at discounted prices. With edited files those savings fell to 35.99% and 8.52%. Every mix lost first passes in at least one workload and round. [Change file state and cache price](https://dattadhebe.github.io/ape/fields/#mixed-tasks).
+
 ## Repeating a question with a new record ID
 
 The [multilingual grammar](local-files/README.md) identified none of eight eligible lookups. A separate [owner-approved example](known-query/README.md) resolved 32 repeated lookups exactly without inference. Across 128 extraction attempts, Claude Code saved 94.58% per correct answer under discounted cache prices and 95.86% at full price. Its baseline passed just 2/32. Codex passed 0/32 → 16/32, leaving its savings per success undefined. [Inspect the 50% repeat mix and more expensive fallback requests](https://dattadhebe.github.io/ape/fields/#repeat-lookup).

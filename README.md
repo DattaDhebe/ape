@@ -45,6 +45,8 @@ Run [setup](#get-started-with-any-coding-agent) once. APE adds a short rule to t
 
 In [288 local sessions](eval/agent/cache-repeat/README.md), the guide plus **experimental stable context** lowered estimated cost per correct answer when cache reads received a 90% discount. Both agents used more tokens. At full price, Claude Code cost more. [Compare the two prices](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat) · [See first passes and token counts](#agent-benchmark) · [What works today](GOAL.md#current-status)
 
+[**▶ Compare 448 attempts with current data attached**](https://dattadhebe.github.io/ape/fields/#mixed-tasks) · [When the file changes](eval/agent/refresh/README.md)
+
 [**▶ Compare 128 record lookups**](https://dattadhebe.github.io/ape/fields/#repeat-lookup) · [New ID, same request](eval/agent/known-query/README.md)
 
 [**▶ Replay the first edit and verification**](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) · [What happened in 32 more repair sessions](eval/agent/first-save/README.md)
@@ -124,6 +126,21 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### What happens when the agent already has the data?
+
+[**▶ Compare unchanged and edited files**](https://dattadhebe.github.io/ape/fields/#mixed-tasks) · [Study design](eval/agent/refresh/README.md) · [By language, workload and round](eval/agent/refresh/results.md)
+
+The optional lookup answered **48 of 48** eligible requests correctly without a model call. The test supplied current data on every native request and mixed JSON lookups with code repairs, classification and writing in four languages. An edit cut the eligible share from two in seven to one in seven. Each row compares the original agent → agent with lookup on local Qwen3 4B Instruct. Cache reads cost 10% of fresh input in these estimates.
+
+| Client | Source file | First passes | Total tokens | Estimated cost per success | Savings |
+|---|---|---:|---:|---:|---:|
+| Codex | Unchanged | 17 → 32 of 56 | 306,079 → 218,295 | $0.003193 → $0.001284 | 59.77% |
+| Codex | Edited | 19 → 26 of 56 | 306,094 → 262,165 | $0.002858 → $0.001830 | 35.99% |
+| Claude Code | Unchanged | 33 → 46 of 56 | 94,741 → 67,438 | $0.002408 → $0.001516 | 37.05% |
+| Claude Code | Edited | 36 → 37 of 56 | 94,752 → 81,128 | $0.002208 → $0.002020 | 8.52% |
+
+**Neither client met the overall target.** With unchanged files, Codex writing fell from 3/4 to 2/4 in round one. Claude Code repairs fell from 4/4 to 3/4 in that round. With edited files, Codex saved only 19.35% per success in round two, and Claude Code lost a repair. The test host supplies attachments. The [terminal command](examples/fields.md#repeat-a-lookup-in-any-language) forwards only the original request on a miss.
 
 ### Can APE answer the same question about a different record?
 

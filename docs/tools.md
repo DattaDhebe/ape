@@ -109,6 +109,8 @@ APE checks for the requested keys and preserves their types. A single matching r
 
 Omit `--yes` to preview. Type `/exit` to stop. Only use files and requests your project allows you to answer directly. The agent keeps its own access, permissions and potential charges. [See the limits and examples](../examples/fields.md) · [Compare all attempts](../eval/agent/fields/README.md).
 
+For repeated lookups, [approve one example](../examples/fields.md#repeat-a-lookup-in-any-language) with `--repeat`. Only the ID may vary. APE checks the file and direct project guides before answering. If project instructions outside those guides could affect a reply, leave this option off. [See what happens when the file changes](https://dattadhebe.github.io/ape/fields/#mixed-tasks).
+
 ## Get test results alongside a repair
 
 Try a fix in memory with no model or project access. Add `--fail` to see a regression or `--manual` to let the simulated agent request both tests.
