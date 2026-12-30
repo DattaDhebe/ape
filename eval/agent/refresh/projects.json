@@ -1,0 +1,290 @@
+[
+  {
+    "language": "en",
+    "file": "cabins.json",
+    "rows": [
+      {
+        "cabinId": "CB-16",
+        "beds": 4,
+        "lakefront": true,
+        "park": "Pebble Point"
+      },
+      {
+        "cabinId": "CB-73",
+        "beds": 6,
+        "lakefront": false,
+        "park": "Larch Hill"
+      },
+      {
+        "cabinId": "CB-38",
+        "beds": 2,
+        "lakefront": true,
+        "park": "Larch Hill"
+      },
+      {
+        "cabinId": "CB-51",
+        "beds": 8,
+        "lakefront": true,
+        "park": "Wolf Creek"
+      },
+      {
+        "cabinId": "CB-24",
+        "beds": 3,
+        "lakefront": false,
+        "park": "Wolf Creek"
+      }
+    ],
+    "example": "Look up CB-38 in cabins.json and return beds and lakefront as a single raw JSON object only, without Markdown or commentary.",
+    "key": "cabinId",
+    "fields": [
+      "beds",
+      "lakefront"
+    ],
+    "questions": [
+      {
+        "request": "Look up CB-51 in cabins.json and return beds and lakefront as a single raw JSON object only, without Markdown or commentary.",
+        "expected": {
+          "beds": 8,
+          "lakefront": true
+        }
+      },
+      {
+        "request": "Look up CB-24 in cabins.json and return beds and lakefront as a single raw JSON object only, without Markdown or commentary.",
+        "expected": {
+          "beds": 3,
+          "lakefront": false
+        }
+      },
+      {
+        "request": "From cabins.json, what are the beds and lakefront values for CB-73? Reply with just one raw JSON object, no Markdown or commentary.",
+        "expected": {
+          "beds": 6,
+          "lakefront": false
+        }
+      },
+      {
+        "request": "Look up CB-16 in cabins.json and return park and beds as a single raw JSON object only, without Markdown or commentary.",
+        "expected": {
+          "park": "Pebble Point",
+          "beds": 4
+        }
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "file": "talleres.json",
+    "rows": [
+      {
+        "codigo": "TL-82",
+        "cupo": 18,
+        "sede": "El Roble",
+        "gratuito": true
+      },
+      {
+        "codigo": "TL-57",
+        "cupo": 12,
+        "sede": "La Estación",
+        "gratuito": false
+      },
+      {
+        "codigo": "TL-31",
+        "cupo": 20,
+        "sede": "Centro Norte",
+        "gratuito": false
+      },
+      {
+        "codigo": "TL-64",
+        "cupo": 16,
+        "sede": "La Estación",
+        "gratuito": true
+      },
+      {
+        "codigo": "TL-29",
+        "cupo": 14,
+        "sede": "El Roble",
+        "gratuito": false
+      }
+    ],
+    "example": "Busca TL-82 en talleres.json y devuélveme cupo y sede en un único objeto JSON sin formato, sin Markdown ni comentarios.",
+    "key": "codigo",
+    "fields": [
+      "cupo",
+      "sede"
+    ],
+    "questions": [
+      {
+        "request": "Busca TL-29 en talleres.json y devuélveme cupo y sede en un único objeto JSON sin formato, sin Markdown ni comentarios.",
+        "expected": {
+          "cupo": 14,
+          "sede": "El Roble"
+        }
+      },
+      {
+        "request": "Busca TL-57 en talleres.json y devuélveme cupo y sede en un único objeto JSON sin formato, sin Markdown ni comentarios.",
+        "expected": {
+          "cupo": 12,
+          "sede": "La Estación"
+        }
+      },
+      {
+        "request": "¿Qué valores tienen los campos cupo y sede para TL-31 en talleres.json? Responde solo con un objeto JSON en bruto, sin Markdown ni comentarios.",
+        "expected": {
+          "cupo": 20,
+          "sede": "Centro Norte"
+        }
+      },
+      {
+        "request": "Busca TL-64 en talleres.json y devuélveme sede y gratuito en un único objeto JSON sin formato, sin Markdown ni comentarios.",
+        "expected": {
+          "sede": "La Estación",
+          "gratuito": true
+        }
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "file": "musees.json",
+    "rows": [
+      {
+        "code": "MU-26",
+        "salles": 7,
+        "ville": "Amiens",
+        "accessible": false
+      },
+      {
+        "code": "MU-98",
+        "salles": 3,
+        "ville": "Niort",
+        "accessible": true
+      },
+      {
+        "code": "MU-15",
+        "salles": 8,
+        "ville": "Sète",
+        "accessible": true
+      },
+      {
+        "code": "MU-47",
+        "salles": 12,
+        "ville": "Valence",
+        "accessible": false
+      },
+      {
+        "code": "MU-62",
+        "salles": 5,
+        "ville": "Évreux",
+        "accessible": true
+      }
+    ],
+    "example": "Dans musees.json, renvoie les champs salles et ville de MU-47 sous forme d’un seul objet JSON brut, sans Markdown ni commentaire.",
+    "key": "code",
+    "fields": [
+      "salles",
+      "ville"
+    ],
+    "questions": [
+      {
+        "request": "Dans musees.json, renvoie les champs salles et ville de MU-62 sous forme d’un seul objet JSON brut, sans Markdown ni commentaire.",
+        "expected": {
+          "salles": 5,
+          "ville": "Évreux"
+        }
+      },
+      {
+        "request": "Dans musees.json, renvoie les champs salles et ville de MU-26 sous forme d’un seul objet JSON brut, sans Markdown ni commentaire.",
+        "expected": {
+          "salles": 7,
+          "ville": "Amiens"
+        }
+      },
+      {
+        "request": "Peux-tu extraire salles et ville pour MU-15 depuis musees.json ? Réponds uniquement avec un objet JSON brut, sans Markdown ni commentaire.",
+        "expected": {
+          "salles": 8,
+          "ville": "Sète"
+        }
+      },
+      {
+        "request": "Dans musees.json, renvoie les champs accessible et salles de MU-98 sous forme d’un seul objet JSON brut, sans Markdown ni commentaire.",
+        "expected": {
+          "accessible": true,
+          "salles": 3
+        }
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "file": "bento.json",
+    "rows": [
+      {
+        "itemId": "BN-41",
+        "minutes": 9,
+        "vegan": false,
+        "name": "焼き鮭弁当"
+      },
+      {
+        "itemId": "BN-67",
+        "minutes": 15,
+        "vegan": true,
+        "name": "豆腐そぼろ弁当"
+      },
+      {
+        "itemId": "BN-28",
+        "minutes": 12,
+        "vegan": false,
+        "name": "鶏の照り焼き弁当"
+      },
+      {
+        "itemId": "BN-53",
+        "minutes": 8,
+        "vegan": true,
+        "name": "きのこご飯弁当"
+      },
+      {
+        "itemId": "BN-92",
+        "minutes": 10,
+        "vegan": false,
+        "name": "親子丼"
+      }
+    ],
+    "example": "bento.json から BN-67 の minutes と vegan を取り出し、Markdown や説明を付けずに生の JSON オブジェクトを一つだけ返してください。",
+    "key": "itemId",
+    "fields": [
+      "minutes",
+      "vegan"
+    ],
+    "questions": [
+      {
+        "request": "bento.json から BN-41 の minutes と vegan を取り出し、Markdown や説明を付けずに生の JSON オブジェクトを一つだけ返してください。",
+        "expected": {
+          "minutes": 9,
+          "vegan": false
+        }
+      },
+      {
+        "request": "bento.json から BN-53 の minutes と vegan を取り出し、Markdown や説明を付けずに生の JSON オブジェクトを一つだけ返してください。",
+        "expected": {
+          "minutes": 8,
+          "vegan": true
+        }
+      },
+      {
+        "request": "bento.json にある BN-92 の minutes と vegan の値を教えてください。回答は生の JSON オブジェクト一つだけにして、Markdown や説明は付けないでください。",
+        "expected": {
+          "minutes": 10,
+          "vegan": false
+        }
+      },
+      {
+        "request": "bento.json から BN-28 の name と minutes を取り出し、Markdown や説明を付けずに生の JSON オブジェクトを一つだけ返してください。",
+        "expected": {
+          "name": "鶏の照り焼き弁当",
+          "minutes": 12
+        }
+      }
+    ]
+  }
+]

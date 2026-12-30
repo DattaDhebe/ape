@@ -73,6 +73,7 @@
     "profiles/pick.mjs",
     "profiles/field-lookup.mjs",
     "profiles/known-query.mjs",
+    "profiles/guarded-query.mjs",
     "docs/fields/repeat.mjs",
     "docs/fields/project.mjs",
     "docs/fields/pick.mjs",

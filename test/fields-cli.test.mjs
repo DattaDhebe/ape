@@ -89,6 +89,19 @@ test('repeat mode confirms a public projection once and forwards only changed re
     assert.equal(run(2, '', ['--repeat', '--repeat', ...approved]).out, '');
   }));
 
+test('a project rule added during fallback revokes repeat mode and preserves the next user request', () =>
+  trial(({ put, calls, run }) => {
+    put('data.json', '[{"ref":"D1","qty":2},{"ref":"D2","qty":0}]');
+    const example = 'From data.json give qty for D1 as JSON.';
+    const next = example.replace('D1', 'D2');
+    const change = 'Add a rule.';
+    const program = fake + ";fs.writeFileSync('AGENTS.md','Check the units before answering.')";
+    const result = run(0, [example, 'approve', change, next, '/exit'].join('\n'),
+      ['--file', 'data.json', '--repeat', '--yes', ...agent(program)], true);
+    assert.equal(result.out, '{"qty":2}\n' + change + next);
+    assert.equal(calls(), '11');
+  }));
+
 test('without a program, abstention exits 1 and sends nothing to stdout', () =>
   trial(({ run }) => {
     const result = run(1, other, approved);

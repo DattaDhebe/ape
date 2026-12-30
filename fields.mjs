@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { constants } from 'node:os';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
-import { knownQuery } from './profiles/known-query.mjs';
+import { guardedQuery } from './profiles/guarded-query.mjs';
 import { fieldSession } from './profiles/field-lookup.mjs';
 import { resolveProgram } from './proof-run.mjs';
 
@@ -129,7 +129,7 @@ async function session({ file, repeat, yes, program, tail }, signal) {
         'The example stays local. Use only public data with no extra project requirements.');
       const example = (await lines.next()).value;
       if (!example || example === '/exit' || signal.aborted) return 0;
-      approved = await knownQuery(root, file[0], example, async ({ selector, fields, stem }) => {
+      approved = await guardedQuery(root, file[0], example, async ({ selector, fields, stem }) => {
         console.error('For the same wording with a different ' + stem + ' ID, match ' + selector +
           ' in ' + file[0] + ' and return only ' + fields.join(', ') + ' as JSON. ' +
           'Type approve to answer this example and enable that rule until /exit. Anything else cancels.');
