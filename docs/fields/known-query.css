@@ -1,0 +1,30 @@
+#repeat-lookup{scroll-margin-top:16px;font-variant-numeric:tabular-nums}
+#repeat-lookup label{min-width:0;flex:1 1 170px}
+#repeat-lookup select,#repeat-lookup button{min-height:44px;width:100%}
+#repeat-lookup button{width:auto;flex:0 1 auto}
+#repeat-lookup h3{font-size:19px;margin:24px 0 0}
+.rq-box{background:#f6f5fe;border-radius:12px;padding:16px}
+.rq-box p{margin:4px 0 16px;overflow-wrap:anywhere;color:var(--ink)}
+.rq-box textarea{background:white}
+.rq-box summary{cursor:pointer;color:var(--purple);font-weight:600;font-size:14px}
+.rq-box pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
+#rq-response{margin:14px 0;background:#ffefd9;color:#804111;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+#rq-response[data-local="true"]{background:#dff4eb;color:#115d45}
+#rq-result{display:block;color:inherit;background:none;white-space:pre-wrap;font-size:14px}
+.rq-agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rq-agents article{padding:16px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.rq-agents h4{margin:0 0 14px;display:flex;align-items:center;gap:9px;font-size:17px}
+.rq-agents p{margin-top:8px}
+.rq-agents .rq-caption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:14px;margin-top:8px}
+.rq-agents .rq-bar{margin-top:4px;height:8px;background:#f1f1f6;border-radius:5px;overflow:hidden}
+.rq-bar span{display:block;height:100%;background:#748099;transform-origin:left}
+.rq-bar .rq-local{background:var(--purple)}
+.rq-agents .rq-change{display:block;color:#392689;margin:16px 0 8px}
+@media(prefers-reduced-motion:no-preference){
+  .rq-bar span{animation:rq-grow .4s ease-out}
+  #rq-response[data-local="true"] code{animation:rq-show .26s ease-out}
+}
+@keyframes rq-grow{from{transform:scaleX(0)}}
+@keyframes rq-show{from{opacity:0;transform:translateY(3px)}}
+@media(max-width:720px){.rq-agents{grid-template-columns:minmax(0,1fr)}#repeat-lookup .filters>*{flex:1 1 175px}}
+@media(max-width:450px){#repeat-lookup .filters>*{flex-basis:100%}.rq-box,.rq-agents article{padding:12px}}

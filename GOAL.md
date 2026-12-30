@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Which record lookups can skip the model?
+
+A [multilingual grammar](eval/agent/local-files/README.md) missed all eight applicable lookups. A [separate trial](eval/agent/known-query/README.md) used one approved example per synthetic project. Half the requests repeated that wording with a new ID. All 32 local answers passed. With local Qwen3 4B Instruct, Claude Code rose from 2 to 18 passes in 32 attempts and saved 94.58% per correct answer at discounted read prices, clearing 50% in both rounds under both prices. Codex rose from zero to 16 passes with 44.30% fewer tokens. Its relative cost per success is undefined. Changed requests cost more and gained no passes. [Explore the four languages](https://dattadhebe.github.io/ape/fields/#repeat-lookup). This is an opt-in terminal mode with an explicit file and projection approval.
+
 ### Did earlier guidance improve verified repairs?
 
 [All 32 new attempts](eval/agent/first-save/README.md) had complete usage, and all 16 pairs matched at opening. On four new repairs repeated twice, all 25 first saves passed independent grading. Seven sessions made no change and three failed to verify a working fix. No session saved a second revision. Codex fell from 6/8 deliveries to 4/8 with an editor guide. Claude Code held at 6/8, gaining both French attempts and losing both Spanish attempts. Its 14.60% token reduction yielded only 1.47% estimated savings with discounted cache reads. The experimental guide stays off. [Replay each pair](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save).
@@ -137,7 +141,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Test document retrieval for extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
+1. Repeat the [approved lookup trial](eval/agent/known-query/README.md) with a stronger baseline, varied repeat shares, changed project files and unrelated code, classification and writing controls. Compare the cost of misses and cache disruption separately. Keep access limited to owner-approved files.
 2. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 

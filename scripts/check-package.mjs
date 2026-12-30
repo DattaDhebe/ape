@@ -83,6 +83,16 @@ try {
     const relayed = fields(fallback, ['--', process.execPath, '-e', 'process.stdin.pipe(process.stdout)']);
     assert.equal(relayed.status, 0, relayed.stderr);
     assert.equal(relayed.stdout, fallback);
+    await writeFile(join(proofProject, 'fleet.json'), '[{"id":"V7","seats":6},{"id":"V8","seats":0}]');
+    const session = 'Object.defineProperty(process.stdin,"isTTY",{value:true});' +
+      'process.argv.splice(1,0,"ape");await import(' + JSON.stringify(pathToFileURL(cli).href) + ')';
+    const repeat = spawnSync(process.execPath, ['--input-type=module', '-e', session, '--',
+      'fields', '--repeat', '--file', 'fleet.json', '--yes'], {
+      cwd: proofProject, encoding: 'utf8', windowsHide: true,
+      input: 'Busca V7 en fleet.json y dame seats como JSON.\napprove\nBusca V8 en fleet.json y dame seats como JSON.\n/exit\n',
+    });
+    assert.equal(repeat.status, 0, repeat.stderr);
+    assert.equal(repeat.stdout.trim(), '{"seats":6}\n{"seats":0}');
   }
   await writeFile(join(proofProject, 'item.txt'), 'before');
   await writeFile(join(proofProject, 'checks.mjs'), [

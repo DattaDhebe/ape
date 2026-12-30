@@ -68,6 +68,27 @@ test('a local match has one JSON answer and does not touch the agent or write lo
     assert.deepEqual(readdirSync(cwd).sort(), ['.git', 'data', 'package.json']);
   }));
 
+test('repeat mode confirms a public projection once and forwards only changed requests unchanged', () =>
+  trial(async ({ put, calls, run }) => {
+    put('stock.json', '[{"sku":"B-1","qty":5,"area":"南"},{"sku":"B-2","qty":8,"area":"北"}]');
+    const example = 'Para B-1 en stock.json, necesito qty y area en JSON.';
+    const request = example.replace('B-1', 'B-2');
+    const changed = request.replace('qty y area', 'solo qty');
+    const flags = ['--file', 'stock.json', '--repeat', '--yes', ...agent()];
+    const input = [example, 'approve', request, changed, '/exit', 'ignored'].join('\n');
+    assert.equal(run(2, input, flags).out, '');
+    assert.equal(run(1, [example, 'no', request].join('\n'), flags, true).out, '');
+    assert.equal(run(1, ['No matching fields.', 'approve'].join('\n'), flags, true).out, '');
+    assert.equal(calls(), '');
+    const result = run(0, input, flags, true);
+    assert.equal(result.out, '{"qty":5,"area":"南"}\n{"qty":8,"area":"北"}\n' + changed);
+    assert.match(result.err, /match sku in stock.json and return only qty, area/);
+    assert.doesNotMatch(result.err, /Para B-1|Para B-2/);
+    assert.equal(calls(), '1');
+    assert.equal(run(2, '', ['--file', 'stock.json', '--repeat', ...approved]).out, '');
+    assert.equal(run(2, '', ['--repeat', '--repeat', ...approved]).out, '');
+  }));
+
 test('without a program, abstention exits 1 and sends nothing to stdout', () =>
   trial(({ run }) => {
     const result = run(1, other, approved);

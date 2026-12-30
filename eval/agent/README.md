@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Repeating a question with a new record ID
+
+The [multilingual grammar](local-files/README.md) identified none of eight eligible lookups. A separate [owner-approved example](known-query/README.md) resolved 32 repeated lookups exactly without inference. Across 128 extraction attempts, Claude Code saved 94.58% per correct answer under discounted cache prices and 95.86% at full price. Its baseline passed just 2/32. Codex passed 0/32 → 16/32, leaving its savings per success undefined. [Inspect the 50% repeat mix and more expensive fallback requests](https://dattadhebe.github.io/ape/fields/#repeat-lookup).
+
 ## When did the first fix pass?
 
 [32 native repair sessions](first-save/README.md) compared the original project with a guide to the editor after a complete read. All 25 first saves worked, but seven sessions never saved and three delivered no passing verification. Codex fell from 6/8 to 4/8 deliveries. Claude Code held at 6/8. Its 14.60% token reduction yielded 1.47% estimated savings per delivery at discounted cache prices. [Replay the calls](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) or [inspect variation and failed attempts](first-save/results.md).

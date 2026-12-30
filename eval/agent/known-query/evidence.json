@@ -1,0 +1,3025 @@
+{
+  "planHash": "76e4b6e936ec8a404f996945bd03390e47d28be362eb7907371323c97f4fb07f",
+  "rows": [
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-01",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5275,
+          "output": 122,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-05",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 53,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 29,
+          "output": 42,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 60,
+          "cacheRead": 5297,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 271,
+          "output": 54,
+          "cacheRead": 5387,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-02",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5279,
+          "output": 62,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 63,
+          "cacheRead": 5319,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 273,
+          "output": 81,
+          "cacheRead": 5413,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 32,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 74,
+          "cacheRead": 5326,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 69,
+          "cacheRead": 5430,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-06",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 66,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 63,
+          "cacheRead": 5323,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 273,
+          "output": 63,
+          "cacheRead": 5417,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 29,
+          "output": 53,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5308,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 33,
+          "cacheRead": 5407,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-03",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5284,
+          "output": 61,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 51,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-07",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 36,
+          "output": 61,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 37,
+          "output": 132,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-04",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5286,
+          "output": 34,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 43,
+          "output": 72,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-08",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 38,
+          "output": 44,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 32,
+          "output": 49,
+          "cacheRead": 5251,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-01",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5275,
+          "output": 72,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-05",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 29,
+          "output": 42,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 60,
+          "cacheRead": 5297,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 271,
+          "output": 96,
+          "cacheRead": 5387,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-02",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5280,
+          "output": 47,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-06",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 29,
+          "output": 53,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5308,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 33,
+          "cacheRead": 5407,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-03",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5279,
+          "output": 81,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-07",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 37,
+          "output": 137,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-04",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5291,
+          "output": 72,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-08",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 35,
+          "output": 66,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 62,
+          "cacheRead": 5327,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 60,
+          "cacheRead": 5419,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-01",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2033,
+          "output": 205,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-05",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2014,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2055,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 230,
+          "output": 21,
+          "cacheRead": 2104,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-02",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2036,
+          "output": 72,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-06",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2014,
+          "output": 158,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-03",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2038,
+          "output": 116,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-07",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2022,
+          "output": 106,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 87,
+          "cacheRead": 2127,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 263,
+          "output": 57,
+          "cacheRead": 2230,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-04",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2048,
+          "output": 92,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-08",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "local",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2019,
+          "output": 21,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2061,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 23,
+          "cacheRead": 2110,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-01",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2033,
+          "output": 44,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 53,
+          "cacheRead": 2055,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 257,
+          "output": 52,
+          "cacheRead": 2124,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2012,
+          "output": 153,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-05",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 262,
+          "output": 52,
+          "cacheRead": 1771,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 56,
+          "cacheRead": 2063,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 257,
+          "output": 54,
+          "cacheRead": 2135,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2014,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2055,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 230,
+          "output": 21,
+          "cacheRead": 2104,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-02",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2038,
+          "output": 70,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 62,
+          "cacheRead": 2086,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 259,
+          "output": 56,
+          "cacheRead": 2165,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2015,
+          "output": 85,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-06",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 267,
+          "output": 70,
+          "cacheRead": 1771,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 64,
+          "cacheRead": 2086,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 259,
+          "output": 56,
+          "cacheRead": 2167,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2014,
+          "output": 158,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-03",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2042,
+          "output": 171,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2017,
+          "output": 105,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-07",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2020,
+          "output": 64,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 71,
+          "cacheRead": 2083,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 263,
+          "output": 76,
+          "cacheRead": 2170,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2022,
+          "output": 106,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 87,
+          "cacheRead": 2127,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 263,
+          "output": 57,
+          "cacheRead": 2230,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-04",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2042,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2062,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 29,
+          "cacheRead": 2111,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2027,
+          "output": 92,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-08",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2021,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2062,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 31,
+          "cacheRead": 2111,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 1,
+      "arm": "baseline",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2020,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2061,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 23,
+          "cacheRead": 2110,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2041,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2061,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 23,
+          "cacheRead": 2110,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-08",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2021,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2062,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 31,
+          "cacheRead": 2111,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2027,
+          "output": 92,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-04",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2021,
+          "output": 21,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2062,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 29,
+          "cacheRead": 2111,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2043,
+          "output": 205,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-07",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2020,
+          "output": 64,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 71,
+          "cacheRead": 2083,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 263,
+          "output": 76,
+          "cacheRead": 2170,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2017,
+          "output": 105,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-03",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2021,
+          "output": 107,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2035,
+          "output": 153,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-06",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2017,
+          "output": 178,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 90,
+          "cacheRead": 2194,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 255,
+          "output": 51,
+          "cacheRead": 2300,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2015,
+          "output": 85,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-02",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 267,
+          "output": 70,
+          "cacheRead": 1771,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 62,
+          "cacheRead": 2086,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 259,
+          "output": 56,
+          "cacheRead": 2165,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2035,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2055,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 230,
+          "output": 21,
+          "cacheRead": 2104,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-05",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2012,
+          "output": 63,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 55,
+          "cacheRead": 2074,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 257,
+          "output": 55,
+          "cacheRead": 2145,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2012,
+          "output": 153,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-01",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 262,
+          "output": 52,
+          "cacheRead": 1771,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 55,
+          "cacheRead": 2063,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 257,
+          "output": 53,
+          "cacheRead": 2134,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2041,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2061,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 228,
+          "output": 23,
+          "cacheRead": 2110,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-08",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2026,
+          "output": 92,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-04",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2043,
+          "output": 205,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-07",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2017,
+          "output": 105,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-03",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2035,
+          "output": 153,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-06",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2015,
+          "output": 85,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-02",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2035,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 23,
+          "output": 27,
+          "cacheRead": 2055,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 230,
+          "output": 21,
+          "cacheRead": 2104,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-05",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 2012,
+          "output": 153,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-01",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5283,
+          "output": 66,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 62,
+          "cacheRead": 5327,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 43,
+          "cacheRead": 5419,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-08",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 43,
+          "output": 72,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-04",
+      "language": "ja",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5285,
+          "output": 162,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-07",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 51,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-03",
+      "language": "fr",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5277,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 66,
+          "cacheRead": 5308,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 51,
+          "cacheRead": 5404,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-06",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 32,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 74,
+          "cacheRead": 5326,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 68,
+          "cacheRead": 5430,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-02",
+      "language": "es",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5277,
+          "output": 42,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 60,
+          "cacheRead": 5297,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 271,
+          "output": 54,
+          "cacheRead": 5387,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-05",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "local",
+      "id": "query-01",
+      "language": "en",
+      "direct": true,
+      "status": "complete",
+      "calls": [],
+      "source": true,
+      "passed": true,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-16",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5283,
+          "output": 66,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 62,
+          "cacheRead": 5327,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 58,
+          "cacheRead": 5419,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-08",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 35,
+          "output": 34,
+          "cacheRead": 5251,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-12",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 43,
+          "output": 72,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-04",
+      "language": "ja",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 38,
+          "output": 34,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-15",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5285,
+          "output": 162,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-07",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 36,
+          "output": 61,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-11",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 51,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-03",
+      "language": "fr",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 36,
+          "output": 61,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-14",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5277,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5308,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 33,
+          "cacheRead": 5407,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-06",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 66,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 63,
+          "cacheRead": 5323,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 273,
+          "output": 101,
+          "cacheRead": 5417,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-10",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 32,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 76,
+          "cacheRead": 5326,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 269,
+          "output": 62,
+          "cacheRead": 5432,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-02",
+      "language": "es",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 31,
+          "output": 62,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 63,
+          "cacheRead": 5319,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 273,
+          "output": 100,
+          "cacheRead": 5413,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-13",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 5277,
+          "output": 42,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 60,
+          "cacheRead": 5297,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 271,
+          "output": 54,
+          "cacheRead": 5387,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": true,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-05",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 53,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-09",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 68,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "repeat": 2,
+      "arm": "baseline",
+      "id": "query-01",
+      "language": "en",
+      "direct": false,
+      "status": "complete",
+      "calls": [
+        {
+          "input": 27,
+          "output": 122,
+          "cacheRead": 5248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "source": false,
+      "passed": false,
+      "matched": true
+    }
+  ]
+}

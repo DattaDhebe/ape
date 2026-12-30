@@ -26,6 +26,10 @@ In a [different set of 64 repair sessions](../nearby/timing.md), 25 of 31 fully 
 
 The local Codex adapter translates a complete-file `write_file` function into a native `apply_patch`. Codex's bundled instructions still refer to the native patch tool. The practice run checked that both names occur in their respective places. The earlier failures have no proven cause.
 
+### Could a second check trigger prevent enough work?
+
+In the **original** setup, [only two Claude Code attempts and no Codex attempts](repeat-checks.md) requested a second check before saving. Neither client made consecutive check requests before an edit. Even if every later call after that second pre-save check cost nothing and accuracy held, the measured spend available to remove would be 16.08% in Claude Code and zero in Codex at discounted cache prices. The ledger has no test arguments or results to establish that these were redundant checks. A repeated-check warning stays out of the default setup.
+
 ## What changed
 
 - The original setup keeps the project rule, the user's words and the native tool configuration unchanged.

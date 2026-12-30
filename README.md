@@ -45,6 +45,8 @@ Run [setup](#get-started-with-any-coding-agent) once. APE adds a short rule to t
 
 In [288 local sessions](eval/agent/cache-repeat/README.md), the guide plus **experimental stable context** lowered estimated cost per correct answer when cache reads received a 90% discount. Both agents used more tokens. At full price, Claude Code cost more. [Compare the two prices](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat) · [See first passes and token counts](#agent-benchmark) · [What works today](GOAL.md#current-status)
 
+[**▶ Compare 128 record lookups**](https://dattadhebe.github.io/ape/fields/#repeat-lookup) · [New ID, same request](eval/agent/known-query/README.md)
+
 [**▶ Replay the first edit and verification**](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) · [What happened in 32 more repair sessions](eval/agent/first-save/README.md)
 
 ## Try it on a tiny project
@@ -122,6 +124,21 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Can APE answer the same question about a different record?
+
+[**▶ Try four languages and compare costs**](https://dattadhebe.github.io/ape/fields/#repeat-lookup) · [Use a public project file](examples/fields.md#repeat-a-lookup-in-any-language) · [Review all 128 attempts](eval/agent/known-query/results.md)
+
+The optional `ape fields --repeat` terminal mode learns one approved question about a public JSON table. Change only the ID and it looks up the new record locally. Change the wording, fields or file and the request goes to your configured agent. Ordinary setup stays unchanged.
+
+In [four synthetic projects](eval/agent/known-query/README.md), **half the requests were exact repeats with a new ID**. Both clients used local Qwen3 4B Instruct. Each setup attempted 16 requests twice. The benchmark requires an observed source read and raw JSON, even when a request did not explicitly exclude Markdown. Prices are estimates with discounted cache reads.
+
+| Client | First passes | Total tokens | Total spend | Cost per correct answer |
+|---|---:|---:|---:|---:|
+| Codex | 0/32 → 16/32 | 44.30% lower | 24.26% lower | Undefined → $0.004034 |
+| Claude Code | 2/32 → 18/32 | 63.35% lower | 51.22% lower | $0.044841 → $0.002430 |
+
+Claude Code cleared 50% in both rounds at both prices. The **94.58%** pooled reduction per success reflects its low starting accuracy. Codex had zero baseline passes, so its relative cost per success is undefined. All gains came from the 32 local answers. On changed requests, accuracy held and estimated spend increased 42.13% for Codex and 0.63% for Claude Code.
 
 ### Did an earlier editor guide help?
 

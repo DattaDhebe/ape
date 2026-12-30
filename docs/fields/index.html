@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Copy JSON fields without a model call · APE</title>
   <meta name="description" content="Try a local JSON lookup. See when APE can answer directly, when the request needs an agent and how first passes and costs compare in Codex and Claude Code.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/fields/">
@@ -20,11 +20,13 @@
   <link rel="stylesheet" href="../scope/style.css">
   <link rel="stylesheet" href="page.css">
   <script type="module" src="page.mjs"></script>
+  <link rel="stylesheet" href="known-query.css">
+  <script type="module" src="known-query.mjs"></script>
 </head>
 <body>
 <header><div class="wrap row">
   <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Agent Prompt Engineer</a>
-  <nav><a href="#setup">Try in a project</a><a href="#study">Compare results</a><a href="#budget">Test a goal</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
+  <nav><a href="#repeat-lookup">Repeat lookup</a><a href="#setup">Try in a project</a><a href="#study">Compare results</a><a href="#budget">Test a goal</a><a href="https://github.com/DattaDhebe/ape">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
   <h1>Copy JSON fields without a model call</h1>
@@ -70,6 +72,64 @@
         <p>Try removing a key, duplicating a matching row or asking for a calculation. If the request or source fails a check, APE keeps the original request for an agent. The preview checks the example name and text. The terminal tool also checks the project files.</p>
       </details>
     </div>
+  </section>
+
+  <section class="panel" id="repeat-lookup" aria-labelledby="rq-title">
+    <div class="row">
+      <h2 id="rq-title">One approved request, a different record</h2>
+      <a href="known-query.csv" download>Download 128 attempts ↓</a>
+    </div>
+    <p>Try a lookup with a different ID. If you change the wording or ask for a different field, the terminal tool sends your original request to the configured agent. This preview uses only fictional records and never contacts an agent.</p>
+    <div id="rq-lab" hidden>
+      <div class="filters">
+        <label>Project
+          <select id="rq-project">
+            <option value="en">English · Wildlife</option>
+            <option value="es">Español · Semillas</option>
+            <option value="fr">Français · Vélos</option>
+            <option value="ja">日本語 · 望遠鏡</option>
+          </select>
+        </label>
+        <label>Request
+          <select id="rq-mode">
+            <option value="0">New ID</option><option value="1">Another ID</option>
+            <option value="2">Different wording</option><option value="3">Different fields</option>
+          </select>
+        </label>
+        <button id="rq-reset" type="button">Restore example</button>
+      </div>
+      <div class="rq-box">
+        <strong>Approved example</strong>
+        <p id="rq-approved"></p>
+        <label for="rq-text">Try your request</label>
+        <textarea id="rq-text" rows="3" spellcheck="false" autocomplete="off"></textarea>
+        <div id="rq-response" role="status" aria-atomic="true">
+          <strong id="rq-route"></strong>
+          <code id="rq-result"></code>
+        </div>
+        <details><summary id="rq-file"></summary><pre id="rq-data"></pre></details>
+      </div>
+      <h3>What did each correct lookup cost?</h3>
+      <p>The benchmark covers all four projects. Half the requests kept the approved wording. Each setup ran all 16 requests twice. Switch the sample below to see the sessions that still needed the model.</p>
+      <div class="filters">
+        <label>Benchmark sample
+          <select id="rq-group">
+            <option value="pooled">All requests</option><option value="first">Round 1</option>
+            <option value="second">Round 2</option><option value="direct">Same wording</option>
+            <option value="fallback">Changed request</option>
+          </select>
+        </label>
+        <label>Cache read price
+          <select id="rq-price">
+            <option value="discount">10% of input price</option>
+            <option value="full">Full input price</option>
+          </select>
+        </label>
+      </div>
+      <div class="rq-agents" id="rq-figures" aria-live="polite"></div>
+    </div>
+    <p>Each client used local Qwen3 4B Instruct. Each correct answer required the approved source and exact typed JSON with no Markdown wrapper. Some requests did not explicitly require that formatting. Estimates include failures, with $1 per million fresh input tokens, $4 for output, $1.25 for cache writes and the selected read price. Missing usage or zero successes makes cost per success undefined.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/known-query">Inspect all attempts and limitations ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/examples/fields.md#repeat-a-lookup-in-any-language">Try a public file locally ↗</a></p>
   </section>
 
   <section class="panel" id="setup" aria-labelledby="setup-title">

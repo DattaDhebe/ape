@@ -22,6 +22,35 @@ npx --ignore-scripts DattaDhebe/ape fields --file package.json --yes
 
 In a terminal, enter one independent request per line. Type `/exit` to end the session and forget the approvals. To use another file, repeat `--file` before `--yes`. With an approved array of routes, a request could be “From routes.json, return name, km and closed for code R8 as JSON.” APE needs one exact match.
 
+## Repeat a lookup in any language
+
+Use this optional terminal mode for the same question about different records. The [interactive preview](https://dattadhebe.github.io/ape/fields/#repeat-lookup) shows what happens when the wording changes. The [benchmark](../eval/agent/known-query/README.md) measures a mix of 50% exact repeats and 50% changed requests across four projects.
+
+1. Choose one public JSON table in a trusted Git project. For this example, save the two records below in `fleet.json`.
+
+   ```json
+   [
+     {"id":"V7","seats":6,"city":"Kōbe"},
+     {"id":"V8","seats":0,"city":"Lyon"}
+   ]
+   ```
+
+2. Start once per session. Without `--yes` the command previews the file selection. The first command keeps all requests local. Choose one of the others for agent fallback.
+
+   ```sh
+   npx --ignore-scripts DattaDhebe/ape fields --repeat --file fleet.json --yes
+   npx --ignore-scripts DattaDhebe/ape fields --repeat --file fleet.json --yes -- codex exec -
+   npx --ignore-scripts DattaDhebe/ape fields --repeat --file fleet.json --yes -- claude -p
+   ```
+
+3. Enter an ordinary question such as “Busca V7 en fleet.json y dame seats y city como JSON.” APE finds the ID and literal field names in that example. Review the proposed rule. In this case it should match `id` and return exactly `seats` and `city`. Type `approve` only if those fields, in that order, fully satisfy the request for any matching ID. Any other response cancels. The example stays local.
+4. The first answer is `{"seats":6,"city":"Kōbe"}`. Enter “Busca V8 en fleet.json y dame seats y city como JSON.” The next answer is `{"seats":0,"city":"Lyon"}`. APE looks up the new record each time.
+5. Type `/exit` to discard the rule. Restart to approve a new one.
+
+Only the ID may change. The example is the exact wording you expect to reuse. You can write it in your own language. The file must contain at least two flat records with the same ASCII keys, simple scalar values and one unambiguous string ID per row. Supported IDs have a fixed prefix of 1–12 uppercase Latin letters, an optional hyphen and 1–12 digits. The example must mention the file and output fields literally. Use the ID to select a row, and request other fields as output. Arrays of objects with missing fields, repeated IDs, nested values or unsafe numbers defer.
+
+This mode relies on your approval of the exact projection. It does not interpret arbitrary instructions, filters or exceptions. Decline if your project requires extra work, if a field is missing from the preview or if the ID itself must appear in the answer. The terminal stores the binding in memory, disables line history and checks the approved file version on every request. A new instruction, changed punctuation, unknown ID or file change falls back to the program you selected. The program has its normal permissions and can send data or incur charges. With no program, APE reports a miss instead. Use an interactive terminal. Piped input cannot provide owner approval.
+
 ## Send other work to your agent
 
 Choose **one** command. An unmatched request starts a fresh process and goes to its standard input. The program inherits your working directory, terminal output, environment and permissions. Use a trusted executable and trusted arguments. Your agent may read other files, send data, edit the project or incur charges. The selected file list applies only to the local reader.
