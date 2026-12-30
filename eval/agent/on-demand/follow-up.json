@@ -1,0 +1,15 @@
+{
+  "question": "Can recognizing an imperative within a longer request preserve the original on unrelated or ambiguous turns? Earlier panel is development data. First eight IDs per language are repairs.",
+  "minimum": 16,
+  "perLanguage": 2,
+  "decision": "At least 16 of 32 repairs selected, at least two per language and no unwanted hints across 64 controls. Failing this gate keeps the rule outside user setup. No retuning or relabeling on this set. A pass justifies a delivery test, never a cost or accuracy claim.",
+  "delivery": "Test all 96 tasks in fresh Codex and Claude Code sessions at a rejecting loopback server. Verify unmodified user text, original project rule, native tool availability, and exact hint count. Separately check an unreviewed Codex definition and reversal. Stop on any unexpected delivery. No personal configuration, paid calls or logs.",
+  "sources": {
+    "english-japanese.json": "a0ca91e89839f20284aee452695fe8244f1029f587ddcd60cab43a809961293e",
+    "spanish-french.json": "02454bc62a0bf7a3a022e77d575fc983f9af8d2ba43e6545c8cc18d50c72f5a4",
+    "follow-up.mjs": "767fc5c6251615e20a9d6ed3a46c01deb0bb8fef94dce0e230f91d84b2ef4a83",
+    "screen.mjs": "38dcb14837fa98b429a594f1545eb9dd7418e7a3bc397b708cf3333413b88504",
+    "../../../profiles/on-demand.mjs": "2efabf62e9adee02aec6585e7297f3be716445ee091a671528aa05b7f7b852d9",
+    "../../../profiles/repair-clause.mjs": "cc23a73e8d29348e3920bfd46afc9b759ac245d5d5b3df2d4f79de3522604836"
+  }
+}

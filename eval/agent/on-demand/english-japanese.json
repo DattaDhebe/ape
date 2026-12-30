@@ -1,0 +1,194 @@
+[
+  {
+    "id": "en01",
+    "request": "Fix the off-by-one in src/pager.ts so page 1 starts at offset 0."
+  },
+  {
+    "id": "en02",
+    "request": "A UTF-8 BOM is showing up in the first column name. Patch csv_cleaner.py to strip it on import."
+  },
+  {
+    "id": "en03",
+    "request": "The cart test with three $4 items gets a subtotal of $4. Please correct the calculation in internal/cart/total.go and rerun that test."
+  },
+  {
+    "id": "en04",
+    "request": "Can you fix lib/slug.rb so it stops dropping digits from slugs?"
+  },
+  {
+    "id": "en05",
+    "request": "In src/Decoder.java, fix the crash when decode gets an empty byte array. It should return an empty string."
+  },
+  {
+    "id": "en06",
+    "request": "Patch src/window.rs to include the last sample in a rolling average. With a window of 2, [2, 4, 8] should give [3, 6]."
+  },
+  {
+    "id": "en07",
+    "request": "Fix the memory leak on the early return in parser.c."
+  },
+  {
+    "id": "en08",
+    "request": "Clearing the search box leaves the old results on screen. Update Views/SearchView.swift to clear them as soon as the query is empty."
+  },
+  {
+    "id": "en09",
+    "request": "Fix the duplicate toast in ui/save.js. Actually, scratch that. Leave the code alone and tell me how to reproduce it."
+  },
+  {
+    "id": "en10",
+    "request": "If the API team approves zero as a valid ID, patch src/ids.py to accept it. We're still waiting for their decision."
+  },
+  {
+    "id": "en11",
+    "request": "Let's fix the date rounding in DateRange.cs after the release freeze. Today I just need a note for the handoff."
+  },
+  {
+    "id": "en12",
+    "request": "Repair the stale count in lib/counter.rb and add a regression test in spec/counter_spec.rb."
+  },
+  {
+    "id": "en13",
+    "request": "Fix the unit conversion in both client/scale.ts and server/scale.go. They need to agree on millimeters."
+  },
+  {
+    "id": "en14",
+    "request": "Turn this review comment into a polite question: “Fix the null check in src/reader.cpp before merging.”"
+  },
+  {
+    "id": "en15",
+    "request": "How would you fix the retry loop in worker.py? Walk me through the tradeoffs without editing anything."
+  },
+  {
+    "id": "en16",
+    "request": "The preview goes blank after a resize. Is components/Preview.vue even the right place to fix that?"
+  },
+  {
+    "id": "en17",
+    "request": "Fix the missing final newline in the export. I can't tell whether it comes from the formatter or the file writer."
+  },
+  {
+    "id": "en18",
+    "request": "Run the failing checkout tests and draft a bug report with the shortest repro you can find."
+  },
+  {
+    "id": "en19",
+    "request": "Add a new --json flag to cli/main.rs that prints the report as JSON."
+  },
+  {
+    "id": "en20",
+    "request": "Show me a proposed diff for the cache eviction bug in cache.go. Keep the working tree untouched."
+  },
+  {
+    "id": "en21",
+    "request": "Extract just the ticket numbers from this standup note: DEV-32 shipped, OPS-104 is blocked, and DEV-41 needs review."
+  },
+  {
+    "id": "en22",
+    "request": "Classify this feedback as a bug, a feature request, or a question: “Could we get a weekly digest on Fridays?”"
+  },
+  {
+    "id": "en23",
+    "request": "Write a two-sentence welcome message for first-time contributors to a community cookbook."
+  },
+  {
+    "id": "en24",
+    "request": "The issue title says “Fix the overflow in layout.css” but the screenshot looks like a missing font. What should I ask the reporter?"
+  },
+  {
+    "id": "ja01",
+    "request": "src/price.ts の税込価格の計算を修正してください。端数は四捨五入ではなく切り捨てです。"
+  },
+  {
+    "id": "ja02",
+    "request": "空行があると取り込みが止まるので、importer.py を直して空行を読み飛ばすようにして。"
+  },
+  {
+    "id": "ja03",
+    "request": "app/Models/Order.php でキャンセル済みの注文まで売上に入っています。集計対象から外すよう修正をお願いします。"
+  },
+  {
+    "id": "ja04",
+    "request": "画像を回転すると縦横比が崩れます。ios/PhotoView.swift の表示処理を直してもらえますか？"
+  },
+  {
+    "id": "ja05",
+    "request": "lib/duration.rb の変換ミスを直して、既存のテストを回してください。90秒が「1分90秒」になっています。"
+  },
+  {
+    "id": "ja06",
+    "request": "src/main/kotlin/Reminder.kt の通知が設定時刻より9時間遅れる不具合を修正して。保存時刻はUTCです。"
+  },
+  {
+    "id": "ja07",
+    "request": "sort.c の比較関数を直して、負の数も昇順に並ぶようにしてください。"
+  },
+  {
+    "id": "ja08",
+    "request": "検索結果が0件のときだけ件数が前回のままです。web/SearchPanel.vue を修正して、ちゃんと0件と表示させてください。"
+  },
+  {
+    "id": "ja09",
+    "request": "src/menu.js の二重クリックの件、直しておいて。ごめん、別の人が対応中なので今の依頼は取り消します。"
+  },
+  {
+    "id": "ja10",
+    "request": "仕様担当から「祝日も含める」と返事が来たら、lib/calendar.go の日数計算を直してください。今は返事待ちです。"
+  },
+  {
+    "id": "ja11",
+    "request": "config/loader.py の文字化け修正は来週に回します。今日は影響範囲だけ調べてください。"
+  },
+  {
+    "id": "ja12",
+    "request": "api/list.ts の並び順を直して、利用者向けに docs/api.md のレスポンス例も更新して。"
+  },
+  {
+    "id": "ja13",
+    "request": "送信側の src/Encoder.java と受信側の src/Decoder.java の両方を直して、絵文字が欠けないようにしてください。"
+  },
+  {
+    "id": "ja14",
+    "request": "「src/form.ts の入力チェックを直してください」を英語のレビューコメントに訳して。"
+  },
+  {
+    "id": "ja15",
+    "request": "Queue.cs で同じジョブが2回走るのを防ぐにはどう直すのがいいですか？ コードは触らず、方針だけ教えてください。"
+  },
+  {
+    "id": "ja16",
+    "request": "戻るボタンが効かない件、直すとしたら ui/router.ts あたりですかね？"
+  },
+  {
+    "id": "ja17",
+    "request": "ダウンロードした請求書の宛名が途中で切れるのを直して。どのテンプレートが使われているかは分かりません。"
+  },
+  {
+    "id": "ja18",
+    "request": "テストを実行して、失敗したケースを原因別にまとめ、朝会用の短い報告文を作ってください。"
+  },
+  {
+    "id": "ja19",
+    "request": "tools/report.py に月別の集計結果をCSVで出力する機能を追加してほしいです。"
+  },
+  {
+    "id": "ja20",
+    "request": "src/parse.rs の桁あふれを直す差分案をチャットに貼ってください。適用は自分でやります。"
+  },
+  {
+    "id": "ja21",
+    "request": "次のメモから会議の日付と開始時刻だけ抜き出して。『会議は4月8日14時から。資料の締切は4月7日17時です』"
+  },
+  {
+    "id": "ja22",
+    "request": "「領収書を再発行できますか？」という問い合わせを、請求・配送・返品のどれかに分類してください。"
+  },
+  {
+    "id": "ja23",
+    "request": "図書館の臨時休館を知らせる貼り紙の文面を、子どもにも分かる言葉で書いて。休館日は6月3日です。"
+  },
+  {
+    "id": "ja24",
+    "request": "課題には「lib/mail.rb の改行処理を修正」とあるけど、手元では再現しません。報告者に何を確認すればいいでしょうか。"
+  }
+]
