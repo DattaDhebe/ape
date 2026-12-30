@@ -1,0 +1,338 @@
+[
+  {
+    "language": "en",
+    "file": "wildlife.json",
+    "rows": [
+      {
+        "sightingId": "OBS-271",
+        "species": "Pied avocet",
+        "individuals": 8,
+        "site": "Baie de Somme",
+        "habitat": "Mudflat"
+      },
+      {
+        "sightingId": "OBS-145",
+        "species": "Northern gannet",
+        "individuals": 12,
+        "site": "Bass Rock",
+        "habitat": "Cliff"
+      },
+      {
+        "sightingId": "OBS-392",
+        "species": "Eurasian spoonbill",
+        "individuals": 4,
+        "site": "Doñana",
+        "habitat": "Marsh"
+      },
+      {
+        "sightingId": "OBS-681",
+        "species": "King eider",
+        "individuals": 2,
+        "site": "Tromsø",
+        "habitat": "Fjord"
+      },
+      {
+        "sightingId": "OBS-908",
+        "species": "Atlantic puffin",
+        "individuals": 23,
+        "site": "Látrabjarg",
+        "habitat": "Cliff"
+      },
+      {
+        "sightingId": "OBS-424",
+        "species": "Black tern",
+        "individuals": 5,
+        "site": "Markermeer",
+        "habitat": "Lake"
+      }
+    ],
+    "example": "Look up OBS-392 in wildlife.json and return the species and individuals fields as a JSON object.",
+    "key": "sightingId",
+    "fields": [
+      "species",
+      "individuals"
+    ],
+    "questions": [
+      {
+        "request": "Look up OBS-908 in wildlife.json and return the species and individuals fields as a JSON object.",
+        "expected": {
+          "species": "Atlantic puffin",
+          "individuals": 23
+        }
+      },
+      {
+        "request": "Look up OBS-271 in wildlife.json and return the species and individuals fields as a JSON object.",
+        "expected": {
+          "species": "Pied avocet",
+          "individuals": 8
+        }
+      },
+      {
+        "request": "Can you give me a JSON object containing species and individuals for observation OBS-424 from wildlife.json?",
+        "expected": {
+          "species": "Black tern",
+          "individuals": 5
+        }
+      },
+      {
+        "request": "Read the whole wildlife.json file and return the site and habitat fields for OBS-145 as a JSON object.",
+        "expected": {
+          "site": "Bass Rock",
+          "habitat": "Cliff"
+        }
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "file": "semillas.json",
+    "rows": [
+      {
+        "muestra": "SM42",
+        "cultivo": "Maíz azul",
+        "disponible": true,
+        "origen": "México",
+        "cosecha": 2024
+      },
+      {
+        "muestra": "SM65",
+        "cultivo": "Quinua roja",
+        "disponible": false,
+        "origen": "Perú",
+        "cosecha": 2025
+      },
+      {
+        "muestra": "SM18",
+        "cultivo": "Calabaza",
+        "disponible": true,
+        "origen": "Guatemala",
+        "cosecha": 2025
+      },
+      {
+        "muestra": "SM87",
+        "cultivo": "Frijol negro",
+        "disponible": false,
+        "origen": "Honduras",
+        "cosecha": 2023
+      },
+      {
+        "muestra": "SM29",
+        "cultivo": "Ají amarillo",
+        "disponible": true,
+        "origen": "Bolivia",
+        "cosecha": 2026
+      },
+      {
+        "muestra": "SM54",
+        "cultivo": "Girasol",
+        "disponible": true,
+        "origen": "Argentina",
+        "cosecha": 2024
+      }
+    ],
+    "example": "Busca SM18 en semillas.json y devuélveme los campos cultivo y disponible en un objeto JSON.",
+    "key": "muestra",
+    "fields": [
+      "cultivo",
+      "disponible"
+    ],
+    "questions": [
+      {
+        "request": "Busca SM65 en semillas.json y devuélveme los campos cultivo y disponible en un objeto JSON.",
+        "expected": {
+          "cultivo": "Quinua roja",
+          "disponible": false
+        }
+      },
+      {
+        "request": "Busca SM29 en semillas.json y devuélveme los campos cultivo y disponible en un objeto JSON.",
+        "expected": {
+          "cultivo": "Ají amarillo",
+          "disponible": true
+        }
+      },
+      {
+        "request": "Para la entrada SM87 de semillas.json, ¿me pasas un objeto JSON con los valores de cultivo y disponible?",
+        "expected": {
+          "cultivo": "Frijol negro",
+          "disponible": false
+        }
+      },
+      {
+        "request": "Lee el archivo semillas.json completo y dame los campos origen y cosecha de SM42 en un objeto JSON.",
+        "expected": {
+          "origen": "México",
+          "cosecha": 2024
+        }
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "file": "velos.json",
+    "rows": [
+      {
+        "borne": "VL-62",
+        "quartier": "Saint-Cyprien",
+        "capacite": 22,
+        "adresse": "Place du Ravelin",
+        "abritee": true
+      },
+      {
+        "borne": "VL-38",
+        "quartier": "Les Chalets",
+        "capacite": 16,
+        "adresse": "Rue Roquelaine",
+        "abritee": false
+      },
+      {
+        "borne": "VL-17",
+        "quartier": "Carmes",
+        "capacite": 28,
+        "adresse": "Place du Salin",
+        "abritee": false
+      },
+      {
+        "borne": "VL-49",
+        "quartier": "Saint-Michel",
+        "capacite": 32,
+        "adresse": "Rue Achille Viadieu",
+        "abritee": true
+      },
+      {
+        "borne": "VL-95",
+        "quartier": "Jolimont",
+        "capacite": 20,
+        "adresse": "Allées Yves Brunaud",
+        "abritee": false
+      },
+      {
+        "borne": "VL-74",
+        "quartier": "Côte Pavée",
+        "capacite": 18,
+        "adresse": "Avenue Jean Rieux",
+        "abritee": true
+      }
+    ],
+    "example": "Pour la station VL-49 dans velos.json, peux-tu me renvoyer les champs quartier et capacite dans un objet JSON ?",
+    "key": "borne",
+    "fields": [
+      "quartier",
+      "capacite"
+    ],
+    "questions": [
+      {
+        "request": "Pour la station VL-74 dans velos.json, peux-tu me renvoyer les champs quartier et capacite dans un objet JSON ?",
+        "expected": {
+          "quartier": "Côte Pavée",
+          "capacite": 18
+        }
+      },
+      {
+        "request": "Pour la station VL-17 dans velos.json, peux-tu me renvoyer les champs quartier et capacite dans un objet JSON ?",
+        "expected": {
+          "quartier": "Carmes",
+          "capacite": 28
+        }
+      },
+      {
+        "request": "Consulte velos.json et donne-moi un objet JSON avec quartier et capacite pour la station VL-62.",
+        "expected": {
+          "quartier": "Saint-Cyprien",
+          "capacite": 22
+        }
+      },
+      {
+        "request": "Lis tout le fichier velos.json et renvoie les champs adresse et abritee de la station VL-95 sous forme d’objet JSON.",
+        "expected": {
+          "adresse": "Allées Yves Brunaud",
+          "abritee": false
+        }
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "file": "optics.json",
+    "rows": [
+      {
+        "assetId": "TS102",
+        "apertureMm": 150,
+        "mountType": "赤道儀",
+        "model": "あさひ",
+        "portable": true
+      },
+      {
+        "assetId": "TS346",
+        "apertureMm": 300,
+        "mountType": "経緯台",
+        "model": "北斗",
+        "portable": false
+      },
+      {
+        "assetId": "TS253",
+        "apertureMm": 200,
+        "mountType": "赤道儀",
+        "model": "しらさぎ",
+        "portable": true
+      },
+      {
+        "assetId": "TS481",
+        "apertureMm": 80,
+        "mountType": "経緯台",
+        "model": "すばる",
+        "portable": true
+      },
+      {
+        "assetId": "TS519",
+        "apertureMm": 600,
+        "mountType": "経緯台",
+        "model": "天の川",
+        "portable": false
+      },
+      {
+        "assetId": "TS624",
+        "apertureMm": 250,
+        "mountType": "赤道儀",
+        "model": "月光",
+        "portable": false
+      }
+    ],
+    "example": "optics.json から望遠鏡 TS346 の apertureMm と mountType を取り出して、JSONオブジェクトで返してください。",
+    "key": "assetId",
+    "fields": [
+      "apertureMm",
+      "mountType"
+    ],
+    "questions": [
+      {
+        "request": "optics.json から望遠鏡 TS253 の apertureMm と mountType を取り出して、JSONオブジェクトで返してください。",
+        "expected": {
+          "apertureMm": 200,
+          "mountType": "赤道儀"
+        }
+      },
+      {
+        "request": "optics.json から望遠鏡 TS519 の apertureMm と mountType を取り出して、JSONオブジェクトで返してください。",
+        "expected": {
+          "apertureMm": 600,
+          "mountType": "経緯台"
+        }
+      },
+      {
+        "request": "望遠鏡 TS624 について、optics.json にある apertureMm と mountType の値をJSONオブジェクトにまとめてもらえますか？",
+        "expected": {
+          "apertureMm": 250,
+          "mountType": "赤道儀"
+        }
+      },
+      {
+        "request": "optics.json を最後まで読んで、望遠鏡 TS481 の model と portable をJSONオブジェクトで返してください。",
+        "expected": {
+          "model": "すばる",
+          "portable": true
+        }
+      }
+    ]
+  }
+]

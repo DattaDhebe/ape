@@ -14,19 +14,19 @@ const count = n => Number.isSafeInteger(n) && n >= 0;
 const fields = (row, keys) => row && typeof row === 'object' && !Array.isArray(row) &&
   Reflect.ownKeys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
 
-function validate(rows) {
-  const expected = agents.length * arms.length * repeats.length * tasks.size;
-  if (!Array.isArray(rows) || rows.length !== expected) throw new Error('Expected all 96 trials.');
+function validate(rows, panel) {
+  const expected = agents.length * arms.length * repeats.length * panel.size;
+  if (!Array.isArray(rows) || rows.length !== expected) throw new Error('Expected all ' + expected + ' trials.');
   const seen = new Set();
   for (const row of rows) {
     if (!fields(row, rowKeys) || !agents.includes(row.agent) || !arms.includes(row.arm) ||
-        !repeats.includes(row.repeat) || !tasks.has(row.id) || tasks.get(row.id).language !== row.language ||
+        !repeats.includes(row.repeat) || !panel.has(row.id) || panel.get(row.id).language !== row.language ||
         !statuses.includes(row.status) || !flags.every(key => typeof row[key] === 'boolean') ||
         !Array.isArray(row.calls) || row.calls.length > 8) throw new Error('Invalid trial.');
     const key = [row.agent, row.arm, row.repeat, row.id].join('/');
     if (seen.has(key)) throw new Error('Duplicate trial.');
     seen.add(key);
-    if (row.direct && (row.arm !== 'local' || !tasks.get(row.id).eligible || row.calls.length)) {
+    if (row.direct && (row.arm !== 'local' || !panel.get(row.id).eligible || row.calls.length)) {
       throw new Error('Invalid direct path.');
     }
     if ((row.direct || row.passed) && (!row.source || row.status !== 'complete')) {
@@ -123,7 +123,11 @@ function report(rows) {
 // One fresh attempt per request per round. A direct answer uses no model
 // calls. Setup, file reads and the local parser incur zero provider fees.
 export function summarize(rows) {
-  validate(rows);
+  return scorePanel(rows, tasks);
+}
+
+export function scorePanel(rows, panel) {
+  validate(rows, panel);
   const byAgent = agents.map(agent => [agent, report(rows.filter(r => r.agent === agent))]);
   return { uses: 200, setupCalls: 0, rates: { ...rates }, fullCacheRead: rates.input, ...Object.fromEntries(byAgent) };
 }
