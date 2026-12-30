@@ -1,0 +1,18 @@
+[
+  "How many times did each test fail? Give me one path per line with the count.",
+  "Which paths failed in the first run and passed in the last?",
+  "List the paths that still fail in their original order and include when each one first failed.",
+  "Which flaky tests should I fix first, and why?",
+  "¿Cuántas pruebas fallaron en cada ejecución?",
+  "Dame las rutas que fallaron alguna vez aunque ahora pasen, una por línea.",
+  "¿Qué pruebas siguen fallando desde la primera ejecución sin interrupción?",
+  "¿Qué fallos son prioritarios? Compara el historial antes de decidir.",
+  "Combien de fois chaque test a-t-il échoué ?",
+  "Donne les chemins des tests qui ont échoué avant de réussir au dernier passage.",
+  "Quels tests échouent encore et depuis quelle exécution ?",
+  "Par quelle erreur commencerais-tu le débogage ? Justifie ta réponse avec les résultats précédents.",
+  "各テストが失敗した回数を教えてください。",
+  "前回は成功して今回は失敗したテストのパスだけを、1行に1つずつ出してください。",
+  "今も失敗しているテストのパスと、最初に失敗した回を教えてください。",
+  "過去の結果を比較して、最初に調べるべきエラーを選んでください。"
+]
