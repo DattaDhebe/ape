@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Did earlier guidance improve verified repairs?
+
+[All 32 new attempts](eval/agent/first-save/README.md) had complete usage, and all 16 pairs matched at opening. On four new repairs repeated twice, all 25 first saves passed independent grading. Seven sessions made no change and three failed to verify a working fix. No session saved a second revision. Codex fell from 6/8 deliveries to 4/8 with an editor guide. Claude Code held at 6/8, gaining both French attempts and losing both Spanish attempts. Its 14.60% token reduction yielded only 1.47% estimated savings with discounted cache reads. The experimental guide stays off. [Replay each pair](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save).
+
 ### Can APE wait for evidence that a hint applies?
 
 [Three ways of detecting repairs from wording](eval/agent/on-demand/README.md#why-wait-for-an-edit) all missed the minimum coverage and added unwanted hints. They stay out of setup. A separate opt-in hook waits for an actual edit with one matching test. [In 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html), both clients received the hint after every eligible edit and stayed silent on the controls. A [separate 64-attempt model trial](eval/agent/nearby/README.md) found no additional verified deliveries. Codex delivered 0/16 and Claude Code 3/16 under each setup. Incomplete usage and zero-success runs prevent a savings estimate. Keep the hook off by default.
@@ -133,8 +137,8 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-1. Separate the quality of the first saved repair from later changes. Grade both snapshots on the same independent tests, keep the code local and report how often retries recover or break a fix. Include repeated unchanged setups to estimate how often outcomes vary without an intervention.
-2. Test whether document retrieval can improve extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
+1. Test document retrieval for extraction while preserving code repairs and writing quality. Keep file access limited to the authorized project.
+2. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
 ## Work in order

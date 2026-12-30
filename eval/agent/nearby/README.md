@@ -4,6 +4,8 @@
 
 **Keep the hook off by default.** It gained no verified deliveries in either client. With local Qwen3 4B Instruct, Codex completed zero repairs under the full rubric. Claude Code delivered the same three correct repairs with and without a hint. Neither comparison establishes a reduction in cost per successful task.
 
+[Where did the spend go?](timing.md) Sessions without a save accounted for 82.2% of estimated Codex spend and 25.6% for Claude Code among fully metered attempts at discounted read prices. These figures include failures. They do not measure avoidable cost. Run `node eval/agent/nearby/timing.mjs` to reproduce the breakdown. A [separate trial](../first-save/README.md) tests an earlier guide on four new repairs.
+
 | Client and setup | First and eventual passes | Metered calls | Known tokens | Estimated USD on known usage | Attempts with incomplete usage |
 |---|---:|---:|---:|---:|---:|
 | Codex original | 0/16 | 93 | 678,976 | $0.1613524 | 0 |

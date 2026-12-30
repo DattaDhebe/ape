@@ -1,0 +1,40 @@
+#first-save{font-variant-numeric:tabular-nums;scroll-margin-top:16px}
+#first-save .filters label{flex:1 1 170px}
+#first-save h3{font-size:17px;margin:0}
+.save-head{margin:22px 0 14px;justify-content:flex-start}
+.save-head strong{flex:1}
+#save-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;font-size:14px}
+#save-stages .bar{margin:8px 0 4px;gap:4px}
+.save-meter{height:7px;background:#ebeef4;border-radius:5px;overflow:hidden}
+.save-meter span{height:100%;display:block;background:#68748d}
+.save-meter .guided{background:var(--purple)}
+#save-economics{font-weight:650;color:var(--ink)}
+.save-trace{margin:22px 0 14px;border-top:1px solid var(--line);padding-top:16px}
+.save-trace .filters{margin:12px 0 20px}
+#save-pair article{border-left:3px solid #68748d;padding:3px 0 3px 14px;margin:14px 0;font-size:14px}
+#save-pair article+article{border-color:var(--purple)}
+#save-pair p{margin:6px 0 0}
+#save-pair ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0;gap:6px;list-style:none;margin:8px 0 0}
+#save-pair li{text-align:center;background:#f2f4fa;border-radius:8px;min-width:0;padding:7px 2px;font-size:13px;font-weight:600}
+#save-pair li span{display:block;color:var(--muted);font-weight:400;font-size:12px}
+#save-pair li.guided{background:#ece6ff;color:#422d9a}
+#save-pair li.saved{background:#d9f6ef;color:#105a49}
+#save-pair li.limited{background:#ffebe1;color:#8f3917}
+#save-pair li.pending{visibility:hidden}
+#save-pair li.current{box-shadow:inset 0 -3px var(--purple)}
+@media(prefers-reduced-motion:no-preference){
+  .save-meter span{transform-origin:left;animation:draw-stage .42s ease-out}
+  #save-pair li.current{animation:appear .2s ease-out}
+}
+@keyframes draw-stage{from{transform:scaleX(0)}}
+@media(max-width:750px){
+  #save-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #save-pair ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #save-play{flex:1 1 150px}
+}
+@media(max-width:400px){
+  #save-pair ol{gap:4px}
+  #save-pair article{padding-left:7px}
+  #save-stages{gap:12px;font-size:13px}
+  #save-pair .bar{gap:3px 12px}
+}

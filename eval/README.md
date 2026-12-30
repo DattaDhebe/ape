@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[First save versus final verification](agent/first-save/README.md) follows 32 fresh repair attempts through 187 local model calls. All 25 saved changes passed independent grading. Only 22 met the full delivery criteria. [Compare Codex and Claude Code](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) and see why 14.60% fewer Claude Code tokens translated to just 1.47% lower estimated cost per verified repair.
+
 [Compare recurring requests](agent/recurring/README.md) across three setups, two clients and three languages. In 312 read-only attempts, shorter instructions met the 30% target for Codex extraction and Claude Code classification. Both clients spent more per correct repair and writing task. [Inspect the trials](https://dattadhebe.github.io/ape/reporter/recurring.html).
 
 [Test results on save](agent/combined-checks/README.md) compares 72 native repair sessions and 373 local model calls. Both clients made fewer calls. Neither setup consistently reduced estimated cost per verified repair by 30% while preserving every matched pass. [Inspect the individual repairs](https://dattadhebe.github.io/ape/reporter/combined-checks.html).

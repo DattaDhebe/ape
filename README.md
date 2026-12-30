@@ -45,6 +45,8 @@ Run [setup](#get-started-with-any-coding-agent) once. APE adds a short rule to t
 
 In [288 local sessions](eval/agent/cache-repeat/README.md), the guide plus **experimental stable context** lowered estimated cost per correct answer when cache reads received a 90% discount. Both agents used more tokens. At full price, Claude Code cost more. [Compare the two prices](https://dattadhebe.github.io/ape/benchmarks/?play=1#repeat) · [See first passes and token counts](#agent-benchmark) · [What works today](GOAL.md#current-status)
 
+[**▶ Replay the first edit and verification**](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) · [What happened in 32 more repair sessions](eval/agent/first-save/README.md)
+
 ## Try it on a tiny project
 
 Give your agent the same request in two sample projects, one with the coding rule and one without.
@@ -120,6 +122,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 **The [30% savings target](GOAL.md) remains open.** Compare each agent with its own baseline. The estimates include failed attempts. No provider billed these local runs.
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/reporter/feedback.html) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
+
+### Did an earlier editor guide help?
+
+In [32 fresh sessions](eval/agent/first-save/README.md), an experimental guide explained how to save and check a requested fix after the first full source read. The original project and the guide used the same local Qwen3 4B Instruct model. Four repairs in English, Spanish, French and Japanese ran twice per setup. **The guide stays off.**
+
+| Client | First-attempt accuracy | Total tokens | Estimated USD per verified repair | Cost change |
+|---|---:|---:|---:|---:|
+| Codex | 6/8 → 4/8 | 319,339 → 367,643 | $0.011157 → $0.022019 | 97.36% more |
+| Claude Code | 6/8 → 6/8 | 163,072 → 139,256 | $0.010594 → $0.010438 | 1.47% less |
+
+All 25 saved fixes passed the independent tests. Seven sessions made no change and three saved working code without completing verification. Claude Code used **14.60% fewer tokens**, mostly cheaper cache reads. The table prices reads at 10% of fresh input. At full price, Codex cost 77.11% more and Claude Code 12.58% less per verified repair. Neither reached 30%.
+
+[**▶ Replay a repair in both setups**](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) · [See gains, losses and repeat variation](eval/agent/first-save/results.md) · [Download all 32 attempts](docs/reporter/first-save.csv)
 
 ### Does suggesting a nearby test improve repairs?
 

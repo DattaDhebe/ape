@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## When did the first fix pass?
+
+[32 native repair sessions](first-save/README.md) compared the original project with a guide to the editor after a complete read. All 25 first saves worked, but seven sessions never saved and three delivered no passing verification. Codex fell from 6/8 to 4/8 deliveries. Claude Code held at 6/8. Its 14.60% token reduction yielded 1.47% estimated savings per delivery at discounted cache prices. [Replay the calls](https://dattadhebe.github.io/ape/reporter/nearby.html#first-save) or [inspect variation and failed attempts](first-save/results.md).
+
 ## Waiting for an edit before suggesting a test
 
 [Three offline rules](on-demand/README.md) failed to pick out repair requests reliably across 272 examples in four languages. A separate opt-in setup uses the actual edit and the names of adjacent files. [Replay the 22 scripted sessions](https://dattadhebe.github.io/ape/reporter/nearby.html). The hint reached Codex after 4/4 eligible edits and Claude Code after 5/5. All 13 controls stayed silent. The [64-attempt native repair trial](nearby/README.md) tested model decisions separately. Neither client gained a verified delivery. Eight attempts lack complete usage. [Compare all outcomes](https://dattadhebe.github.io/ape/reporter/nearby.html#repairs).

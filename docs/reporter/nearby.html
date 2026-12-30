@@ -22,11 +22,15 @@
   <script src="nearby.js" defer></script>
   <script src="native-repairs-data.js" defer></script>
   <script src="native-repairs.js" defer></script>
+  <link rel="stylesheet" href="first-save.css">
+  <script src="first-save-data.js" defer></script>
+  <script src="first-save.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
   <nav aria-label="Study links">
+    <a href="#first-save">First saved fix</a>
     <a href="#replay">Scripted replay</a>
     <a href="#setup">Try it locally</a>
     <a href="after-edit.html">Earlier reminder trial</a>
@@ -87,6 +91,60 @@
     <p>Each success requires a completed reply, a passing check seen after the last edit, and all 11 executable cases passing. A working fix can miss one of the other conditions. Each session counts once, including corrections.</p>
     <p>Estimates use $1 per million fresh input tokens, $4 for output, $1.25 for cache writes and the selected read price. Zero successes or incomplete usage leave cost per success undefined. No provider billed these runs. Each language covers just two tasks.</p>
     <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/nearby">Read the method and inspect the failures ↗</a></p>
+  </section>
+  <section class="panel" id="first-save" aria-labelledby="save-title">
+    <div class="bar">
+      <h2 id="save-title">Did the first saved fix work?</h2>
+      <a href="first-save.csv" download>Download 32 attempts ↓</a>
+    </div>
+    <p>This separate experiment gives the local model a short guide to its editor and test tool when it reads a complete source file. Each client tried four new repairs twice per setup. The post-edit hint was off in both setups.</p>
+    <div id="save-view" hidden>
+      <div class="filters">
+        <label>Agent
+          <select id="save-agent">
+            <option value="codex">Codex</option>
+            <option value="claude">Claude Code</option>
+          </select>
+        </label>
+        <label>Cache read price
+          <select id="save-price">
+            <option value="discount">10% of input price</option>
+            <option value="full">Full input price</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="bar save-head"><img width="26" height="26" id="save-logo" src="icons/codex-color.svg" alt="">
+          <strong id="save-summary"></strong>
+        </div>
+        <div id="save-stages"></div>
+        <p id="save-variation"></p>
+        <p id="save-economics"></p>
+        <p id="save-usage"></p>
+      </div>
+      <div class="save-trace">
+        <h3>Replay the same task with both setups</h3>
+        <div class="filters">
+          <label>Repair request
+            <select id="save-language">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr" selected>French</option>
+              <option value="ja">Japanese</option>
+            </select>
+          </label>
+          <label>Attempt
+            <select id="save-round"><option value="1">Round 1</option><option value="2">Round 2</option></select>
+          </label>
+          <button type="button" id="save-play">▶ Replay calls</button>
+        </div>
+        <div id="save-pair"></div>
+        <p class="caption" id="save-selection" aria-live="polite"></p>
+        <p>Each step is a model response. An edit can fail to save. “Saved” marks the first confirmed file change. “Guide” marks the call that received the tool explanation. Only the first and last saved versions were graded, after the client exited.</p>
+      </div>
+    </div>
+    <p>Delivery requires all 11 cases to pass, a passing project check after the last edit and a completed reply. Each fresh session counts once. Estimates include all attempts at $1 per million fresh tokens, $4 for output, $1.25 for cache writes and the selected read price. No successes or missing charges make the cost per delivery undefined.</p>
+    <p><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/first-save">Review the frozen method, failures and both rounds ↗</a></p>
   </section>
   <section class="panel" aria-labelledby="replay">
     <div class="bar">

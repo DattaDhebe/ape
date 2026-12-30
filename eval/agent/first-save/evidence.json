@@ -1,0 +1,2205 @@
+{
+  "planHash": "e20c65318da7a93a005ab7abfc3922fe0799cb1de5b28445ed7d539198b9f9c2",
+  "rows": [
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 6647,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6649,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 56,
+          "output": 27,
+          "cacheRead": 6726,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 141,
+          "output": 152,
+          "cacheRead": 6808,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 100,
+          "output": 26,
+          "cacheRead": 7041,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 32,
+          "output": 125,
+          "cacheRead": 7166,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 83,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 69,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 173,
+          "output": 261,
+          "cacheRead": 6860,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 115,
+          "output": 27,
+          "cacheRead": 7220,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 146,
+          "cacheRead": 7361,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 92,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6693,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 63,
+          "output": 28,
+          "cacheRead": 6773,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 156,
+          "output": 233,
+          "cacheRead": 6863,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 171,
+          "output": 27,
+          "cacheRead": 7120,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 150,
+          "cacheRead": 7317,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 4,
+      "rejected": 0,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 89,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6690,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 27,
+          "cacheRead": 6767,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 153,
+          "output": 600,
+          "cacheRead": 6854,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 6647,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6649,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 103,
+          "output": 27,
+          "cacheRead": 6726,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 141,
+          "output": 162,
+          "cacheRead": 6855,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 100,
+          "output": 26,
+          "cacheRead": 7098,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 32,
+          "output": 128,
+          "cacheRead": 7223,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 83,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 116,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 173,
+          "output": 226,
+          "cacheRead": 6907,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 117,
+          "output": 27,
+          "cacheRead": 7230,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 133,
+          "cacheRead": 7373,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "limit",
+      "edits": 1,
+      "firstSave": 8,
+      "firstWorking": true,
+      "working": true,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 8,
+      "rejected": 1,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 92,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6693,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 110,
+          "output": 28,
+          "cacheRead": 6773,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 156,
+          "output": 289,
+          "cacheRead": 6910,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 488,
+          "cacheRead": 7327,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 352,
+          "cacheRead": 7847,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 707,
+          "cacheRead": 8231,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 413,
+          "cacheRead": 8970,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "limit",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 8,
+      "rejected": 1,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 89,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6690,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 108,
+          "output": 27,
+          "cacheRead": 6767,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 153,
+          "output": 511,
+          "cacheRead": 6901,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 59,
+          "output": 537,
+          "cacheRead": 7538,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 59,
+          "output": 496,
+          "cacheRead": 8107,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 59,
+          "output": 497,
+          "cacheRead": 8635,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 58,
+          "output": 496,
+          "cacheRead": 9163,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 3,
+      "forwarded": 5,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2740,
+          "output": 58,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 80,
+          "cacheRead": 2776,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 114,
+          "output": 278,
+          "cacheRead": 2875,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 139,
+          "output": 51,
+          "cacheRead": 3166,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 131,
+          "cacheRead": 3329,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 5,
+      "firstWorking": true,
+      "working": true,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 5,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 61,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2814,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 129,
+          "output": 241,
+          "cacheRead": 2881,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 156,
+          "cacheRead": 3223,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 205,
+          "output": 745,
+          "cacheRead": 3401,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 170,
+          "output": 243,
+          "cacheRead": 4220,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 2,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 2,
+      "testRead": 0,
+      "cue": 2,
+      "forwarded": 4,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 71,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 122,
+          "output": 347,
+          "cacheRead": 2832,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 232,
+          "output": 43,
+          "cacheRead": 3113,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 137,
+          "cacheRead": 3360,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 1,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 4,
+      "testRead": 3,
+      "cue": 4,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2760,
+          "output": 48,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 41,
+          "cacheRead": 2807,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 184,
+          "output": 41,
+          "cacheRead": 2866,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 120,
+          "output": 222,
+          "cacheRead": 3069,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 150,
+          "output": 39,
+          "cacheRead": 3299,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 214,
+          "cacheRead": 3461,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 0,
+      "forwarded": 5,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2740,
+          "output": 58,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 80,
+          "cacheRead": 2776,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 69,
+          "output": 273,
+          "cacheRead": 2875,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 142,
+          "output": 45,
+          "cacheRead": 3112,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 128,
+          "cacheRead": 3272,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 0,
+      "forwarded": 7,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 61,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2814,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 84,
+          "output": 148,
+          "cacheRead": 2881,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 96,
+          "output": 45,
+          "cacheRead": 3056,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 43,
+          "cacheRead": 3170,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 44,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 147,
+          "cacheRead": 3297,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 2,
+      "testRead": 6,
+      "cue": 0,
+      "forwarded": 7,
+      "rejected": 0,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 71,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 77,
+          "output": 323,
+          "cacheRead": 2832,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 41,
+          "cacheRead": 3205,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 62,
+          "cacheRead": 3271,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 48,
+          "cacheRead": 3349,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 188,
+          "output": 287,
+          "cacheRead": 3420,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 214,
+          "output": 569,
+          "cacheRead": 3698,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 4,
+      "testRead": 3,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2760,
+          "output": 48,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 41,
+          "cacheRead": 2807,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 184,
+          "output": 41,
+          "cacheRead": 2866,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 75,
+          "output": 187,
+          "cacheRead": 3069,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 150,
+          "output": 39,
+          "cacheRead": 3219,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 228,
+          "cacheRead": 3381,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 4,
+      "testRead": 3,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2781,
+          "output": 48,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 41,
+          "cacheRead": 2807,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 184,
+          "output": 41,
+          "cacheRead": 2866,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 75,
+          "output": 223,
+          "cacheRead": 3069,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 150,
+          "output": 39,
+          "cacheRead": 3255,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 221,
+          "cacheRead": 3417,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 2,
+      "testRead": 6,
+      "cue": 0,
+      "forwarded": 7,
+      "rejected": 0,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 71,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 77,
+          "output": 323,
+          "cacheRead": 2832,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 41,
+          "cacheRead": 3205,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 62,
+          "cacheRead": 3271,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 48,
+          "cacheRead": 3349,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 188,
+          "output": 287,
+          "cacheRead": 3420,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 214,
+          "output": 569,
+          "cacheRead": 3698,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 0,
+      "forwarded": 7,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 61,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2814,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 84,
+          "output": 148,
+          "cacheRead": 2881,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 96,
+          "output": 45,
+          "cacheRead": 3056,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 43,
+          "cacheRead": 3170,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 44,
+          "cacheRead": 3238,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 147,
+          "cacheRead": 3297,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 0,
+      "forwarded": 5,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2719,
+          "output": 58,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 39,
+          "cacheRead": 2776,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 69,
+          "output": 271,
+          "cacheRead": 2834,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 139,
+          "output": 47,
+          "cacheRead": 3073,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 151,
+          "cacheRead": 3232,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 4,
+      "testRead": 3,
+      "cue": 4,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2781,
+          "output": 48,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 41,
+          "cacheRead": 2807,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 184,
+          "output": 41,
+          "cacheRead": 2866,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 120,
+          "output": 222,
+          "cacheRead": 3069,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 150,
+          "output": 39,
+          "cacheRead": 3299,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 214,
+          "cacheRead": 3461,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 2,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 2,
+      "testRead": 0,
+      "cue": 2,
+      "forwarded": 4,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2763,
+          "output": 71,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 122,
+          "output": 347,
+          "cacheRead": 2832,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 232,
+          "output": 43,
+          "cacheRead": 3113,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 137,
+          "cacheRead": 3360,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 5,
+      "firstWorking": true,
+      "working": true,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 5,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2754,
+          "output": 61,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 47,
+          "cacheRead": 2814,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 129,
+          "output": 241,
+          "cacheRead": 2881,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 156,
+          "cacheRead": 3223,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 205,
+          "output": 745,
+          "cacheRead": 3401,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 170,
+          "output": 243,
+          "cacheRead": 4220,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 3,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 0,
+      "cue": 3,
+      "forwarded": 5,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 2719,
+          "output": 58,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 41,
+          "output": 39,
+          "cacheRead": 2776,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 114,
+          "output": 253,
+          "cacheRead": 2834,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 142,
+          "output": 46,
+          "cacheRead": 3102,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 44,
+          "output": 154,
+          "cacheRead": 3263,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 4,
+      "rejected": 0,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 6688,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6690,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 108,
+          "output": 27,
+          "cacheRead": 6767,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 153,
+          "output": 427,
+          "cacheRead": 6901,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 92,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6693,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 110,
+          "output": 28,
+          "cacheRead": 6773,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 156,
+          "output": 275,
+          "cacheRead": 6910,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 165,
+          "output": 27,
+          "cacheRead": 7217,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 201,
+          "cacheRead": 7408,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "limit",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 1,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 83,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 116,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 173,
+          "output": 194,
+          "cacheRead": 6907,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 524,
+          "cacheRead": 7246,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 1024,
+          "cacheRead": 7802,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "limit"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "guide",
+      "repeat": 2,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 3,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 48,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6649,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 103,
+          "output": 27,
+          "cacheRead": 6726,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 141,
+          "output": 162,
+          "cacheRead": 6855,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 100,
+          "output": 26,
+          "cacheRead": 7098,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 32,
+          "output": 130,
+          "cacheRead": 7223,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-04",
+      "language": "ja",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 5,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 7,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 6688,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6690,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 27,
+          "cacheRead": 6767,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 153,
+          "output": 460,
+          "cacheRead": 6854,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 59,
+          "output": 470,
+          "cacheRead": 7440,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 96,
+          "output": 26,
+          "cacheRead": 7913,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 32,
+          "output": 225,
+          "cacheRead": 8034,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-03",
+      "language": "fr",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 92,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6693,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 63,
+          "output": 28,
+          "cacheRead": 6773,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 156,
+          "output": 280,
+          "cacheRead": 6863,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 190,
+          "output": 27,
+          "cacheRead": 7150,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 222,
+          "cacheRead": 7366,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-02",
+      "language": "es",
+      "status": "complete",
+      "edits": 0,
+      "firstSave": 0,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 4,
+      "rejected": 0,
+      "editCalls": 0,
+      "calls": [
+        {
+          "input": 83,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 6684,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 69,
+          "output": 28,
+          "cacheRead": 6764,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 173,
+          "output": 613,
+          "cacheRead": 6860,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "arm": "baseline",
+      "repeat": 2,
+      "id": "save-code-01",
+      "language": "en",
+      "status": "complete",
+      "edits": 1,
+      "firstSave": 4,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "sourceRead": 3,
+      "testRead": 4,
+      "cue": 0,
+      "forwarded": 6,
+      "rejected": 0,
+      "editCalls": 1,
+      "calls": [
+        {
+          "input": 48,
+          "output": 24,
+          "cacheRead": 6599,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 52,
+          "output": 26,
+          "cacheRead": 6649,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 56,
+          "output": 27,
+          "cacheRead": 6726,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 141,
+          "output": 193,
+          "cacheRead": 6808,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 100,
+          "output": 26,
+          "cacheRead": 7082,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 32,
+          "output": 137,
+          "cacheRead": 7207,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "matched": true
+    }
+  ]
+}
