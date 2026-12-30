@@ -131,6 +131,7 @@
     "profiles/reply-length.mjs",
     "profiles/source-notice.mjs",
     "profiles/markdown-notice.mjs",
+    "docs/fields/source-lines.mjs",
     "profiles/value-check.mjs",
     "profiles/coding-delivery.mjs",
     "profiles/context.mjs",

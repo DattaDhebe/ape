@@ -1,3 +1,7 @@
+import { sourceLines } from '../docs/fields/source-lines.mjs';
+
+export { sourceLines };
+
 // A format observation only. The request may explicitly want Markdown.
 // Never print its words, infer allowed options, edit a reply or rate it.
 const word = /^\p{L}[\p{L}\p{M}\p{N}_-]{0,63}$/u;
@@ -23,6 +27,19 @@ export function wrappedValue(request, reply) {
     }
   }
   return false;
+}
+
+export function codeBlockReminder() {
+  let shown = false;
+  return (request, reply) => {
+    if (shown) return '';
+    const lines = sourceLines(request, reply);
+    if (!lines) return '';
+    shown = true;
+    const where = lines.first === lines.last ? 'line ' + lines.first : 'lines ' + lines.first + '–' + lines.last;
+    return 'Code block · If you need plain code, review and copy ' + where +
+      ' of this reply without the Markdown fences. Test the result before retrying.';
+  };
 }
 
 // Keep just one bit of session state, even across rejected replies.

@@ -9,7 +9,7 @@ import { replyStore } from './remember.mjs';
 import { ratedReplies } from './remember-ratings.mjs';
 import { wordNotice } from './reply-length.mjs';
 import { sourceReminder } from './source-notice.mjs';
-import { markdownReminder } from './markdown-notice.mjs';
+import { codeBlockReminder, markdownReminder } from './markdown-notice.mjs';
 import comparison from '../docs/tail/unchanged.js';
 import { trackedSession } from './tracker.mjs';
 import { meter, ratedMeter, reuseMeter } from '../savings/meter.mjs';
@@ -69,6 +69,7 @@ export async function rememberSession(agent) {
       console.error('Experimental reuse keeps up to 16 approved replies in memory. Each turn starts with a clean client home at the same path.');
       const fileNotice = sourceReminder();
       const formatting = markdownReminder();
+      const codeBlock = codeBlockReminder();
       const ask = async (request, options) => {
         if (version() !== initial) throw new Error('Client version changed. Start a fresh local session.');
         const result = await live.ask(store, request, options);
@@ -85,6 +86,8 @@ export async function rememberSession(agent) {
         if (unchanged) console.error(unchanged);
         const markdown = formatting(request, result.text);
         if (markdown) console.error(markdown);
+        const source = codeBlock(request, result.text);
+        if (source) console.error(source);
         process.stdout.write(result.text + '\n');
         return result;
       };
