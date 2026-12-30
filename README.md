@@ -144,6 +144,19 @@ The first study started cold once per 24 requests. The replication started cold 
 
 ### Can test results on save reduce agent costs?
 
+**Latest comparison · 48 local sessions.** In six JavaScript projects, we compared manual testing with an experimental host that checks saves only after the agent sees a test fail. Both clients ran Qwen3 4B Instruct twice per project and setup. Prices estimate USD per verified fix with cache reads at 10% of fresh input. First and final scores match.
+
+| Manual → checks after failure | Verified fixes | Total tokens | Estimated cost per verified fix | Cost change |
+|---|---:|---:|---:|---:|
+| <img src="./docs/reporter/icons/codex-color.svg" alt="" width="22"> Codex | 2/12 → 2/12 | 525,499 → 502,957 | $0.0728561 → $0.0671249 | 7.87% lower |
+| <img src="./docs/reporter/icons/claudecode-color.svg" alt="" width="22"> Claude Code | 4/12 → 4/12 | 273,294 → 258,268 | $0.0390894 → $0.0380988 | 2.53% lower |
+
+**Neither client reached 30%.** Codex gained one verified fix and lost another. Its cost per fix rose 1.33% in round two. Claude Code kept the same four verified fixes. No client verified a repair on the three projects requiring only a final test. The experiment stays off.
+
+[**Compare agents, languages and prices →**](https://dattadhebe.github.io/ape/reporter/observed-failure.html) · [Results by round](eval/agent/observed-failure/results.md) · [48 attempts](docs/reporter/observed-failure.csv) · [Why six earlier attempts are separate](eval/agent/observed-failure/README.md#what-happened-to-the-first-study)
+
+**Earlier study with checks on every save**
+
 In [72 local repair sessions](eval/agent/combined-checks/README.md), returning a passing test result on save cut Codex calls from 67 to 57 and Claude Code calls from 69 to 58. Verified fixes went from 7 to 9 of 12 for Codex and stayed at 6 of 12 for Claude Code. Estimated cost per verified fix fell **25.53%** and **7.54%** respectively with discounted cache reads. Codex lost one earlier pass. Both experimental options stay off by default.
 
 [Compare all three setups, including regressions →](https://dattadhebe.github.io/ape/reporter/combined-checks.html)

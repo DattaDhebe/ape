@@ -16,6 +16,10 @@ Applications can opt into the [local label and ID checker](docs/tools.md#check-a
 
 ### Do automatic tests reduce repeated calls?
 
+In a [48-session comparison](eval/agent/observed-failure/README.md), testing saves after the agent saw a failure reduced estimated cost per verified repair by 7.87% for Codex and 2.53% for Claude Code at discounted read prices. Neither reached 30%. Codex lost one verified fix and gained one, with fewer working repairs overall. Claude Code kept its four verified fixes. The [six interrupted-study attempts](eval/agent/observed-failure/stopped.json) are separate.
+
+Even if all calls after the first eligible save became free, [those calls](eval/agent/observed-failure/results.md#how-much-spending-came-after-the-first-eligible-save) accounted for only 22.39% of Codex and 5.76% of Claude Code manual spend at discounted rates. This calculation holds earlier calls, cache reuse and outcomes fixed. The next comparison should target correct repairs earlier in the session. Both clients failed all three projects that only needed a final test in both rounds and setups.
+
 Across [72 repair sessions](eval/agent/combined-checks/README.md), both agents used fewer tokens with reports on save. Codex verified 7 → 9 of 12 repairs and Claude Code stayed at 6 of 12. Estimated cost per verified repair fell 25.53% and 7.54% respectively with discounted cache reads. Codex lost a previously verified fix. Its gains on requests requiring an initial failure came from one project repeated twice.
 
 Adding a starting failure report on read took Claude Code to 9 of 12 and reduced pooled cost per success by 33.21%. It also lost a working repair in round two, when cost per success rose 21.29%. Codex fell from ten working repairs to seven. Both options remain experimental. [Compare all setups and rounds](https://dattadhebe.github.io/ape/reporter/combined-checks.html).

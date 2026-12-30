@@ -2,8 +2,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const select = id => $(id).value;
-  const names = { baseline:'Manual', save:'On save', both:'Read + save', en:'English', es:'Spanish', fr:'French' };
-  const setups = ['baseline','save','both'];
+  const names = { baseline:'Manual', save:'On save', both:'Read + save', observed:'After failure',
+    en:'English', es:'Spanish', fr:'French' };
   const number = value => value.toLocaleString('en-US');
   const usd = value => value === null ? 'Undefined' : '$' + value.toFixed(6);
   const pct = value => value === null ? 'Undefined' : Math.abs(value) < 1e-8 ? 'No change' :
@@ -26,6 +26,7 @@
     const full = select('rate') === 'full';
     const view = window.apeChecks.views.find(t => t.agent === agent && t.filter === filter && t.repeat === repeat);
     const { arms, pairs } = view;
+    const setups = Object.keys(arms);
     const group = setups.map(s => arms[s]);
     const cost = a => full ? a.full : a.perSuccess;
     const savings = pair => full ? pair.full : pair.savings;
@@ -69,6 +70,13 @@
       ['Model calls', a => known(a,a.calls)],
       ['Test runs', a => known(a,a.tests)],
       ['Automatic runs', a => known(a,a.automatic)],
+      ...(arms.observed ? [
+        ['Sessions with checks enabled', a => known(a,a.enabled)],
+        ['Sessions with automatic pass seen', a => known(a,a.shown)],
+        ['Hidden failed checks', a => known(a,a.hidden)],
+        ['Reports seen', a => known(a,a.received)],
+        ['Verified under earlier grouping', a => known(a,a.grouped)],
+      ] : []),
       ['Fresh input', a => known(a,a.input)],
       ['Cached input', a => known(a,a.cacheRead)],
       ['Output tokens', a => known(a,a.output)],
@@ -77,8 +85,10 @@
     ];
     $('usage').replaceChildren(...stats.map(([label,fmt]) => tableRow(label,group.map(fmt))));
     const extra = pairs.find(p => p.left === 'save');
-    const delta = savings(extra);
-    const note = delta === null ? 'The extra read check has no comparable price per verified repair.' :
+    const delta = extra && savings(extra);
+    const note = arms.observed ?
+      'Working repairs vs manual · '+pairs[0].gainedWorking+' gained, '+pairs[0].lostWorking+' lost.' :
+      delta === null ? 'The extra read check has no comparable price per verified repair.' :
       'Read + save vs on save alone · ' + pct(delta) + ' per verified repair.';
     $('limit').textContent = note + (group.some(a => a.missing) ?
       ' A missing charge makes the affected estimates incomplete. ≥ marks known minimums.' :
@@ -95,7 +105,7 @@
       const attempts = setups.map(arm => matched.find(x => x.project === t.project && x.round === t.round && x.arm === arm));
       const detail = node('details');
       const count = attempts.filter(a => a.first).length;
-      detail.append(node('summary',t.project+' · '+names[t.language]+' · Round '+t.round+' · '+count+'/3 verified'));
+      detail.append(node('summary',t.project+' · '+names[t.language]+' · Round '+t.round+' · '+count+'/'+setups.length+' verified'));
       detail.append(node('p',t.requiresBefore ? 'Tests required before and after editing.' : 'Only the final test was required.'));
       for (const a of attempts) {
         const row = node('div',undefined,'attempt');
@@ -107,6 +117,9 @@
           const evidence = [a.working ? 'Working fix' : 'No working fix'];
           if (t.requiresBefore) evidence.push(a.before ? 'saw starting failure' : 'missed starting failure');
           evidence.push(a.after ? 'saw final pass' : 'no final pass seen');
+          if (a.arm === 'observed') evidence.push(a.enabled ?
+            a.automatic+' automatic checks'+(a.sawAutomaticPass ? ', saw pass' : '') : 'manual checks only');
+          if (arms.observed && a.groupedVerified !== a.first) evidence.push('grade changes under earlier grouping');
           row.append(node('small',evidence.join(' · ')));
         }
         detail.append(row);

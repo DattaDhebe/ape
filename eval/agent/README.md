@@ -8,7 +8,7 @@
 
 The [first timing rule](test-intent/README.md) missed explicit restrictions in Spanish and French. On a [second set of 90 requests](test-order/README.md), a revised rule recognized 20 of 48 test schedules, up from 12, and left all 42 controls manual. It missed seven of eight requests for both checks in each of Spanish and French. Neither rule qualifies for automatic use.
 
-The [first trial](observed-failure/README.md) stopped after six Codex attempts. Usage was incomplete and no comparison was possible. A [separate 48-session plan](observed-failure/holdout.json) includes all six untouched projects. In projects that already allow repeated tests, the host checks a saved repair only if the agent saw a test fail before its first write request.
+The [first trial](observed-failure/README.md) stopped after six Codex attempts. Usage was incomplete and no comparison was possible. The [48-session follow-up](observed-failure/results.md) used all six untouched projects. With permission to repeat tests, the host checked saves only after the agent saw a failure before its first write request. Estimated cost per verified repair fell 7.87% in Codex and 2.53% in Claude Code with discounted reads. Codex lost a verified repair and gained another. [Inspect every attempt](https://dattadhebe.github.io/ape/reporter/observed-failure.html).
 
 ## Can the agent see the tests without another call?
 

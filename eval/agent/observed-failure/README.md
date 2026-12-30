@@ -4,6 +4,25 @@
 
 The [previous study](../combined-checks/README.md) showed smaller token totals with test results on save. Codex also lost a verified repair. The two [request recognition studies](../test-order/README.md) could not reliably decide when a repair needs tests. Here the host looks for a full test failure the agent actually saw before editing.
 
+## What changed in the 48 matched sessions?
+
+[Compare both agents](https://dattadhebe.github.io/ape/reporter/observed-failure.html) · [Round and language results](results.md) · [CSV](../../../docs/reporter/observed-failure.csv) · [Anonymous evidence](holdout-evidence.json) · [Frozen follow-up](https://github.com/DattaDhebe/ape/blob/1c5794749664b56d4c5bfdf022308a98b484a8ff/eval/agent/observed-failure/holdout.json)
+
+All 307 calls were metered. The clients received matching opening inputs across setups for each project and round. The results include six sessions that hit the call limit and two early exits. Each counts as a failed attempt.
+
+| Manual → after failure | Working | Verified | Model calls | Tokens | Estimated cost per verified repair | At full input price |
+|---|---:|---:|---:|---:|---:|---:|
+| Codex | 3 → 2 | 2/12 → 2/12 | 79 → 76 | 525,499 → 502,957 | $0.0728561 → $0.0671249 | $0.2870885 → $0.2727740 |
+| Claude Code | 5 → 5 | 4/12 → 4/12 | 78 → 74 | 273,294 → 258,268 | $0.0390894 → $0.0380988 | $0.0856028 → $0.0814653 |
+
+**Codex was inconclusive.** With discounted reads, cost per verified repair fell 16.60% in round one and rose 1.33% in round two. The pooled decrease was 7.87%. Codex gained a verified repair on project 07 and lost one on 09 in the first round. On project 09 the experimental setup never enabled automatic tests in either round. Variation before a check can run makes the effect hard to isolate.
+
+**Claude Code missed the target.** It verified projects 09 and 11 in both rounds and setups. Each of those four experimental sessions used one fewer model call. Cost per verified repair fell 3.36% and 1.94% across rounds, or 2.53% overall at discounted rates.
+
+Neither agent verified a single final-test-only task. The three projects in this group have different bugs from the other three, so this does not isolate the effect of requiring a starting failure. Cost per success is undefined for this group. The earlier receipt method changed no final grades. Neither setup qualifies for rollout.
+
+**Where to look next.** Across the two manual setups, 12 of the 18 failed deliveries finished normally with a saved repair that failed independent tests. An [additional analysis](results.md#how-much-spending-came-after-the-first-eligible-save) found that just 22.39% of Codex spend and 5.76% of Claude Code spend came after the first eligible save at discounted read prices. Removing those calls alone cannot reach 30% at the same success count and earlier spend.
+
 ## What happened to the first study?
 
 The [original 96-session plan](plan.json) stopped after six Codex manual sessions. Project 06 ended with a malformed tool response and incomplete usage. After three isolated server startup timeouts the next project had not begun. We preserved every start and did not resume or replace any of them.
@@ -48,10 +67,13 @@ Use Node.js 24 from the project root. The audit checks frozen source hashes, sta
 node eval/agent/observed-failure/run.mjs audit
 node eval/agent/observed-failure/stopped.mjs verify
 node eval/agent/observed-failure/holdout.mjs audit
+node eval/agent/observed-failure/report.mjs verify holdout
+node scripts/export-combined-checks.mjs --observed-failure
+node --test test/combined-checks-demo.test.mjs
 node --test test/observed-*.test.mjs
 ```
 
-For a fresh replication, use Git, the exact binaries in [plan.json](plan.json) and the installed local model. Put the Codex binary on PATH, set `APE_CLAUDE_BIN` to the Claude Code executable and point `OLLAMA_MODELS` at the local model store. Inspect the [disposable client](client.mjs) and [fixture server](tools.mjs) before running. Use the supplied synthetic cases only.
+For a fresh replication, use a separate checkout of [the frozen follow-up](https://github.com/DattaDhebe/ape/commit/1c5794749664b56d4c5bfdf022308a98b484a8ff). Recording refuses to overwrite published evidence. Use Git, the exact binaries in [plan.json](plan.json) and the installed local model. Put the Codex binary on PATH, set `APE_CLAUDE_BIN` to the Claude Code executable and point `OLLAMA_MODELS` at the local model store. Inspect the [disposable client](client.mjs) and [fixture server](tools.mjs) before running. Use the supplied synthetic cases only.
 
 ```sh
 node eval/agent/observed-failure/holdout.mjs mock
