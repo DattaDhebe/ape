@@ -16,7 +16,7 @@ const guide = 'Keep the distance export compatible.';
 const test = "import { distance } from './distance.js';\n" +
   "import assert from 'node:assert/strict';\nassert.equal(distance(4), 12);\nassert.equal(distance(-8), 0);\n";
 const note = 'Nearby test candidate with suffix .test.js on the source stem. Respect the requested scope and project rules.';
-const pinned = '3a4a8ebccae61fa5801f3f79928bd2d739210fbffa094b3fab6dae8c60be77f6';
+const pinned = 'e1d64d47112ee46aa4d59b22e0278e1b9a79056b533e129ab9728baf85ab69cb';
 const versions = { codex: 'codex-cli 0.177.4', claude: '2.1.351 (Claude Code)' };
 const requests = [
   'Change subtraction to addition in distance.js.',

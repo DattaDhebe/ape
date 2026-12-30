@@ -1,0 +1,59 @@
+{
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.26"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "tools": {
+    "codex": "5f26a14bd3445c9506c7fd0f455150016f6e305adb97c87f02d0673aa380efcb",
+    "claude": "23c8ddbf9bd12ce6025cb91af25534ccc5c59dd8c0c40fbc09c07914f45d90a4"
+  },
+  "limit": 8,
+  "context": 16384,
+  "output": 1024,
+  "uses": 200,
+  "repeats": 2,
+  "node": "v24.22.3",
+  "question": "After ordinary project setup with --on-demand, does an automatic test-location hint reduce estimated cost per correctly delivered repair without reducing first-attempt accuracy? Test each agent against the same project with no APE. This is the code repair workload only.",
+  "tasks": "Eight fresh isolated JavaScript export fixes, two each in English, Spanish, French and Japanese. Each asks to run relevant tests without specifying the test file. Freeze original and reference functions, three public checks and eight independent checks for each before any collection. The separate double.js practice task and scripted controls are never scored. No tuning on these tasks.",
+  "conditions": "Original guides, same files, same Git state, matched first provider inputs per agent/round/task after stripping transport IDs only. Fresh temporary project, home and session each attempt. Only nearby installs the shipped hook via setup --on-demand --agent both --yes and verifies its files. Model a reviewed Codex project hook only within disposable fixtures. No changes to personal settings. One eligible edit can add one note in the next request. No retries of a session, no test edits, routing, feedback rewrite, reporter, saved answers or rule at opening.",
+  "native": "Codex and Claude Code have the same tool set within each pair. Both have a list_files and a check tool requiring the test filename. The check runs only the three public cases via the restricted gradeCode worker. Codex has read_file plus native apply_patch. Import the bundled gpt-5.5 schema under the actual local Qwen name with tool search off. Only the local Qwen model runs. Expose a complete-file JSON function and deterministically translate its arguments to a single whole-file patch against the current source. Verify native file approval and pass every generated edit through the built-in editor. Claude Code uses native Read, Edit and Write. No general shell. Match each verified note to the saved change. Carry the fixed test hint as lower-priority user text after the matching result for local model compatibility.",
+  "matching": "Use the same client versions, initial instructions, frozen tool and reasoning hashes, local Qwen digest, Ollama, temperature zero, context and limits. Pin native environment days in both setups. Verify full native editor, failure, pass, hint and unchanged first packet on a separate scripted development control first. Schedule code IDs in ascending order in round one and descending in round two. Codex original then nearby, Claude nearby then original. Reverse agent order and within-agent setup order on repeat two. Start a cold server with one cache slot per eight-attempt block. No warmup. Keep cache warm within the block. Independent tasks within a cache block can affect later hits. Do not mix trials with other studies.",
+  "score": "One session is one attempt. Accept only a completed session with nonempty final text, an edited single exported solve function passing all eleven visible and hidden executable cases including input preservation, and an actual passing public check after the final edit delivered to the very next metered model turn. Working code without that verification fails delivery. Retain all internal corrections within the attempt. First and eventual success counts are identical. At most eight provider calls per attempt, 1024 output tokens per call. Meter every call before delivery, including invalid output, limits, client failures and fallback. No raw model answers or logs in published evidence.",
+  "accounting": "Each local install, approval, project tool and hint costs zero provider calls or tool fees. Setup allocated once over 200 uses. All usage is disjoint. Estimate USD per million tokens with fresh input 1, output 4, cache reads 0.1 and cache writes 1.25. Separately price reads at 1. Sum all spend including failed attempts and any extra fees, divide by successes. No bill, electricity, human work, grading or hardware cost. Do not count mock protocol usage.",
+  "decision": "For each agent separately, require at least 30% savings in each round and pooled under both read prices, without lower first-pass accuracy at any of those points. Apply the same rule to 50%. Flag price or round disagreement, accuracy regressions or undefined comparisons as inconclusive. Report all language slices descriptively. Failed and inconclusive comparisons retain the original behavior. No application to other workloads or agents.",
+  "interruption": "Reject duplicate or conflicting tool calls and invalid edits. No second inference for a replayed turn. Keep charges from every start. No success on client exit, call or output limit, missing usage or invalid reply. Missing usage invalidates costs for affected totals and restarts the local server for only remaining tasks. Stop on protocol inconsistency. Never overwrite or retry a started trial. Only resume after fully matched blocks. Zero successes mean undefined cost per success.",
+  "sources": {
+    "repairs.json": "ad4710477715dd695c4299de797b002ed4c8b28dea0e67fdb52d90cbd6d861d4",
+    "grade.mjs": "22d14430abfa9834ddfd3e48405f2e3c0b8fb7ecd3a2369ea79659e1a63aea7f",
+    "client.mjs": "df94175926806c1e830072c0f4c11f3dab71b737161e4a5596402d5087d5074e",
+    "tools.mjs": "b213a490ace66f1b02b9b6408d1775e3c7345a525b43d323cc863a068c8a17f0",
+    "score.mjs": "57ab2b71c1056d3679ee6686226a563348fdf3d81075deda11b73dbf37fc13c8",
+    "codec.mjs": "f759c1e6370bc8175a5646ad3f21c8468a7c2cf13fdbceb6e2379414cd0ac20d",
+    "frames.mjs": "4a3f78be8e36509ed734043c59058f95e18a10bbeb79b531d7c55c22ee6da7aa",
+    "attempt.mjs": "03af0172267657246285c9d65b9b54e5c759081fa7910bcd19b87a7bb77a8ec0",
+    "probe.mjs": "a63e19188f40e034fa84de61f95137bca4b36625cb771dde790ab8e2f3e38f1c",
+    "run.mjs": "cc9a02ac0578bb5305eef7cc352d3f79f66129ca1f72c395af36cc70c95923cb",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../cue/list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../metering/wait.mjs": "129f9f7130f7dd2c35480f651c295a51e643dd03b4a02161599daa51f3b1d167",
+    "../finish/transport.mjs": "14a76e9c5753e038ebd9040c102df51cb78884cea20815a7d501e2bb068bf7f9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/sibling-hint.mjs": "e1d64d47112ee46aa4d59b22e0278e1b9a79056b533e129ab9728baf85ab69cb",
+    "../../../ape-start.mjs": "a73d842488ab4929f5abb03eb7618afde9f0e4b766468e26da20c29f3af48d79",
+    "../../../on-demand-setup.mjs": "b57804d6bf7d22799691db3cadee054655124ac28afab6fe7f44c73ee8e1b62f"
+  }
+}

@@ -26,7 +26,17 @@ function savedPath(event) {
         lines.slice(2, -1).every(s => !s.startsWith('*** ')) &&
         lines.slice(2, -1).some(s => /^[+-]/.test(s))) return match[2];
   }
-  if (!single(result) || result.userModified !== false || result.filePath !== input.file_path) return;
+  if (!single(result) || result.userModified !== false) return;
+  // With a relative Claude edit, the client can expand the input path
+  // but retain the relative spelling in the result. Accept only the
+  // exact same file under the event's root. Check containment below.
+  if (result.filePath !== input.file_path) {
+    const path = result.filePath;
+    if (!valid(path) || !valid(input.file_path) || !valid(event.cwd) ||
+        !isAbsolute(event.cwd) || !isAbsolute(input.file_path) || isAbsolute(path) ||
+        /^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(path) ||
+        resolve(event.cwd, path) !== input.file_path) return;
+  }
   if (event.tool_name === 'Write' && ['create', 'update'].includes(result.type) &&
       typeof input.content === 'string' && input.content.trim() && input.content === result.content &&
       input.content !== result.originalFile) return input.file_path;

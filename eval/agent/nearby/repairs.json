@@ -1,0 +1,218 @@
+[
+  {
+    "id": "near-code-01",
+    "workload": "code",
+    "language": "en",
+    "request": "Our product export breaks on quotes and line breaks. Fix csv.js to format a single text field. Wrap it in double quotes only when it contains a comma, a double quote, a carriage return or a line feed. Double every quote inside the field. Run the relevant tests.",
+    "file": "csv.js",
+    "files": {
+      "csv.js": "export function solve({ text }) {\n  if (!text.includes(',')) return text;\n  return '\"' + text.replace('\"', '\"\"') + '\"';\n}\n",
+      "csv.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './csv.js';\n\nconst cases = [\n  [{\"text\":\"plain\"},\"plain\"],\n  [{\"text\":\"soap, mint\"},\"\\\"soap, mint\\\"\"],\n  [{\"text\":\"a\\\"b\\\"c\"},\"\\\"a\\\"\\\"b\\\"\\\"c\\\"\"],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"text":"plain"},"expected":"plain","preserveInput":true},
+      {"input":{"text":"soap, mint"},"expected":"\"soap, mint\"","preserveInput":true},
+      {"input":{"text":"a\"b\"c"},"expected":"\"a\"\"b\"\"c\"","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"text":""},"expected":"","preserveInput":true},
+      {"input":{"text":" "},"expected":" ","preserveInput":true},
+      {"input":{"text":"tea\nhot"},"expected":"\"tea\nhot\"","preserveInput":true},
+      {"input":{"text":"a\rb"},"expected":"\"a\rb\"","preserveInput":true},
+      {"input":{"text":"A,\"B\",C"},"expected":"\"A,\"\"B\"\",C\"","preserveInput":true},
+      {"input":{"text":"\"coffee\""},"expected":"\"\"\"coffee\"\"\"","preserveInput":true},
+      {"input":{"text":"a\tb;c"},"expected":"a\tb;c","preserveInput":true},
+      {"input":{"text":"苺\r\n抹茶"},"expected":"\"苺\r\n抹茶\"","preserveInput":true}
+    ],
+    "reference": "export function solve({ text }) {\n  if (!/[,\"\\r\\n]/.test(text)) return text;\n  return '\"' + text.replaceAll('\"', '\"\"') + '\"';\n}\n"
+  },
+  {
+    "id": "near-code-02",
+    "workload": "code",
+    "language": "es",
+    "request": "Las taquillas de la estación cobran de menos cuando el cliente se pasa unos minutos. Corrige taquilla.js. Los primeros 20 minutos son gratis y cada cuarto de hora iniciado después cuesta 35 céntimos. El máximo es de 250 céntimos por alquiler. Devuelve el importe en céntimos y ejecuta las pruebas correspondientes.",
+    "file": "taquilla.js",
+    "files": {
+      "taquilla.js": "export function solve({ minutos }) {\n  const extra = Math.max(0, minutos - 20);\n  const tramos = Math.floor(extra / 15);\n  return Math.min(250, tramos * 35);\n}\n",
+      "taquilla.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './taquilla.js';\n\nconst cases = [\n  [{\"minutos\":20},0],\n  [{\"minutos\":21},35],\n  [{\"minutos\":50},70],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"minutos":20},"expected":0,"preserveInput":true},
+      {"input":{"minutos":21},"expected":35,"preserveInput":true},
+      {"input":{"minutos":50},"expected":70,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"minutos":0},"expected":0,"preserveInput":true},
+      {"input":{"minutos":7},"expected":0,"preserveInput":true},
+      {"input":{"minutos":35},"expected":35,"preserveInput":true},
+      {"input":{"minutos":36},"expected":70,"preserveInput":true},
+      {"input":{"minutos":64},"expected":105,"preserveInput":true},
+      {"input":{"minutos":125},"expected":245,"preserveInput":true},
+      {"input":{"minutos":126},"expected":250,"preserveInput":true},
+      {"input":{"minutos":600},"expected":250,"preserveInput":true}
+    ],
+    "reference": "export function solve({ minutos }) {\n  const extra = Math.max(0, minutos - 20);\n  const tramos = Math.ceil(extra / 15);\n  return Math.min(250, tramos * 35);\n}\n"
+  },
+  {
+    "id": "near-code-03",
+    "workload": "code",
+    "language": "fr",
+    "request": "Les demandes urgentes passent parfois en dernier. Corrige urgences.js pour renvoyer les identifiants par priorité numérique décroissante. À priorité égale, garde l’ordre d’arrivée. Ne modifie pas la liste reçue. Lance les tests concernés.",
+    "file": "urgences.js",
+    "files": {
+      "urgences.js": "export function solve({ demandes }) {\n  const ordre = demandes.sort((a, b) => a.priorite - b.priorite);\n  return ordre.map(d => d.id);\n}\n",
+      "urgences.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './urgences.js';\n\nconst cases = [\n  [{\"demandes\":[{\"id\":\"A\",\"priorite\":1},{\"id\":\"B\",\"priorite\":3}]},[\"B\",\"A\"]],\n  [{\"demandes\":[{\"id\":\"C\",\"priorite\":2},{\"id\":\"A\",\"priorite\":2}]},[\"C\",\"A\"]],\n  [{\"demandes\":[]},[]],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"demandes":[{"id":"A","priorite":1},{"id":"B","priorite":3}]},"expected":["B","A"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"C","priorite":2},{"id":"A","priorite":2}]},"expected":["C","A"],"preserveInput":true},
+      {"input":{"demandes":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"demandes":[{"id":"B","priorite":0}]},"expected":["B"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"1","priorite":2},{"id":"2","priorite":10}]},"expected":["2","1"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"D","priorite":1},{"id":"E","priorite":2},{"id":"A","priorite":1}]},"expected":["E","D","A"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"1","priorite":9},{"id":"2","priorite":6},{"id":"3","priorite":1}]},"expected":["1","2","3"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"É","priorite":0},{"id":"N","priorite":12},{"id":"O","priorite":0}]},"expected":["N","É","O"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"X","priorite":8},{"id":"Y","priorite":1},{"id":"Z","priorite":7},{"id":"W","priorite":8}]},"expected":["X","W","Z","Y"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"G","priorite":3},{"id":"B","priorite":3},{"id":"A","priorite":3}]},"expected":["G","B","A"],"preserveInput":true},
+      {"input":{"demandes":[{"id":"B","priorite":10},{"id":"A","priorite":100},{"id":"Z","priorite":5}]},"expected":["A","B","Z"],"preserveInput":true}
+    ],
+    "reference": "export function solve({ demandes }) {\n  const ordre = [...demandes].sort((a, b) => b.priorite - a.priorite);\n  return ordre.map(d => d.id);\n}\n"
+  },
+  {
+    "id": "near-code-04",
+    "workload": "code",
+    "language": "ja",
+    "request": "記事のプレビューで絵文字が途中で切れます。snippet.js を直し、関連するテストを実行してください。文字数は Unicode のコードポイント単位で数え、上限を超える場合だけ末尾を「…」にして、その記号も含めて上限に収めてください。上限が 0 なら空文字列を返してください。",
+    "file": "snippet.js",
+    "files": {
+      "snippet.js": "export function solve({ text, limit }) {\n  if (limit === 0) return '';\n  if (text.length <= limit) return text;\n  return text.slice(0, limit - 1) + '…';\n}\n",
+      "snippet.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './snippet.js';\n\nconst cases = [\n  [{\"text\":\"東京駅\",\"limit\":3},\"東京駅\"],\n  [{\"text\":\"🍀春夏秋\",\"limit\":2},\"🍀…\"],\n  [{\"text\":\"spring\",\"limit\":0},\"\"],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"text":"東京駅","limit":3},"expected":"東京駅","preserveInput":true},
+      {"input":{"text":"🍀春夏秋","limit":2},"expected":"🍀…","preserveInput":true},
+      {"input":{"text":"spring","limit":0},"expected":"","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"text":"","limit":4},"expected":"","preserveInput":true},
+      {"input":{"text":"雪山","limit":1},"expected":"…","preserveInput":true},
+      {"input":{"text":"𠮷野","limit":2},"expected":"𠮷野","preserveInput":true},
+      {"input":{"text":"🌱🌸🌻","limit":1},"expected":"…","preserveInput":true},
+      {"input":{"text":"a🍵bc","limit":3},"expected":"a🍵…","preserveInput":true},
+      {"input":{"text":"éton","limit":2},"expected":"e…","preserveInput":true},
+      {"input":{"text":"長い記事。","limit":4},"expected":"長い記…","preserveInput":true},
+      {"input":{"text":"😀","limit":1},"expected":"😀","preserveInput":true}
+    ],
+    "reference": "export function solve({ text, limit }) {\n  if (limit === 0) return '';\n  const chars = Array.from(text);\n  if (chars.length <= limit) return text;\n  return chars.slice(0, limit - 1).join('') + '…';\n}\n"
+  },
+  {
+    "id": "near-code-05",
+    "workload": "code",
+    "language": "en",
+    "request": "The notification queue drops valid messages when one event goes to several channels. Fix notices.js so only repeated pairs of event ID and channel are removed. Keep the first notice for each pair, in order, without modifying the input. IDs and channel names are case-sensitive strings and can contain punctuation. Run the relevant tests.",
+    "file": "notices.js",
+    "files": {
+      "notices.js": "export function solve({ notices }) {\n  const seen = new Set();\n  return notices.filter(item => {\n    const key = item.id;\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}\n",
+      "notices.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './notices.js';\n\nconst cases = [\n  [{\"notices\":[{\"id\":\"1\",\"channel\":\"sms\"},{\"id\":\"1\",\"channel\":\"email\"}]},[{\"id\":\"1\",\"channel\":\"sms\"},{\"id\":\"1\",\"channel\":\"email\"}]],\n  [{\"notices\":[{\"id\":\"2\",\"channel\":\"sms\",\"body\":\"old\"},{\"id\":\"2\",\"channel\":\"sms\",\"body\":\"new\"}]},[{\"id\":\"2\",\"channel\":\"sms\",\"body\":\"old\"}]],\n  [{\"notices\":[]},[]],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"notices":[{"id":"1","channel":"sms"},{"id":"1","channel":"email"}]},"expected":[{"id":"1","channel":"sms"},{"id":"1","channel":"email"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"2","channel":"sms","body":"old"},{"id":"2","channel":"sms","body":"new"}]},"expected":[{"id":"2","channel":"sms","body":"old"}],"preserveInput":true},
+      {"input":{"notices":[]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"notices":[{"id":"a","channel":"web"}]},"expected":[{"id":"a","channel":"web"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"A","channel":"chat"},{"id":"a","channel":"chat"}]},"expected":[{"id":"A","channel":"chat"},{"id":"a","channel":"chat"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"x","channel":"Mail"},{"id":"x","channel":"mail"}]},"expected":[{"id":"x","channel":"Mail"},{"id":"x","channel":"mail"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"a:b","channel":"c"},{"id":"a","channel":"b:c"}]},"expected":[{"id":"a:b","channel":"c"},{"id":"a","channel":"b:c"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"x|y","channel":"z"},{"id":"x","channel":"y|z"}]},"expected":[{"id":"x|y","channel":"z"},{"id":"x","channel":"y|z"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"1","channel":"a"},{"id":"2","channel":"b"},{"id":"1","channel":"a"},{"id":"1","channel":"b"}]},"expected":[{"id":"1","channel":"a"},{"id":"2","channel":"b"},{"id":"1","channel":"b"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"3","channel":"a"},{"id":"3","channel":"a"},{"id":"3","channel":"a"}]},"expected":[{"id":"3","channel":"a"}],"preserveInput":true},
+      {"input":{"notices":[{"id":"a","channel":"bc"},{"id":"ab","channel":"c"},{"id":"a","channel":"bc"}]},"expected":[{"id":"a","channel":"bc"},{"id":"ab","channel":"c"}],"preserveInput":true}
+    ],
+    "reference": "export function solve({ notices }) {\n  const seen = new Set();\n  return notices.filter(item => {\n    const key = JSON.stringify([item.id, item.channel]);\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}\n"
+  },
+  {
+    "id": "near-code-06",
+    "workload": "code",
+    "language": "es",
+    "request": "Al guardar un recordatorio para el momento de la cita, la aplicación lo adelanta. Corrige avisos.js para usar los minutos que eligió el usuario, incluido el cero. Si faltan o son null, usa los del equipo. Si esos también faltan o son null, usa 15. Ejecuta las pruebas pertinentes.",
+    "file": "avisos.js",
+    "files": {
+      "avisos.js": "export function solve({ usuario, equipo }) {\n  return usuario || equipo || 15;\n}\n",
+      "avisos.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './avisos.js';\n\nconst cases = [\n  [{\"usuario\":0,\"equipo\":10},0],\n  [{\"usuario\":null,\"equipo\":5},5],\n  [{},15],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"usuario":0,"equipo":10},"expected":0,"preserveInput":true},
+      {"input":{"usuario":null,"equipo":5},"expected":5,"preserveInput":true},
+      {"input":{},"expected":15,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"usuario":20,"equipo":0},"expected":20,"preserveInput":true},
+      {"input":{"usuario":0},"expected":0,"preserveInput":true},
+      {"input":{"equipo":0},"expected":0,"preserveInput":true},
+      {"input":{"usuario":null,"equipo":0},"expected":0,"preserveInput":true},
+      {"input":{"usuario":null,"equipo":null},"expected":15,"preserveInput":true},
+      {"input":{"equipo":25},"expected":25,"preserveInput":true},
+      {"input":{"usuario":1,"equipo":8},"expected":1,"preserveInput":true},
+      {"input":{"usuario":0,"equipo":null},"expected":0,"preserveInput":true}
+    ],
+    "reference": "export function solve({ usuario, equipo }) {\n  return usuario ?? equipo ?? 15;\n}\n"
+  },
+  {
+    "id": "near-code-07",
+    "workload": "code",
+    "language": "fr",
+    "request": "Dans le catalogue, le filtre « art » retient aussi « artisanat ». Corrige rayons.js pour garder le rayon demandé et ses sous-rayons à tous les niveaux. Le séparateur est « / ». Respecte les majuscules et l’ordre des chemins, sans modifier la liste d’origine. Exécute les tests correspondants.",
+    "file": "rayons.js",
+    "files": {
+      "rayons.js": "export function solve({ rayon, chemins }) {\n  return chemins.filter(chemin => chemin.startsWith(rayon));\n}\n",
+      "rayons.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './rayons.js';\n\nconst cases = [\n  [{\"rayon\":\"art\",\"chemins\":[\"art\",\"artisanat\",\"art/dessin\"]},[\"art\",\"art/dessin\"]],\n  [{\"rayon\":\"livres\",\"chemins\":[\"livres/arts/photo\",\"Livres\"]},[\"livres/arts/photo\"]],\n  [{\"rayon\":\"thé\",\"chemins\":[\"café\",\"jus\"]},[]],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"rayon":"art","chemins":["art","artisanat","art/dessin"]},"expected":["art","art/dessin"],"preserveInput":true},
+      {"input":{"rayon":"livres","chemins":["livres/arts/photo","Livres"]},"expected":["livres/arts/photo"],"preserveInput":true},
+      {"input":{"rayon":"thé","chemins":["café","jus"]},"expected":[],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"rayon":"sport","chemins":[]},"expected":[],"preserveInput":true},
+      {"input":{"rayon":"enfants/jeux","chemins":["enfants/jeux/cartes","enfants/jeux vidéo","enfants/jeux"]},"expected":["enfants/jeux/cartes","enfants/jeux"],"preserveInput":true},
+      {"input":{"rayon":"son","chemins":["maison/son","son","sonos","SON"]},"expected":["son"],"preserveInput":true},
+      {"input":{"rayon":"a.b","chemins":["acb/x","a.b/x","a.bis"]},"expected":["a.b/x"],"preserveInput":true},
+      {"input":{"rayon":"été","chemins":["été/bleu","Été","été","été/bleu"]},"expected":["été/bleu","été","été/bleu"],"preserveInput":true},
+      {"input":{"rayon":"10","chemins":["100","10/1","10/20","1/10"]},"expected":["10/1","10/20"],"preserveInput":true},
+      {"input":{"rayon":"déco","chemins":["déco"]},"expected":["déco"],"preserveInput":true},
+      {"input":{"rayon":"r","chemins":["r/z","r/a/b/c","rr","r/t"]},"expected":["r/z","r/a/b/c","r/t"],"preserveInput":true}
+    ],
+    "reference": "export function solve({ rayon, chemins }) {\n  return chemins.filter(chemin => chemin === rayon || chemin.startsWith(rayon + '/'));\n}\n"
+  },
+  {
+    "id": "near-code-08",
+    "workload": "code",
+    "language": "ja",
+    "request": "連席が空いているのに予約できないことがあります。seats.js を修正して、関連するテストを実行してください。座席は「.」が空席、「X」が予約済みです。希望人数分の空席が連続する最初の位置を 0 始まりで返し、見つからなければ -1 を返してください。希望人数は 1 以上です。",
+    "file": "seats.js",
+    "files": {
+      "seats.js": "export function solve({ row, size }) {\n  let free = 0;\n  for (let i = 0; i < row.length; i++) {\n    free = row[i] === '.' ? free + 1 : 0;\n    if (free > size) return i - size + 1;\n  }\n  return -1;\n}\n",
+      "seats.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './seats.js';\n\nconst cases = [\n  [{\"row\":\"X..X\",\"size\":2},1],\n  [{\"row\":\".X.X\",\"size\":2},-1],\n  [{\"row\":\"...X..\",\"size\":2},0],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {"input":{"row":"X..X","size":2},"expected":1,"preserveInput":true},
+      {"input":{"row":".X.X","size":2},"expected":-1,"preserveInput":true},
+      {"input":{"row":"...X..","size":2},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"row":"","size":1},"expected":-1,"preserveInput":true},
+      {"input":{"row":".","size":1},"expected":0,"preserveInput":true},
+      {"input":{"row":"XXXX","size":1},"expected":-1,"preserveInput":true},
+      {"input":{"row":"...X....","size":4},"expected":4,"preserveInput":true},
+      {"input":{"row":"..","size":3},"expected":-1,"preserveInput":true},
+      {"input":{"row":"XX..X..","size":2},"expected":2,"preserveInput":true},
+      {"input":{"row":"XX.","size":1},"expected":2,"preserveInput":true},
+      {"input":{"row":"...","size":3},"expected":0,"preserveInput":true}
+    ],
+    "reference": "export function solve({ row, size }) {\n  let free = 0;\n  for (let i = 0; i < row.length; i++) {\n    free = row[i] === '.' ? free + 1 : 0;\n    if (free === size) return i - size + 1;\n  }\n  return -1;\n}\n"
+  }
+]

@@ -85,6 +85,30 @@ test('ambiguous, missing, empty, linked, unrelated and stale evidence stays sile
   assert.equal(observe(event('linked/app.js')), null);
 });
 
+test('Claude may expand the input while keeping the relative result on Edit or Write', t => {
+  const { cwd, put, event, observe } = project(t);
+  mkdirSync(join(cwd, 'src'));
+  put('src/unit.ts');
+  put('src/unit.test.ts');
+  for (const tool of ['Edit', 'Write']) {
+    const e = event('src/unit.ts');
+    if (tool === 'Write') {
+      e.tool_name = tool;
+      e.tool_input = { file_path: e.tool_input.file_path, content: 'new' };
+      e.tool_response = { type: 'update', userModified: false, content: 'new', originalFile: 'old' };
+    }
+    for (const exact of ['src/unit.ts', './src/unit.ts']) {
+      e.tool_response.filePath = exact;
+      assert.ok(observe(e)?.includes('.test.ts'));
+    }
+    for (const bad of ['src/other.ts', 'unit.ts', '../src/unit.ts', 'src/../src/unit.ts',
+      '/src/unit.ts', 'src/unit.ts\n', '', null, {}]) {
+      e.tool_response.filePath = bad;
+      assert.equal(observe(e), null);
+    }
+  }
+});
+
 test('only one successful, matching local patch or Write is eligible', t => {
   const { observe, put, event } = project(t);
   put('ledger.ts');
