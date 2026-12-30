@@ -1,0 +1,146 @@
+[
+  {
+    "language": "en",
+    "instruction": "Fix the booking picker. The open array has unsorted start times in whole minutes. Return the earliest time at or after requested, or null if none qualifies. Leave the input untouched. Send only the corrected JavaScript function solve(input) as plain text without Markdown or explanation.",
+    "data": "function solve(input) { return input.open.find(t => t > input.requested) || null; }",
+    "tests": [
+      {"input":{"open":[],"requested":100},"expected":null,"preserveInput":true},
+      {"input":{"open":[120],"requested":120},"expected":120,"preserveInput":true},
+      {"input":{"open":[59],"requested":60},"expected":null,"preserveInput":true},
+      {"input":{"open":[5],"requested":2},"expected":5,"preserveInput":true},
+      {"input":{"open":[400,210,350],"requested":200},"expected":210,"preserveInput":true},
+      {"input":{"open":[0,1],"requested":0},"expected":0,"preserveInput":true},
+      {"input":{"open":[60,60,61],"requested":60},"expected":60,"preserveInput":true},
+      {"input":{"open":[1,20,10,18],"requested":12},"expected":18,"preserveInput":true},
+      {"input":{"open":[90,30,20],"requested":100},"expected":null,"preserveInput":true},
+      {"input":{"open":[1439,0,1],"requested":1438},"expected":1439,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { let best = null; for (const t of input.open) if (t >= input.requested && (best === null || t < best)) best = t; return best; }"
+  },
+  {
+    "language": "es",
+    "instruction": "Arregla el cálculo de cajas para los pedidos. Resta las unidades de reserva del total y calcula cuántas cajas se necesitan para el resto. El campo capacidad indica cuántas unidades caben en una caja. Los tres valores son enteros y capacidad siempre es positiva. Una caja a medias también cuenta. Si no queda nada o la reserva supera el total, devuelve 0. No modifiques la entrada. Devuélveme solo la función JavaScript corregida function solve(input), sin Markdown ni explicación.",
+    "data": "function solve(input) { return Math.floor((input.total - input.reserva) / input.capacidad); }",
+    "tests": [
+      {"input":{"total":0,"reserva":0,"capacidad":8},"expected":0,"preserveInput":true},
+      {"input":{"total":1,"reserva":0,"capacidad":8},"expected":1,"preserveInput":true},
+      {"input":{"total":7,"reserva":7,"capacidad":3},"expected":0,"preserveInput":true},
+      {"input":{"total":10,"reserva":2,"capacidad":4},"expected":2,"preserveInput":true},
+      {"input":{"total":12,"reserva":3,"capacidad":4},"expected":3,"preserveInput":true},
+      {"input":{"total":5,"reserva":8,"capacidad":2},"expected":0,"preserveInput":true},
+      {"input":{"total":9,"reserva":2,"capacidad":1},"expected":7,"preserveInput":true},
+      {"input":{"total":99,"reserva":98,"capacidad":70},"expected":1,"preserveInput":true},
+      {"input":{"total":56,"reserva":0,"capacidad":7},"expected":8,"preserveInput":true},
+      {"input":{"total":61,"reserva":4,"capacidad":7},"expected":9,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { return Math.ceil(Math.max(0, input.total - input.reserva) / input.capacidad); }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Corrige le choix du prochain ticket dans le tableau. Parmi les tickets dont le champ ouvert vaut true, renvoie l’id du ticket de priorité numérique la plus élevée (champ priorite). En cas d’égalité, garde le premier. Renvoie null si aucun ticket n’est ouvert. Ne modifie pas les données. Réponds uniquement avec la fonction JavaScript corrigée function solve(input) en texte brut, sans explication ni Markdown.",
+    "data": "function solve(input) { return input.sort((a,b) => b.priorite - a.priorite).find(t => t.ouvert)?.id || null; }",
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[{"id":9,"ouvert":false,"priorite":3}],"expected":null,"preserveInput":true},
+      {"input":[{"id":8,"ouvert":true,"priorite":1}],"expected":8,"preserveInput":true},
+      {"input":[{"id":0,"ouvert":true,"priorite":8}],"expected":0,"preserveInput":true},
+      {"input":[{"id":1,"ouvert":true,"priorite":1},{"id":2,"ouvert":true,"priorite":2}],"expected":2,"preserveInput":true},
+      {"input":[{"id":5,"ouvert":true,"priorite":1},{"id":1,"ouvert":true,"priorite":1}],"expected":5,"preserveInput":true},
+      {"input":[{"id":7,"ouvert":false,"priorite":9},{"id":3,"ouvert":true,"priorite":2}],"expected":3,"preserveInput":true},
+      {"input":[{"id":6,"ouvert":true,"priorite":0},{"id":1,"ouvert":false,"priorite":1}],"expected":6,"preserveInput":true},
+      {"input":[{"id":8,"ouvert":true,"priorite":-3},{"id":1,"ouvert":true,"priorite":-2}],"expected":1,"preserveInput":true},
+      {"input":[{"id":5,"ouvert":true,"priorite":2},{"id":0,"ouvert":true,"priorite":3},{"id":4,"ouvert":true,"priorite":3}],"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { let best = null; for (const t of input) if (t.ouvert && (!best || t.priorite > best.priorite)) best = t; return best?.id ?? null; }"
+  },
+  {
+    "language": "ja",
+    "instruction": "駅名の文字列を並べた経路から、同じ駅名が連続する部分だけを1つにまとめるよう直してください。別の駅を挟んで再び現れた駅は残し、文字列は完全一致で比較してください。入力配列は変更せず、元の順序で新しい配列を返してください。回答は修正済みの JavaScript 関数 function solve(input) のみとし、説明や Markdown は付けないでください。",
+    "data": "function solve(input) { return [...new Set(input)]; }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["大宮"],"expected":["大宮"],"preserveInput":true},
+      {"input":["東京","東京"],"expected":["東京"],"preserveInput":true},
+      {"input":["東","北","東"],"expected":["東","北","東"],"preserveInput":true},
+      {"input":["青","青","赤","赤","青","青"],"expected":["青","赤","青"],"preserveInput":true},
+      {"input":["a","A","A","a"],"expected":["a","A","a"],"preserveInput":true},
+      {"input":["西","西","西","西"],"expected":["西"],"preserveInput":true},
+      {"input":["新宿","中野","高円寺"],"expected":["新宿","中野","高円寺"],"preserveInput":true},
+      {"input":["駅","駅 ","駅 ","駅"],"expected":["駅","駅 ","駅"],"preserveInput":true},
+      {"input":["北","南","北","南","南","東"],"expected":["北","南","北","南","東"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { return input.filter((station, i) => i === 0 || station !== input[i - 1]); }"
+  },
+  {
+    "language": "en",
+    "instruction": "Our activity tracker adds up qualifying days instead of measuring a streak. Return the longest run of consecutive entries in daily that meet or exceed goal. A null entry breaks the streak. Return 0 if there is no run. Keep the input unchanged. Reply with just the fixed JavaScript function solve(input), no explanation or Markdown.",
+    "data": "function solve(input) { return input.daily.filter(n => n >= input.goal).length; }",
+    "tests": [
+      {"input":{"daily":[],"goal":4},"expected":0,"preserveInput":true},
+      {"input":{"daily":[3,3],"goal":4},"expected":0,"preserveInput":true},
+      {"input":{"daily":[2],"goal":2},"expected":1,"preserveInput":true},
+      {"input":{"daily":[1,2,3,2],"goal":2},"expected":3,"preserveInput":true},
+      {"input":{"daily":[5,2,8,10],"goal":5},"expected":2,"preserveInput":true},
+      {"input":{"daily":[5,5,5,null,5],"goal":4},"expected":3,"preserveInput":true},
+      {"input":{"daily":[0,null,0,0],"goal":0},"expected":2,"preserveInput":true},
+      {"input":{"daily":[null,null],"goal":0},"expected":0,"preserveInput":true},
+      {"input":{"daily":[7,8,2,7,8,2],"goal":7},"expected":2,"preserveInput":true},
+      {"input":{"daily":[null,5,4,null,6,5,4,3],"goal":4},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { let run = 0, best = 0; for (const n of input.daily) { run = n !== null && n >= input.goal ? run + 1 : 0; best = Math.max(best, run); } return best; }"
+  },
+  {
+    "language": "es",
+    "instruction": "Corrige la detección de extensiones. La entrada es un nombre de archivo sin ruta. Devuelve en minúsculas lo que sigue al último punto, sin incluir el punto. Si no hay punto, si el último punto es el primer carácter o si está al final, devuelve la cadena vacía. Conserva la entrada intacta. Escribe únicamente el código de la función JavaScript corregida function solve(input) en texto plano, sin explicaciones ni Markdown.",
+    "data": "function solve(input) { return input.split(\".\")[1] || \"\"; }",
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"README","expected":"","preserveInput":true},
+      {"input":"carta.PDF","expected":"pdf","preserveInput":true},
+      {"input":"informe.final.DOCX","expected":"docx","preserveInput":true},
+      {"input":".oculto","expected":"","preserveInput":true},
+      {"input":".config.JSON","expected":"json","preserveInput":true},
+      {"input":"foto.","expected":"","preserveInput":true},
+      {"input":"a..Mp3","expected":"mp3","preserveInput":true},
+      {"input":"reunión.2024.","expected":"","preserveInput":true},
+      {"input":"índice.001","expected":"001","preserveInput":true}
+    ],
+    "reference": "function solve(input) { const p = input.lastIndexOf(\".\"); return p > 0 ? input.slice(p + 1).toLowerCase() : \"\"; }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Répare la pagination du catalogue. Le tableau articles est déjà dans le bon ordre. La première page est la page 1 et taille indique le nombre maximal d’articles par page. Les champs page et taille sont entiers. Renvoie les articles de la page demandée, même si elle est incomplète, ou un tableau vide si la page est hors limites ou si taille est inférieure à 1. Laisse l’entrée intacte. Donne la seule fonction JavaScript corrigée function solve(input), sans explication ni Markdown.",
+    "data": "function solve(input) { const start = input.page * input.taille; return input.articles.slice(start, start + input.taille); }",
+    "tests": [
+      {"input":{"articles":[],"page":1,"taille":5},"expected":[],"preserveInput":true},
+      {"input":{"articles":["A","B","C"],"page":1,"taille":2},"expected":["A","B"],"preserveInput":true},
+      {"input":{"articles":["A","B","C"],"page":2,"taille":2},"expected":["C"],"preserveInput":true},
+      {"input":{"articles":[9,3,1,8],"page":2,"taille":2},"expected":[1,8],"preserveInput":true},
+      {"input":{"articles":["A"],"page":2,"taille":1},"expected":[],"preserveInput":true},
+      {"input":{"articles":[0,1,2],"page":0,"taille":2},"expected":[],"preserveInput":true},
+      {"input":{"articles":[1,2,3,4,5],"page":-1,"taille":1},"expected":[],"preserveInput":true},
+      {"input":{"articles":[1,2],"page":1,"taille":0},"expected":[],"preserveInput":true},
+      {"input":{"articles":[7,8,9],"page":1,"taille":-1},"expected":[],"preserveInput":true},
+      {"input":{"articles":["A","A","B"],"page":1,"taille":5},"expected":["A","A","B"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const { page, taille, articles } = input; if (page < 1 || taille < 1) return []; return articles.slice((page - 1) * taille, page * taille); }"
+  },
+  {
+    "language": "ja",
+    "instruction": "会議室の利用時間が日付をまたぐと負になるので修正してください。start と end は24時間表記の時刻文字列（HH:MM）です。開始から終了までの分数を返し、終了が開始より早ければ翌日とみなしてください。同じ時刻なら0分です。入力は変更しないでください。説明と Markdown は省き、修正した JavaScript 関数 function solve(input) だけを返してください。",
+    "data": "function solve(input) { const minutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); return minutes(input.end) - minutes(input.start); }",
+    "tests": [
+      {"input":{"start":"00:00","end":"00:00"},"expected":0,"preserveInput":true},
+      {"input":{"start":"09:30","end":"09:30"},"expected":0,"preserveInput":true},
+      {"input":{"start":"00:00","end":"00:01"},"expected":1,"preserveInput":true},
+      {"input":{"start":"09:45","end":"10:15"},"expected":30,"preserveInput":true},
+      {"input":{"start":"10:00","end":"18:00"},"expected":480,"preserveInput":true},
+      {"input":{"start":"23:59","end":"00:00"},"expected":1,"preserveInput":true},
+      {"input":{"start":"22:30","end":"02:00"},"expected":210,"preserveInput":true},
+      {"input":{"start":"14:30","end":"14:29"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"00:00","end":"23:59"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"12:15","end":"00:45"},"expected":750,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const minutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); return (minutes(input.end) - minutes(input.start) + 1440) % 1440; }"
+  }
+]

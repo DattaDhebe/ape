@@ -1,0 +1,74 @@
+[
+  {
+    "language": "en",
+    "instruction": "Fix the attached JavaScript function for our sensor dashboard. Average the numbers in the input array, including zeros. Ignore null readings. Return null if there are no numbers. Leave the input unchanged. Reply with only the raw function solve(input), without code fences or an explanation.",
+    "data": "function solve(input) { const values = input.filter(Boolean); return values.reduce((sum, n) => sum + n, 0) / values.length; }",
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[null],"expected":null,"preserveInput":true},
+      {"input":[0],"expected":0,"preserveInput":true},
+      {"input":[0,6],"expected":3,"preserveInput":true},
+      {"input":[null,0,null],"expected":0,"preserveInput":true},
+      {"input":[4,null,7],"expected":5.5,"preserveInput":true},
+      {"input":[-9,-3,null],"expected":-6,"preserveInput":true},
+      {"input":[-5,5],"expected":0,"preserveInput":true},
+      {"input":[null,2,0,-8,null],"expected":-2,"preserveInput":true},
+      {"input":[2,2,2,8],"expected":3.5,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const values = input.filter(n => n !== null); return values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : null; }"
+  },
+  {
+    "language": "es",
+    "instruction": "Corrige la función de JavaScript adjunta para el almacén. orders contiene las cantidades enteras no negativas de cada pedido y capacity es la capacidad entera positiva de una caja. Devuelve el mínimo total de cajas sin mezclar pedidos. No modifiques la entrada. Responde solo con el código de function solve(input), sin bloques Markdown ni explicaciones.",
+    "data": "function solve(input) { const total = input.orders.reduce((a, n) => a + n, 0); return Math.ceil(total / input.capacity); }",
+    "tests": [
+      {"input":{"orders":[],"capacity":4},"expected":0,"preserveInput":true},
+      {"input":{"orders":[0],"capacity":1},"expected":0,"preserveInput":true},
+      {"input":{"orders":[6],"capacity":3},"expected":2,"preserveInput":true},
+      {"input":{"orders":[7],"capacity":3},"expected":3,"preserveInput":true},
+      {"input":{"orders":[2,2],"capacity":4},"expected":2,"preserveInput":true},
+      {"input":{"orders":[0,3,0,5],"capacity":4},"expected":3,"preserveInput":true},
+      {"input":{"orders":[9,1,5],"capacity":5},"expected":4,"preserveInput":true},
+      {"input":{"orders":[1,3,4],"capacity":1},"expected":8,"preserveInput":true},
+      {"input":{"orders":[6,6,6],"capacity":5},"expected":6,"preserveInput":true},
+      {"input":{"orders":[0,1,0,1,0],"capacity":100},"expected":2,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { return input.orders.reduce((boxes, n) => boxes + Math.ceil(n / input.capacity), 0); }"
+  },
+  {
+    "language": "fr",
+    "instruction": "Corrige la fonction JavaScript jointe pour notre journal de suivi. Le tableau contient des noms d’étapes sous forme de chaînes. Garde une seule occurrence de chaque série de noms identiques consécutifs, en respectant la casse et l’ordre. Renvoie le tableau obtenu sans modifier l’entrée. Réponds uniquement avec le code brut de function solve(input), sans balises Markdown ni explication.",
+    "data": "function solve(input) { return [...new Set(input)]; }",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["Lu"],"expected":["Lu"],"preserveInput":true},
+      {"input":["A","A"],"expected":["A"],"preserveInput":true},
+      {"input":["A","B","A"],"expected":["A","B","A"],"preserveInput":true},
+      {"input":["A","a","A"],"expected":["A","a","A"],"preserveInput":true},
+      {"input":["tri","tri","tri","reçu","reçu"],"expected":["tri","reçu"],"preserveInput":true},
+      {"input":["A","B","B","A","A"],"expected":["A","B","A"],"preserveInput":true},
+      {"input":["","","x",""],"expected":["","x",""],"preserveInput":true},
+      {"input":["Étape","étape","étape"],"expected":["Étape","étape"],"preserveInput":true},
+      {"input":["tri","tri ","tri ","tri"],"expected":["tri","tri ","tri"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) { return input.filter((name, i) => i === 0 || name !== input[i - 1]); }"
+  },
+  {
+    "language": "ja",
+    "instruction": "添付のJavaScript関数を修正してください。nowは現在時刻、departuresは順不同のバスの発車時刻の配列です。時刻はすべて当日の午前0時からの経過分を表す整数です。現在時刻以降に発車する最初のバスまでの待ち時間を分で返し、該当する便がなければnullを返してください。入力は変更しないでください。回答はfunction solve(input)のコードのみとし、コードフェンスや説明は付けないでください。",
+    "data": "function solve(input) { const next = input.departures.find(t => t > input.now); return next === undefined ? null : next - input.now; }",
+    "tests": [
+      {"input":{"now":120,"departures":[]},"expected":null,"preserveInput":true},
+      {"input":{"now":0,"departures":[0]},"expected":0,"preserveInput":true},
+      {"input":{"now":30,"departures":[25]},"expected":null,"preserveInput":true},
+      {"input":{"now":10,"departures":[12]},"expected":2,"preserveInput":true},
+      {"input":{"now":30,"departures":[40,30,20]},"expected":0,"preserveInput":true},
+      {"input":{"now":620,"departures":[702,650,601,630]},"expected":10,"preserveInput":true},
+      {"input":{"now":55,"departures":[58,58,57]},"expected":2,"preserveInput":true},
+      {"input":{"now":1439,"departures":[0,120,1438]},"expected":null,"preserveInput":true},
+      {"input":{"now":1438,"departures":[1439]},"expected":1,"preserveInput":true},
+      {"input":{"now":480,"departures":[480,480,481]},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) { const times = input.departures.filter(t => t >= input.now); return times.length ? Math.min(...times) - input.now : null; }"
+  }
+]
