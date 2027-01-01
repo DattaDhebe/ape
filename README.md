@@ -144,6 +144,8 @@ Both new Claude Code passes came from the same French question. Codex made six e
 
 **The filter stays off.** It dropped needed context on one of 36 separate ambiguity checks. [Read the study](eval/agent/clubs/README.md) · [Check both prices and rounds](eval/agent/clubs/results.md) · [Inspect the next task’s cache use](https://dattadhebe.github.io/ape/scope/clubs.html#layout)
 
+[**What would the missing calls have to cost?**](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing) Adjust the unknown charges to see what reaching 30% would require. In [12 fresh repair sessions](eval/agent/headroom/README.md) the error recurred only after edits. No attempt qualified for a larger output allowance. The original costs remain unknown.
+
 ### What if the request names one company?
 
 [**▶ Compare 144 sessions**](https://dattadhebe.github.io/ape/scope/transit.html?play=1) · [**▶ Extraction in Codex**](https://dattadhebe.github.io/ape/scope/transit.html?workload=extraction&play=1) · [**▶ Extraction in Claude Code**](https://dattadhebe.github.io/ape/scope/transit.html?agent=claude&workload=extraction&play=1) · [See the next request’s cache reads](https://dattadhebe.github.io/ape/scope/transit.html#layout)

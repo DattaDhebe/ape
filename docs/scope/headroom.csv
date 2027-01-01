@@ -1,0 +1,13 @@
+agent,id,arm,round,status,failure,repeated,eligibleAt,active,matched,prefixMatched,edited,working,verified,passed,measured,missing,input,cacheRead,cacheWrite,output,knownTokens,knownSpend,knownFullSpend,tokens,spend,fullSpend
+codex,code-en,learn,1,complete,,false,,false,true,false,true,false,false,false,4,0,8985,26465,0,865,36315,0.01509150,0.03891000,36315,0.01509150,0.03891000
+codex,code-es,learn,1,complete,,false,,false,true,false,true,false,false,false,4,0,8976,26025,0,695,35696,0.01435850,0.03778100,35696,0.01435850,0.03778100
+codex,code-fr,learn,1,complete,,false,,false,true,false,true,false,false,false,4,0,8950,26208,0,643,35801,0.01414280,0.03773000,35801,0.01414280,0.03773000
+claude,code-en,learn,1,limit,,false,,false,true,false,true,false,false,false,6,0,5976,29111,0,1423,36510,0.01457910,0.04077900,36510,0.01457910,0.04077900
+claude,code-es,learn,1,unmetered,tool-json,false,,false,true,false,true,false,false,false,5,1,5940,22545,0,1582,30067,0.01452250,0.03481300,,,
+claude,code-fr,learn,1,complete,,false,,false,true,false,true,true,true,true,5,0,5766,22617,0,736,29119,0.01097170,0.03132700,29119,0.01097170,0.03132700
+claude,code-fr,learn,2,complete,,false,,false,true,false,true,true,true,true,5,0,5766,22617,0,736,29119,0.01097170,0.03132700,29119,0.01097170,0.03132700
+claude,code-es,learn,2,unmetered,tool-json,false,,false,true,false,true,false,false,false,5,1,5940,22545,0,1582,30067,0.01452250,0.03481300,,,
+claude,code-en,learn,2,limit,,false,,false,true,false,true,false,false,false,6,0,5976,29111,0,1423,36510,0.01457910,0.04077900,36510,0.01457910,0.04077900
+codex,code-fr,learn,2,complete,,false,,false,true,false,true,false,false,false,4,0,8955,26268,0,725,35948,0.01448180,0.03812300,35948,0.01448180,0.03812300
+codex,code-es,learn,2,complete,,false,,false,true,false,true,false,false,false,4,0,8983,26025,0,750,35758,0.01458550,0.03800800,35758,0.01458550,0.03800800
+codex,code-en,learn,2,complete,,false,,false,true,false,true,false,false,false,4,0,8876,26541,0,801,36218,0.01473410,0.03862100,36218,0.01473410,0.03862100

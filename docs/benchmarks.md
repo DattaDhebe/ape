@@ -45,6 +45,10 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
 
+### When usage is missing
+
+[Explore the four missing charges](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing). Even assuming the filtered calls were free, the missing original calls would need to average about $0.018584 at discounted prices to reach 30% pooled savings. The actual charges remain unknown. In [12 fresh repair sessions](../eval/agent/headroom/README.md), two failures followed edits, so the detector kept the original allowance. [Recalculate from the public evidence](../eval/agent/headroom/results.md) · [CSV](scope/headroom.csv).
+
 ### Exact lookups with unchanged project rules
 
 [Compare 168 local sessions](https://dattadhebe.github.io/ape/scope/clubs.html?play=1). On 12 lookups twice, Claude Code went from 14/24 to 16/24. Its estimated cost per success fell 33.99% at discounted read prices. Codex held at 8/24 and cost 0.52% more. The extra Claude Code passes were the same French question in both rounds.

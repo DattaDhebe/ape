@@ -189,6 +189,8 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
+The [repeated tool error diagnostic](eval/agent/headroom/README.md) found no eligible match in 12 attempts. Claude Code’s Spanish repair failed on call six after two saves, compared with call three before any saves in the original study. Keep the larger allowance disabled. [Check what reaching 30% would require](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing) without filling in missing charges.
+
 The [lookup study](eval/agent/clubs/README.md) isolated filtering from the coding rule. Before trying a new selector, check ambiguous alternatives on unseen controls. Include requests that name only one of two possible subjects. Test any qualifying client and model separately on new questions. Measure all follow-up tool calls and cache reuse. Six extra calls on a single Codex lookup erased the initial token reduction, and nine later full openings shifted 19,240 tokens from cache to fresh input. Resolve missing usage on malformed tool replies before relying on overall repair costs.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.

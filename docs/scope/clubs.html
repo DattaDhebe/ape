@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="../state/state.css">
   <link rel="stylesheet" href="library.css">
   <link rel="stylesheet" href="transit.css">
-  <link rel="stylesheet" href="clubs.css">
-  <script type="module" src="library.mjs?v=3"></script>
+  <link rel="stylesheet" href="clubs.css?v=2">
+  <script type="module" src="library.mjs?v=4"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
@@ -27,7 +27,7 @@
   <h1>Can shorter lookups lower cost per correct answer?</h1>
   <p class="lead">Both setups got the same project rules and user requests. The filter sent one club entry for six of twelve lookups. It kept the whole handbook for the other six and all nine repairs, classifications and writing tasks.</p>
   <p class="fine"><strong>Only Claude Code lookups met the target.</strong> The same French question accounted for both new passes. Four repair calls had unknown usage, so total Claude Code savings are unknown. Codex used six more calls on one Spanish question.</p>
-  <p class="fine"><a href="?agent=claude&amp;workload=extraction#chart">Claude Code lookups</a> · <a href="?agent=codex&amp;workload=extraction#chart">Codex lookups</a> · <a href="#lookup">Inspect all twelve questions ↓</a></p>
+  <p class="fine"><a href="?agent=claude&amp;workload=extraction#chart">Claude Code lookups</a> · <a href="?agent=codex&amp;workload=extraction#chart">Codex lookups</a> · <a href="?agent=claude#missing">Explore the four missing charges</a></p>
   <p id="offline" class="fine">Read the <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/results.md">result tables</a> if the interactive chart is unavailable.</p>
   <section id="chart" class="surface" aria-labelledby="measure" hidden>
     <div class="head">
@@ -78,6 +78,30 @@
       <p>Repairs require a changed file, ten passing tests and a successful public check after the last edit. Extraction and classification require exact values. Three independent AI reviewers vote on four criteria per anonymous writing response. Every criterion needs a majority.</p>
     </details>
     <p class="fine"><a href="clubs.csv" download>Download 168 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/results.md">All tables ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/clubs">Reproduce the study ↗</a></p>
+  </section>
+  <section id="missing" class="surface" aria-labelledby="gap-title" hidden>
+    <p class="kicker" id="gap-scope"></p>
+    <h2 id="gap-title">How large would the missing charges have to be?</h2>
+    <p class="fine" id="gap-context"></p>
+    <div id="scenario">
+      <label for="gap-price">Assumed average cost per missing filtered call
+        <output id="gap-value" for="gap-price"></output>
+      </label>
+      <input id="gap-price" type="range" min="0" max="30" value="0" step="1">
+      <div id="threshold">
+        <h3 id="gap-delta" role="status"></h3>
+        <div class="gap-track" aria-hidden="true"><span id="known"></span><span id="unknown"></span></div>
+        <div class="gap-key"><span id="gap-recorded"></span><span id="gap-extra"></span></div>
+      </div>
+      <p class="fine">The solid segment prices recorded original calls. Stripes show the additional original spend needed for a 30% reduction per success under this assumption. Actual usage is unknown. Moving the slider leaves every reported cost and grade unchanged.</p>
+    </div>
+    <details>
+      <summary>Did the error repeat in 12 fresh repair sessions?</summary>
+      <p>Claude Code returned the same type of tool error twice on the Spanish repair. In the original study it happened on call three. In both fresh attempts it happened on call six, after two saves and a failed check.</p>
+      <p>APE would only increase the allowance after two matching failures with read-only tools. No attempt qualified. These sessions supply no new price for the original failures.</p>
+      <p><a href="headroom.csv" download>Download the 12 attempts</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/headroom">Inspect the experiment ↗</a></p>
+    </details>
+    <p class="fine"><a href="#chart">Change round, workload or price ↑</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/headroom/README.md#what-would-the-missing-calls-have-to-cost">Check the calculation ↗</a></p>
   </section>
   <section id="lookup" class="surface" aria-labelledby="lookup-title">
     <p class="kicker">English · Spanish · French</p>

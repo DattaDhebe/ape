@@ -29,6 +29,8 @@ The table counts all 24 attempts per setup, including the six questions per roun
 
 All 84 pairs matched before filtering. We recorded usage for 254 of 258 model calls. Three AI reviewers agreed on all 28 rubric decisions for seven distinct anonymized writing replies. Repeated tasks and a single local model limit how far these results generalize. See the [per-round and language breakdowns](results.md).
 
+[Explore the missing charges](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing). Even if the missing filtered calls were free, the two missing original calls would have to average about $0.018584 each at discounted rates or $0.035123 at full rates to reach 30% pooled savings. A [12-session follow-up](../headroom/README.md) found the same error category at a different stage. It cannot supply the missing charges.
+
 ## What the filter changes
 
 Both setups start each task in a new native CLI session with the same Git commit, three JavaScript modules, five local project tools and a [handbook](handbook.md) covering six clubs. Both project guides include the original shared rules. Neither setup adds the APE coding rule. This isolates the effect of filtering a reference, which the [transport comparison](../transit/README.md) tested alongside the coding rule.

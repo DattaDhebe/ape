@@ -3,7 +3,7 @@ import { metered } from '../row-hook/coverage.mjs';
 
 // Import one evidence set per page. A paired study has no third setup.
 const study = document.documentElement.dataset.study;
-const panel = study === 'clubs' ? await import('./clubs.mjs') :
+const panel = study === 'clubs' ? await import('./clubs.mjs?v=2') :
   study === 'transit' ? await import('./transit.mjs') : null;
 const data = panel?.data ?? (await import('./library-data.mjs')).default;
 const sizes = panel ? null : (await import('./library-layout.mjs')).sizes;

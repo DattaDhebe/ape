@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[Repeated tool argument errors](headroom/README.md) · [12 sessions and 56 of 58 calls metered](headroom/results.md). Both failures came after two edits. The larger output allowance stayed off. [Explore the costs required to reach the target](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing).
+
 [Single-field lookups](clubs/README.md) · [168 sessions and four missing charges](clubs/results.md) · [Inspect the twelve questions](https://dattadhebe.github.io/ape/scope/clubs.html#lookup). Both clients kept identical project rules. Only Claude Code lookups met the target. One previously failed question passed twice. Codex spent six extra calls on one failed lookup. The filter stays off after one failed control.
 
 [Named transport references](transit/README.md) · [144 sessions and 301 calls](transit/results.md) · [Cache comparison](https://dattadhebe.github.io/ape/scope/transit.html#layout). Extraction met the threshold on three repeated questions. Both clients lost repairs. [The earlier museum check](museum/README.md) stopped before inference.

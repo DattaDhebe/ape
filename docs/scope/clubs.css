@@ -1,5 +1,16 @@
 #attempt-grid{grid-template-columns:minmax(8em,1.5fr) repeat(2,1fr)}
 #lookup h2{margin-top:8px}
+#missing h2{margin-top:8px}
+#scenario label,.gap-key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
+#scenario label{font-weight:620}
+#gap-value{color:var(--accent)}
+#gap-price{width:100%;margin:0;min-height:44px;accent-color:var(--accent)}
+#threshold{background:var(--tint);padding:18px;border-radius:12px}
+.gap-track{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:16px 0 10px}
+#known{background:var(--accent)}
+#unknown{flex:1;background:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--panel) 38%,transparent) 4px 7px),var(--guide)}
+.gap-key{font-size:.91rem}
+@media(prefers-reduced-motion:no-preference){#known{transition:width .24s ease-out}}
 #lookups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
 #lookups span{display:block;font-weight:450;font-size:.9rem}
 #lookup-detail{background:var(--tint);padding:18px;border-radius:12px}
