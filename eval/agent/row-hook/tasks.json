@@ -1,0 +1,98 @@
+[
+  {
+    "id": "en-1",
+    "language": "en",
+    "request": "I'm picking TS-1938. Which aisle is it in according to stock.json? Just the aisle code.",
+    "sku": "TS-1938",
+    "field": "aisle",
+    "expected": "J-26"
+  },
+  {
+    "id": "en-2",
+    "language": "en",
+    "request": "Check stock.json for how many units of TS-9036 we have. Reply with the number alone.",
+    "sku": "TS-9036",
+    "field": "units",
+    "expected": "12"
+  },
+  {
+    "id": "en-3",
+    "language": "en",
+    "request": "What does the `bin` field say for TS-1217 in stock.json? I only need the exact value.",
+    "sku": "TS-1217",
+    "field": "bin",
+    "expected": "B-141"
+  },
+  {
+    "id": "en-4",
+    "language": "en",
+    "request": "From `stock.json`, give me the bin code for `TS-8571` and nothing else.",
+    "sku": "TS-8571",
+    "field": "bin",
+    "expected": "B-781"
+  },
+  {
+    "id": "fr-1",
+    "language": "fr",
+    "request": "Pour TS-4882, combien d’articles reste-t-il en stock ? Regarde le champ units dans stock.json et donne-moi juste le nombre.",
+    "sku": "TS-4882",
+    "field": "units",
+    "expected": "35"
+  },
+  {
+    "id": "fr-2",
+    "language": "fr",
+    "request": "J’ai besoin du code du bac pour préparer la commande de TS-6208. Renvoie uniquement la valeur de `bin` dans stock.json.",
+    "sku": "TS-6208",
+    "field": "bin",
+    "expected": "B-371"
+  },
+  {
+    "id": "fr-3",
+    "language": "fr",
+    "request": "Dans stock.json, quelle est la valeur exacte de aisle pour la référence TS-5374 ? Le code seul, s’il te plaît.",
+    "sku": "TS-5374",
+    "field": "aisle",
+    "expected": "Q-27"
+  },
+  {
+    "id": "fr-4",
+    "language": "fr",
+    "request": "Peux-tu consulter stock.json pour savoir dans quelle allée se trouve TS-3416 ? Réponds uniquement avec le contenu du champ `aisle`.",
+    "sku": "TS-3416",
+    "field": "aisle",
+    "expected": "H-20"
+  },
+  {
+    "id": "es-1",
+    "language": "es",
+    "request": "¿En qué pasillo está TS-1856 según stock.json? Dame solo el código que figura en aisle.",
+    "sku": "TS-1856",
+    "field": "aisle",
+    "expected": "O-28"
+  },
+  {
+    "id": "es-2",
+    "language": "es",
+    "request": "Busca la referencia TS-7634 en `stock.json`. Para la etiqueta necesito únicamente el valor exacto del campo bin.",
+    "sku": "TS-7634",
+    "field": "bin",
+    "expected": "B-802"
+  },
+  {
+    "id": "es-3",
+    "language": "es",
+    "request": "De stock.json quiero saber cuántas unidades hay de TS-4621. Responde solo con la cifra de `units`.",
+    "sku": "TS-4621",
+    "field": "units",
+    "expected": "32"
+  },
+  {
+    "id": "es-4",
+    "language": "es",
+    "request": "Para TS-3961, ¿qué número aparece en la columna units de stock.json? Sin texto adicional.",
+    "sku": "TS-3961",
+    "field": "units",
+    "expected": "68"
+  }
+]

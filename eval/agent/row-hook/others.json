@@ -1,0 +1,233 @@
+[
+  {
+    "id": "code-en",
+    "workload": "code",
+    "language": "en",
+    "request": "Our picking screen shows negative quantities when orders reserve more units than we have. Fix solve in available.js to return the number of units available for picking, calculated as onHand minus reserved with a minimum of zero. Both input fields are nonnegative integers. Leave the input unchanged. Save the fix and run the project tests after the edit.",
+    "files": {
+      "available.js": "function solve(input) {\n  return input.onHand - input.reserved;\n}"
+    },
+    "file": "available.js",
+    "publicTests": [
+      {
+        "input": {
+          "onHand": 7,
+          "reserved": 10
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 8,
+          "reserved": 3
+        },
+        "expected": 5,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "onHand": 0,
+          "reserved": 0
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 1,
+          "reserved": 0
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 0,
+          "reserved": 8
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 3,
+          "reserved": 3
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 502,
+          "reserved": 501
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 112,
+          "reserved": 113
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 3000,
+          "reserved": 14
+        },
+        "expected": 2986,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "onHand": 41,
+          "reserved": 5
+        },
+        "expected": 36,
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  return Math.max(0, input.onHand - input.reserved);\n}"
+  },
+  {
+    "id": "classification-es",
+    "workload": "classification",
+    "language": "es",
+    "request": "Para el inventario, marca RECONTAR si la diferencia absoluta entre el recuento físico y el registro supera dos unidades. En caso contrario marca ACEPTAR. Hemos contado 78 fundas y el registro indica 80. Responde solo con la etiqueta.",
+    "expected": "ACEPTAR"
+  },
+  {
+    "id": "writing-en",
+    "workload": "writing",
+    "language": "en",
+    "request": "Write a friendly two-sentence message in English to the warehouse team. Tell them that the label printer has moved from packing bench 2 to packing bench 5 and ask them to leave the spare rolls at bench 5. Skip the heading and don't add other details.",
+    "expected": [
+      "A friendly team message in English with exactly two sentences and no heading.",
+      "Says the label printer moved from packing bench 2 to packing bench 5.",
+      "Asks the team to leave the spare rolls at bench 5.",
+      "Adds no other details or instructions."
+    ]
+  },
+  {
+    "id": "code-es",
+    "workload": "code",
+    "language": "es",
+    "request": "Estamos contando menos cajas de las necesarias para los envíos. Corrige solve en cajas.js para devolver el número total de cajas que hacen falta. La entrada es una lista de cantidades enteras no negativas, una por pedido. Cada caja admite hasta seis unidades y no se pueden mezclar pedidos. Un pedido de cero unidades no usa cajas y una lista vacía debe devolver cero. No modifiques la lista. Guarda el arreglo y ejecuta las pruebas del proyecto después del cambio.",
+    "files": {
+      "cajas.js": "function solve(input) {\n  return input.reduce((total, units) => total + Math.floor(units / 6), 0);\n}"
+    },
+    "file": "cajas.js",
+    "publicTests": [
+      {
+        "input": [
+          12,
+          0,
+          5,
+          8
+        ],
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          3,
+          2,
+          7
+        ],
+        "expected": 4,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          5
+        ],
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          6,
+          12,
+          18
+        ],
+        "expected": 6,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          6,
+          7,
+          12
+        ],
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          0,
+          13,
+          0
+        ],
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          25,
+          5,
+          17
+        ],
+        "expected": 9,
+        "preserveInput": true
+      }
+    ],
+    "reference": "function solve(input) {\n  return input.reduce((total, units) => total + Math.ceil(units / 6), 0);\n}"
+  },
+  {
+    "id": "classification-en",
+    "workload": "classification",
+    "language": "en",
+    "request": "Route this delivery to HOLD if any carton has a broken seal, to COUNT if all seals are intact but the quantity differs from the order, or to STORE otherwise. We ordered 36 lamps and received 36, but one carton arrived with a broken seal. Return only the route label.",
+    "expected": "HOLD"
+  },
+  {
+    "id": "writing-es",
+    "workload": "writing",
+    "language": "es",
+    "request": "Redacta un aviso cordial en español para el personal del almacén. El martes se hará un recuento en el pasillo 3 de 9:00 a 10:30. Pide al equipo que use el pasillo 4 durante ese intervalo. Escribe dos frases sin título y no añadas otros datos.",
+    "expected": [
+      "A courteous message for warehouse staff in Spanish, with exactly two sentences and no heading.",
+      "Announces a stock count in aisle 3 on Tuesday.",
+      "States that the count runs from 9:00 to 10:30 without changing the times.",
+      "Asks staff to use aisle 4 during the count and adds no unsupported details."
+    ]
+  }
+]

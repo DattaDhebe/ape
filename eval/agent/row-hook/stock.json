@@ -1,0 +1,146 @@
+[
+  {
+    "sku": "TS-4621",
+    "aisle": "G-13",
+    "units": 32,
+    "bin": "B-614"
+  },
+  {
+    "sku": "TS-1938",
+    "aisle": "J-26",
+    "units": 19,
+    "bin": "B-830"
+  },
+  {
+    "sku": "TS-8054",
+    "aisle": "L-21",
+    "units": 17,
+    "bin": "B-719"
+  },
+  {
+    "sku": "TS-7362",
+    "aisle": "A-42",
+    "units": 54,
+    "bin": "B-247"
+  },
+  {
+    "sku": "TS-6208",
+    "aisle": "D-19",
+    "units": 63,
+    "bin": "B-371"
+  },
+  {
+    "sku": "TS-5743",
+    "aisle": "V-34",
+    "units": 11,
+    "bin": "B-467"
+  },
+  {
+    "sku": "TS-9145",
+    "aisle": "S-15",
+    "units": 40,
+    "bin": "B-285"
+  },
+  {
+    "sku": "TS-3416",
+    "aisle": "H-20",
+    "units": 26,
+    "bin": "B-508"
+  },
+  {
+    "sku": "TS-1217",
+    "aisle": "R-32",
+    "units": 75,
+    "bin": "B-141"
+  },
+  {
+    "sku": "TS-8479",
+    "aisle": "F-18",
+    "units": 46,
+    "bin": "B-642"
+  },
+  {
+    "sku": "TS-3825",
+    "aisle": "M-16",
+    "units": 29,
+    "bin": "B-995"
+  },
+  {
+    "sku": "TS-7634",
+    "aisle": "T-39",
+    "units": 15,
+    "bin": "B-802"
+  },
+  {
+    "sku": "TS-2560",
+    "aisle": "C-24",
+    "units": 7,
+    "bin": "B-537"
+  },
+  {
+    "sku": "TS-4882",
+    "aisle": "P-25",
+    "units": 35,
+    "bin": "B-633"
+  },
+  {
+    "sku": "TS-6503",
+    "aisle": "W-12",
+    "units": 8,
+    "bin": "B-397"
+  },
+  {
+    "sku": "TS-5168",
+    "aisle": "K-29",
+    "units": 58,
+    "bin": "B-926"
+  },
+  {
+    "sku": "TS-9036",
+    "aisle": "E-44",
+    "units": 12,
+    "bin": "B-471"
+  },
+  {
+    "sku": "TS-3961",
+    "aisle": "U-37",
+    "units": 68,
+    "bin": "B-506"
+  },
+  {
+    "sku": "TS-2824",
+    "aisle": "N-23",
+    "units": 31,
+    "bin": "B-152"
+  },
+  {
+    "sku": "TS-7429",
+    "aisle": "Y-38",
+    "units": 16,
+    "bin": "B-904"
+  },
+  {
+    "sku": "TS-6123",
+    "aisle": "Z-31",
+    "units": 22,
+    "bin": "B-362"
+  },
+  {
+    "sku": "TS-8571",
+    "aisle": "X-11",
+    "units": 43,
+    "bin": "B-781"
+  },
+  {
+    "sku": "TS-1856",
+    "aisle": "O-28",
+    "units": 39,
+    "bin": "B-705"
+  },
+  {
+    "sku": "TS-5374",
+    "aisle": "Q-27",
+    "units": 27,
+    "bin": "B-136"
+  }
+]
