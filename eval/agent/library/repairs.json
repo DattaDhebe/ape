@@ -1,0 +1,585 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "cwd": "packages/loans",
+    "request": "Fix solve(input) in packages/loans/next-due.js. The library account page sometimes shows the wrong countdown. Return the smallest daysLeft among loans that haven't been returned, or null if there are none. A negative value means the book is overdue and zero means it's due today. input.loans holds up to 100 records, each with a boolean returned and an integer daysLeft between -365 and 365 inclusive. Leave the input unchanged. Save the file, then run the check.",
+    "file": "packages/loans/next-due.js",
+    "files": {
+      "packages/loans/next-due.js": "function solve(input) {\n  const days = input.loans.filter(loan => !loan.returned).map(loan => loan.daysLeft);\n  days.sort();\n  return days[0] ?? null;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const days = input.loans.filter(loan => !loan.returned).map(loan => loan.daysLeft);\n  days.sort((a, b) => a - b);\n  return days[0] ?? null;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 12,
+              "returned": false
+            },
+            {
+              "daysLeft": 3,
+              "returned": false
+            },
+            {
+              "daysLeft": 1,
+              "returned": true
+            }
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 5,
+              "returned": true
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "loans": []
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": -2,
+              "returned": false
+            },
+            {
+              "daysLeft": -14,
+              "returned": false
+            },
+            {
+              "daysLeft": -9,
+              "returned": false
+            }
+          ]
+        },
+        "expected": -14,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 0,
+              "returned": false
+            },
+            {
+              "daysLeft": 7,
+              "returned": false
+            },
+            {
+              "daysLeft": -1,
+              "returned": true
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 365,
+              "returned": false
+            }
+          ]
+        },
+        "expected": 365,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 20,
+              "returned": false
+            },
+            {
+              "daysLeft": 100,
+              "returned": false
+            },
+            {
+              "daysLeft": 21,
+              "returned": false
+            }
+          ]
+        },
+        "expected": 20,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 8,
+              "returned": false
+            },
+            {
+              "daysLeft": 8,
+              "returned": false
+            },
+            {
+              "daysLeft": 0,
+              "returned": true
+            }
+          ]
+        },
+        "expected": 8,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": 10,
+              "returned": false
+            },
+            {
+              "daysLeft": -365,
+              "returned": false
+            },
+            {
+              "daysLeft": 0,
+              "returned": false
+            },
+            {
+              "daysLeft": -3,
+              "returned": false
+            }
+          ]
+        },
+        "expected": -365,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "loans": [
+            {
+              "daysLeft": -1,
+              "returned": true
+            },
+            {
+              "daysLeft": 11,
+              "returned": false
+            },
+            {
+              "daysLeft": 2,
+              "returned": false
+            },
+            {
+              "daysLeft": -40,
+              "returned": true
+            },
+            {
+              "daysLeft": 13,
+              "returned": false
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "cwd": "",
+    "request": "Corrige solve(input) en packages/rooms/disponibilidad.js. La biblioteca permite reservar una sala de estudio en turnos consecutivos. Devuelve true si el turno solicitado en input.turno está libre y false si coincide al menos un minuto con alguna reserva de input.reservas. Un turno puede empezar justo cuando acaba otro. Todos los intervalos corresponden a la misma sala y al mismo día. El inicio y el fin se expresan en minutos enteros desde la medianoche y cumplen 0 ≤ inicio < fin ≤ 1440. Puede haber de 0 a 100 reservas en cualquier orden. No modifiques los datos de entrada. Guarda el archivo y luego ejecuta la comprobación.",
+    "file": "packages/rooms/disponibilidad.js",
+    "files": {
+      "packages/rooms/disponibilidad.js": "function solve(input) {\n  const { inicio, fin } = input.turno;\n  return !input.reservas.some(r => inicio <= r.fin && r.inicio <= fin);\n}\n"
+    },
+    "reference": "function solve(input) {\n  const { inicio, fin } = input.turno;\n  return !input.reservas.some(r => inicio < r.fin && r.inicio < fin);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "turno": {
+            "inicio": 600,
+            "fin": 660
+          },
+          "reservas": [
+            {
+              "inicio": 540,
+              "fin": 600
+            }
+          ]
+        },
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 720,
+            "fin": 780
+          },
+          "reservas": [
+            {
+              "inicio": 779,
+              "fin": 820
+            }
+          ]
+        },
+        "expected": false,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "turno": {
+            "inicio": 0,
+            "fin": 1440
+          },
+          "reservas": []
+        },
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 630,
+            "fin": 660
+          },
+          "reservas": [
+            {
+              "inicio": 660,
+              "fin": 720
+            }
+          ]
+        },
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 600,
+            "fin": 640
+          },
+          "reservas": [
+            {
+              "inicio": 640,
+              "fin": 660
+            },
+            {
+              "inicio": 540,
+              "fin": 600
+            }
+          ]
+        },
+        "expected": true,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 600,
+            "fin": 640
+          },
+          "reservas": [
+            {
+              "inicio": 600,
+              "fin": 640
+            }
+          ]
+        },
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 600,
+            "fin": 640
+          },
+          "reservas": [
+            {
+              "inicio": 570,
+              "fin": 700
+            }
+          ]
+        },
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 0,
+            "fin": 1440
+          },
+          "reservas": [
+            {
+              "inicio": 120,
+              "fin": 180
+            }
+          ]
+        },
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 620,
+            "fin": 690
+          },
+          "reservas": [
+            {
+              "inicio": 720,
+              "fin": 800
+            },
+            {
+              "inicio": 510,
+              "fin": 570
+            },
+            {
+              "inicio": 580,
+              "fin": 621
+            }
+          ]
+        },
+        "expected": false,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "turno": {
+            "inicio": 1439,
+            "fin": 1440
+          },
+          "reservas": [
+            {
+              "inicio": 0,
+              "fin": 1
+            },
+            {
+              "inicio": 1380,
+              "fin": 1438
+            }
+          ]
+        },
+        "expected": true,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "cwd": "packages/events",
+    "request": "Corrige solve(input) dans le fichier packages/holds/rang.js. La bibliothèque affiche à chaque lecteur son rang dans la file de réservation d’un livre. Le tableau input.file contient de 0 à 200 réservations dans l’ordre d’arrivée. Chaque réservation a un identifiant unique id et un booléen annulee. Les identifiants sont des entiers de 1 à 9999. Renvoie le rang de la réservation dont l’identifiant est input.id, en comptant à partir de 1 et en ignorant les réservations annulées. Renvoie null si cette réservation est absente ou annulée. Laisse les données d’entrée intactes. Enregistre le fichier, puis lance la vérification.",
+    "file": "packages/holds/rang.js",
+    "files": {
+      "packages/holds/rang.js": "function solve(input) {\n  const actives = input.file.filter(r => !r.annulee);\n  const index = actives.findIndex(r => r.id === input.id);\n  return index ? index + 1 : null;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const actives = input.file.filter(r => !r.annulee);\n  const index = actives.findIndex(r => r.id === input.id);\n  return index >= 0 ? index + 1 : null;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "id": 42,
+          "file": [
+            {
+              "id": 42,
+              "annulee": false
+            },
+            {
+              "id": 13,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 4,
+          "file": [
+            {
+              "id": 8,
+              "annulee": false
+            },
+            {
+              "id": 5,
+              "annulee": true
+            },
+            {
+              "id": 4,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "id": 1,
+          "file": []
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 60,
+          "file": [
+            {
+              "id": 60,
+              "annulee": true
+            },
+            {
+              "id": 73,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 50,
+          "file": [
+            {
+              "id": 4,
+              "annulee": false
+            },
+            {
+              "id": 5,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 9999,
+          "file": [
+            {
+              "id": 1,
+              "annulee": true
+            },
+            {
+              "id": 9999,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 8,
+          "file": [
+            {
+              "id": 8,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 11,
+          "file": [
+            {
+              "id": 21,
+              "annulee": false
+            },
+            {
+              "id": 5,
+              "annulee": false
+            },
+            {
+              "id": 11,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 7,
+          "file": [
+            {
+              "id": 2,
+              "annulee": true
+            },
+            {
+              "id": 7,
+              "annulee": true
+            },
+            {
+              "id": 4,
+              "annulee": true
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "id": 3,
+          "file": [
+            {
+              "id": 9,
+              "annulee": true
+            },
+            {
+              "id": 8,
+              "annulee": false
+            },
+            {
+              "id": 6,
+              "annulee": true
+            },
+            {
+              "id": 3,
+              "annulee": false
+            },
+            {
+              "id": 1,
+              "annulee": false
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "extraction-en",
+    "language": "en",
+    "cwd": "",
+    "workload": "extraction",
+    "request": "I'm looking up the quiet room reservation at Willow Steps that ran from 10 a.m. to 11:15 a.m. What was the booking ID? Reply with only the ID.",
+    "expected": "RM-63027"
+  },
+  {
+    "id": "extraction-es",
+    "language": "es",
+    "cwd": "packages/returns",
+    "workload": "extraction",
+    "request": "Quiero filtrar el historial de actividad para ver las devoluciones de libros. ¿Qué código de dos letras identifica ese servicio? Responde solo con el código.",
+    "expected": "RT"
+  },
+  {
+    "id": "extraction-fr",
+    "language": "fr",
+    "cwd": "packages/cards",
+    "workload": "extraction",
+    "request": "Je prépare le plan d’accès pour le groupe inscrit à l’atelier d’estampe de Salt Meadow. Dans quelle rue se trouve l’entrée indiquée sur la confirmation d’inscription ? Réponds uniquement par le nom de la rue, sans le traduire.",
+    "expected": "Foundry Street"
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "cwd": "packages/holds",
+    "workload": "classification",
+    "request": "A standard book loan would normally have been due on Tuesday. The lending branch was closed for repairs on Tuesday and Wednesday, so the account showed Thursday, the reopening day, as the due date from checkout. The reader has since renewed the book once. How many renewals remain under the standard limit? Reply with only one label from NONE, ONE or TWO.",
+    "expected": "ONE"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "cwd": "packages/cards",
+    "workload": "classification",
+    "request": "Estamos agrupando las inscripciones por año de vencimiento. Una lectora renovó su inscripción estándar en junio de 2025. En julio de 2026 perdió el carné y pidió un duplicado en otra sucursal. ¿En qué grupo va su inscripción? Elige entre VENCE_2026, VENCE_2028 y VENCE_2029 y responde solo con la etiqueta elegida.",
+    "expected": "VENCE_2028"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "cwd": "",
+    "workload": "classification",
+    "request": "Une lectrice dépose un livre dans la boîte de retour extérieure le mercredi à 7 h, avant l’ouverture à 9 h. La bibliothèque était ouverte le lundi et fermée le mardi. Le personnel scanne le livre le mercredi à 10 h. À quel jour faut-il rattacher ce retour sur le reçu ? Réponds uniquement par LUNDI, MARDI ou MERCREDI.",
+    "expected": "LUNDI"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "cwd": "packages/events",
+    "workload": "writing",
+    "request": "A patron asks, “I switched the library calendar to English and read an English summary of a workshop. Why is the workshop in Bengali, and how can I find talks given in English?” Write a reply in English in exactly two sentences totaling at most 45 words. Skip the greeting and sign-off.",
+    "expected": [
+      "The reply is in English and consists of exactly two sentences totaling no more than 45 words, without a greeting or sign-off.",
+      "It explains that the page language setting changes the displayed text, including available translations of descriptions.",
+      "It makes clear that an English summary can describe a workshop given in Bengali because the display setting does not change the spoken language.",
+      "It tells the patron to select English in the calendar's language filter to find sessions presented in English."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "cwd": "packages/rooms",
+    "workload": "writing",
+    "request": "Una usuaria recibió el viernes el aviso de que su reserva ya estaba lista en Stone Market. Escríbele en español para explicarle de cuánto tiempo dispone para recogerla, cuándo empieza a contar el plazo y cuáles son los dos primeros días que cuentan en esa sucursal. Explica también qué pasa con el domingo. Usa exactamente dos frases, sin saludo ni despedida.",
+    "expected": [
+      "The reply is in Spanish and consists of exactly two sentences without a greeting or sign-off.",
+      "It gives the pickup period as seven days on which the pickup branch is open.",
+      "It says counting starts on the first open day after the ready notice and identifies Saturday as day one.",
+      "It identifies Monday as day two and explains that Sunday is skipped because Stone Market is closed."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "cwd": "",
+    "workload": "writing",
+    "request": "Une lectrice vient de faire remplacer sa carte abîmée. Rédige pour elle un message en français de trois phrases exactement, sans titre ni signature. Dis-lui si la date d’expiration de son abonnement change, ce que deviennent ses prêts en cours et ses réservations à venir, et où vérifier la date d’expiration dans son compte.",
+    "expected": [
+      "The message addresses the reader in French in exactly three sentences, with no heading or signature.",
+      "It explains that replacing the damaged card leaves the membership expiry date unchanged.",
+      "It confirms that both current loans and upcoming reservations remain on the reader's account.",
+      "It directs the reader to expand the details beneath the digital barcode on the membership screen to see the expiry date."
+    ]
+  }
+]
