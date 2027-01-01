@@ -8,7 +8,7 @@ import { parse, validate, overview, published, files } from '../eval/agent/state
 import { breakdown, decision, labels } from '../docs/state/metrics.mjs';
 import { release, selectState } from '../profiles/semantic-state.mjs';
 import { withProject } from '../scripts/check-setup.mjs';
-import { appendFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const cli = fileURLToPath(new URL('../ape-start.mjs', import.meta.url));
@@ -72,6 +72,27 @@ test('offline status and preview load with the public package entry and preserve
     assert.equal(p.stderr.includes('shop/'),false);
   }
   assert.notEqual(run(['--state-preview','--4b'],'').status, 0);
+});
+
+test('PowerShell preview preserves Japanese UTF-8 and a final CRLF', { skip: process.platform !== 'win32' }, async () => {
+  const command = 'cmd.exe /d /c "node ape-start.mjs ask --state-preview < runs.txt"';
+  assert.ok((await readText(new URL('../docs/tools.md', import.meta.url))).includes(command));
+  const task = (await protocol(primary)).tasks.find(t => t.id === 'ja-1');
+  const crlf = text => text.replaceAll('\n', '\r\n') + '\r\n';
+  await withProject(async ({ cwd, options }) => {
+    const entry = new URL('../ape-start.mjs', import.meta.url);
+    await writeFile(join(cwd, 'ape-start.mjs'), 'import ' + JSON.stringify(entry.href));
+    await writeFile(join(cwd, 'runs.txt'), crlf(task.request));
+    // Set only the console output encoding for capture. Keep PowerShell's
+    // default input pipeline behavior and run the published command verbatim.
+    const p = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+      '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); ' + command], {
+      ...options, stdio: 'pipe', encoding: 'utf8', timeout: 30000,
+    });
+    assert.equal(p.status, 0, p.stderr);
+    assert.equal(p.stdout, crlf(task.reduced));
+    assert.match(p.stderr, /No model call/);
+  });
 });
 
 test('actual project setup, local version change and additional rules cannot bypass eligibility', async () => {

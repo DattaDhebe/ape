@@ -406,8 +406,10 @@ Open [Try the example locally](https://dattadhebe.github.io/ape/state/#try), edi
 node ape-start.mjs ask --state-preview < runs.txt
 ```
 
+In PowerShell, use direct file redirection through `cmd.exe` to preserve UTF-8 characters and line endings.
+
 ```powershell
-Get-Content -Raw -Encoding utf8 runs.txt | node ape-start.mjs ask --state-preview
+cmd.exe /d /c "node ape-start.mjs ask --state-preview < runs.txt"
 ```
 
 The preview writes the proposed input to standard output and its decision to standard error. The shop example keeps the task and the last 16 of 192 test rows. It neither calls a provider nor credits the dashboard with savings. The preview is a manual inspection tool. An automatic request must also pass the evidence checks.
