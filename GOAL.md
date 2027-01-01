@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### What happens when APE can identify a named reference?
+
+In [144 transport sessions](eval/agent/transit/README.md), only extraction passed the threshold for both clients. Three questions each ran twice. Estimated cost per correct extraction fell 78.47% for Codex and 30.99% for Claude Code at discounted prices. Across all workloads Codex went from 6/24 to 8/24 and lost four previously correct attempts. Claude Code went from 6/24 to 7/24 and lost one. The [museum screen](eval/agent/museum/README.md) stopped before inference and the transport selector removed needed information in one ambiguous request. Both stay off. [Inspect the paired results and cache reuse](https://dattadhebe.github.io/ape/scope/transit.html).
+
 ### Does keeping a module overview preserve answers?
 
 In [144 new client sessions](eval/agent/library/README.md) the overview layout reduced tokens by 34.57% for Codex and 46.59% for Claude Code. Codex held at 4/24 by exchanging two lost extractions for two new classifications. Claude Code fell from 12/24 to 2/24. At discounted cache prices, cost per success fell 38.30% for Codex and rose 295.42% for Claude Code. All 282 calls were metered. Keep both folder layouts optional. [Inspect the comparison](https://dattadhebe.github.io/ape/scope/library.html).
@@ -179,7 +183,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-The [library study](eval/agent/library/README.md) found that none of 72 non-repair attempts with folder guides called tools to recover context. Test whether keeping all required facts visible at the start protects accuracy. Use an independent panel and separate the cost of the coding rule from the layout change. The [cold repair diagnostic](eval/agent/repair-usage/results.md) also found three working Codex fixes without successful final checks.
+The [transport comparison](eval/agent/transit/README.md) isolated the coding rule from reference selection. Next, test an extraction-only adapter against an unchanged project without adding coding instructions to unrelated work. Use fresh questions and multi-provider controls, including transfers where only one provider is named. Measure the next request as well. In the reversed Codex sequence, four full openings after shorter ones replaced 6,448 cached tokens with fresh input. Keep automatic use off until ambiguity checks and matched first passes hold.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.

@@ -1,11 +1,14 @@
-import data from './library-data.mjs';
-import { sizes } from './library-layout.mjs';
 import { compare, summarize } from '../row-hook/library-score.mjs';
 import { metered } from '../row-hook/coverage.mjs';
 
+// Both frozen studies use the same scoring contract. Load one public panel
+// per page so the studies cannot share rows, counts or cached responses.
+const transit = document.documentElement.dataset.study === 'transit' ? await import('./transit.mjs') : null;
+const data = transit?.data ?? (await import('./library-data.mjs')).default;
+const sizes = transit ? null : (await import('./library-layout.mjs')).sizes;
 const $ = key => document.getElementById(key);
 const arms = ['baseline', 'scoped', 'optimized'];
-const names = { baseline: 'Full', scoped: 'Folders', optimized: 'Overview' };
+const names = transit?.names ?? { baseline: 'Full', scoped: 'Folders', optimized: 'Overview' };
 const colors = ['original', 'installed', 'compact'];
 const work = { code: 'Repair', classification: 'Label', extraction: 'Extraction', writing: 'Writing' };
 const modes = {
@@ -14,7 +17,8 @@ const modes = {
   tokens: ['Total tokens', 'Fresh input, cache reads, cache writes and output across all attempts.'],
   spend: ['Estimated USD spent', 'Includes failed attempts and all measured model calls, even when the client failed to finish.'],
   nCalls: ['Model calls', 'Includes tool turns, corrections and interrupted calls.'],
-  references: ['Folder guide reads', 'Successful reads of a nested guide by tool. Automatic loading and searches are excluded.'],
+  ...transit ? { nTools: ['Tool calls', 'Includes reads, searches, saves, checks and rejected tool requests.'] } :
+    { references: ['Folder guide reads', 'Successful reads of a nested guide by tool. Automatic loading and searches are excluded.'] },
 };
 const summaries = summarize(data.rows);
 const choices = [compare(data.rows), compare(data.rows, 'baseline', 'scoped'), compare(data.rows, 'scoped', 'optimized')];
@@ -72,7 +76,7 @@ function render() {
   $('outcome').classList.toggle('lost', change.lost > 0);
   const reason = selected.some(t => !t.matched) ? 'The openings did not all match.' :
     selected.some(t => t.missing) ? 'A model call has unknown usage.' :
-    selected.some(t => !t.passed) ? 'At least one layout had zero successes.' :
+    selected.some(t => !t.passed) ? 'At least one setup had zero successes.' :
     rate === null ? 'The cache restarts did not match.' :
     change.lost ? 'At least one previously correct answer failed.' :
     'Each price and round counts toward the decision.';
@@ -92,7 +96,8 @@ function inspect(row, button) {
   $('receipt').textContent = names[row.arm] + ' · ' + row.id + ' · Round ' + row.round + ' · ' + result +
     '. ' + summary + '. Recorded tokens include ' + group(m.input) + ' fresh, ' + group(m.read) +
     ' read from cache, ' + group(m.write) + ' written to cache and ' + group(m.output) +
-    ' generated. ' + row.tools.length + ' tool calls, ' + row.references + ' folder reads.';
+    ' generated. ' + row.tools.length + ' tool calls' +
+    (transit ? '. ' + transit.guide(row) : ', ' + row.references + ' folder reads.');
 }
 
 function attempts() {
@@ -110,6 +115,7 @@ function attempts() {
     const task = make('span', work[r.workload] + ' ');
     task.className = 'task';
     task.append(make('small', r.language.toUpperCase() + ' · Round ' + r.round));
+    if (transit) task.append(make('small', transit.label(r.id)));
     grid.append(task);
     for (const arm of arms) {
       const row = rows.find(t => t.arm === arm && t.round === r.round && t.id === r.id);
@@ -162,10 +168,10 @@ function play() {
 for (const id of ['agent', 'workload', 'price', 'round', 'pair']) {
   const select = $(id);
   if ([...select.options].some(o => o.value === query.get(id))) select.value = query.get(id);
-  select.onchange = () => { pause(); render(); attempts(); };
+  select.onchange = () => { pause(); render(); attempts(); transit?.refresh(); };
 }
 for (const b of buttons) b.onclick = () => { pause(); measure = b.dataset.key; render(); };
-for (const b of $('start').children) b.onclick = () => { pause(); layout(b.dataset.start); };
+if (!transit) for (const b of $('start').children) b.onclick = () => { pause(); layout(b.dataset.start); };
 $('play').onclick = play;
 $('attempts').ontoggle = () => { if ($('attempts').open) pause(); };
 motion.addEventListener('change', () => { if (motion.matches) pause(); });
@@ -174,5 +180,6 @@ $('offline').hidden = true;
 $('chart').hidden = false;
 render();
 attempts();
-layout('root');
+if (transit) transit.mount(pause);
+else layout('root');
 if (!motion.matches && query.get('play') === '1') play();

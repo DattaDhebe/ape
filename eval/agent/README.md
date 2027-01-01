@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[Named transport references](transit/README.md) · [144 sessions and 301 calls](transit/results.md) · [Cache comparison](https://dattadhebe.github.io/ape/scope/transit.html#layout). Extraction met the threshold on three repeated questions. Both clients lost repairs. [The earlier museum check](museum/README.md) stopped before inference.
+
 [Full handbook, folder guides or shared overviews](library/README.md) · [144 attempts and 282 metered calls](library/results.md) · [Compare the layouts](https://dattadhebe.github.io/ape/scope/library.html). The overview changed which Codex requests passed and reduced Claude Code accuracy. Keep the full guide by default.
 
 [Two independent language checks](field-screen/README.md) stopped before inference. [Explore selection and fallback](https://dattadhebe.github.io/ape/row-hook/#languages). Their 48 separate practice sessions verified installation with no model calls.

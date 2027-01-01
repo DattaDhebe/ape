@@ -45,6 +45,10 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
 
+### Selecting a named reference
+
+[Compare three setups in 144 sessions](https://dattadhebe.github.io/ape/scope/transit.html?play=1). Extraction cost per success fell 78.47% in Codex and 30.99% in Claude Code with discounted reads. Only three extraction questions ran twice. Across all workloads, Codex lost four passes and Claude Code lost one. On a separate control, one operator name hid a second leg of the journey. Leave automatic selection off. [Cache effects](https://dattadhebe.github.io/ape/scope/transit.html#layout) · [All prices and rounds](../eval/agent/transit/results.md) · [CSV](scope/transit.csv).
+
 ### Project guide size and accuracy
 
 [Compare three layouts](https://dattadhebe.github.io/ape/scope/library.html?play=1) across 144 new sessions in Codex and Claude Code. Keeping module overviews at the root cut tokens, but Codex exchanged two correct extractions for two labels and Claude Code dropped from 12/24 to 2/24. Cost per success fell 38.30% in Codex and rose 295.42% in Claude Code under discounted cache prices. [Workload tables](../eval/agent/library/results.md) · [CSV](scope/library.csv).

@@ -96,6 +96,22 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](../eval/agent/readback/README.md).
 
+## Check a named reference offline
+
+[See which requests kept the full guide](https://dattadhebe.github.io/ape/scope/transit.html#chart) and [inspect the next request’s cache reads](https://dattadhebe.github.io/ape/scope/transit.html#layout). The local adapter is a source-checkout experiment. Ordinary setup leaves both agents unchanged by this experiment.
+
+The [transport project](../eval/agent/transit/README.md) binds the exact handbook and guide to approved digests. For a single recognized company the adapter can retain its full entry, including exceptions, alongside the existing project rules. It leaves every file and the user’s words intact. A second provider can be implied by a destination alone. One such request lost information in the offline checks. **Keep the full guide in normal use.**
+
+Run these checks from a checkout without starting an agent or sending a prompt.
+
+```sh
+node eval/agent/museum/screen.mjs
+node eval/agent/transit/screen.mjs
+node eval/agent/transit/report.mjs --check
+```
+
+The [museum check](../eval/agent/museum/README.md) stopped before model calls. The transport report includes the full cost of every fallback in the named task panel. A match in either check only establishes which text the model would receive.
+
 ## Keep module overviews at the root
 
 The [library study](https://dattadhebe.github.io/ape/scope/library.html#layout) tests a source-checkout experiment for Codex and Claude Code. Both clients lost previously correct answers. [Read the results](../eval/agent/library/README.md) before testing on an isolated copy of a trusted project. Normal setup leaves it off.

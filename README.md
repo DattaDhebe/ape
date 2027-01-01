@@ -129,6 +129,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### What if the request names one company?
+
+[**▶ Compare 144 sessions**](https://dattadhebe.github.io/ape/scope/transit.html?play=1) · [**▶ Extraction in Codex**](https://dattadhebe.github.io/ape/scope/transit.html?workload=extraction&play=1) · [**▶ Extraction in Claude Code**](https://dattadhebe.github.io/ape/scope/transit.html?agent=claude&workload=extraction&play=1) · [See the next request’s cache reads](https://dattadhebe.github.io/ape/scope/transit.html#layout)
+
+**Only extraction met the 30% target in both clients.** Across three questions repeated twice, Codex passed 2/6 → 6/6 and Claude Code passed 4/6 → 4/6. Estimated cost per correct extraction fell **78.47%** and **30.99%**, respectively. Both rounds also cleared 30% at full input prices.
+
+| All tasks · original → rule + selection | First passes | Total tokens | Estimated USD per success | Saving |
+| --- | ---: | ---: | ---: | ---: |
+| Codex | 6/24 → 8/24 | 433,263 → 348,449 | $0.023433 → $0.014741 | 37.09% |
+| Claude Code | 6/24 → 7/24 | 280,675 → 282,113 | $0.028938 → $0.022677 | 21.64% |
+
+**Selection stays off.** Codex lost two repairs and two writing passes. Claude Code lost one repair. The local adapter kept a single company’s entry for 4/12 requests. It also dropped context on one ambiguous control. These are estimates for Qwen3 4B Instruct with cache reads at 10% of fresh input. [Compare the rule alone and inspect all 301 calls](eval/agent/transit/README.md).
+
 ### Does a shorter project guide save money?
 
 [**▶ Compare three layouts in Codex**](https://dattadhebe.github.io/ape/scope/library.html?play=1) · [**▶ Claude Code**](https://dattadhebe.github.io/ape/scope/library.html?agent=claude&play=1) · [What loads in each folder](https://dattadhebe.github.io/ape/scope/library.html#layout)

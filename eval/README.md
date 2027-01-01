@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**▶ Compare named references**](https://dattadhebe.github.io/ape/scope/transit.html?play=1) · [144 sessions](agent/transit/README.md) · [All 301 calls](agent/transit/results.md) · [Earlier museum screen](agent/museum/README.md). Only extraction met the cost and first-pass thresholds in both clients. Lost repairs and an ambiguous control keep selection off.
+
 [**▶ Compare three handbook layouts**](https://dattadhebe.github.io/ape/scope/library.html?play=1) · [144 paired client sessions](agent/library/README.md) · [Costs by workload and round](agent/library/results.md). The overview cut tokens in both clients. Codex lost two correct extractions and Claude Code lost ten first passes. The experiment stays off by default.
 
 [**Compare two multilingual selection checks**](https://dattadhebe.github.io/ape/row-hook/#languages) · [Reproduction and failure criteria](agent/field-screen/README.md). Both panels stopped before inference. The 48 separate practice sessions checked installation and fallback only.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-study="transit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Does selecting one reference reduce cost? · APE</title>
+  <meta name="description" content="Compare a full reference with automatic selection in Codex and Claude Code and see how each switch changes the next request’s cache reads.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/transit.html">
+  <link rel="stylesheet" href="../state/state.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="transit.css">
+  <script type="module" src="library.mjs?v=2"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#layout">Cache reuse</a>
+  <a href="library.html">Folder study</a>
+  <a href="../benchmarks/">Benchmarks</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">Transport · 144 local sessions · Qwen3 4B Instruct</p>
+  <h1>Does a shorter guide save money on the next task?</h1>
+  <p class="lead">The original guide covers six transport companies. The second setup adds APE’s coding rule. The third also tries to send just the relevant company’s entry. It kept one entry for 4 of 12 tasks and the full guide for the other 8.</p>
+  <p class="fine"><strong>Keep selection off.</strong> One of 24 separate requests that needed the full guide lost context. Those checks ran without model calls. <a href="#layout">See the effect on cache reuse ↓</a></p>
+  <p id="offline" class="fine">Read the <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/transit/results.md">result tables</a> if the interactive chart is unavailable.</p>
+  <section id="chart" class="surface" aria-labelledby="measure" hidden>
+    <div class="head">
+      <h2 id="measure">Estimated USD per success</h2>
+      <button id="play" type="button">Play metrics</button>
+    </div>
+    <div class="controls">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload">
+        <option value="all">All tasks</option>
+        <option value="code">Repair</option>
+        <option value="extraction">Extraction</option>
+        <option value="classification">Classification</option>
+        <option value="writing">Writing</option>
+      </select></label>
+      <label>Attempts<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+      <label>Cache read price<select id="price"><option value="0">10% of input</option><option value="1">Full input</option></select></label>
+    </div>
+    <div class="question" role="group" aria-label="Chart measure">
+      <button type="button" data-key="unit">Cost per success</button>
+      <button type="button" data-key="passed">First passes</button>
+      <button type="button" data-key="tokens">Tokens</button>
+      <button type="button" data-key="spend">Spend</button>
+      <button type="button" data-key="nCalls">Model calls</button>
+      <button type="button" data-key="nTools">Tool calls</button>
+    </div>
+    <div id="bars"></div>
+    <p id="measure-note" class="fine"></p>
+    <section class="finding" aria-label="Matched task comparison">
+      <label>Compare<select id="pair">
+        <option value="0">Original → Selection</option>
+        <option value="1">Original → Rule only</option>
+        <option value="2">Rule only → Selection</option>
+      </select></label>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="delta"></h3>
+        <p id="outcome"></p>
+      </div>
+    </section>
+    <p class="fine" id="decision"></p>
+    <details id="attempts">
+      <summary>Inspect matched attempts</summary>
+      <p>Each row is the same task and round under three setups. The task label describes what the Selection setup scheduled. Select a result to see charges and failed checks. EN, ES and FR indicate English, Spanish and French.</p>
+      <div id="attempt-grid"></div>
+      <p id="receipt" role="status"></p>
+    </details>
+    <details>
+      <summary>How the estimates work</summary>
+      <p>All attempts count, including failures and corrections within a session. There were no separate retries, so first and eventual pass rates coincide. Each round started cold for each setup and client. Its twelve tasks shared one cache slot. Round two reversed the order.</p>
+      <p>Illustrative USD per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for reads. Local setup over 200 uses and tools carry no provider fees. There was no hosted bill. Spend includes every recorded call. Divide by correct tasks to get cost per success.</p>
+      <p>Zero passes leave the unit cost undefined. Missing usage, mismatched opening messages or unmatched cache restarts can rule out savings. The 30% target and 50% stretch goal require both prices, each round and no lost passes. Overall success also requires all four workloads in each client.</p>
+      <p>Repairs require a changed file, ten passing tests and a successful public check after the last edit. Extraction and classification require exact values. Three independent AI reviewers vote on four criteria per anonymous writing response. Every criterion needs a majority.</p>
+    </details>
+    <p class="fine"><a href="transit.csv" download>Download 144 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/transit/results.md">All tables ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/transit">Reproduce the study ↗</a></p>
+  </section>
+  <section id="layout" class="surface" aria-labelledby="layout-title">
+    <p class="kicker">The first model call · <span id="cache-state"></span></p>
+    <h2 id="layout-title">What happened after a shorter request?</h2>
+    <p class="fine">Each row shows a whole round in run order. Each client shared one cache slot across the twelve tasks. Choose a group to compare the same openings with the coding rule alone and with selection.</p>
+    <div id="group" class="question" role="group" aria-label="Which openings to compare">
+      <button type="button" data-group="short">Shortened</button>
+      <button type="button" data-group="after">Full after short</button>
+      <button type="button" data-group="stable">Full after full</button>
+      <button type="button" data-group="cold">Cold start</button>
+    </div>
+    <div id="sequence"></div>
+    <div id="cache-detail" aria-live="polite" aria-atomic="true">
+      <h3 id="cache-heading"></h3>
+      <p id="cache-note"></p>
+      <div id="cache-bars"></div>
+    </div>
+    <p class="fine">Each bar includes fresh input and cache reads for the first call only. These tokens already count in the main comparison. The order, language and task type vary together. This check cannot predict a different sequence of work.</p>
+    <p class="fine"><a href="#chart">Change client or round ↑</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/museum">Earlier museum check ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/transit/results.md">All evidence ↗</a></p>
+  </section>
+</main>
+<footer class="wrap"><a href="../">APE home</a><a href="../row-hook/#languages">Language checks</a><a href="../compare/">Compare your runs</a></footer>
+</body>
+</html>
