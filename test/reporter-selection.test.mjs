@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import test from 'node:test';
 import { setupReporter } from '../reporter-setup.mjs';
+import { compact } from '../reporter.mjs';
 
 const flag = ' --test-reporter=./ape-reporter.mjs';
 const manifest = script => JSON.stringify({ scripts: { test: script } });
@@ -104,6 +105,17 @@ test('unsupported flags, unsafe paths and shell syntax leave the project untouch
   }
 });
 
+test('a concurrent file event between start and pass keeps the test visible', async () => {
+  const data = { name: 'ordinary pass', file: 'a.test.js', line: 2, column: 1, nesting: 0 };
+  const start = { type: 'test:start', data };
+  const pass = { type: 'test:pass', data: { ...data, details: { type: 'test' } } };
+  const end = { type: 'test:summary', data: { success: true } };
+  const other = { type: 'test:enqueue', data: { name: 'with details', file: 'b.test.js', nesting: 0 } };
+  const mixed = [start, other, pass, end];
+  assert.deepEqual(await Array.fromAsync(compact(mixed)), mixed);
+  assert.deepEqual(await Array.fromAsync(compact([start, pass, other, end])), [other, end]);
+});
+
 for (const [selection, files, failure] of [
   ['test/a.test.mjs lib/b.spec.cjs', ['test/a.test.mjs', 'lib/b.spec.cjs'], false],
   ['test/*.test.js', ['test/a.test.js', 'test/b.test.js'], true],
@@ -120,23 +132,30 @@ for (const [selection, files, failure] of [
       (failure ? "test('broken example', () => { throw Error('selected failure'); });" : ''));
     const env = { ...process.env, NO_COLOR: '1' };
     for (const key of ['NODE_TEST_CONTEXT', 'NODE_OPTIONS', 'FORCE_COLOR']) delete env[key];
-    function execute(compact) {
+    function execute(installed, serial) {
       const script = JSON.parse(read('package.json')).scripts.test;
-      assert.equal(script, 'node --test' + (compact ? flag : '') + ' ' + selection);
-      const child = spawnSync(process.execPath, script.split(' ').slice(1),
+      assert.equal(script, 'node --test' + (installed ? flag : '') + ' ' + selection);
+      const args = script.split(' ').slice(1);
+      if (serial && !selection.startsWith('--test-concurrency=')) args.splice(1, 0, '--test-concurrency=1');
+      const child = spawnSync(process.execPath, args,
         { cwd, env, encoding: 'utf8', timeout: 30000, windowsHide: true });
       assert.ifError(child.error);
       const output = child.stdout + child.stderr;
       assert.equal(child.status, Number(failure), output);
       assert.doesNotMatch(output, /unrelated failure/);
-      assert.equal(output.includes('ordinary pass'), !compact, output);
+      // Concurrent files can separate start and pass. Check suppression
+      // with one file at a time and check the actual command's results too.
+      if (serial || !installed) assert.equal(output.includes('ordinary pass'), !installed, output);
       for (const text of ['selected diagnostic', 'pass 2', 'fail ' + Number(failure),
         'tests ' + (2 + Number(failure)), ...(failure ? ['broken example', 'selected failure'] : [])]) {
         assert.ok(output.includes(text), output);
       }
     }
-    execute(false);
+    const parallel = !selection.startsWith('--test-concurrency=');
+    if (parallel) execute(false, false);
+    execute(false, true);
     await setup('--yes');
-    execute(true);
+    if (parallel) execute(true, false);
+    execute(true, true);
   });
 }
