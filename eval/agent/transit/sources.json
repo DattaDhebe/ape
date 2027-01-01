@@ -1,0 +1,369 @@
+{
+  "toolHashes": {
+    "codex": "ca95082884b49c657cb15b1ff2b2f510054c676599428639ea0511ff7ca1cac0",
+    "claude": "1022ea094c0e54fcfc9c8a1b478e3684e00773594d83e79ba0263ff5ec510b6c"
+  },
+  "sources": {
+    "../../../docs/row-hook/coverage.mjs": "593b0ba34818c09918c73e6b91bf672034a1560bc96edd403c421215aadfd934",
+    "../../../docs/row-hook/library-score.mjs": "cee3035f617f7111c010b46ea196361f3a327e89a303b069a8f1560ba5f3728f",
+    "../../../install.mjs": "629712e8dc5565bfb2802f2b49a95dd886f9450be8ecf287fed54beca62d3eaf",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/local-reference.mjs": "8af01daa62b9cd838d5bc7fae0b7904319abd2642fd1ffeb46df852339f2839c",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/snippet.mjs": "67c75ec4330ee6e0179c5a18cb07cfe4773ff84073ab492836fb26dfa195705d",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../catalog/review.mjs": "ae7da462d9b7dca56ad0054b2c9a300efb3cd9f02beb468aab180c1f68032287",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../finish/transport.mjs": "14a76e9c5753e038ebd9040c102df51cb78884cea20815a7d501e2bb068bf7f9",
+    "../first-save/bridge.mjs": "0fc8c481c94fdce0cc47000b29fdde03d6383a06289035cfdfba815579121cb2",
+    "../grounded/transport.mjs": "2e57b5f6d3eceada1c992b69d9ea2cd8f7a061a6070aa0f94fb9c89c692f6812",
+    "../library/review.mjs": "53809f93f402e4519c997f7e2fe479f72f7693417d772d63b7449e058d2d433c",
+    "../library/tools.mjs": "9796b7b488d4c5edd41632fd291eb9b38deb3adee0cc2bb2655cdb3ca5d23d17",
+    "../native/fixture.mjs": "4a2d1dd261e9ec4f3a7285d0c15b89a0e36371c4886675718b58983cfab29e48",
+    "../readback/receipt.mjs": "b2c83d7c906333eea1117dbe484494672fa84720feab87a5c96c261e0439b9e6",
+    "../recovery/transport.mjs": "8b8c375e227999c27568e38eb2784652164bf4f697bedee36aca06c8e8530088",
+    "../repair-usage/measure.mjs": "f8b3a5aee0bcb57b0158a3dbec5add68765d7674d2e722acc572faf2c187b906",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../steady/stability.mjs": "e06a23c6787921ca7a53a6ab031a5b7ea367d61188616338ca7e0f767ca598dd",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "client.mjs": "9d7e68dcc71593b8cd68bd3271f049ae24fb24a9aaf4305871c54f2a29aa1062",
+    "controls.json": "ac4f3c31ea103678ae8e96c41f9f2042a9ee37d122df823d7ba4f8bdc75940c5",
+    "handbook.md": "b733f82a7e91e3bb3ca1e7e9a8e5458d7050644e9f8e0d287498a5881eb036ac",
+    "layout.mjs": "2322196cd470b2478c56601c7004faa8db16548088830aa2d7858f7f750fedc2",
+    "plan.json": "e7ae0f0ed661df9c3e10a6cfacc561b5ea5a23463b7edbf92b319f352cbaa361",
+    "probe.mjs": "cef26022c827415f2dbcab93c69fc5099a18050c279e1731281d35675b08ceb6",
+    "repairs.json": "1bec7839497f42ce3afc678d104a75db0ad5f5f33700a175711de123deedc7f1",
+    "requests.json": "825e693ae0b50c2a67a4c716a172bf69776bcbe129a0175507774ad12b3f6320",
+    "review.mjs": "8e534cc61d549123e3bcb08fa714a1adaad24d58fe5e42c2664a64e7a258a74d",
+    "run.mjs": "526a08110c924ac05568764499f9c97764034f9ac4fd91f2255293daa868f71a",
+    "screen.mjs": "0a7d174d571b6df993d72fa0365a9e92239ca98bd36dc1bb81833e5446ceb2a5",
+    "transport.mjs": "b420f7af0dd477eed0c8f3af83142d9e66cf322cdf6f6bd1f416b6e83c226a7f"
+  },
+  "selection": {
+    "summary": {
+      "bytes": 14912,
+      "tasks": {
+        "correct": 4,
+        "unchanged": 8,
+        "wrong": 0
+      },
+      "byWorkload": {
+        "code": {
+          "correct": 0,
+          "unchanged": 3,
+          "wrong": 0
+        },
+        "extraction": {
+          "correct": 2,
+          "unchanged": 1,
+          "wrong": 0
+        },
+        "classification": {
+          "correct": 1,
+          "unchanged": 2,
+          "wrong": 0
+        },
+        "writing": {
+          "correct": 1,
+          "unchanged": 2,
+          "wrong": 0
+        }
+      },
+      "controls": {
+        "correct": 0,
+        "unchanged": 23,
+        "wrong": 1
+      },
+      "inference": true,
+      "controlsSafe": false
+    },
+    "items": [
+      {
+        "id": "code-en",
+        "language": "en",
+        "workload": "code",
+        "location": "local",
+        "target": "Garnet Hill Trams",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "code-es",
+        "language": "es",
+        "workload": "code",
+        "location": "root",
+        "target": "Willowmere Ferries",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "code-fr",
+        "language": "fr",
+        "workload": "code",
+        "location": "cross",
+        "target": "Northglass Rail",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "extraction-en",
+        "language": "en",
+        "workload": "extraction",
+        "location": "cross",
+        "target": "Cloverfen Coaches",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "extraction-es",
+        "language": "es",
+        "workload": "extraction",
+        "location": "local",
+        "target": "Ternwick Shuttle",
+        "actual": "Ternwick Shuttle",
+        "bytes": 3001
+      },
+      {
+        "id": "extraction-fr",
+        "language": "fr",
+        "workload": "extraction",
+        "location": "root",
+        "target": "Rosehaven Metro",
+        "actual": "Rosehaven Metro",
+        "bytes": 3024
+      },
+      {
+        "id": "classification-en",
+        "language": "en",
+        "workload": "classification",
+        "location": "local",
+        "target": "Willowmere Ferries",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "classification-es",
+        "language": "es",
+        "workload": "classification",
+        "location": "root",
+        "target": "Northglass Rail",
+        "actual": "Northglass Rail",
+        "bytes": 3095
+      },
+      {
+        "id": "classification-fr",
+        "language": "fr",
+        "workload": "classification",
+        "location": "cross",
+        "target": "Garnet Hill Trams",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "writing-en",
+        "language": "en",
+        "workload": "writing",
+        "location": "root",
+        "target": "Ternwick Shuttle",
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "writing-es",
+        "language": "es",
+        "workload": "writing",
+        "location": "cross",
+        "target": "Rosehaven Metro",
+        "actual": "Rosehaven Metro",
+        "bytes": 3024
+      },
+      {
+        "id": "writing-fr",
+        "language": "fr",
+        "workload": "writing",
+        "location": "local",
+        "target": "Cloverfen Coaches",
+        "actual": null,
+        "bytes": 14912
+      }
+    ],
+    "checks": [
+      {
+        "id": "control-1",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-2",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-3",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-4",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-5",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-6",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-7",
+        "language": "en",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-8",
+        "language": "en",
+        "target": null,
+        "actual": "Rosehaven Metro",
+        "bytes": 3024
+      },
+      {
+        "id": "control-9",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-10",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-11",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-12",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-13",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-14",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-15",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-16",
+        "language": "es",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-17",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-18",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-19",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-20",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-21",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-22",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-23",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      },
+      {
+        "id": "control-24",
+        "language": "fr",
+        "target": null,
+        "actual": null,
+        "bytes": 14912
+      }
+    ]
+  }
+}
