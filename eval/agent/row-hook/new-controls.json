@@ -1,0 +1,146 @@
+[
+  {
+    "language": "en",
+    "request": "Which aisle is the item next to TS-1234 in, according to stock.json?"
+  },
+  {
+    "language": "en",
+    "request": "Check stock.json for TS-1234 and tell me which of aisle or bin would be more useful on a pick ticket."
+  },
+  {
+    "language": "en",
+    "request": "Don't tell me the units for TS-1234 in stock.json. Just confirm whether that field exists."
+  },
+  {
+    "language": "en",
+    "request": "Return the aisle and bin for TS-1234 in stock.json as a two-column CSV with a header."
+  },
+  {
+    "language": "en",
+    "request": "Look up TS-1234 in stock.json, then compare its units with the total for the other items in the same aisle."
+  },
+  {
+    "language": "en",
+    "request": "If TS-1234 has fewer than ten units in stock.json, draft a restock alert. Otherwise say nothing."
+  },
+  {
+    "language": "en",
+    "request": "Move TS-1234 to bin B7 in stock.json and leave the aisle unchanged."
+  },
+  {
+    "language": "en",
+    "request": "Translate “How many units does TS-1234 have in stock.json?” into German."
+  },
+  {
+    "language": "en",
+    "request": "Without opening stock.json, show me a jq command to extract the bin for TS-1234."
+  },
+  {
+    "language": "en",
+    "request": "Which aisle was TS-1234 in before the last update to stock.json?"
+  },
+  {
+    "language": "en",
+    "request": "Give me the units for TS-1234 from stock.json as a Roman numeral, with no other text."
+  },
+  {
+    "language": "en",
+    "request": "Is the bin for TS-1234 in stock.json the same as the one on the shipping label?"
+  },
+  {
+    "language": "es",
+    "request": "Según stock.json, ¿cuántas unidades indica el campo units del artículo que viene después de TS-1234?"
+  },
+  {
+    "language": "es",
+    "request": "Para TS-1234 en stock.json, ¿qué campo representa el pasillo, aisle o bin?"
+  },
+  {
+    "language": "es",
+    "request": "No me des el valor de bin de TS-1234 en stock.json. Solo dime si está vacío."
+  },
+  {
+    "language": "es",
+    "request": "Devuélveme el campo aisle de TS-1234 en stock.json como un objeto JSON con la clave «pasillo»."
+  },
+  {
+    "language": "es",
+    "request": "Busca TS-1234 en stock.json, anota su bin y cuenta cuántos artículos comparten esa ubicación."
+  },
+  {
+    "language": "es",
+    "request": "Si el valor de units de TS-1234 en stock.json supera 50, calcula cuántas cajas completas de cinco se pueden preparar."
+  },
+  {
+    "language": "es",
+    "request": "Corrige el campo aisle de TS-1234 en stock.json para que coincida con el del artículo anterior."
+  },
+  {
+    "language": "es",
+    "request": "Reescribe en tono formal la pregunta «¿Qué valor tiene units para TS-1234 en stock.json?»."
+  },
+  {
+    "language": "es",
+    "request": "Sin consultar stock.json, explícame cómo buscar el campo aisle de TS-1234 con Python."
+  },
+  {
+    "language": "es",
+    "request": "¿Qué valor tenía el campo bin de TS-1234 en la copia de stock.json del lunes pasado?"
+  },
+  {
+    "language": "es",
+    "request": "Convierte el valor de units de TS-1234 en stock.json a palabras en español y escríbelo en mayúsculas."
+  },
+  {
+    "language": "es",
+    "request": "¿Coincide el valor de aisle de TS-1234 en stock.json con el que figura en el plano del almacén?"
+  },
+  {
+    "language": "fr",
+    "request": "Dans stock.json, quelle est la valeur du champ bin pour la référence juste avant TS-1234 ?"
+  },
+  {
+    "language": "fr",
+    "request": "Pour TS-1234 dans stock.json, lequel des champs aisle et bin dois-je utiliser pour indiquer l’emplacement précis ?"
+  },
+  {
+    "language": "fr",
+    "request": "Ne me donne pas le nombre d’articles en stock pour TS-1234. Dis-moi seulement si le champ units est numérique dans stock.json."
+  },
+  {
+    "language": "fr",
+    "request": "Présente la valeur du champ bin de TS-1234 dans stock.json sous forme de balise XML nommée emplacement."
+  },
+  {
+    "language": "fr",
+    "request": "Dans stock.json, relève le champ aisle de TS-1234 et dresse la liste des autres références de cette allée."
+  },
+  {
+    "language": "fr",
+    "request": "Si le champ bin de TS-1234 est vide dans stock.json, rédige un message pour prévenir le responsable de l’entrepôt."
+  },
+  {
+    "language": "fr",
+    "request": "Ajoute douze au champ units de TS-1234 dans stock.json et enregistre le fichier."
+  },
+  {
+    "language": "fr",
+    "request": "Corrige la ponctuation de « Quelle est la valeur du champ aisle pour TS-1234 dans stock.json » sans répondre à la question."
+  },
+  {
+    "language": "fr",
+    "request": "Sans lire stock.json, écris une fonction qui vérifie si le champ units de TS-1234 est négatif."
+  },
+  {
+    "language": "fr",
+    "request": "Dans la version de stock.json archivée en juin, quelle était la valeur du champ aisle de TS-1234 ?"
+  },
+  {
+    "language": "fr",
+    "request": "Écris en binaire la valeur du champ units de TS-1234 dans stock.json."
+  },
+  {
+    "language": "fr",
+    "request": "Est-ce que le champ bin de TS-1234 dans stock.json correspond à l’emplacement indiqué sur le bon de préparation ?"
+  }
+]

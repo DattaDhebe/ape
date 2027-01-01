@@ -27,9 +27,9 @@ export async function protocol() {
   assert.ok(plan.repeats === 2 && plan.uses === 200 && plan.limit === 6 && plan.output === 512);
   const stock = await source('stock.json');
   const records = JSON.parse(stock);
-  const queries = JSON.parse(await source('tasks.json'));
+  const queries = JSON.parse(await source('new-queries.json'));
   const others = JSON.parse(await source('others.json'));
-  const controls = JSON.parse(await source('controls.json'));
+  const controls = JSON.parse(await source('new-controls.json'));
   assert.equal(records.length, 24);
   assert.equal(new Set(queries.map(t => t.sku)).size, 12);
   assert.equal(queries.length, 12);
@@ -76,14 +76,17 @@ export async function protocol() {
       for (const arm of arms) blocks.push({ agent, round, arm, schedule: round === 1 ? schedule : schedule.toReversed() });
     }
   }
-  return { plan, planHash: sha256(raw), blocks, tasks: schedule, controls };
+  return { plan, planHash: sha256(raw), blocks, tasks: schedule, controls,
+    earlier: JSON.parse(await source('controls.json')) };
 }
 
 // Screen before any inference. No expected field or answer reaches the hook.
 export function screen(study) {
   const schema = { file: 'stock.json', key: 'sku', fields: ['aisle', 'units', 'bin'] };
   const selected = [], wrong = [], controls = [];
-  for (const [i, c] of study.controls.entries()) if (select(c.request, schema)) controls.push(i + 1);
+  for (const [i, c] of [...study.controls, ...study.earlier].entries()) {
+    if (select(c.request, schema)) controls.push(i + 1);
+  }
   for (const t of study.tasks) {
     const data = fact(t);
     if (data === null) continue;
@@ -182,7 +185,7 @@ async function main() {
   const checked = screen(study);
   console.log('Request screen:', JSON.stringify(checked));
   if (process.argv[2] === '--verify') {
-    console.log('Verified 18 tasks, 36 controls, 2 repair suites and', Object.keys(study.plan.sources).length, 'frozen inputs.');
+    console.log('Verified 18 tasks, 72 controls, 2 repair suites and', Object.keys(study.plan.sources).length, 'frozen inputs.');
     return;
   }
   if (process.argv[2] !== '--collect') throw Error('Choose --verify or --collect.');

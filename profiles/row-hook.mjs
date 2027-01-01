@@ -52,18 +52,36 @@ export function approve(bytes, config) {
 
 // Allow familiar ways of asking for one field. There is no free text slot.
 // Require an explicit source, ID and field before opening the public file.
-const words = new Set((
-  'a an the of for from in on with to by as at and record item product entry sku id file column field data table ' +
-  'what which is does say have has its this please look up check find read get give show tell me retrieve use using ' +
-  'return output print report reply respond answer only just exactly value raw exact number code single plain text ' +
-  'can you could need want i listed corresponding matching associated ' +
-  'le la les du de des dans pour au sur avec par en un une et l d est quel quelle combien que donne renvoie ' +
-  'affiche fournis trouve consulte indique cherche lis utilise extrais réponds moi uniquement seulement juste ' +
-  'valeur exacte brute seule produit référence article entrée fichier champ colonne code nombre répond ' +
-  'el la de del en para un una con al por según y cuál qué es tiene hay dame da devuelve muestra ' +
-  'indica dime consulta busca lee usa usando extrae responde devuélveme pásame necesito quiero ' +
-  'solo sólo únicamente valor exacto literal número código producto artículo registro campo columna archivo fichero'
-).split(' '));
+const words = new Set(`
+a about according actual actuel actuelle adicional affiche afficher ai al almacenada almacenado
+almacén alone an and answer aparece appears archivo are article artículo as asociada asociado
+associated associé associée at attends au autre available avec besoin brut brute busca by campo
+can cantidad ce cette champ check checking cherche chercher chiffres cifra code colonne column
+columna combien comme como con conocer consulta consultar consulte consulter contained contains
+contenu copia copie copier copy correspond correspondant correspondante corresponde
+corresponding could count cuanto current currently cuál cuántas cuántos código côté d da dame
+dans data dato de del des desde devuelve devuélveme dime dire directamente directly dis
+disponible disponibles do does donne donner donnée du dígitos dímelo el elle else emplacement en
+encuentra enter entrada entrega entry entrée es escribe est está et exact exacta exacte exactly
+exacto extract extrae extraer extraire extrais favor fetch fichero fichier field figura figure
+fila file find for form found fournir fournis from get give has have hay how i id identifiant
+identificador identifier il imprime in indica indicada indicado indicate indique indiquer
+indiqué indiquée inscrit inscrite inventaire inventario inventory is it item its itself j je
+just juste l la le lee left les ligne line lire lis lista listed literal livre locate look
+looking ma many marcada marcado matching me merci mes moi mon montre montrer muestra muéstrame
+más nada name named necesito need needed nom nombre nothing now number número objet obtener
+obtenir obtén of on one only original output par para part paste peux plain plaît please podrías
+por pour pourrait pourriez pouvez print product producto produit provide précise préciser puedes
+pásame quantity quantité que quedan quel quelle quiero qué raw rayon read reading rechercher
+record referencia registro remaining renvoie reply report respond responde response respuesta
+restantes restants reste result resultado retourne retrieve return rien right row référence
+répond réponds réponse s sa saber savoir say se see segun según selon send seul seule seulement
+shelf should show shown shows simply single sku solamente solo son sont stock stored supply sur
+sólo t table tableau tal te tel tell text texto that the there this tiene to total trae trouve
+trouver tu ubicación un una une unidades uniquement unité unités up us usa usando use using
+utilise valeur valor value vez voir vous vérifie vérifier want we what where which with would
+written y you your zone à écris élément únicamente
+`.trim().split(/\s+/u));
 
 export function select(prompt, config) {
   if (!allowed(config) || typeof prompt !== 'string' || prompt.length > 380 ||
@@ -73,7 +91,7 @@ export function select(prompt, config) {
   if (ids?.length !== 1) return null;
   const exact = [config.file, ids[0], ...config.fields, config.key];
   const clean = prompt.replace(/\x60([^\x60]+)\x60/g, (token, v) => exact.includes(v) ? v : token);
-  if (/\x60|(?:[^lLdD]|^)['’]/.test(clean)) return null;
+  if (/\x60|(?:[^lLdDsSjJ]|^)['’]/.test(clean)) return null;
   const parts = clean.replaceAll(config.file, ' FILE ').replaceAll(ids[0], ' RECORD ');
   // Delimiting the literal tokens prevents matching part of another path or ID.
   for (const name of [config.file, ids[0]]) {
@@ -81,17 +99,18 @@ export function select(prompt, config) {
     if (pos < 0 || pos && !/[ ,:¿]/.test(clean[pos - 1]) ||
         !/^(?:$|[ ,:?]|\.(?: |$))/.test(clean.slice(pos + name.length))) return null;
   }
-  if (/[0-9-]/.test(parts)) return null;
-  const tokens = parts.split(/[ .,?¿:'’]+/).filter(Boolean);
-  const hits = tokens.filter(t => config.fields.includes(t));
+  if (/[0-9]|--/.test(parts)) return null;
+  const tokens = parts.split(/[ .,?¿:'’-]+/).filter(Boolean);
+  if (tokens.some((t, i) => t === config.key && tokens[i + 1] !== 'RECORD')) return null;
+  const hits = [...new Set(tokens.filter(t => config.fields.includes(t)))];
   if (hits.length !== 1 || tokens.filter(t => t === 'FILE').length !== 1 ||
       tokens.filter(t => t === 'RECORD').length !== 1 || tokens.length > 48 ||
       tokens.some(t => !['FILE', 'RECORD', config.key, hits[0]].includes(t) && !words.has(t.toLowerCase()))) return null;
   const ordinary = tokens.filter(t => !['FILE', 'RECORD', config.key, hits[0]].includes(t)).map(t => t.toLowerCase());
   // A second object, even the ID itself, could be another requested value.
-  if (/\b(?:and|et|y)\b(?! +(return|output|print|give|show|reply|respond|answer|renvoie|donne|réponds|affiche|devuelve|muestra|dame|responde)\b)/i.test(parts) ||
-      /\b(?:and|et|y) +(return|output|print|give|show|reply|respond|answer|renvoie|donne|réponds|affiche|devuelve|muestra|dame|responde)\b.*\bsku\b/i.test(parts)) return null;
-  if (!ordinary.some(t => /^(?:what|which|find|get|give|show|tell|retrieve|return|output|print|reply|answer|look|need|want|quel|quelle|combien|donne|renvoie|affiche|trouve|indique|cherche|extrais|réponds|cuál|qué|dame|da|devuelve|muestra|indica|dime|busca|extrae|responde|devuélveme|pásame|necesito|quiero)$/.test(t))) return null;
+  if (/\b(?:and|et|y)\b(?! +(return|output|print|give|show|reply|respond|answer|renvoie|donne|réponds|affiche|devuelve|muestra|dame|responde|nothing else|nada más|rien d.autre)\b)/i.test(parts) ||
+      /\b(?:and|et|y)\b.*\bsku\b/i.test(parts)) return null;
+  if (!ordinary.some(t => /^(?:what|which|find|get|give|show|tell|retrieve|return|output|print|reply|answer|look|need|want|read|how|where|check|extract|provide|fetch|copy|quel|quelle|combien|donne|renvoie|affiche|trouve|indique|cherche|extrais|réponds|retourne|montre|précise|écris|dis|peux|pouvez|cuál|qué|dame|da|devuelve|muestra|indica|dime|busca|extrae|responde|devuélveme|pásame|necesito|quiero|cuántas|cuántos|escribe|imprime|muéstrame|obtén)$/.test(t))) return null;
   return { id: ids[0], field: hits[0] };
 }
 

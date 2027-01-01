@@ -34,15 +34,17 @@
   "decision": "For each agent and workload require matched openings, complete usage, no lost first pass and at least 30% savings at both prices in both rounds and pooled. Also apply 50% for stretch. Language slices are descriptive. All four workloads must pass to claim overall success. Zero passes mean undefined unit cost. Missing charges and unmatched cases are inconclusive. Retain existing defaults if the comparison fails.",
   "interruption": "Fail at six calls if unfinished and on any request reaching the output or context ceiling. Record each start, dispatch and provider charge. Reject duplicate turns. A missing charge fails its attempt and invalidates cost for its groups. Resume remaining tasks on a fresh server after a missing charge. Retry up to three server startup timeouts only before work. Resume the collector only after complete blocks. Never replay a started attempt or publish private replies, local logs or opening digests.",
   "sources": {
+    "new-queries.json": "15b955bebefdfdcfc6d6fbb594ae0a8308621502a027e199bcdadc86c7c153b6",
+    "new-controls.json": "3d2ea32390c344d6450d3160270d3626c2a0630e89db656aa41116f1d63d8da4",
     "client.mjs": "e9090a7a3719dce363a0d35c4b576ca57abced6e7aac68a1bb5e4fd339c3cb98",
     "probe.mjs": "59a4d3d02406a567cb3a4e5d890cf265f181f1b81943194cad1d94f6b139a8c3",
     "transport.mjs": "1dd52ae07741fc7776f53d190852ae6ffbf631d7afbafbe3f186dd235b3214c9",
-    "run.mjs": "9fab0b3de12cf2f28c99eda8e41af95030db0fb1c643e12ee6009acc67448392",
+    "run.mjs": "17d4b6398147b72a625c10445c148197f75282944950367ffbbbc8cd980595c3",
     "tasks.json": "b3cab926ef5aa37fa325a1b4d7cbdb760e35cdc26924833b34d9448ad1e1f36d",
     "others.json": "bf9d43054add12c2bbc08aa90a1f69eb6128a4a926cad8ed533d1f7d2b4fe163",
     "stock.json": "bdf81765b5814d74c0fa0d19e3e94263c26f7e6399d21442bd4a60700573f578",
     "controls.json": "7c9e15c56f2279aaac1c5f491e2a4a2c5747fc7db31f87091119a58825ba18a0",
-    "../../../profiles/row-hook.mjs": "91cbb9a9ceefb49a34ad0785f74897df72ec9fe463bee118a25f41fb53ba1593",
+    "../../../profiles/row-hook.mjs": "36d7484358d0ae2a91a50439d7903120c6f4b8c884e30abee6ee0f6fc9de8064",
     "../../../row-setup.mjs": "d3a1b679649da1c1fdd9814afc6eb8476eb2e23b97d8d068358ca74cfcbc0911",
     "../../../on-demand-setup.mjs": "b57804d6bf7d22799691db3cadee054655124ac28afab6fe7f44c73ee8e1b62f",
     "../../../docs/row-hook/score.mjs": "867beffa765550a1b723d8cc7ad2c7a1eaefb25150e842a3c6c75e37672eba1b",
@@ -74,5 +76,6 @@
     "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
     "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
     "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
-  }
+  },
+  "revision": "The first independent screen in 073146a selected one of twelve questions and none in Spanish or French. Zero controls fired. The diagnostic run was deferred without inference to focus on multilingual coverage. The original questions are retired. With a broader closed vocabulary and repeated mentions of the same column allowed, freeze new independent requests and negative controls. Same public table and six untouched mixed tasks. Check both sets of controls. Everything else, including scoring, tool settings and schedule, remains unchanged. No tuning on the new panel."
 }
