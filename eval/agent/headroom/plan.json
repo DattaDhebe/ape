@@ -1,0 +1,21 @@
+{
+  "study": "Can two verified tool argument failures on the same local request identify one step that needs more output room? Measure counter availability, additional tokens and verified repairs. This diagnostic cannot reprice any older session or establish a savings target.",
+  "source": {
+    "benchmark": "clubs",
+    "manifest": "6ed569022a5760d51b1ba7ac7fe208ad885bf6e4a389afa9a7b213141d372e73",
+    "cases": [
+      "code-en",
+      "code-es",
+      "code-fr"
+    ]
+  },
+  "uses": 200,
+  "base": 768,
+  "ceiling": 2048,
+  "rounds": 2,
+  "design": "Retired synthetic repairs only. Use the original full project in both native clients, with the original model, tools, settings and tests. One fresh home and cold one-slot local server per attempt, warm within a session. No lookup filter, added instructions, new tools, retries, routing or answer edits. This changes the cache schedule from the historical study. Do not treat the old four failures as observations in the new learner.",
+  "learn": "Two independent original attempts per task and client, second round in reverse order. A verified provider tool-json failure twice at an identical prefix of calls with only completed read-only tools permits one higher allowance there. Fingerprint the client, project, model and actual provider inputs including tools, instructions, tool results and user text. Normalize ephemeral session metadata and linked tool invocation IDs only. No filenames, labels, turn numbers or grades as decision rules. Learn once, freeze before comparison. No provider retries. On zero qualifying prefixes across both agents stop after these 12 attempts.",
+  "compare": "If any prefix qualifies, run all three tasks on both agents for two more rounds in both setups, including every unchanged fallback. Round one runs original then adaptive for Codex and adaptive then original for Claude Code. Reverse the order of tasks, clients and setups for round two. Require matched openings in each pair. Identify whether the call prefixes through the intervention matched before changing the allowance. Attribute a recovered counter only if both reach the learned prefix, baseline lacks usage due to tool-json there and the other has a complete charge there. Report verified repairs separately. Count every observed attempt. No inference after an incomplete charge within an attempt.",
+  "grades": "Use the clubs grading rule. Require a delivered nonempty answer, a changed implementation passing the same 10 executable tests with input preservation and a successful public check after its last save. First and eventual passes coincide.",
+  "pricing": "Use both illustrative price cards in the original plan. Report measured subtotals including failed calls and tool turns, unknown totals on any missing charge, undefined unit cost with zero successes. Show observed learning spend separately and charge the adaptive setup once over 200 future uses per client. No provider fees for local tools, tests or matching. No paid bill. No deployment from a diagnostic, even if it succeeds."
+}
