@@ -1,15 +1,16 @@
 import { compare, summarize } from '../row-hook/library-score.mjs';
 import { metered } from '../row-hook/coverage.mjs';
 
-// Both frozen studies use the same scoring contract. Load one public panel
-// per page so the studies cannot share rows, counts or cached responses.
-const transit = document.documentElement.dataset.study === 'transit' ? await import('./transit.mjs') : null;
-const data = transit?.data ?? (await import('./library-data.mjs')).default;
-const sizes = transit ? null : (await import('./library-layout.mjs')).sizes;
+// Import one evidence set per page. A paired study has no third setup.
+const study = document.documentElement.dataset.study;
+const panel = study === 'clubs' ? await import('./clubs.mjs') :
+  study === 'transit' ? await import('./transit.mjs') : null;
+const data = panel?.data ?? (await import('./library-data.mjs')).default;
+const sizes = panel ? null : (await import('./library-layout.mjs')).sizes;
 const $ = key => document.getElementById(key);
-const arms = ['baseline', 'scoped', 'optimized'];
-const names = transit?.names ?? { baseline: 'Full', scoped: 'Folders', optimized: 'Overview' };
-const colors = ['original', 'installed', 'compact'];
+const names = panel?.names ?? { baseline: 'Full', scoped: 'Folders', optimized: 'Overview' };
+const arms = Object.keys(names);
+const colors = panel?.compare ? ['original', 'compact'] : ['original', 'installed', 'compact'];
 const work = { code: 'Repair', classification: 'Label', extraction: 'Extraction', writing: 'Writing' };
 const modes = {
   unit: ['Estimated USD per success', 'All estimated spend divided by first passes. Zero passes leave the price undefined.'],
@@ -17,11 +18,12 @@ const modes = {
   tokens: ['Total tokens', 'Fresh input, cache reads, cache writes and output across all attempts.'],
   spend: ['Estimated USD spent', 'Includes failed attempts and all measured model calls, even when the client failed to finish.'],
   nCalls: ['Model calls', 'Includes tool turns, corrections and interrupted calls.'],
-  ...transit ? { nTools: ['Tool calls', 'Includes reads, searches, saves, checks and rejected tool requests.'] } :
+  ...panel ? { nTools: ['Tool calls', 'Includes reads, searches, saves, checks and rejected tool requests.'] } :
     { references: ['Folder guide reads', 'Successful reads of a nested guide by tool. Automatic loading and searches are excluded.'] },
 };
-const summaries = summarize(data.rows);
-const choices = [compare(data.rows), compare(data.rows, 'baseline', 'scoped'), compare(data.rows, 'scoped', 'optimized')];
+const summaries = panel?.summarize ? panel.summarize(data.rows, data.order) : summarize(data.rows);
+const choices = panel?.compare ? [panel.compare(data.rows, data.order)] :
+  [compare(data.rows), compare(data.rows, 'baseline', 'scoped'), compare(data.rows, 'scoped', 'optimized')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const buttons = [...document.querySelectorAll('[data-key]')];
 const query = new URLSearchParams(location.search);
@@ -58,13 +60,13 @@ function render() {
     const value = row[key];
     fill.style.width = (value ?? 0) / max * 100 + '%';
     rail.append(fill);
-    const label = value === null ? (row.missing ? 'Unknown' : 'Undefined') :
+    const label = value === null ? (measure === 'unit' && !row.passed ? 'Undefined' : 'Unknown') :
       measure === 'passed' ? value + ' / ' + row.attempts :
         ['unit', 'spend'].includes(measure) ? currency(value) : group(value);
     line.append(make('span', names[row.arm]), rail, make('strong', label));
     $('bars').append(line);
   }
-  const change = choices[Number($('pair').value)].find(isSelected);
+  const change = choices[Number($('pair')?.value ?? 0)].find(isSelected);
   const selected = [change.baseline, change.optimized].map(a => totals.find(t => t.arm === a));
   const rate = full ? change.fullSaved : change.saved;
   const sign = rate > 0 ? 'lower' : rate < 0 ? 'higher' : '';
@@ -75,7 +77,7 @@ function render() {
     ' correct · ' + change.gained + ' gained · ' + change.lost + ' lost';
   $('outcome').classList.toggle('lost', change.lost > 0);
   const reason = selected.some(t => !t.matched) ? 'The openings did not all match.' :
-    selected.some(t => t.missing) ? 'A model call has unknown usage.' :
+    selected.some(t => t.tokens === null) ? 'A model call has unknown usage.' :
     selected.some(t => !t.passed) ? 'At least one setup had zero successes.' :
     rate === null ? 'The cache restarts did not match.' :
     change.lost ? 'At least one previously correct answer failed.' :
@@ -91,13 +93,13 @@ function inspect(row, button) {
   const result = row.passed ? 'Passed' : row.status !== 'complete' ? 'Failed (' + (row.failure || row.status) + ')' :
     row.workload !== 'code' ? 'Failed grading' : !row.edited ? 'No saved edit' :
       !row.working ? 'Saved code failed grading' : 'No passing check after the edit';
-  const summary = m.missing ? 'Incomplete usage' : group(m.tokens) + ' tokens · ' +
-    currency($('price').value === '1' ? m.fullSpend : m.spend);
+  const summary = (m.missing ? 'Incomplete usage · measured subtotal only · ' : '') +
+    group(m.tokens) + ' tokens · ' + currency($('price').value === '1' ? m.fullSpend : m.spend);
   $('receipt').textContent = names[row.arm] + ' · ' + row.id + ' · Round ' + row.round + ' · ' + result +
     '. ' + summary + '. Recorded tokens include ' + group(m.input) + ' fresh, ' + group(m.read) +
     ' read from cache, ' + group(m.write) + ' written to cache and ' + group(m.output) +
     ' generated. ' + row.tools.length + ' tool calls' +
-    (transit ? '. ' + transit.guide(row) : ', ' + row.references + ' folder reads.');
+    (panel ? '. ' + panel.guide(row) : ', ' + row.references + ' folder reads.');
 }
 
 function attempts() {
@@ -115,7 +117,7 @@ function attempts() {
     const task = make('span', work[r.workload] + ' ');
     task.className = 'task';
     task.append(make('small', r.language.toUpperCase() + ' · Round ' + r.round));
-    if (transit) task.append(make('small', transit.label(r.id)));
+    if (panel) task.append(make('small', panel.label(r.id)));
     grid.append(task);
     for (const arm of arms) {
       const row = rows.find(t => t.arm === arm && t.round === r.round && t.id === r.id);
@@ -167,11 +169,12 @@ function play() {
 }
 for (const id of ['agent', 'workload', 'price', 'round', 'pair']) {
   const select = $(id);
+  if (!select) continue;
   if ([...select.options].some(o => o.value === query.get(id))) select.value = query.get(id);
-  select.onchange = () => { pause(); render(); attempts(); transit?.refresh(); };
+  select.onchange = () => { pause(); render(); attempts(); panel?.refresh(); };
 }
 for (const b of buttons) b.onclick = () => { pause(); measure = b.dataset.key; render(); };
-if (!transit) for (const b of $('start').children) b.onclick = () => { pause(); layout(b.dataset.start); };
+if (!panel) for (const b of $('start').children) b.onclick = () => { pause(); layout(b.dataset.start); };
 $('play').onclick = play;
 $('attempts').ontoggle = () => { if ($('attempts').open) pause(); };
 motion.addEventListener('change', () => { if (motion.matches) pause(); });
@@ -180,6 +183,6 @@ $('offline').hidden = true;
 $('chart').hidden = false;
 render();
 attempts();
-if (transit) transit.mount(pause);
+if (panel) panel.mount(pause);
 else layout('root');
 if (!motion.matches && query.get('play') === '1') play();

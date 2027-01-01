@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-study="clubs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Can shorter lookups lower cost per correct answer? · APE</title>
+  <meta name="description" content="Check 168 local Codex and Claude Code sessions. Inspect English, Spanish and French lookups, failures, estimated costs and the next task’s cache reuse.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/clubs.html">
+  <link rel="stylesheet" href="../state/state.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="transit.css">
+  <link rel="stylesheet" href="clubs.css">
+  <script type="module" src="library.mjs?v=3"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#layout">Cache reuse</a>
+  <a href="#lookup">12 lookups</a>
+  <a href="transit.html">Transport study</a>
+  <a href="../benchmarks/">Benchmarks</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">Club handbook · 168 local sessions · Qwen3 4B Instruct</p>
+  <h1>Can shorter lookups lower cost per correct answer?</h1>
+  <p class="lead">Both setups got the same project rules and user requests. The filter sent one club entry for six of twelve lookups. It kept the whole handbook for the other six and all nine repairs, classifications and writing tasks.</p>
+  <p class="fine"><strong>Only Claude Code lookups met the target.</strong> The same French question accounted for both new passes. Four repair calls had unknown usage, so total Claude Code savings are unknown. Codex used six more calls on one Spanish question.</p>
+  <p class="fine"><a href="?agent=claude&amp;workload=extraction#chart">Claude Code lookups</a> · <a href="?agent=codex&amp;workload=extraction#chart">Codex lookups</a> · <a href="#lookup">Inspect all twelve questions ↓</a></p>
+  <p id="offline" class="fine">Read the <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/results.md">result tables</a> if the interactive chart is unavailable.</p>
+  <section id="chart" class="surface" aria-labelledby="measure" hidden>
+    <div class="head">
+      <h2 id="measure">Estimated USD per success</h2>
+      <button id="play" type="button">Play metrics</button>
+    </div>
+    <div class="controls">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload">
+        <option value="all">All tasks</option>
+        <option value="code">Repair</option>
+        <option value="extraction">Extraction</option>
+        <option value="classification">Classification</option>
+        <option value="writing">Writing</option>
+      </select></label>
+      <label>Attempts<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+      <label>Cache read price<select id="price"><option value="0">10% of input</option><option value="1">Full input</option></select></label>
+    </div>
+    <div class="question" role="group" aria-label="Chart measure">
+      <button type="button" data-key="unit">Cost per success</button>
+      <button type="button" data-key="passed">First passes</button>
+      <button type="button" data-key="tokens">Tokens</button>
+      <button type="button" data-key="spend">Spend</button>
+      <button type="button" data-key="nCalls">Model calls</button>
+      <button type="button" data-key="nTools">Tool calls</button>
+    </div>
+    <div id="bars"></div>
+    <p id="measure-note" class="fine"></p>
+    <section class="finding" aria-label="Matched task comparison">
+      <strong>Original → Lookup filter</strong>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="delta"></h3>
+        <p id="outcome"></p>
+      </div>
+    </section>
+    <p class="fine" id="decision"></p>
+    <details id="attempts">
+      <summary>Inspect matched attempts</summary>
+      <p>Each row is the same task and round under two setups. The task label shows what the filter chose. Select a result to see charges and failed checks. EN, ES and FR indicate English, Spanish and French.</p>
+      <div id="attempt-grid"></div>
+      <p id="receipt" role="status"></p>
+    </details>
+    <details>
+      <summary>How the estimates work</summary>
+      <p>All attempts count, including failures and corrections within a session. There were no separate retries, so first and eventual pass rates coincide. Each round started cold for each setup and client. Its 21 tasks shared one cache slot. Round two reversed the order.</p>
+      <p>Illustrative USD per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for reads. Local setup over 200 uses and tools carry no provider fees. There was no hosted bill. Spend includes every recorded call. Divide by correct tasks to get cost per success.</p>
+      <p>Zero passes leave the unit cost undefined. Missing usage, mismatched opening messages or unmatched cache restarts can rule out savings. The 30% target and 50% stretch goal require both prices, each round and no lost passes. Overall success also requires all four workloads in each client.</p>
+      <p>Repairs require a changed file, ten passing tests and a successful public check after the last edit. Extraction and classification require exact values. Three independent AI reviewers vote on four criteria per anonymous writing response. Every criterion needs a majority.</p>
+    </details>
+    <p class="fine"><a href="clubs.csv" download>Download 168 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/results.md">All tables ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/clubs">Reproduce the study ↗</a></p>
+  </section>
+  <section id="lookup" class="surface" aria-labelledby="lookup-title">
+    <p class="kicker">English · Spanish · French</p>
+    <h2 id="lookup-title">Which questions kept the full handbook?</h2>
+    <p class="fine"><strong>The filter stays off.</strong> It kept the full guide for 35 of 36 separate controls. A French question left the second activity unnamed, and the filter dropped context it needed.</p>
+    <p class="fine">Choose a question to compare the guide size and first passes for the selected client and round. The bars measure guide bytes. The chart above includes actual model tokens and failures.</p>
+    <div id="lookups" role="group" aria-label="Lookup by language and question number"></div>
+    <div id="lookup-detail" aria-live="polite" aria-atomic="true">
+      <h3 id="lookup-label"></h3>
+      <div class="track compact" aria-hidden="true"><b id="entry"></b></div>
+      <p id="lookup-result"></p>
+    </div>
+    <p class="fine"><a href="#chart">Change client or round ↑</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/requests.json">Read the synthetic questions ↗</a></p>
+  </section>
+  <section id="layout" class="surface" aria-labelledby="layout-title">
+    <p class="kicker">The first model call · <span id="cache-state"></span></p>
+    <h2 id="layout-title">What happened after a shorter request?</h2>
+    <p class="fine">Each sequence follows one round in execution order. Choose a group to compare the same first calls with and without the filter. A shortened first task counts as shortened even when it starts cold.</p>
+    <div id="group" class="question" role="group" aria-label="Which openings to compare">
+      <button type="button" data-group="short">Shortened</button>
+      <button type="button" data-group="after">Full after short</button>
+      <button type="button" data-group="stable">Full after full</button>
+      <button type="button" data-group="cold">Full cold start</button>
+    </div>
+    <div id="sequence"></div>
+    <div id="cache-detail" aria-live="polite" aria-atomic="true">
+      <h3 id="cache-heading"></h3>
+      <p id="cache-note"></p>
+      <div id="cache-bars"></div>
+    </div>
+    <p class="fine">Solid bars show fresh input. Stripes show cache reads. Both cover the first call only. These tokens already count in the main comparison. The two Claude Code rounds had interruptions, so the cache check excludes them. The order, language and task type vary together. This check cannot predict a different sequence of work.</p>
+    <p class="fine"><a href="#chart">Change client or round ↑</a> · <a href="transit.html">Earlier transport study</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/clubs/results.md">All evidence ↗</a></p>
+  </section>
+</main>
+<footer class="wrap"><a href="../">APE home</a><a href="../row-hook/#languages">Language checks</a><a href="../compare/">Compare your runs</a></footer>
+</body>
+</html>

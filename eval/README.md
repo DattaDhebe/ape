@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**▶ Inspect an extraction-only filter**](https://dattadhebe.github.io/ape/scope/clubs.html?play=1) · [168 sessions](agent/clubs/README.md) · [254 of 258 calls metered](agent/clubs/results.md). Only Claude Code lookups met the threshold, with 33.99% lower estimated cost per success and 14/24 → 16/24 correct. Codex stayed at 8/24 and cost 0.52% more per lookup. Claude Code overall cost is unknown. One failed control keeps filtering off.
+
 [**▶ Compare named references**](https://dattadhebe.github.io/ape/scope/transit.html?play=1) · [144 sessions](agent/transit/README.md) · [All 301 calls](agent/transit/results.md) · [Earlier museum screen](agent/museum/README.md). Only extraction met the cost and first-pass thresholds in both clients. Lost repairs and an ambiguous control keep selection off.
 
 [**▶ Compare three handbook layouts**](https://dattadhebe.github.io/ape/scope/library.html?play=1) · [144 paired client sessions](agent/library/README.md) · [Costs by workload and round](agent/library/results.md). The overview cut tokens in both clients. Codex lost two correct extractions and Claude Code lost ten first passes. The experiment stays off by default.

@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Does filtering exact lookups work without adding a coding rule?
+
+In [168 matched sessions](eval/agent/clubs/README.md), **only Claude Code extraction** met the target. First passes rose from 14/24 to 16/24. Estimated cost per correct lookup fell 33.99% with discounted cache reads and 33.92% with full-price reads. One French answer changed twice. Codex held at 8/24 and cost 0.52% more with discounted reads.
+
+All workloads together cost Codex 7.76% more per success with 11/42 passes either way. Claude Code improved from 19/42 to 21/42. Four failed repair calls lacked usage, so the total cost comparison is inconclusive. A separate French control lost necessary context. Keep the filter off in both clients. [Inspect the attempts and cache effects](https://dattadhebe.github.io/ape/scope/clubs.html).
+
 ### What happens when APE can identify a named reference?
 
 In [144 transport sessions](eval/agent/transit/README.md), only extraction passed the threshold for both clients. Three questions each ran twice. Estimated cost per correct extraction fell 78.47% for Codex and 30.99% for Claude Code at discounted prices. Across all workloads Codex went from 6/24 to 8/24 and lost four previously correct attempts. Claude Code went from 6/24 to 7/24 and lost one. The [museum screen](eval/agent/museum/README.md) stopped before inference and the transport selector removed needed information in one ambiguous request. Both stay off. [Inspect the paired results and cache reuse](https://dattadhebe.github.io/ape/scope/transit.html).
@@ -183,7 +189,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-The [transport comparison](eval/agent/transit/README.md) isolated the coding rule from reference selection. Next, test an extraction-only adapter against an unchanged project without adding coding instructions to unrelated work. Use fresh questions and multi-provider controls, including transfers where only one provider is named. Measure the next request as well. In the reversed Codex sequence, four full openings after shorter ones replaced 6,448 cached tokens with fresh input. Keep automatic use off until ambiguity checks and matched first passes hold.
+The [lookup study](eval/agent/clubs/README.md) isolated filtering from the coding rule. Before trying a new selector, check ambiguous alternatives on unseen controls. Include requests that name only one of two possible subjects. Test any qualifying client and model separately on new questions. Measure all follow-up tool calls and cache reuse. Six extra calls on a single Codex lookup erased the initial token reduction, and nine later full openings shifted 19,240 tokens from cache to fresh input. Resolve missing usage on malformed tool replies before relying on overall repair costs.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.

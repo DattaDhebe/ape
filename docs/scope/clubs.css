@@ -1,0 +1,13 @@
+#attempt-grid{grid-template-columns:minmax(8em,1.5fr) repeat(2,1fr)}
+#lookup h2{margin-top:8px}
+#lookups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+#lookups span{display:block;font-weight:450;font-size:.9rem}
+#lookup-detail{background:var(--tint);padding:18px;border-radius:12px}
+#lookup-detail .track{margin:14px 0;background:var(--line)}
+#sequence ol{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(prefers-reduced-motion:no-preference){#entry{transition:width .36s ease-out}}
+@media(max-width:720px){#sequence ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  #attempt-grid,#lookups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lookups button{font-size:.91rem;padding:7px 4px}
+}

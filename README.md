@@ -129,6 +129,21 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Does a shorter lookup cost less?
+
+[**▶ Compare 168 sessions**](https://dattadhebe.github.io/ape/scope/clubs.html?play=1) · [Claude Code lookups](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude&workload=extraction&play=1) · [Codex lookups](https://dattadhebe.github.io/ape/scope/clubs.html?workload=extraction&play=1) · [Test your own wording offline](docs/tools.md#test-a-single-field-lookup-locally)
+
+The original and filtered projects used identical rules. Here’s what changed on **12 English, Spanish and French lookup questions, each run twice**, including every fallback. Prices are estimates for local Qwen3 4B Instruct with discounted cache reads.
+
+| Client | First passes | Tokens | USD per correct lookup | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Claude Code | 14/24 → 16/24 | 123,709 → 93,196 | $0.008889 → $0.005867 | **33.99% lower** |
+| Codex | 8/24 → 8/24 | 202,040 → 212,490 | $0.009755 → $0.009806 | 0.52% higher |
+
+Both new Claude Code passes came from the same French question. Codex made six extra calls on one Spanish question. Across **all four workloads**, Codex stayed at 11/42 and cost 7.76% more per success. Claude Code rose from 19/42 to 21/42. Four repair calls lacked usage, so its overall cost is unknown.
+
+**The filter stays off.** It dropped needed context on one of 36 separate ambiguity checks. [Read the study](eval/agent/clubs/README.md) · [Check both prices and rounds](eval/agent/clubs/results.md) · [Inspect the next task’s cache use](https://dattadhebe.github.io/ape/scope/clubs.html#layout)
+
 ### What if the request names one company?
 
 [**▶ Compare 144 sessions**](https://dattadhebe.github.io/ape/scope/transit.html?play=1) · [**▶ Extraction in Codex**](https://dattadhebe.github.io/ape/scope/transit.html?workload=extraction&play=1) · [**▶ Extraction in Claude Code**](https://dattadhebe.github.io/ape/scope/transit.html?agent=claude&workload=extraction&play=1) · [See the next request’s cache reads](https://dattadhebe.github.io/ape/scope/transit.html#layout)

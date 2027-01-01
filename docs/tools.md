@@ -96,6 +96,32 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](../eval/agent/readback/README.md).
 
+## Test a single-field lookup locally
+
+From a source checkout, run the [preview](../lookup-check.mjs) with Node.js 22 or 24. This example reads only the sample club handbook. The [benchmark](https://dattadhebe.github.io/ape/scope/clubs.html#lookup) also includes project instructions, so its guide sizes differ.
+
+```sh
+echo "What is the exact junior league registration code for Elm Chess Club?" | node lookup-check.mjs --sample
+node lookup-check.mjs --help
+```
+
+For a private test, save a UTF-8 file **outside the checkout** and pipe its contents to `node lookup-check.mjs --check`. Use a few examples where the full guide must survive, including ambiguous questions. The `reference` must occur exactly once in `guide`. Choose only independent entries that carry all their own exceptions.
+
+```json
+{
+  "guide": "Keep this rule.\n## Pine Hill\nCode PH.\n## West Bay\nCode WB.",
+  "reference": "## Pine Hill\nCode PH.\n## West Bay\nCode WB.",
+  "cases": [
+    {"request": "Exact code for Pine Hill?", "keep": "Pine Hill"},
+    {"request": "Compare both codes.", "keep": null}
+  ]
+}
+```
+
+Use `keep` for the exact heading without `## ` or set it to `null` to require every byte of the guide. The preview compares both client adapters with those expected bytes. It prints counts and case numbers starting at one, without saving or echoing the input. Exit codes are 0 for agreement, 1 for a mismatch and 2 for invalid input or a failed check.
+
+This experiment recognizes a limited set of English, Spanish and French phrases. It expects 2–16 Latin-script headings with distinct first words, up to 32,768 guide bytes and 1–100 cases. The [independent controls](../eval/agent/clubs/README.md#where-selection-failed) exposed an ambiguous French request. Keep the filter off in normal use. Previewing a match starts no agent, changes no files and cannot measure model accuracy or cost.
+
 ## Check a named reference offline
 
 [See which requests kept the full guide](https://dattadhebe.github.io/ape/scope/transit.html#chart) and [inspect the next request’s cache reads](https://dattadhebe.github.io/ape/scope/transit.html#layout). The local adapter is a source-checkout experiment. Ordinary setup leaves both agents unchanged by this experiment.
