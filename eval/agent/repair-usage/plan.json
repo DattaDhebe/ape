@@ -1,0 +1,21 @@
+{
+  "question": "Can the local provider fail to report usage when the third response in a repair runs out of room for tool arguments?",
+  "scope": "Development diagnosis only. Separate fresh repetitions of the two retired public repair tasks. Never replace, impute, resume or regrade a prior benchmark attempt.",
+  "study": "6958ece1cd40a6b88a0666aa0142258af19fb5a1",
+  "clients": [
+    "claude",
+    "codex"
+  ],
+  "tasks": [
+    "code-es",
+    "code-en"
+  ],
+  "rounds": 2,
+  "limits": [
+    512,
+    2048
+  ],
+  "call": 3,
+  "protocol": "Inherit frozen row-hook runtime, tools, native project rule, 16384 context, six-call ceiling and executable criteria. No hook in either setup. Each trial starts with an empty local model cache, a fresh home and the same public inventory and source files. Compare unchanged 512 against 2048 for call three only. Reverse full sequence in the second round. Validate paired openings. Track each dispatch, meter, failed call number, category and tool events. Distinguish missing usage from a failed task with valid usage. Require a nonempty answer and passing public check after the final valid edit, including eight hidden tests. One attempt per session, no external retries. A provider error cannot establish how many tokens were generated or the reason for any historical interruption.",
+  "decision": "Compare a missing charge attributed to tool argument JSON with a complete metered third response above 512 on the same request and initial tool path. Require both rounds before calling the scenario reproduced. Record failures of the extended setting too. No extrapolation to new tasks, no user-facing default changes or savings claims."
+}
