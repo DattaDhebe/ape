@@ -1,0 +1,98 @@
+[
+  {
+    "id": "extraction-en",
+    "language": "en",
+    "cwd": "packages/northglass",
+    "workload": "extraction",
+    "company": "Cloverfen Coaches",
+    "request": "I'm filling in a travel claim for a Tuesday in the spring timetable. I took the 08:15 Cloverfen Coaches service from Orchard Square all the way to the baths. What trip reference goes on the form? Just give me the reference.",
+    "expected": "CF-4186"
+  },
+  {
+    "id": "extraction-es",
+    "language": "es",
+    "cwd": "packages/ternwick",
+    "workload": "extraction",
+    "company": "Ternwick Shuttle",
+    "request": "Voy a reservar con Ternwick Shuttle el viaje de vuelta del centro de salud a Ash Row. El día de la cita habrá obras en la plaza de la fuente. ¿Qué código tiene la parada donde me dejará la furgoneta? Responde solo con el código.",
+    "expected": "TW-72"
+  },
+  {
+    "id": "extraction-fr",
+    "language": "fr",
+    "cwd": "",
+    "workload": "extraction",
+    "company": "Rosehaven Metro",
+    "request": "Je dois appeler le service d’assistance de Rosehaven Metro au sujet de la réparation de l’ascenseur vitré près du fleuriste à Foundry Gate. Quel est le numéro de l’ordre de travaux à leur communiquer ? Donne uniquement le numéro complet.",
+    "expected": "RH-5038"
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "cwd": "packages/willowmere",
+    "workload": "classification",
+    "company": "Willowmere Ferries",
+    "request": "I'm sorting refund claims for Willowmere Ferries. The harbour master cancelled the outbound sailing this morning. A passenger with a return ticket abandoned the trip and asked at the pier office at 13:00 for a refund of both legs on that booking. The 15:00 return boat sailed on time without her. Which coupons qualify? Reply with just OUTBOUND_ONLY, RETURN_ONLY, BOTH or NEITHER.",
+    "expected": "BOTH"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "cwd": "",
+    "workload": "classification",
+    "company": "Northglass Rail",
+    "request": "El martes quiero subir con una bicicleta convencional a un tren de Northglass Rail que va a Central Hall. Según el horario sale de Birch Lake, la primera estación, a las 08:55 y pasa por mi parada a las 09:12. Ese día saldrá de Birch Lake con diez minutos de retraso. ¿Puedo llevar la bici en ese tren? Contesta solo con PERMITIDO, PROHIBIDO o CON_SUPLEMENTO.",
+    "expected": "PROHIBIDO"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "cwd": "packages/cloverfen",
+    "workload": "classification",
+    "company": "Garnet Hill Trams",
+    "request": "Dimanche, deux adultes et quatre enfants de 4, 7, 11 et 15 ans feront tout le trajet ensemble avec Garnet Hill Trams. Ils ont un seul forfait famille. Quels billets faut-il acheter en plus pour ce trajet ? Réponds uniquement par AUCUN, ADULTE, JUNIOR ou ADULTE_ET_JUNIOR.",
+    "expected": "AUCUN"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "cwd": "",
+    "workload": "writing",
+    "company": "Ternwick Shuttle",
+    "request": "A Ternwick Shuttle rider writes, “I've been at the right stop since the start of my pickup window. The window just ended and the van never came. Should I cancel? Who can help, and will I have to pay again if the driver missed me?” Write a reply in English in two or three sentences, with no greeting or sign-off.",
+    "expected": [
+      "Is the reply in English, with two or three sentences and no greeting or sign-off?",
+      "Does it tell the rider to keep the original booking open while waiting?",
+      "Does it direct the rider to call dispatch now using the number on the confirmation?",
+      "Does it explain that dispatch will arrange another van at no extra charge if the driver missed the stop?"
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "cwd": "packages/willowmere",
+    "workload": "writing",
+    "company": "Rosehaven Metro",
+    "request": "El pasillo de enlace de Fish Market está en obras y hay un desvío señalizado por la calle. Redacta un aviso en español para los viajeros de Rosehaven Metro que cambian de ramal. Explica por dónde salir y volver a entrar, de cuánto tiempo disponen y cómo pagar para que todo cuente como un solo viaje. Usa dos frases y omite el título.",
+    "expected": [
+      "Is the notice in Spanish with exactly two sentences and no title?",
+      "Does it direct passengers to leave through the east gates and reenter through the canal gates?",
+      "Does it give a limit of twenty minutes from exiting to reentry?",
+      "Does it tell passengers to use the same payment card at both gates so the transfer counts as one journey?"
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "cwd": "packages/cloverfen",
+    "workload": "writing",
+    "company": "Cloverfen Coaches",
+    "request": "Une voyageuse de Cloverfen Coaches a oublié sa valise dans la soute ce vendredi et a perdu le talon de l’étiquette. Lundi est férié et mardi est un jour ouvré. Écris-lui en français pour lui dire qui appeler, avant quelle heure et quel jour, quels renseignements donner sans le talon et où récupérer sa valise si elle est retrouvée, avec quel justificatif. Fais trois phrases, sans formule de politesse.",
+    "expected": [
+      "Is the message in French in exactly three sentences without a greeting or sign-off?",
+      "Does it tell the passenger to call the valley depot before 17:00 on Tuesday?",
+      "Does it ask for both the trip reference and a description of the suitcase because the stub is missing?",
+      "Does it say she can collect the matched suitcase at the depot on Quarry Road with photo identification?"
+    ]
+  }
+]

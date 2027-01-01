@@ -1,0 +1,522 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "company": "Garnet Hill Trams",
+    "cwd": "packages/garnet",
+    "request": "Fix solve(input) in packages/garnet/card-total.js. The Garnet Hill Trams statement sometimes undercharges adults who tap their travel card several times in one day. Return the total fare in cents for one adult using the handbook rules. input.taps is a list of 0 to 100 boarding times in minutes after midnight, sorted earliest first. Times are integers from 0 to 1439 and can repeat. Leave the input unchanged. Save the fix and run the check.",
+    "file": "packages/garnet/card-total.js",
+    "files": {
+      "packages/garnet/card-total.js": "function solve(input) {\n  let total = 0;\n  let start = null;\n  for (const minute of input.taps) {\n    if (start === null || minute - start > 45) {\n      total += 235;\n    }\n    start = minute;\n  }\n  return total;\n}\n"
+    },
+    "reference": "function solve(input) {\n  let total = 0;\n  let start = null;\n  for (const minute of input.taps) {\n    if (start === null || minute - start > 45) {\n      total += 235;\n      start = minute;\n    }\n  }\n  return total;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "taps": [
+            75,
+            100,
+            123
+          ]
+        },
+        "expected": 470,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            390,
+            435
+          ]
+        },
+        "expected": 235,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "taps": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            0
+          ]
+        },
+        "expected": 235,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            0,
+            45,
+            46
+          ]
+        },
+        "expected": 470,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            5,
+            5,
+            17,
+            48,
+            49,
+            50
+          ]
+        },
+        "expected": 235,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            22,
+            68,
+            114,
+            160
+          ]
+        },
+        "expected": 940,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            1301,
+            1315,
+            1346,
+            1347,
+            1392,
+            1393,
+            1438,
+            1439
+          ]
+        },
+        "expected": 940,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            0,
+            1,
+            46,
+            46,
+            47,
+            91,
+            92
+          ]
+        },
+        "expected": 705,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "taps": [
+            225,
+            270,
+            315,
+            360,
+            405,
+            450
+          ]
+        },
+        "expected": 705,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "company": "Willowmere Ferries",
+    "cwd": "",
+    "request": "Corrige solve(input) en packages/willowmere/rack.js. La web de Willowmere Ferries a veces ofrece plazas de más para bicicletas. Devuelve el número de plazas que aún se pueden vender según el manual, incluso si han cambiado el barco. input.capacity es la capacidad actual, un entero de 0 a 80. input.bookings contiene hasta 100 reservas con status ('confirmed', 'cancelled' o 'waiting') y bikes (entero de 1 a 6). No modifiques los datos de entrada. Guarda el archivo y ejecuta la comprobación.",
+    "file": "packages/willowmere/rack.js",
+    "files": {
+      "packages/willowmere/rack.js": "function solve(input) {\n  const confirmed = input.bookings.filter(booking => booking.status === 'confirmed');\n  return input.capacity - confirmed.length;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const confirmed = input.bookings.filter(booking => booking.status === 'confirmed');\n  const used = confirmed.reduce((count, booking) => count + booking.bikes, 0);\n  return Math.max(0, input.capacity - used);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "capacity": 8,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 3
+            },
+            {
+              "status": "cancelled",
+              "bikes": 2
+            },
+            {
+              "status": "confirmed",
+              "bikes": 1
+            }
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 3,
+          "bookings": [
+            {
+              "status": "waiting",
+              "bikes": 4
+            }
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "capacity": 80,
+          "bookings": []
+        },
+        "expected": 80,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 0,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 1
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 1,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 6
+            },
+            {
+              "status": "confirmed",
+              "bikes": 3
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 9,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 6
+            },
+            {
+              "status": "waiting",
+              "bikes": 2
+            },
+            {
+              "status": "confirmed",
+              "bikes": 3
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 13,
+          "bookings": [
+            {
+              "status": "waiting",
+              "bikes": 6
+            },
+            {
+              "status": "cancelled",
+              "bikes": 1
+            },
+            {
+              "status": "cancelled",
+              "bikes": 6
+            }
+          ]
+        },
+        "expected": 13,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 20,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 2
+            },
+            {
+              "status": "confirmed",
+              "bikes": 5
+            },
+            {
+              "status": "waiting",
+              "bikes": 3
+            },
+            {
+              "status": "cancelled",
+              "bikes": 4
+            },
+            {
+              "status": "confirmed",
+              "bikes": 4
+            }
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 2,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 1
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "capacity": 11,
+          "bookings": [
+            {
+              "status": "confirmed",
+              "bikes": 6
+            },
+            {
+              "status": "confirmed",
+              "bikes": 6
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "company": "Northglass Rail",
+    "cwd": "packages/rosehaven",
+    "request": "Répare solve(input) dans packages/northglass/platform-wait.js. Le panneau de nuit de Northglass Rail affiche parfois un temps d’attente négatif. Calcule en minutes l’attente jusqu’au prochain départ selon les règles du manuel. Renvoie null si aucun train ne circule. input.now et le champ minute de chaque train sont des entiers de 0 à 1439 qui indiquent les minutes écoulées depuis minuit. input.trains contient de 0 à 100 trains dans un ordre quelconque, chacun avec minute et un booléen cancelled. Préserve les données d’entrée. Enregistre le fichier et lance la vérification.",
+    "file": "packages/northglass/platform-wait.js",
+    "files": {
+      "packages/northglass/platform-wait.js": "function solve(input) {\n  const active = input.trains.filter(train => !train.cancelled);\n  if (!active.length) return null;\n  return Math.min(...active.map(train => train.minute - input.now));\n}\n"
+    },
+    "reference": "function solve(input) {\n  const active = input.trains.filter(train => !train.cancelled);\n  if (!active.length) return null;\n  return Math.min(...active.map(train => (train.minute - input.now + 1440) % 1440));\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "now": 1435,
+          "trains": [
+            {
+              "minute": 20,
+              "cancelled": false
+            },
+            {
+              "minute": 5,
+              "cancelled": true
+            }
+          ]
+        },
+        "expected": 25,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 300,
+          "trains": [
+            {
+              "minute": 322,
+              "cancelled": false
+            },
+            {
+              "minute": 313,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 13,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "now": 0,
+          "trains": []
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 90,
+          "trains": [
+            {
+              "minute": 100,
+              "cancelled": true
+            },
+            {
+              "minute": 10,
+              "cancelled": true
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 1439,
+          "trains": [
+            {
+              "minute": 0,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 12,
+          "trains": [
+            {
+              "minute": 11,
+              "cancelled": false
+            },
+            {
+              "minute": 12,
+              "cancelled": false
+            },
+            {
+              "minute": 13,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 510,
+          "trains": [
+            {
+              "minute": 100,
+              "cancelled": false
+            },
+            {
+              "minute": 528,
+              "cancelled": false
+            },
+            {
+              "minute": 510,
+              "cancelled": true
+            },
+            {
+              "minute": 512,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 720,
+          "trains": [
+            {
+              "minute": 719,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 1439,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 0,
+          "trains": [
+            {
+              "minute": 1439,
+              "cancelled": false
+            },
+            {
+              "minute": 0,
+              "cancelled": true
+            },
+            {
+              "minute": 5,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "now": 1400,
+          "trains": [
+            {
+              "minute": 65,
+              "cancelled": false
+            },
+            {
+              "minute": 20,
+              "cancelled": false
+            },
+            {
+              "minute": 6,
+              "cancelled": true
+            },
+            {
+              "minute": 20,
+              "cancelled": false
+            }
+          ]
+        },
+        "expected": 60,
+        "preserveInput": true
+      }
+    ]
+  }
+]

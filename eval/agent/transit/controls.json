@@ -1,0 +1,98 @@
+[
+  {
+    "language": "en",
+    "request": "I'm choosing between Garnet Hill Trams and Northglass Rail for a weekday trip with a full size bike. What time and direction restrictions should I check before setting off?"
+  },
+  {
+    "language": "en",
+    "request": "I know what Ternwick Shuttle charges for a single. Is there anywhere in the network where an adult can pay less for one ordinary trip? Give me the operator and the fare."
+  },
+  {
+    "language": "en",
+    "request": "Our new starters keep mixing up trip references, work orders and meeting point codes. Could you pull a real example of each from the handbook and say what it's used for?"
+  },
+  {
+    "language": "en",
+    "request": "I might have misheard the name Willowmere Ferries on the phone. The passenger was asking about a free continuation slip after being asked to make room for a wheelchair. Which company should I send them to?"
+  },
+  {
+    "language": "en",
+    "request": "For the group trip we discussed earlier, add Cloverfen Coaches to the comparison. Which of the options lets a passenger bring a folded pushchair for free?"
+  },
+  {
+    "language": "en",
+    "request": "Could you put together a short guide for visitors on where they can change vehicles without paying a second fare? Include time limits and anything they have to do at the gates or on board."
+  },
+  {
+    "language": "en",
+    "request": "The receipt says the payment went through at 03:10. Does that count towards yesterday's spending cap? I can't tell who issued it. Which of our operators even has a daily cap?"
+  },
+  {
+    "language": "en",
+    "request": "The first part of my journey is with Rosehaven Metro. I'm continuing from Orchard Square to the baths with a second suitcase. Can you work out the total if I take five metro stops and book the bag a week ahead?"
+  },
+  {
+    "language": "es",
+    "request": "Para una guía de familias, compara las tarifas infantiles de Garnet Hill Trams y Willowmere Ferries. Me interesan sobre todo las edades que dan derecho a descuento."
+  },
+  {
+    "language": "es",
+    "request": "Ya tengo la ficha de Northglass Rail. ¿Qué otras empresas del manual mencionan las bicicletas y qué tengo que hacer para llevar una en cada caso?"
+  },
+  {
+    "language": "es",
+    "request": "El cliente cree que llamó a Ternwick Shuttle, pero en sus notas pone que el último servicio espera a que llegue otro para hacer el enlace. ¿A qué empresa corresponden esas instrucciones y en qué parada se hace el cambio?"
+  },
+  {
+    "language": "es",
+    "request": "¿Puedes ordenar las compañías del manual por el precio más bajo de un viaje sencillo de adulto? Deja fuera los bonos y los descuentos."
+  },
+  {
+    "language": "es",
+    "request": "Revisa la respuesta que preparamos antes para Cloverfen Coaches. ¿Se podría mandar la misma explicación sobre cambios de reserva a los viajeros de las otras empresas que permiten cambiar la salida?"
+  },
+  {
+    "language": "es",
+    "request": "Estoy revisando un cobro duplicado y no sé si fue en el metro o en el tranvía. ¿Cuánto tiempo hay en cada caso para hacer un transbordo sin volver a pagar?"
+  },
+  {
+    "language": "es",
+    "request": "¿Qué opciones hay en la red para alguien que necesita ayuda para subir al vehículo o llegar al andén sin usar escaleras? Incluye a Rosehaven Metro y a quien más ofrezca asistencia."
+  },
+  {
+    "language": "es",
+    "request": "Voy a hacer dos trayectos el sábado. Uno es con Willowmere Ferries hasta Reed Island y el otro es en tren por tres zonas. ¿Cuánto me cuestan los dos billetes sencillos de adulto en total?"
+  },
+  {
+    "language": "fr",
+    "request": "J’hésite entre le billet famille de Garnet Hill Trams et des billets individuels pour la traversée jusqu’à Reed Island. Pour deux adultes et un enfant de huit ans, quelle formule coûte le moins cher le dimanche ?"
+  },
+  {
+    "language": "fr",
+    "request": "Pour notre fiche sur les voyages de nuit, peux-tu comparer la validité des billets après minuit chez Northglass Rail et l’heure de remise à zéro du plafond chez Rosehaven Metro ?"
+  },
+  {
+    "language": "fr",
+    "request": "On m’a donné le nom de Cloverfen Coaches de mémoire. Pourtant, la confirmation parle d’un point de rendez-vous près d’une fontaine et d’un arrêt différent au retour. Quel transporteur a envoyé ce message ?"
+  },
+  {
+    "language": "fr",
+    "request": "Quels transporteurs prévoient une solution si les distributeurs de billets de la station sont en panne ? Précise à qui s’adresser et comment payer quand le guide le dit."
+  },
+  {
+    "language": "fr",
+    "request": "J’ai déjà noté la politique de Willowmere Ferries en cas d’annulation. Est-ce qu’un autre transporteur recrédite un bon de voyage si le client annule assez tôt ? Quel délai faut-il respecter ?"
+  },
+  {
+    "language": "fr",
+    "request": "Reprends les deux options de notre échange précédent et ajoute Ternwick Shuttle. Pour chacune, indique si le guide prévoit un tarif spécial pour une personne qui accompagne le voyageur."
+  },
+  {
+    "language": "fr",
+    "request": "J’ai retrouvé deux codes sur des bouts de papier, NG-621 et RH-5083. Peux-tu me dire à quelle entreprise et à quel équipement correspond chacun ?"
+  },
+  {
+    "language": "fr",
+    "request": "Je prépare une affiche sur les départs déplacés. Quelles entreprises changent le lieu d’embarquement selon les marées, les jours de marché ou les travaux, et comment les passagers trouvent-ils le bon endroit ?"
+  }
+]

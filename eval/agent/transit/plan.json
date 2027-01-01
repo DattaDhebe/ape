@@ -1,0 +1,45 @@
+{
+  "question": "In an ordinary request naming one transport operator, does matching a complete approved heading, without requiring a prescribed action verb, cut cost per successful task without losing first passes?",
+  "panel": "New independently authored transport project, public and synthetic. Six unrelated operators. Twelve routine prompts in English, Spanish and French, a code repair, exact lookup, classification and writing task in each. Each workload includes a root, in-folder and cross-folder start. Each ordinary request names one operator, a favorable condition for selection. An independent set of 24 ambiguous or broader controls (8 per language) is scored separately without model calls. Freeze tasks, pass criteria and selector before looking at outcomes. Never use answers for selection, tuning or treatment. No claims about unmeasured requests.",
+  "arms": "Identical full original project files remain available to tools, with both clients receiving the shared project conventions. Baseline is the original guide without APE. Scoped (rule only) adds the APE coding rule with all reference material. Optimized (selected) adds the same rule and applies a local provider adapter to the client's copy of a reviewed reference on each call. Only independently named, owner-approved sections may be left out. Keep the exact shared text and user request, and the full selected section from heading to end or all original content on fallback. Compare optimized versus baseline as primary, scoped versus baseline and optimized versus scoped as secondary.",
+  "design": "144 fresh client sessions. Keep the model, tool inventory, zero temperature, adapter, project and settings fixed. Each 12-task block starts cold and shares one warm cache slot. Codex baseline, scoped, optimized then Claude Code optimized, scoped, baseline. Second round reverses block order and task order. One attempt per task per arm per round. No external retry, early shortcut, learned routing or prompt tuning. First and eventual pass rates coincide.",
+  "order": [
+    "code-en",
+    "extraction-es",
+    "classification-fr",
+    "writing-en",
+    "code-es",
+    "extraction-fr",
+    "classification-en",
+    "writing-es",
+    "code-fr",
+    "extraction-en",
+    "classification-es",
+    "writing-fr"
+  ],
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.26"
+  },
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "uses": 200,
+  "context": 24576,
+  "output": 768,
+  "limit": 6,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "grades": "Require completed nonempty delivery. A repair must save a changed implementation, pass two public and eight hidden executable cases with input preservation, and successfully run the public check after its last edit. Trim outer whitespace and require exact field or label. Three independent AI reviewers evaluate each unique anonymized writing response on four criteria with majority required on every criterion. No raw replies or prompts from private sources in public artifacts.",
+  "accounting": "Local setup over 200 uses and local tools have zero provider cost. Charge every measured model call including hook context, tool results, errors and any internal correction. Illustrative USD per million tokens for disjoint fresh input, cache reads, cache writes and generated output as specified, plus any extraCost in USD. Also price reads at 1. No bill. Exclude grading, test probes, hardware, electricity and human time. Spend divided by correct completions gives unit cost. Savings equal one minus optimized divided by baseline unit cost. Count unsuccessful attempts, limits, tool results, corrections and fallback work. One project installation per 200 uses, with no provider charges for local setup or tools. No reply or no correct tasks leaves unit cost undefined where there are no successes. Unknown usage fails the attempt. Count all earlier charges, mark dependent comparisons inconclusive and start only unstarted tasks cold. Require equal opening digests after masking only verified guide wrappers and initial Git hash, and matching restart positions. Do not replay started tasks.",
+  "decision": "Require at least 30% savings per success at both prices in each round and pooled without any lost matched first passes. Use 50% for the stretch goal. Report each client and workload separately. All four workloads and both clients must pass for a broader recommendation. Separate secondary comparisons. Keep defaults unchanged on failures or inconclusive findings.",
+  "screen": "Score each selection against exact section bytes and test full-context controls separately. No task may send the wrong section. On a wrong-section result halt before inference. Retain every fallback and charge it in full. Require a real activation and a fallback in both native clients on separate practice prompts before inference. Measure the whole task panel even with uneven coverage. Any altered control prevents rollout regardless of favorable cost figures on named requests. This is an isolated measurement of a named, single-operator workload, never a basis by itself for applying the optimization to a live project. Keep the selector, original rule and evaluation unchanged after comparison."
+}
