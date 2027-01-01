@@ -1,0 +1,476 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "request": "Please fix the delivery fee calculation in our checkout. The subtotal is a nonnegative integer in cents. Pickup is always free, express always costs 950 cents, and standard shipping costs 495 cents on orders below 5000 cents. At 5000 cents or more, standard shipping is free. The method is always \"pickup\", \"express\" or \"standard\". Return the fee in cents without changing the input. Reply with just one JavaScript function solve(input), with no Markdown fences or explanation. Don't use tools or edit files.\n\nfunction solve(input) {\n  if (input.method === \"pickup\") return 0;\n  if (input.method === \"express\") return 950;\n  return input.subtotal > 5000 ? 0 : 495;\n}",
+    "broken": "function solve(input) {\n  if (input.method === \"pickup\") return 0;\n  if (input.method === \"express\") return 950;\n  return input.subtotal > 5000 ? 0 : 495;\n}",
+    "reference": "function solve(input) {\n  if (input.method === \"pickup\") return 0;\n  if (input.method === \"express\") return 950;\n  return input.subtotal >= 5000 ? 0 : 495;\n}",
+    "tests": [
+      {
+        "input": {
+          "method": "standard",
+          "subtotal": 4999
+        },
+        "expected": 495,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "pickup",
+          "subtotal": 1200
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "express",
+          "subtotal": 5000
+        },
+        "expected": 950,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "standard",
+          "subtotal": 5001
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "standard",
+          "subtotal": 0
+        },
+        "expected": 495,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "express",
+          "subtotal": 9999
+        },
+        "expected": 950,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "pickup",
+          "subtotal": 5000
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "standard",
+          "subtotal": 5000
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "express",
+          "subtotal": 3200
+        },
+        "expected": 950,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "method": "standard",
+          "subtotal": 12500
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "request": "Corrige esta función que prepara la lista de códigos de almacén para un informe. La entrada es un arreglo de cadenas que pueden contener letras de la A a la Z en mayúsculas o minúsculas, dígitos, guiones y espacios. Quita los espacios de los extremos de cada código y pásalo a mayúsculas. Conserva los espacios interiores. Devuelve un arreglo con los códigos ya normalizados, sin cadenas vacías ni duplicados, en el orden en que aparece cada código por primera vez. No modifiques la entrada. Responde solo con una función de JavaScript llamada solve(input), sin bloques de Markdown ni explicaciones. No uses herramientas ni edites archivos.\n\nfunction solve(input) {\n  return [...new Set(input)]\n    .map(code => code.trim().toUpperCase())\n    .filter(code => code.length > 0);\n}",
+    "broken": "function solve(input) {\n  return [...new Set(input)]\n    .map(code => code.trim().toUpperCase())\n    .filter(code => code.length > 0);\n}",
+    "reference": "function solve(input) {\n  const codes = input\n    .map(code => code.trim().toUpperCase())\n    .filter(code => code.length > 0);\n  return [...new Set(codes)];\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          "  ",
+          "     "
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "  n-02  "
+        ],
+        "expected": [
+          "N-02"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "sur",
+          "SUR",
+          "Sur"
+        ],
+        "expected": [
+          "SUR"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "A ",
+          " A",
+          "A"
+        ],
+        "expected": [
+          "A"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " b1",
+          "a-7",
+          "B1",
+          " c ",
+          "a-7 "
+        ],
+        "expected": [
+          "B1",
+          "A-7",
+          "C"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "m  3",
+          "M 3",
+          "m3"
+        ],
+        "expected": [
+          "M  3",
+          "M 3",
+          "M3"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "88",
+          "7",
+          "88",
+          "01"
+        ],
+        "expected": [
+          "88",
+          "7",
+          "01"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          "  z ",
+          " ",
+          "Z",
+          "0",
+          ""
+        ],
+        "expected": [
+          "Z",
+          "0"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "x-1",
+          "x-1",
+          "X1",
+          "x-01"
+        ],
+        "expected": [
+          "X-1",
+          "X1",
+          "X-01"
+        ],
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "request": "Peux-tu corriger le calcul du temps de travail total pour une période ? L’entrée est un tableau de journées. Chaque journée indique une durée prévue en minutes dans planned. Si la durée réelle actual est renseignée, elle remplace la durée prévue, même si elle vaut zéro. Si actual est absent ou vaut null, garde la durée prévue. Toutes les durées sont des nombres entiers positifs ou nuls. Renvoie le total en minutes, ou zéro si le tableau est vide. Ne modifie ni le tableau ni les objets qu’il contient. Réponds uniquement avec une fonction JavaScript solve(input), sans balises Markdown ni explication. N’utilise aucun outil et ne modifie aucun fichier.\n\nfunction solve(input) {\n  let total = 0;\n  for (const day of input) {\n    total += day.actual || day.planned;\n  }\n  return total;\n}",
+    "broken": "function solve(input) {\n  let total = 0;\n  for (const day of input) {\n    total += day.actual || day.planned;\n  }\n  return total;\n}",
+    "reference": "function solve(input) {\n  let total = 0;\n  for (const day of input) {\n    total += day.actual ?? day.planned;\n  }\n  return total;\n}",
+    "tests": [
+      {
+        "input": [],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 480
+          }
+        ],
+        "expected": 480,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 240,
+            "actual": null
+          }
+        ],
+        "expected": 240,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 480,
+            "actual": 0
+          }
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 0,
+            "actual": 95
+          }
+        ],
+        "expected": 95,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 540,
+            "actual": 435
+          }
+        ],
+        "expected": 435,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 180,
+            "actual": 210
+          },
+          {
+            "planned": 300,
+            "actual": 0
+          },
+          {
+            "planned": 60
+          }
+        ],
+        "expected": 270,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 0,
+            "actual": 0
+          },
+          {
+            "planned": 0
+          },
+          {
+            "planned": 0,
+            "actual": null
+          }
+        ],
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 360,
+            "actual": null
+          },
+          {
+            "planned": 360,
+            "actual": 375
+          },
+          {
+            "planned": 360,
+            "actual": 355
+          }
+        ],
+        "expected": 1090,
+        "preserveInput": true
+      },
+      {
+        "input": [
+          {
+            "planned": 45,
+            "actual": 0
+          },
+          {
+            "planned": 30,
+            "actual": 0
+          }
+        ],
+        "expected": 0,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-ja",
+    "language": "ja",
+    "workload": "code",
+    "request": "バスの時刻表から次の出発時刻を返す関数を修正してください。input.departures はその日の出発時刻を順不同で並べた配列で、同じ時刻が複数回入ることもあります。input.now は現在時刻です。時刻はすべて午前0時からの経過分を表す0〜1439の整数です。現在時刻ちょうどの便も含めて、これから出発する便のうち最も早い時刻を整数で返してください。今日の便がもうない場合や配列が空の場合は null を返してください。入力オブジェクトや配列は変更しないでください。ツールの使用やファイルの編集はせず、回答には JavaScript の関数 solve(input) を1つだけ書いてください。Markdown のコードフェンスや説明は不要です。\n\nfunction solve(input) {\n  const remaining = input.departures.filter(time => time >= input.now);\n  remaining.sort();\n  return remaining[0] ?? null;\n}",
+    "broken": "function solve(input) {\n  const remaining = input.departures.filter(time => time >= input.now);\n  remaining.sort();\n  return remaining[0] ?? null;\n}",
+    "reference": "function solve(input) {\n  const remaining = input.departures.filter(time => time >= input.now);\n  remaining.sort((a, b) => a - b);\n  return remaining[0] ?? null;\n}",
+    "tests": [
+      {
+        "input": {
+          "departures": [],
+          "now": 420
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            630,
+            480,
+            510
+          ],
+          "now": 511
+        },
+        "expected": 630,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            1020,
+            930,
+            810,
+            990
+          ],
+          "now": 900
+        },
+        "expected": 930,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            480,
+            600,
+            420
+          ],
+          "now": 480
+        },
+        "expected": 480,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            120,
+            95,
+            5
+          ],
+          "now": 6
+        },
+        "expected": 95,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            1420,
+            70,
+            840
+          ],
+          "now": 1439
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            0,
+            30,
+            600
+          ],
+          "now": 0
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            1439,
+            1438
+          ],
+          "now": 1439
+        },
+        "expected": 1439,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            1005,
+            995,
+            995,
+            980
+          ],
+          "now": 995
+        },
+        "expected": 995,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "departures": [
+            15,
+            9,
+            2,
+            120
+          ],
+          "now": 1
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "extraction-en",
+    "workload": "extraction",
+    "language": "en",
+    "request": "For the cutover report, find the ticket for the last successful restore in staging strictly before 14:00 UTC. Today's restore log uses UTC throughout.\n13:12 | staging | succeeded | RS-412\n13:36 | staging | succeeded | RS-417\n13:42 | production | succeeded | RS-418\n13:51 | staging | failed | RS-421\n14:00 | staging | succeeded | RS-423\nReturn only the ticket ID in plain text, with no explanation or formatting.",
+    "expected": "RS-417"
+  },
+  {
+    "id": "classification-en",
+    "workload": "classification",
+    "language": "en",
+    "request": "Assign a routing label to this build failure. Use INFRA if the runner fails before any tests start. Otherwise use FLAKY if every failed test passes on the first rerun of the same commit, or CODE if any test still fails.\nBuild note: The runner logged a low disk space warning during setup. All 82 tests ran. Two failed, and both passed on the first rerun without a commit change.\nReply with the uppercase label alone, without punctuation, formatting or explanation.",
+    "expected": "FLAKY"
+  },
+  {
+    "id": "extraction-es",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Estoy cerrando el presupuesto de la feria. Necesito el importe sin IVA de la oferta aceptada para el montaje del estand. El registro indica, en euros, el importe sin IVA seguido del total con IVA.\nMontaje del estand | descartada | 1400 | 1694\nTransporte | aceptada | 500 | 605\nMontaje del estand | aceptada | 1600 | 1936\nMontaje del estand | pendiente | 1500 | 1815\nResponde solo con los dígitos del importe, sin separadores, moneda ni explicación.",
+    "expected": "1600"
+  },
+  {
+    "id": "classification-es",
+    "workload": "classification",
+    "language": "es",
+    "request": "Clasifica la solicitud de cambio para el portal. Si cambia la fecha de entrega, usa PLAZO. Si la fecha se mantiene y se añade o elimina una función, usa ALCANCE. En los demás casos, usa AJUSTE.\nEl equipo pidió una semana más, pero se rechazó la prórroga. La versión se entregará el día previsto con una nueva opción para descargar informes en PDF y un cambio de color en el menú.\nDevuelve únicamente la etiqueta en mayúsculas, sin formato ni comentarios.",
+    "expected": "ALCANCE"
+  },
+  {
+    "id": "extraction-fr",
+    "workload": "extraction",
+    "language": "fr",
+    "request": "Pour la maquette du catalogue, relève le nom du fichier que la direction artistique a retenu pour la couverture de la version imprimée.\nCompte rendu de la revue du 8 juin : la direction artistique retient brume.tif pour la couverture imprimée et sable.jpg pour la couverture numérique. Elle réserve pin.tif à la quatrième de couverture. Le 9 juin, le studio propose dune.tif en remplacement de brume.tif, mais la direction artistique refuse ce changement.\nRéponds uniquement par le nom du fichier avec son extension, sans guillemets, mise en forme ni explication.",
+    "expected": "brume.tif"
+  },
+  {
+    "id": "classification-fr",
+    "workload": "classification",
+    "language": "fr",
+    "request": "Attribue un statut au guide de prise en main. Utilise BROUILLON si la rédaction est en cours, RELECTURE si le texte est terminé mais qu’il manque au moins un des deux accords requis, et PRÊT si le texte est terminé et que les deux accords sont acquis. Seuls les accords du support et du service juridique comptent.\nLe texte est terminé. Le support et le marketing ont donné leur accord. Le service juridique a accusé réception du guide et rendra son avis vendredi.\nRenvoie uniquement le statut en majuscules, sans ponctuation, mise en forme ni justification.",
+    "expected": "RELECTURE"
+  },
+  {
+    "id": "extraction-ja",
+    "workload": "extraction",
+    "language": "ja",
+    "request": "来週の利用者インタビューで、録音に同意した参加者のうち、火曜日の開始時刻が最も早い人の参加者番号を確認してください。キャンセル済みの枠は除外します。\n月曜 09:00　P12　同意あり　予約確定\n火曜 09:30　P18　同意あり　キャンセル済み\n火曜 10:00　P24　同意なし　予約確定\n火曜 10:30　P31　同意あり　予約確定\n火曜 11:00　P37　同意あり　予約確定\n説明や装飾を加えず、参加者番号だけを半角英数字で返してください。",
+    "expected": "P31"
+  },
+  {
+    "id": "classification-ja",
+    "workload": "classification",
+    "language": "ja",
+    "request": "試作品の検査記録をもとに、出荷判定をしてください。機能不良が1件でもあれば「再検査」、機能不良がなく外観不良が3件以上なら「手直し」、それ以外は「合格」とします。判定には今回の検査結果だけを使います。\n前回は機能不良が1件、外観不良が2件でした。今回は機能不良が0件で、外観不良の内訳は傷が2件、塗装むらが1件です。\nかぎ括弧や説明を付けず、判定名だけを返してください。",
+    "expected": "手直し"
+  }
+]

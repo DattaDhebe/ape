@@ -1,0 +1,50 @@
+[
+  {
+    "id": "writing-en",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write only the English notice for our pottery studio door. The glaze room will be closed for cleaning on 12 May. Members can still collect their finished pots at the front desk from 2 pm to 5 pm that day. Include all these details in one paragraph of exactly two sentences, without a heading.",
+    "expected": [
+      "The response contains only an English notice, with no heading, introduction or commentary.",
+      "The notice consists of exactly two sentences in one paragraph.",
+      "The notice says the glaze room will be closed for cleaning on 12 May.",
+      "The notice tells members they can collect their finished pots at the front desk from 2 pm to 5 pm on the day of the closure."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "workload": "writing",
+    "request": "Redacta solo el asunto de un correo en español para quienes compraron entradas para el concierto del grupo Bruma. El concierto se traslada del Teatro Sur a la Sala Faro y sigue siendo a las 19:30. Anuncia el cambio de sala, menciona al grupo e incluye la hora. Omite el nombre de la sala anterior. Usa una sola línea de hasta 70 caracteres, contando los espacios, sin la etiqueta «Asunto».",
+    "expected": [
+      "The response is only a Spanish email subject line with no Asunto label or commentary.",
+      "The response is one line of at most 70 characters including spaces.",
+      "The subject announces a venue change to Sala Faro and does not mention Teatro Sur.",
+      "The subject includes both the band name Bruma and the concert time 19:30."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Pour la fiche produit d’un sac à dos, rédige en français deux puces qui s’adressent à la clientèle. Utilise le mot « vous » au moins une fois. Dans la première puce, présente la capacité du sac, qui est de 18 litres. Dans la seconde, précise que la housse de pluie est vendue séparément. Donne uniquement ces deux puces, chacune sur sa propre ligne, avec un tiret suivi d’une espace au début.",
+    "expected": [
+      "The copy is in French and contains the standalone word vous at least once, ignoring capitalization.",
+      "The response consists only of two lines, each beginning with a hyphen and a space.",
+      "The first bullet describes the backpack as having a capacity of 18 litres.",
+      "The second bullet states that the rain cover is sold separately."
+    ]
+  },
+  {
+    "id": "writing-ja",
+    "language": "ja",
+    "workload": "writing",
+    "request": "図書館の読み聞かせ会に申し込んだ方に、前日に送るリマインド文を日本語で書いてください。本文だけを全2行でお願いします。1行目は「お申し込みありがとうございます。」としてください。2行目では、明日の集合場所が図書館の正面入口で、集合時刻が午前10時15分であることをお知らせください。",
+    "expected": [
+      "The response contains only a Japanese reminder in exactly two lines, without a heading or commentary.",
+      "The first line is exactly お申し込みありがとうございます。 without quotation marks.",
+      "The second line identifies the library’s main entrance as the meeting point.",
+      "The second line gives the meeting time as 10:15 am tomorrow."
+    ]
+  }
+]
