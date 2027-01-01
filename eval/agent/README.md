@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[Should the agent skip the summary?](reply-contract/README.md) · [512 replies, four languages and two unchanged controls](reply-contract/results.md) · [Compare individual attempts](https://dattadhebe.github.io/ape/scope/contract.html#inspect)
+
 [Repeated tool argument errors](headroom/README.md) · [12 sessions and 56 of 58 calls metered](headroom/results.md). Both failures came after two edits. The larger output allowance stayed off. [Explore the costs required to reach the target](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing).
 
 [Single-field lookups](clubs/README.md) · [168 sessions and four missing charges](clubs/results.md) · [Inspect the twelve questions](https://dattadhebe.github.io/ape/scope/clubs.html#lookup). Both clients kept identical project rules. Only Claude Code lookups met the target. One previously failed question passed twice. Codex spent six extra calls on one failed lookup. The filter stays off after one failed control.

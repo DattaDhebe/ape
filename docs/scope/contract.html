@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>When should an agent skip the summary? · APE</title>
+  <meta name="description" content="Compare accuracy, token use and estimated cost per success across 512 local Codex and Claude Code replies in four languages.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/contract.html">
+  <link rel="stylesheet" href="../state/state.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="contract.css">
+  <script type="module" src="contract.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#inspect">Matched replies</a>
+  <a href="../state/#try">Test histories</a>
+  <a href="../benchmarks/">Benchmarks</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">512 local replies · Qwen3 4B Instruct</p>
+  <h1>When should an agent skip the summary?</h1>
+  <p class="lead">We changed one sentence in APE’s project guide. Would the agent return more usable code and exact answers if it gave the requested format priority?</p>
+  <div class="phrases">
+    <div><span>Current APE</span>Briefly report changes, verification and gaps.</div>
+    <div><span>Conditional</span><strong>Follow the requested output format. Otherwise</strong> briefly report changes, verification and gaps.</div>
+  </div>
+  <p id="overview" class="fine">Read the <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/reply-contract/results.md">full result tables</a> without JavaScript.</p>
+  <p class="fine"><a href="?agent=codex&amp;workload=code#chart">Codex repair cost per success fell 49.11%.</a> All four new passes came from one Japanese repair. <a href="?agent=claude#chart">Claude Code cost 29.44% more per success overall.</a> Both figures use discounted reads against Original.</p>
+  <section class="surface" id="chart" aria-labelledby="measure" hidden>
+    <div class="head">
+      <h2 id="measure">Estimated USD per success</h2>
+      <button id="play" type="button" aria-pressed="false">Play metrics</button>
+    </div>
+    <div class="controls">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Task<select id="workload">
+        <option value="all">All tasks</option><option value="code">Repairs</option>
+        <option value="extraction">Extraction</option><option value="classification">Classification</option>
+        <option value="writing">Writing</option>
+      </select></label>
+      <label>Rounds<select id="round">
+        <option value="0">All four rounds</option><option value="1">Round 1</option>
+        <option value="2">Round 2</option><option value="3">Round 3</option><option value="4">Round 4</option>
+      </select></label>
+      <label>Cache read price<select id="price"><option value="0">10% of input</option><option value="1">Full input</option></select></label>
+    </div>
+    <div class="question" role="group" aria-label="Chart measure">
+      <button type="button" data-key="unit">Cost per success</button>
+      <button type="button" data-key="passed">First passes</button>
+      <button type="button" data-key="tokens">Total tokens</button>
+      <button type="button" data-key="output">Output tokens</button>
+      <button type="button" data-key="spend">Spend</button>
+    </div>
+    <div id="bars"></div>
+    <p class="fine">Original and Repeat use the same project without APE. All four setups keep the existing rules. The bars share a scale starting at zero.</p>
+    <div class="finding">
+      <label>Compare Conditional with<select id="baseline">
+        <option value="original">Original</option><option value="repeat">Repeat</option><option value="current">Current APE</option>
+      </select></label>
+      <div aria-live="polite" aria-atomic="true"><h3 id="delta"></h3><p id="outcome"></p></div>
+    </div>
+    <p class="fine" id="decision"></p>
+    <details id="inspect">
+      <summary>Inspect matched replies</summary>
+      <p>Choose any result to check the delivery format, test outcome and token counts for that attempt. EN, ES, FR and JA indicate English, Spanish, French and Japanese.</p>
+      <div id="attempt-grid"></div>
+      <p id="receipt" role="status"></p>
+    </details>
+    <details>
+      <summary>What counted as correct?</summary>
+      <p>Each round has four requests per workload, one per language. An answer had to arrive in one attempt. There were no retries. A repair had to be a plain JavaScript function passing ten executable checks. Even a working function in a Markdown code block failed the plain output requirement.</p>
+      <p>Classification and extraction needed exact values. For writing, three independent AI reviewers assessed each anonymous reply. Each of four criteria needed at least two votes. The agents could only return text. This study did not test file edits or tools.</p>
+    </details>
+    <details>
+      <summary>How did we price the work?</summary>
+      <p>Each setup started with a cold cache and shared one cache slot across its 16 requests per round. Estimated USD per million tokens use $1 for fresh input, $4 for output, $1.25 for writes and either $0.10 or $1 for reads. Local setup once per 200 uses carries no provider fee. These are estimates. There was no hosted bill.</p>
+      <p>All attempts count toward spend. Divide by passes to get cost per success. Zero passes leave that cost undefined. Missing usage makes totals unknown. Each client and workload must save at least 30% against both unchanged projects, in every round and pooled at both prices, without losing a correct answer. The stretch goal is 50%. Current APE must also keep every pass under the change and avoid higher pooled unit cost.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/reply-contract">Method ↗</a>
+  <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/reply-contract/results.md">All tables ↗</a>
+  <a href="contract.csv" download>Download 512 trials</a>
+  <a href="./">Other studies</a>
+</footer>
+</body>
+</html>

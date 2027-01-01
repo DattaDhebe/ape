@@ -129,6 +129,25 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Does skipping the summary help?
+
+[**▶ Compare 512 replies**](https://dattadhebe.github.io/ape/scope/contract.html?play=1) · [Codex repairs](https://dattadhebe.github.io/ape/scope/contract.html?agent=codex&workload=code#chart) · [Claude Code](https://dattadhebe.github.io/ape/scope/contract.html?agent=claude#chart) · [All workloads, languages and rounds](eval/agent/reply-contract/results.md)
+
+We tested one change to APE’s coding guide. Ask for a summary only when the user hasn’t specified an output format. Both clients used local Qwen3 4B Instruct. Each setup saw the same 16 tasks in English, Spanish, French and Japanese four times. The two unchanged baselines matched.
+
+| Client | Setup | First passes | Total tokens | Est. USD per success | Change vs original |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Codex | Original project | 24/64 | 350,124 | $0.0029687 | — |
+| Codex | Current APE | 32/64 | 355,495 | $0.0022522 | 24.14% lower |
+| Codex | Conditional summary | 33/64 | 355,895 | $0.0021877 | 26.31% lower |
+| Claude Code | Original project | 32/64 | 106,792 | $0.0034402 | — |
+| Claude Code | Current APE | 32/64 | 112,276 | $0.0036217 | 5.28% higher |
+| Claude Code | Conditional summary | 26/64 | 112,534 | $0.0044528 | 29.44% higher |
+
+**Only Codex repairs met the target.** The conditional guide took correct repairs from 4/16 to 8/16 and lowered estimated cost per success by 49.11% despite using more tokens. All four new passes came from one Japanese task. Compared with current APE, it lost two Codex writing passes and six Claude Code passes. The installed guide stays unchanged.
+
+These are single replies, including JavaScript functions checked by executable tests. No file edits or retries. Prices assume cache reads at 10% of fresh input and include failed attempts. [See both prices and the grading rules](eval/agent/reply-contract/README.md).
+
 ### Does a shorter lookup cost less?
 
 [**▶ Compare 168 sessions**](https://dattadhebe.github.io/ape/scope/clubs.html?play=1) · [Claude Code lookups](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude&workload=extraction&play=1) · [Codex lookups](https://dattadhebe.github.io/ape/scope/clubs.html?workload=extraction&play=1) · [Test your own wording offline](docs/tools.md#test-a-single-field-lookup-locally)

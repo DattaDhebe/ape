@@ -45,6 +45,12 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
 
+### Does a conditional summary improve exact replies?
+
+[Compare 512 fresh sessions](https://dattadhebe.github.io/ape/scope/contract.html?play=1). Across 64 replies per setup, the conditional instruction increased Codex first passes from 24 to 33 and reduced estimated cost per success by 26.31%. Claude Code fell from 32 to 26 and cost 29.44% more per success. Both used more tokens. Prices assume discounted cache reads. Every call had usage and both unchanged baselines matched.
+
+Only [Codex repairs](https://dattadhebe.github.io/ape/scope/contract.html?agent=codex&workload=code#chart) cleared the gate. Four new passes on the same Japanese repair brought the total from 4/16 to 8/16. Cost per correct repair fell 49.11% at discounted reads and 49.14% at full price. Current APE produced eight working functions too, but three had unwanted Markdown. The candidate lost writing passes, so the deployed guide stays unchanged. [See the method and four rounds](../eval/agent/reply-contract/README.md).
+
 ### When usage is missing
 
 [Explore the four missing charges](https://dattadhebe.github.io/ape/scope/clubs.html?agent=claude#missing). Even assuming the filtered calls were free, the missing original calls would need to average about $0.018584 at discounted prices to reach 30% pooled savings. The actual charges remain unknown. In [12 fresh repair sessions](../eval/agent/headroom/README.md), two failures followed edits, so the detector kept the original allowance. [Recalculate from the public evidence](../eval/agent/headroom/results.md) · [CSV](scope/headroom.csv).

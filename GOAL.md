@@ -14,6 +14,12 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Does a conditional summary protect exact answers?
+
+In [512 matched replies](eval/agent/reply-contract/README.md), only Codex repairs met the 30% target. With discounted cache reads, estimated cost per correct repair fell 49.11% versus the original project. The four additional passes came from one Japanese task repeated four times. The candidate preserved all eight working functions from current APE and delivered three more in the required plain format.
+
+Across workloads the candidate reduced estimated cost per success by 26.31% in Codex and increased it by 29.44% in Claude Code. It used more tokens in both. Against current APE, Codex lost two writing passes and Claude Code lost six passes. Keep the current guide. [Compare all four setups](https://dattadhebe.github.io/ape/scope/contract.html?play=1).
+
 ### Does filtering exact lookups work without adding a coding rule?
 
 In [168 matched sessions](eval/agent/clubs/README.md), **only Claude Code extraction** met the target. First passes rose from 14/24 to 16/24. Estimated cost per correct lookup fell 33.99% with discounted cache reads and 33.92% with full-price reads. One French answer changed twice. Codex held at 8/24 and cost 0.52% more with discounted reads.
@@ -194,7 +200,7 @@ The [repeated tool error diagnostic](eval/agent/headroom/README.md) found no eli
 The [lookup study](eval/agent/clubs/README.md) isolated filtering from the coding rule. Before trying a new selector, check ambiguous alternatives on unseen controls. Include requests that name only one of two possible subjects. Test any qualifying client and model separately on new questions. Measure all follow-up tool calls and cache reuse. Six extra calls on a single Codex lookup erased the initial token reduction, and nine later full openings shifted 19,240 tokens from cache to fresh input. Resolve missing usage on malformed tool replies before relying on overall repair costs.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
-2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.
+2. Treat the [conditional summary result](eval/agent/reply-contract/results.md) as evidence about output format. Check whether the Codex repair gain repeats on new projects and languages with file edits enabled. Keep exact delivery and executable correctness separate.
 3. Repeat promising changes with the native client instructions intact. Compare both cache prices and publish failed cases alongside gains.
 
 ## Work in order
