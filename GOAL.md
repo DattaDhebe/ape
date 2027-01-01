@@ -14,6 +14,10 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Does keeping a module overview preserve answers?
+
+In [144 new client sessions](eval/agent/library/README.md) the overview layout reduced tokens by 34.57% for Codex and 46.59% for Claude Code. Codex held at 4/24 by exchanging two lost extractions for two new classifications. Claude Code fell from 12/24 to 2/24. At discounted cache prices, cost per success fell 38.30% for Codex and rose 295.42% for Claude Code. All 282 calls were metered. Keep both folder layouts optional. [Inspect the comparison](https://dattadhebe.github.io/ape/scope/library.html).
+
 ### Does field selection work on fresh multilingual requests?
 
 [Two independent panels](eval/agent/field-screen/README.md) failed the requirement of at least two matches per language. Dispatch matched 1/4 English, 2/4 Spanish and 1/4 French questions. Parcel matched 3/4, 1/4 and 3/4 on different questions. Neither ran inference. Both remain outside normal setup. [Compare selectors](https://dattadhebe.github.io/ape/row-hook/#languages) or [test private examples locally](docs/tools.md#test-your-own-wording-offline).
@@ -175,7 +179,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-The [cold repair diagnostic](eval/agent/repair-usage/results.md) recorded all 77 calls and failed to reproduce the original metering gap. All 16 files worked, but Codex skipped a successful final check on three. Retain the 512-token limit for now. Use fresh multilingual questions to measure coverage, including ambiguous requests where the hook must remain silent.
+The [library study](eval/agent/library/README.md) found that none of 72 non-repair attempts with folder guides called tools to recover context. Test whether keeping all required facts visible at the start protects accuracy. Use an independent panel and separate the cost of the coding rule from the layout change. The [cold repair diagnostic](eval/agent/repair-usage/results.md) also found three working Codex fixes without successful final checks.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.

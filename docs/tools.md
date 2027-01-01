@@ -96,6 +96,52 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](../eval/agent/readback/README.md).
 
+## Keep module overviews at the root
+
+The [library study](https://dattadhebe.github.io/ape/scope/library.html#layout) tests a source-checkout experiment for Codex and Claude Code. Both clients lost previously correct answers. [Read the results](../eval/agent/library/README.md) before testing on an isolated copy of a trusted project. Normal setup leaves it off.
+
+For each selected heading, APE keeps the first paragraph at the root, followed by the path to the detailed guide. Other paragraphs under that heading move into the folder. The client loads local details in a fresh session started there. At the root, or when work concerns a different folder, the agent may need a tool call to read more. Users can ask for work in ordinary language.
+
+### Prepare the guides
+
+Start from an idle, backed-up Git project with a root `AGENTS.md` for Codex or `CLAUDE.md` for Claude Code. The default targets both guides. Both need the selected headings when using both clients. Each heading must be a literal relative directory name following `## `. Keep the overview and detail paragraphs separated by a blank line.
+
+```md
+# Library project
+
+Keep published identifiers unchanged. Check any fix before delivery.
+
+## packages/loans
+
+Patrons can renew a loan once. A pending hold prevents renewal.
+
+The history panel shows the checkout date and the last renewal separately.
+The last renewal date is empty for new loans.
+```
+
+Review everything after the first paragraph up to the next level-one or level-two heading or the end of the file. Select only independent, optional prose. Put project rules, constraints and shared definitions outside these sections. Avoid complex Markdown, imported files and overlapping paths. Existing local guides, overrides, links and conflicting configuration can prevent installation. The original and working guides must fit the installer's 32 KiB checks.
+
+### Preview, apply and restore
+
+From an APE checkout, replace `../my-project` and `packages/loans` with your project and folder. For several folders pass a comma-separated list. Add `--agent codex` or `--agent claude` to the first two commands to target just that client.
+
+```sh
+node overview.mjs --target ../my-project --folders packages/loans
+node overview.mjs --target ../my-project --folders packages/loans --yes
+node overview.mjs --target ../my-project --check
+```
+
+Preview prints the affected files, byte counts and the headings to inspect. Applying also adds the APE coding rule at the root. Review the Git diff, then start a fresh agent session in the package. File verification checks the installation. Your client and model still determine what the agent does with the context.
+
+Keep the generated guides and `.ape-scope.json` receipt together. The receipt contains paths and digests. Use the same installer version for removal. The earlier `ape scope` command has its own receipt format. The two installers will refuse to take over each other's files.
+
+```sh
+node overview.mjs --target ../my-project --undo
+node overview.mjs --target ../my-project --undo --yes
+```
+
+Undo restores the exact original content if managed files are unchanged. If verification fails, preserve edits before reconciling the layout manually.
+
 ## Test your own wording offline
 
 From a source checkout, run `field-check.mjs` to compare the original public field selector with the two [experimental candidates](../eval/agent/field-screen/README.md). It reads examples from standard input and prints only counts. It never opens the named table, changes project files or calls an agent. Ordinary setup leaves all three selectors off.

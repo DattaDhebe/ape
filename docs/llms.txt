@@ -39,6 +39,7 @@ The rule guides the agent to find relevant code, make a focused change and test 
 - [Compare two separate 288-session studies at different cache prices](https://dattadhebe.github.io/ape/languages/warm-path.html)
 - [Try an approved JSON field lookup and compare agent calls with local answers](https://dattadhebe.github.io/ape/fields/)
 - [Compare 448 attempts with full data attached, including edited files and unrelated tasks](https://dattadhebe.github.io/ape/fields/#mixed-tasks)
+- [Compare three project guide layouts in 144 local sessions](https://dattadhebe.github.io/ape/scope/library.html)
 - [Check two multilingual field selection tests that stopped before inference](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/field-screen/README.md)
 - [Compare native field delivery and the Codex adapter in 180 sessions](https://raw.githubusercontent.com/DattaDhebe/ape/main/eval/agent/hook-delivery/results.md)
 - [Compare automatic public field selection and fallback in 144 Codex and Claude Code sessions](https://dattadhebe.github.io/ape/row-hook/)

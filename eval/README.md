@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**▶ Compare three handbook layouts**](https://dattadhebe.github.io/ape/scope/library.html?play=1) · [144 paired client sessions](agent/library/README.md) · [Costs by workload and round](agent/library/results.md). The overview cut tokens in both clients. Codex lost two correct extractions and Claude Code lost ten first passes. The experiment stays off by default.
+
 [**Compare two multilingual selection checks**](https://dattadhebe.github.io/ape/row-hook/#languages) · [Reproduction and failure criteria](agent/field-screen/README.md). Both panels stopped before inference. The 48 separate practice sessions checked installation and fallback only.
 
 [**▶ Test the installed hook**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [180 sessions](agent/hook-delivery/README.md) · [All 372 calls](agent/hook-delivery/results.md). Only lookups reached the target consistently. A [separate repair diagnostic](agent/repair-usage/README.md) recorded all 77 calls. The original missing costs remain unknown.

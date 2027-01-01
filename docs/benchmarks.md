@@ -45,6 +45,10 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
 
+### Project guide size and accuracy
+
+[Compare three layouts](https://dattadhebe.github.io/ape/scope/library.html?play=1) across 144 new sessions in Codex and Claude Code. Keeping module overviews at the root cut tokens, but Codex exchanged two correct extractions for two labels and Claude Code dropped from 12/24 to 2/24. Cost per success fell 38.30% in Codex and rose 295.42% in Claude Code under discounted cache prices. [Workload tables](../eval/agent/library/results.md) · [CSV](scope/library.csv).
+
 ### Multilingual lookup coverage
 
 [Compare the two independent panels](https://dattadhebe.github.io/ape/row-hook/#languages). Dispatch improved from 1 to 4 matches out of 12 on its panel. Parcel improved from 2 to 7 on its own panel. Neither reached two matches in every language, so [both tests stopped](../eval/agent/field-screen/README.md) before inference. The estimates below come from the earlier inventory tasks.

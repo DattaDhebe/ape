@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Which project guide costs less per correct task? · APE</title>
+  <meta name="description" content="Compare the complete handbook, folder guides and shared overviews on multilingual repairs, extraction, classification and writing in Codex and Claude Code.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/scope/library.html">
+  <link rel="stylesheet" href="../state/state.css">
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="library.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#layout">How it works</a>
+  <a href="study.html">Earlier folder study</a>
+  <a href="../benchmarks/">Benchmarks</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">Branch library · 144 local sessions · Qwen3 4B Instruct</p>
+  <h1>How much of a guide should an agent see?</h1>
+  <p class="lead">A full handbook gives the agent all six modules at once. Folder guides load local details. The overview adds one paragraph from every module to the root so the agent can see facts from other folders.</p>
+  <p class="fine"><strong>Keep the full guide by default.</strong> Codex lost two extractions and gained two classifications. Claude Code fell from 12 to 2 correct attempts out of 24. Neither client used tools on the 72 non-repair attempts across the two folder layouts.</p>
+  <p id="offline" class="fine">Read the <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/library/results.md">result tables</a> if the interactive chart is unavailable.</p>
+  <section id="chart" class="surface" aria-labelledby="measure" hidden>
+    <div class="head">
+      <h2 id="measure">Estimated USD per success</h2>
+      <button id="play" type="button">Play metrics</button>
+    </div>
+    <div class="controls">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload">
+        <option value="all">All tasks</option>
+        <option value="code">Repair</option>
+        <option value="extraction">Extraction</option>
+        <option value="classification">Classification</option>
+        <option value="writing">Writing</option>
+      </select></label>
+      <label>Attempts<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+      <label>Cache read price<select id="price"><option value="0">10% of input</option><option value="1">Full input</option></select></label>
+    </div>
+    <div class="question" role="group" aria-label="Chart measure">
+      <button type="button" data-key="unit">Cost per success</button>
+      <button type="button" data-key="passed">First passes</button>
+      <button type="button" data-key="tokens">Tokens</button>
+      <button type="button" data-key="spend">Spend</button>
+      <button type="button" data-key="nCalls">Model calls</button>
+      <button type="button" data-key="references">Folder reads</button>
+    </div>
+    <div id="bars"></div>
+    <p id="measure-note" class="fine"></p>
+    <section class="finding" aria-label="Matched task comparison">
+      <label>Compare<select id="pair">
+        <option value="0">Full → Overview</option>
+        <option value="1">Full → Folders</option>
+        <option value="2">Folders → Overview</option>
+      </select></label>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="delta"></h3>
+        <p id="outcome"></p>
+      </div>
+    </section>
+    <p class="fine" id="decision"></p>
+    <details id="attempts">
+      <summary>Inspect matched attempts</summary>
+      <p>Each row is the same task and round under three layouts. Select a result to see charges and failed checks. EN, ES and FR indicate English, Spanish and French.</p>
+      <div id="attempt-grid"></div>
+      <p id="receipt" role="status"></p>
+    </details>
+    <details>
+      <summary>How the estimates work</summary>
+      <p>All attempts count, including failures and corrections within a session. There were no separate retries, so first and eventual pass rates coincide. Each round started cold for each layout and client. Its twelve tasks shared one cache slot. Round two reversed the order.</p>
+      <p>Illustrative USD per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for reads. Local setup over 200 uses and tools carry no provider fees. There was no hosted bill. Spend includes every recorded call. Divide by correct tasks to get cost per success.</p>
+      <p>Zero passes leave the unit cost undefined. Missing usage, mismatched opening messages or unmatched cache restarts can rule out savings. The 30% target and 50% stretch goal require both prices, each round and no lost passes. Overall success also requires all four workloads in each client.</p>
+      <p>Repairs require a changed file, ten passing tests and a successful public check after the last edit. Extraction and classification require exact values. Three independent AI reviewers vote on four criteria per anonymous writing response. Every criterion needs a majority.</p>
+    </details>
+    <p class="fine"><a href="library.csv" download>Download 144 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/library/results.md">All tables ↗</a> · <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/library">Reproduce the study ↗</a></p>
+  </section>
+  <section id="layout" class="surface" aria-labelledby="layout-title">
+    <p class="kicker">Inside the project</p>
+    <h2 id="layout-title">What loads in a new session?</h2>
+    <p class="fine">Start at the Git root or in one package. Your request stays intact. Each guide keeps the same shared project rules. The two folder layouts add the same APE coding rule.</p>
+    <div class="question" id="start" role="group" aria-label="Starting folder">
+      <button type="button" data-start="root" aria-pressed="true">Git root</button>
+      <button type="button" data-start="loans" aria-pressed="false">Loans</button>
+      <button type="button" data-start="holds" aria-pressed="false">Holds</button>
+      <button type="button" data-start="rooms" aria-pressed="false">Rooms</button>
+      <button type="button" data-start="returns" aria-pressed="false">Returns</button>
+      <button type="button" data-start="events" aria-pressed="false">Events</button>
+      <button type="button" data-start="cards" aria-pressed="false">Cards</button>
+    </div>
+    <div id="blueprint" aria-live="polite"></div>
+    <p class="fine">These sizes count only the root and any local guide in UTF-8 bytes. The chart above counts actual model tokens, including tool responses and client instructions.</p>
+    <p class="fine">In both folder layouts, the opening guides omitted the English booking ID and French street name. All 16 attempts to extract them failed. The Spanish service code remained visible and passed 8/8 times. These three questions also differed in language and starting folder. The overview experiment stays off by default.</p>
+    <p class="fine"><a href="https://github.com/DattaDhebe/ape/blob/main/docs/tools.md#keep-module-overviews-at-the-root">Preview or undo the layout ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/library/handbook.md">Read the sample handbook ↗</a></p>
+  </section>
+</main>
+<footer class="wrap"><a href="../">APE home</a><a href="../row-hook/#languages">Language checks</a><a href="../compare/">Compare your runs</a></footer>
+</body>
+</html>

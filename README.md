@@ -129,6 +129,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Does a shorter project guide save money?
+
+[**▶ Compare three layouts in Codex**](https://dattadhebe.github.io/ape/scope/library.html?play=1) · [**▶ Claude Code**](https://dattadhebe.github.io/ape/scope/library.html?agent=claude&play=1) · [What loads in each folder](https://dattadhebe.github.io/ape/scope/library.html#layout)
+
+We compared three guide layouts in [144 local sessions](eval/agent/library/README.md), 48 per layout. Overview keeps each module's first paragraph at the root and moves the details into folder guides. **Keep the full guide by default.** Both clients lost correct answers.
+
+| Full guide → Overview | First passes | Total tokens | Estimated USD per success | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Codex | 4/24 → 4/24 | 483,601 → 316,411 | $0.037977 → $0.023433 | 38.30% lower |
+| Claude Code | 12/24 → 2/24 | 263,776 → 140,879 | $0.012655 → $0.050039 | 295.42% higher |
+
+Codex lost two extractions and gained two classifications. Claude Code used 46.59% fewer tokens but lost ten correct attempts. All 282 calls used local Qwen3 4B Instruct. The table prices cache reads at 10% of fresh input. [See both prices, failures and rounds](eval/agent/library/results.md).
+
 ### Will APE recognize my wording?
 
 [**Compare English, Spanish and French**](https://dattadhebe.github.io/ape/row-hook/#languages) · [Check your own examples offline](docs/tools.md#test-your-own-wording-offline)

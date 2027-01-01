@@ -154,7 +154,7 @@ export function guideFiles() {
   urls.push(site + 'fields/repairs.html', site + 'state/', site + 'catalog/', site + 'row-hook/');
   urls.push(site + 'languages/practice.html', site + 'languages/constraints.html', site + 'savings/');
   urls.push(site + 'languages/ceiling.html', site + 'languages/label-hook.html', site + 'languages/warm-path.html', site + 'accept/labels.html');
-  urls.push(site + 'scope/study.html', site + 'length/target.html', site + 'contextual/handbook.html', site + 'contextual/mentions.html',
+  urls.push(site + 'scope/study.html', site + 'scope/library.html', site + 'length/target.html', site + 'contextual/handbook.html', site + 'contextual/mentions.html',
     ...['initial', 'recovery', 'stalls', 'two-checks', 'changes', 'signal', 'preview', 'proof', 'edges', 'finish', 'aftersave', 'feedback', 'after-edit', 'tool-guide', 'source-check', 'workbench-role', 'patch-lab', 'patch-search', 'combined-checks', 'observed-failure', 'recurring', 'nearby', 'public-pair']
     .map(page => site + 'reporter/' + page + '.html'));
   for (const task of reviewedPrompts()) {
