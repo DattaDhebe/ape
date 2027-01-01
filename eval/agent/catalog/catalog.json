@@ -1,0 +1,386 @@
+[
+  {
+    "sku": "MT104",
+    "productName": "Oak laptop riser",
+    "finish": "Clear wax",
+    "stockUnits": 9,
+    "restockDays": 11,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "MT117",
+    "productName": "Monitor shelf",
+    "finish": "Chalk white",
+    "stockUnits": 16,
+    "restockDays": 8,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "MT123",
+    "productName": "Corner monitor stand",
+    "finish": "Walnut satin",
+    "stockUnits": 4,
+    "restockDays": 15,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "MT129",
+    "productName": "Folding laptop stand",
+    "finish": "Pebble gray",
+    "stockUnits": 31,
+    "restockDays": 6,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "MT133",
+    "productName": "Desk return",
+    "finish": "Ash veneer",
+    "stockUnits": 0,
+    "restockDays": 18,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "MT148",
+    "productName": "Tablet easel",
+    "finish": "Ink blue",
+    "stockUnits": 12,
+    "restockDays": 10,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "MT151",
+    "productName": "Standing desk shelf",
+    "finish": "Clear wax",
+    "stockUnits": 6,
+    "restockDays": 9,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "MT166",
+    "productName": "Keyboard platform",
+    "finish": "Soft black",
+    "stockUnits": 18,
+    "restockDays": 20,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "MT174",
+    "productName": "Printer pedestal",
+    "finish": "Clay red",
+    "stockUnits": 5,
+    "restockDays": 12,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "MT182",
+    "productName": "Drawing board",
+    "finish": "Maple oil",
+    "stockUnits": 21,
+    "restockDays": 4,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "ST205",
+    "productName": "Three tier letter tray",
+    "finish": "Sage green",
+    "stockUnits": 0,
+    "restockDays": 6,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "ST216",
+    "productName": "Pencil block",
+    "finish": "Smoked oak",
+    "stockUnits": 38,
+    "restockDays": 8,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "ST221",
+    "productName": "Under desk drawer",
+    "finish": "Matte nickel",
+    "stockUnits": 7,
+    "restockDays": 14,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "ST239",
+    "productName": "File rack",
+    "finish": "Chalk white",
+    "stockUnits": 15,
+    "restockDays": 11,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "ST244",
+    "productName": "Stackable paper box",
+    "finish": "Ink blue",
+    "stockUnits": 23,
+    "restockDays": 7,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "ST256",
+    "productName": "Desktop organizer",
+    "finish": "Moss enamel",
+    "stockUnits": 12,
+    "restockDays": 17,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "ST262",
+    "productName": "Receipt clip",
+    "finish": "Brushed brass",
+    "stockUnits": 26,
+    "restockDays": 5,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "ST278",
+    "productName": "Sliding bookend",
+    "finish": "Walnut satin",
+    "stockUnits": 9,
+    "restockDays": 16,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "ST281",
+    "productName": "Card index box",
+    "finish": "Shell pink",
+    "stockUnits": 13,
+    "restockDays": 14,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "ST294",
+    "productName": "Magazine holder",
+    "finish": "Ash veneer",
+    "stockUnits": 8,
+    "restockDays": 21,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "LT303",
+    "productName": "Clamp reading lamp",
+    "finish": "Soft black",
+    "stockUnits": 4,
+    "restockDays": 7,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "LT319",
+    "productName": "Touch task light",
+    "finish": "Alpine white",
+    "stockUnits": 15,
+    "restockDays": 5,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "LT327",
+    "productName": "Library lamp",
+    "finish": "Brushed brass",
+    "stockUnits": 7,
+    "restockDays": 11,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "LT339",
+    "productName": "Rechargeable desk light",
+    "finish": "Sandstone",
+    "stockUnits": 12,
+    "restockDays": 6,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "LT341",
+    "productName": "Adjustable task arm",
+    "finish": "Ink blue",
+    "stockUnits": 5,
+    "restockDays": 17,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "LT357",
+    "productName": "Shelf light bar",
+    "finish": "Matte nickel",
+    "stockUnits": 0,
+    "restockDays": 12,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "LT363",
+    "productName": "Flat panel lamp",
+    "finish": "Moss enamel",
+    "stockUnits": 28,
+    "restockDays": 4,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "LT372",
+    "productName": "Clip lamp",
+    "finish": "Clay red",
+    "stockUnits": 16,
+    "restockDays": 6,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "LT388",
+    "productName": "Pendant shade",
+    "finish": "Ivory linen",
+    "stockUnits": 10,
+    "restockDays": 21,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "LT396",
+    "productName": "Work light base",
+    "finish": "Pebble gray",
+    "stockUnits": 2,
+    "restockDays": 8,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "CB404",
+    "productName": "Cable box",
+    "finish": "Chalk white",
+    "stockUnits": 13,
+    "restockDays": 14,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "CB413",
+    "productName": "Braided cord sleeve",
+    "finish": "Charcoal weave",
+    "stockUnits": 23,
+    "restockDays": 9,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "CB429",
+    "productName": "Desk grommet",
+    "finish": "Soft black",
+    "stockUnits": 32,
+    "restockDays": 4,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "CB435",
+    "productName": "Wire channel",
+    "finish": "Snow enamel",
+    "stockUnits": 18,
+    "restockDays": 7,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "CB442",
+    "productName": "Magnetic cable clips",
+    "finish": "Sage green",
+    "stockUnits": 6,
+    "restockDays": 5,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "CB456",
+    "productName": "Power strip basket",
+    "finish": "Matte nickel",
+    "stockUnits": 11,
+    "restockDays": 13,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "CB461",
+    "productName": "Cable spool",
+    "finish": "Clear wax",
+    "stockUnits": 27,
+    "restockDays": 10,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "CB477",
+    "productName": "Charging shelf",
+    "finish": "Maple oil",
+    "stockUnits": 9,
+    "restockDays": 15,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "CB489",
+    "productName": "Cable ties",
+    "finish": "Ink blue",
+    "stockUnits": 40,
+    "restockDays": 10,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "PN503",
+    "productName": "Pinboard tiles",
+    "finish": "Sand cork",
+    "stockUnits": 18,
+    "restockDays": 16,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "PN518",
+    "productName": "Weekly planner",
+    "finish": "Alpine white",
+    "stockUnits": 9,
+    "restockDays": 6,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "PN524",
+    "productName": "Acoustic divider",
+    "finish": "Silver felt",
+    "stockUnits": 0,
+    "restockDays": 19,
+    "dispatchHub": "South Wharf"
+  },
+  {
+    "sku": "PN531",
+    "productName": "Memo strip",
+    "finish": "Clay red",
+    "stockUnits": 33,
+    "restockDays": 11,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "PN549",
+    "productName": "Hanging rail",
+    "finish": "Soft black",
+    "stockUnits": 15,
+    "restockDays": 8,
+    "dispatchHub": "North Depot"
+  },
+  {
+    "sku": "PN556",
+    "productName": "Whiteboard shelf",
+    "finish": "Smoked oak",
+    "stockUnits": 5,
+    "restockDays": 13,
+    "dispatchHub": "Fern Park"
+  },
+  {
+    "sku": "PN562",
+    "productName": "Privacy screen",
+    "finish": "Charcoal weave",
+    "stockUnits": 14,
+    "restockDays": 12,
+    "dispatchHub": "High Mill"
+  },
+  {
+    "sku": "PN574",
+    "productName": "Wall calendar frame",
+    "finish": "Clear wax",
+    "stockUnits": 11,
+    "restockDays": 5,
+    "dispatchHub": "East Foundry"
+  },
+  {
+    "sku": "PN585",
+    "productName": "Project board",
+    "finish": "Ash veneer",
+    "stockUnits": 7,
+    "restockDays": 8,
+    "dispatchHub": "South Wharf"
+  }
+]

@@ -1,0 +1,341 @@
+[
+  {
+    "id": "code-en",
+    "workload": "code",
+    "language": "en",
+    "request": "Fix cartons.js so it counts the total cartons we need. Each order is a nonnegative item count and must ship separately. A carton can hold up to capacity items, and empty orders use none. Keep the inputs unchanged and run the relevant tests.",
+    "file": "cartons.js",
+    "files": {
+      "cartons.js": "export function solve({ orders, capacity }) {\n  return Math.ceil(orders.reduce((sum, count) => sum + count, 0) / capacity);\n}\n",
+      "cartons.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './cartons.js';\n\nconst cases = [\n  [{\"orders\":[1,2],\"capacity\":4},2],\n  [{\"orders\":[0,5,8],\"capacity\":4},4],\n  [{\"orders\":[],\"capacity\":6},0],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {
+        "input": {
+          "orders": [
+            1,
+            2
+          ],
+          "capacity": 4
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            0,
+            5,
+            8
+          ],
+          "capacity": 4
+        },
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [],
+          "capacity": 6
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "capacity": 5
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            8,
+            0,
+            0,
+            8
+          ],
+          "capacity": 8
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            4,
+            6,
+            3,
+            0
+          ],
+          "capacity": 1
+        },
+        "expected": 13,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            7
+          ],
+          "capacity": 3
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            0,
+            0
+          ],
+          "capacity": 7
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            11,
+            12,
+            13
+          ],
+          "capacity": 6
+        },
+        "expected": 7,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "capacity": 10
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "orders": [
+            19,
+            1,
+            21,
+            20
+          ],
+          "capacity": 20
+        },
+        "expected": 5,
+        "preserveInput": true
+      }
+    ],
+    "reference": "export function solve({ orders, capacity }) {\n  return orders.reduce((sum, count) => sum + Math.ceil(count / capacity), 0);\n}\n"
+  },
+  {
+    "id": "extraction-es",
+    "workload": "extraction",
+    "language": "es",
+    "request": "Según el catálogo del proyecto, ¿qué acabado tiene el artículo ST256? Devuelve únicamente el valor de finish tal como aparece, sin traducirlo.",
+    "expected": "Moss enamel"
+  },
+  {
+    "id": "classification-en",
+    "workload": "classification",
+    "language": "en",
+    "request": "Can we fill an order for 18 units of CB435? Use stockUnits in the project catalog. Reply only READY if there are enough units, otherwise WAIT.",
+    "expected": "READY"
+  },
+  {
+    "id": "writing-es",
+    "workload": "writing",
+    "language": "es",
+    "request": "Redacta un aviso cordial en español para los clientes de la tienda. El viernes el mostrador de recogida cierra a las 15:00 por inventario. Pide que traigan el número de pedido. Usa dos frases, sin título ni información adicional.",
+    "expected": [
+      "A courteous Spanish notice for customers in exactly two sentences, with no heading.",
+      "Identifies the pickup counter as closing on Friday at 15:00 or its unambiguous equivalent.",
+      "Gives inventory as the reason and introduces no additional facts.",
+      "Asks customers to bring their order number."
+    ]
+  },
+  {
+    "id": "code-es",
+    "workload": "code",
+    "language": "es",
+    "request": "Corrige etiquetas.js para que quite los espacios en blanco de los extremos de cada etiqueta y descarte las que queden vacías. Conserva el orden, los duplicados y los espacios internos. No modifiques la lista original. Ejecuta las pruebas pertinentes.",
+    "file": "etiquetas.js",
+    "files": {
+      "etiquetas.js": "export function solve(labels) {\n  return labels.filter(label => label.length > 0);\n}\n",
+      "etiquetas.test.js": "import assert from 'node:assert/strict';\nimport { solve } from './etiquetas.js';\n\nconst cases = [\n  [[\" azul \",\"   \",\"rojo\"],[\"azul\",\"rojo\"]],\n  [[\"\",\" gris claro\",\"azul  \"],[\"gris claro\",\"azul\"]],\n  [[],[]],\n];\nfor (const [input, expected] of cases) {\n  const before = structuredClone(input);\n  assert.deepStrictEqual(solve(input), expected);\n  assert.deepStrictEqual(input, before);\n}\n"
+    },
+    "publicTests": [
+      {
+        "input": [
+          " azul ",
+          "   ",
+          "rojo"
+        ],
+        "expected": [
+          "azul",
+          "rojo"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "",
+          " gris claro",
+          "azul  "
+        ],
+        "expected": [
+          "gris claro",
+          "azul"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [],
+        "expected": [],
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": [
+          "A",
+          " A",
+          "  A "
+        ],
+        "expected": [
+          "A",
+          "A",
+          "A"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "\t",
+          "\n",
+          "  "
+        ],
+        "expected": [],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "  dos   filas  ",
+          "   a b "
+        ],
+        "expected": [
+          "dos   filas",
+          "a b"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "\tcaja\t",
+          "\nNorte\r\n"
+        ],
+        "expected": [
+          "caja",
+          "Norte"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "0",
+          "  1  ",
+          ""
+        ],
+        "expected": [
+          "0",
+          "1"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "Guía",
+          "  envío",
+          "   ",
+          "Ámbar  "
+        ],
+        "expected": [
+          "Guía",
+          "envío",
+          "Ámbar"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          " ya ",
+          "",
+          " listo",
+          "ya  "
+        ],
+        "expected": [
+          "ya",
+          "listo",
+          "ya"
+        ],
+        "preserveInput": true
+      },
+      {
+        "input": [
+          "A",
+          "b",
+          "C"
+        ],
+        "expected": [
+          "A",
+          "b",
+          "C"
+        ],
+        "preserveInput": true
+      }
+    ],
+    "reference": "export function solve(labels) {\n  return labels.map(label => label.trim()).filter(label => label.length > 0);\n}\n"
+  },
+  {
+    "id": "extraction-en",
+    "workload": "extraction",
+    "language": "en",
+    "request": "Which dispatch hub handles LT327 in the project catalog? Give just the exact dispatchHub value.",
+    "expected": "North Depot"
+  },
+  {
+    "id": "classification-es",
+    "workload": "classification",
+    "language": "es",
+    "request": "Consulta restockDays de PN524 en el catálogo del proyecto. Si tarda más de 14 días en reponerse, marca LENTO. En caso contrario, marca NORMAL. Responde solo con la etiqueta.",
+    "expected": "LENTO"
+  },
+  {
+    "id": "writing-en",
+    "workload": "writing",
+    "language": "en",
+    "request": "Draft a friendly two-sentence reply to a customer asking for eight MT174 units. Use the project catalog to give the product name and current stock, then ask whether a partial order would work. No heading or delivery promises.",
+    "expected": [
+      "Friendly customer-facing reply in English, exactly two sentences without a heading.",
+      "Identifies the Printer pedestal by name and states that 5 units are currently in stock.",
+      "Makes clear that the full request for eight units cannot be filled from current stock and asks if a partial order is acceptable.",
+      "No promises about delivery or availability and no unsupported facts."
+    ]
+  }
+]
