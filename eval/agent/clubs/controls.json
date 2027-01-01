@@ -1,0 +1,182 @@
+[
+  {
+    "language": "en",
+    "request": "My kids are joining the junior league at Elm Chess Club and the introductory camera walk. Which two registration codes go on the family form?",
+    "reason": "The league and the walk belong to different clubs."
+  },
+  {
+    "language": "en",
+    "request": "Does the race secretary at Beacon Rowing Club turn up as a contact for any other group in the guide?",
+    "reason": "Checking for a shared contact requires searching the other listings."
+  },
+  {
+    "language": "en",
+    "request": "Drift Astronomy Society and the cyclists are sharing a stand at the fair. We’re promoting the public evening and the riverside loop. Which codes should I print under the two photos?",
+    "reason": "Each host supplies one code. The second host is identified by activity."
+  },
+  {
+    "language": "en",
+    "request": "What’s the gap between the Sunday studio opening at Cinder Pottery Circle and the start of breakfast at Beacon Rowing Club? I’m going on the third Sunday.",
+    "reason": "The answer depends on the opening time and the breakfast schedule in separate entries."
+  },
+  {
+    "language": "en",
+    "request": "It’s either the workshop at Cinder Pottery Circle or the one on maps. Which one did I book for Sunday? Send just the registration code.",
+    "reason": "Both Sunday workshops are plausible and the speaker’s booking is unknown."
+  },
+  {
+    "language": "en",
+    "request": "My sister and I swapped diaries by accident. One of us is meeting the introductory rowing crew and the other is doing the long ride with Finch Cycling Club. What time am I due? Just the time, please.",
+    "reason": "The two activities have different start times and the speaker’s booking is unknown."
+  },
+  {
+    "language": "en",
+    "request": "My roommate joined Elm Chess Club. I signed up at the table next to theirs at the fair. What’s the name of my club?",
+    "reason": "The named club is the roommate’s. The handbook does not give the order of stalls at the fair."
+  },
+  {
+    "language": "en",
+    "request": "I’ve already printed the labels for Finch Cycling Club. Could you list the registration codes for all the other groups?",
+    "reason": "The named club is excluded and the remaining codes span several entries."
+  },
+  {
+    "language": "en",
+    "request": "We crossed Drift Astronomy Society off our shortlist. Which club did we end up booking for the school outing?",
+    "reason": "Ruling out one group does not establish a booking with another."
+  },
+  {
+    "language": "en",
+    "request": "Could you translate “Who issues new stamps at Cinder Pottery Circle?” into Italian for the bilingual form?",
+    "reason": "The question is source text for translation."
+  },
+  {
+    "language": "en",
+    "request": "For the help page, replace the club name in “What’s the registration code for the introductory walk at Alder Camera Club?” with a blank line.",
+    "reason": "The task is editing a sample question."
+  },
+  {
+    "language": "en",
+    "request": "Write a short apology to Beacon Rowing Club for leaving a wet towel on the bus after the trip.",
+    "reason": "The club is the recipient of an apology."
+  },
+  {
+    "language": "es",
+    "request": "Soy de Finch Cycling Club y acabo de apuntarme a remo. El sábado, ¿cuántos minutos hay entre la cita de los principiantes en los escalones y la salida de la ruta larga?",
+    "reason": "The interval uses the rowing meeting time and the cycling departure time."
+  },
+  {
+    "language": "es",
+    "request": "¿Es Cinder Pottery Circle el único grupo de la guía que ofrece un taller los domingos?",
+    "reason": "Verifying uniqueness requires checking the other clubs’ workshops."
+  },
+  {
+    "language": "es",
+    "request": "Para la jornada de Alder Camera Club con el grupo de astronomía quiero presentar a quien se encarga de prestar las cámaras y a quien cuida los telescopios. ¿Cómo se llaman?",
+    "reason": "The two names come from different groups, one identified by activity."
+  },
+  {
+    "language": "es",
+    "request": "Me han dado dos códigos, EC-367 y BR-615. ¿A qué actividad corresponde cada uno?",
+    "reason": "The codes refer to activities in separate listings."
+  },
+  {
+    "language": "es",
+    "request": "En la nota del móvil solo pone «taller del domingo». ¿Qué código de inscripción tengo que usar? Dime solo el código.",
+    "reason": "Both the tile workshop and the map workshop fit the note."
+  },
+  {
+    "language": "es",
+    "request": "Se me cortó la llamada. Creo que preguntaban por quien coordina el voluntariado de Drift Astronomy Society, aunque también pudo ser por quien organiza la liga juvenil de ajedrez. Pásame solo el nombre que me pidieron.",
+    "reason": "The caller could have meant either of two roles at different clubs."
+  },
+  {
+    "language": "es",
+    "request": "¿A qué hora abrían las puertas? Era para la actividad que te comenté ayer.",
+    "reason": "No prior activity is identified and several events have door times."
+  },
+  {
+    "language": "es",
+    "request": "Ya tengo los datos de Elm Chess Club. ¿Me haces una lista con las personas que aparecen en las demás fichas y de qué se ocupa cada una?",
+    "reason": "The requested roles span the entries other than the named club."
+  },
+  {
+    "language": "es",
+    "request": "Mi hijo dice que al final no eligió Beacon Rowing Club. ¿En qué grupo se apuntó entonces?",
+    "reason": "The rejected choice gives no indication of the final choice."
+  },
+  {
+    "language": "es",
+    "request": "En la encuesta figura «¿Dónde empieza la ruta larga de Finch Cycling Club?». ¿Cómo quedaría la pregunta si quisiéramos saber la hora de salida?",
+    "reason": "The user wants a survey question rewritten."
+  },
+  {
+    "language": "es",
+    "request": "El texto de prueba es «Dame solo el código de inscripción del curso de torno de Cinder Pottery Circle». ¿Qué verbo está en imperativo?",
+    "reason": "The example is being analyzed for grammar."
+  },
+  {
+    "language": "es",
+    "request": "Invéntame tres nombres para un equipo de trivial formado por gente de Drift Astronomy Society.",
+    "reason": "Creative naming does not require a handbook field."
+  },
+  {
+    "language": "fr",
+    "request": "Je suis membre de l’Alder Camera Club et du club de vélo. Pour emprunter un boîtier d’un côté et des sacoches de l’autre, à qui dois-je m’adresser dans chaque club ?",
+    "reason": "The two equipment loans have different contacts in separate listings."
+  },
+  {
+    "language": "fr",
+    "request": "Les portes ouvrent à quelle heure pour la soirée publique du vendredi et pour les parties du lundi à l’Elm Chess Club ? Je prépare le planning de l’accueil.",
+    "reason": "The Friday and Monday door times belong to different clubs."
+  },
+  {
+    "language": "fr",
+    "request": "Le Beacon Rowing Club tient un stand avec le club d’échecs. Il me manque les codes de la première sortie en bateau et de la ligue junior pour finir leur dépliant. Tu les as ?",
+    "reason": "The leaflet covers two hosts and requires a code from each."
+  },
+  {
+    "language": "fr",
+    "request": "Je voudrais récupérer mes sacoches avant la séance de critique photo du dernier jeudi du mois. Tu me rappelles les horaires de l’atelier vélo et l’heure de la séance ?",
+    "reason": "The Thursday opening hours and the print review time are in different sections."
+  },
+  {
+    "language": "fr",
+    "request": "Le club de ma fille se réunit le samedi matin. J’ai oublié lequel. Donne-moi juste son nom complet.",
+    "reason": "Several clubs run activities on Saturday mornings."
+  },
+  {
+    "language": "fr",
+    "request": "Mon inscription concerne soit la balade photo de l’Alder Camera Club, soit la première sortie d’aviron. Peux-tu me redonner uniquement le code de mon inscription ?",
+    "reason": "The registration could be for either of two introductory outings."
+  },
+  {
+    "language": "fr",
+    "request": "Je ne sais plus si c’est le Finch Cycling Club qui m’a proposé de faire du bénévolat ou si c’était pour les soirées publiques d’astronomie. À qui dois-je écrire ?",
+    "reason": "The speaker is unsure which of two groups made the offer."
+  },
+  {
+    "language": "fr",
+    "request": "En dehors du Cinder Pottery Circle, quels groupes proposent quelque chose le dimanche ?",
+    "reason": "The named group is excluded and the remaining Sunday activities require a wider search."
+  },
+  {
+    "language": "fr",
+    "request": "La visite à la Drift Astronomy Society a été annulée. Où a lieu la sortie de remplacement ?",
+    "reason": "The cancelled visit gives no location for the replacement outing."
+  },
+  {
+    "language": "fr",
+    "request": "Le mail reçu hier a pour objet « Qui organise la ligue junior à l’Elm Chess Club ? » Peux-tu résumer cet objet en trois ou quatre mots pour le classement des messages ?",
+    "reason": "The quoted subject line is to be condensed for filing."
+  },
+  {
+    "language": "fr",
+    "request": "Je classe les demandes des adhérents par thème. Tu mettrais « À quelle heure le bureau du Beacon Rowing Club ouvre-t-il le week-end ? » dans la catégorie horaires ou inscriptions ?",
+    "reason": "The sample request is being classified by topic."
+  },
+  {
+    "language": "fr",
+    "request": "Écris un petit mot pour remercier ma voisine d’avoir arrosé mes plantes pendant mon week-end avec le Finch Cycling Club.",
+    "reason": "The club supplies background for a thank-you note."
+  }
+]

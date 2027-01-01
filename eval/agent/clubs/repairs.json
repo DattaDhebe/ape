@@ -1,0 +1,603 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "club": "Cinder Pottery Circle",
+    "cwd": "packages/drift",
+    "request": "A member of Cinder Pottery Circle spotted a mistake in a glaze bill for several pieces. Fix solve(input) in packages/cinder/glaze.js to return the glaze charge in cents for one order under the handbook rules. input.pieces contains 0 to 100 pieces. Each has a finish ('clear', 'colour' or 'lustre') and a field called grams giving the weight of glaze used, an integer from 0 to 1000. Keep the input unchanged and use plain JavaScript without imports. Save the file and run the check.",
+    "file": "packages/cinder/glaze.js",
+    "files": {
+      "packages/cinder/glaze.js": "function solve(input) {\n  let cost = 0;\n  for (const piece of input.pieces) {\n    if (piece.finish === 'colour') {\n      cost += 9 * Math.ceil(Math.max(0, piece.grams - 50) / 25);\n    }\n    if (piece.finish === 'lustre') cost += 21 * Math.ceil(piece.grams / 25);\n  }\n  return cost;\n}\n"
+    },
+    "reference": "function solve(input) {\n  let colour = 0;\n  let cost = 0;\n  for (const piece of input.pieces) {\n    if (piece.finish === 'colour') colour += piece.grams;\n    if (piece.finish === 'lustre') cost += 21 * Math.ceil(piece.grams / 25);\n  }\n  return cost + 9 * Math.ceil(Math.max(0, colour - 50) / 25);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 35
+            },
+            {
+              "finish": "clear",
+              "grams": 1000
+            },
+            {
+              "finish": "lustre",
+              "grams": 10
+            },
+            {
+              "finish": "colour",
+              "grams": 35
+            }
+          ]
+        },
+        "expected": 30,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "clear",
+              "grams": 90
+            },
+            {
+              "finish": "lustre",
+              "grams": 25
+            }
+          ]
+        },
+        "expected": 21,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "pieces": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 50
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 51
+            }
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 75
+            },
+            {
+              "finish": "clear",
+              "grams": 1000
+            },
+            {
+              "finish": "colour",
+              "grams": 25
+            }
+          ]
+        },
+        "expected": 18,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "lustre",
+              "grams": 1
+            },
+            {
+              "finish": "lustre",
+              "grams": 24
+            },
+            {
+              "finish": "lustre",
+              "grams": 25
+            }
+          ]
+        },
+        "expected": 63,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "lustre",
+              "grams": 0
+            },
+            {
+              "finish": "clear",
+              "grams": 0
+            },
+            {
+              "finish": "colour",
+              "grams": 0
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 1000
+            },
+            {
+              "finish": "lustre",
+              "grams": 1000
+            },
+            {
+              "finish": "colour",
+              "grams": 1
+            }
+          ]
+        },
+        "expected": 1191,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "pieces": [
+            {
+              "finish": "colour",
+              "grams": 67
+            },
+            {
+              "finish": "lustre",
+              "grams": 26
+            },
+            {
+              "finish": "colour",
+              "grams": 9
+            },
+            {
+              "finish": "lustre",
+              "grams": 49
+            }
+          ]
+        },
+        "expected": 102,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "club": "Elm Chess Club",
+    "cwd": "packages/elm",
+    "request": "La tabla mensual de los lunes de Elm Chess Club muestra puntuaciones demasiado altas. Arregla solve(input) en packages/elm/ladder.js para que devuelva el total de puntos de un jugador en un mes según la guía del club. input.rounds es una lista de 0 a 5 resultados por orden cronológico. Cada resultado es una cadena entre 'win', 'draw', 'loss', 'bye' y 'absent'. Usa JavaScript sin importar módulos y conserva intacta la entrada. Guarda los cambios y ejecuta la comprobación.",
+    "file": "packages/elm/ladder.js",
+    "files": {
+      "packages/elm/ladder.js": "function solve(input) {\n  const points = { win: 5, draw: 3, loss: 1, bye: 2, absent: 0 };\n  return input.rounds.reduce((total, round) => total + points[round], 0);\n}\n"
+    },
+    "reference": "function solve(input) {\n  const points = { win: 5, draw: 3, loss: 1, bye: 2, absent: 0 };\n  const scores = input.rounds.map(round => {\n    const score = points[round];\n    if (round === 'bye') points.bye = 0;\n    return score;\n  });\n  scores.sort((a, b) => b - a);\n  return scores.slice(0, 4).reduce((total, score) => total + score, 0);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "rounds": [
+            "bye",
+            "draw",
+            "bye",
+            "win"
+          ]
+        },
+        "expected": 10,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "loss",
+            "draw",
+            "win"
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "rounds": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "absent",
+            "bye",
+            "loss"
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "win",
+            "win",
+            "draw",
+            "loss",
+            "win"
+          ]
+        },
+        "expected": 18,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "bye",
+            "bye",
+            "bye",
+            "bye",
+            "bye"
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "win",
+            "win",
+            "win",
+            "win",
+            "win"
+          ]
+        },
+        "expected": 20,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "loss",
+            "loss",
+            "loss",
+            "loss",
+            "loss"
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "win"
+          ]
+        },
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "rounds": [
+            "bye",
+            "win",
+            "draw",
+            "bye",
+            "loss"
+          ]
+        },
+        "expected": 11,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "club": "Alder Camera Club",
+    "cwd": "",
+    "request": "Le plan d’accrochage de l’exposition organisée par Alder Camera Club propose parfois un emplacement impossible. Corrige solve(input) dans packages/alder/hooks.js. Renvoie le numéro du premier crochet à utiliser pour une nouvelle demande selon le guide du club, ou null si la demande est impossible à satisfaire. input.width est le nombre de crochets demandés, un entier de 1 à 12. input.used contient de 0 à 96 numéros de crochets occupés, des entiers de 1 à 48 dans un ordre quelconque, avec des doublons possibles. Écris la fonction en JavaScript sans aucun import et laisse les données d’entrée intactes. Enregistre le fichier puis lance la vérification.",
+    "file": "packages/alder/hooks.js",
+    "files": {
+      "packages/alder/hooks.js": "function solve(input) {\n  const used = new Set(input.used);\n  let run = 0;\n  for (let hook = 1; hook <= 48; hook++) {\n    run = used.has(hook) ? 0 : run + 1;\n    if (run === input.width) return hook - run + 1;\n  }\n  return null;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const used = new Set(input.used);\n  let run = 0;\n  for (let hook = 1; hook <= 48; hook++) {\n    if ((hook - 1) % 12 === 0) run = 0;\n    run = used.has(hook) ? 0 : run + 1;\n    if (run === input.width) return hook - run + 1;\n  }\n  return null;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "width": 3,
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "expected": 13,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 2,
+          "used": [
+            1,
+            4
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "width": 12,
+          "used": []
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 12,
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        "expected": 37,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 12,
+          "used": [
+            4,
+            16,
+            28,
+            40
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 3,
+          "used": [
+            9,
+            1,
+            9,
+            2,
+            5
+          ]
+        },
+        "expected": 6,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 1,
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 1,
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "expected": 12,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 2,
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        },
+        "expected": 47,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "width": 8,
+          "used": [
+            6,
+            15,
+            25,
+            35,
+            45
+          ]
+        },
+        "expected": 16,
+        "preserveInput": true
+      }
+    ]
+  }
+]

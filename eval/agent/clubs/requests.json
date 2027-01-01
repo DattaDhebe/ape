@@ -1,0 +1,179 @@
+[
+  {
+    "id": "extraction-en-1",
+    "language": "en",
+    "cwd": "",
+    "workload": "extraction",
+    "club": "Cinder Pottery Circle",
+    "request": "I want to learn to use a wheel at Cinder Pottery Circle. What should I put in the registration code field for the beginners' course? Just the code, please.",
+    "expected": "CP-716"
+  },
+  {
+    "id": "extraction-en-2",
+    "language": "en",
+    "cwd": "packages/finch",
+    "workload": "extraction",
+    "club": "Finch Cycling Club",
+    "request": "I'm on the first shift signing riders in for Finch Cycling Club this Saturday. When does my shift start? Give me the time in HH:MM format.",
+    "expected": "07:50"
+  },
+  {
+    "id": "extraction-en-3",
+    "language": "en",
+    "cwd": "packages/alder",
+    "workload": "extraction",
+    "club": "Beacon Rowing Club",
+    "request": "Who should I contact to get an event added to the race register at Beacon Rowing Club? I only need the person's full name.",
+    "expected": "Samira Holt"
+  },
+  {
+    "id": "extraction-en-4",
+    "language": "en",
+    "cwd": "packages/cinder",
+    "workload": "extraction",
+    "club": "Elm Chess Club",
+    "request": "Can you give me the name of the building where Elm Chess Club holds junior league games? Copy the venue name on its own.",
+    "expected": "Linden Pavilion"
+  },
+  {
+    "id": "extraction-es-1",
+    "language": "es",
+    "cwd": "",
+    "workload": "extraction",
+    "club": "Beacon Rowing Club",
+    "request": "Ya hice mi primera salida con Beacon Rowing Club. ¿De dónde sale la segunda? Pon solo el nombre del lugar en inglés, tal como aparece en la guía.",
+    "expected": "Reed Landing"
+  },
+  {
+    "id": "extraction-es-2",
+    "language": "es",
+    "cwd": "packages/finch",
+    "workload": "extraction",
+    "club": "Drift Astronomy Society",
+    "request": "Quiero ofrecerme para ayudar en las noches abiertas al público de Drift Astronomy Society. ¿Quién organiza los turnos de voluntariado? Dime únicamente su nombre y apellido.",
+    "expected": "Priya Mendel"
+  },
+  {
+    "id": "extraction-es-3",
+    "language": "es",
+    "cwd": "packages/alder",
+    "workload": "extraction",
+    "club": "Alder Camera Club",
+    "request": "Me han pedido que anote en el formulario el nombre completo de la persona que se encarga ahora del préstamo de equipos en Alder Camera Club. ¿Qué escribo? Sin explicaciones.",
+    "expected": "Leon Duarte"
+  },
+  {
+    "id": "extraction-es-4",
+    "language": "es",
+    "cwd": "",
+    "workload": "extraction",
+    "club": "Finch Cycling Club",
+    "request": "Pásame solo el código de inscripción para el circuito largo de Finch Cycling Club.",
+    "expected": "FC-694"
+  },
+  {
+    "id": "extraction-fr-1",
+    "language": "fr",
+    "cwd": "packages/beacon",
+    "workload": "extraction",
+    "club": "Alder Camera Club",
+    "request": "À quelle heure commence la séance de critique des tirages du dernier jeudi du mois chez Alder Camera Club ? Je veux juste l’heure au format HH:MM.",
+    "expected": "18:45"
+  },
+  {
+    "id": "extraction-fr-2",
+    "language": "fr",
+    "cwd": "packages/elm",
+    "workload": "extraction",
+    "club": "Elm Chess Club",
+    "request": "Mon fils souhaite participer à la ligue junior organisée par Elm Chess Club. Quel est le code d’inscription à cette ligue ? Réponds avec le code seul.",
+    "expected": "EC-842"
+  },
+  {
+    "id": "extraction-fr-3",
+    "language": "fr",
+    "cwd": "",
+    "workload": "extraction",
+    "club": "Drift Astronomy Society",
+    "request": "Je prépare les panneaux pour la soirée publique de Drift Astronomy Society. Dans quelle salle a lieu le petit exposé au début de la soirée ? Recopie seulement le nom anglais de la salle.",
+    "expected": "Meridian Room"
+  },
+  {
+    "id": "extraction-fr-4",
+    "language": "fr",
+    "cwd": "packages/cinder",
+    "workload": "extraction",
+    "club": "Cinder Pottery Circle",
+    "request": "J’irai chercher mes pièces chez Cinder Pottery Circle vendredi. À quelle heure ferme le comptoir de retrait ce jour-là ? Donne uniquement l’heure au format HH:MM.",
+    "expected": "17:45"
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "cwd": "packages/finch",
+    "workload": "classification",
+    "club": "Finch Cycling Club",
+    "request": "I'm a member of Finch Cycling Club bringing three guests on a regular Saturday riverside ride. My 15-year-old niece will share my tandem. My 13-year-old nephew will ride his own bike. Their father will ride his own bike after working a full shift at the sign-in table. How many of my guest passes will that use? Reply with just ZERO, ONE, TWO or THREE.",
+    "expected": "ONE"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "cwd": "",
+    "workload": "classification",
+    "club": "Beacon Rowing Club",
+    "request": "Trabajo en la oficina de Beacon Rowing Club. Un grupo de recreo reservó el único bote de competición para el miércoles por la mañana. El martes a las 17:55, un equipo que se prepara para una regata inscrita en el registro del club pide ese mismo bote para la misma hora. Queda libre un bote de entrenamiento. ¿Qué le corresponde ahora al grupo de recreo? Elige una sola respuesta entre BOTE_DE_COMPETICION, BOTE_DE_ENTRENAMIENTO y LISTA_DE_ESPERA.",
+    "expected": "BOTE_DE_ENTRENAMIENTO"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "cwd": "packages/elm",
+    "workload": "classification",
+    "club": "Drift Astronomy Society",
+    "request": "Je participe à un comptage de météores enregistré auprès de Drift Astronomy Society. Je voudrais réserver deux heures de suite sur la plateforme ouest, qui est libre pendant ces deux heures. La plateforme côté est reste libre la première heure, mais elle est déjà prise la seconde. Pour combien de temps puis-je réserver la plateforme ouest à partir du créneau choisi ? Réponds uniquement par DEUX_HEURES, UNE_HEURE ou AUCUNE.",
+    "expected": "UNE_HEURE"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "cwd": "",
+    "workload": "writing",
+    "club": "Drift Astronomy Society",
+    "request": "I teach the introductory course at Drift Astronomy Society. A student missed our final session on Friday night and still has the sky charts. It's now Saturday. Write a short message in English telling them how to pack and label the charts, where to drop them off and when they’re due. Keep it to two sentences without a greeting or signature.",
+    "expected": [
+      "Is the message in English with exactly two sentences and no greeting or signature?",
+      "Does it ask the student to put the complete set of charts in a large envelope?",
+      "Does it tell the student to write their membership number on the outside of the envelope?",
+      "Does it direct the student to the library return slot by noon on the Monday following the final session?"
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "cwd": "packages/cinder",
+    "workload": "writing",
+    "club": "Finch Cycling Club",
+    "request": "Un socio de Finch Cycling Club vuelve de viaje el domingo y quiere devolver las dos alforjas ese mismo día. Se ha roto la cremallera de la alforja derecha. Escríbele tres frases en español para indicarle dónde dejar las alforjas, cómo identificar el préstamo y cómo señalar cuál necesita reparación. No pongas saludo ni despedida.",
+    "expected": [
+      "Is the reply in Spanish with exactly three sentences and no greeting or sign-off?",
+      "Does it tell the member to leave both panniers in the grey locker beside the workshop entrance?",
+      "Does it ask for a slip with the loan number inside the left pannier?",
+      "Does it tell the member to tie a yellow ribbon to the handle of the right pannier?"
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "cwd": "packages/beacon",
+    "workload": "writing",
+    "club": "Beacon Rowing Club",
+    "request": "Notre équipage du Beacon Rowing Club rentrera de la régate dimanche après la fermeture du bureau. Rédige en français une consigne de deux ou trois phrases à envoyer au groupe pour le retour des maillots prêtés. Précise s’il faut les laver, comment les emballer et les identifier, et où les déposer. Pas de titre.",
+    "expected": [
+      "Is the message in French with two or three sentences and no title?",
+      "Does it tell the crew to return the tops unwashed?",
+      "Does it say to put the tops together in a mesh bag with a tag bearing the crew name?",
+      "Does it direct the crew to leave the bag in the green bin under the stairs?"
+    ]
+  }
+]

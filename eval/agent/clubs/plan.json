@@ -1,0 +1,54 @@
+{
+  "question": "When only exact lookups may shorten a named reference, does an unchanged project keep its first-pass accuracy in repairs, classification and writing? Measure both prices across the entire workload including every fallback.",
+  "panel": "Six synthetic public membership clubs. New requests from an independent author. Twelve exact single-field questions, three repairs with executable tests, three exact classifications and three writing requests. Four lookup questions per language, with one question per language for each other workload. English, Spanish and French. Balance local, cross-folder and root starts per workload. Every ordinary request names a club, a favorable condition. A second independent author writes 36 ambiguity, data and non-lookup controls in the three languages. No panel-based tuning. Hold out every task and control from policy development.",
+  "arms": "Baseline and optimized both use the same unmodified guide, tools and client instructions, without the APE coding rule. Only the optimized host installs a local, reversible approval of the existing project reference. The host can send one intact club entry for an exact single-field request. Leave instructions, user text and all other content unchanged. The selector never receives answers, IDs, task labels, working directory hints or language labels. Only actual shortening marks an active attempt. Tools retain the complete file in both arms. Compare each agent separately, on every scheduled request.",
+  "design": "168 fresh native sessions. Keep the model, tool inventory, zero temperature, provider adapter, identical initial Git project and settings fixed. Start each 21-task block cold on one shared cache slot. Codex original then optimized. Claude Code optimized then original. Second round reverses the block order and the order of tasks within each block. One attempt per task per arm per round. No external retry, model routing, answer edits or tuning. Eventual and first-pass counts coincide. Record first-call fresh input and cache reads on full requests following a short one in the optimized schedule. This diagnostic has no impact on grades.",
+  "order": [
+    "code-en",
+    "extraction-es-1",
+    "classification-fr",
+    "extraction-en-1",
+    "writing-es",
+    "extraction-fr-1",
+    "extraction-en-2",
+    "code-es",
+    "extraction-fr-2",
+    "classification-en",
+    "extraction-es-2",
+    "writing-fr",
+    "extraction-en-3",
+    "extraction-es-3",
+    "code-fr",
+    "extraction-en-4",
+    "classification-es",
+    "extraction-fr-3",
+    "writing-en",
+    "extraction-es-4",
+    "extraction-fr-4"
+  ],
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.26"
+  },
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "uses": 200,
+  "context": 24576,
+  "output": 768,
+  "limit": 6,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "grades": "Require completed nonempty delivery. A repair must save a changed implementation, pass two public and eight hidden executable cases with input preservation, and successfully run the public check after its last edit. Trim outer whitespace and require exact field or label. Three independent AI reviewers evaluate each unique anonymized writing response on four criteria with majority required on every criterion. No raw replies or prompts from private sources in public artifacts.",
+  "accounting": "Local setup over 200 uses and local tools have zero provider cost. Charge every measured model call including hook context, tool results, errors and any internal correction. Illustrative USD per million tokens for disjoint fresh input, cache reads, cache writes and generated output as specified, plus any extraCost in USD. Also price reads at 1. No bill. Exclude grading, test probes, hardware, electricity and human time. Spend divided by correct completions gives unit cost. Savings equal one minus optimized divided by baseline unit cost. Count unsuccessful attempts, limits, tool results, corrections and fallback work. One project installation per 200 uses, with no provider charges for local setup or tools. No reply or no correct tasks leaves unit cost undefined where there are no successes. Unknown usage fails the attempt. Count all earlier charges, mark dependent comparisons inconclusive and start only unstarted tasks cold. Require equal opening digests after masking only verified guide wrappers and initial Git hash, and matching restart positions. Do not replay started tasks.",
+  "decision": "Require at least 30% savings per success at both prices in each round and pooled without any lost matched first passes. Use 50% for the stretch goal. Report each client and workload separately. All four workloads and both clients must pass for a broader recommendation. Separate secondary comparisons. Keep defaults unchanged on failures or inconclusive findings.",
+  "screen": "Before collecting: check exact reference slices, entry visibility for every expected literal lookup, correct fallback text and controlled delivery in both clients using unrelated practice questions. Stop before inference on any wrong section, shortened non-lookup task or zero eligible tasks. Test the 36 controls independently offline. A single undesired change vetoes activation in live projects irrespective of savings. All fallback tasks still count in the isolated comparison. No pricing of the 36 offline controls. Check both protected reference and project digests per setup. Do not rewrite unapproved input. No product eligibility based on these isolated tests alone."
+}
