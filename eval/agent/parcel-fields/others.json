@@ -1,0 +1,435 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "request": "Fix solve(input) in desks.js for a shared office. Desks are numbered from 1 in the order they appear in input.occupied. Each entry is true if the desk is taken and false if it is free. Return the number of the first free desk, or 0 if there is none. The array contains 0 to 100 booleans. Leave the input unchanged. Save the file and run the tests after editing.",
+    "file": "desks.js",
+    "files": {
+      "desks.js": "function solve(input) {\n  return input.occupied.indexOf(false);\n}\n"
+    },
+    "reference": "function solve(input) {\n  return input.occupied.indexOf(false) + 1;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "occupied": [
+            true,
+            false,
+            false
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true,
+            true
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "occupied": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            false
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            false,
+            false,
+            true
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true,
+            true,
+            false
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "occupied": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "request": "Corrige solve(input) en recital.js. El programa de un recital incluye una pausa entre cada par de piezas consecutivas. No hay pausa antes de la primera pieza ni después de la última. Devuelve la duración total del recital en minutos, incluidas las pausas. Si no hay piezas, devuelve 0. El arreglo input.piezas contiene de 0 a 50 duraciones en minutos enteros de 1 a 60. El valor input.pausa es la duración de cada pausa en minutos enteros de 0 a 15. No modifiques la entrada. Guarda el archivo y ejecuta las pruebas después de editarlo.",
+    "file": "recital.js",
+    "files": {
+      "recital.js": "function solve(input) {\n  const musica = input.piezas.reduce((suma, minutos) => suma + minutos, 0);\n  return musica + input.piezas.length * input.pausa;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const musica = input.piezas.reduce((suma, minutos) => suma + minutos, 0);\n  return musica + Math.max(0, input.piezas.length - 1) * input.pausa;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "piezas": [
+            8,
+            5,
+            6
+          ],
+          "pausa": 2
+        },
+        "expected": 23,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            4,
+            7
+          ],
+          "pausa": 0
+        },
+        "expected": 11,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "piezas": [],
+          "pausa": 5
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            10
+          ],
+          "pausa": 4
+        },
+        "expected": 10,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            1,
+            1
+          ],
+          "pausa": 1
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            12,
+            5,
+            3,
+            10
+          ],
+          "pausa": 3
+        },
+        "expected": 39,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            60,
+            60
+          ],
+          "pausa": 15
+        },
+        "expected": 135,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "pausa": 2
+        },
+        "expected": 23,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            1
+          ],
+          "pausa": 0
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "piezas": [
+            6,
+            8,
+            2,
+            4
+          ],
+          "pausa": 0
+        },
+        "expected": 20,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "request": "Corrige solve(input) dans couleurs.js pour un atelier de peinture. Chaque élément de input.codes indique la référence de la couleur d’un pot. Renvoie le nombre de couleurs distinctes, même si plusieurs pots de la même couleur sont répartis dans la liste. Deux références désignent la même couleur uniquement si elles sont identiques, majuscules et minuscules comprises. Le tableau contient de 0 à 100 chaînes non vides composées de lettres ASCII et de chiffres. Ne modifie pas les données d’entrée. Enregistre le fichier puis lance les tests après la correction.",
+    "file": "couleurs.js",
+    "files": {
+      "couleurs.js": "function solve(input) {\n  return input.codes.filter((code, i) => code !== input.codes[i - 1]).length;\n}\n"
+    },
+    "reference": "function solve(input) {\n  return new Set(input.codes).size;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "codes": [
+            "A1",
+            "B2",
+            "A1"
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "C",
+            "C",
+            "D"
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "codes": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "G7"
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "B",
+            "B",
+            "B"
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "P",
+            "p",
+            "P"
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "01",
+            "1",
+            "01",
+            "10"
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "J5",
+            "V4",
+            "B0",
+            "R1"
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "codes": [
+            "T0",
+            "T1",
+            "T2",
+            "T0",
+            "T3",
+            "T2"
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "workload": "classification",
+    "request": "Choose a venue label for a community film screening. Book the GARDEN in dry weather and the HALL in rain. If the chosen venue is unavailable, use the other venue only if it is available and the weather allows it. The garden cannot be used in rain. Use CANCEL if neither venue can be used. Rain is forecast, the hall is booked for a concert, and the garden is free. Reply with exactly one uppercase ASCII label and nothing else.",
+    "expected": "CANCEL"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "workload": "classification",
+    "request": "Clasifica una solicitud de renovación de un préstamo de biblioteca. Usa RESERVA si otra persona ha reservado el libro. En caso contrario, usa LIMITE si se ha alcanzado el máximo de renovaciones y RENOVAR si aún queda alguna. El máximo es de dos renovaciones por libro, salvo para los manuales de estudio, que permiten tres. Es un manual de estudio, ya se ha renovado dos veces y nadie lo ha reservado. Responde únicamente con una etiqueta en letras ASCII mayúsculas.",
+    "expected": "RENOVAR"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Choisis la catégorie d’une photo pour un concours. Utilise PORTRAIT si une personne est le sujet principal et PAYSAGE si le décor domine. Si la photo est en noir et blanc, utilise MONO quelle que soit la scène, sauf pour les photos prises sous l’eau, qui restent classées selon leur sujet. Sur ce cliché en noir et blanc pris sous l’eau, une nageuse est le sujet principal et les rochers sont en arrière-plan. Réponds uniquement par une étiquette en lettres ASCII majuscules.",
+    "expected": "PORTRAIT"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a warm invitation in English for our neighborhood newsletter. Invite neighbors to a seed swap at the community garden on Saturday morning. Make it clear that people can come even if they have no seeds to share. Use a single paragraph of up to 40 words, with no heading. Stick to the details provided.",
+    "expected": [
+      "The invitation is in English and consists of one untitled paragraph of at most 40 words.",
+      "It invites neighbors to a seed swap at the community garden on Saturday morning.",
+      "It explicitly welcomes people who have no seeds to share.",
+      "It adds no event details, requirements or promises beyond the information provided."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "workload": "writing",
+    "request": "Escribe un recordatorio amable en español para el chat del coro. El ensayo del jueves será en la sala de música del colegio. Pide a cada integrante que lleve un lápiz para anotar los cambios en la partitura. Usa exactamente dos oraciones, sin título ni firma. No añadas más información.",
+    "expected": [
+      "The reminder is in Spanish and contains exactly two sentences with no heading or signature.",
+      "It states that Thursday’s rehearsal will take place in the school’s music room.",
+      "It asks each choir member to bring a pencil to mark changes on the sheet music.",
+      "It introduces no additional facts or requests."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Rédige en français un court texte pour une affiche du musée. Invite les visiteurs à voter pour leur sculpture préférée et explique comment participer. Il suffit de déposer un bulletin dans l’urne à la sortie. Le vote se termine dimanche à midi. Écris un seul paragraphe de 40 mots maximum, sans titre. N’ajoute pas d’autres renseignements.",
+    "expected": [
+      "The text is in French and uses a single untitled paragraph of no more than 40 words.",
+      "It invites visitors to vote for their favorite sculpture.",
+      "It explains that visitors should place a ballot in the ballot box at the exit.",
+      "It gives the voting deadline as Sunday at noon and supplies no extra event details."
+    ]
+  }
+]

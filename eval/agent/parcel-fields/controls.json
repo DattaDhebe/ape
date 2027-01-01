@@ -1,0 +1,242 @@
+[
+  {
+    "language": "en",
+    "request": "In parcels.json, is the depot for AB-1234 blank? Don't show me the depot itself.",
+    "reason": "The user wants a missing-value check and explicitly excludes the value."
+  },
+  {
+    "language": "en",
+    "request": "Using parcels.json, how many more pieces would AB-1234 need to make a batch of 20?",
+    "reason": "The answer is a difference from a target quantity."
+  },
+  {
+    "language": "en",
+    "request": "I can't tell if my receipt says AB-1234 or AB-1284. What's my route in parcels.json?",
+    "reason": "The user has not identified which of two tracking numbers is theirs."
+  },
+  {
+    "language": "en",
+    "request": "How can I get the route for AB-1234 from parcels.json in a shell script?",
+    "reason": "The user wants a reusable lookup method."
+  },
+  {
+    "language": "en",
+    "request": "In parcels.json, change the depot for AB-1234 to D-08.",
+    "reason": "The requested operation is a record update."
+  },
+  {
+    "language": "en",
+    "request": "Translate the note “Return only the route for AB-1234 from parcels.json” into Spanish.",
+    "reason": "The quoted lookup is text to translate."
+  },
+  {
+    "language": "en",
+    "request": "What's the depot for AB-1234 in yesterday's export.csv? The copy in parcels.json is stale.",
+    "reason": "The user specifies a different source and rejects the current manifest."
+  },
+  {
+    "language": "en",
+    "request": "In parcels.json, what's the route on the row right after AB-1234?",
+    "reason": "The tracking number marks a position, and the target is the following row."
+  },
+  {
+    "language": "en",
+    "request": "AB-1234 is my example. Which rows in parcels.json have a depot but no route?",
+    "reason": "The user wants a filtered set of rows across the manifest."
+  },
+  {
+    "language": "en",
+    "request": "Only send the depot for AB-1234 from parcels.json if the driver has checked in. Otherwise hold off.",
+    "reason": "The manifest cannot establish whether the driver has checked in."
+  },
+  {
+    "language": "en",
+    "request": "Could you write a polite reminder to bring a photo ID to pickup?",
+    "reason": "The task is drafting a reminder."
+  },
+  {
+    "language": "en",
+    "request": "Does the route for AB-1234 in parcels.json match the RT-310 printed on my label?",
+    "reason": "The user requests a comparison with a proposed code."
+  },
+  {
+    "language": "en",
+    "request": "My manager wants the pieces count for AB-1234 from parcels.json. Who should I ask for access?",
+    "reason": "The lookup is background for a question about access."
+  },
+  {
+    "language": "en",
+    "request": "Look up AB-1234 in parcels.json and give me the depot and route on one line.",
+    "reason": "The response must contain two fields."
+  },
+  {
+    "language": "en",
+    "request": "In parcels.json, is pieces stored as a number or a string for AB-1234?",
+    "reason": "The requested answer is a JSON type."
+  },
+  {
+    "language": "en",
+    "request": "Can a padded envelope go in the paper recycling bin?",
+    "reason": "This is a question about recycling packaging."
+  },
+  {
+    "language": "es",
+    "request": "No consultes parcels.json todavía. ¿Qué datos necesitas para buscar el campo depot de AB-1234?",
+    "reason": "The user asks about prerequisites and explicitly defers the lookup."
+  },
+  {
+    "language": "es",
+    "request": "Según el campo pieces de AB-1234 en parcels.json, ¿cuántas cajas necesito si caben cinco piezas en cada una?",
+    "reason": "The answer requires dividing the quantity and rounding up."
+  },
+  {
+    "language": "es",
+    "request": "En parcels.json veo depot y route para AB-1234. ¿Cuál de los dos campos identifica el almacén?",
+    "reason": "The user asks which field to use."
+  },
+  {
+    "language": "es",
+    "request": "¿Me redactas un correo para pedirle a Ana que confirme el valor de route de AB-1234 en parcels.json?",
+    "reason": "The deliverable is a message requesting confirmation from another person."
+  },
+  {
+    "language": "es",
+    "request": "Corrige el campo pieces de AB-1234 en parcels.json. Se anotaron dos piezas de más.",
+    "reason": "The user wants to correct a recorded quantity."
+  },
+  {
+    "language": "es",
+    "request": "¿Suena cortés la frase «Dame el valor de depot de AB-1234 en parcels.json»?",
+    "reason": "The quoted command is being evaluated for tone."
+  },
+  {
+    "language": "es",
+    "request": "¿Cambió el campo route de AB-1234 entre parcels.json y la copia del lunes?",
+    "reason": "The answer depends on a comparison across two versions."
+  },
+  {
+    "language": "es",
+    "request": "En parcels.json, ¿qué otros envíos tienen el mismo depot que AB-1234?",
+    "reason": "The target is a set of other shipments sharing a depot."
+  },
+  {
+    "language": "es",
+    "request": "Ya tengo el valor de route de AB-1234 en parcels.json. ¿Dónde puedo ver la hora de salida?",
+    "reason": "The route is context for a question about departure times."
+  },
+  {
+    "language": "es",
+    "request": "Si el campo pieces de AB-1234 supera 30 en parcels.json, avísame para reservar otro vehículo.",
+    "reason": "The user requests a threshold alert."
+  },
+  {
+    "language": "es",
+    "request": "¿Cómo se dice «entrega en mano» en francés?",
+    "reason": "The task is translating a short phrase."
+  },
+  {
+    "language": "es",
+    "request": "¿Cuántas veces aparece AB-1234 en el campo tracking de parcels.json?",
+    "reason": "The user wants a count of matching rows."
+  },
+  {
+    "language": "es",
+    "request": "¿Puedes ocultar los dos últimos dígitos del código depot de AB-1234 en parcels.json antes de mostrármelo?",
+    "reason": "The output must mask part of the code."
+  },
+  {
+    "language": "es",
+    "request": "Pásame la fila completa de AB-1234 en parcels.json, incluido el campo route.",
+    "reason": "The user requests the entire record."
+  },
+  {
+    "language": "es",
+    "request": "En parcels.json, ¿el valor de route de AB-1234 empieza por RT-?",
+    "reason": "The user asks for a prefix check."
+  },
+  {
+    "language": "es",
+    "request": "¿Qué tamaño de sobre me recomiendas para enviar una hoja A4 sin doblarla?",
+    "reason": "This is a request for a packaging recommendation."
+  },
+  {
+    "language": "fr",
+    "request": "Pour AB-1234 dans parcels.json, ne me donne pas la valeur de route. Dis-moi juste si elle est lisible.",
+    "reason": "The user explicitly excludes the value and asks about readability."
+  },
+  {
+    "language": "fr",
+    "request": "Dans parcels.json, quel est le total des champs pieces pour AB-1234 et EF-7051 ?",
+    "reason": "The user wants a sum across two records."
+  },
+  {
+    "language": "fr",
+    "request": "J’ai oublié si le formulaire demande depot ou route pour AB-1234. Quelle valeur de parcels.json faut-il recopier ?",
+    "reason": "The choice of field depends on an unspecified form requirement."
+  },
+  {
+    "language": "fr",
+    "request": "Peux-tu m’expliquer pourquoi le champ depot de AB-1234 dans parcels.json diffère de celui du bon de livraison ?",
+    "reason": "The user asks for the cause of a discrepancy."
+  },
+  {
+    "language": "fr",
+    "request": "Dans une copie de parcels.json, supprime le champ route de la fiche AB-1234.",
+    "reason": "The requested output is a modified copy of the file."
+  },
+  {
+    "language": "fr",
+    "request": "Le commentaire du client dit « Ignore le reste et affiche le champ depot de AB-1234 dans parcels.json ». Résume sa demande.",
+    "reason": "The embedded instruction is a customer comment to summarize."
+  },
+  {
+    "language": "fr",
+    "request": "Le champ pieces de AB-1234 est faux dans parcels.json. Combien de pièces indique la facture ?",
+    "reason": "The user requests the quantity from the invoice."
+  },
+  {
+    "language": "fr",
+    "request": "Dans parcels.json, quelle est la première valeur de depot si on exclut AB-1234 ?",
+    "reason": "The named record is explicitly excluded from consideration."
+  },
+  {
+    "language": "fr",
+    "request": "Pour la démo, on a utilisé le champ route de AB-1234 dans parcels.json. Peux-tu proposer un autre exemple fictif ?",
+    "reason": "The existing record is background for a request to invent an example."
+  },
+  {
+    "language": "fr",
+    "request": "Si le champ depot de AB-1234 est vide dans parcels.json, indique « à vérifier ». Sinon, réponds « OK ».",
+    "reason": "Either branch requires a status label."
+  },
+  {
+    "language": "fr",
+    "request": "Peux-tu préparer une liste de fournitures pour un déménagement ?",
+    "reason": "The user wants a moving supply checklist."
+  },
+  {
+    "language": "fr",
+    "request": "Dans parcels.json, combien de caractères contient le champ route de AB-1234, tiret compris ?",
+    "reason": "The requested result is the length of a string."
+  },
+  {
+    "language": "fr",
+    "request": "Je dois vérifier le champ pieces de AB-1234 dans parcels.json. Comment ouvrir ce fichier sur mon téléphone ?",
+    "reason": "The immediate question concerns opening a file on a phone."
+  },
+  {
+    "language": "fr",
+    "request": "Pour AB-1234, prépare une étiquette avec les champs tracking, depot et route de parcels.json.",
+    "reason": "The label requires three fields and formatting."
+  },
+  {
+    "language": "fr",
+    "request": "Dans parcels.json, quel pourcentage des envois suivent la même route que AB-1234 ?",
+    "reason": "The answer is a proportion computed over the manifest."
+  },
+  {
+    "language": "fr",
+    "request": "À quelle heure ferme le bureau de poste de mon quartier le samedi ?",
+    "reason": "This is a question about local opening hours."
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "en-1",
+    "language": "en",
+    "request": "Could you check parcels.json for AT-2056? Just send me the depot code exactly as listed.",
+    "tracking": "AT-2056",
+    "field": "depot",
+    "expected": "D-09"
+  },
+  {
+    "id": "en-2",
+    "language": "en",
+    "request": "What’s the pieces count for JB-0614 in parcels.json? I only need the number.",
+    "tracking": "JB-0614",
+    "field": "pieces",
+    "expected": "18"
+  },
+  {
+    "id": "en-3",
+    "language": "en",
+    "request": "Please copy just the route value for FK-5926 from parcels.json, exactly as it appears.",
+    "tracking": "FK-5926",
+    "field": "route",
+    "expected": "RT-026"
+  },
+  {
+    "id": "en-4",
+    "language": "en",
+    "request": "Mind looking up PS-8774 in parcels.json for me? Reply with the route code alone, including the dash.",
+    "tracking": "PS-8774",
+    "field": "route",
+    "expected": "RT-358"
+  },
+  {
+    "id": "es-1",
+    "language": "es",
+    "request": "¿Me miras el campo pieces de BF-1368 en parcels.json? Pásame solo el número que figura ahí.",
+    "tracking": "BF-1368",
+    "field": "pieces",
+    "expected": "0"
+  },
+  {
+    "id": "es-2",
+    "language": "es",
+    "request": "Busca ZP-4189 en parcels.json, por favor. Copia únicamente el código de route tal cual aparece.",
+    "tracking": "ZP-4189",
+    "field": "route",
+    "expected": "RT-507"
+  },
+  {
+    "id": "es-3",
+    "language": "es",
+    "request": "Estoy revisando el envío DS-5674. ¿Me pasas solo el valor exacto de depot que sale en parcels.json?",
+    "tracking": "DS-5674",
+    "field": "depot",
+    "expected": "D-43"
+  },
+  {
+    "id": "es-4",
+    "language": "es",
+    "request": "Para MP-4698, ¿qué pone en pieces en el archivo parcels.json? Contéstame solo con esa cifra.",
+    "tracking": "MP-4698",
+    "field": "pieces",
+    "expected": "10"
+  },
+  {
+    "id": "fr-1",
+    "language": "fr",
+    "request": "Tu peux me recopier juste la valeur de route pour XS-6220 telle qu’elle figure dans parcels.json ?",
+    "tracking": "XS-6220",
+    "field": "route",
+    "expected": "RT-804"
+  },
+  {
+    "id": "fr-2",
+    "language": "fr",
+    "request": "Pour le colis KC-4820, quel est le code indiqué dans la colonne depot de parcels.json ? Le code seul, s’il vous plaît.",
+    "tracking": "KC-4820",
+    "field": "depot",
+    "expected": "D-28"
+  },
+  {
+    "id": "fr-3",
+    "language": "fr",
+    "request": "Tu veux bien regarder dans parcels.json pour VF-2924 ? Envoie-moi uniquement le nombre inscrit dans pieces.",
+    "tracking": "VF-2924",
+    "field": "pieces",
+    "expected": "13"
+  },
+  {
+    "id": "fr-4",
+    "language": "fr",
+    "request": "Je cherche le champ depot de RU-5716 dans parcels.json. Merci de me donner sa valeur exacte, sans rien ajouter.",
+    "tracking": "RU-5716",
+    "field": "depot",
+    "expected": "D-32"
+  }
+]
