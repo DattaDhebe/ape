@@ -129,6 +129,19 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Did a smaller project catalog help?
+
+[**▶ Compare three setups**](https://dattadhebe.github.io/ape/catalog/?play=1) · [**Try the layout locally in your browser**](https://dattadhebe.github.io/ape/catalog/#try) · [All rounds and workloads](eval/agent/catalog/results.md)
+
+**Fewer tokens, fewer correct results.** The candidate stored the 48 products’ field names once and preserved every value. Each client tried the original project, the standard APE guide and the guide with packed records. Packing stays off in normal setup.
+
+| Client | Original → guide → packed passes | Original → packed tokens | Estimated cost per success | Cost change |
+|---|---:|---:|---:|---:|
+| Codex | 6 → 5 → 2 of 16 | 414,713 → 369,024 | $0.0132151 → $0.0390567 | 195.55% higher |
+| Claude Code | 6 → 6 → 3 of 16 | 188,508 → 180,650 | $0.0189383 → $0.0329397 | 73.93% higher |
+
+The [96 native sessions](eval/agent/catalog/README.md) used local Qwen3 4B Instruct on eight English and Spanish tasks, twice per setup. The estimates count all 242 model calls and price cache reads at 10% of fresh input. Both clients went from two correct extractions to zero with packing. Claude Code classification kept 2/4 passes at 28.65% lower cost per success than the original project. That falls short of 30%.
+
 ### Semantic state across five coding agents
 
 [**▶ Watch 192 test results become 16**](https://dattadhebe.github.io/ape/state/?play=1) · [**Try a model switch**](https://dattadhebe.github.io/ape/state/#decision) · [**▶ Compare five clients**](https://dattadhebe.github.io/ape/benchmarks/?play=1#state)

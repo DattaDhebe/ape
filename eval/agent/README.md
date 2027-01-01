@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[**▶ Compare standard setup and catalog packing**](https://dattadhebe.github.io/ape/catalog/?play=1) · [96 native sessions](catalog/README.md) · [242 calls](catalog/evidence.json). Estimated cost per success rose for both clients with packed data. Inspect the repair, extraction, classification and writing grades separately.
+
 [**▶ Compare semantic state across five clients**](https://dattadhebe.github.io/ape/state/#compare) · [240 attempts](state/README.md) · [All rounds and languages](state/results.md). The compact input recovered correct answers in every client. Zero baseline passes leave savings per success undefined.
 
 [Compare the results](https://dattadhebe.github.io/ape/agents/) from 4,797 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.

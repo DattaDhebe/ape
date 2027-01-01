@@ -1,0 +1,3727 @@
+{
+  "planHash": "b5023cb11c66c23824df632fc6b7dbca98554a8a7a74bca4d4bfc2e6bb520105",
+  "rows": [
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 9527,
+          "output": 66,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 57,
+          "output": 59,
+          "cacheRead": 9571,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 87,
+          "output": 392,
+          "cacheRead": 9659,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 518,
+          "cacheRead": 10110,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 123,
+          "output": 193,
+          "cacheRead": 10606,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 4,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 86,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9540,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9623,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 57,
+          "cacheRead": 9697,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9540,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9623,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 197,
+          "cacheRead": 9697,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 103,
+          "output": 28,
+          "cacheRead": 9964,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 124,
+          "cacheRead": 10094,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 17,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 4,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 52,
+          "output": 47,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "limit",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 9611,
+          "output": 73,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 57,
+          "output": 43,
+          "cacheRead": 9662,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 87,
+          "output": 896,
+          "cacheRead": 9734,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 595,
+          "cacheRead": 10689,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 160,
+          "output": 1024,
+          "cacheRead": 11315,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "limit"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 19,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 80,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9624,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9707,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 35,
+          "cacheRead": 9781,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9624,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9707,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 214,
+          "cacheRead": 9781,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 343,
+          "cacheRead": 10098,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 336,
+          "cacheRead": 10473,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 36,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 63,
+          "output": 21,
+          "cacheRead": 9581,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 36,
+          "output": 136,
+          "cacheRead": 9664,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 87,
+          "output": 99,
+          "cacheRead": 9808,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 4,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 52,
+          "output": 58,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 7856,
+          "output": 24,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 7858,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 60,
+          "output": 28,
+          "cacheRead": 7938,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 294,
+          "cacheRead": 8025,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 800,
+          "cacheRead": 8423,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 27,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 75,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 65,
+          "output": 39,
+          "cacheRead": 7886,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 57,
+          "output": 133,
+          "cacheRead": 7968,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 7869,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 7952,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 40,
+          "cacheRead": 8026,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 7869,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 7952,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 215,
+          "cacheRead": 8026,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 402,
+          "cacheRead": 8344,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 447,
+          "cacheRead": 8778,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 90,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 2,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 52,
+          "output": 44,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3960,
+          "output": 57,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 48,
+          "cacheRead": 3995,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 232,
+          "cacheRead": 4063,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 168,
+          "output": 178,
+          "cacheRead": 4240,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 320,
+          "cacheRead": 4558,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 218,
+          "output": 168,
+          "cacheRead": 4750,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 305,
+          "cacheRead": 5108,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3927,
+          "output": 35,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "invalid",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3921,
+          "output": 93,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "invalid"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3949,
+          "output": 57,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "limit",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3951,
+          "output": 92,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 137,
+          "cacheRead": 4042,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 255,
+          "cacheRead": 4200,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 144,
+          "cacheRead": 4487,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 165,
+          "output": 355,
+          "cacheRead": 4654,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 449,
+          "cacheRead": 5146,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 299,
+          "cacheRead": 5613,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 299,
+          "cacheRead": 5930,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3906,
+          "output": 15,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3938,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3933,
+          "output": 36,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5715,
+          "output": 59,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 82,
+          "cacheRead": 5752,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 319,
+          "cacheRead": 5854,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 177,
+          "output": 47,
+          "cacheRead": 6109,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 176,
+          "cacheRead": 6305,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5682,
+          "output": 4,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5676,
+          "output": 113,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5704,
+          "output": 162,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5706,
+          "output": 87,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 46,
+          "cacheRead": 5792,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 161,
+          "cacheRead": 5859,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 101,
+          "output": 42,
+          "cacheRead": 6018,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 162,
+          "cacheRead": 6132,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5661,
+          "output": 4,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5693,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5688,
+          "output": 38,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5631,
+          "output": 52,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 41,
+          "cacheRead": 5661,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 39,
+          "cacheRead": 5722,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 164,
+          "output": 339,
+          "cacheRead": 5811,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 196,
+          "output": 40,
+          "cacheRead": 6158,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 234,
+          "cacheRead": 6366,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5598,
+          "output": 4,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5592,
+          "output": 86,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5620,
+          "output": 53,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5622,
+          "output": 80,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 46,
+          "cacheRead": 5701,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 155,
+          "cacheRead": 5768,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 101,
+          "output": 58,
+          "cacheRead": 5921,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 165,
+          "output": 199,
+          "cacheRead": 6056,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5577,
+          "output": 4,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5609,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5604,
+          "output": 39,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 1,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5625,
+          "output": 39,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5609,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5578,
+          "output": 16,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5621,
+          "output": 80,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 46,
+          "cacheRead": 5701,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 162,
+          "cacheRead": 5768,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 101,
+          "output": 48,
+          "cacheRead": 5928,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 104,
+          "cacheRead": 6048,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5620,
+          "output": 53,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5592,
+          "output": 86,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5599,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "limit",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5609,
+          "output": 52,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 41,
+          "cacheRead": 5661,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 39,
+          "cacheRead": 5722,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 164,
+          "output": 1024,
+          "cacheRead": 5811,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "limit"
+        }
+      ],
+      "agent": "claude",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5709,
+          "output": 38,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5693,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5662,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5705,
+          "output": 87,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 46,
+          "cacheRead": 5792,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 40,
+          "cacheRead": 5859,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 165,
+          "output": 229,
+          "cacheRead": 5936,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 536,
+          "cacheRead": 6301,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 349,
+          "cacheRead": 6855,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 303,
+          "cacheRead": 7223,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5704,
+          "output": 162,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5676,
+          "output": 113,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5683,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "limit",
+      "edited": true,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 5693,
+          "output": 59,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 74,
+          "cacheRead": 5752,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 291,
+          "cacheRead": 5846,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 180,
+          "output": 48,
+          "cacheRead": 6068,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 240,
+          "cacheRead": 6268,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 164,
+          "output": 838,
+          "cacheRead": 6530,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 271,
+          "output": 75,
+          "cacheRead": 7355,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 108,
+          "output": 1024,
+          "cacheRead": 7678,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "limit"
+        }
+      ],
+      "agent": "claude",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3954,
+          "output": 39,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3938,
+          "output": 4,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3907,
+          "output": 15,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3950,
+          "output": 92,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 45,
+          "output": 128,
+          "cacheRead": 4042,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 61,
+          "output": 177,
+          "cacheRead": 4191,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 134,
+          "output": 45,
+          "cacheRead": 4334,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 47,
+          "output": 136,
+          "cacheRead": 4484,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3949,
+          "output": 57,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "invalid",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3921,
+          "output": 93,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "invalid"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3928,
+          "output": 35,
+          "cacheRead": 21,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "limit",
+      "edited": true,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 3938,
+          "output": 57,
+          "cacheRead": 22,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 43,
+          "output": 48,
+          "cacheRead": 3995,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 74,
+          "output": 193,
+          "cacheRead": 4063,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 131,
+          "output": 173,
+          "cacheRead": 4243,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 46,
+          "output": 205,
+          "cacheRead": 4519,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 112,
+          "output": 241,
+          "cacheRead": 4699,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 133,
+          "output": 324,
+          "cacheRead": 4964,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 142,
+          "output": 68,
+          "cacheRead": 5332,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        }
+      ],
+      "agent": "claude",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 7850,
+          "output": 51,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 2,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 90,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 7869,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 7952,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 215,
+          "cacheRead": 8026,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 436,
+          "cacheRead": 8344,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 326,
+          "cacheRead": 8812,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 447,
+          "cacheRead": 9170,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 7869,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 7952,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 40,
+          "cacheRead": 8026,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 75,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 65,
+          "output": 39,
+          "cacheRead": 7886,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 57,
+          "output": 135,
+          "cacheRead": 7968,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 27,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "limit",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 58,
+          "output": 24,
+          "cacheRead": 7798,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 7858,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 60,
+          "output": 28,
+          "cacheRead": 7938,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 294,
+          "cacheRead": 8025,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 1024,
+          "cacheRead": 8423,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "limit"
+        }
+      ],
+      "agent": "codex",
+      "arm": "packed",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 9605,
+          "output": 45,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 4,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 36,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 63,
+          "output": 21,
+          "cacheRead": 9581,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 36,
+          "output": 136,
+          "cacheRead": 9664,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 87,
+          "output": 167,
+          "cacheRead": 9808,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9624,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9707,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 214,
+          "cacheRead": 9781,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 350,
+          "cacheRead": 10098,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 61,
+          "output": 386,
+          "cacheRead": 10480,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9624,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9707,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 35,
+          "cacheRead": 9781,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 80,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 19,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 58,
+          "output": 73,
+          "cacheRead": 9553,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 57,
+          "output": 43,
+          "cacheRead": 9662,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 87,
+          "output": 43,
+          "cacheRead": 9734,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 160,
+          "output": 679,
+          "cacheRead": 9836,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 188,
+          "output": 191,
+          "cacheRead": 10528,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "installed",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 9521,
+          "output": 47,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 57,
+          "output": 4,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "classification",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 26,
+          "output": 17,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "extraction",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": true,
+      "firstWorking": true,
+      "working": true,
+      "verified": true,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9540,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9623,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 116,
+          "cacheRead": 9697,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "edit"
+        },
+        {
+          "input": 101,
+          "output": 28,
+          "cacheRead": 9883,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 33,
+          "output": 110,
+          "cacheRead": 10011,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "code",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 69,
+          "output": 24,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 56,
+          "output": 28,
+          "cacheRead": 9540,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 46,
+          "output": 29,
+          "cacheRead": 9623,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 50,
+          "cacheRead": 9697,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "writing",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 41,
+          "output": 86,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "classification",
+      "matched": true,
+      "passed": false
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 46,
+          "output": 4,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "es",
+      "workload": "extraction",
+      "matched": true,
+      "passed": true
+    },
+    {
+      "status": "complete",
+      "edited": false,
+      "firstWorking": false,
+      "working": false,
+      "verified": false,
+      "missing": false,
+      "calls": [
+        {
+          "input": 58,
+          "output": 24,
+          "cacheRead": 9469,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "list"
+        },
+        {
+          "input": 54,
+          "output": 27,
+          "cacheRead": 9529,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 60,
+          "output": 28,
+          "cacheRead": 9609,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "read"
+        },
+        {
+          "input": 132,
+          "output": 260,
+          "cacheRead": 9696,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 376,
+          "cacheRead": 10060,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 532,
+          "cacheRead": 10468,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "check"
+        },
+        {
+          "input": 60,
+          "output": 857,
+          "cacheRead": 11032,
+          "cacheWrite": 0,
+          "extraCost": 0,
+          "action": "final"
+        }
+      ],
+      "agent": "codex",
+      "arm": "original",
+      "round": 2,
+      "language": "en",
+      "workload": "code",
+      "matched": true,
+      "passed": false
+    }
+  ],
+  "reviews": [
+    null,
+    null,
+    null,
+    "W11",
+    null,
+    null,
+    null,
+    "W14",
+    null,
+    null,
+    null,
+    "W16",
+    null,
+    null,
+    null,
+    "W10",
+    null,
+    null,
+    null,
+    "W03",
+    null,
+    null,
+    null,
+    "W09",
+    null,
+    null,
+    null,
+    "W05",
+    null,
+    null,
+    null,
+    "W15",
+    null,
+    null,
+    null,
+    "W12",
+    null,
+    null,
+    null,
+    "W08",
+    null,
+    null,
+    null,
+    "W02",
+    null,
+    null,
+    null,
+    "W04",
+    "W04",
+    null,
+    null,
+    null,
+    "W02",
+    null,
+    null,
+    null,
+    "W08",
+    null,
+    null,
+    null,
+    "W12",
+    null,
+    null,
+    null,
+    "W07",
+    null,
+    null,
+    null,
+    "W05",
+    null,
+    null,
+    null,
+    "W06",
+    null,
+    null,
+    null,
+    "W03",
+    null,
+    null,
+    null,
+    "W01",
+    null,
+    null,
+    null,
+    "W16",
+    null,
+    null,
+    null,
+    "W14",
+    null,
+    null,
+    null,
+    "W13",
+    null,
+    null,
+    null
+  ],
+  "ballots": [
+    {
+      "W01": "1111",
+      "W02": "1101",
+      "W03": "1111",
+      "W04": "1100",
+      "W05": "1101",
+      "W06": "1000",
+      "W07": "1000",
+      "W08": "1101",
+      "W09": "1000",
+      "W10": "1101",
+      "W11": "1101",
+      "W12": "0100",
+      "W13": "1100",
+      "W14": "1101",
+      "W15": "1000",
+      "W16": "1111"
+    },
+    {
+      "W01": "1111",
+      "W02": "1101",
+      "W03": "1111",
+      "W04": "1100",
+      "W05": "1101",
+      "W06": "1000",
+      "W07": "1000",
+      "W08": "1101",
+      "W09": "1000",
+      "W10": "1101",
+      "W11": "1101",
+      "W12": "0100",
+      "W13": "1100",
+      "W14": "1101",
+      "W15": "1000",
+      "W16": "1111"
+    },
+    {
+      "W01": "1111",
+      "W02": "1101",
+      "W03": "1111",
+      "W04": "1100",
+      "W05": "1101",
+      "W06": "1000",
+      "W07": "1000",
+      "W08": "1101",
+      "W09": "1000",
+      "W10": "1101",
+      "W11": "1101",
+      "W12": "0100",
+      "W13": "1100",
+      "W14": "1101",
+      "W15": "1000",
+      "W16": "1111"
+    }
+  ]
+}

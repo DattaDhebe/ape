@@ -151,7 +151,7 @@ export function guideFiles() {
   const files = new Map();
   const urls = [site, ...['opening-read', 'tail', 'validated', 'accept', 'agents', 'compare', 'scope', 'defer', 'fields', 'length', 'concise', 'reporter',
     'repeat', 'rows', 'contextual', 'grounded', 'listing', 'languages', 'share'].map(path => site + path + '/')];
-  urls.push(site + 'fields/repairs.html', site + 'state/');
+  urls.push(site + 'fields/repairs.html', site + 'state/', site + 'catalog/');
   urls.push(site + 'languages/practice.html', site + 'languages/constraints.html', site + 'savings/');
   urls.push(site + 'languages/ceiling.html', site + 'languages/label-hook.html', site + 'languages/warm-path.html', site + 'accept/labels.html');
   urls.push(site + 'scope/study.html', site + 'length/target.html', site + 'contextual/handbook.html', site + 'contextual/mentions.html',

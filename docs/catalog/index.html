@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>APE · Does a smaller catalog lower cost per success?</title>
+  <meta name="description" content="Explore 96 Codex and Claude Code sessions by task and cache price. Compare project instructions before and after storing product fields once.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/catalog/">
+  <link rel="stylesheet" href="../state/state.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script type="module" src="view.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
+  <a href="#try">Pack a catalog</a>
+  <a href="../benchmarks/?play=1">More benchmarks</a>
+  <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/catalog">Evidence ↗</a>
+</nav></header>
+<main class="wrap">
+  <p class="kicker">96 fresh sessions · English + Spanish · Local Qwen3 4B Instruct</p>
+  <h1>Same catalog, fewer repeated keys</h1>
+  <p class="lead">The project lists 48 products. What changes when the guide stores each field name once? Compare the work agents delivered, including failed attempts and every model call.</p>
+  <noscript>This interactive comparison requires JavaScript. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/catalog/results.md">Read the tables instead.</a></noscript>
+  <section id="panel" class="surface" aria-labelledby="chart">
+    <div class="head">
+      <h2 id="chart">Cost per successful task</h2>
+      <button id="play" type="button">Play metrics</button>
+    </div>
+    <div class="controls">
+      <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Workload<select id="workload"><option value="all">All tasks</option><option value="code">File repair</option><option value="extraction">Extraction</option><option value="classification">Classification</option><option value="writing">Writing</option></select></label>
+      <label>Round<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
+      <label>Cache read price<select id="price"><option value="0">10% of fresh input</option><option value="1">Full input price</option></select></label>
+    </div>
+    <div class="question" role="group" aria-label="Measure">
+      <button type="button" data-key="unit" aria-pressed="true">Cost / success</button>
+      <button type="button" data-key="passed" aria-pressed="false">Accuracy</button>
+      <button type="button" data-key="tokens" aria-pressed="false">Tokens</button>
+      <button type="button" data-key="spend" aria-pressed="false">Spend</button>
+    </div>
+    <div id="chartRows">
+      <div class="original"><b>Original project</b><div class="track"><b></b></div><strong></strong></div>
+      <div class="installed"><b>APE guide</b><div class="track"><b></b></div><strong></strong></div>
+      <div class="compact"><b>APE + packed</b><div class="track"><b></b></div><strong></strong></div>
+    </div>
+    <div id="verdict" role="status"><strong id="delta"></strong><p id="details"></p></div>
+    <p class="fine" id="scope"></p>
+    <details>
+      <summary>Which tasks passed?</summary>
+      <p>Select an outcome to inspect the calls below. Repairs must pass 11 checks and the agent must have seen a passing result. Writing needs majority approval on all four criteria.</p>
+      <table><thead><tr><th>Task</th><th>Project</th><th>Guide</th><th>Packed</th></tr></thead><tbody id="cases"></tbody></table>
+      <div id="trace" hidden>
+        <div class="head"><h3 id="traceTitle"></h3><a href="#panel">Back to chart ↑</a></div>
+        <p id="result"></p>
+        <ol id="turns"></ol>
+        <p class="fine">Each step shows one model call. Input here excludes reads and writes to the cache. An edit call means the client requested a change. The independent file check determines whether it worked.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How are costs and decisions calculated?</summary>
+      <p>All estimates use USD per million tokens. Fresh input costs $1, output $4, cache writes $1.25 and reads $0.10 or $1. Setup uses zero model calls over 200 uses. Local tools have no charges. Each task gets one attempt. First and eventual success coincide. No hosted bill was measured.</p>
+      <p>Divide all spend by correct deliveries. A group with no passes has no unit cost. Unknown usage or unmatched opening instructions rule out a savings comparison. The 30% target and 50% stretch goal must hold at both prices without losing a pass. A combined result must hold in each round and workload. Packing stays experimental.</p>
+      <p><a href="attempts.csv" download>Download 96 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/catalog/results.md">See every round</a></p>
+    </details>
+  </section>
+  <section id="try" class="surface" aria-labelledby="tryTitle">
+    <div class="head"><h2 id="tryTitle">Where do the bytes go?</h2><button type="button" id="toggle" aria-pressed="false">Show packed rows</button></div>
+    <p class="fine">The first record shows the layout. The byte count covers the whole catalog. Every field must survive an exact round trip.</p>
+    <pre id="record"></pre>
+    <div class="compact"><div class="track"><b id="bytes"></b></div></div>
+    <p id="size" role="status"></p>
+    <details>
+      <summary>Try your own public example</summary>
+      <p>Paste a JSON array of 8–128 flat records with the same keys in order. Use two spaces for indentation. Only try public data. This runs in your tab and leaves files and benchmark results unchanged.</p>
+      <label for="source">Source records</label>
+      <textarea id="source" rows="8" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row"><button type="button" id="inspect">Check records</button><button type="button" id="restore">Restore example</button></div>
+      <p id="note" role="status"></p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/DattaDhebe/ape#agent-benchmark">GitHub ↗</a><a href="../state/">Test history</a><a href="../compare/">Compare your runs</a></footer>
+</body>
+</html>

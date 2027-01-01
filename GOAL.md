@@ -10,9 +10,13 @@ Make this work across human languages, writing systems and programming languages
 
 ## Current status
 
-**The overall goal remains open as of 31 December 2026.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
+**The overall goal remains open as of 1 January 2027.** [Project setup](README.md#get-started-with-any-coding-agent) installs a short rule that the agent loads in a fresh session. Users can ask for the change in ordinary language. Setup needs no model call. The rule uses input tokens whenever the client includes it.
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
+
+### Does preserving every value preserve accuracy?
+
+In [96 matched native sessions](eval/agent/catalog/README.md), storing field names once reduced tokens 11.02% for Codex and 4.17% for Claude Code. Estimated cost per success rose 195.55% and 73.93% at discounted cache prices. Each client lost both correct extractions. Codex verified two of four original repairs and none with packing. Claude Code went from two to one. **Keep packing off.** [Inspect the calls behind each outcome](https://dattadhebe.github.io/ape/catalog/).
 
 ### Can one test run replace the entire history?
 
@@ -154,6 +158,8 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 - **Bilingual instructions.** The application knew the locale and task in advance. Each client lost two final passes when wrong labels passed the format check and prevented a retry. Codex classification saved 31.42% when pooled, but only 28.01% in the first round. [The note stays off](eval/agent/gloss/README.md#where-the-note-failed).
 
 ### Next measurement priorities
+
+The [catalog trial](eval/agent/catalog/results.md) exposed a failure before verification. Codex never changed the file in four packed repair sessions. For the next independent repair comparison, track the first actual edit separately from reads and checks. Preserve field names alongside values when testing fresh extraction cases.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.
