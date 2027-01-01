@@ -1,0 +1,21 @@
+#chartRows>div{grid-template-columns:110px 1fr minmax(160px,auto)}
+#delta[data-change=more]{color:var(--fail)}
+#delta[data-change=less]{color:var(--pass)}
+#request,#addition{display:block;padding:16px;margin:0;background:var(--well);border-radius:10px;overflow-wrap:anywhere}
+#request{font-size:1.1rem}
+#addition{font-size:.95rem;background:var(--tint)}
+.handoff{display:flex;align-items:center;gap:12px;margin:10px 16px;color:var(--accent)}
+.handoff span{font-size:1.65rem}
+#trace{overflow-wrap:anywhere}
+#cases td:nth-child(2){color:var(--muted);font-weight:500}
+@media(max-width:680px){
+  #chartRows>div{grid-template-columns:1fr auto}
+  th:first-child{width:30%}
+  th:nth-child(2){width:20%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #example.reveal .handoff span{animation:handoff .55s ease-out}
+  #example.reveal #addition{animation:arrival .45s .15s both}
+}
+@keyframes handoff{from{transform:translateY(-9px);opacity:.2}}
+@keyframes arrival{from{transform:translateY(-4px);opacity:.25}}

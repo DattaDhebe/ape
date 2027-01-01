@@ -8,6 +8,7 @@ Choose the tool you need. The basic project rule works on its own. Commands that
 - [Reduce the size of long project guides](#reduce-the-size-of-long-project-guides)
 - [Try a file preview](#try-a-file-preview)
 - [Try automatic checks in memory](#try-automatic-checks-in-memory)
+- [Add a public field to a request](#add-a-public-field-to-a-request)
 - [Copy fields from an approved JSON file](#copy-fields-from-an-approved-json-file)
 - [Get test results alongside a repair](#get-test-results-alongside-a-repair)
 - [Send shorter test reports to any coding agent](#send-shorter-test-reports-to-any-coding-agent)
@@ -94,6 +95,14 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 [Compare the two messages in your browser](https://dattadhebe.github.io/ape/reporter/recovery.html?study=example#practice) or [try the exercise with an MCP client](../examples/repair-host.md#show-a-failing-example). This adds no model call and shares only a case the host approved in advance.
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](../eval/agent/readback/README.md).
+
+## Add a public field to a request
+
+The experimental [project hook](../eval/agent/row-hook/README.md#try-a-public-example) runs automatically in Codex or Claude Code after you install it separately and approve it in a trusted project. Ordinary setup leaves it off. It recognized [3 of 12 lookups](https://dattadhebe.github.io/ape/row-hook/#try) and missed every Spanish example.
+
+Choose one small, public JSON table and declare its ID and columns once. A request such as “What is the bin for AA-5709 in stock.json?” can then carry the matching field into the agent. The hook leaves your wording intact, makes no model call and stays silent if the file changes. Your provider can see attached data. The agent may still read the file.
+
+Read the [file limits and permissions](../eval/agent/row-hook/README.md#data-and-permissions) and [removal steps](../eval/agent/row-hook/README.md#remove-or-refresh) first. Keep the generated files local. To look up values directly without a model, use the separate session below.
 
 ## Copy fields from an approved JSON file
 

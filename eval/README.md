@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**▶ Compare automatic field selection**](https://dattadhebe.github.io/ape/row-hook/?workload=extraction&play=1) · [144 sessions](agent/row-hook/README.md) · [All attempts and rounds](agent/row-hook/results.md). Each client gained four correct lookups. The selector skipped nine of 12 questions. Codex missed the overall threshold in round two and Claude Code had four missing usage records.
+
 [**▶ Compare the same product catalog in three setups**](https://dattadhebe.github.io/ape/catalog/?play=1) · [96 matched sessions](agent/catalog/README.md) · [All workloads](agent/catalog/results.md). Both clients used fewer tokens and completed fewer tasks correctly. The comparison separates project setup from the additional data transformation.
 
 [**▶ Compare semantic state across five clients**](https://dattadhebe.github.io/ape/state/#compare) · [240 attempts](agent/state/README.md) · [All rounds and languages](agent/state/results.md). The compact input recovered correct answers in every client. Zero baseline passes leave savings per success undefined.

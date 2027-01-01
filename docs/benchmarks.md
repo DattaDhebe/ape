@@ -7,6 +7,7 @@
 Compare each experiment with its own baseline. Check the number of correct answers, retries and missing charges before interpreting savings. The results below come from local runs with specific tasks and models.
 
 - [Testing individual changes](#testing-individual-changes)
+- [Automatic field selection](#automatic-field-selection)
 - [Packing project data](#packing-project-data)
 - [Semantic state across five clients](#semantic-state-across-five-clients)
 - [Do plain-code replies pass more tests?](#do-plain-code-replies-pass-more-tests)
@@ -43,6 +44,23 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 [Compare the original project, APE’s guide and an experimental first read](../eval/agent/opening-read/results.md). Claude Code completed 11 of 24 tasks correctly, up from 7. Codex went from 4 to 6. All additional passes came from two Spanish requests. A pause left the full Codex cost unknown. [Explore both rounds and cache prices](https://dattadhebe.github.io/ape/opening-read/#sessions).
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
+
+### Automatic field selection
+
+[**▶ Compare all attempts**](https://dattadhebe.github.io/ape/row-hook/?play=1) · [Examples](https://dattadhebe.github.io/ape/row-hook/#try) · [Setup and method](../eval/agent/row-hook/README.md) · [Results by round](../eval/agent/row-hook/results.md) · [CSV](row-hook/attempts.csv)
+
+Across 144 sessions, both clients used local Qwen3 4B Instruct with the same tools and project rule. Codex needed a local adapter to place the added data before the question. The baseline had no hook. Each setup saw 12 lookups, two repairs, two classification tasks and two writing prompts per round. Each task got one attempt, so eventual accuracy equals first-attempt accuracy.
+
+| Workload | Codex first passes | Claude Code first passes | Codex cost per success | Claude Code cost per success |
+|---|---:|---:|---:|---:|
+| Lookups | 2/24 → 6/24 | 6/24 → 10/24 | 66.93% lower | 43.55% lower |
+| Repairs | 2/4 → 3/4 | 0/4 → 0/4 | 27.65% lower | Unknown usage |
+| Classification | 4/4 → 4/4 | 0/4 → 0/4 | Unchanged | Undefined |
+| Writing | 2/4 → 2/4 | 2/4 → 2/4 | 0.26% higher | Unchanged |
+
+These estimates price cache reads at 10% of fresh input. Full-price reads gave lookup reductions of 66.72% and 45.68%. Every lookup charge is known, including fallbacks. Codex spent slightly less on lookups and made the same 28 tool calls. Claude Code made 26 → 22 tool calls. The hook never fired on other workloads, so changes there could reflect ordinary variation or cache history.
+
+Codex fell below the overall 30% threshold in round two. Four Claude Code attempts on the Spanish repair lack a final charge. Both setups restarted cold at the same point in each round. The comparison counts those failures and withholds total Claude Code cost. The hook missed all four Spanish lookup questions and stays off by default.
 
 ### Packing project data
 

@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[**▶ See the public field hook in action**](https://dattadhebe.github.io/ape/row-hook/?play=1) · [144 native sessions](row-hook/README.md) · [Workloads and costs](row-hook/results.md) · [Call counters](row-hook/evidence.json). The same project rule ran with and without the optional hook. All lookup charges are known. The overall comparison remains inconclusive for both clients.
+
 [**▶ Compare standard setup and catalog packing**](https://dattadhebe.github.io/ape/catalog/?play=1) · [96 native sessions](catalog/README.md) · [242 calls](catalog/evidence.json). Estimated cost per success rose for both clients with packed data. Inspect the repair, extraction, classification and writing grades separately.
 
 [**▶ Compare semantic state across five clients**](https://dattadhebe.github.io/ape/state/#compare) · [240 attempts](state/README.md) · [All rounds and languages](state/results.md). The compact input recovered correct answers in every client. Zero baseline passes leave savings per success undefined.

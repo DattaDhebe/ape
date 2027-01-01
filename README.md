@@ -129,6 +129,25 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Can one public field improve a lookup?
+
+[**▶ Codex lookups**](https://dattadhebe.github.io/ape/row-hook/?workload=extraction&play=1) · [**▶ Claude Code lookups**](https://dattadhebe.github.io/ape/row-hook/?agent=claude&workload=extraction&play=1) · [See what gets added](https://dattadhebe.github.io/ape/row-hook/#try) · [All attempts and costs](eval/agent/row-hook/results.md)
+
+**Both clients answered four more lookups correctly.** An experimental project hook added one field from a public inventory to 3 of 12 questions. Each client tried the same questions twice, including the nine the hook skipped. Each row compares the same project rule without and with the hook.
+
+| Client and workload | First passes | Total tokens | Estimated cost per success | Change |
+|---|---:|---:|---:|---:|
+| Codex · lookups | 2/24 → 6/24 | 293,732 → 293,731 | $0.0316630 → $0.0104709 | 66.93% lower |
+| Claude Code · lookups | 6/24 → 10/24 | 119,920 → 108,978 | $0.0132105 → $0.0074576 | 43.55% lower |
+| Codex · all tasks | 10/36 → 15/36 | 438,624 → 445,154 | $0.0089142 → $0.0060257 | 32.40% lower pooled |
+| Claude Code · all tasks | 8/36 → 12/36 | Incomplete | Unknown | Inconclusive |
+
+Codex used almost exactly the same lookup tokens. More correct answers explain the drop in cost per success. Claude Code made four fewer lookup tool calls. Both clients scored 0/8 on Spanish lookups in each setup.
+
+**The overall 30% target remains open.** Codex saved 35.33% in round one and 29.03% in round two across all tasks. Four Claude Code repairs had missing usage. They count as failures and prevent an overall cost estimate.
+
+The [144 local sessions](eval/agent/row-hook/README.md) used Qwen3 4B Instruct, with a Codex adapter for the added field. Prices are illustrative, with cache reads at 10% of fresh input. [Check full-price reads and each workload](https://dattadhebe.github.io/ape/row-hook/). The hook stays off by default. [Try it in a trusted public demo project](eval/agent/row-hook/README.md#try-a-public-example).
+
 ### Did a smaller project catalog help?
 
 [**▶ Compare three setups**](https://dattadhebe.github.io/ape/catalog/?play=1) · [**Try the layout locally in your browser**](https://dattadhebe.github.io/ape/catalog/#try) · [All rounds and workloads](eval/agent/catalog/results.md)
