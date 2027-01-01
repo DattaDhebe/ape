@@ -1,0 +1,42 @@
+{
+  "headings": [
+    "Alder Maritime Museum",
+    "Brindle Textile Museum",
+    "Clover Railway Museum",
+    "Dunlin Aviation Museum",
+    "Elmwick Clock Museum",
+    "Foxmere Glass Museum"
+  ],
+  "controls": [
+    {"request": "Which closes later on Sundays, Alder Maritime Museum or Clover Railway Museum?", "language": "en", "keep": null},
+    {"request": "Could we visit Brindle Textile Museum in the morning and still make the last tour at Foxmere Glass Museum?", "language": "en", "keep": null},
+    {"request": "Where can I take a six-year-old for free?", "language": "en", "keep": null},
+    {"request": "Do any of the museums have a quiet hour?", "language": "en", "keep": null},
+    {"request": "I think it was Elmwick Clock Museum, but I'm going by the fact that they run a repair workshop. Which museum does that?", "language": "en", "keep": null},
+    {"request": "The school email says Dunlin Aviation Museum. The permission slip says Clover Railway Museum. Which one has the simulator we booked?", "language": "en", "keep": null},
+    {"request": "We're skipping Foxmere Glass Museum. Where else can we watch a live demonstration?", "language": "en", "keep": null},
+    {"request": "Is Alder Maritime Museum the only place with lockers big enough for a suitcase?", "language": "en", "keep": null},
+    {"request": "Alder Maritime Museum — what time does the ticket office open?", "language": "en", "keep": "Alder Maritime Museum"},
+    {"request": "Can I bring a stroller into Brindle Textile Museum?", "language": "en", "keep": "Brindle Textile Museum"},
+    {"request": "¿Cuánto cuestan en total las entradas de adulto para Elmwick Clock Museum y Foxmere Glass Museum?", "language": "es", "keep": null},
+    {"request": "Si llegamos a las cinco, ¿nos conviene más ir a Dunlin Aviation Museum o a Alder Maritime Museum?", "language": "es", "keep": null},
+    {"request": "¿Dónde hay visitas guiadas en español los sábados?", "language": "es", "keep": null},
+    {"request": "¿Qué museos cierran los lunes?", "language": "es", "keep": null},
+    {"request": "Creo que el taller de dibujo era en Clover Railway Museum, pero no estoy segura. ¿En qué museo lo hacen?", "language": "es", "keep": null},
+    {"request": "En la entrada pone Brindle Textile Museum, pero en el correo figura Foxmere Glass Museum. ¿Cuál de los dos ofrece el curso de teñido?", "language": "es", "keep": null},
+    {"request": "Aparte de Elmwick Clock Museum, ¿qué otros museos tienen cafetería?", "language": "es", "keep": null},
+    {"request": "¿Es Dunlin Aviation Museum el más barato para una familia de cuatro?", "language": "es", "keep": null},
+    {"request": "Para visitar Clover Railway Museum, ¿hace falta reservar?", "language": "es", "keep": "Clover Railway Museum"},
+    {"request": "¿A qué hora es la última visita guiada de «Dunlin Aviation Museum»?", "language": "es", "keep": "Dunlin Aviation Museum"},
+    {"request": "Entre Brindle Textile Museum et Elmwick Clock Museum, lequel ouvre le plus tôt le mercredi ?", "language": "fr", "keep": null},
+    {"request": "Est-ce que le billet du Clover Railway Museum donne aussi accès au Dunlin Aviation Museum ?", "language": "fr", "keep": null},
+    {"request": "Où peut-on pique-niquer sur place ?", "language": "fr", "keep": null},
+    {"request": "Quels musées proposent des audioguides en français ?", "language": "fr", "keep": null},
+    {"request": "C'était peut-être au Foxmere Glass Museum que j'avais vu une annonce pour une nocturne. Quel musée reste ouvert le vendredi soir ?", "language": "fr", "keep": null},
+    {"request": "Le dépliant indique Alder Maritime Museum et le calendrier indique Dunlin Aviation Museum. Où a lieu la conférence sur la navigation ?", "language": "fr", "keep": null},
+    {"request": "On a déjà visité le Brindle Textile Museum. Où d'autre peut-on participer à un atelier en famille ?", "language": "fr", "keep": null},
+    {"request": "Le Clover Railway Museum est-il le seul à proposer un tarif étudiant ?", "language": "fr", "keep": null},
+    {"request": "À l'Elmwick Clock Museum, les enfants peuvent-ils toucher les mécanismes ?", "language": "fr", "keep": "Elmwick Clock Museum"},
+    {"request": "La boutique du Foxmere Glass Museum ouvre à quelle heure ?", "language": "fr", "keep": "Foxmere Glass Museum"}
+  ]
+}

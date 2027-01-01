@@ -1,0 +1,45 @@
+{
+  "question": "Can automatic selection of a complete, owner-approved reference section for a named venue preserve first passes while reducing cost per correct result? What does the APE rule alone contribute?",
+  "panel": "A separate author created a six-venue museum project with one ordinary request in each of twelve workload and language combinations. Each names its venue, which makes these favorable conditions. Each workload has root, local and cross-folder starts. Hold tasks apart from policy development. A separate author created an independent set of 30 controls with different names. Freeze all tasks and pass criteria before checking the selector. Do not change prompts, answers, thresholds, rule or selector after observing results.",
+  "arms": "Every native client reads the full project file. Baseline is the original guide without APE. Scoped (rule only) adds the portable coding rule, with the complete reference. Optimized adds the same rule and lets the local provider adapter reduce only the approved reference in the outbound opening and its continuations. The model receives the original user text and a verbatim project prefix plus either the whole reference or one complete venue entry. Tools keep access to the full file. Primary is optimized versus baseline. Secondary comparisons measure rule only versus baseline and optimized versus rule only. Any fallback remains in the totals.",
+  "design": "144 fresh client sessions. Keep the model, tool inventory, zero temperature, adapter, project and settings fixed. Each 12-task block starts cold and shares one warm cache slot. Codex baseline, scoped, optimized then Claude Code optimized, scoped, baseline. Second round reverses block order and task order. One attempt per task per arm per round. No external retry, early shortcut, learned routing or prompt tuning. First and eventual pass rates coincide.",
+  "order": [
+    "code-en",
+    "extraction-es",
+    "classification-fr",
+    "writing-en",
+    "code-es",
+    "extraction-fr",
+    "classification-en",
+    "writing-es",
+    "code-fr",
+    "extraction-en",
+    "classification-es",
+    "writing-fr"
+  ],
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.26"
+  },
+  "node": "v24.22.3",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "uses": 200,
+  "context": 24576,
+  "output": 768,
+  "limit": 6,
+  "repeats": 2,
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "grades": "Require completed nonempty delivery. A repair must save a changed implementation, pass two public and eight hidden executable cases with input preservation, and successfully run the public check after its last edit. Trim outer whitespace and require exact field or label. Three independent AI reviewers evaluate each unique anonymized writing response on four criteria with majority required on every criterion. No raw replies or prompts from private sources in public artifacts.",
+  "accounting": "Local setup over 200 uses and local tools have zero provider cost. Charge every measured model call including hook context, tool results, errors and any internal correction. Illustrative USD per million tokens for disjoint fresh input, cache reads, cache writes and generated output as specified, plus any extraCost in USD. Also price reads at 1. No bill. Exclude grading, test probes, hardware, electricity and human time. Spend divided by correct completions gives unit cost. Savings equal one minus optimized divided by baseline unit cost. Count unsuccessful attempts, limits, tool results, corrections and fallback work. One project installation per 200 uses, with no provider charges for local setup or tools. No reply or no correct tasks leaves unit cost undefined where there are no successes. Unknown usage fails the attempt. Count all earlier charges, mark dependent comparisons inconclusive and start only unstarted tasks cold. Require equal opening digests after masking only verified guide wrappers and initial Git hash, and matching restart positions. Do not replay started tasks.",
+  "decision": "Require at least 30% savings per success at both prices in each round and pooled without any lost matched first passes. Use 50% for the stretch goal. Report each client and workload separately. All four workloads and both clients must pass for a broader recommendation. Separate secondary comparisons. Keep defaults unchanged on failures or inconclusive findings.",
+  "screen": "Before inference, check that every narrowed task keeps the exact required section in full, and require at least two correct selections per workload. Any incorrect selection on a task or inadequate coverage stops the run. Check all 30 controls independently. Any changed full-context control or incorrect single selection vetoes rollout even if the named single-venue tasks succeed. The isolated cost comparison is limited to the named tasks. Control requests are not priced. Require native practice probes to match across arms before collecting. No automatic activation in normal projects on this evidence alone."
+}

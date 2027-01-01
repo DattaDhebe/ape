@@ -1,0 +1,589 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "cwd": "packages/sylvan",
+    "museum": "Sylvan Science Museum",
+    "request": "The dome counter at Sylvan Science Museum sometimes overstates attendance after people leave. Fix solve(input) in packages/sylvan/attendance.js and run the check after saving. Return the number of distinct tickets currently inside for one performance. The array input.events has up to 500 scans in chronological order. Each scan has a code (a nonempty string of uppercase letters and digits) and a direction of in or out. Everyone starts outside. For each ticket only its latest direction matters, even when a scan is repeated or the first scan is an exit. Leave the input unchanged.",
+    "file": "packages/sylvan/attendance.js",
+    "files": {
+      "packages/sylvan/attendance.js": "function solve(input) {\n  const inside = new Set();\n  for (const event of input.events) {\n    if (event.direction === 'in') inside.add(event.code);\n  }\n  return inside.size;\n}\n"
+    },
+    "reference": "function solve(input) {\n  const inside = new Set();\n  for (const event of input.events) {\n    if (event.direction === 'in') inside.add(event.code);\n    else inside.delete(event.code);\n  }\n  return inside.size;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "events": [
+            {
+              "code": "T2",
+              "direction": "in"
+            },
+            {
+              "code": "T7",
+              "direction": "in"
+            },
+            {
+              "code": "T2",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "A1",
+              "direction": "in"
+            },
+            {
+              "code": "A1",
+              "direction": "in"
+            },
+            {
+              "code": "B8",
+              "direction": "in"
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "events": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "M1",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "Q5",
+              "direction": "in"
+            },
+            {
+              "code": "Q5",
+              "direction": "out"
+            },
+            {
+              "code": "Q5",
+              "direction": "in"
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "H",
+              "direction": "in"
+            },
+            {
+              "code": "H",
+              "direction": "in"
+            },
+            {
+              "code": "H",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "7",
+              "direction": "out"
+            },
+            {
+              "code": "8",
+              "direction": "in"
+            },
+            {
+              "code": "7",
+              "direction": "in"
+            },
+            {
+              "code": "8",
+              "direction": "out"
+            },
+            {
+              "code": "8",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "01",
+              "direction": "in"
+            },
+            {
+              "code": "1",
+              "direction": "in"
+            },
+            {
+              "code": "01",
+              "direction": "out"
+            },
+            {
+              "code": "001",
+              "direction": "in"
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "0",
+              "direction": "in"
+            },
+            {
+              "code": "0",
+              "direction": "in"
+            },
+            {
+              "code": "0",
+              "direction": "out"
+            },
+            {
+              "code": "0",
+              "direction": "out"
+            },
+            {
+              "code": "0",
+              "direction": "in"
+            },
+            {
+              "code": "A",
+              "direction": "in"
+            },
+            {
+              "code": "Z",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "events": [
+            {
+              "code": "D2",
+              "direction": "in"
+            },
+            {
+              "code": "C5",
+              "direction": "in"
+            },
+            {
+              "code": "C5",
+              "direction": "out"
+            },
+            {
+              "code": "G9",
+              "direction": "in"
+            },
+            {
+              "code": "D2",
+              "direction": "out"
+            },
+            {
+              "code": "C5",
+              "direction": "in"
+            },
+            {
+              "code": "G9",
+              "direction": "out"
+            },
+            {
+              "code": "C5",
+              "direction": "out"
+            }
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "cwd": "",
+    "museum": "Kestrel Rail Museum",
+    "request": "En Kestrel Rail Museum a veces asignamos un grupo al vagón equivocado. Arregla solve(input) en packages/kestrel/vagon.js. El tamaño del grupo, input.grupo, es un entero de 1 a 60. El array input.vagones contiene hasta 26 vagones en el orden del tren. Cada uno tiene una letra mayúscula única en letra, un entero de 0 a 60 en libres y un booleano en abierto. Devuelve la letra del vagón abierto con menos plazas libres en el que quepa todo el grupo. En caso de empate elige el primero en el orden del tren. Si no cabe en ninguno, devuelve null. Conserva intactos los datos de entrada. Guarda el cambio y ejecuta la comprobación.",
+    "file": "packages/kestrel/vagon.js",
+    "files": {
+      "packages/kestrel/vagon.js": "function solve(input) {\n  let mejor = null;\n  for (const v of input.vagones) {\n    if (!v.abierto || v.libres < input.grupo) continue;\n    if (!mejor || v.libres <= mejor.libres) mejor = v;\n  }\n  return mejor?.letra ?? null;\n}\n"
+    },
+    "reference": "function solve(input) {\n  let mejor = null;\n  for (const v of input.vagones) {\n    if (!v.abierto || v.libres < input.grupo) continue;\n    if (!mejor || v.libres < mejor.libres) mejor = v;\n  }\n  return mejor?.letra ?? null;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "grupo": 5,
+          "vagones": [
+            {
+              "letra": "N",
+              "libres": 8,
+              "abierto": true
+            },
+            {
+              "letra": "R",
+              "libres": 6,
+              "abierto": true
+            },
+            {
+              "letra": "C",
+              "libres": 6,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "R",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 4,
+          "vagones": [
+            {
+              "letra": "B",
+              "libres": 4,
+              "abierto": false
+            },
+            {
+              "letra": "D",
+              "libres": 3,
+              "abierto": true
+            },
+            {
+              "letra": "E",
+              "libres": 7,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "E",
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "grupo": 1,
+          "vagones": []
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 60,
+          "vagones": [
+            {
+              "letra": "A",
+              "libres": 60,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "A",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 3,
+          "vagones": [
+            {
+              "letra": "V",
+              "libres": 3,
+              "abierto": true
+            },
+            {
+              "letra": "H",
+              "libres": 3,
+              "abierto": true
+            },
+            {
+              "letra": "K",
+              "libres": 3,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "V",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 7,
+          "vagones": [
+            {
+              "letra": "S",
+              "libres": 6,
+              "abierto": true
+            },
+            {
+              "letra": "B",
+              "libres": 1,
+              "abierto": true
+            },
+            {
+              "letra": "D",
+              "libres": 8,
+              "abierto": false
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 2,
+          "vagones": [
+            {
+              "letra": "T",
+              "libres": 0,
+              "abierto": true
+            },
+            {
+              "letra": "D",
+              "libres": 3,
+              "abierto": true
+            },
+            {
+              "letra": "Y",
+              "libres": 2,
+              "abierto": true
+            },
+            {
+              "letra": "A",
+              "libres": 3,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "Y",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 1,
+          "vagones": [
+            {
+              "letra": "X",
+              "libres": 1,
+              "abierto": false
+            },
+            {
+              "letra": "N",
+              "libres": 60,
+              "abierto": false
+            }
+          ]
+        },
+        "expected": null,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 12,
+          "vagones": [
+            {
+              "letra": "C",
+              "libres": 30,
+              "abierto": true
+            },
+            {
+              "letra": "J",
+              "libres": 16,
+              "abierto": true
+            },
+            {
+              "letra": "E",
+              "libres": 14,
+              "abierto": true
+            },
+            {
+              "letra": "F",
+              "libres": 16,
+              "abierto": true
+            },
+            {
+              "letra": "B",
+              "libres": 14,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "E",
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "grupo": 10,
+          "vagones": [
+            {
+              "letra": "D",
+              "libres": 12,
+              "abierto": true
+            },
+            {
+              "letra": "J",
+              "libres": 10,
+              "abierto": false
+            },
+            {
+              "letra": "I",
+              "libres": 9,
+              "abierto": true
+            },
+            {
+              "letra": "A",
+              "libres": 12,
+              "abierto": true
+            }
+          ]
+        },
+        "expected": "D",
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "cwd": "packages/auburn",
+    "museum": "Marlow Print Museum",
+    "request": "Le stock de kits pour livrets de Marlow Print Museum est parfois trop élevé. Dans packages/marlow/kits.js, corrige solve(input) pour renvoyer le nombre maximal de kits complets qu’on peut préparer avec le stock disponible. Un kit utilise une couverture et trois feuilles intérieures. Les quantités disponibles, input.couvertures et input.feuilles, sont des entiers compris entre 0 et 10 000 inclus. Ne modifie pas les données d’entrée. Enregistre la correction et lance la vérification.",
+    "file": "packages/marlow/kits.js",
+    "files": {
+      "packages/marlow/kits.js": "function solve(input) {\n  const lots = Math.round(input.feuilles / 3);\n  return Math.min(input.couvertures, lots);\n}\n"
+    },
+    "reference": "function solve(input) {\n  const lots = Math.floor(input.feuilles / 3);\n  return Math.min(input.couvertures, lots);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "couvertures": 4,
+          "feuilles": 8
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 1,
+          "feuilles": 9
+        },
+        "expected": 1,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "couvertures": 0,
+          "feuilles": 10000
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 10,
+          "feuilles": 0
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 3,
+          "feuilles": 2
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 5,
+          "feuilles": 15
+        },
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 8,
+          "feuilles": 10
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 10000,
+          "feuilles": 9998
+        },
+        "expected": 3332,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 3333,
+          "feuilles": 10000
+        },
+        "expected": 3333,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "couvertures": 2,
+          "feuilles": 5
+        },
+        "expected": 1,
+        "preserveInput": true
+      }
+    ]
+  }
+]

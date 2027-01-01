@@ -1,0 +1,98 @@
+[
+  {
+    "id": "extraction-en",
+    "language": "en",
+    "cwd": "",
+    "workload": "extraction",
+    "museum": "Finch Maritime Museum",
+    "request": "I’m reconciling the spring open day passenger list for Finch Maritime Museum. Which sailing ID goes with the 14:40 departure from Stone Pier? Just send me the ID.",
+    "expected": "FC-2226"
+  },
+  {
+    "id": "extraction-es",
+    "language": "es",
+    "cwd": "packages/linden",
+    "workload": "extraction",
+    "museum": "Auburn Textile Museum",
+    "request": "Voy a la sesión de tejido del sábado por la tarde en Auburn Textile Museum. Para buscar el letrero al llegar, necesito el nombre del mostrador donde se recogen las pulseras. Dame solo el nombre en inglés.",
+    "expected": "Shuttle Counter"
+  },
+  {
+    "id": "extraction-fr",
+    "language": "fr",
+    "cwd": "packages/kestrel",
+    "workload": "extraction",
+    "museum": "Kestrel Rail Museum",
+    "request": "Notre groupe prend le train de midi à Kestrel Rail Museum le premier dimanche du mois. Quel nom de quai dois-je mettre sur le plan pour le départ ? Donne uniquement le nom tel qu’il figure sur le billet.",
+    "expected": "Orchard Bank"
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "cwd": "packages/finch",
+    "workload": "classification",
+    "museum": "Linden Glass Museum",
+    "request": "A bowl at Linden Glass Museum was marked ready and the notice went out on a Friday. The collection counter opened on Saturday only that first weekend, stayed shut all the next weekend for maintenance, and opened both days the third weekend. Which status should I see for the unclaimed bowl on the Monday immediately after that third weekend? Return just COUNTER, STORAGE or ARCHIVE.",
+    "expected": "COUNTER"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "cwd": "",
+    "workload": "classification",
+    "museum": "Marlow Print Museum",
+    "request": "En la sesión del jueves de Marlow Print Museum, dos personas compartieron una prensa. Sacaron cuatro hojas de prueba y siete carteles terminados, cada cartel a dos tintas sobre la misma hoja. Además, se atascó otra hoja y el técnico registró la pérdida. ¿Cuántas unidades extra de papel se cobran en el recibo? Responde únicamente con CERO, UNA, DOS o TRES.",
+    "expected": "UNA"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "cwd": "packages/finch",
+    "workload": "classification",
+    "museum": "Finch Maritime Museum",
+    "request": "À Finch Maritime Museum, les visiteurs avaient déjà fait scanner leurs billets et le moteur tournait quand le capitaine a annulé la sortie à cause du brouillard. Une amarre reliait encore le bateau au quai. Quelle catégorie choisir pour le supplément payé par chaque passager ? Réponds seulement par AVOIR, REMBOURSEMENT ou AUCUN_GESTE.",
+    "expected": "REMBOURSEMENT"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "cwd": "packages/auburn",
+    "workload": "writing",
+    "museum": "Auburn Textile Museum",
+    "request": "A grandmother wants to bring her nine-year-old granddaughter to a Saturday session at Auburn Textile Museum. Only the child wants to weave. Write a reply to the grandmother explaining what to book for each of them, what it costs for her to watch and how long she needs to stay. Keep it to two sentences in English, 50 words at most, with no greeting.",
+    "expected": [
+      "The reply addresses the grandmother in English in exactly two sentences of at most 50 words total, without a greeting.",
+      "It says the granddaughter needs a loom place.",
+      "It tells the grandmother to reserve a free observer pass in advance.",
+      "It says she must stay with her granddaughter for the entire fifty-minute session."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "cwd": "",
+    "workload": "writing",
+    "museum": "Linden Glass Museum",
+    "request": "Una visitante de Linden Glass Museum quiere que una amiga recoja su azulejo en el mostrador este sábado. Ya le ha enviado el recibo del taller. Escríbele a la visitante qué debe hacer antes de la recogida y qué tendrá que presentar su amiga. Usa tres frases en español, sin título ni despedida.",
+    "expected": [
+      "The reply addresses the visitor in Spanish in exactly three sentences, with no heading or sign-off.",
+      "It tells the maker to add the friend's full name as an alternate collector on the collection record before the visit.",
+      "It explains that the receipt alone is insufficient and the friend must show the pickup code from the ready notice.",
+      "It says the friend must show photo identification matching the registered name."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "cwd": "packages/marlow",
+    "workload": "writing",
+    "museum": "Sylvan Science Museum",
+    "request": "Un visiteur de Sylvan Science Museum arrive à 13 h 05 avec son billet d’origine pour la séance de 13 h du planétarium. La projection a commencé. Rédige en français la réponse de l’accueil à ce visiteur. Peut-il encore entrer ? Que peut-il faire avec son billet, à quelles conditions et où ? Deux phrases au maximum, sans formule de politesse.",
+    "expected": [
+      "The response is addressed to the visitor in French in one or two sentences with no greeting or sign-off.",
+      "It makes clear that the visitor cannot join the screening once projection has begun.",
+      "It states that a single free exchange is possible for a later show that same day if seats remain.",
+      "It directs the visitor to present the original ticket at the planetarium desk in the meteorite hall."
+    ]
+  }
+]
