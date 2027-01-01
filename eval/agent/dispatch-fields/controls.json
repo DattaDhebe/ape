@@ -1,0 +1,242 @@
+[
+  {
+    "language": "en",
+    "request": "Please leave the dock for WX-2714 out of your reply. I just need a link to dispatch.json.",
+    "reason": "Explicitly excludes the field value"
+  },
+  {
+    "language": "en",
+    "request": "I've got WX-2714 and WX-2715 on the same trolley. Which bay does it go to according to dispatch.json?",
+    "reason": "Unclear item reference"
+  },
+  {
+    "language": "en",
+    "request": "If the crates count for WX-2714 in dispatch.json were 19, how many trips would I need with a cart that holds six?",
+    "reason": "Hypothetical calculation"
+  },
+  {
+    "language": "en",
+    "request": "For the induction booklet, rewrite “What's the dock for WX-2714 in dispatch.json?” so a new starter knows what WX-2714 means.",
+    "reason": "Rewriting a quoted question"
+  },
+  {
+    "language": "en",
+    "request": "Send me the dock and bay from dispatch.json for WX-2714 on one line so I can print a routing slip.",
+    "reason": "Two fields requested"
+  },
+  {
+    "language": "en",
+    "request": "Check the crates count for WX-2714 in dispatch.json and draft a note to the floor lead asking for a recount.",
+    "reason": "Lookup plus drafting"
+  },
+  {
+    "language": "en",
+    "request": "Can you remind me which bay we agreed on for WX-2714? Use only the handover notes in this chat. Don't open dispatch.json.",
+    "reason": "File access forbidden"
+  },
+  {
+    "language": "en",
+    "request": "The scanner at dock D-17 keeps beeping twice after each scan. Write up a maintenance ticket for the night crew.",
+    "reason": "Equipment issue"
+  },
+  {
+    "language": "en",
+    "request": "What's the crates figure in dispatch.json for the order we put on hold after lunch?",
+    "reason": "No SKU supplied"
+  },
+  {
+    "language": "en",
+    "request": "Yesterday's dispatch.json lists WX-2714 at dock D-17. Who told the driver to go there?",
+    "reason": "Asks who gave an instruction"
+  },
+  {
+    "language": "en",
+    "request": "For WX-2714, either the bay or the dock from dispatch.json will do. Which one is easier for a temp to find?",
+    "reason": "Choice between two fields"
+  },
+  {
+    "language": "en",
+    "request": "Does the dock on the WX-2714 sticker, D-17, match dispatch.json? Just say yes or no.",
+    "reason": "Boolean comparison"
+  },
+  {
+    "language": "en",
+    "request": "I'm debugging the import for WX-2714. In dispatch.json, is crates stored as a string or a number?",
+    "reason": "Asks for the data type"
+  },
+  {
+    "language": "en",
+    "request": "Pull the bay codes for both WX-2714 and WX-2741 from dispatch.json, in that order.",
+    "reason": "Two records requested"
+  },
+  {
+    "language": "en",
+    "request": "The keypad won't take letters or dashes. Give me just the digits of the dock code for WX-2714 in dispatch.json.",
+    "reason": "Partial code extraction"
+  },
+  {
+    "language": "en",
+    "request": "Write a jq command I can run later to get crates from dispatch.json for sku WX-2714. Leave it unexecuted.",
+    "reason": "Requests a command only"
+  },
+  {
+    "language": "es",
+    "request": "No me digas el valor de bay para WX-2714 en dispatch.json. Solo quiero saber si la casilla está vacía.",
+    "reason": "Presence check with value excluded"
+  },
+  {
+    "language": "es",
+    "request": "En el albarán leo WX-2714, aunque el último dígito también podría ser un 9. ¿Qué dock le corresponde según dispatch.json?",
+    "reason": "Uncertain SKU"
+  },
+  {
+    "language": "es",
+    "request": "Supongamos que en dispatch.json cambiamos el dock de WX-2714 a D-17. ¿Qué habría que corregir en las etiquetas ya impresas?",
+    "reason": "Impact of a hypothetical change"
+  },
+  {
+    "language": "es",
+    "request": "Traduce al inglés la pregunta del encargado «¿Cuánto marca crates para WX-2714 en dispatch.json?» y conserva los nombres de los campos.",
+    "reason": "Translation of a quoted lookup"
+  },
+  {
+    "language": "es",
+    "request": "Para preparar la descarga de WX-2714, pásame los valores de dock y crates que figuran en dispatch.json.",
+    "reason": "Two fields requested"
+  },
+  {
+    "language": "es",
+    "request": "Dime qué bay tiene WX-2714 en dispatch.json y prepara un aviso para que el turno de tarde deje libre esa zona.",
+    "reason": "Lookup plus shift notice"
+  },
+  {
+    "language": "es",
+    "request": "¿Cuántas cajas de WX-2714 contó el equipo a mano? Usa la hoja de recuento y no consultes el campo crates de dispatch.json.",
+    "reason": "File excluded as a source"
+  },
+  {
+    "language": "es",
+    "request": "Necesito un cartel breve para recordar a los transportistas que apaguen el motor al llegar al muelle D-17.",
+    "reason": "Warehouse signage"
+  },
+  {
+    "language": "es",
+    "request": "Se me ha borrado el código del artículo de la foto. ¿Puedes decirme qué bay le toca en dispatch.json?",
+    "reason": "Missing item identifier"
+  },
+  {
+    "language": "es",
+    "request": "Me han dicho que el campo dock de WX-2714 en dispatch.json indica el muelle de origen del proveedor. ¿Es eso lo que significa aquí?",
+    "reason": "Questions an attributed field meaning"
+  },
+  {
+    "language": "es",
+    "request": "Para localizar WX-2714 en el almacén, ¿me conviene mirar dock o bay en dispatch.json?",
+    "reason": "Asks which field to use"
+  },
+  {
+    "language": "es",
+    "request": "En dispatch.json, ¿supera el valor de crates de WX-2714 el límite de doce cajas por palé?",
+    "reason": "Threshold test"
+  },
+  {
+    "language": "es",
+    "request": "Busca en dispatch.json los demás artículos que comparten el mismo dock que WX-2714 y devuélveme solo sus SKU.",
+    "reason": "Search for related records"
+  },
+  {
+    "language": "es",
+    "request": "Suma las cajas de WX-2714 y WX-2716 según el campo crates de dispatch.json. Solo necesito el total.",
+    "reason": "Aggregate across records"
+  },
+  {
+    "language": "es",
+    "request": "Corrige el campo bay de WX-2714 en dispatch.json para que ponga B-829, tal como aparece en el parte firmado.",
+    "reason": "Record update"
+  },
+  {
+    "language": "es",
+    "request": "Explícame paso a paso cómo encontrar el dock de WX-2714 en dispatch.json con un editor de texto. Quiero practicar yo.",
+    "reason": "Instructions for doing a lookup"
+  },
+  {
+    "language": "fr",
+    "request": "Ne me donne pas le dock de WX-2714 dans dispatch.json. Dis-moi simplement si ce champ est obligatoire à la saisie.",
+    "reason": "Validation rule with value excluded"
+  },
+  {
+    "language": "fr",
+    "request": "J’ai deux versions de dispatch.json pour WX-2714, celle du matin et celle du soir. Quelle valeur de bay faut-il retenir pour le bon de sortie ?",
+    "reason": "Unresolved choice of file version"
+  },
+  {
+    "language": "fr",
+    "request": "Si le champ crates de WX-2714 valait zéro dans dispatch.json, est-ce que le logiciel imprimerait quand même un bon de chargement ?",
+    "reason": "Hypothetical software behavior"
+  },
+  {
+    "language": "fr",
+    "request": "Dans la FAQ, on a écrit « Quel est le dock de WX-2714 dans dispatch.json ? » Peux-tu remplacer le jargon par des termes que les chauffeurs comprendront ?",
+    "reason": "Editing a quoted example"
+  },
+  {
+    "language": "fr",
+    "request": "Pour la référence WX-2714, recopie les champs bay et crates de dispatch.json dans un tableau à deux colonnes.",
+    "reason": "Two fields requested"
+  },
+  {
+    "language": "fr",
+    "request": "Relève le dock de WX-2714 dans dispatch.json puis propose un itinéraire à pied depuis l’accueil jusqu’à ce quai.",
+    "reason": "Lookup plus directions"
+  },
+  {
+    "language": "fr",
+    "request": "À quel emplacement le cariste a-t-il laissé WX-2714 ? Fie-toi uniquement à son message vocal, sans ouvrir dispatch.json pour vérifier bay.",
+    "reason": "File access forbidden"
+  },
+  {
+    "language": "fr",
+    "request": "Rédige une consigne pour que les palettes vides ne bloquent plus le passage devant l’emplacement B-829.",
+    "reason": "Warehouse housekeeping"
+  },
+  {
+    "language": "fr",
+    "request": "Tu peux me lire le champ dock dans dispatch.json pour la palette qui vient d’arriver à l’entrée nord ?",
+    "reason": "No SKU supplied"
+  },
+  {
+    "language": "fr",
+    "request": "Le chef d’équipe attribue l’écart sur WX-2714 à une faute de frappe dans le champ crates de dispatch.json. Quelles pièces permettraient de le confirmer ?",
+    "reason": "Evidence for an alleged error"
+  },
+  {
+    "language": "fr",
+    "request": "Pour WX-2714, donne-moi soit le dock de dispatch.json, soit le numéro de tournée du planning, selon ce qui est à jour.",
+    "reason": "Alternative answers from different sources"
+  },
+  {
+    "language": "fr",
+    "request": "Est-ce que WX-2714 et WX-2741 ont la même valeur de bay dans dispatch.json ? Réponds par oui ou par non.",
+    "reason": "Cross-record comparison"
+  },
+  {
+    "language": "fr",
+    "request": "Je cherche le SKU affecté au quai D-17 dans dispatch.json. Est-ce bien WX-2714 ou une autre référence ?",
+    "reason": "Reverse lookup by dock"
+  },
+  {
+    "language": "fr",
+    "request": "On a déjà chargé huit caisses de WX-2714. D’après le total indiqué dans crates dans dispatch.json, combien en reste-t-il à charger ?",
+    "reason": "Derived remaining quantity"
+  },
+  {
+    "language": "fr",
+    "request": "Pour WX-2714, à quelle heure le champ bay de dispatch.json a-t-il été modifié pour la dernière fois ?",
+    "reason": "Field change history"
+  },
+  {
+    "language": "fr",
+    "request": "Prépare un exemple fictif de ligne pour dispatch.json avec le SKU WX-2714 et un code dock inventé qui respecte le format habituel.",
+    "reason": "Synthetic example requested"
+  }
+]

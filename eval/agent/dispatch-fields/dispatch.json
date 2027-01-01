@@ -1,0 +1,218 @@
+[
+  {
+    "sku": "LK-7360",
+    "dock": "D-14",
+    "crates": 37,
+    "bay": "B-527"
+  },
+  {
+    "sku": "QS-1085",
+    "dock": "D-22",
+    "crates": 12,
+    "bay": "B-348"
+  },
+  {
+    "sku": "HJ-4298",
+    "dock": "D-07",
+    "crates": 54,
+    "bay": "B-763"
+  },
+  {
+    "sku": "DM-2861",
+    "dock": "D-16",
+    "crates": 8,
+    "bay": "B-295"
+  },
+  {
+    "sku": "VW-0543",
+    "dock": "D-29",
+    "crates": 19,
+    "bay": "B-182"
+  },
+  {
+    "sku": "NE-6812",
+    "dock": "D-11",
+    "crates": 27,
+    "bay": "B-641"
+  },
+  {
+    "sku": "AP-9406",
+    "dock": "D-24",
+    "crates": 46,
+    "bay": "B-904"
+  },
+  {
+    "sku": "YR-5713",
+    "dock": "D-05",
+    "crates": 31,
+    "bay": "B-430"
+  },
+  {
+    "sku": "FD-3079",
+    "dock": "D-17",
+    "crates": 22,
+    "bay": "B-835"
+  },
+  {
+    "sku": "BX-8254",
+    "dock": "D-13",
+    "crates": 15,
+    "bay": "B-673"
+  },
+  {
+    "sku": "RT-4621",
+    "dock": "D-28",
+    "crates": 6,
+    "bay": "B-412"
+  },
+  {
+    "sku": "GL-1907",
+    "dock": "D-09",
+    "crates": 42,
+    "bay": "B-518"
+  },
+  {
+    "sku": "NK-7348",
+    "dock": "D-21",
+    "crates": 16,
+    "bay": "B-286"
+  },
+  {
+    "sku": "UW-0259",
+    "dock": "D-12",
+    "crates": 35,
+    "bay": "B-746"
+  },
+  {
+    "sku": "CM-5820",
+    "dock": "D-18",
+    "crates": 28,
+    "bay": "B-129"
+  },
+  {
+    "sku": "JS-3491",
+    "dock": "D-26",
+    "crates": 14,
+    "bay": "B-395"
+  },
+  {
+    "sku": "PB-8762",
+    "dock": "D-08",
+    "crates": 41,
+    "bay": "B-587"
+  },
+  {
+    "sku": "TF-6135",
+    "dock": "D-20",
+    "crates": 9,
+    "bay": "B-932"
+  },
+  {
+    "sku": "EZ-2178",
+    "dock": "D-15",
+    "crates": 17,
+    "bay": "B-248"
+  },
+  {
+    "sku": "KA-9584",
+    "dock": "D-25",
+    "crates": 36,
+    "bay": "B-714"
+  },
+  {
+    "sku": "MX-5719",
+    "dock": "D-06",
+    "crates": 25,
+    "bay": "B-453"
+  },
+  {
+    "sku": "QP-3026",
+    "dock": "D-19",
+    "crates": 11,
+    "bay": "B-892"
+  },
+  {
+    "sku": "GN-8490",
+    "dock": "D-10",
+    "crates": 49,
+    "bay": "B-327"
+  },
+  {
+    "sku": "SY-1468",
+    "dock": "D-23",
+    "crates": 21,
+    "bay": "B-689"
+  },
+  {
+    "sku": "VC-7634",
+    "dock": "D-27",
+    "crates": 39,
+    "bay": "B-184"
+  },
+  {
+    "sku": "HL-2385",
+    "dock": "D-14",
+    "crates": 7,
+    "bay": "B-571"
+  },
+  {
+    "sku": "ZD-5106",
+    "dock": "D-22",
+    "crates": 34,
+    "bay": "B-976"
+  },
+  {
+    "sku": "WK-6942",
+    "dock": "D-11",
+    "crates": 29,
+    "bay": "B-302"
+  },
+  {
+    "sku": "BR-0847",
+    "dock": "D-16",
+    "crates": 48,
+    "bay": "B-617"
+  },
+  {
+    "sku": "CU-9315",
+    "dock": "D-30",
+    "crates": 13,
+    "bay": "B-229"
+  },
+  {
+    "sku": "LM-4073",
+    "dock": "D-17",
+    "crates": 24,
+    "bay": "B-468"
+  },
+  {
+    "sku": "AJ-6580",
+    "dock": "D-12",
+    "crates": 18,
+    "bay": "B-821"
+  },
+  {
+    "sku": "PT-3196",
+    "dock": "D-21",
+    "crates": 32,
+    "bay": "B-345"
+  },
+  {
+    "sku": "XF-7902",
+    "dock": "D-24",
+    "crates": 5,
+    "bay": "B-758"
+  },
+  {
+    "sku": "RS-2657",
+    "dock": "D-13",
+    "crates": 20,
+    "bay": "B-562"
+  },
+  {
+    "sku": "GY-4831",
+    "dock": "D-18",
+    "crates": 43,
+    "bay": "B-193"
+  }
+]

@@ -1,0 +1,419 @@
+[
+  {
+    "id": "code-en",
+    "language": "en",
+    "workload": "code",
+    "request": "Fix solve(input) in van-trips.js. The dispatch team uses one van to move all the crates. Return the fewest trips needed, including a final trip for any leftover crates. No crates means no trips. input.crates is an integer from 0 to 1000 and input.capacity is the van's limit in crates per trip, an integer from 1 to 100. Keep the input unchanged. Save the file and run the tests after editing.",
+    "file": "van-trips.js",
+    "files": {
+      "van-trips.js": "function solve(input) {\n  return Math.floor(input.crates / input.capacity);\n}\n"
+    },
+    "reference": "function solve(input) {\n  return Math.ceil(input.crates / input.capacity);\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "crates": 17,
+          "capacity": 8
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 24,
+          "capacity": 8
+        },
+        "expected": 3,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "crates": 0,
+          "capacity": 8
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 1,
+          "capacity": 10
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 12,
+          "capacity": 6
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 13,
+          "capacity": 6
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 20,
+          "capacity": 3
+        },
+        "expected": 7,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 21,
+          "capacity": 4
+        },
+        "expected": 6,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 1000,
+          "capacity": 1
+        },
+        "expected": 1000,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "crates": 99,
+          "capacity": 100
+        },
+        "expected": 1,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-es",
+    "language": "es",
+    "workload": "code",
+    "request": "Corrige solve(input) en avisos.js. Cada valor de input.minutos indica cuánto lleva esperando un camión en la zona de salida. Se envía un aviso por cada camión que lleve esperando al menos input.limite minutos. Devuelve el número de avisos. La lista puede estar vacía o tener hasta 100 valores. Los tiempos y el límite son enteros entre 0 y 600, ambos incluidos. No modifiques los datos de entrada. Guarda el archivo y ejecuta las pruebas después de editarlo.",
+    "file": "avisos.js",
+    "files": {
+      "avisos.js": "function solve(input) {\n  return input.minutos.filter(t => t > input.limite).length;\n}\n"
+    },
+    "reference": "function solve(input) {\n  return input.minutos.filter(t => t >= input.limite).length;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "minutos": [
+            0,
+            4,
+            5,
+            5,
+            6
+          ],
+          "limite": 5
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            2,
+            3
+          ],
+          "limite": 4
+        },
+        "expected": 0,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "minutos": [],
+          "limite": 5
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            0,
+            0,
+            2
+          ],
+          "limite": 0
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            1,
+            2,
+            3
+          ],
+          "limite": 2
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            10
+          ],
+          "limite": 10
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            9,
+            11
+          ],
+          "limite": 10
+        },
+        "expected": 1,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            8,
+            8,
+            8
+          ],
+          "limite": 8
+        },
+        "expected": 3,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            2,
+            1,
+            0
+          ],
+          "limite": 20
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minutos": [
+            55,
+            30,
+            30,
+            29,
+            1,
+            31
+          ],
+          "limite": 30
+        },
+        "expected": 4,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "code-fr",
+    "language": "fr",
+    "workload": "code",
+    "request": "Corrige la fonction solve(input) dans sangles.js. Avant le départ, chaque palette doit avoir au moins input.minimum sangles. Chaque élément de input.posees indique le nombre de sangles déjà posées sur une palette. On ne peut pas transférer de sangles entre les palettes. Renvoie le nombre total de sangles à ajouter. Le tableau contient de 0 à 100 éléments. Le minimum et les nombres de sangles sont des entiers compris entre 0 et 20 inclus. Ne modifie pas les données d’entrée. Enregistre le fichier puis lance les tests après la correction.",
+    "file": "sangles.js",
+    "files": {
+      "sangles.js": "function solve(input) {\n  let total = 0;\n  for (const n of input.posees) {\n    total += input.minimum - n;\n  }\n  return total;\n}\n"
+    },
+    "reference": "function solve(input) {\n  let total = 0;\n  for (const n of input.posees) {\n    total += Math.max(0, input.minimum - n);\n  }\n  return total;\n}\n",
+    "publicTests": [
+      {
+        "input": {
+          "minimum": 3,
+          "posees": [
+            0,
+            2,
+            6
+          ]
+        },
+        "expected": 4,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 2,
+          "posees": [
+            1,
+            1,
+            2
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      }
+    ],
+    "tests": [
+      {
+        "input": {
+          "minimum": 4,
+          "posees": []
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 0,
+          "posees": [
+            0,
+            3,
+            8
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 2,
+          "posees": [
+            2,
+            2,
+            2
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 3,
+          "posees": [
+            8
+          ]
+        },
+        "expected": 0,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 5,
+          "posees": [
+            2,
+            3,
+            8,
+            5
+          ]
+        },
+        "expected": 5,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 20,
+          "posees": [
+            0,
+            0,
+            1
+          ]
+        },
+        "expected": 59,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 1,
+          "posees": [
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        "expected": 2,
+        "preserveInput": true
+      },
+      {
+        "input": {
+          "minimum": 6,
+          "posees": [
+            3,
+            9,
+            7,
+            2,
+            4
+          ]
+        },
+        "expected": 9,
+        "preserveInput": true
+      }
+    ]
+  },
+  {
+    "id": "classification-en",
+    "language": "en",
+    "workload": "classification",
+    "request": "Assign a dispatch label to this parcel. Use HOLD for a broken seal, regardless of weight. With an intact seal, use FREIGHT for parcels weighing 25 kg or more and PARCEL for lighter parcels. A prepaid parcel weighing exactly 25 kg with an intact seal is an exception and goes under PARCEL. The seal is intact, the weight is 25 kg, and postage has been prepaid. Reply with exactly one uppercase ASCII label and nothing else.",
+    "expected": "PARCEL"
+  },
+  {
+    "id": "classification-es",
+    "language": "es",
+    "workload": "classification",
+    "request": "Clasifica la salida de un camión. Si falta la firma del responsable, usa BLOQUEO en todos los casos. Con firma, usa TURNO si el camión llega con un retraso de hasta 10 minutos inclusive y COLA si supera los 10 minutos. Los camiones refrigerados con firma conservan TURNO incluso si superan ese límite. El camión es refrigerado, llegó con 10 minutos de retraso y falta la firma del responsable. Responde únicamente con una etiqueta en letras ASCII mayúsculas.",
+    "expected": "BLOQUEO"
+  },
+  {
+    "id": "classification-fr",
+    "language": "fr",
+    "workload": "classification",
+    "request": "Classe cet envoi selon les règles du quai. Utilise DIRECT si le trajet fait au plus 80 km et RELAIS au-delà. Pour un départ de nuit, utilise RELAIS quelle que soit la distance, sauf si deux conducteurs sont présents. Dans ce dernier cas, applique la règle de distance habituelle. Le trajet fait 80 km, le départ est prévu de nuit et deux conducteurs sont présents. Réponds uniquement par une étiquette en lettres ASCII majuscules.",
+    "expected": "DIRECT"
+  },
+  {
+    "id": "writing-en",
+    "language": "en",
+    "workload": "writing",
+    "request": "Write a short handover note in English for the dispatch team. The courier will collect the returns at 14:20 instead of 14:00. Ask the team to leave the returns cart beside the blue door. Use exactly two sentences with no heading or sign-off. Add no other details.",
+    "expected": [
+      "The note is in English and consists of exactly two sentences without a heading or sign-off.",
+      "It clearly says that the courier's pickup of returns has moved from 14:00 to 14:20.",
+      "It asks the team to leave the returns cart beside the blue door.",
+      "It introduces no other facts, explanations or actions."
+    ]
+  },
+  {
+    "id": "writing-es",
+    "language": "es",
+    "workload": "writing",
+    "request": "Redacta una nota breve en español para el equipo de expediciones. La impresora de etiquetas del muelle 4 está fuera de servicio. Pide al equipo que use la del muelle 2 hasta nuevo aviso. Escribe un solo párrafo de 35 palabras como máximo, sin título. No añadas otros datos.",
+    "expected": [
+      "The note is in Spanish and uses one untitled paragraph of at most 35 words.",
+      "It reports that the label printer at dock 4 is out of service.",
+      "It asks the team to use the printer at dock 2 until further notice.",
+      "It adds no facts, explanations or instructions beyond the supplied information."
+    ]
+  },
+  {
+    "id": "writing-fr",
+    "language": "fr",
+    "workload": "writing",
+    "request": "Rédige un bref message en français à l’équipe des expéditions. Le transporteur a confirmé le départ de la navette à 16 h 30. Demande à l’équipe de remettre le bordereau au chauffeur avant le départ. Écris exactement deux phrases, sans titre ni signature. N’ajoute aucun autre détail.",
+    "expected": [
+      "The message is in French and contains exactly two sentences with no heading or signature.",
+      "It states that the carrier confirmed the shuttle's departure for 16:30.",
+      "It asks the team to give the dispatch slip to the driver before departure.",
+      "It adds no facts, explanations or actions beyond those supplied."
+    ]
+  }
+]
