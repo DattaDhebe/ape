@@ -1,0 +1,1044 @@
+{
+  "version": "05a286d7606f059a68f6a3ef8b3c1edffa10d407fb79887a0dd3d4cf8f5485ad",
+  "rows": [
+    {
+      "agent": "claude",
+      "id": "code-es",
+      "cap": 512,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2104,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 94,
+          "cacheRead": 2138,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 68,
+          "output": 310,
+          "cacheRead": 2248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 103,
+          "output": 108,
+          "cacheRead": 2537,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 142,
+          "cacheRead": 2727,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-es",
+      "cap": 2048,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2104,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 94,
+          "cacheRead": 2138,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 68,
+          "output": 310,
+          "cacheRead": 2248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 103,
+          "output": 108,
+          "cacheRead": 2537,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 142,
+          "cacheRead": 2727,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-en",
+      "cap": 512,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2053,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 60,
+          "cacheRead": 2084,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 55,
+          "output": 161,
+          "cacheRead": 2161,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 122,
+          "cacheRead": 2322,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 144,
+          "cacheRead": 2492,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-en",
+      "cap": 2048,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2053,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 60,
+          "cacheRead": 2084,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 55,
+          "output": 161,
+          "cacheRead": 2161,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 122,
+          "cacheRead": 2322,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 144,
+          "cacheRead": 2492,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-es",
+      "cap": 512,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5355,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5389,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 82,
+          "output": 265,
+          "cacheRead": 5488,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 110,
+          "output": 164,
+          "cacheRead": 5753,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": false,
+      "passed": false,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-es",
+      "cap": 2048,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5355,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5389,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 82,
+          "output": 233,
+          "cacheRead": 5488,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 112,
+          "output": 35,
+          "cacheRead": 5719,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 206,
+          "cacheRead": 5845,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-en",
+      "cap": 512,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5304,
+          "output": 71,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 51,
+          "cacheRead": 5353,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 145,
+          "cacheRead": 5435,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 84,
+          "output": 159,
+          "cacheRead": 5593,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 103,
+          "cacheRead": 5815,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-en",
+      "cap": 2048,
+      "round": 1,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5304,
+          "output": 71,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 51,
+          "cacheRead": 5353,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 197,
+          "cacheRead": 5435,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 84,
+          "output": 139,
+          "cacheRead": 5645,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 113,
+          "cacheRead": 5847,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-en",
+      "cap": 2048,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5304,
+          "output": 71,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 51,
+          "cacheRead": 5353,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 168,
+          "cacheRead": 5435,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 84,
+          "output": 149,
+          "cacheRead": 5616,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": false,
+      "passed": false,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-en",
+      "cap": 512,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5304,
+          "output": 71,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 51,
+          "cacheRead": 5353,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 142,
+          "cacheRead": 5435,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 84,
+          "output": 159,
+          "cacheRead": 5590,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 107,
+          "cacheRead": 5812,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-es",
+      "cap": 2048,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5355,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5389,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 82,
+          "output": 258,
+          "cacheRead": 5488,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 106,
+          "output": 153,
+          "cacheRead": 5750,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 53,
+          "output": 166,
+          "cacheRead": 5988,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "codex",
+      "id": "code-es",
+      "cap": 512,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 5355,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 58,
+          "output": 69,
+          "cacheRead": 5389,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 82,
+          "output": 234,
+          "cacheRead": 5488,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 117,
+          "output": 183,
+          "cacheRead": 5715,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": false,
+      "passed": false,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-en",
+      "cap": 2048,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2053,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 60,
+          "cacheRead": 2084,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 55,
+          "output": 161,
+          "cacheRead": 2161,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 122,
+          "cacheRead": 2322,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 144,
+          "cacheRead": 2492,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-en",
+      "cap": 512,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2053,
+          "output": 53,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 60,
+          "cacheRead": 2084,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 55,
+          "output": 161,
+          "cacheRead": 2161,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 69,
+          "output": 122,
+          "cacheRead": 2322,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 144,
+          "cacheRead": 2492,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-es",
+      "cap": 2048,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2104,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 94,
+          "cacheRead": 2138,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 68,
+          "output": 310,
+          "cacheRead": 2248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 103,
+          "output": 108,
+          "cacheRead": 2537,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 142,
+          "cacheRead": 2727,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    },
+    {
+      "agent": "claude",
+      "id": "code-es",
+      "cap": 512,
+      "round": 2,
+      "status": "complete",
+      "missing": null,
+      "calls": [
+        {
+          "input": 2104,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 44,
+          "output": 94,
+          "cacheRead": 2138,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 68,
+          "output": 310,
+          "cacheRead": 2248,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 103,
+          "output": 108,
+          "cacheRead": 2537,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        {
+          "input": 39,
+          "output": 142,
+          "cacheRead": 2727,
+          "cacheWrite": 0,
+          "extraCost": 0
+        }
+      ],
+      "working": true,
+      "verified": true,
+      "passed": true,
+      "tools": [
+        {
+          "tool": "list_files",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "ok": true
+        },
+        {
+          "tool": "write_file",
+          "ok": true
+        },
+        {
+          "tool": "check",
+          "ok": true
+        }
+      ],
+      "matched": true
+    }
+  ]
+}
