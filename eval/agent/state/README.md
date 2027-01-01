@@ -8,6 +8,16 @@
 
 Six calls timed out without usage. Codex had three in the original setup and one with the guide. Claude Code had two with the guide. All six count as failures and make their three-way comparisons inconclusive. Another 29 metered failures reached the 192-token limit. OpenCode reached it 14 times in the original setup and 10 times with the guide, Pi four times in the original and Qwen Code once with the guide. No compact reply reached that cap. The cap may explain some differences. These figures cannot establish what would happen with more output space.
 
+## Local answer check
+
+The [offline command](../../../docs/tools.md#read-the-failing-paths-locally) and [browser example](https://dattadhebe.github.io/ape/state/#try) now read the latest failing paths directly from the checked state. This option makes no model call. It is separate from all 240 client attempts and leaves automatic selection unchanged.
+
+The [regression test](../../../test/state-answer.test.mjs) reproduced the eight published answers through the CLI. It also checked 64 combinations of wording, run count, failure positions and line endings with new suite names, and rejected 12 unsupported inputs. The wording comes from the existing list. These checks do not measure accuracy on new questions or cost savings for agents.
+
+```sh
+node --test test/state-answer.test.mjs
+```
+
 ## What changed?
 
 A shop reruns the same 16 tests 12 times. A question about the current failures needs the newest 16 rows. A question about *any* failure needs the history. [Move the slider](https://dattadhebe.github.io/ape/state/) to see a test recover, fail again or stay green.

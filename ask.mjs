@@ -119,8 +119,8 @@ export async function runAsk(args, command = 'node ask.mjs') {
   const [agent, ...flags] = args;
   const help = 'Usage: ' + command + ' codex|claude [--full] [--4b] [--track]\n' +
     '       ' + command + ' codex|claude --4b --track --reuse\n' +
-    '       ' + command + ' --state-status | --state-preview\n' +
-    'Check semantic state eligibility or preview a piped test history offline. No model call.\n' +
+    '       ' + command + ' --state-status | --state-preview | --state-answer\n' +
+    'Check eligibility, preview a test history or list the latest failing paths offline. No model call.\n' +
     'Only verified --4b configurations can use the latest test run. --full keeps all runs.\n' +
     'From a trusted Git project root, enter independent read-only tasks or pipe one multiline request.\n' +
     'Requires local Ollama and the chosen native CLI. The default model is qwen2.5-coder:7b.\n' +
@@ -137,7 +137,7 @@ export async function runAsk(args, command = 'node ask.mjs') {
     'Use ape savings enable in this folder for local session, weekly and monthly summaries.\n' +
     'Interactive tracking also records first tries, retries and your ratings for cost per success.';
   if (agent === '--help' || agent === '-h') return console.log(help);
-  if (['--state-status', '--state-preview'].includes(agent) && flags.length === 0) {
+  if (['--state-status', '--state-preview', '--state-answer'].includes(agent) && flags.length === 0) {
     const { stateCommand } = await import('./profiles/semantic-state.mjs');
     return stateCommand(agent);
   }

@@ -95,6 +95,7 @@
     "docs/state/projection.mjs",
     "docs/state/metrics.mjs",
     "docs/state/model.mjs",
+    "docs/state/answer.mjs",
     "docs/state/semantic.mjs",
     "eval/agent/state/training.json",
     "eval/agent/automatic/plan.json",

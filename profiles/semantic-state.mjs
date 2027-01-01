@@ -5,6 +5,7 @@ import { directGuides } from './installed-policy.mjs';
 import { projectState } from './test-state.mjs';
 import { train } from '../docs/state/semantic.mjs';
 import { candidate } from '../docs/state/model.mjs';
+import { answerState } from '../docs/state/answer.mjs';
 import { decision, labels, reasons } from '../docs/state/metrics.mjs';
 
 // The release embeds public measurements. No per-project measurements,
@@ -71,11 +72,21 @@ export async function stateCommand(command) {
     console.log('The active client, project, model build and wording are checked again on the request.');
     return;
   }
-  if (process.stdin.isTTY) throw Error('Pipe a request and its PASS/FAIL log to --state-preview.');
+  if (!['--state-preview', '--state-answer'].includes(command)) throw Error('Unknown state command.');
+  if (process.stdin.isTTY) throw Error('Pipe a request and its PASS/FAIL log to ' + command + '.');
   let input = '';
   for await (const chunk of process.stdin.setEncoding('utf8')) {
     input += chunk;
-    if (input.length > 24002) throw Error('State preview accepts at most 24,000 characters plus a final newline.');
+    if (input.length > 24002) throw Error('State input accepts at most 24,000 characters plus a final newline.');
+  }
+  if (command === '--state-answer') {
+    const result = answerState(input, current);
+    if (!result) throw Error('No local answer. Check the question and complete run order with --state-preview. No model call.');
+    const { state, answer } = result;
+    console.error('Local answer · ' + state.failures + ' failing of ' + state.latest.length +
+      ' suites in run ' + state.runs + '. No model call or savings credited.');
+    process.stdout.write(answer);
+    return;
   }
   const request = input.replace(/\r?\n$/, '');
   const state = candidate(request, current);

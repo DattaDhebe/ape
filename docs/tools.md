@@ -414,6 +414,22 @@ cmd.exe /d /c "node ape-start.mjs ask --state-preview < runs.txt"
 
 The preview writes the proposed input to standard output and its decision to standard error. The shop example keeps the task and the last 16 of 192 test rows. It neither calls a provider nor credits the dashboard with savings. The preview is a manual inspection tool. An automatic request must also pass the evidence checks.
 
+### Read the failing paths locally
+
+Use the same UTF-8 file as the preview. Start with one of the eight [example questions](https://dattadhebe.github.io/ape/state/#try), a blank line and the complete runs. The local command prints only the failing paths in their original order, one per line.
+
+```sh
+node ape-start.mjs ask --state-answer < runs.txt
+```
+
+In PowerShell, run
+
+```powershell
+cmd.exe /d /c "node ape-start.mjs ask --state-answer < runs.txt"
+```
+
+The command checks the question, file order and run limits described below. On an incomplete history, a question about earlier failures or another unsupported input, it exits with a nonzero status and empty standard output. Use `--state-preview` to inspect the input. It never opens the paths in the log, calls a provider or adds savings to your dashboard.
+
 ### When does the launcher shorten a request?
 
 1. **Check the session.** The local `ape ask codex --4b` and `ape ask claude --4b` launchers read a multiline request from a pipe. APE checks the client build, local Qwen3 4B Instruct digest, Ollama version, tool definitions, sampling settings and stock role. A fresh `ape setup --agent all --yes --verify` must match the measured project guides and receipt. A changed or unsupported setup keeps the full input.

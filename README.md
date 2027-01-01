@@ -238,12 +238,13 @@ The [96 native sessions](eval/agent/catalog/README.md) used local Qwen3 4B Instr
 
 [**▶ Watch 192 test results become 16**](https://dattadhebe.github.io/ape/state/?play=1) · [**Try a model switch**](https://dattadhebe.github.io/ape/state/#decision) · [**▶ Compare five clients**](https://dattadhebe.github.io/ape/benchmarks/?play=1#state)
 
-When you ask which tests are still failing, APE can carry forward the newest complete run. Ask which tests were flaky and it keeps the history. [Try the offline preview](docs/tools.md#semantic-state).
+**[Get the failing paths locally](https://dattadhebe.github.io/ape/state/#try)** from repeated test runs. Choose a reviewed question in English, Spanish, French or Japanese and paste your log. APE checks suite order and lists only the latest failures, without sending anything to a model. The [offline command](docs/tools.md#read-the-failing-paths-locally) matched all eight reference answers. This is a local check, separate from the five-client benchmark.
 
 ```mermaid
 flowchart LR
-    A["Question + test runs"] --> B{"Latest results only?"}
-    B -->|Yes| C{"Verified client, model and savings?"}
+    A["Question + test runs"] --> B{"Reviewed question and complete runs?"}
+    B -->|Local answer| F["List latest failing paths"]
+    B -->|Agent request| C{"Verified client, model and savings?"}
     C -->|Yes| D["Latest complete run"]
     B -->|No or unclear| E["Full request"]
     C -->|No| E

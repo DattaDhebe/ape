@@ -8,8 +8,8 @@
   <title>APE · Semantic state across five coding agents</title>
   <meta name="description" content="Replay a failing test suite, check which models qualify for shorter input and inspect the costs of all 240 attempts.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/state/">
-  <link rel="stylesheet" href="state.css">
-  <script type="module" src="view.mjs"></script>
+  <link rel="stylesheet" href="state.css?v=2">
+  <script type="module" src="view.mjs?v=2"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
@@ -21,7 +21,7 @@
 <main class="wrap">
   <p class="kicker">Semantic state · Interactive guide</p>
   <h1>Which tests are still failing?</h1>
-  <p class="lead">One shop ran 16 tests 12 times. Follow the failures and see when APE can keep just the latest run.</p>
+  <p class="lead">One shop ran 16 tests 12 times. Follow the failures or <a href="#try" id="try-link">get the failing paths locally</a> from a test log.</p>
   <noscript>Enable JavaScript to replay the example, or <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/state/results.md">read all results</a>.</noscript>
   <section class="surface" aria-labelledby="evolution">
     <div class="head">
@@ -81,13 +81,21 @@
     </details>
     <details id="try">
       <summary>Try the example locally</summary>
-      <p>Edit the example or paste a test history. The preview runs in your browser. It never uploads, stores or executes your data. It shows the candidate even when automatic use is off.</p>
+      <p>Choose a question and paste complete test runs below it. Your browser checks the history and lists the latest failures without a model call. APE never uploads, stores or executes the log.</p>
       <label for="phrase">Example question</label>
       <select id="phrase"></select>
       <label for="example">Request and test results</label>
       <textarea id="example" rows="6" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
       <div class="row"><button type="button" id="select">Select input</button><button type="button" id="restore">Restore example</button></div>
       <p id="preview" role="status"></p>
+      <div id="local-result" hidden>
+        <div id="reduction" aria-hidden="true"></div>
+        <label for="local-paths">Failing paths in the last run</label>
+        <textarea id="local-paths" readonly rows="2" spellcheck="false" autocomplete="off"></textarea>
+        <button type="button" id="select-paths">Select paths</button>
+        <p>Use <code>ape ask --state-answer</code> for the same check on a piped log. This local result has no provider charge. Automatic agent use still depends on the evidence above.</p>
+      </div>
+      <label for="result">Input preview</label>
       <textarea id="result" readonly rows="6" aria-label="Preview of the candidate input" spellcheck="false"></textarea>
       <button type="button" id="select-result">Select preview</button>
       <a href="https://github.com/DattaDhebe/ape/blob/main/docs/tools.md#semantic-state">Setup and opt-out ↗</a>

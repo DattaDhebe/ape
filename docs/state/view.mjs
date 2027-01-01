@@ -2,7 +2,7 @@ import data from './study.mjs';
 import sample from './sample.mjs';
 import { observe, train } from './semantic.mjs';
 import corpus from './training.mjs';
-import { candidate } from './model.mjs';
+import { answerState } from './answer.mjs';
 import { labels, arms, breakdown, decision, cost, reasons } from './metrics.mjs';
 
 const $ = id => document.getElementById(id);
@@ -37,7 +37,20 @@ phrases.forEach((q, i) => {
 });
 function preview() {
   const text = $('example').value;
-  const result = candidate(text.replace(/\n$/, ''), { data, classify });
+  const local = answerState(text, { data, classify });
+  const result = local?.state;
+  $('local-result').hidden = !result;
+  $('local-paths').value = local?.answer ?? '';
+  const marks = [];
+  if (result) {
+    const size = result.latest.length;
+    for (const [name, value] of [['Test rows', size * result.runs], ['Latest run', size], ['Failing', result.failures]]) {
+      const step = node('div');
+      step.append(node('span', name), node('strong', value));
+      marks.push(step);
+    }
+  }
+  $('reduction').replaceChildren(...marks);
   $('result').value = result ? result.request + (text.endsWith('\n') ? '\n' : '') : text;
   $('preview').textContent = !text ? 'Paste a request and its test log.' : result ?
     'Preview · ' + result.runs + ' runs → 1 · ' + result.latest.length + ' suites. No model call.' :
@@ -56,6 +69,8 @@ $('phrase').onchange = () => {
 $('restore').onclick = () => { $('example').value = example; $('phrase').value = '0'; preview(); };
 $('select').onclick = () => { $('example').focus(); $('example').select(); };
 $('select-result').onclick = () => { $('result').focus(); $('result').select(); };
+$('select-paths').onclick = () => { $('local-paths').focus(); $('local-paths').select(); };
+$('try-link').onclick = () => { $('try').open = true; };
 $('restore').click();
 if (location.hash === '#try') $('try').open = true;
 let history = false;
