@@ -47,6 +47,24 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 ### Automatic field selection
 
+[**▶ Installed hook**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [**▶ Codex adapter**](https://dattadhebe.github.io/ape/row-hook/?trial=adapter&play=1) · [All 180 sessions](../eval/agent/hook-delivery/results.md) · [CSV](row-hook/delivery.csv)
+
+We repeated the same 18 questions twice with both clients. The installed comparison used 144 sessions. Another 36 Codex sessions moved the field before the question, sharing the same baseline. All 372 calls had usage records. Both clients used the same local Qwen3 4B Instruct model as before.
+
+| Installed workload | Codex first passes | Claude Code first passes | Codex cost per success | Claude Code cost per success |
+|---|---:|---:|---:|---:|
+| Lookups | 2/24 → 8/24 | 4/24 → 8/24 | 75.75% lower | 53.13% lower |
+| Repairs | 2/4 → 2/4 | 1/4 → 2/4 | 3.24% lower | 50.00% lower pooled¹ |
+| Classification | 4/4 → 4/4 | 0/4 → 0/4 | Unchanged | Undefined |
+| Writing | 2/4 → 2/4 | 2/4 → 2/4 | Unchanged | Unchanged |
+| All tasks | 10/36 → 16/36 | 7/36 → 12/36 | 39.30% lower | 44.12% lower |
+
+¹ Claude Code had zero correct baseline repairs in round one. In round two both setups cost the same per successful repair. No repair received a field. This comparison is inconclusive.
+
+The table prices cache reads at 10% of fresh input. Full-price reads gave 37.86% and 45.44% reductions across the sample. Only lookups consistently met the target. Total spend at the discounted rate fell 2.88% and 4.20%. Codex passed two fewer lookups with the adapter than with the native hook. Both clients missed every Spanish lookup. [See the limits of this replication](../eval/agent/hook-delivery/README.md).
+
+#### Earlier experiment
+
 [**▶ Compare all attempts**](https://dattadhebe.github.io/ape/row-hook/?play=1) · [Examples](https://dattadhebe.github.io/ape/row-hook/#try) · [Setup and method](../eval/agent/row-hook/README.md) · [Results by round](../eval/agent/row-hook/results.md) · [CSV](row-hook/attempts.csv)
 
 Across 144 sessions, both clients used local Qwen3 4B Instruct with the same tools and project rule. Codex needed a local adapter to place the added data before the question. The baseline had no hook. Each setup saw 12 lookups, two repairs, two classification tasks and two writing prompts per round. Each task got one attempt, so eventual accuracy equals first-attempt accuracy.

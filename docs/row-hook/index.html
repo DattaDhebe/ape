@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>APE · Can one field save an agent a file read?</title>
-  <meta name="description" content="Compare 144 Codex and Claude Code sessions with and without automatic field selection. Explore every attempt, fallback, cost estimate and lost pass.">
+  <meta name="description" content="Compare the installed field hook with a separate Codex adapter. Inspect matched attempts, fallbacks, costs and lost passes in two local studies.">
   <link rel="canonical" href="https://dattadhebe.github.io/ape/row-hook/">
   <link rel="stylesheet" href="../state/state.css">
   <link rel="stylesheet" href="../catalog/catalog.css">
@@ -18,13 +18,13 @@
   <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
   <a href="#try">See examples</a>
   <a href="../benchmarks/?play=1">More benchmarks</a>
-  <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/row-hook">Method &amp; setup ↗</a>
+  <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/row-hook">Hook setup ↗</a>
 </nav></header>
 <main class="wrap">
-  <p class="kicker">144 fresh sessions · Local Qwen3 4B Instruct</p>
+  <p class="kicker">Codex &amp; Claude Code · Local Qwen3 4B Instruct</p>
   <h1>Can one field save a file read?</h1>
   <p class="lead">An optional hook checks the question before the agent starts. It added a value from the public inventory for 3 of 12 lookups. The other nine stayed in the comparison, alongside repairs, classification and writing.</p>
-  <noscript><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/row-hook/results.md">Read the results without JavaScript.</a></noscript>
+  <noscript><a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/hook-delivery/results.md">Read the installation comparison</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/row-hook/results.md">Read the original results</a></noscript>
   <section id="panel" class="surface" aria-labelledby="chart">
     <div class="head">
       <h2 id="chart">Estimated cost per success</h2>
@@ -32,6 +32,11 @@
     </div>
     <div class="controls">
       <label>Client<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+      <label>Comparison<select id="trial">
+        <option value="native">Installed hook</option>
+        <option value="adapter" id="adapter">Codex adapter</option>
+        <option value="original" selected>Original study</option>
+      </select></label>
       <label>Workload<select id="workload">
         <option value="all">All tasks</option>
         <option value="extraction">All lookups</option>
@@ -45,6 +50,7 @@
       <label>Round<select id="round"><option value="0">Both rounds</option><option value="1">Round 1</option><option value="2">Round 2</option></select></label>
       <label>Price of cache reads<select id="price"><option value="0">10% of fresh input</option><option value="1">Full input price</option></select></label>
     </div>
+    <p class="fine" id="placement"></p>
     <div class="question" role="group" aria-label="Measure">
       <button type="button" data-key="unit" aria-pressed="true">Cost / success</button>
       <button type="button" data-key="passed" aria-pressed="false">Accuracy</button>
@@ -55,15 +61,15 @@
     </div>
     <div id="chartRows">
       <div class="original"><b>Baseline</b><div class="track"><b></b></div><strong></strong></div>
-      <div class="compact"><b>With hook</b><div class="track"><b></b></div><strong></strong></div>
+      <div class="compact"><b id="treatment">With hook</b><div class="track"><b></b></div><strong></strong></div>
     </div>
-    <div id="verdict" role="status"><strong id="delta"></strong><p id="details"></p></div>
+    <div id="verdict" role="status"><strong id="delta"></strong><p id="volume"></p><p id="details"></p></div>
     <p class="fine" id="scope"></p>
     <p class="fine" id="gaps" hidden></p>
     <details id="inspect">
       <summary>Inspect each attempt</summary>
       <p>Select a result to see all charges and tool actions. “Added” identifies a hook activation. The original request stayed intact in every case.</p>
-      <table><thead><tr><th>Task</th><th>Field</th><th>Baseline</th><th>Hook</th></tr></thead><tbody id="cases"></tbody></table>
+      <table><thead><tr><th>Task</th><th>Field</th><th>Baseline</th><th id="armName">Hook</th></tr></thead><tbody id="cases"></tbody></table>
       <div id="trace" hidden>
         <div class="head"><h3 id="traceTitle"></h3><a href="#panel">Back to chart ↑</a></div>
         <p id="result"></p>
@@ -74,10 +80,10 @@
     <details>
       <summary>How do the checks work?</summary>
       <p>Each setup got two fresh attempts per task, one per round. No retries, so first and eventual accuracy coincide. Exact text decides lookups and labels. Repairs require ten tests and a successful check after the final edit. Three anonymous AI reviews decide writing by majority on each of four criteria.</p>
-      <p>Both arms used the same model, tools and project rule. The local Codex adapter moved the added field into a data message directly before the request. Claude Code kept its native placement. Each 18-task block started cold and shared one cache slot. Different calls can change the cache for later tasks.</p>
+      <p>The 180-session replication repeated the original 18 tasks. The installed comparison covers 144 sessions. The Codex adapter adds 36 sessions and shares the Codex baseline. The original 144-session study had a separate baseline. All setups kept the same model, tools and project rule. Each 18-task block started cold and shared one cache slot. Different calls can affect later cache hits.</p>
       <p>Illustrative USD per million tokens are $1 for fresh input, $4 for output, $1.25 for cache writes and $0.10 or $1 for reads. Local setup over 200 uses and tools have zero provider fees. There was no hosted bill. Divide all estimated spend by correct tasks. Zero passes leave unit cost undefined. Missing usage or mismatched openings rule out a savings estimate.</p>
       <p>The 30% target and 50% stretch goal require both prices, both rounds and no lost passes. An overall claim requires all four workloads. Language views describe the sample only. The hook stays off in normal setup.</p>
-      <p><a href="attempts.csv" download>Download 144 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/row-hook/results.md">See the full tables</a></p>
+      <p><a href="delivery.csv" download>Download 180 new attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/hook-delivery/results.md">Replication tables</a> · <a href="attempts.csv" download>Original 144 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/row-hook/results.md">Original tables</a></p>
     </details>
   </section>
   <section id="try" class="surface" aria-labelledby="examples">

@@ -100,6 +100,8 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 The experimental [project hook](../eval/agent/row-hook/README.md#try-a-public-example) runs automatically in Codex or Claude Code after you install it separately and approve it in a trusted project. Ordinary setup leaves it off. It recognized [3 of 12 lookups](https://dattadhebe.github.io/ape/row-hook/#try) and missed every Spanish example.
 
+Use the [installed hook comparison](https://dattadhebe.github.io/ape/row-hook/?trial=native&workload=extraction) to see results with each client's own placement. The Codex adapter in the original benchmark moved the field before the question. Installation leaves it after the question. Codex passed 8/24 lookups as installed and 6/24 with the adapter in the replication.
+
 Choose one small, public JSON table and declare its ID and columns once. A request such as “What is the bin for AA-5709 in stock.json?” can then carry the matching field into the agent. The hook leaves your wording intact, makes no model call and stays silent if the file changes. Your provider can see attached data. The agent may still read the file.
 
 Read the [file limits and permissions](../eval/agent/row-hook/README.md#data-and-permissions) and [removal steps](../eval/agent/row-hook/README.md#remove-or-refresh) first. Keep the generated files local. To look up values directly without a model, use the separate session below.

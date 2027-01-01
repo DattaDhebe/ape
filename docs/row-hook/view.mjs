@@ -1,10 +1,19 @@
-import data from './data.mjs';
+import original from './data.mjs';
+import replication from './delivery.mjs';
 import { compare, summarize } from './score.mjs';
 import { interruptions, metered, pairedRestarts } from './coverage.mjs';
 import examples from './examples.mjs';
 
 const $ = id => document.getElementById(id);
-const all = summarize(data.rows), changes = compare(data.rows);
+function dataset(data) {
+  return { rows: data.rows, all: summarize(data.rows), changes: compare(data.rows) };
+}
+function delivery(adapter) {
+  const rows = replication.rows.filter(r => r.agent !== 'codex' || r.arm !== (adapter ? 'optimized' : 'adapter'))
+    .map(({ failure, ...r }) => r.arm === 'adapter' ? { ...r, arm: 'optimized' } : r);
+  return dataset({ rows });
+}
+const studies = { original: dataset(original), native: delivery(false), adapter: delivery(true) };
 const labels = { unit: 'Estimated cost per success', passed: 'First-attempt accuracy',
   tokens: 'Total tokens', nCalls: 'Model calls', nTools: 'Tool calls', spend: 'Estimated spend' };
 const decisions = { miss: 'Missed target', inconclusive: 'Inconclusive', target: 'Reached 30%', stretch: 'Reached 50%' };
@@ -16,6 +25,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const params = new URLSearchParams(location.search);
 if (params.get('workload') === 'extraction') $('workload').value = 'extraction';
 if (params.get('agent') === 'claude') $('agent').value = 'claude';
+if (Object.hasOwn(studies, params.get('trial'))) $('trial').value = params.get('trial');
 let metric = 'unit', timer;
 
 function inspect(row, trigger) {
@@ -64,7 +74,7 @@ function attempts(rows) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = row.passed ? 'Pass' : row.status === 'complete' ? 'Fail' : row.status;
-      const arm = row === baseline ? 'Baseline' : 'With hook';
+      const arm = row === baseline ? 'Baseline' : $('treatment').textContent;
       button.setAttribute('aria-label', [name.textContent, arm, button.textContent].join(' · '));
       button.setAttribute('aria-controls', 'trace');
       button.setAttribute('aria-pressed', 'false');
@@ -79,11 +89,22 @@ function attempts(rows) {
 
 function render(refresh = true) {
   const agent = $('agent').value, workload = $('workload').value, round = Number($('round').value);
+  $('adapter').disabled = agent !== 'codex';
+  if ($('adapter').disabled && $('trial').value === 'adapter') $('trial').value = 'native';
+  const trial = $('trial').value;
+  const data = studies[trial];
+  const adapted = agent === 'codex' && trial !== 'native';
+  $('treatment').textContent = adapted ? 'With adapter' : 'With hook';
+  $('armName').textContent = adapted ? 'Adapter' : 'Hook';
+  $('placement').textContent = (trial === 'original' ? 'Original study. ' : 'Replication on the same tasks. ') +
+    (agent === 'claude' ? 'Claude Code passed the field in its native system context.' : adapted ?
+      'A benchmark adapter moved the field before the question. Project setup does not install this adapter.' :
+      'Codex kept the field after the question in its original developer message.');
   const selected = r => r.agent === agent && (!round || r.round === round) &&
     (workload === 'all' || r.workload === workload || workload === r.workload + '-' + r.language);
   const slice = r => r.agent === agent && r.workload === workload && r.round === round;
-  const totals = all.filter(slice);
-  const result = changes.find(slice);
+  const totals = data.all.filter(slice);
+  const result = data.changes.find(slice);
   const key = full() && metric === 'unit' ? 'fullUnit' : full() && metric === 'spend' ? 'fullSpend' : metric;
   const values = totals.map(r => metric === 'passed' ? r.passed / r.attempts : r[key]);
   const top = metric === 'passed' ? 1 : Math.max(...values, Number.EPSILON);
@@ -105,9 +126,17 @@ function render(refresh = true) {
   $('delta').textContent = 'Estimated cost per success · ' + change;
   $('delta').dataset.change = saved > 0 ? 'less' : saved < 0 ? 'more' : 'same';
   const [before, after] = totals;
+  const movement = property => {
+    const a = before[property], b = after[property];
+    if (!a || b === null) return 'unavailable';
+    if (a === b) return 'unchanged';
+    return (100 * Math.abs(1 - b / a)).toFixed(2) + (b < a ? '% lower' : '% higher');
+  };
+  $('volume').textContent = 'Total estimated spend ' + movement(full() ? 'fullSpend' : 'spend') +
+    ' · Total tokens ' + movement('tokens');
   $('details').textContent = 'First passes ' + before.passed + ' → ' + after.passed + ' of ' + after.attempts +
     ' · ' + result.gained + ' gained · ' + result.lost + ' lost · Field added on ' +
-    after.active + ' of ' + after.attempts + ' hook attempts.';
+    after.active + ' of ' + after.attempts + ' attempts.';
   const missing = rows.filter(r => r.status === 'unmetered').length;
   const gaps = interruptions(data.rows).filter(g => g.agent === agent && (!round || g.round === round));
   const partial = [];
@@ -147,7 +176,7 @@ function play() {
 }
 $('play').onclick = play;
 buttons.forEach(b => b.onclick = () => { pause(); metric = b.dataset.key; render(false); });
-for (const k of ['agent', 'workload', 'round', 'price']) $(k).onchange = () => { pause(); render(); };
+for (const k of ['agent', 'trial', 'workload', 'round', 'price']) $(k).onchange = () => { pause(); render(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 motion.addEventListener('change', () => { if (motion.matches) pause(); });
 render();
@@ -172,7 +201,7 @@ for (const example of examples) {
   $('samples').append(button);
 }
 $('coverage').textContent = Object.entries({ en: 'English', es: 'Spanish', fr: 'French' }).map(([lang, name]) =>
-  name + ' ' + data.selected.filter(id => id.startsWith(lang + '-')).length + '/4').join(' · ') +
-  ' · 0/' + data.controls + ' negative controls triggered.';
+  name + ' ' + original.selected.filter(id => id.startsWith(lang + '-')).length + '/4').join(' · ') +
+  ' · 0/' + original.controls + ' negative controls triggered.';
 show(examples[0]);
 if (params.get('play') === '1' && !motion.matches) play();

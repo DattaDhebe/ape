@@ -1,5 +1,7 @@
 # Can one public field save an agent a file read?
 
+**Deployment update.** The [180-session replication](../hook-delivery/README.md) tested Codex's native field placement separately from the adapter below. It recorded complete usage in both clients. The [repair diagnostic](../repair-usage/README.md) leaves all original missing charges unknown.
+
 [Explore the comparison](https://dattadhebe.github.io/ape/row-hook/) · [Results by workload and round](results.md) · [Attempt CSV](../../../docs/row-hook/attempts.csv) · [Call counts and votes](evidence.json)
 
 **Experimental and off by default.** The [local hook](../../../profiles/row-hook.mjs) checks each request for a single field in one approved public JSON file. A match adds the file name, ID and requested field as literal data. The original request and project rules stay intact. The agent decides whether to read the file.

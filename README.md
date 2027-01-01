@@ -131,6 +131,24 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 ### Can one public field improve a lookup?
 
+[**▶ Installed hook in Codex**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [**▶ Claude Code**](https://dattadhebe.github.io/ape/row-hook/?trial=native&agent=claude&play=1) · [**See what gets added**](https://dattadhebe.github.io/ape/row-hook/?trial=native#try) · [Results by workload](eval/agent/hook-delivery/results.md)
+
+**The installed hook improved first-pass accuracy without losing a previously correct answer.** After optional project setup it adds one verified field from a public JSON file to a matching question. The agent still sees your original words. We tested both clients with the same project rule, with and without the hook, reversing the order in round two.
+
+| Installed hook | First passes | Total tokens | Estimated cost per success | Change |
+|---|---:|---:|---:|---:|
+| Codex · all tasks | 10/36 → 16/36 | 427,746 → 426,375 | $0.0088087 → $0.0053470 | 39.30% lower |
+| Claude Code · all tasks | 7/36 → 12/36 | 176,255 → 165,253 | $0.0167536 → $0.0093623 | 44.12% lower |
+| Codex · lookups | 2/24 → 8/24 | 282,409 → 281,283 | $0.0307094 → $0.0074468 | 75.75% lower |
+| Claude Code · lookups | 4/24 → 8/24 | 115,541 → 104,539 | $0.0196736 → $0.0092208 | 53.13% lower |
+
+**Total estimated spend** fell 2.88% for Codex and 4.20% for Claude Code. Most of the improvement per success came from more correct answers. Only lookups reached the target consistently. The hook recognized 3 of 12 questions and missed every Spanish lookup. It stays off by default. [Try it in a public demo project](eval/agent/row-hook/README.md#try-a-public-example).
+
+The [replication](eval/agent/hook-delivery/README.md) used local Qwen3 4B Instruct on the same 18 public tasks twice. All 372 calls were metered. Of 180 sessions, 144 tested installation and 36 separately tested a [Codex adapter](https://dattadhebe.github.io/ape/row-hook/?trial=adapter&play=1). These estimates price cache reads at 10% of fresh input. The sample is small and reuses the original questions.
+
+<details>
+<summary>Earlier study with the Codex adapter and four missing Claude Code charges</summary>
+
 [**▶ Codex lookups**](https://dattadhebe.github.io/ape/row-hook/?workload=extraction&play=1) · [**▶ Claude Code lookups**](https://dattadhebe.github.io/ape/row-hook/?agent=claude&workload=extraction&play=1) · [See what gets added](https://dattadhebe.github.io/ape/row-hook/#try) · [All attempts and costs](eval/agent/row-hook/results.md)
 
 **Both clients answered four more lookups correctly.** An experimental project hook added one field from a public inventory to 3 of 12 questions. Each client tried the same questions twice, including the nine the hook skipped. Each row compares the same project rule without and with the hook.
@@ -147,6 +165,10 @@ Codex used almost exactly the same lookup tokens. More correct answers explain t
 **The overall 30% target remains open.** Codex saved 35.33% in round one and 29.03% in round two across all tasks. Four Claude Code repairs had missing usage. They count as failures and prevent an overall cost estimate.
 
 The [144 local sessions](eval/agent/row-hook/README.md) used Qwen3 4B Instruct, with a Codex adapter for the added field. Prices are illustrative, with cache reads at 10% of fresh input. [Check full-price reads and each workload](https://dattadhebe.github.io/ape/row-hook/). The hook stays off by default. [Try it in a trusted public demo project](eval/agent/row-hook/README.md#try-a-public-example).
+
+A [16-session diagnostic](eval/agent/repair-usage/README.md) recorded all 77 calls. No third response needed more than 310 tokens. The earlier missing charges remain unknown.
+
+</details>
 
 ### Did a smaller project catalog help?
 

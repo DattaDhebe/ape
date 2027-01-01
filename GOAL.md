@@ -16,6 +16,12 @@ Applications can opt into the [local label and ID checker](docs/tools.md#check-a
 
 ### Can an agent use one verified public field?
 
+In a [180-session replication](eval/agent/hook-delivery/README.md) the installed hook preserved native context in both clients. All 372 calls were metered. Codex first passes rose from 10/36 to 16/36 and Claude Code from 7/36 to 12/36. On this mix, cost per success fell 39.30% and 44.12%, respectively, at discounted cache prices. Total spend fell 2.88% and 4.20%. [Compare the installed hook](https://dattadhebe.github.io/ape/row-hook/?trial=native).
+
+Only lookups met the 30% requirement in each round at both prices. Both clients missed every Spanish lookup and passed 8/24 lookups overall with the hook. Keep general setup unchanged. These are repeated public tasks. An independent multilingual sample is still needed.
+
+#### Original comparison
+
 On [12 new inventory lookups repeated twice](eval/agent/row-hook/README.md), cost per success fell **66.93% for Codex** and **43.55% for Claude Code** at discounted cache prices. First passes rose from 2 to 6 and 6 to 10 out of 24 respectively. The lookup workload met the numerical target at both prices in both rounds. Only three questions triggered the hook and neither client answered a Spanish lookup correctly. Keep the hook experimental.
 
 Across [all four workloads](eval/agent/row-hook/results.md), Codex passed 10/36 → 15/36. Its 32.40% pooled reduction fell to 29.03% in round two. Claude Code passed 8/36 → 12/36 but four unmetered calls prevent a total cost comparison. [Inspect each attempt](https://dattadhebe.github.io/ape/row-hook/).
@@ -165,7 +171,7 @@ These are estimates for local Qwen3 4B Instruct with discounted cache reads and 
 
 ### Next measurement priorities
 
-The [catalog trial](eval/agent/catalog/results.md) exposed a failure before verification. Codex never changed the file in four packed repair sessions. For the next independent repair comparison, track the first actual edit separately from reads and checks. The [single-field trial](eval/agent/row-hook/results.md) kept names with values. Investigate missing usage on local Claude Code repairs before another comparison. Use new multilingual questions to test coverage and retain ambiguous requests as controls.
+The [cold repair diagnostic](eval/agent/repair-usage/results.md) recorded all 77 calls and failed to reproduce the original metering gap. All 16 files worked, but Codex skipped a successful final check on three. Retain the 512-token limit for now. Use fresh multilingual questions to measure coverage, including ambiguous requests where the hook must remain silent.
 
 1. Extend [first-save grading](eval/agent/first-save/README.md) to repairs that need revision. Separate repeated checks of unchanged code from verification after an actual edit. Count every call and test, then compare against repeated unchanged setups.
 2. On separate practice repairs, test whether omitting the default request for a summary when the user explicitly requests only code improves executable correctness. Measure invalid answers and generation length separately. Use real setup, a repeated unchanged original, new tasks and both cache prices.
