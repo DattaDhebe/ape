@@ -12,11 +12,13 @@
   <link rel="stylesheet" href="../catalog/catalog.css">
   <link rel="stylesheet" href="row.css">
   <script type="module" src="view.mjs"></script>
+  <script type="module" src="screen-view.mjs"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
   <a class="brand" href="../"><span aria-hidden="true">›_</span> APE</a>
   <a href="#try">See examples</a>
+  <a href="#languages">Language checks</a>
   <a href="../benchmarks/?play=1">More benchmarks</a>
   <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/row-hook">Hook setup ↗</a>
 </nav></header>
@@ -85,6 +87,22 @@
       <p>The 30% target and 50% stretch goal require both prices, both rounds and no lost passes. An overall claim requires all four workloads. Language views describe the sample only. The hook stays off in normal setup.</p>
       <p><a href="delivery.csv" download>Download 180 new attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/hook-delivery/results.md">Replication tables</a> · <a href="attempts.csv" download>Original 144 attempts</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/row-hook/results.md">Original tables</a></p>
     </details>
+  </section>
+  <section id="languages" class="surface" aria-labelledby="language-title">
+    <p class="kicker">Two fresh panels · Local selection only</p>
+    <h2 id="language-title">Which questions did APE recognize?</h2>
+    <p>Each language needed at least <b>2 of 4</b> correct matches before running a model. Compare selectors within one panel. The two panels use different questions.</p>
+    <div id="panels" class="question" role="group" aria-label="Question panel">
+      <button type="button" aria-pressed="true" data-panel="parcel">Parcel tracking</button>
+      <button type="button" aria-pressed="false" data-panel="dispatch">Warehouse dispatch</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="language-result">Both candidates missed the minimum in at least one language.</p>
+      <div id="language-grid"></div>
+    </div>
+    <p class="fine">Each segment represents one match out of four possible. Both candidates avoided wrong matches and stayed silent on all 48 fresh controls, 72 earlier controls and nine unrelated tasks in their own panels.</p>
+    <p><b>Both trials stopped before inference.</b> These counts measure selection only. The cost and accuracy charts above use earlier inventory questions.</p>
+    <p class="fine"><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/field-screen">Reproduce both decisions ↗</a> · <a href="https://github.com/DattaDhebe/ape/blob/main/docs/tools.md#test-your-own-wording-offline">Check your own wording offline ↗</a></p>
   </section>
   <section id="try" class="surface" aria-labelledby="examples">
     <h2 id="examples">What did the hook add?</h2>

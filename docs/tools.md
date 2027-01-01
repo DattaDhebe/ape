@@ -96,6 +96,31 @@ npx --yes --ignore-scripts --package=DattaDhebe/ape ape-practice --preview-examp
 
 **Results from 144 sessions.** Codex completed 3 of 12 repairs on demand and 2 with automatic checks. Claude Code completed 5 of 12 either way. Its estimated saving per repair fell from 22.8% to 3.4% at $0.001 per test request. [Compare both clients and enter your test fees](https://dattadhebe.github.io/ape/reporter/?study=readback#tasks) or [inspect the 455-call study](../eval/agent/readback/README.md).
 
+## Test your own wording offline
+
+From a source checkout, run `field-check.mjs` to compare the original public field selector with the two [experimental candidates](../eval/agent/field-screen/README.md). It reads examples from standard input and prints only counts. It never opens the named table, changes project files or calls an agent. Ordinary setup leaves all three selectors off.
+
+Save a few examples as UTF-8 JSON lines outside the repository. Use a distinct request per line. Set `expect` to the intended ID and field for a lookup, or to `null` when nothing should be added. Include both kinds. The limit is 1,000 examples and 1 MiB.
+
+```jsonl
+{"request":"What is the dock for AA-5709 in paper.json? Return only the value.","expect":{"id":"AA-5709","field":"dock"}}
+{"request":"Do not open paper.json. Explain what a dock code means.","expect":null}
+```
+
+Run this in a shell that supports input redirection. Replace `../samples.jsonl` with your local path.
+
+```sh
+node field-check.mjs --file paper.json --key sku --fields dock,bay < ../samples.jsonl
+```
+
+In PowerShell 7, use a UTF-8 pipeline.
+
+```powershell
+Get-Content -Raw -Encoding utf8 ../samples.jsonl | node field-check.mjs --file paper.json --key sku --fields dock,bay
+```
+
+`correct` counts exact ID and field matches. `missed` counts lookups the selector skipped. `wrong` counts other selections on lookups. `unwanted` counts activations on controls. These counts cannot verify a value, predict an agent's reply or estimate savings. Keep examples private. Neither new candidate passed the [independent language checks](https://dattadhebe.github.io/ape/row-hook/#languages).
+
 ## Add a public field to a request
 
 The experimental [project hook](../eval/agent/row-hook/README.md#try-a-public-example) runs automatically in Codex or Claude Code after you install it separately and approve it in a trusted project. Ordinary setup leaves it off. It recognized [3 of 12 lookups](https://dattadhebe.github.io/ape/row-hook/#try) and missed every Spanish example.

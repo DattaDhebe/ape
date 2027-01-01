@@ -129,6 +129,14 @@ Choose a study and press **Play metrics** to step through the comparisons. Selec
 
 [**Explore all five agents →**](https://dattadhebe.github.io/ape/state/#compare) · [Step-by-step setup for v0.8.0](releases/v0.8.0.md) · [Compare your runs](https://dattadhebe.github.io/ape/compare/)
 
+### Will APE recognize my wording?
+
+[**Compare English, Spanish and French**](https://dattadhebe.github.io/ape/row-hook/#languages) · [Check your own examples offline](docs/tools.md#test-your-own-wording-offline)
+
+On 12 new parcel questions, the original selector found **2** correct records and fields. The latest found **7**. It still missed three of four Spanish requests. An earlier [dispatch test](eval/agent/field-screen/README.md) also fell short, in English and French.
+
+Both candidates stayed silent on every negative control. Both stopped before inference, so these checks establish no savings or agent accuracy. Ordinary setup stays unchanged.
+
 ### Can one public field improve a lookup?
 
 [**▶ Installed hook in Codex**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [**▶ Claude Code**](https://dattadhebe.github.io/ape/row-hook/?trial=native&agent=claude&play=1) · [**See what gets added**](https://dattadhebe.github.io/ape/row-hook/?trial=native#try) · [Results by workload](eval/agent/hook-delivery/results.md)

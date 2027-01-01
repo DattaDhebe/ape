@@ -19,3 +19,25 @@
 }
 @keyframes handoff{from{transform:translateY(-9px);opacity:.2}}
 @keyframes arrival{from{transform:translateY(-4px);opacity:.25}}
+#languages{scroll-margin-block-start:16px}
+#languages h2{margin:6px 0 10px}
+#languages .fine{margin:14px 0}
+#languages .fine:last-child{margin-bottom:0}
+#panels{align-items:stretch}
+#language-result{font-weight:650}
+#language-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,249px),1fr));gap:24px;margin:20px 0}
+#language-grid h3{font-size:1.04rem;margin:0 0 12px}
+#language-grid h3 small{display:block;color:var(--pass);font-size:.85rem;font-weight:550}
+#language-grid .short small{color:var(--fail)}
+.matches{display:grid;grid-template-columns:5rem 1fr 3ch;gap:12px;align-items:center;font-size:.9rem;margin:8px 0}
+.matches span{display:flex;gap:4px}
+.matches i{flex:1;height:15px;background:var(--well);border-radius:4px}
+.matches .filled{background:var(--base)}
+.matches.current{font-weight:700}
+.matches.current .filled{background:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  .matches .filled{animation:select-field .32s ease-out both;transform-origin:left}
+  .matches .filled:nth-child(2){animation-delay:.09s}
+  .matches .filled:nth-child(3){animation-delay:.18s}
+}
+@keyframes select-field{from{transform:scaleX(.05);opacity:.3}}

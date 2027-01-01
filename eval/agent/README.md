@@ -1,5 +1,7 @@
 # Cost per successful task
 
+[Two independent language checks](field-screen/README.md) stopped before inference. [Explore selection and fallback](https://dattadhebe.github.io/ape/row-hook/#languages). Their 48 separate practice sessions verified installation with no model calls.
+
 [**▶ Installed behavior versus the Codex adapter**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [180 sessions](hook-delivery/README.md) · [All rounds](hook-delivery/results.md). The original role and position yielded two more correct Codex lookups than the adapter. All costs were metered in this replication. A [16-session cold diagnostic](repair-usage/README.md) could not reproduce the previous metering gap.
 
 [**▶ See the public field hook in action**](https://dattadhebe.github.io/ape/row-hook/?play=1) · [144 native sessions](row-hook/README.md) · [Workloads and costs](row-hook/results.md) · [Call counters](row-hook/evidence.json). The same project rule ran with and without the optional hook. All lookup charges are known. The overall comparison remains inconclusive for both clients.

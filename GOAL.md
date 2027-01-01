@@ -14,11 +14,15 @@ Make this work across human languages, writing systems and programming languages
 
 Applications can opt into the [local label and ID checker](docs/tools.md#check-a-label-or-id-before-retrying) when they know the required format. In a [six-language replay](eval/agent/labels/README.md), stripping Markdown recovered no correct answers and 31 wrong values passed the format check. Keep factual verification separate. Neither the checker nor the following experiments runs automatically after ordinary setup.
 
+### Does field selection work on fresh multilingual requests?
+
+[Two independent panels](eval/agent/field-screen/README.md) failed the requirement of at least two matches per language. Dispatch matched 1/4 English, 2/4 Spanish and 1/4 French questions. Parcel matched 3/4, 1/4 and 3/4 on different questions. Neither ran inference. Both remain outside normal setup. [Compare selectors](https://dattadhebe.github.io/ape/row-hook/#languages) or [test private examples locally](docs/tools.md#test-your-own-wording-offline).
+
 ### Can an agent use one verified public field?
 
 In a [180-session replication](eval/agent/hook-delivery/README.md) the installed hook preserved native context in both clients. All 372 calls were metered. Codex first passes rose from 10/36 to 16/36 and Claude Code from 7/36 to 12/36. On this mix, cost per success fell 39.30% and 44.12%, respectively, at discounted cache prices. Total spend fell 2.88% and 4.20%. [Compare the installed hook](https://dattadhebe.github.io/ape/row-hook/?trial=native).
 
-Only lookups met the 30% requirement in each round at both prices. Both clients missed every Spanish lookup and passed 8/24 lookups overall with the hook. Keep general setup unchanged. These are repeated public tasks. An independent multilingual sample is still needed.
+Only lookups met the 30% requirement in each round at both prices. Both clients missed every Spanish lookup and passed 8/24 lookups overall with the hook. Keep general setup unchanged. The two new panels above could not replicate these cost results because both stopped before model calls.
 
 #### Original comparison
 

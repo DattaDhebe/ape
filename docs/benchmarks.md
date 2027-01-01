@@ -45,6 +45,10 @@ In [288 new sessions](../eval/agent/cache-repeat/README.md), Codex passed 11 →
 
 [Can an agent safely shorten a long project guide?](../eval/agent/component/README.md) On a print shop project, the selector dropped context on three requests that needed the full guide. Both guide selectors remain off.
 
+### Multilingual lookup coverage
+
+[Compare the two independent panels](https://dattadhebe.github.io/ape/row-hook/#languages). Dispatch improved from 1 to 4 matches out of 12 on its panel. Parcel improved from 2 to 7 on its own panel. Neither reached two matches in every language, so [both tests stopped](../eval/agent/field-screen/README.md) before inference. The estimates below come from the earlier inventory tasks.
+
 ### Automatic field selection
 
 [**▶ Installed hook**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [**▶ Codex adapter**](https://dattadhebe.github.io/ape/row-hook/?trial=adapter&play=1) · [All 180 sessions](../eval/agent/hook-delivery/results.md) · [CSV](row-hook/delivery.csv)

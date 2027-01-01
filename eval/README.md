@@ -1,5 +1,7 @@
 # Measuring prompt efficiency
 
+[**Compare two multilingual selection checks**](https://dattadhebe.github.io/ape/row-hook/#languages) · [Reproduction and failure criteria](agent/field-screen/README.md). Both panels stopped before inference. The 48 separate practice sessions checked installation and fallback only.
+
 [**▶ Test the installed hook**](https://dattadhebe.github.io/ape/row-hook/?trial=native&play=1) · [180 sessions](agent/hook-delivery/README.md) · [All 372 calls](agent/hook-delivery/results.md). Only lookups reached the target consistently. A [separate repair diagnostic](agent/repair-usage/README.md) recorded all 77 calls. The original missing costs remain unknown.
 
 [**▶ Compare automatic field selection**](https://dattadhebe.github.io/ape/row-hook/?workload=extraction&play=1) · [144 sessions](agent/row-hook/README.md) · [All attempts and rounds](agent/row-hook/results.md). Each client gained four correct lookups. The selector skipped nine of 12 questions. Codex missed the overall threshold in round two and Claude Code had four missing usage records.
